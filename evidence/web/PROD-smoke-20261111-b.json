@@ -1,0 +1,4 @@
+{"date":"2026-11-11","url":"https://touge-run-five.vercel.app/","target":"production","deployment":"touge-kd9zn5h7q-penny323s-projects.vercel.app","build_id":"0.1.0-m0+7d787faf","build_sha256":"7a6ada6470ab70b3e655084031764070dc3348aeaa7d0646fec49493f29cd993","manifest_served_matches_local":true,
+"http":{"index.html":"200 no-cache","g_7d787faf_030714.wasm":"200 application/wasm immutable, 9,550,647 bytes transferred (brotli)","g_7d787faf_030714.pck":"200 immutable, 19,623,128 bytes transferred","total_transfer_main_assets_mb":29.2,"previous_build_mb":44.4},
+"browser":"Playwright Chromium 157, Apple M6, 844x390 and deep link","flow":"loading screen -> menu ; deep link ?track=TRK-03&car=drift&dir=rev -> drive 5 s (92 km/h)","console_errors":0,"http_errors":0,
+"not_verified":["iPhone Safari on this build","load time on iPhone / 5G after the size cut","ETC2-only textures on a Windows desktop GPU"]}
