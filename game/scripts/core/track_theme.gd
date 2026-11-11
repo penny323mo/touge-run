@@ -1,0 +1,40 @@
+class_name TrackTheme
+extends RefCounted
+## Look + surface presets per track theme. Everything a theme changes lives here (data, not code).
+
+static func get_theme(name: String) -> Dictionary:
+	var t := {
+		"sky": "sky_day.jpg", "sky_energy": 1.0, "sun_euler": Vector3(-50, -35, 0), "sun_energy": 1.3,
+		"sun_color": Color(1.0, 0.95, 0.86), "shadows": true, "ambient_energy": 1.0, "ambient_color": Color(0, 0, 0, 0),
+		"fog_color": Color(0.74, 0.83, 0.93), "fog_density": 0.0014, "exposure": 1.0,
+		"road_albedo": "asphalt_02_diffuse_1k.jpg", "road_tint": Color(1, 1, 1), "centre_color": Color(0.86, 0.5, 0.08), "centre_dash": 0.0,
+		"grass_tex": "leafy_grass_diffuse_1k.jpg", "ground_tex": "forrest_ground_01_diffuse_1k.jpg", "green_tint": Color(0.5, 0.74, 0.36),
+		"foliage_tone": Color(1, 1, 1), "frost": 0.0, "rail": "steel", "lamp_step": 60, "lamps_lit": false,
+		"headlight": false, "fill_light": false, "grip": 1.0,
+		"bake": {"tree_count": 1000, "tree_lat_min": 9.0, "tree_big_ratio": 0.45, "bush_rows": [[5.9, 7.6, 0.55], [7.8, 10.5, 0.3]],
+			"tufts": true, "noise_amp": 1.0, "far_rise": 34.0, "buildings": false},
+	}
+	match name:
+		"forest":
+			t.merge({"sky": "sky_mist.jpg", "sun_euler": Vector3(-34, 40, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.93, 0.8),
+				"ambient_energy": 0.95, "fog_color": Color(0.66, 0.72, 0.7), "fog_density": 0.0075,
+				"grass_tex": "forest_floor_diffuse_1k.jpg", "green_tint": Color(0.62, 0.7, 0.45), "foliage_tone": Color(0.8, 0.88, 0.76),
+				"bake": {"tree_count": 2600, "tree_lat_min": 6.8, "tree_big_ratio": 0.7, "bush_rows": [[5.6, 7.4, 0.95], [7.4, 10.5, 0.8]],
+					"tufts": true, "noise_amp": 0.8, "far_rise": 22.0, "buildings": false}}, true)
+		"snow":
+			t.merge({"sky": "sky_overcast.jpg", "sky_energy": 1.15, "sun_euler": Vector3(-38, -60, 0), "sun_energy": 0.55, "sun_color": Color(0.9, 0.94, 1.0),
+				"ambient_energy": 1.35, "fog_color": Color(0.86, 0.89, 0.93), "fog_density": 0.0048,
+				"road_albedo": "asphalt_snow_diffuse_1k.jpg", "road_tint": Color(1.25, 1.27, 1.3), "centre_color": Color(0.8, 0.5, 0.15),
+				"grass_tex": "snow_02_diffuse_1k.jpg", "ground_tex": "snow_02_diffuse_1k.jpg", "green_tint": Color(1.2, 1.24, 1.32),
+				"foliage_tone": Color(0.82, 0.9, 0.95), "frost": 0.5, "grip": 0.72,
+				"bake": {"tree_count": 1300, "tree_lat_min": 8.5, "tree_big_ratio": 0.35, "bush_rows": [[6.2, 9.5, 0.35]],
+					"tufts": false, "noise_amp": 1.3, "far_rise": 46.0, "buildings": false}}, true)
+		"city":
+			t.merge({"sky": "sky_night.jpg", "sky_energy": 0.32, "sun_euler": Vector3(-55, 30, 0), "sun_energy": 0.22, "sun_color": Color(0.6, 0.7, 1.0),
+				"shadows": false, "ambient_energy": 1.0, "ambient_color": Color(0.24, 0.27, 0.4), "fog_color": Color(0.05, 0.06, 0.1), "fog_density": 0.003,
+				"road_tint": Color(0.8, 0.82, 0.88), "centre_color": Color(0.85, 0.85, 0.8), "centre_dash": 1.0,
+				"grass_tex": "concrete_pavement_diffuse_1k.jpg", "ground_tex": "concrete_pavement_diffuse_1k.jpg", "green_tint": Color(0.75, 0.75, 0.78),
+				"rail": "concrete", "lamp_step": 14, "lamps_lit": true, "headlight": true, "fill_light": true,
+				"bake": {"tree_count": 0, "tree_lat_min": 9.0, "tree_big_ratio": 0.0, "bush_rows": [], "tufts": false,
+					"noise_amp": 0.0, "far_rise": 0.0, "buildings": true}}, true)
+	return t

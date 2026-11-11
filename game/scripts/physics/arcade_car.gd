@@ -8,6 +8,7 @@ signal wall_hit(impact_speed: float)
 signal was_reset
 
 @export var spec: CarSpec
+var look: Dictionary = {}   ## {"body", "paint"} — see CarCatalog
 
 const GRAVITY := 9.81
 const FALL_RESET_Y := -30.0
@@ -40,7 +41,7 @@ func _ready() -> void:
 	spawn_transform = global_transform
 	state.reset(global_rotation.y)
 	if get_node_or_null("Visual") == null:
-		CarVisualBuilder.build(self, spec)
+		CarVisualBuilder.build(self, spec, look)
 	visual_root = get_node("Visual")
 	_body_mesh = visual_root.get_node("Body")
 	for w: Node3D in visual_root.get_node("Wheels").get_children():
@@ -61,7 +62,9 @@ func _physics_process(dt: float) -> void:
 
 	var on_floor := is_on_floor()
 	var target_up := get_floor_normal() if on_floor else Vector3.UP
-	_up = _up.slerp(target_up, 1.0 - exp(-10.0 * dt)).normalized()
+	# nlerp, not slerp: slerp builds a rotation axis from the cross product, which is numerically
+	# unstable when the two normals are almost parallel (i.e. nearly always on gentle roads).
+	_up = _up.lerp(target_up, 1.0 - exp(-10.0 * dt)).normalized()
 	# Physics basis follows the actual floor normal; smoothing is visual only.
 	var b := _basis_for(state.heading, target_up)
 	var fwd := -b.z

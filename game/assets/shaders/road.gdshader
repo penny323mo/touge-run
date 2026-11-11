@@ -8,6 +8,9 @@ uniform sampler2D dapple : filter_linear_mipmap, repeat_enable;
 uniform float half_width = 3.5;
 uniform float shade_strength = 0.0;     // baked leaf-shadow fallback when real-time shadows are off
 uniform float tile = 0.2;               // 1 / metres per texture repeat
+uniform vec3 albedo_tint = vec3(1.0);
+uniform vec3 centre_color = vec3(0.86, 0.5, 0.08);
+uniform float centre_dash = 0.0;        // 1 = dashed centre line (city), 0 = solid
 varying vec3 wp;
 void vertex() {
 	wp = VERTEX;
@@ -20,14 +23,15 @@ void fragment() {
 	float pick = smoothstep(0.35, 0.65, texture(dapple, wp.xz * 0.006 + vec2(0.5, 0.2)).r);
 	vec3 tex = mix(texture(albedo_tex, uv).rgb, texture(albedo_tex, uv2).rgb, pick);
 	float broad = texture(albedo_tex, UV * 0.017).g;
-	vec3 col = tex * (0.62 + 0.5 * broad);
+	vec3 col = tex * albedo_tint * (0.62 + 0.5 * broad);
 	float lane = 1.0 - smoothstep(0.3, 1.0, abs(abs(x) - 1.7));
 	col *= 1.0 - 0.16 * lane;                                        // rubbered-in tyre lanes
 	float wear = 0.55 + 1.1 * tex.g;                                  // paint wears where the stone shows
 	float edge = (1.0 - smoothstep(0.06, 0.1, abs(abs(x) - (half_width - 0.28)))) * clamp(wear, 0.0, 1.0);
-	float centre = (1.0 - smoothstep(0.065, 0.105, abs(x))) * clamp(wear, 0.0, 1.0);
+	float dash = mix(1.0, step(fract(UV.y / 9.0), 0.4), centre_dash);
+	float centre = (1.0 - smoothstep(0.065, 0.105, abs(x))) * clamp(wear, 0.0, 1.0) * dash;
 	col = mix(col, vec3(0.8, 0.8, 0.76), edge * 0.9);
-	col = mix(col, vec3(0.86, 0.5, 0.08), centre * 0.9);
+	col = mix(col, centre_color, centre * 0.9);
 	col *= 1.0 - texture(dapple, wp.xz * 0.03).r * shade_strength;
 	ALBEDO = col;
 	NORMAL_MAP = mix(texture(normal_tex, uv).rgb, texture(normal_tex, uv2).rgb, pick);

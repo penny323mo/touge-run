@@ -1,19 +1,19 @@
 extends SceneTree
-## Offline bake of TRK-01 terrain + verge + tree placement from the centreline (Trk01.SEGMENTS).
-## godot --headless --path . --script tools/bake_trk01.gd
-## Outputs: res://game/assets/models/trk01_terrain.res (ArrayMesh, vertex colours)
-##          res://game/assets/models/trk01_trees.res   (MultiMesh incl. pine mesh)
-##          res://game/assets/models/trk01_bake.json   (source hash + stats)
-## Terrain model: least-squares mountainside plane + inverse-distance-weighted road residuals
-## (so the hillside meets the road everywhere and falls/rises naturally between switchbacks) + noise.
+## Offline bake of terrain + verge + vegetation / buildings for EVERY track in TrackCatalog.
+## godot --headless --path . --script tools/bake_tracks.gd
+## Outputs per track <key> (e.g. trk01): game/assets/models/<key>_terrain.res, _trees.res, _trees_b.res,
+##   _bushes.res, _tufts.res, _buildings.res (TreeField) and <key>_bake.json (source hash + stats).
+## Terrain model: least-squares plane through the road + inverse-distance-weighted road residuals
+## (so the ground meets the road everywhere and falls/rises naturally between switchbacks) + noise.
 
 const GRID := 8.0
 const RADIUS := 200.0
 const VERGE_IN := 4.7
 const VERGE_OUT := 12.0
-const TREE_COUNT := 1700
+const OUT := "res://game/assets/models/"
 
 var path: TrackPath
+var bk: Dictionary = {}
 var ctrl: PackedVector3Array = PackedVector3Array()   # every 3rd centreline sample
 var ctrl_res: PackedFloat32Array = PackedFloat32Array()
 var plane := Vector3.ZERO  # a, b, c : y = a x + b z + c
@@ -22,40 +22,60 @@ var noise2 := FastNoiseLite.new()
 
 
 func _initialize() -> void:
-	var t0 := Time.get_ticks_msec()
-	path = Trk01.build()
-	_fit_plane()
-	for i in range(0, path.count(), 3):
-		var p := path.positions[i]
-		ctrl.append(p)
-		ctrl_res.append(p.y - _plane_y(p.x, p.z))
 	noise.seed = 7
 	noise.frequency = 0.012
 	noise.fractal_octaves = 3
 	noise2.seed = 99
 	noise2.frequency = 0.05
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
+	var ok := true
+	for def: Dictionary in TrackCatalog.all():
+		ok = _bake_one(def) and ok
+	quit(0 if ok else 1)
 
+
+func _bake_one(def: Dictionary) -> bool:
+	var t0 := Time.get_ticks_msec()
+	var key := TrackCatalog.file_key(def)
+	bk = TrackTheme.get_theme(def["theme"])["bake"]
+	path = TrackCatalog.build_path(def)
+	ctrl.clear()
+	ctrl_res.clear()
+	_fit_plane()
+	for i in range(0, path.count(), 3):
+		var p := path.positions[i]
+		ctrl.append(p)
+		ctrl_res.append(p.y - _plane_y(p.x, p.z))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var tris := _terrain_grid(st)
 	tris += _verge(st)
 	st.generate_normals()
-	var mesh := st.commit()
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://game/assets/models"))
-	var e1 := ResourceSaver.save(mesh, "res://game/assets/models/trk01_terrain.res", ResourceSaver.FLAG_COMPRESS)
-	var both := _trees()
-	var mm: TreeField = both[0]
-	var e2 := ResourceSaver.save(mm, "res://game/assets/models/trk01_trees.res", ResourceSaver.FLAG_COMPRESS)
-	ResourceSaver.save(both[1], "res://game/assets/models/trk01_trees_b.res", ResourceSaver.FLAG_COMPRESS)
-	var bushes := _bushes()
-	var tufts := _tufts()
-	ResourceSaver.save(bushes, "res://game/assets/models/trk01_bushes.res", ResourceSaver.FLAG_COMPRESS)
-	ResourceSaver.save(tufts, "res://game/assets/models/trk01_tufts.res", ResourceSaver.FLAG_COMPRESS)
-	var info := {"track": Trk01.TRACK_ID, "segments_hash": str(Trk01.SEGMENTS).sha256_text(), "terrain_tris": tris,
-		"trees": mm.instance_count() + (both[1] as TreeField).instance_count(), "bushes": bushes.instance_count(), "tufts": tufts.instance_count(), "grid_m": GRID, "radius_m": RADIUS, "bake_ms": Time.get_ticks_msec() - t0}
-	FileAccess.open("res://game/assets/models/trk01_bake.json", FileAccess.WRITE).store_string(JSON.stringify(info, "  "))
-	print("bake ", JSON.stringify(info), " save=", e1, ",", e2)
-	quit(0 if e1 == OK and e2 == OK else 1)
+	var e := ResourceSaver.save(st.commit(), OUT + key + "_terrain.res", ResourceSaver.FLAG_COMPRESS)
+	var counts := {}
+	var fields := {"trees": null, "trees_b": null, "bushes": null, "tufts": null, "buildings": null}
+	if int(bk["tree_count"]) > 0:
+		var both := _trees()
+		fields["trees"] = both[0]
+		fields["trees_b"] = both[1]
+	if not (bk["bush_rows"] as Array).is_empty():
+		fields["bushes"] = _bushes()
+	if bk["tufts"]:
+		fields["tufts"] = _tufts()
+	if bk["buildings"]:
+		fields["buildings"] = _buildings()
+	for name: String in fields:
+		var file := OUT + key + "_" + name + ".res"
+		if fields[name] != null:
+			ResourceSaver.save(fields[name], file, ResourceSaver.FLAG_COMPRESS)
+			counts[name] = (fields[name] as TreeField).instance_count()
+		elif FileAccess.file_exists(file):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(file))
+	var info := {"track": def["id"], "segments_hash": str(def["segments"]).sha256_text(), "terrain_tris": tris, "counts": counts,
+		"grid_m": GRID, "radius_m": RADIUS, "bake_ms": Time.get_ticks_msec() - t0}
+	FileAccess.open(OUT + key + "_bake.json", FileAccess.WRITE).store_string(JSON.stringify(info, "  "))
+	print("bake ", key, " ", JSON.stringify(info), " save=", e)
+	return e == OK
 
 
 func _fit_plane() -> void:
@@ -96,7 +116,8 @@ func _terrain(x: float, z: float) -> Vector2:
 	var res := rsum / wsum * (1.0 - smoothstep(140.0, 260.0, d))
 	var amp := smoothstep(9.0, 60.0, d)
 	var far := smoothstep(45.0, 200.0, d)
-	var h := _plane_y(x, z) + res + noise.get_noise_2d(x, z) * (9.0 + 14.0 * far) * amp + noise2.get_noise_2d(x, z) * 0.8 * amp + far * far * 34.0
+	var na: float = bk["noise_amp"]
+	var h := _plane_y(x, z) + res + (noise.get_noise_2d(x, z) * (9.0 + 14.0 * far) + noise2.get_noise_2d(x, z) * 0.8) * amp * na + far * far * float(bk["far_rise"])
 	return Vector2(h, d)
 
 
@@ -277,18 +298,21 @@ func _trees() -> Array:
 	var n := path.count()
 	var guard := 0
 	var placed := 0
-	while placed < TREE_COUNT and guard < TREE_COUNT * 40:
+	var tree_count: int = bk["tree_count"]
+	var lat_min: float = bk["tree_lat_min"]
+	var big_ratio: float = bk["tree_big_ratio"]
+	while placed < tree_count and guard < tree_count * 40:
 		guard += 1
 		var i := rng.randi_range(0, n - 1)
 		var side := -1.0 if rng.randf() < 0.5 else 1.0
-		var lat := 8.0 + pow(rng.randf(), 2.0) * 115.0
+		var lat := lat_min + pow(rng.randf(), 2.0) * 115.0
 		var p := path.positions[i] + path.right(i) * side * lat + path.forward(i) * rng.randf_range(-3.0, 3.0)
 		var t := _terrain(p.x, p.z)
-		if t.y < 7.5:
+		if t.y < lat_min - 0.5:
 			continue  # too close to another part of the road
 		if lat > 30.0 and noise.get_noise_2d(p.x * 2.0 + 500.0, p.z * 2.0) < -0.3:
 			continue  # clearings further out
-		var sp := 0 if rng.randf() < (0.62 if lat < 20.0 else 0.4) else 1
+		var sp := 0 if rng.randf() < (big_ratio if lat < 22.0 else big_ratio * 0.65) else 1
 		var s := rng.randf_range(0.42, 0.78) if sp == 0 else rng.randf_range(1.5, 3.0)
 		p.y = (_verge_y(i, side, lat) if lat < VERGE_OUT else t.x) - 0.15
 		(xf[sp] as Array[Transform3D]).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.9, 1.15), s)), p))
@@ -305,7 +329,7 @@ func _bushes() -> TreeField:
 	var cols: Array[Color] = []
 	for i in path.count():
 		for side: float in [-1.0, 1.0]:
-			for row: Array in [[5.9, 7.6, 0.8], [7.8, 10.5, 0.55]]:
+			for row: Array in bk["bush_rows"]:
 				if rng.randf() > float(row[2]):
 					continue
 				var lat := rng.randf_range(row[0], row[1])
@@ -336,3 +360,25 @@ func _tufts() -> TreeField:
 				var t := rng.randf_range(0.85, 1.15)
 				cols.append(Color(t, t, t * 0.9))
 	return _field(_cross_card(1.7, 0.85, 0.05), xf, cols)
+
+
+## City blocks: boxes hugging the pavement on both sides (unit cube instances; mesh supplied at runtime).
+func _buildings() -> TreeField:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 404
+	var xf: Array[Transform3D] = []
+	var cols: Array[Color] = []
+	for side: float in [-1.0, 1.0]:
+		var i := 2
+		while i < path.count() - 2:
+			var w := rng.randf_range(12.0, 28.0)
+			var depth := rng.randf_range(12.0, 22.0)
+			var height := rng.randf_range(10.0, 26.0) if rng.randf() < 0.7 else rng.randf_range(30.0, 62.0)
+			var lat := 9.0 + depth * 0.5
+			var c := path.positions[i] + path.right(i) * side * lat
+			if _terrain(c.x, c.z).y >= lat - 1.0:   # not sitting on another part of the track
+				var basis := Basis(Vector3.UP, path.headings[i]).scaled(Vector3(depth, height, w))
+				xf.append(Transform3D(basis, Vector3(c.x, path.positions[i].y + height * 0.5 - 0.6, c.z)))
+				cols.append(Color(rng.randf(), rng.randf(), rng.randf()))
+			i += int((w + rng.randf_range(1.5, 7.0)) / TrackPath.DS)
+	return _field(null, xf, cols)

@@ -40,7 +40,9 @@ func _physics_process(dt: float) -> void:
 		# Drift: lean toward travel direction (35%) so the camera doesn't swing with the nose.
 		var drifting := target.state.drift_state != CarState.Drift.GRIP
 		want = heading_dir.lerp(vel.normalized(), 0.35 if drifting else 0.1).normalized()
-	_dir = _dir.slerp(want, 1.0 - exp(-direction_rate * dt)).normalized()
+	var blended := _dir.lerp(want, 1.0 - exp(-direction_rate * dt))
+	if blended.length() > 0.001:   # nlerp (see ArcadeCar); keep the old direction if exactly opposed
+		_dir = blended.normalized()
 
 	var desired := _desired_position()
 	# Wall / hill avoidance: pull in front of obstacles between car and camera.

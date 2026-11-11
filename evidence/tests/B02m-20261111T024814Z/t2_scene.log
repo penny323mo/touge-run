@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+7e0bc6de.dirty","built_utc":"2026-11-11T02:47:14Z","commit":"7e0bc6de22ede50cf606914cae273e73ec3a4cc2","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  boot_settles_on_ground
+      · pos (0.0, 0.002326, 40.0) on_ground true
+PASS  straight_line_acceleration
+      · after 5 s: 100.2 km/h, moved 76.5 m, airborne frames 0, x drift 0.000
+PASS  reset_returns_to_spawn
+PASS  wall_collision_no_tunnel_no_launch_not_stuck
+      · impact ≈52 km/h, min x -6.55, max y 0.01, hits 12, speed after 2.5 km/h
+      · reversed 9.7 m away from wall
+PASS  hill_up_and_down_stays_on_road
+      · z end 95.2, max y 3.86 (plateau 3.68), min y -0.02, airborne frames 0, speed 123 km/h
+PASS  drift_in_engine_physics
+      · states ["INITIATING", "DRIFTING", "RECOVERY", "GRIP"], max slip 27.9°, final GRIP, 107 km/h
+[TougeRun] interrupted: blur
+PASS  pause_and_interrupt_release_input
+
+T2 SUMMARY: 7 PASS / 7 RUN / 0 FAIL

@@ -11,6 +11,11 @@ var touch_layout: bool = false: set = _set_touch_layout
 var pause_panel: ColorRect
 var rotate_panel: ColorRect
 var resume_button: Button
+var menu_button: Button
+var restart_button: Button
+var best_ms: int = 0
+var new_record: bool = false
+var title_text: String = ""
 var debug_label: Label
 
 var _font: Font
@@ -49,7 +54,17 @@ func _ready() -> void:
 	resume_button.text = "RESUME"
 	resume_button.add_theme_font_size_override("font_size", 40)
 	pause_panel.add_child(resume_button)
-	_place(resume_button, Control.PRESET_CENTER, Rect2(-160, 20, 320, 110))
+	_place(resume_button, Control.PRESET_CENTER, Rect2(-160, -20, 320, 96))
+	restart_button = Button.new()
+	restart_button.text = "RESTART"
+	restart_button.add_theme_font_size_override("font_size", 30)
+	pause_panel.add_child(restart_button)
+	_place(restart_button, Control.PRESET_CENTER, Rect2(-330, 96, 320, 80))
+	menu_button = Button.new()
+	menu_button.text = "MENU"
+	menu_button.add_theme_font_size_override("font_size", 30)
+	pause_panel.add_child(menu_button)
+	_place(menu_button, Control.PRESET_CENTER, Rect2(10, 96, 320, 80))
 	var credits := Label.new()
 	credits.text = CREDITS
 	credits.add_theme_font_size_override("font_size", 15)
@@ -106,7 +121,7 @@ func _draw() -> void:
 	var vp := size
 	if touch_layout:
 		_draw_timer(Vector2(safe_left + 22, 14), 0.8)
-		_draw_minimap(Rect2(safe_left + 22, 96, 150, 150))
+		_draw_minimap(Rect2(safe_left + 22, 124, 140, 140))
 		_draw_tacho(Vector2(vp.x - safe_right - 392, 84), 70.0)
 	else:
 		_draw_timer(Vector2(26, 18), 1.0)
@@ -127,8 +142,10 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 	var bar := Rect2(pos + Vector2(0, 96 * k), Vector2(w, 9 * k))
 	draw_rect(bar, Color(0, 0, 0, 0.55))
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(_progress, 0.0, 1.0), bar.size.y)), Color(1.0, 0.75, 0.1))
+	var best_col := Color(0.4, 1.0, 0.5) if new_record else Color(1, 1, 1, 0.9)
+	_text(("NEW RECORD  " if new_record else "BEST  ") + SaveService.format_ms(best_ms), pos + Vector2(0, 128 * k), int(20 * k), best_col)
 	if not touch_layout:
-		_text("%.2f / %.2f km" % [_progress * _track_len / 1000.0, _track_len / 1000.0], pos + Vector2(0, 130), 18, Color(1, 1, 1, 0.9))
+		_text("%.2f / %.2f km   %s" % [_progress * _track_len / 1000.0, _track_len / 1000.0, title_text], pos + Vector2(0, 154), 16, Color(1, 1, 1, 0.8))
 
 
 func _draw_minimap(r: Rect2) -> void:

@@ -52,8 +52,39 @@ func test_grade_is_smooth_and_drivable() -> void:
 	check(max_dgrade <= 0.004, "no sharp crests/dips")
 
 
-func test_bake_matches_centreline() -> void:
-	var info: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://game/assets/models/trk01_bake.json"))
-	check(info is Dictionary, "bake info present")
-	if info is Dictionary:
-		check(info.get("segments_hash", "") == str(Trk01.SEGMENTS).sha256_text(), "baked terrain is from the current centreline (re-run tools/bake_trk01.gd)")
+func test_bake_matches_centreline_for_every_track() -> void:
+	for def: Dictionary in TrackCatalog.all():
+		var key := TrackCatalog.file_key(def)
+		var info: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://game/assets/models/%s_bake.json" % key))
+		check(info is Dictionary, "%s bake info present" % key)
+		if info is Dictionary:
+			check(info.get("segments_hash", "") == str(def["segments"]).sha256_text(), "%s baked terrain matches centreline (re-run tools/bake_tracks.gd)" % key)
+		check(ResourceLoader.exists("res://game/assets/models/%s_terrain.res" % key), "%s terrain baked" % key)
+
+
+func test_every_track_is_valid() -> void:
+	for def: Dictionary in TrackCatalog.all():
+		var p := TrackCatalog.build_path(def)
+		var min_sep := INF
+		for i in range(0, p.count(), 2):
+			for j in range(i + 40, p.count(), 2):
+				min_sep = minf(min_sep, Vector2(p.positions[i].x - p.positions[j].x, p.positions[i].z - p.positions[j].z).length())
+		var corners := 0
+		for seg: Array in def["segments"]:
+			if seg[0] != "S":
+				corners += 1
+		note("%s %s: %.0f m, %d corners, min separation %.1f m" % [def["id"], def["name"], p.length, corners, min_sep])
+		check(p.length >= 1500.0 and p.length <= 2300.0, "%s length 1.5–2.3 km" % def["id"])
+		check(min_sep >= 24.0, "%s does not cross itself" % def["id"])
+		check(corners >= 8, "%s has ≥8 corners" % def["id"])
+		check(TrackTheme.get_theme(def["theme"]).has("bake"), "%s theme defined" % def["id"])
+
+
+func test_car_catalog_specs_are_sane() -> void:
+	for def: Dictionary in CarCatalog.all():
+		for grip: float in [1.0, 0.72]:
+			var s := CarCatalog.make_spec(def, grip)
+			check(s.max_speed > 30.0 and s.max_speed < 60.0, "%s top speed sane" % def["id"])
+			check(s.drift_grip < s.normal_grip, "%s drift grip below normal grip" % def["id"])
+			check(s.max_lateral_accel > 5.0, "%s can corner (grip %.2f)" % [def["id"], grip])
+	check(CarCatalog.make_spec(CarCatalog.get_def("gt"), 0.72).brake_force < CarCatalog.make_spec(CarCatalog.get_def("gt")).brake_force, "snow reduces braking")

@@ -2,7 +2,6 @@ extends Node3D
 ## M0 boot scene: proving ground + one car + chase camera + HUD + touch controls.
 ## Wires InputAdapter -> ArcadeCar (SPEC-M0-001). No race logic yet (M2).
 
-const CAR_SPEC_PATH := "res://game/resources/cars/proto_a.tres"
 
 var input_adapter: InputAdapter
 var car: ArcadeCar
@@ -13,6 +12,11 @@ var perf: PerformanceMonitor
 var web: WebBridge
 var build: Dictionary
 var track_path: TrackPath
+var track_def: Dictionary = {}
+var car_def: Dictionary = {}
+var theme: Dictionary = {}
+var best_ms: int = 0
+var new_record: bool = false
 var _publish_timer: float = 0.0
 var sun: DirectionalLight3D
 var shadows_on: bool = true
@@ -21,6 +25,7 @@ const SKY_YAW_DEG := 0.0
 var _run_time: float = 0.0
 var _run_started: bool = false
 var _run_finished: bool = false
+var _run_from_start: bool = false
 var _progress: float = 0.0
 var _progress_index: int = -1
 
@@ -33,18 +38,31 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	build = BuildInfo.load_info()
 	print("[TougeRun] boot ", JSON.stringify(build))
+	web = WebBridge.new()
+	add_child(web)
+	# Selection: menu (GameConfig), overridable by URL (?track=TRK-03&car=drift) for dev / deep links.
+	var q_track := web.query_param("track")
+	var q_car := web.query_param("car")
+	if q_track != "":
+		GameConfig.track_id = q_track
+	if q_car != "":
+		GameConfig.car_id = q_car
+	track_def = TrackCatalog.get_def(GameConfig.track_id)
+	car_def = CarCatalog.get_def(GameConfig.car_id)
+	theme = TrackTheme.get_theme(track_def["theme"] if world_kind != "proving" else "mountain")
 	_build_environment()
 	var spawn := Transform3D(Basis.IDENTITY, TestGroundBuilder.SPAWN)
 	if world_kind == "proving":
 		TestGroundBuilder.build(self)
 	else:
-		track_path = Trk01.build()
-		TrackBuilder.build(self, track_path, Trk01.ROAD_WIDTH)
+		track_path = TrackCatalog.build_path(track_def)
+		TrackBuilder.build(self, track_path, track_def, theme)
 		spawn = TrackBuilder.spawn_transform(track_path)
 
 	car = ArcadeCar.new()
 	car.name = "Car"
-	car.spec = load(CAR_SPEC_PATH) as CarSpec
+	car.spec = CarCatalog.make_spec(car_def, float(theme["grip"]))
+	car.look = CarCatalog.look(car_def)
 	car.transform = spawn
 	car.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(car)
@@ -67,9 +85,8 @@ func _ready() -> void:
 
 	perf = PerformanceMonitor.new()
 	add_child(perf)
-	web = WebBridge.new()
-	add_child(web)
 	web.interrupted.connect(_on_interrupted)
+	_add_car_lights()
 	var orbit := web.query_param("orbit")
 	if orbit.is_valid_float():
 		camera.orbit_deg = orbit.to_float()
@@ -95,6 +112,13 @@ func _ready() -> void:
 	touch_controls.touch = input_adapter.touch
 	ui.add_child(touch_controls)
 	hud.resume_button.pressed.connect(func() -> void: set_paused(false))
+	hud.menu_button.pressed.connect(go_to_menu)
+	hud.restart_button.pressed.connect(func() -> void:
+		car.reset_to_spawn()
+		set_paused(false))
+	hud.title_text = "%s  /  %s" % [track_def.get("name", ""), car_def.get("name", "")]
+	if not track_def.is_empty():
+		best_ms = SaveService.best_ms(track_def["id"], car_def["id"])
 	hud.set_track(track_path)
 	hud.touch_layout = touch_controls.visible
 	touch_controls.touch_detected.connect(func() -> void: hud.touch_layout = true)
@@ -102,47 +126,80 @@ func _ready() -> void:
 		_run_time = 0.0
 		_run_started = false
 		_run_finished = false
+		new_record = false
 		_progress_index = -1)
 	_on_layout_changed()
 
 
 func _build_environment() -> void:
-	# Real photographed sky (CC0 Poly Haven HDRI, tonemapped) drives ambient light and paint reflections.
+	# Photographed sky (CC0 Poly Haven, tonemapped) drives ambient light and paint reflections.
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var mat := PanoramaSkyMaterial.new()
-	mat.panorama = TrackBuilder.ph("sky_4k.jpg")
-	mat.energy_multiplier = 1.0
+	mat.panorama = TrackBuilder.ph(theme["sky"])
+	mat.energy_multiplier = float(theme["sky_energy"])
 	sky.sky_material = mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_256
 	sky.process_mode = Sky.PROCESS_MODE_QUALITY
 	env.sky = sky
-	env.sky_rotation = Vector3(0, deg_to_rad(SKY_YAW_DEG), 0)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 1.0
+	var amb: Color = theme["ambient_color"]
+	if amb.a > 0.0 or amb.r + amb.g + amb.b > 0.0:
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(amb.r, amb.g, amb.b)
+	else:
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = float(theme["ambient_energy"])
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.0
+	env.tonemap_exposure = float(theme["exposure"])
 	env.tonemap_white = 6.0
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.74, 0.83, 0.93)
-	env.fog_density = 0.0014
+	env.fog_light_color = theme["fog_color"]
+	env.fog_density = float(theme["fog_density"])
 	env.fog_sky_affect = 0.0
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	sun = DirectionalLight3D.new()
-	sun.rotation_degrees = TrackBuilder.SUN_EULER_DEG
-	sun.light_energy = 1.3
-	sun.light_color = Color(1.0, 0.95, 0.86)
-	sun.shadow_enabled = true
+	sun.rotation_degrees = theme["sun_euler"]
+	sun.light_energy = float(theme["sun_energy"])
+	sun.light_color = theme["sun_color"]
+	shadows_on = bool(theme["shadows"])
+	_quality_locked = not shadows_on          # nothing to auto-disable on shadowless themes
+	sun.shadow_enabled = shadows_on
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = 95.0
 	sun.shadow_bias = 0.06
 	sun.shadow_normal_bias = 1.5
 	sun.shadow_blur = 1.2
 	add_child(sun)
+
+
+## Night themes: headlights on the car plus a soft street-light fill that travels with it.
+func _add_car_lights() -> void:
+	if theme.get("headlight", false):
+		var beam := SpotLight3D.new()
+		beam.name = "Headlight"
+		beam.position = Vector3(0, 0.7, -1.7)
+		beam.rotation_degrees = Vector3(-5.0, 0, 0)
+		beam.spot_range = 55.0
+		beam.spot_angle = 34.0
+		beam.spot_attenuation = 0.7
+		beam.light_energy = 7.0
+		beam.light_color = Color(1.0, 0.96, 0.86)
+		beam.shadow_enabled = false
+		car.visual_root.add_child(beam)
+	if theme.get("fill_light", false):
+		var fill := OmniLight3D.new()
+		fill.name = "StreetFill"
+		fill.position = Vector3(0, 7.0, 1.0)
+		fill.omni_range = 22.0
+		fill.omni_attenuation = 1.2
+		fill.light_energy = 2.2
+		fill.light_color = Color(1.0, 0.82, 0.58)
+		fill.shadow_enabled = false
+		car.add_child(fill)
 
 
 ## Real-time shadows are the first thing to go when the device cannot hold frame rate; the baked
@@ -177,6 +234,8 @@ func _process(delta: float) -> void:
 	var stats := perf.stats()
 	_update_run(delta)
 	_auto_quality(stats)
+	hud.best_ms = best_ms
+	hud.new_record = new_record and _run_finished
 	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string(), _run_time, _run_finished,
 		_progress, BuildInfo.short_label(build))
 	_publish_timer += delta
@@ -189,6 +248,7 @@ func _process(delta: float) -> void:
 			"input": input_adapter.current.to_dict(),
 			"touch": {"fingers": input_adapter.touch.finger_count(), "desc": input_adapter.touch.debug_string()},
 			"paused": get_tree().paused,
+			"track": track_def.get("id", ""), "car": car_def.get("id", ""), "best_ms": best_ms,
 			"quality": {"shadows": shadows_on, "render_scale": get_viewport().scaling_3d_scale},
 			"run": {"time_s": snappedf(_run_time, 0.001), "finished": _run_finished, "progress": snappedf(_progress, 0.0001)},
 		})
@@ -204,10 +264,20 @@ func _update_run(delta: float) -> void:
 	_progress = s / track_path.length
 	if not _run_started and car.state.speed() > 0.5:
 		_run_started = true
+		_run_from_start = s < 40.0
 	if _run_started and not _run_finished:
 		_run_time += delta
 		if s >= track_path.length - 40.0:
 			_run_finished = true
+			# Only full runs from the start line count (not ?s= dev starts).
+			if _run_from_start:
+				new_record = SaveService.submit(track_def["id"], car_def["id"], int(_run_time * 1000.0))
+				best_ms = SaveService.best_ms(track_def["id"], car_def["id"])
+
+
+func go_to_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://game/scenes/menus/menu.tscn")
 
 
 func toggle_pause() -> void:

@@ -1,0 +1,40 @@
+{
+  "failed": 0,
+  "results": [
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=85.5 s, avg 77 km/h, top 136 km/h, max lateral dev 0.94 m, wall hits 0, airborne frames 0, max below road 0.12 m, grip 1.00",
+        "rail test: wall hits 38, worst lateral 3.27 m (rail at 4.35)",
+        "wedge test: after 5 s progress 48 m, speed 56 km/h"
+      ],
+      "pass": true,
+      "test": "TRK-01_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=70.7 s, avg 81 km/h, top 131 km/h, max lateral dev 0.86 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 1.00"
+      ],
+      "pass": true,
+      "test": "TRK-02_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=80.9 s, avg 78 km/h, top 119 km/h, max lateral dev 0.50 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 0.72"
+      ],
+      "pass": true,
+      "test": "TRK-03_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=81.1 s, avg 85 km/h, top 140 km/h, max lateral dev 0.97 m, wall hits 0, airborne frames 0, max below road 0.00 m, grip 1.00"
+      ],
+      "pass": true,
+      "test": "TRK-04_end_to_end"
+    }
+  ],
+  "total": 4
+}

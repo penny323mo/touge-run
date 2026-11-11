@@ -38,12 +38,64 @@
       "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
     },
     {
+      "asset": "forest_floor",
+      "page": "https://polyhaven.com/a/forest_floor",
+      "file": "game/assets/textures/ph/forest_floor_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_floor/forest_floor_diff_1k.jpg",
+      "sha256": "f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b"
+    },
+    {
+      "asset": "snow_02",
+      "page": "https://polyhaven.com/a/snow_02",
+      "file": "game/assets/textures/ph/snow_02_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
+      "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a"
+    },
+    {
+      "asset": "asphalt_snow",
+      "page": "https://polyhaven.com/a/asphalt_snow",
+      "file": "game/assets/textures/ph/asphalt_snow_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_snow/asphalt_snow_diff_1k.jpg",
+      "sha256": "07ca86302150f68f3cf72735fb3d0eb5657d180cc53cfaf48aae9c36305def84"
+    },
+    {
+      "asset": "concrete_pavement",
+      "page": "https://polyhaven.com/a/concrete_pavement",
+      "file": "game/assets/textures/ph/concrete_pavement_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement/concrete_pavement_diff_1k.jpg",
+      "sha256": "70d3ff969a7421c7ae057b5d16386d11f5e59c6740db643352e1039413f419c4"
+    },
+    {
       "asset": "kloofendal_48d_partly_cloudy_puresky",
       "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
-      "file": "game/assets/textures/ph/sky_4k.jpg",
+      "file": "game/assets/textures/ph/sky_day.jpg",
       "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy_puresky.jpg",
       "derived": "downscaled to 4096x2048 JPEG q82 with sips",
       "sha256": "0b8f824884beb27affa16f40cfda3f59b605ad1430f0136430948909b16d6b43"
+    },
+    {
+      "asset": "kloofendal_misty_morning_puresky",
+      "page": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
+      "file": "game/assets/textures/ph/sky_mist.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_misty_morning_puresky.jpg",
+      "derived": "downscaled to 4096x2048 JPEG q82 with sips",
+      "sha256": "17724d9095edd3cf3fc1e0ecdf046ab48ed10b73dfe7fd2bd6e2095e154e18f3"
+    },
+    {
+      "asset": "kloofendal_overcast_puresky",
+      "page": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+      "file": "game/assets/textures/ph/sky_overcast.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_overcast_puresky.jpg",
+      "derived": "downscaled to 4096x2048 JPEG q82 with sips",
+      "sha256": "88f5678be07582d8094bc2a59e19a15372e05a50b95c2084e701f80de8b2376f"
+    },
+    {
+      "asset": "kloppenheim_02_puresky",
+      "page": "https://polyhaven.com/a/kloppenheim_02_puresky",
+      "file": "game/assets/textures/ph/sky_night.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloppenheim_02_puresky.jpg",
+      "derived": "downscaled to 4096x2048 JPEG q82 with sips",
+      "sha256": "fb4d8a8fa45032530717de96412aa0abdd19415ee2e64b02aabdab6a948def15"
     }
   ],
   "bake_sources": [

@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Touge Run"
 config/version="0.1.0-m0"
-run/main_scene="res://game/scenes/boot/main.tscn"
+run/main_scene="res://game/scenes/menus/menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]

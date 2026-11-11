@@ -6,12 +6,7 @@ extends RefCounted
 const RAIL_OFFSET := 4.35        ## m from centreline
 const SHOULDER_OUT := 4.7
 const COLLISION_HALF_WIDTH := 5.2
-const TERRAIN_PATH := "res://game/assets/models/trk01_terrain.res"
-const TREES_PATH := "res://game/assets/models/trk01_trees.res"
-const BUSHES_PATH := "res://game/assets/models/trk01_bushes.res"
-const TUFTS_PATH := "res://game/assets/models/trk01_tufts.res"
 const TEX_DIR := "res://game/assets/textures/"
-const SUN_EULER_DEG := Vector3(-50, -35, 0)
 
 static var _tex_cache: Dictionary = {}
 
@@ -35,20 +30,20 @@ static func tex(name: String) -> ImageTexture:
 	return t
 
 
-static func build(root: Node3D, path: TrackPath, road_width: float) -> void:
+static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Dictionary) -> void:
 	var track := Node3D.new()
 	track.name = "Track"
 	root.add_child(track)
-	var hw := road_width * 0.5
-	_road(track, path, hw)
-	_shoulders(track, path, hw)
-	_rails(track, path)
+	var hw := TrackCatalog.ROAD_WIDTH * 0.5
+	_road(track, path, hw, theme)
+	_shoulders(track, path, hw, theme)
+	_rails(track, path, theme)
 	_collision(track, path)
-	_lamps(track, path)
+	_lamps(track, path, theme)
 	_chevrons(track, path)
 	_gantry(track, path, 30.0, Color(0.9, 0.15, 0.1))
 	_gantry(track, path, path.length - 40.0, Color(0.95, 0.95, 0.95))
-	_baked(track)
+	_baked(track, TrackCatalog.file_key(def), theme)
 
 
 static func spawn_transform(path: TrackPath, s: float = 22.0) -> Transform3D:
@@ -75,14 +70,19 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 	return st.commit()
 
 
-static func _road(track: Node3D, path: TrackPath, hw: float) -> void:
+static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary) -> void:
 	var mi := MeshInstance3D.new()
 	mi.name = "Road"
 	mi.mesh = _ribbon(path, -hw, hw, 0.0, 0.0, true)
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://game/assets/shaders/road.gdshader")
 	mat.set_shader_parameter("half_width", hw)
-	mat.set_shader_parameter("albedo_tex", ph("asphalt_02_diffuse_1k.jpg"))
+	mat.set_shader_parameter("albedo_tex", ph(theme["road_albedo"]))
+	var rt: Color = theme["road_tint"]
+	var cc: Color = theme["centre_color"]
+	mat.set_shader_parameter("albedo_tint", Vector3(rt.r, rt.g, rt.b))
+	mat.set_shader_parameter("centre_color", Vector3(cc.r, cc.g, cc.b))
+	mat.set_shader_parameter("centre_dash", theme["centre_dash"])
 	mat.set_shader_parameter("normal_tex", ph("asphalt_02_nor_gl_1k.jpg"))
 	mat.set_shader_parameter("rough_tex", ph("asphalt_02_rough_1k.jpg"))
 	mat.set_shader_parameter("dapple", tex("dapple"))
@@ -91,10 +91,11 @@ static func _road(track: Node3D, path: TrackPath, hw: float) -> void:
 	track.add_child(mi)
 
 
-static func _shoulders(track: Node3D, path: TrackPath, hw: float) -> void:
+static func _shoulders(track: Node3D, path: TrackPath, hw: float, theme: Dictionary) -> void:
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(1.15, 1.1, 1.0)   # lighter, worn concrete gutter
-	mat.albedo_texture = ph("asphalt_02_diffuse_1k.jpg")
+	var srt: Color = theme["road_tint"]
+	mat.albedo_color = Color(1.15 * srt.r, 1.1 * srt.g, 1.0 * srt.b)   # lighter, worn concrete gutter
+	mat.albedo_texture = ph(theme["road_albedo"])
 	mat.uv1_scale = Vector3(1.0, 0.2, 1.0)
 	mat.roughness = 1.0
 	for side: float in [-1.0, 1.0]:
@@ -107,12 +108,17 @@ static func _shoulders(track: Node3D, path: TrackPath, hw: float) -> void:
 		track.add_child(mi)
 
 
-static func _rails(track: Node3D, path: TrackPath) -> void:
+static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	var steel := StandardMaterial3D.new()
 	steel.albedo_color = Color(0.8, 0.81, 0.82)
 	steel.metallic = 0.25
 	steel.roughness = 0.5
 	steel.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var concrete: bool = theme["rail"] == "concrete"
+	if concrete:
+		steel.albedo_color = Color(0.5, 0.5, 0.52)
+		steel.metallic = 0.0
+		steel.roughness = 0.9
 	var post_xf: Array[Transform3D] = []
 	var refl_xf: Array[Transform3D] = []
 	for side: float in [-1.0, 1.0]:
@@ -122,9 +128,9 @@ static func _rails(track: Node3D, path: TrackPath) -> void:
 			var base := path.positions[i] + path.right(i) * RAIL_OFFSET * side
 			var n := -path.right(i) * side
 			st.set_normal(n)
-			st.add_vertex(base + Vector3.UP * 0.42)
+			st.add_vertex(base + Vector3.UP * (0.0 if concrete else 0.42))
 			st.set_normal(n)
-			st.add_vertex(base + Vector3.UP * 0.74)
+			st.add_vertex(base + Vector3.UP * (0.85 if concrete else 0.74))
 			if i % 2 == 0:
 				var basis := Basis(Vector3.UP, path.headings[i])
 				post_xf.append(Transform3D(basis, base + path.right(i) * 0.08 * side + Vector3.UP * 0.37))
@@ -135,6 +141,8 @@ static func _rails(track: Node3D, path: TrackPath) -> void:
 		mi.mesh = st.commit()
 		mi.material_override = steel
 		track.add_child(mi)
+	if concrete:
+		post_xf.clear()
 	var post := BoxMesh.new()
 	post.size = Vector3(0.1, 0.74, 0.1)
 	var post_mat := StandardMaterial3D.new()
@@ -201,20 +209,23 @@ static func _collision(track: Node3D, path: TrackPath) -> void:
 
 
 # ---------- furniture ----------
-static func _lamps(track: Node3D, path: TrackPath) -> void:
+static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
+	var lit: bool = theme["lamps_lit"]
 	var poles: Array[Transform3D] = []
 	var heads: Array[Transform3D] = []
+	var pools: Array[Transform3D] = []
 	var k := 0
-	var i := 20
-	while i < path.count() - 10:
+	var i := 10
+	while i < path.count() - 5:
 		var side := -1.0 if k % 2 == 0 else 1.0
 		var r := path.right(i)
 		var base := path.positions[i] + r * 5.0 * side
 		var basis := Basis(Vector3.UP, path.headings[i])
 		poles.append(Transform3D(basis, base + Vector3.UP * 3.2))
 		heads.append(Transform3D(basis, base - r * side * 1.6 + Vector3.UP * 6.4))
+		pools.append(Transform3D(basis.rotated(basis.x, -PI * 0.5), path.positions[i] + r * side * 1.0 + Vector3.UP * 0.06))
 		k += 1
-		i += 60
+		i += int(theme["lamp_step"])
 	var pole := BoxMesh.new()
 	pole.size = Vector3(0.16, 6.6, 0.16)
 	var pole_mat := StandardMaterial3D.new()
@@ -224,6 +235,17 @@ static func _lamps(track: Node3D, path: TrackPath) -> void:
 	head.size = Vector3(3.4, 0.14, 0.34)
 	var head_mat := StandardMaterial3D.new()
 	head_mat.albedo_color = Color(0.3, 0.31, 0.33)
+	if lit:
+		head_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		head_mat.albedo_color = Color(1.0, 0.82, 0.55)
+		var quad := QuadMesh.new()
+		quad.size = Vector2(22.0, 22.0)
+		var glow := ShaderMaterial.new()
+		glow.shader = load("res://game/assets/shaders/glow.gdshader")
+		glow.set_shader_parameter("strength", 0.42)
+		var pm := _multimesh("LampPools", quad, pools, glow)
+		pm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		track.add_child(pm)
 	track.add_child(_multimesh("LampHeads", head, heads, head_mat))
 
 
@@ -281,42 +303,57 @@ static func _box(size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
 
 
 # ---------- baked scenery ----------
-static func _baked(track: Node3D) -> void:
-	if ResourceLoader.exists(TERRAIN_PATH):
+static func _baked(track: Node3D, key: String, theme: Dictionary) -> void:
+	var dir := "res://game/assets/models/" + key + "_"
+	if ResourceLoader.exists(dir + "terrain.res"):
 		var mi := MeshInstance3D.new()
 		mi.name = "Terrain"
-		mi.mesh = load(TERRAIN_PATH)
+		mi.mesh = load(dir + "terrain.res")
 		var tm := ShaderMaterial.new()
 		tm.shader = load("res://game/assets/shaders/terrain.gdshader")
-		tm.set_shader_parameter("grass_tex", ph("leafy_grass_diffuse_1k.jpg"))
-		tm.set_shader_parameter("ground_tex", ph("forrest_ground_01_diffuse_1k.jpg"))
+		tm.set_shader_parameter("grass_tex", ph(theme["grass_tex"]))
+		tm.set_shader_parameter("ground_tex", ph(theme["ground_tex"]))
+		var gt: Color = theme["green_tint"]
+		tm.set_shader_parameter("green_tint", Vector3(gt.r, gt.g, gt.b))
 		tm.set_shader_parameter("dapple", tex("dapple"))
 		mi.material_override = tm
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(mi)
 		track.set_meta("terrain_material", tm)
 	else:
-		push_warning("TRK-01 terrain not baked: run tools/bake_trk01.gd")
-	var big := _cutout(ph("imp_jacaranda_tree.png"), 0.74, 0.38)
-	var small := _cutout(ph("imp_island_tree_02.png"), 0.74, 0.38)
-	var tuft := _cutout(tex("tuft"), 0.34, 0.42)
-	for def: Array in [[TREES_PATH, "Trees", big, true], ["res://game/assets/models/trk01_trees_b.res", "TreesB", small, true],
-			[BUSHES_PATH, "Bushes", small, false], [TUFTS_PATH, "Tufts", tuft, false]]:
-		if ResourceLoader.exists(def[0]):
+		push_warning("terrain not baked for %s: run tools/bake_tracks.gd" % key)
+	var big := _cutout(ph("imp_jacaranda_tree.png"), 0.74, 0.38, theme)
+	var small := _cutout(ph("imp_island_tree_02.png"), 0.74, 0.38, theme)
+	var tuft := _cutout(tex("tuft"), 0.34, 0.42, theme)
+	for def: Array in [["trees", "Trees", big, true], ["trees_b", "TreesB", small, true], ["bushes", "Bushes", small, false], ["tufts", "Tufts", tuft, false]]:
+		if ResourceLoader.exists(dir + def[0] + ".res"):
 			var mmi := MultiMeshInstance3D.new()
 			mmi.name = def[1]
-			mmi.multimesh = (load(def[0]) as TreeField).to_multimesh()
+			mmi.multimesh = (load(dir + def[0] + ".res") as TreeField).to_multimesh()
 			mmi.material_override = def[2]
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if def[3] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			track.add_child(mmi)
+	if ResourceLoader.exists(dir + "buildings.res"):
+		var box := BoxMesh.new()
+		box.size = Vector3.ONE
+		var fm := ShaderMaterial.new()
+		fm.shader = load("res://game/assets/shaders/facade.gdshader")
+		var bm := MultiMeshInstance3D.new()
+		bm.name = "Buildings"
+		bm.multimesh = (load(dir + "buildings.res") as TreeField).to_multimesh(box)
+		bm.material_override = fm
+		track.add_child(bm)
 
 
 ## Alpha-scissor foliage card material (no blending => no sorting, depth-tested, mobile friendly).
-static func _cutout(t: Texture2D, wrap_min: float, wrap_gain: float) -> ShaderMaterial:
+static func _cutout(t: Texture2D, wrap_min: float, wrap_gain: float, theme: Dictionary) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://game/assets/shaders/foliage.gdshader")
 	m.set_shader_parameter("tex", t)
 	m.set_shader_parameter("wrap_min", wrap_min)
 	m.set_shader_parameter("wrap_gain", wrap_gain)
-	m.set_shader_parameter("sun_dir", Basis.from_euler(SUN_EULER_DEG * PI / 180.0).z)
+	var tone: Color = theme["foliage_tone"]
+	m.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b))
+	m.set_shader_parameter("frost", theme["frost"])
+	m.set_shader_parameter("sun_dir", Basis.from_euler((theme["sun_euler"] as Vector3) * PI / 180.0).z)
 	return m

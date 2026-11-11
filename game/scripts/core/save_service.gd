@@ -1,0 +1,45 @@
+class_name SaveService
+extends RefCounted
+## Local best times (user://, IndexedDB on web). Keyed by track + car. Milliseconds.
+
+const PATH := "user://touge_save.json"
+static var _data: Dictionary = {}
+static var _loaded: bool = false
+
+
+static func _load() -> void:
+	if _loaded:
+		return
+	_loaded = true
+	if FileAccess.file_exists(PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+		if parsed is Dictionary:
+			_data = parsed
+
+
+static func best_ms(track_id: String, car_id: String) -> int:
+	_load()
+	return int((_data.get("best", {}) as Dictionary).get(track_id + "|" + car_id, 0))
+
+
+## Stores the time if it beats the previous best. Returns true when it is a new record.
+static func submit(track_id: String, car_id: String, ms: int) -> bool:
+	_load()
+	if ms <= 0:
+		return false
+	var prev := best_ms(track_id, car_id)
+	if prev > 0 and ms >= prev:
+		return false
+	if not _data.has("best"):
+		_data["best"] = {}
+	(_data["best"] as Dictionary)[track_id + "|" + car_id] = ms
+	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(_data))
+	return true
+
+
+static func format_ms(ms: int) -> String:
+	if ms <= 0:
+		return "--'--\"---"
+	return "%d'%02d\"%03d" % [ms / 60000, (ms / 1000) % 60, ms % 1000]

@@ -11,11 +11,11 @@ func instance_count() -> int:
 	return transforms.size() / 12
 
 
-func to_multimesh() -> MultiMesh:
+func to_multimesh(mesh_override: Mesh = null) -> MultiMesh:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
-	mm.mesh = mesh
+	mm.mesh = mesh_override if mesh_override != null else mesh
 	var n := instance_count()
 	mm.instance_count = n
 	for i in n:

@@ -32,23 +32,29 @@ const CABIN: Array = [
 ]
 
 
-static func build(car: CharacterBody3D, spec: CarSpec) -> void:
+static func build(car: CharacterBody3D, spec: CarSpec, look: Dictionary = {}) -> void:
 	_collision(car, spec)
+	build_visual(car, spec, look)
+
+
+## Visual only (no collision): used by the car itself and by the menu showroom.
+## look = {"body": "concept" | "retro", "paint": Color}
+static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -> void:
 	var visual := Node3D.new()
 	visual.name = "Visual"
-	car.add_child(visual)
-
-	if ResourceLoader.exists(MODEL_PATH):
-		_build_model(car, visual, spec)
+	holder.add_child(visual)
+	var paint: Color = look.get("paint", PAINT_COLOR)
+	if look.get("body", "concept") == "concept" and ResourceLoader.exists(MODEL_PATH):
+		_build_model(holder, visual, spec, paint)
 	else:
-		_build_procedural(car, visual, spec)
+		_build_procedural(holder, visual, spec, paint)
 	_contact_shadow(visual, spec)
 
 
 ## Licensed model: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0
 ## (Khronos glTF Sample Assets). Modified here: rescaled, logos/plate texture removed, interior hidden,
 ## materials re-authored for this renderer. See licenses/LICENSE_LEDGER.md.
-static func _build_model(car: CharacterBody3D, visual: Node3D, spec: CarSpec) -> void:
+static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color: Color) -> void:
 	var body := Node3D.new()
 	body.name = "Body"
 	visual.add_child(body)
@@ -78,7 +84,7 @@ static func _build_model(car: CharacterBody3D, visual: Node3D, spec: CarSpec) ->
 		var nm := String(n.name)
 		if nm.begins_with("Interior") or nm == "Engine" or nm.begins_with("BodyWindshieldWipers") or nm.begins_with("BodyHoodInterior"):
 			(n as MeshInstance3D).visible = false
-	_restyle_materials(car, model)
+	_restyle_materials(car, model, paint_color)
 
 	# Wheels: pivot (steer) -> Spin (roll) -> model wheel; brake calipers stay on the pivot.
 	var wheels := Node3D.new()
@@ -99,7 +105,7 @@ static func _build_model(car: CharacterBody3D, visual: Node3D, spec: CarSpec) ->
 		src.reparent(spin, true)
 
 
-static func _restyle_materials(car: CharacterBody3D, model: Node3D) -> void:
+static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -> void:
 	var seen: Dictionary = {}
 	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
@@ -110,7 +116,9 @@ static func _restyle_materials(car: CharacterBody3D, model: Node3D) -> void:
 			seen[m] = true
 			var nm := m.resource_name
 			if nm.begins_with("Paint 1"):
-				m.albedo_color = PAINT_COLOR
+				m.albedo_color = paint_color
+				m.normal_enabled = false     # source flake normal map tiles wrongly here -> blotchy paint
+				m.ao_enabled = false
 				m.metallic = 0.62
 				m.roughness = 0.3
 				m.clearcoat_enabled = true
@@ -153,8 +161,8 @@ static func _restyle_materials(car: CharacterBody3D, model: Node3D) -> void:
 				m.roughness = 0.18
 
 
-static func _build_procedural(car: CharacterBody3D, visual: Node3D, spec: CarSpec) -> void:
-	var paint := _mat(Color(0.42, 0.015, 0.025), 0.24, 0.55)
+static func _build_procedural(car: Node3D, visual: Node3D, spec: CarSpec, paint_color: Color) -> void:
+	var paint := _mat(paint_color, 0.24, 0.55)
 	paint.clearcoat_enabled = true
 	paint.clearcoat = 0.9
 	paint.clearcoat_roughness = 0.08

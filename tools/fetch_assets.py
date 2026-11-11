@@ -15,9 +15,18 @@ TEXTURES = {  # asset: (resolution, maps)
     "asphalt_02": ("1k", ["Diffuse", "nor_gl", "Rough"]),
     "forrest_ground_01": ("1k", ["Diffuse"]),
     "leafy_grass": ("1k", ["Diffuse"]),
+    "forest_floor": ("1k", ["Diffuse"]),          # forest theme
+    "snow_02": ("1k", ["Diffuse"]),               # snow theme
+    "asphalt_snow": ("1k", ["Diffuse"]),          # snow theme road
+    "concrete_pavement": ("1k", ["Diffuse"]),     # city theme
 }
 MODELS = ["jacaranda_tree", "island_tree_02"]   # impostor sources only; never shipped
-HDRI = "kloofendal_48d_partly_cloudy_puresky"
+HDRIS = {  # shipped name: Poly Haven asset
+    "sky_day": "kloofendal_48d_partly_cloudy_puresky",
+    "sky_mist": "kloofendal_misty_morning_puresky",
+    "sky_overcast": "kloofendal_overcast_puresky",
+    "sky_night": "kloppenheim_02_puresky",
+}
 
 
 def get_json(url):
@@ -53,14 +62,15 @@ def main():
             shutil.copy2(src, os.path.join(TEX_OUT, name))
             manifest["shipped"].append({"asset": asset, "page": f"https://polyhaven.com/a/{asset}", "file": f"game/assets/textures/ph/{name}", "url": entry["url"], "sha256": sha256(src)})
             print("texture", name, entry["size"])
-    # HDRI: ship a 4096x2048 JPG made from the tonemapped panorama (LDR sky + reflections).
-    files = get_json(f"https://api.polyhaven.com/files/{HDRI}")
-    big = os.path.join(SRC, "hdri", HDRI + "_tonemapped.jpg")
-    download(files["tonemapped"]["url"], big, files["tonemapped"]["size"])
-    sky = os.path.join(TEX_OUT, "sky_4k.jpg")
-    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", "-z", "2048", "4096", big, "--out", sky], check=True, stdout=subprocess.DEVNULL)
-    manifest["shipped"].append({"asset": HDRI, "page": f"https://polyhaven.com/a/{HDRI}", "file": "game/assets/textures/ph/sky_4k.jpg", "url": files["tonemapped"]["url"], "derived": "downscaled to 4096x2048 JPEG q82 with sips", "sha256": sha256(sky)})
-    print("sky", os.path.getsize(sky))
+    # Skies: ship 4096x2048 JPGs made from the tonemapped panoramas (LDR sky + reflections).
+    for out_name, hdri in HDRIS.items():
+        files = get_json(f"https://api.polyhaven.com/files/{hdri}")
+        big = os.path.join(SRC, "hdri", hdri + "_tonemapped.jpg")
+        download(files["tonemapped"]["url"], big, files["tonemapped"]["size"])
+        sky = os.path.join(TEX_OUT, out_name + ".jpg")
+        subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", "-z", "2048", "4096", big, "--out", sky], check=True, stdout=subprocess.DEVNULL)
+        manifest["shipped"].append({"asset": hdri, "page": f"https://polyhaven.com/a/{hdri}", "file": f"game/assets/textures/ph/{out_name}.jpg", "url": files["tonemapped"]["url"], "derived": "downscaled to 4096x2048 JPEG q82 with sips", "sha256": sha256(sky)})
+        print("sky", out_name, os.path.getsize(sky))
     for asset in MODELS:
         files = get_json(f"https://api.polyhaven.com/files/{asset}")
         g = files["gltf"]["1k"]["gltf"]
