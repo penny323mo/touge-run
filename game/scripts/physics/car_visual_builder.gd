@@ -6,6 +6,7 @@ extends RefCounted
 ## Final art (Blender source, per §5.1 / AC-016) is still M4; this is the interim first-pass look.
 
 const MODEL_PATH := "res://game/assets/models/car_concept.glb"
+const CARS_DIR := "res://game/assets/models/cars/"
 const PAINT_COLOR := Color(0.55, 0.012, 0.02)
 
 # --- procedural fallback body (used only if the licensed model is missing) ---
@@ -44,8 +45,11 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 	visual.name = "Visual"
 	holder.add_child(visual)
 	var paint: Color = look.get("paint", PAINT_COLOR)
-	if look.get("body", "concept") == "concept" and ResourceLoader.exists(MODEL_PATH):
+	var body_id: String = look.get("body", "concept")
+	if body_id == "concept" and ResourceLoader.exists(MODEL_PATH):
 		_build_model(holder, visual, spec, paint)
+	elif ResourceLoader.exists(CARS_DIR + body_id + ".scn"):
+		_build_prepared(holder, visual, spec, paint, CARS_DIR + body_id + ".scn")
 	else:
 		_build_procedural(holder, visual, spec, paint)
 	_contact_shadow(visual, spec)
@@ -113,6 +117,96 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 				part.reparent(pivot, true)
 		src.reparent(spin, true)
 		_blur_disc(pivot, spec.wheel_radius * 0.72, 0.16)   # must sit INSIDE the tyre (0.25 m wide) or it shows as a grey drum when steering
+
+
+## Low-poly CC0 bodies converted by tools/prep_cars.gd (already oriented, scaled and split into
+## Body + FL/FR/RL/RR hub-centred wheels). Materials are re-authored here from the source names.
+static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_color: Color, path: String) -> void:
+	var src := (load(path) as PackedScene).instantiate() as Node3D
+	var body := Node3D.new()
+	body.name = "Body"
+	visual.add_child(body)
+	var wheels := Node3D.new()
+	wheels.name = "Wheels"
+	visual.add_child(wheels)
+	var mats: Dictionary = {}
+	for child: Node in src.get_children():
+		var mi := child as MeshInstance3D
+		src.remove_child(mi)
+		for s in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(s) as StandardMaterial3D
+			if not mats.has(m):
+				mats[m] = _prepared_material(car, m, paint_color)
+			mi.set_surface_override_material(s, mats[m])
+		if mi.name == "Body":
+			mi.name = "Shell"
+			body.add_child(mi)
+			continue
+		var pivot := Node3D.new()
+		pivot.name = mi.name
+		pivot.position = mi.position
+		wheels.add_child(pivot)
+		var spin := Node3D.new()
+		spin.name = "Spin"
+		pivot.add_child(spin)
+		mi.position = Vector3.ZERO
+		spin.add_child(mi)
+		_blur_disc(pivot, float(src.get_meta("wheel_radius", spec.wheel_radius)) * 0.7, 0.12)
+	src.free()
+
+
+static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	var nm := src.resource_name
+	match nm:
+		"White", "Orange":
+			m.albedo_color = paint_color
+			m.metallic = 0.18
+			m.roughness = 0.46
+			m.metallic_specular = 0.45
+			m.clearcoat_enabled = true
+			m.clearcoat = 0.3
+			m.clearcoat_roughness = 0.28
+		"DarkOrange":                       # lower body / second tone
+			m.albedo_color = paint_color.darkened(0.45)
+			m.metallic = 0.15
+			m.roughness = 0.5
+		"Atlas":                            # textured body: keeps its own livery
+			m.albedo_texture = src.albedo_texture
+			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			m.albedo_color = Color(0.82, 0.82, 0.82)
+			m.metallic = 0.15
+			m.roughness = 0.45
+			m.clearcoat_enabled = true
+			m.clearcoat = 0.25
+			m.clearcoat_roughness = 0.3
+		"Windows":
+			m.albedo_color = Color(0.03, 0.036, 0.045)
+			m.metallic = 0.45
+			m.roughness = 0.14
+			m.metallic_specular = 0.5
+		"Grey":
+			m.albedo_color = Color(0.42, 0.43, 0.45)
+			m.metallic = 0.7
+			m.roughness = 0.38
+		"Black":
+			m.albedo_color = Color(0.035, 0.035, 0.038)
+			m.roughness = 0.88
+		"Headlights":
+			m.albedo_color = Color(0.9, 0.9, 0.85)
+			m.emission_enabled = true
+			m.emission = Color(1.0, 0.96, 0.86)
+			m.emission_energy_multiplier = 0.7
+		"TailLights", "BrakeLight":
+			m.albedo_color = Color(0.5, 0.02, 0.02)
+			m.emission_enabled = true
+			m.emission = Color(1.0, 0.05, 0.03)
+			m.emission_energy_multiplier = 0.9
+			car.set_meta("tail_material", m)
+		_:
+			m.albedo_color = src.albedo_color
+			m.roughness = 0.6
+	return m
 
 
 ## Rotates a wheel assembly about the vertical through its hub so its axle (thin axis of the rim

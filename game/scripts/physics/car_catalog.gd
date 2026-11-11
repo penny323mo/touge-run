@@ -1,22 +1,23 @@
 class_name CarCatalog
 extends RefCounted
 ## Selectable cars. Each entry = base tuning (proto_a.tres) + overrides + look.
-## Honest note: the three CONCEPT cars share one licensed body (different paint + handling);
-## RETRO COUPE uses the in-house procedural body.
+## Every entry has its own body: no recolours sold as separate cars (Penny, 2026-11-11).
+## "concept" = licensed CC BY model; coupe / sedan / muscle = CC0 low-poly bodies (tools/prep_cars.gd).
 
 const BASE_SPEC := "res://game/resources/cars/proto_a.tres"
 
 static func all() -> Array:
 	return [
-		{"id": "gt", "name": "CONCEPT GT", "tag": "Balanced all-rounder", "body": "concept", "paint": Color(0.5, 0.035, 0.04), "spec": {}},
-		{"id": "drift", "name": "CONCEPT DRIFT", "tag": "Slides early, big angles", "body": "concept", "paint": Color(0.78, 0.79, 0.82),
-			"spec": {"drift_grip": 1.9, "drift_steer_gain": 1.8, "handbrake_effect": 1.8, "max_lateral_accel": 11.0,
-				"drift_max_lateral_accel": 24.0, "engine_accel": 9.2, "auto_drift_steer": 0.5, "max_slip_angle_deg": 54.0}},
-		{"id": "r", "name": "CONCEPT R", "tag": "Fastest, most grip", "body": "concept", "paint": Color(0.06, 0.065, 0.08),
-			"spec": {"max_speed": 54.0, "engine_accel": 9.8, "max_lateral_accel": 13.5, "normal_grip": 12.0, "drift_grip": 2.9,
-				"brake_force": 12.5, "auto_drift_steer": 0.72}},
-		{"id": "retro", "name": "RETRO COUPE", "tag": "Light and simple", "body": "retro", "paint": Color(0.84, 0.85, 0.88),
-			"spec": {"length": 4.2, "width": 1.75, "wheelbase": 2.45, "wheel_radius": 0.32, "max_speed": 46.0, "engine_accel": 8.2,
+		{"id": "gt", "name": "CONCEPT GT", "tag": "Supercar: fastest, most grip", "body": "concept", "paint": Color(0.5, 0.035, 0.04),
+			"spec": {"max_speed": 53.0, "engine_accel": 9.6, "max_lateral_accel": 13.0, "drift_grip": 2.7, "brake_force": 12.0}},
+		{"id": "coupe", "name": "SPORT COUPE", "tag": "Balanced all-rounder", "body": "coupe", "paint": Color(0.82, 0.83, 0.86),
+			"spec": {"length": 4.2, "width": 1.86, "wheelbase": 2.68, "wheel_radius": 0.30}},
+		{"id": "muscle", "name": "V8 MUSCLE", "tag": "Slides early, big angles", "body": "muscle", "paint": Color(0.85, 0.62, 0.05),
+			"spec": {"length": 4.6, "width": 2.02, "wheelbase": 2.72, "wheel_radius": 0.365,
+				"drift_grip": 1.9, "drift_steer_gain": 1.8, "handbrake_effect": 1.8, "max_lateral_accel": 11.0,
+				"drift_max_lateral_accel": 24.0, "engine_accel": 9.4, "auto_drift_steer": 0.5, "max_slip_angle_deg": 54.0}},
+		{"id": "sedan", "name": "STREET SEDAN", "tag": "Light and easy", "body": "sedan", "paint": Color(0.1, 0.22, 0.55),
+			"spec": {"length": 4.3, "width": 1.82, "wheelbase": 2.65, "wheel_radius": 0.28, "max_speed": 46.0, "engine_accel": 8.2,
 				"steering_response": 2.6, "max_lateral_accel": 11.5, "drift_grip": 2.3}},
 	]
 

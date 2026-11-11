@@ -15,6 +15,7 @@
 | 天空 kloofendal_48d_partly_cloudy_puresky | polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | **CC0 1.0** | 係（由官方 tonemapped JPG 縮細到 4096×2048） | 同上 |
 | 樹木 impostor 卡片（jacaranda_tree、island_tree_02） | polyhaven.com/a/jacaranda_tree、/a/island_tree_02 | **CC0 1.0** | 只發佈由模型渲染出嚟嘅卡片貼圖（`imp_*.png`）；原模型唔發佈 | 原模型放 repo 外 `../_toolchain/assets_src/`；`tools/bake_impostors.gd` 可重現 |
 | **車模 "Car Concept"**（`game/assets/models/car_concept.glb`） | github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept（SHA256 `c272098089d78c5cd9fd9f24ff50ee8acf8d932c55f2d55fc10adb6c8998966b`） | **CC BY 4.0** — Eric Chadwick，© 2024 Darmstadt Graphics Group GmbH。**必須署名** | 係 | 虛構概念車（源自 Unity Fan 嘅 CC0 模型）。授權**唔包括** Khronos / 3D Commerce 商標：車牌同輪胎側壁貼圖已喺 runtime 移除、方向盤徽章連內飾一齊隱藏。署名喺暫停畫面同 `CREDITS.txt`。2026-11-11 起發佈嘅 `.glb` 由 `tools/strip_car.gd` 生成，商標貼圖（原檔以發光貼圖印喺卡鉗、倒後鏡、門把、輪圈等）已由檔案剔走；剩低嘅內嵌貼圖只有煞車碟、機械件法線 / ORM、胎紋法線 |
+| **車模 SPORT COUPE / STREET SEDAN / V8 MUSCLE**（`game/assets/models/cars/{coupe,sedan,muscle}.scn`） | Quaternius，經 poly.pizza 下載：/m/1mkmFkAz5v（"Sports Car"，SHA256 `bbb1c718…`）、/m/OyqKvX9xNh（"Sports Car"，`2878182e…`）、/m/Gzj704DXdr（"Sports Car"，`e802a66e…`） | **CC0 1.0**（poly.pizza 模型頁標示 Public Domain / CC0；Agent 2026-11-11 讀頁面核對，冇另外向作者求證） | 係（由 `tools/prep_cars.gd` 轉換：轉向、縮放、收窄 7%、拆開車輪、平滑法線、重做材質） | 低面數（3–6 千三角）、通用造型、冇品牌標誌。原檔放 repo 外 `../_toolchain/assets_src/cars/` |
 | 視覺參考 | Penny 提供嘅遊戲截圖 | 只作風格參考 | 否 | 冇複製其素材、HUD 圖像、賽道或車款 |
 | 音效（engine / skid / wind / impact） | `tools/bake_audio.gd` 程式合成（諧波 + 濾波噪聲） | 自製 | 係 | 冇用任何錄音或第三方音訊；冇音樂 |
 

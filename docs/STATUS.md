@@ -58,6 +58,9 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - B11（2026-11-11，Penny：「全部批，自己決定、自己執行」）：甩尾連段計分（越耐倍數越高、撞欄清零、衝線結算、每條賽道每架車有最佳分）；幽靈車（自己最佳紀錄，未有紀錄時用預先烘好嘅配速車）+ 即時時間差 + 小地圖位置；駕駛畫面嘅除錯字預設隱藏（`?debug=1` 顯示）。build `0.1.0-m0+9411b2d6` 已部署正式網址。
 - 測試（`evidence/tests/B11-20261111T153010Z`）：T1 42/42、T2 場景 8/8、T2 賽道 8/8、T2 賽事流程 1/1（含幽靈車存檔同重播）、引擎錯誤 0。正式網址 smoke：`evidence/web/PROD-smoke-20261111-g.json`。**iPhone 未驗證**；瀏覽器入面「自己紀錄嘅幽靈車」未實測（只有 headless 測試覆蓋）。
 
+- B12（2026-11-11，Penny：「點解轉顏色就當第二部」）：選車清單改為四個**唔同車身**——CONCEPT GT（原有授權概念超跑）、SPORT COUPE、V8 MUSCLE、STREET SEDAN（三個 Quaternius CC0 低面數車身，`tools/prep_cars.gd` 轉換）。刪走兩個換色車同程序生成嘅 RETRO COUPE。新三架係低面數模型，細節明顯唔及概念超跑；寫實級無品牌車模要 Penny 提供檔案或者 Sketchfab 下載權限先做到。
+- 測試（`evidence/tests/B12-20261111T153816Z`）：T1 42/42、T2 8/8、賽道 8/8、賽事 1/1、引擎錯誤 0（自動測試只用 CONCEPT GT 行車；另外三架只喺瀏覽器截圖核對過外觀）。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
