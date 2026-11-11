@@ -3,11 +3,11 @@ extends Camera3D
 ## Third-person chase camera (Master Plan §7). Frame-rate-independent smoothing; blends
 ## follow direction between heading and velocity while drifting so the road stays visible.
 
-@export var distance: float = 4.9
-@export var height: float = 1.85
+@export var distance: float = 4.3
+@export var height: float = 1.62
 @export var look_ahead: float = 5.0
-@export var fov_min: float = 68.0
-@export var fov_max: float = 76.0
+@export var fov_min: float = 58.0
+@export var fov_max: float = 66.0
 @export var follow_rate: float = 7.0      ## 1/s
 @export var direction_rate: float = 4.0   ## 1/s
 
@@ -52,6 +52,9 @@ func _physics_process(dt: float) -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	if not hit.is_empty():
 		desired = hit.position + (from - hit.position).normalized() * 0.4
+	# Move with the car first, then ease the remaining offset. A plain lerp trails the target by
+	# speed / follow_rate (4.7 m at 120 km/h), which is what made the car shrink at speed.
+	global_position += target.velocity * dt
 	global_position = global_position.lerp(desired, 1.0 - exp(-follow_rate * dt))
 	look_at(_look_point(), Vector3.UP)
 

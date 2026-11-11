@@ -16,10 +16,14 @@ cat > game/resources/settings/build_info.gen.json <<JSON
 {"version":"$VERSION","commit":"$COMMIT","dirty":$([[ "$DIRTY" != "0" ]] && echo true || echo false),"build_id":"$BUILD_ID","built_utc":"$BUILT","mode":"$MODE"}
 JSON
 
+# Engine/data files get a unique name per build (g_<commit>_<time>.*) so they can be cached as
+# immutable without ever mixing versions; index.html (no-cache) is the only stable entry point.
+TAG="g_${COMMIT:0:8}_$(date -u +%H%M%S)"
 rm -rf "$OUT" && mkdir -p "$OUT"
 ./tools/godot.sh --headless --path . --import > /dev/null 2>&1
-./tools/godot.sh --headless --path . "--export-$MODE" "Web" "$OUT/index.html" 2>&1 | tee build/export.log | grep -E "ERROR|WARNING|error" || true
-[[ -f "$OUT/index.wasm" && -f "$OUT/index.pck" ]] || { echo "EXPORT FAILED (see build/export.log)"; exit 1; }
+./tools/godot.sh --headless --path . "--export-$MODE" "Web" "$OUT/$TAG.html" 2>&1 | tee build/export.log | grep -E "ERROR|WARNING|error" || true
+[[ -f "$OUT/$TAG.wasm" && -f "$OUT/$TAG.pck" ]] || { echo "EXPORT FAILED (see build/export.log)"; exit 1; }
+mv "$OUT/$TAG.html" "$OUT/index.html"
 cp web/touge_shell.css web/touge_shell.js web/vercel.json web/CREDITS.txt "$OUT/"
 
 # Manifest: per-file sha256 + aggregate sha256 over the sorted "hash  path" list.

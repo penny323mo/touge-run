@@ -84,6 +84,10 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 		var nm := String(n.name)
 		if nm.begins_with("Interior") or nm == "Engine" or nm.begins_with("BodyWindshieldWipers") or nm.begins_with("BodyHoodInterior"):
 			(n as MeshInstance3D).visible = false
+	# Auto-LOD is tuned for scenery; on a small phone viewport it collapses rims and body creases
+	# visibly (shape "pops"). The car is the hero object: keep it at higher detail.
+	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
+		(n as MeshInstance3D).lod_bias = 6.0 if String(n.get_parent().name).begins_with("Wheel") else 3.0
 	_restyle_materials(car, model, paint_color)
 
 	# Wheels: pivot (steer) -> Spin (roll) -> model wheel; brake calipers stay on the pivot.
@@ -103,6 +107,7 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 			if String(part.name).contains("BrakePad"):
 				part.reparent(pivot, true)
 		src.reparent(spin, true)
+		_blur_disc(pivot, spec.wheel_radius * 0.8, 0.3)
 
 
 static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -> void:
@@ -260,6 +265,21 @@ static func _contact_shadow(visual: Node3D, spec: CarSpec) -> void:
 	blob.material_override = sm
 	visual.add_child(blob)
 
+
+
+## Thin translucent disc over the rim, shown only at speed (motion-blurred wheel).
+static func _blur_disc(pivot: Node3D, radius: float, width: float) -> void:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.3, 0.31, 0.33, 0.0)
+	m.metallic = 0.6
+	m.roughness = 0.35
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var d := _cyl(radius, width, 20, m)
+	d.name = "Blur"
+	d.visible = false
+	d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pivot.add_child(d)
 
 
 static func _cyl(radius: float, width: float, segs: int, mat: Material) -> MeshInstance3D:

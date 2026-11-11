@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwnlnl553c6ev"
-path="res://.godot/imported/car_concept_2.png-6f77939f6cc27801cdb3af6f6d3898c1.ctex"
+uid="uid://buuuseo8kgkqq"
+path="res://.godot/imported/car_concept_Mechanical_orm.png-57be69c193cd14cce3af282358c1debb.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "0e1f428c1af5774373bd46c2a8f30842"
+"md5": "a7033c7965f418930c09102e37d97120"
 }
 
 [deps]
 
-source_file="res://game/assets/models/car_concept_2.png"
-dest_files=["res://.godot/imported/car_concept_2.png-6f77939f6cc27801cdb3af6f6d3898c1.ctex"]
+source_file="res://game/assets/models/car_concept_Mechanical_orm.png"
+dest_files=["res://.godot/imported/car_concept_Mechanical_orm.png-57be69c193cd14cce3af282358c1debb.ctex"]
 
 [params]
 

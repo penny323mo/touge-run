@@ -12,6 +12,7 @@ var look: Dictionary = {}   ## {"body", "paint"} — see CarCatalog
 
 const GRAVITY := 9.81
 const FALL_RESET_Y := -30.0
+const MAX_VISUAL_SPIN := 14.0   ## rad/s shown on the wheels (≈13°/frame at 60 fps)
 const GROUND_PRESS := 1.0  ## m/s into the floor while grounded
 
 var state: CarState = CarState.new()
@@ -184,10 +185,19 @@ func _update_telemetry(on_floor: bool) -> void:
 
 
 func _update_visuals(dt: float) -> void:
-	_wheel_spin += state.v_fwd / spec.wheel_radius * dt
+	# Visual wheel rotation. At 60 fps a 5-spoke rim strobes ("wagon-wheel" effect) once it turns more
+	# than ~1/3 of a spoke gap per frame, which reads as the rim warping. So the visible spin rate is
+	# capped, and a motion-blur disc fades in over the spokes as real wheel speed rises.
+	var omega := state.v_fwd / spec.wheel_radius
+	_wheel_spin += clampf(omega, -MAX_VISUAL_SPIN, MAX_VISUAL_SPIN) * dt
+	var blur := smoothstep(MAX_VISUAL_SPIN * 0.8, MAX_VISUAL_SPIN * 3.0, absf(omega))
 	for w in _wheels_all:
 		var spin := w.get_node("Spin") as Node3D
 		spin.rotation.x = -_wheel_spin
+		var disc := w.get_node_or_null("Blur") as MeshInstance3D
+		if disc != null:
+			disc.visible = blur > 0.02
+			(disc.material_override as StandardMaterial3D).albedo_color.a = blur * 0.82
 	for w in _wheels_front:
 		w.rotation.y = state.steer_angle
 	# Body roll / pitch: visual only.

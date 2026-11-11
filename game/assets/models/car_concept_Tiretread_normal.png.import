@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qyleenbdhsb"
-path="res://.godot/imported/car_concept_9.png-df74ece9592dd52326f49a789a7da179.ctex"
+uid="uid://chfd0fneg4bwa"
+path="res://.godot/imported/car_concept_Tiretread_normal.png-9044a71f993e6ffda0b473e064bcec24.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "0d7ca140f8d78b97ea90041cc9486347"
+"md5": "d982be61970ec9f8a5af26157aba0ef1"
 }
 
 [deps]
 
-source_file="res://game/assets/models/car_concept_9.png"
-dest_files=["res://.godot/imported/car_concept_9.png-df74ece9592dd52326f49a789a7da179.ctex"]
+source_file="res://game/assets/models/car_concept_Tiretread_normal.png"
+dest_files=["res://.godot/imported/car_concept_Tiretread_normal.png-9044a71f993e6ffda0b473e064bcec24.ctex"]
 
 [params]
 
