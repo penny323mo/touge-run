@@ -1,0 +1,5 @@
+{"date":"2026-11-11","url":"https://touge-run-five.vercel.app/","target":"production","build_id":"0.1.0-m0+6632db0d","build_sha256":"e48060a86da0dce35ed69f8c3310f1a57fbe02cd3f8f0f2851cb14aa6b25bfd5",
+"browser":"Playwright Chromium 157, 1280x720, keyboard","check":"TRK-01 hairpin 1, throttle pinned, no brake, full right lock from s=657 to s=706",
+"result":{"turn_in":"65 km/h GRIP (assist slowed from ~97)","mid":"55 km/h DRIFTING slip -21 deg, 0 wall hits, tyre smoke visible","after_exit_s745":"91 km/h GRIP, 5 wall-contact counts on exit (steering released, no correction)"},
+"console_errors":0,"http_errors":0,
+"not_verified":["iPhone Safari on this build: handling feel, audio start (needs a touch first), FPS with smoke + MSAA + glow","audio was not listened to by anyone: synthesized and wired, levels unjudged"]}
