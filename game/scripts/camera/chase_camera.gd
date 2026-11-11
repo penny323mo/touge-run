@@ -1,0 +1,63 @@
+class_name ChaseCamera
+extends Camera3D
+## Third-person chase camera (Master Plan §7). Frame-rate-independent smoothing; blends
+## follow direction between heading and velocity while drifting so the road stays visible.
+
+@export var distance: float = 5.5
+@export var height: float = 2.3
+@export var look_ahead: float = 4.0
+@export var fov_min: float = 68.0
+@export var fov_max: float = 76.0
+@export var follow_rate: float = 7.0      ## 1/s
+@export var direction_rate: float = 4.0   ## 1/s
+
+var target: ArcadeCar
+var _dir: Vector3 = Vector3.FORWARD
+
+
+func snap_to_target() -> void:
+	if target == null:
+		return
+	_dir = -target.global_transform.basis.z
+	_dir.y = 0.0
+	_dir = _dir.normalized()
+	global_position = _desired_position()
+	look_at(_look_point(), Vector3.UP)
+
+
+func _physics_process(dt: float) -> void:
+	if target == null:
+		return
+	var heading_dir := -target.global_transform.basis.z
+	heading_dir.y = 0.0
+	heading_dir = heading_dir.normalized()
+	var vel := target.velocity
+	vel.y = 0.0
+	var want := heading_dir
+	if vel.length() > 3.0:
+		# Drift: lean toward travel direction (35%) so the camera doesn't swing with the nose.
+		var drifting := target.state.drift_state != CarState.Drift.GRIP
+		want = heading_dir.lerp(vel.normalized(), 0.35 if drifting else 0.1).normalized()
+	_dir = _dir.slerp(want, 1.0 - exp(-direction_rate * dt)).normalized()
+
+	var desired := _desired_position()
+	# Wall / hill avoidance: pull in front of obstacles between car and camera.
+	var from := target.global_position + Vector3.UP * 1.2
+	var q := PhysicsRayQueryParameters3D.create(from, desired)
+	q.exclude = [target.get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		desired = hit.position + (from - hit.position).normalized() * 0.4
+	global_position = global_position.lerp(desired, 1.0 - exp(-follow_rate * dt))
+	look_at(_look_point(), Vector3.UP)
+
+	var ratio := clampf(target.state.speed() / target.spec.max_speed, 0.0, 1.0)
+	fov = lerpf(fov, lerpf(fov_min, fov_max, ratio), 1.0 - exp(-3.0 * dt))
+
+
+func _desired_position() -> Vector3:
+	return target.global_position - _dir * distance + Vector3.UP * height
+
+
+func _look_point() -> Vector3:
+	return target.global_position + _dir * look_ahead + Vector3.UP * 0.9

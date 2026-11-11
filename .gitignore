@@ -1,0 +1,8 @@
+.godot/
+/build/
+*.tmp
+.DS_Store
+game/resources/settings/build_info.gen.json
+evidence/**/tmp/
+node_modules/
+.vercel

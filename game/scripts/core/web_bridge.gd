@@ -1,0 +1,59 @@
+class_name WebBridge
+extends Node
+## Browser integration (web only; inert elsewhere):
+##  - visibilitychange / pagehide / blur -> `interrupted` (pause + release all input, AC-010)
+##  - orientation / resize -> `layout_changed` (re-read CSS safe-area insets, AC-011)
+##  - publishes window.__tougeRun JSON (build, perf, telemetry, touch) for E2E evidence
+
+signal interrupted(reason: String)
+signal layout_changed
+
+var _callbacks: Array = []  # keep JavaScriptObject callbacks alive
+var _window: JavaScriptObject
+var enabled: bool = false
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	enabled = OS.has_feature("web")
+	if not enabled:
+		return
+	_window = JavaScriptBridge.get_interface("window")
+	var doc: JavaScriptObject = JavaScriptBridge.get_interface("document")
+	_listen(doc, "visibilitychange", func(_a: Array) -> void:
+		if str(JavaScriptBridge.eval("document.visibilityState", true)) == "hidden":
+			interrupted.emit("visibility_hidden"))
+	_listen(_window, "pagehide", func(_a: Array) -> void: interrupted.emit("pagehide"))
+	_listen(_window, "blur", func(_a: Array) -> void: interrupted.emit("blur"))
+	_listen(_window, "resize", func(_a: Array) -> void: layout_changed.emit())
+	_listen(_window, "orientationchange", func(_a: Array) -> void:
+		interrupted.emit("orientationchange")
+		layout_changed.emit())
+
+
+func _listen(target: JavaScriptObject, ev: String, fn: Callable) -> void:
+	var cb := JavaScriptBridge.create_callback(fn)
+	_callbacks.append(cb)
+	target.addEventListener(ev, cb)
+
+
+## CSS px insets from env(safe-area-inset-*) measured by web/touge_shell.js.
+func safe_area_css() -> Dictionary:
+	if not enabled:
+		return {}
+	var s: Variant = JavaScriptBridge.eval("JSON.stringify(window.__tougeSafeArea ? window.__tougeSafeArea() : {})", true)
+	var parsed: Variant = JSON.parse_string(str(s))
+	return parsed if parsed is Dictionary else {}
+
+
+func is_portrait() -> bool:
+	if not enabled:
+		var sz := DisplayServer.window_get_size()
+		return sz.y > sz.x
+	return bool(JavaScriptBridge.eval("window.innerHeight > window.innerWidth", true))
+
+
+func publish(data: Dictionary) -> void:
+	if not enabled:
+		return
+	JavaScriptBridge.eval("window.__tougeRun = " + JSON.stringify(data) + ";", true)

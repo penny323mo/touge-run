@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Reproducible Web export + build manifest (Master Plan §15, AC-013).
+# Usage: tools/build_web.sh [release|debug]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+MODE="${1:-release}"
+OUT="build/web"
+COMMIT="$(git rev-parse --verify -q HEAD || echo uncommitted)"
+DIRTY="$( (git status --porcelain 2>/dev/null || true) | (grep -v "^??" || true) | wc -l | tr -d " ")"
+BUILT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+VERSION="$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)"
+GODOT_VER="$(./tools/godot.sh --version)"
+BUILD_ID="${VERSION}+${COMMIT:0:8}$([[ "$DIRTY" != "0" ]] && echo '.dirty' || true)"
+
+cat > game/resources/settings/build_info.gen.json <<JSON
+{"version":"$VERSION","commit":"$COMMIT","dirty":$([[ "$DIRTY" != "0" ]] && echo true || echo false),"build_id":"$BUILD_ID","built_utc":"$BUILT","mode":"$MODE"}
+JSON
+
+rm -rf "$OUT" && mkdir -p "$OUT"
+./tools/godot.sh --headless --path . --import > /dev/null 2>&1
+./tools/godot.sh --headless --path . "--export-$MODE" "Web" "$OUT/index.html" 2>&1 | tee build/export.log | grep -E "ERROR|WARNING|error" || true
+[[ -f "$OUT/index.wasm" && -f "$OUT/index.pck" ]] || { echo "EXPORT FAILED (see build/export.log)"; exit 1; }
+cp web/touge_shell.css web/touge_shell.js web/vercel.json "$OUT/"
+
+# Manifest: per-file sha256 + aggregate sha256 over the sorted "hash  path" list.
+( cd "$OUT" && find . -type f ! -name BUILD_MANIFEST.json ! -name SHA256SUMS | sed 's|^\./||' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS )
+AGG="$(shasum -a 256 "$OUT/SHA256SUMS" | cut -d' ' -f1)"
+python3 - "$OUT" "$AGG" "$COMMIT" "$DIRTY" "$BUILD_ID" "$BUILT" "$GODOT_VER" "$MODE" <<'PY'
+import json, os, sys
+out, agg, commit, dirty, bid, built, gv, mode = sys.argv[1:]
+files = []
+for line in open(os.path.join(out, "SHA256SUMS")):
+    h, p = line.strip().split("  ", 1)
+    files.append({"path": p, "sha256": h, "bytes": os.path.getsize(os.path.join(out, p))})
+m = {"build_id": bid, "commit": commit, "dirty_tracked_files": int(dirty), "built_utc": built,
+     "godot": gv, "export_mode": mode, "preset": "Web (single-thread, Compatibility/WebGL2)",
+     "build_sha256": agg, "total_bytes": sum(f["bytes"] for f in files), "files": files}
+json.dump(m, open(os.path.join(out, "BUILD_MANIFEST.json"), "w"), indent=2)
+print(json.dumps({k: m[k] for k in ("build_id", "build_sha256", "total_bytes")}, indent=2))
+PY
+ls -la "$OUT"

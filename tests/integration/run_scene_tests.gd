@@ -1,0 +1,183 @@
+extends SceneTree
+## T2 scene integration: real Godot physics with the real main scene (headless).
+## godot --headless --path . --script tests/integration/run_scene_tests.gd
+
+var main: Node3D
+var car: ArcadeCar
+var results: Array = []
+var failed := 0
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	main = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	await physics_frame
+	car = main.get("car")
+	# Drive the car directly; detach the live keyboard/touch adapter.
+	var adapter: InputAdapter = main.get("input_adapter")
+	adapter.frame_ready.disconnect(car.set_input)
+
+	await _case("boot_settles_on_ground", _t_boot)
+	await _case("straight_line_acceleration", _t_straight)
+	await _case("reset_returns_to_spawn", _t_reset)
+	await _case("wall_collision_no_tunnel_no_launch_not_stuck", _t_wall)
+	await _case("hill_up_and_down_stays_on_road", _t_hill)
+	await _case("drift_in_engine_physics", _t_drift)
+	await _case("pause_and_interrupt_release_input", _t_pause)
+
+	print("\nT2 SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
+	var out := OS.get_environment("TOUGE_TEST_JSON")
+	if out != "":
+		var fa := FileAccess.open(out, FileAccess.WRITE)
+		fa.store_string(JSON.stringify({"engine": Engine.get_version_info().string, "total": results.size(), "failed": failed, "results": results}, "  "))
+	quit(1 if failed > 0 else 0)
+
+
+func _case(name: String, fn: Callable) -> void:
+	var ctx := {"fail": [], "notes": []}
+	await fn.call(ctx)
+	var ok: bool = (ctx.fail as Array).is_empty()
+	if not ok:
+		failed += 1
+	results.append({"test": name, "pass": ok, "failures": ctx.fail, "notes": ctx.notes})
+	print("%s  %s" % ["PASS" if ok else "FAIL", name])
+	for x in ctx.fail: print("      ✗ ", x)
+	for x in ctx.notes: print("      · ", x)
+
+
+func _check(ctx: Dictionary, cond: bool, msg: String) -> void:
+	if not cond:
+		(ctx.fail as Array).append(msg)
+
+
+func _note(ctx: Dictionary, msg: String) -> void:
+	(ctx.notes as Array).append(msg)
+
+
+func _place(pos: Vector3, heading: float) -> void:
+	car.reset_to_spawn(Transform3D(Basis(Vector3.UP, heading), pos))
+	car.set_input(VehicleInputFrame.new())
+
+
+func _drive(secs: float, frame: VehicleInputFrame, probe: Callable = Callable()) -> void:
+	var n := roundi(secs * 60.0)
+	for i in n:
+		car.set_input(frame)
+		await physics_frame
+		if probe.is_valid():
+			probe.call()
+
+
+func _t_boot(ctx: Dictionary) -> void:
+	await _drive(1.0, VehicleInputFrame.new())
+	_note(ctx, "pos %s on_ground %s" % [car.global_position, car.is_on_floor()])
+	_check(ctx, car.is_on_floor(), "on floor after 1 s")
+	_check(ctx, absf(car.global_position.y) < 0.15, "rests at ground height")
+	_check(ctx, car.state.speed() < 0.05, "at rest without input")
+
+
+func _t_straight(ctx: Dictionary) -> void:
+	_place(TestGroundBuilder.SPAWN, 0.0)
+	var z0 := car.global_position.z
+	var air := [0]
+	await _drive(5.0, VehicleInputFrame.make(0, 1, 0), func() -> void: if not car.is_on_floor(): air[0] += 1)
+	var kmh := car.telemetry.speed_kmh
+	_note(ctx, "after 5 s: %.1f km/h, moved %.1f m, airborne frames %d, x drift %.3f" % [kmh, z0 - car.global_position.z, air[0], car.global_position.x])
+	_check(ctx, kmh > 80.0 and kmh < 110.0, "≈ unit-model speed (80..110 km/h)")
+	_check(ctx, air[0] <= 2, "stays grounded on flat road")
+	_check(ctx, absf(car.global_position.x) < 0.2, "tracks straight")
+
+
+func _t_reset(ctx: Dictionary) -> void:
+	var resets := car.telemetry.resets
+	var f := VehicleInputFrame.make(0, 1, 0)
+	f.reset = true
+	car.set_input(f)
+	await physics_frame
+	await physics_frame
+	_check(ctx, car.global_position.distance_to(car.spawn_transform.origin) < 0.3, "back at spawn")
+	_check(ctx, car.velocity.length() < 0.5, "velocity cleared (%.2f)" % car.velocity.length())
+	_check(ctx, car.telemetry.resets == resets + 1, "reset counted once")
+
+
+func _t_wall(ctx: Dictionary) -> void:
+	# TestWall: x=-9 (thickness 1 => face at x=-8.5), z -20..20. Car faces -X.
+	_place(Vector3(10, 0.05, 0), PI * 0.5)
+	var min_x := [999.0]
+	var max_y := [0.0]
+	var max_speed_before := [0.0]
+	await _drive(4.0, VehicleInputFrame.make(0, 1, 0), func() -> void:
+		min_x[0] = minf(min_x[0], car.global_position.x)
+		max_y[0] = maxf(max_y[0], car.global_position.y)
+		if car.telemetry.wall_hits == 0: max_speed_before[0] = car.telemetry.speed_kmh)
+	var hit_speed: float = max_speed_before[0]
+	var after := car.telemetry.speed_kmh
+	_note(ctx, "impact ≈%.0f km/h, min x %.2f, max y %.2f, hits %d, speed after %.1f km/h" % [hit_speed, min_x[0], max_y[0], car.telemetry.wall_hits, after])
+	_check(ctx, car.telemetry.wall_hits >= 1, "wall hit registered")
+	_check(ctx, min_x[0] > -8.5 + 1.5, "no tunnelling (front stays outside wall face)")
+	_check(ctx, max_y[0] < 1.0, "no launch / abnormal bounce")
+	var x_before := car.global_position.x
+	await _drive(3.0, VehicleInputFrame.make(0, 0, 1))
+	_note(ctx, "reversed %.1f m away from wall" % (car.global_position.x - x_before))
+	_check(ctx, car.global_position.x - x_before > 2.0, "can reverse away (not permanently stuck)")
+
+
+func _t_hill(ctx: Dictionary) -> void:
+	# Hill on x=80: ramp z -45..-15 up 7°, plateau, ramp 15..45 down. Approach from z=-80 heading +Z.
+	_place(Vector3(80, 0.05, -80), PI)
+	var max_y := [-99.0]
+	var min_y := [99.0]
+	var air := [0]
+	await _drive(9.0, VehicleInputFrame.make(0, 0.8, 0), func() -> void:
+		max_y[0] = maxf(max_y[0], car.global_position.y)
+		min_y[0] = minf(min_y[0], car.global_position.y)
+		if not car.is_on_floor(): air[0] += 1)
+	var top := 30.0 * tan(deg_to_rad(7.0))
+	_note(ctx, "z end %.1f, max y %.2f (plateau %.2f), min y %.2f, airborne frames %d, speed %.0f km/h" % [car.global_position.z, max_y[0], top, min_y[0], air[0], car.telemetry.speed_kmh])
+	_check(ctx, car.global_position.z > 50.0, "crossed the hill")
+	_check(ctx, absf(max_y[0] - top) < 0.6, "climbed to plateau height")
+	_check(ctx, min_y[0] > -0.2, "never sank through the road")
+	_check(ctx, absf(car.global_position.y) < 0.15, "back on flat ground")
+	_check(ctx, air[0] < 30, "no big launches over crests (airborne frames %d)" % air[0])
+
+
+func _t_drift(ctx: Dictionary) -> void:
+	_place(Vector3(-120, 0.05, 150), 0.0)  # open grass, nothing to hit
+	await _drive(3.5, VehicleInputFrame.make(0, 1, 0))
+	var seen := {}
+	var max_slip := [0.0]
+	var probe := func() -> void:
+		seen[car.telemetry.drift_state] = true
+		max_slip[0] = maxf(max_slip[0], absf(car.telemetry.slip_angle_deg))
+	await _drive(0.4, VehicleInputFrame.make(-1, 1, 0, true), probe)
+	await _drive(1.6, VehicleInputFrame.make(-0.6, 1, 0), probe)
+	await _drive(1.0, VehicleInputFrame.make(0.6, 0.5, 0), probe)
+	await _drive(2.5, VehicleInputFrame.make(0, 0.5, 0), probe)
+	_note(ctx, "states %s, max slip %.1f°, final %s, %.0f km/h" % [seen.keys(), max_slip[0], car.telemetry.drift_state, car.telemetry.speed_kmh])
+	_check(ctx, seen.has("DRIFTING"), "entered DRIFTING in engine physics")
+	_check(ctx, max_slip[0] > 12.0, "observable slip angle")
+	_check(ctx, car.telemetry.drift_state == "GRIP", "recovered to GRIP")
+	_check(ctx, max_slip[0] <= car.spec.max_slip_angle_deg + 8.0, "slip bounded")
+	_check(ctx, car.telemetry.speed_kmh > 40.0, "keeps speed through drift")
+
+
+func _t_pause(ctx: Dictionary) -> void:
+	_place(TestGroundBuilder.SPAWN, 0.0)
+	await _drive(1.0, VehicleInputFrame.make(0, 1, 0))
+	var adapter: InputAdapter = main.get("input_adapter")
+	adapter.touch.touch_down(0, TouchState.Ctl.GAS)
+	main.call("_on_interrupted", "blur")
+	_check(ctx, paused, "blur pauses the game")
+	_check(ctx, adapter.touch.finger_count() == 0, "touches released on blur")
+	_check(ctx, car.input_frame.throttle == 0.0, "car throttle zeroed on blur")
+	var p0 := car.global_position
+	for i in 30:
+		await physics_frame
+	_check(ctx, car.global_position.distance_to(p0) < 0.001, "car frozen while paused")
+	main.call("set_paused", false)
+	_check(ctx, not paused, "resume")
+	_check(ctx, adapter.sample().throttle == 0.0, "no stuck throttle after resume")
