@@ -15,6 +15,8 @@ func _run() -> void:
 	for def: Dictionary in TrackCatalog.all():
 		await _track(def, false)
 		await _track(def, true)
+	for car_id: String in ["coupe", "muscle", "sedan"]:
+		await _car_lap(car_id)
 	print("\nT2-TRACK SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
 	var out := OS.get_environment("TOUGE_TEST_JSON")
 	if out != "":
@@ -161,6 +163,53 @@ func _track(def: Dictionary, rev: bool) -> void:
 	if not ok: failed += 1
 	results.append({"test": "%s%s_end_to_end" % [def["id"], "_rev" if rev else ""], "pass": ok, "failures": fails, "notes": notes})
 	print("%s  %s %s %s end_to_end" % ["PASS" if ok else "FAIL", def["id"], def["name"], "REVERSE" if rev else "FORWARD"])
+	for x: String in fails: print("      ✗ ", x)
+	for x: String in notes: print("      · ", x)
+	main.queue_free()
+	await physics_frame
+	await physics_frame
+
+
+## Every other car body: built from the catalog, driven start to finish on TRK-01 by the autopilot.
+func _car_lap(car_id: String) -> void:
+	GameConfig.track_id = "TRK-01"
+	GameConfig.reverse = false
+	GameConfig.car_id = car_id
+	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	await physics_frame
+	var car: ArcadeCar = main.get("car")
+	var path: TrackPath = main.get("track_path")
+	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
+	var fails: Array = []
+	var notes: Array = []
+	if car.spec.car_id != car_id: fails.append("spawned %s instead of %s" % [car.spec.car_id, car_id])
+	for w: String in ["FL", "FR", "RL", "RR"]:
+		if car.get_node_or_null("Visual/Wheels/%s/Spin" % w) == null: fails.append("wheel %s missing" % w)
+	if car.get_node_or_null("Visual/Body") == null: fails.append("body missing")
+	for i in 60:
+		car.set_input(VehicleInputFrame.new())
+		await physics_frame
+	if not car.is_on_floor(): fails.append("not on floor at spawn")
+	var driver := PathDriver.new(path)
+	driver.index = path.nearest_index(car.global_position)
+	var finish_s := path.length - 40.0
+	var t := 0.0
+	var top := 0.0
+	while t < 240.0 and driver.progress() < finish_s:
+		car.set_input(driver.drive(car))
+		await physics_frame
+		t += 1.0 / 60.0
+		top = maxf(top, car.telemetry.speed_kmh)
+	var finished := driver.progress() >= finish_s
+	notes.append("finished=%s time=%.1f s, top %.0f km/h, wall hits %d" % [finished, t, top, car.telemetry.wall_hits])
+	if not finished: fails.append("did not reach finish (s=%.0f / %.0f)" % [driver.progress(), finish_s])
+	if car.telemetry.wall_hits > 3: fails.append("autopilot hit walls %d times" % car.telemetry.wall_hits)
+	if car.telemetry.resets > 0: fails.append("fell out of world (auto reset)")
+	var ok := fails.is_empty()
+	if not ok: failed += 1
+	results.append({"test": "car_%s_TRK-01_lap" % car_id, "pass": ok, "failures": fails, "notes": notes})
+	print("%s  car %s TRK-01 lap" % ["PASS" if ok else "FAIL", car_id])
 	for x: String in fails: print("      ✗ ", x)
 	for x: String in notes: print("      · ", x)
 	main.queue_free()

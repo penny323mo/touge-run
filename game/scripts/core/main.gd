@@ -6,6 +6,7 @@ extends Node3D
 var input_adapter: InputAdapter
 var car: ArcadeCar
 var camera: ChaseCamera
+var speed_fx: SpeedFx
 var hud: Hud
 var touch_controls: TouchControls
 var perf: PerformanceMonitor
@@ -102,6 +103,9 @@ func _ready() -> void:
 	add_child(camera)
 	camera.current = true
 	camera.snap_to_target()
+	speed_fx = SpeedFx.new()
+	speed_fx.name = "SpeedFx"
+	camera.add_child(speed_fx)
 
 	input_adapter = InputAdapter.new()
 	input_adapter.name = "InputAdapter"

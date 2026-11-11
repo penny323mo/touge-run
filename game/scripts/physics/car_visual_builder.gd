@@ -133,6 +133,7 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 	for child: Node in src.get_children():
 		var mi := child as MeshInstance3D
 		src.remove_child(mi)
+		mi.owner = null
 		for s in mi.mesh.get_surface_count():
 			var m := mi.mesh.surface_get_material(s) as StandardMaterial3D
 			if not mats.has(m):
@@ -152,6 +153,9 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 		mi.position = Vector3.ZERO
 		spin.add_child(mi)
 		_blur_disc(pivot, float(src.get_meta("wheel_radius", spec.wheel_radius)) * 0.7, 0.12)
+	# The holder outlives its mesh instances: keep the shared override materials referenced until
+	# then, otherwise freeing the scene updates instances that still point at freed materials.
+	car.set_meta("body_materials", mats.values())
 	src.free()
 
 

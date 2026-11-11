@@ -61,6 +61,10 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - B12（2026-11-11，Penny：「點解轉顏色就當第二部」）：選車清單改為四個**唔同車身**——CONCEPT GT（原有授權概念超跑）、SPORT COUPE、V8 MUSCLE、STREET SEDAN（三個 Quaternius CC0 低面數車身，`tools/prep_cars.gd` 轉換）。刪走兩個換色車同程序生成嘅 RETRO COUPE。新三架係低面數模型，細節明顯唔及概念超跑；寫實級無品牌車模要 Penny 提供檔案或者 Sketchfab 下載權限先做到。
 - 測試（`evidence/tests/B12-20261111T153816Z`）：T1 42/42、T2 8/8、賽道 8/8、賽事 1/1、引擎錯誤 0（自動測試只用 CONCEPT GT 行車；另外三架只喺瀏覽器截圖核對過外觀）。
 
+- B13（2026-11-12，Agent 自行試玩後決定）：**速度感**——85 km/h 起有風線掠過鏡頭、畫面四邊收暗、鏡頭微震，撞欄時鏡頭震一下（`game/scripts/camera/speed_fx.gd`，只係視覺，唔影響操控）。SPORT COUPE 由死白改為銀灰。配速幽靈車用現時 CONCEPT GT 調校重新烘過（1'08"–1'24"）。
+- B13 修正：新增「每架車跑一圈」測試後，捉到三個低面數車身喺場景釋放（即返回選單）時會出引擎錯誤 `Parameter "material" is null`（原生 GL 同 headless 都重現到）；原因係共用嘅覆蓋材質早過網格實例被釋放，已修正並重測為 0。
+- 測試（`evidence/tests/B13-20261111T235555Z`）：T1 45/45、T2 場景 8/8、T2 賽道 **11/11**（原有 8 條 + COUPE / MUSCLE / SEDAN 各自由自動駕駛跑完 TRK-01，0 撞欄）、T2 賽事 1/1、引擎錯誤 0。**iPhone 未驗證**（風線係 48 粒 CPU 粒子，預計影響細，但未量）。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
