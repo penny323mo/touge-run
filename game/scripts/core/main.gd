@@ -25,6 +25,7 @@ var is_phone: bool = false
 var shadows_on: bool = true
 var _quality_locked: bool = false
 const SKY_YAW_DEG := 0.0
+const GHOST_ALPHA := 0.55
 var director: RaceDirector          ## null on the proving ground (no track)
 var _spawn: Transform3D
 var _beep: AudioStreamPlayer
@@ -33,6 +34,15 @@ var _split_text: String = ""
 var _split_timer: float = 0.0
 var _progress: float = 0.0
 var _progress_index: int = -1
+var drift_score: DriftScore = DriftScore.new()
+var ghost_rec: GhostRun = GhostRun.new()      ## this run, being recorded
+var ghost_play: GhostRun                      ## best run for this track/direction/car, if any
+var ghost_node: Node3D
+var _ghost_mat: StandardMaterial3D
+var _wall_hit_pending: bool = false
+var best_drift: int = 0
+var _ghost_index: int = -1
+var ghost_is_pace: bool = false
 
 ## "touge" = TRK-01 mountain road (default); "proving" = flat physics proving ground (tests).
 @export var world_kind: String = "touge"
@@ -137,6 +147,7 @@ func _ready() -> void:
 		best_ms = SaveService.best_ms(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 	hud.set_track(track_path)
 	hud.touch_layout = touch_controls.visible
+	hud.debug_label.visible = web.query_param("debug") == "1"
 	touch_controls.touch_detected.connect(func() -> void: hud.touch_layout = true)
 	_spawn = car.global_transform
 	if track_path != null:
@@ -147,6 +158,18 @@ func _ready() -> void:
 		_beep = _sfx("beep")
 		_go = _sfx("go")
 		_progress_index = track_path.nearest_index(car.global_position)
+		car.wall_hit.connect(func(_impact: float) -> void: _wall_hit_pending = true)
+		best_drift = SaveService.best_drift(TrackCatalog.run_key(track_def, reverse), car_def["id"])
+		if web.query_param("ghost") != "0":
+			ghost_play = GhostRun.load_run(TrackCatalog.run_key(track_def, reverse), car_def["id"])
+			if ghost_play == null:
+				# No record yet: race the baked pace run (a tidy, unhurried lap) instead.
+				var pace := "res://game/resources/ghosts/%s.res" % TrackCatalog.run_key(track_def, reverse).to_lower()
+				if ResourceLoader.exists(pace):
+					ghost_play = GhostRun.new()
+					ghost_play.data = (load(pace) as GhostData).data
+					ghost_is_pace = true
+		_build_ghost()
 		# Dev starts (?s=) skip the countdown and never count for records.
 		var s0 := track_path.distance_at(_progress_index)
 		director.start(track_path.length, s0, s0 < 60.0)
@@ -321,6 +344,10 @@ func restart_run() -> void:
 	new_record = false
 	hud.results = {}
 	_split_text = ""
+	drift_score.reset()
+	ghost_rec.clear()
+	_ghost_index = -1
+	_wall_hit_pending = false
 	director.start(track_path.length, track_path.distance_at(_progress_index), true)
 
 
@@ -337,12 +364,23 @@ func _on_checkpoint(index: int, time_ms: int) -> void:
 func _on_finished(final_ms: int) -> void:
 	var key := TrackCatalog.run_key(track_def, reverse)
 	var prev := SaveService.best_ms(key, car_def["id"])
+	drift_score.bank()
+	var drift_record := false
 	if director.valid:
 		new_record = SaveService.submit(key, car_def["id"], final_ms)
 		best_ms = SaveService.best_ms(key, car_def["id"])
+		drift_record = SaveService.submit_drift(key, car_def["id"], drift_score.total)
+		best_drift = SaveService.best_drift(key, car_def["id"])
+		# The ghost is always the run that holds the record.
+		if new_record:
+			ghost_rec.save(key, car_def["id"])
+			ghost_play = ghost_rec
+			ghost_rec = GhostRun.new()
+			ghost_is_pace = false
 	hud.results = {"time_ms": director.time_ms(), "penalty_ms": director.penalty_ms, "final_ms": final_ms,
 		"best_ms": best_ms, "prev_best_ms": prev, "new_record": new_record, "valid": director.valid,
-		"splits": Array(director.splits_ms)}
+		"splits": Array(director.splits_ms), "drift": drift_score.total, "drift_best_chain": drift_score.best_chain,
+		"drift_best": best_drift, "drift_record": drift_record}
 	_play(_go)
 
 
@@ -358,6 +396,9 @@ func _process(delta: float) -> void:
 	hud.penalty_ms = director.penalty_ms if director != null else 0
 	_split_timer = maxf(_split_timer - delta, 0.0)
 	hud.split_text = _split_text if _split_timer > 0.0 else ""
+	hud.drift = drift_score
+	hud.ghost_gap_s = _ghost_gap()
+	hud.ghost_label = "PACE" if ghost_is_pace else "BEST"
 	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string(),
 		(director.final_ms() / 1000.0) if director != null else 0.0, finished, _progress, BuildInfo.short_label(build))
 	_publish_timer += delta
@@ -379,6 +420,8 @@ func _process(delta: float) -> void:
 			"quality": {"shadows": shadows_on, "render_scale": get_viewport().scaling_3d_scale, "msaa": get_viewport().msaa_3d, "glow": world_env.glow_enabled},
 			"run": {"time_s": snappedf((director.final_ms() / 1000.0) if director != null else 0.0, 0.001), "finished": finished, "progress": snappedf(_progress, 0.0001)},
 			"race": race,
+			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
+			"ghost": {"loaded": ghost_play != null, "pace": ghost_is_pace, "samples": ghost_play.count() if ghost_play != null else 0, "visible": ghost_node != null and ghost_node.visible, "recording": ghost_rec.count()},
 		})
 
 
@@ -389,6 +432,72 @@ func _update_run(delta: float) -> void:
 	var s := track_path.distance_at(_progress_index)
 	_progress = s / track_path.length
 	director.update(delta, s)
+	var running := director.phase == RaceDirector.Phase.RUNNING
+	if running:
+		ghost_rec.record(director.elapsed, car.global_position, car.state.heading)
+		var t := car.telemetry
+		drift_score.update(delta, t.drift_state == "DRIFTING", t.slip_angle_deg, t.speed_kmh, _wall_hit_pending)
+	_wall_hit_pending = false
+	_update_ghost(running)
+
+
+## Translucent copy of the player's car that replays the record run.
+func _build_ghost() -> void:
+	if ghost_play == null or ghost_node != null:
+		return
+	ghost_node = Node3D.new()
+	ghost_node.name = "Ghost"
+	ghost_node.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(ghost_node)
+	CarVisualBuilder.build_visual(ghost_node, car.spec, car.look)
+	_ghost_mat = StandardMaterial3D.new()
+	_ghost_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ghost_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_ghost_mat.albedo_color = Color(0.35, 0.82, 1.0, GHOST_ALPHA)
+	_ghost_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
+	for n: Node in ghost_node.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.name == "ContactShadow" or mi.name == "Blur":
+			mi.visible = false
+			continue
+		mi.material_override = _ghost_mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.lod_bias = 0.35        # a ghost can be a coarse silhouette: far fewer triangles than the hero car
+	ghost_node.visible = false
+
+
+func _update_ghost(running: bool) -> void:
+	if ghost_play == null:
+		return
+	if ghost_node == null:
+		_build_ghost()
+	var t := director.elapsed
+	ghost_node.visible = running and t <= ghost_play.duration() + 0.5
+	hud.ghost_visible = ghost_node.visible
+	if not ghost_node.visible:
+		return
+	var a := ghost_play.sample(t)
+	var b := ghost_play.sample(t + 0.1)
+	var pa: Vector3 = a["pos"]
+	hud.ghost_world = pa
+	var d: Vector3 = (b["pos"] as Vector3) - pa
+	var pitch := atan2(d.y, maxf(Vector2(d.x, d.z).length(), 0.3))
+	ghost_node.global_transform = Transform3D(Basis(Vector3.UP, a["heading"]) * Basis(Vector3.RIGHT, pitch), pa)
+	# Fade out when it is right on top of the player so it never hides the road.
+	_ghost_mat.albedo_color.a = GHOST_ALPHA * smoothstep(2.5, 9.0, pa.distance_to(car.global_position))
+
+
+## Seconds ahead (+) or behind (-) of the ghost at the player's current point on the road; NAN if none.
+func _ghost_gap() -> float:
+	if ghost_play == null or director == null or director.phase != RaceDirector.Phase.RUNNING or director.elapsed < 1.0:
+		return NAN
+	var t := director.elapsed
+	if t > ghost_play.duration():
+		return NAN
+	var gp: Vector3 = ghost_play.sample(t)["pos"]
+	_ghost_index = track_path.nearest_index(gp, _ghost_index)
+	var gap_m := track_path.distance_at(_progress_index) - track_path.distance_at(_ghost_index)
+	return gap_m / maxf(car.state.speed(), 8.0)
 
 
 func go_to_menu() -> void:

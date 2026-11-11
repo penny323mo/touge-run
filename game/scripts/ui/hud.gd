@@ -25,6 +25,11 @@ var results_panel: ColorRect
 var retry_button: Button
 var results_menu_button: Button
 var debug_label: Label
+var drift: DriftScore
+var ghost_gap_s: float = NAN     ## + = ahead of the ghost
+var ghost_label: String = "GHOST"
+var ghost_visible: bool = false
+var ghost_world: Vector3 = Vector3.ZERO
 
 var _font: Font
 var _speed_kmh: float = 0.0
@@ -158,8 +163,12 @@ func _draw() -> void:
 		_draw_timer(Vector2(26, 18), 1.0)
 		_draw_minimap(Rect2(26, vp.y - 236, 200, 200))
 		_draw_tacho(Vector2(vp.x - 178, vp.y - 176), 138.0)
-	if _drift and results.is_empty():
-		_text("DRIFT", Vector2(vp.x * 0.5 - 62, 92 if not touch_layout else 60), 40, Color(1.0, 0.8, 0.15))
+	if results.is_empty():
+		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 76.0))
+		if not is_nan(ghost_gap_s) and countdown == 0:
+			var ahead := ghost_gap_s >= 0.0
+			_centred("%s  %s%.2f" % [ghost_label, "-" if ahead else "+", absf(ghost_gap_s)], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0),
+				28 if not touch_layout else 22, Color(0.4, 1.0, 0.5) if ahead else Color(1.0, 0.5, 0.42))
 	if countdown > 0:
 		_centred(str(countdown), Vector2(vp.x * 0.5, vp.y * 0.46), 190, Color.WHITE)
 	elif go_flash:
@@ -168,6 +177,27 @@ func _draw() -> void:
 		_centred(split_text, Vector2(vp.x * 0.5, vp.y * 0.26), 34, Color(1.0, 0.92, 0.3))
 	if not results.is_empty():
 		_draw_results(vp)
+
+
+## Drift chain (live), banked pop-up and lost notice, centred at the top.
+func _draw_drift(c: Vector2) -> void:
+	if drift == null:
+		if _drift:
+			_centred("DRIFT", c, 40, Color(1.0, 0.8, 0.15))
+		return
+	if drift.active():
+		var m := drift.multiplier()
+		var col := Color(1.0, 0.8, 0.15).lerp(Color(1.0, 0.35, 0.1), (m - 1.0) / (DriftScore.MAX_MULT - 1.0))
+		_centred("DRIFT  %d" % int(drift.chain), c, 40, col)
+		if m > 1.0:
+			_centred("x%.1f" % m, c + Vector2(0, 34), 26, col)
+	elif drift.banked_age < 1.6:
+		var a := clampf(1.6 - drift.banked_age, 0.0, 1.0)
+		_centred("+%d" % drift.last_banked, c - Vector2(0, drift.banked_age * 14.0), 40, Color(0.4, 1.0, 0.5, a))
+	elif drift.lost_age < 1.0:
+		_centred("CHAIN LOST", c, 30, Color(1.0, 0.4, 0.35, 1.0 - drift.lost_age))
+	elif _drift:
+		_centred("DRIFT", c, 40, Color(1.0, 0.8, 0.15))
 
 
 func _centred(s: String, centre_baseline: Vector2, fs: int, col: Color) -> void:
@@ -207,7 +237,11 @@ func _draw_results(vp: Vector2) -> void:
 	for i in splits.size():
 		parts.append("S%d %s" % [i + 1, SaveService.format_ms(int(splits[i]))])
 	if not parts.is_empty():
-		_centred("   ".join(parts), Vector2(c.x, card.position.y + 340), 18, Color(1, 1, 1, 0.7))
+		_centred("   ".join(parts), Vector2(c.x, card.position.y + 322), 18, Color(1, 1, 1, 0.7))
+	var dp: int = results.get("drift", 0)
+	if dp > 0:
+		var tail := "NEW BEST" if results.get("drift_record", false) else "best %d" % int(results.get("drift_best", 0))
+		_centred("DRIFT  %d pts   (%s)" % [dp, tail], Vector2(c.x, card.position.y + 352), 20, Color(1.0, 0.8, 0.15))
 
 
 func _draw_timer(pos: Vector2, k: float) -> void:
@@ -225,8 +259,8 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(_progress, 0.0, 1.0), bar.size.y)), Color(1.0, 0.75, 0.1))
 	var best_col := Color(0.4, 1.0, 0.5) if new_record else Color(1, 1, 1, 0.9)
 	_text(("NEW RECORD  " if new_record else "BEST  ") + SaveService.format_ms(best_ms), pos + Vector2(0, 128 * k), int(20 * k), best_col)
-	if not touch_layout:
-		_text("%.2f / %.2f km   %s" % [_progress * _track_len / 1000.0, _track_len / 1000.0, title_text], pos + Vector2(0, 154), 16, Color(1, 1, 1, 0.8))
+	if drift != null and drift.total > 0:
+		_text("DRIFT  %d" % drift.total, pos + Vector2(0, 154 * k), int(20 * k), Color(1.0, 0.8, 0.15))
 
 
 func _draw_minimap(r: Rect2) -> void:
@@ -242,6 +276,9 @@ func _draw_minimap(r: Rect2) -> void:
 	draw_polyline(pts, Color(0.95, 0.95, 0.95), 3.5, true)
 	draw_circle(pts[0], 4.0, Color(0.3, 0.9, 0.4))
 	draw_circle(pts[pts.size() - 1], 4.0, Color(0.95, 0.3, 0.25))
+	if ghost_visible and has_meta("map_min"):
+		var g := (Vector2(ghost_world.x, ghost_world.z) - (get_meta("map_min") as Vector2)) / float(get_meta("map_span"))
+		draw_circle(inner.position + g * inner.size.x, 4.5, Color(0.75, 0.95, 1.0, 0.9))
 	var c := inner.position + _car_map * inner.size.x
 	draw_circle(c, 7.0, Color(0, 0, 0, 0.9))
 	draw_circle(c, 5.0, Color(0.25, 0.75, 1.0))
@@ -282,7 +319,7 @@ func _plate(r: Rect2, col: Color) -> void:
 
 
 func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
-	draw_string_outline(_font, baseline, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, maxi(fs / 6, 3), Color(0, 0, 0, 0.85))
+	draw_string_outline(_font, baseline, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, maxi(fs / 6, 3), Color(0, 0, 0, 0.85 * col.a))
 	draw_string(_font, baseline, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 
 

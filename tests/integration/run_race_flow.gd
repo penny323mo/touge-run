@@ -18,6 +18,7 @@ func _check(cond: bool, msg: String) -> void:
 
 func _run() -> void:
 	SaveService.wipe()
+	GhostRun.wipe("TRK-02", "gt")
 	GameConfig.track_id = "TRK-02"
 	GameConfig.car_id = "gt"
 	GameConfig.reverse = false
@@ -93,7 +94,24 @@ func _run() -> void:
 	_check(car.global_position.distance_to(p0) < 1.0, "retry puts the car back on the start line")
 	_check(not hud.results_panel.visible, "results hidden after retry")
 	_check(SaveService.best_ms("TRK-02", "gt") > 0, "record survives a retry")
+
+	# 5. ghost: the record run was saved and replays from GO on the next attempt
+	var ghost: GhostRun = main.get("ghost_play")
+	_check(ghost != null and ghost.count() > 100, "record run kept as the ghost (%d samples)" % (ghost.count() if ghost != null else 0))
+	_check(GhostRun.load_run("TRK-02", "gt") != null, "ghost saved to disk")
+	for i in 400:
+		feed.call(VehicleInputFrame.make(0, 0, 0))
+		await physics_frame
+		await process_frame
+	var gnode: Node3D = main.get("ghost_node")
+	_check(gnode != null and gnode.visible, "ghost car visible after GO")
+	if gnode != null:
+		_check(gnode.global_position.distance_to(car.global_position) > 20.0, "ghost drives away from a parked player (%.0f m)" % gnode.global_position.distance_to(car.global_position))
+		_check(absf(path.positions[path.nearest_index(gnode.global_position)].distance_to(gnode.global_position)) < 6.0, "ghost is on the road")
+	_check(float(main.call("_ghost_gap")) < -0.5, "gap shows the player behind the ghost")
+	notes.append("drift score of the autopilot run: %d" % int(hud.results.get("drift", 0)) if false else "ghost samples: %d" % (ghost.count() if ghost != null else 0))
 	SaveService.wipe()
+	GhostRun.wipe("TRK-02", "gt")
 
 	var ok := fails.is_empty()
 	print("%s  race_flow_trk02" % ("PASS" if ok else "FAIL"))

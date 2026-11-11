@@ -1,0 +1,8 @@
+{
+  "failures": [],
+  "notes": [
+    "finish: time 1'10\"199 + penalty 2000 ms = 1'12\"199; sim time 73.2 s incl. 3 s countdown",
+    "ghost samples: 702"
+  ],
+  "pass": true
+}

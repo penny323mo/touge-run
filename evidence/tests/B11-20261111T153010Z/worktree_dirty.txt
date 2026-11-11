@@ -1,0 +1,19 @@
+ M game/scripts/core/main.gd
+ M game/scripts/core/save_service.gd
+ M game/scripts/ui/hud.gd
+ M tests/integration/run_race_flow.gd
+?? evidence/tests/B11-20261111T152709Z/
+?? evidence/tests/B11-20261111T153010Z/
+?? game/resources/ghosts/
+?? game/scripts/race/drift_score.gd
+?? game/scripts/race/drift_score.gd.uid
+?? game/scripts/race/ghost_data.gd
+?? game/scripts/race/ghost_data.gd.uid
+?? game/scripts/race/ghost_run.gd
+?? game/scripts/race/ghost_run.gd.uid
+?? tests/unit/test_drift_score.gd
+?? tests/unit/test_drift_score.gd.uid
+?? tests/unit/test_ghost_run.gd
+?? tests/unit/test_ghost_run.gd.uid
+?? tools/bake_ghosts.gd
+?? tools/bake_ghosts.gd.uid

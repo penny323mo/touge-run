@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+88b34378.dirty","built_utc":"2026-11-11T15:29:35Z","commit":"88b34378713a67b047f1bf86be3c3384afea8948","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  race_flow_trk02
+      · finish: time 1'10"199 + penalty 2000 ms = 1'12"199; sim time 73.2 s incl. 3 s countdown
+      · ghost samples: 702
+
+T2-RACE SUMMARY: 1 PASS / 1 RUN / 0 FAIL

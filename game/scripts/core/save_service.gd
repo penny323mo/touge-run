@@ -40,6 +40,25 @@ static func submit(track_id: String, car_id: String, ms: int) -> bool:
 	return true
 
 
+static func best_drift(track_id: String, car_id: String) -> int:
+	_load()
+	return int((_data.get("drift", {}) as Dictionary).get(track_id + "|" + car_id, 0))
+
+
+## Stores the drift score if it beats the previous best. Returns true when it is a new best.
+static func submit_drift(track_id: String, car_id: String, points: int) -> bool:
+	_load()
+	if points <= 0 or points <= best_drift(track_id, car_id):
+		return false
+	if not _data.has("drift"):
+		_data["drift"] = {}
+	(_data["drift"] as Dictionary)[track_id + "|" + car_id] = points
+	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(_data))
+	return true
+
+
 static func format_ms(ms: int) -> String:
 	if ms <= 0:
 		return "--'--\"---"

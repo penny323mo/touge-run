@@ -1,0 +1,43 @@
+extends TestCase
+
+
+func _slide(d: DriftScore, seconds: float, slip := 30.0, kmh := 100.0) -> void:
+	for i in int(seconds * 60.0):
+		d.update(1.0 / 60.0, true, slip, kmh, false)
+
+
+func test_chain_grows_then_banks_after_grip() -> void:
+	var d := DriftScore.new()
+	_slide(d, 1.0)
+	check(d.chain > 100.0 and d.total == 0, "chain builds, nothing banked yet (chain %.0f)" % d.chain)
+	var c := int(d.chain)
+	for i in 30:
+		d.update(1.0 / 60.0, false, 2.0, 100.0, false)
+	check(d.total == 0, "not banked after 0.5 s of grip (linking window)")
+	for i in 20:
+		d.update(1.0 / 60.0, false, 2.0, 100.0, false)
+	check(d.total == c and d.chain == 0.0 and d.last_banked == c, "banked %d (total %d)" % [c, d.total])
+
+
+func test_wall_hit_loses_chain() -> void:
+	var d := DriftScore.new()
+	_slide(d, 1.0)
+	d.update(1.0 / 60.0, true, 30.0, 100.0, true)
+	check(d.chain == 0.0 and d.total == 0 and d.lost_age < 0.1, "chain lost on wall hit")
+
+
+func test_multiplier_builds_and_caps() -> void:
+	var d := DriftScore.new()
+	_slide(d, 1.0)
+	check(is_equal_approx(d.multiplier(), 1.0), "x1 in the first 1.5 s")
+	_slide(d, 1.0)
+	check(is_equal_approx(d.multiplier(), 1.5), "x1.5 after 2 s (got %.1f)" % d.multiplier())
+	_slide(d, 20.0)
+	check(is_equal_approx(d.multiplier(), DriftScore.MAX_MULT), "capped")
+
+
+func test_slow_or_straight_does_not_score() -> void:
+	var d := DriftScore.new()
+	_slide(d, 2.0, 30.0, 20.0)
+	_slide(d, 2.0, 3.0, 120.0)
+	check(d.chain == 0.0, "no points below min speed / slip")
