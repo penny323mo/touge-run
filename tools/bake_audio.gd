@@ -13,6 +13,8 @@ func _initialize() -> void:
 	_save("skid", _skid(1.6), true)
 	_save("wind", _wind(2.0), true)
 	_save("impact", _impact(0.35), false)
+	_save("beep", _tone(0.16, 660.0), false)
+	_save("go", _tone(0.5, 1320.0), false)
 	quit()
 
 
@@ -131,4 +133,15 @@ func _impact(secs: float) -> PackedFloat32Array:
 		var t := float(i) / RATE
 		y += (src[i] - y) * 0.25
 		out[i] = (y * 0.8 + sin(TAU * 70.0 * t) * 0.9) * exp(-t * 16.0)
+	return out
+
+
+func _tone(secs: float, freq: float) -> PackedFloat32Array:
+	var n := int(secs * RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for i in n:
+		var t := float(i) / RATE
+		var env := minf(t / 0.008, 1.0) * minf((secs - t) / 0.05, 1.0)
+		out[i] = (sin(TAU * freq * t) + 0.3 * sin(TAU * freq * 2.0 * t)) * env
 	return out

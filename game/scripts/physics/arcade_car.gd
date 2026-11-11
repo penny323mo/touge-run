@@ -61,6 +61,8 @@ func set_input(frame: VehicleInputFrame) -> void:
 
 func _physics_process(dt: float) -> void:
 	if input_frame.reset:
+		# Standalone use (tests, proving ground without a race): reset to spawn. In a race the
+		# main scene intercepts the reset flag first and recovers the car on the road instead.
 		reset_to_spawn()
 		input_frame.reset = false
 		return

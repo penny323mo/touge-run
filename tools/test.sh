@@ -14,8 +14,10 @@ TOUGE_TEST_JSON="$PWD/$OUT/t2_track.json" ./tools/godot.sh --headless --fixed-fp
 T2B=${PIPESTATUS[0]}
 git rev-parse HEAD > "$OUT/commit.txt" 2>/dev/null || echo "no-commit" > "$OUT/commit.txt"
 git status --porcelain > "$OUT/worktree_dirty.txt" 2>/dev/null || true
+TOUGE_TEST_JSON="$PWD/$OUT/t2_race.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_race_flow.gd 2>&1 | tee "$OUT/t2_race.log" | grep -vE '^\s*$|^Godot Engine'
+T2C=${PIPESTATUS[0]}
 # Any engine ERROR line in the scene/track logs is a failure even if assertions passed.
-ERRS=$(grep -c "^ERROR\|SCRIPT ERROR" "$OUT/t2_scene.log" "$OUT/t2_track.log" | awk -F: '{s+=$2} END {print s+0}')
+ERRS=$(grep -c "^ERROR\|SCRIPT ERROR" "$OUT/t2_scene.log" "$OUT/t2_track.log" "$OUT/t2_race.log" | awk -F: '{s+=$2} END {print s+0}')
 if [[ "$ERRS" != "0" ]]; then echo "ENGINE ERRORS in logs: $ERRS"; T2B=1; else echo "engine error lines in T2 logs: 0"; fi
-echo "evidence: $OUT  (T0=$T0 T1=$T1 T2=$T2 T2-track=$T2B)"
-exit $(( T0 | T1 | T2 | T2B ))
+echo "evidence: $OUT  (T0=$T0 T1=$T1 T2=$T2 T2-track=$T2B T2-race=$T2C)"
+exit $(( T0 | T1 | T2 | T2B | T2C ))

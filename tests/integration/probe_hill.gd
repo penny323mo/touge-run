@@ -5,7 +5,7 @@ func _run() -> void:
 	root.add_child(main)
 	await physics_frame
 	var car: ArcadeCar = main.get("car")
-	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(car.set_input)
+	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
 	car.reset_to_spawn(Transform3D(Basis(Vector3.UP, PI), Vector3(80, 0.05, -80)))
 	for i in 540:
 		car.set_input(VehicleInputFrame.make(0, 0.8, 0))

@@ -32,7 +32,7 @@ func _track(def: Dictionary, rev: bool) -> void:
 	var car: ArcadeCar = main.get("car")
 	var path: TrackPath = main.get("track_path")
 	var theme: Dictionary = main.get("theme")
-	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(car.set_input)
+	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
 	var fails: Array = []
 	var notes: Array = []
 

@@ -1,0 +1,28 @@
+ M docs/DECISIONS.md
+ M docs/STATUS.md
+ M game/scripts/core/main.gd
+ M game/scripts/core/save_service.gd
+ M game/scripts/core/track_builder.gd
+ M game/scripts/physics/arcade_car.gd
+ M game/scripts/ui/hud.gd
+ M tests/integration/probe_hill.gd
+ M tests/integration/run_scene_tests.gd
+ M tests/integration/run_track_tests.gd
+ M tools/bake_audio.gd
+ M tools/test.sh
+?? evidence/tests/B10-20261111T113755Z/
+?? evidence/tests/B10-20261111T113931Z/
+?? evidence/web/B10-countdown.png
+?? evidence/web/B10-go.png
+?? evidence/web/B10-results-844x390.png
+?? evidence/web/B10-results.png
+?? game/assets/audio/beep.res
+?? game/assets/audio/go.res
+?? game/assets/shaders/checker.gdshader
+?? game/assets/shaders/checker.gdshader.uid
+?? game/scripts/race/race_director.gd
+?? game/scripts/race/race_director.gd.uid
+?? tests/integration/run_race_flow.gd
+?? tests/integration/run_race_flow.gd.uid
+?? tests/unit/test_race_director.gd
+?? tests/unit/test_race_director.gd.uid

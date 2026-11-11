@@ -20,7 +20,7 @@ func _run() -> void:
 	car = main.get("car")
 	# Drive the car directly; detach the live keyboard/touch adapter.
 	var adapter: InputAdapter = main.get("input_adapter")
-	adapter.frame_ready.disconnect(car.set_input)
+	adapter.frame_ready.disconnect(Callable(main, "_on_frame"))
 
 	await _case("boot_settles_on_ground", _t_boot)
 	await _case("straight_line_acceleration", _t_straight)

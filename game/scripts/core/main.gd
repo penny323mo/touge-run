@@ -25,10 +25,12 @@ var is_phone: bool = false
 var shadows_on: bool = true
 var _quality_locked: bool = false
 const SKY_YAW_DEG := 0.0
-var _run_time: float = 0.0
-var _run_started: bool = false
-var _run_finished: bool = false
-var _run_from_start: bool = false
+var director: RaceDirector          ## null on the proving ground (no track)
+var _spawn: Transform3D
+var _beep: AudioStreamPlayer
+var _go: AudioStreamPlayer
+var _split_text: String = ""
+var _split_timer: float = 0.0
 var _progress: float = 0.0
 var _progress_index: int = -1
 
@@ -94,7 +96,7 @@ func _ready() -> void:
 	input_adapter = InputAdapter.new()
 	input_adapter.name = "InputAdapter"
 	add_child(input_adapter)
-	input_adapter.frame_ready.connect(car.set_input)
+	input_adapter.frame_ready.connect(_on_frame)
 	input_adapter.pause_requested.connect(toggle_pause)
 
 	perf = PerformanceMonitor.new()
@@ -127,21 +129,27 @@ func _ready() -> void:
 	ui.add_child(touch_controls)
 	hud.resume_button.pressed.connect(func() -> void: set_paused(false))
 	hud.menu_button.pressed.connect(go_to_menu)
-	hud.restart_button.pressed.connect(func() -> void:
-		car.reset_to_spawn()
-		set_paused(false))
+	hud.restart_button.pressed.connect(restart_run)
+	hud.retry_button.pressed.connect(restart_run)
+	hud.results_menu_button.pressed.connect(go_to_menu)
 	hud.title_text = "%s%s  /  %s" % [track_def.get("name", ""), " (REVERSE)" if reverse else "", car_def.get("name", "")]
 	if not track_def.is_empty():
 		best_ms = SaveService.best_ms(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 	hud.set_track(track_path)
 	hud.touch_layout = touch_controls.visible
 	touch_controls.touch_detected.connect(func() -> void: hud.touch_layout = true)
-	car.was_reset.connect(func() -> void:
-		_run_time = 0.0
-		_run_started = false
-		_run_finished = false
-		new_record = false
-		_progress_index = -1)
+	_spawn = car.global_transform
+	if track_path != null:
+		director = RaceDirector.new()
+		director.countdown_tick.connect(_on_countdown_tick)
+		director.checkpoint_passed.connect(_on_checkpoint)
+		director.finished.connect(_on_finished)
+		_beep = _sfx("beep")
+		_go = _sfx("go")
+		_progress_index = track_path.nearest_index(car.global_position)
+		# Dev starts (?s=) skip the countdown and never count for records.
+		var s0 := track_path.distance_at(_progress_index)
+		director.start(track_path.length, s0, s0 < 60.0)
 	_on_layout_changed()
 
 
@@ -259,17 +267,107 @@ func _auto_quality(stats: Dictionary) -> void:
 		_quality_locked = true
 
 
+func _sfx(name: String) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	var path := "res://game/assets/audio/%s.res" % name
+	if ResourceLoader.exists(path):
+		p.stream = load(path)
+	p.volume_db = -8.0
+	add_child(p)
+	return p
+
+
+func _play(p: AudioStreamPlayer) -> void:
+	if p != null and p.stream != null and DisplayServer.get_name() != "headless":
+		p.play()
+
+
+## Every input frame goes through here: reset = recover on the road (not back to the start), and
+## the car gets neutral input while the race is not running (countdown / after the finish).
+func _on_frame(frame: VehicleInputFrame) -> void:
+	if frame.reset:
+		frame.reset = false
+		recover_car()
+	if director != null and director.input_locked():
+		var hold := VehicleInputFrame.new()
+		# After the finish: brake to a stop, then release (a held brake at standstill means reverse).
+		hold.brake = 1.0 if director.phase == RaceDirector.Phase.FINISHED and car.state.v_fwd > 0.6 else 0.0
+		car.set_input(hold)
+	else:
+		car.set_input(frame)
+
+
+## Put the car back on the centreline where it is, stopped, pointing down the road (+ time penalty).
+func recover_car() -> void:
+	if track_path == null or director == null:
+		car.reset_to_spawn()
+		return
+	if director.phase != RaceDirector.Phase.RUNNING:
+		return
+	var s := maxf(track_path.distance_at(_progress_index) - 6.0, 0.0)
+	car.reset_to_spawn(TrackBuilder.spawn_transform(track_path, s))
+	camera.snap_to_target()
+	director.add_reset_penalty()
+
+
+func restart_run() -> void:
+	set_paused(false)
+	if director == null:
+		car.reset_to_spawn()
+		return
+	car.reset_to_spawn(_spawn)
+	camera.snap_to_target()
+	_progress_index = track_path.nearest_index(car.global_position)
+	new_record = false
+	hud.results = {}
+	_split_text = ""
+	director.start(track_path.length, track_path.distance_at(_progress_index), true)
+
+
+func _on_countdown_tick(number: int) -> void:
+	_play(_go if number == 0 else _beep)
+
+
+func _on_checkpoint(index: int, time_ms: int) -> void:
+	_split_text = "SECTOR %d   %s" % [index + 1, SaveService.format_ms(time_ms)]
+	_split_timer = 2.5
+	_play(_beep)
+
+
+func _on_finished(final_ms: int) -> void:
+	var key := TrackCatalog.run_key(track_def, reverse)
+	var prev := SaveService.best_ms(key, car_def["id"])
+	if director.valid:
+		new_record = SaveService.submit(key, car_def["id"], final_ms)
+		best_ms = SaveService.best_ms(key, car_def["id"])
+	hud.results = {"time_ms": director.time_ms(), "penalty_ms": director.penalty_ms, "final_ms": final_ms,
+		"best_ms": best_ms, "prev_best_ms": prev, "new_record": new_record, "valid": director.valid,
+		"splits": Array(director.splits_ms)}
+	_play(_go)
+
+
 func _process(delta: float) -> void:
 	var stats := perf.stats()
 	_update_run(delta)
 	_auto_quality(stats)
 	hud.best_ms = best_ms
-	hud.new_record = new_record and _run_finished
-	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string(), _run_time, _run_finished,
-		_progress, BuildInfo.short_label(build))
+	var finished := director != null and director.phase == RaceDirector.Phase.FINISHED
+	hud.new_record = new_record and finished
+	hud.countdown = director.countdown_number() if director != null else 0
+	hud.go_flash = director != null and director.phase == RaceDirector.Phase.RUNNING and director.elapsed < 0.9
+	hud.penalty_ms = director.penalty_ms if director != null else 0
+	_split_timer = maxf(_split_timer - delta, 0.0)
+	hud.split_text = _split_text if _split_timer > 0.0 else ""
+	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string(),
+		(director.final_ms() / 1000.0) if director != null else 0.0, finished, _progress, BuildInfo.short_label(build))
 	_publish_timer += delta
 	if _publish_timer >= 0.25:
 		_publish_timer = 0.0
+		var race := {}
+		if director != null:
+			race = {"phase": RaceDirector.Phase.keys()[director.phase], "countdown": director.countdown_number(),
+				"time_ms": director.time_ms(), "penalty_ms": director.penalty_ms, "final_ms": director.final_ms(),
+				"splits": Array(director.splits_ms), "valid": director.valid, "new_record": new_record}
 		web.publish({
 			"build": build,
 			"perf": stats,
@@ -279,29 +377,18 @@ func _process(delta: float) -> void:
 			"paused": get_tree().paused,
 			"track": track_def.get("id", ""), "reverse": reverse, "car": car_def.get("id", ""), "best_ms": best_ms,
 			"quality": {"shadows": shadows_on, "render_scale": get_viewport().scaling_3d_scale, "msaa": get_viewport().msaa_3d, "glow": world_env.glow_enabled},
-			"run": {"time_s": snappedf(_run_time, 0.001), "finished": _run_finished, "progress": snappedf(_progress, 0.0001)},
+			"run": {"time_s": snappedf((director.final_ms() / 1000.0) if director != null else 0.0, 0.001), "finished": finished, "progress": snappedf(_progress, 0.0001)},
+			"race": race,
 		})
 
 
-## Free-run timer: starts on first movement after a reset, stops at the finish gantry.
-## (Not the race system — no countdown, checkpoints or validity yet; that is M2 / RaceDirector.)
 func _update_run(delta: float) -> void:
-	if track_path == null or get_tree().paused:
+	if track_path == null or director == null or get_tree().paused:
 		return
 	_progress_index = track_path.nearest_index(car.global_position, _progress_index)
 	var s := track_path.distance_at(_progress_index)
 	_progress = s / track_path.length
-	if not _run_started and car.state.speed() > 0.5:
-		_run_started = true
-		_run_from_start = s < 40.0
-	if _run_started and not _run_finished:
-		_run_time += delta
-		if s >= track_path.length - 40.0:
-			_run_finished = true
-			# Only full runs from the start line count (not ?s= dev starts).
-			if _run_from_start:
-				new_record = SaveService.submit(TrackCatalog.run_key(track_def, reverse), car_def["id"], int(_run_time * 1000.0))
-				best_ms = SaveService.best_ms(TrackCatalog.run_key(track_def, reverse), car_def["id"])
+	director.update(delta, s)
 
 
 func go_to_menu() -> void:

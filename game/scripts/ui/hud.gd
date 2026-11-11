@@ -16,6 +16,14 @@ var restart_button: Button
 var best_ms: int = 0
 var new_record: bool = false
 var title_text: String = ""
+var countdown: int = 0
+var go_flash: bool = false
+var penalty_ms: int = 0
+var split_text: String = ""
+var results: Dictionary = {}: set = _set_results
+var results_panel: ColorRect
+var retry_button: Button
+var results_menu_button: Button
 var debug_label: Label
 
 var _font: Font
@@ -72,8 +80,31 @@ func _ready() -> void:
 	credits.modulate = Color(1, 1, 1, 0.8)
 	pause_panel.add_child(credits)
 	_place(credits, Control.PRESET_CENTER_BOTTOM, Rect2(-520, -96, 1040, 70))
+	results_panel = ColorRect.new()
+	results_panel.color = Color(0, 0, 0, 0.0)          # transparent: the result card is drawn in _draw
+	results_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	results_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	results_panel.visible = false
+	add_child(results_panel)
+	retry_button = Button.new()
+	retry_button.text = "RETRY"
+	retry_button.add_theme_font_size_override("font_size", 32)
+	results_panel.add_child(retry_button)
+	_place(retry_button, Control.PRESET_CENTER, Rect2(-300, 120, 290, 84))
+	results_menu_button = Button.new()
+	results_menu_button.text = "MENU"
+	results_menu_button.add_theme_font_size_override("font_size", 32)
+	results_panel.add_child(results_menu_button)
+	_place(results_menu_button, Control.PRESET_CENTER, Rect2(10, 120, 290, 84))
 	rotate_panel = _overlay("Rotate your phone to landscape")
 	get_viewport().size_changed.connect(queue_redraw)
+
+
+func _set_results(v: Dictionary) -> void:
+	results = v
+	if results_panel != null:
+		results_panel.visible = not v.is_empty()
+	queue_redraw()
 
 
 func _set_touch_layout(v: bool) -> void:
@@ -127,8 +158,56 @@ func _draw() -> void:
 		_draw_timer(Vector2(26, 18), 1.0)
 		_draw_minimap(Rect2(26, vp.y - 236, 200, 200))
 		_draw_tacho(Vector2(vp.x - 178, vp.y - 176), 138.0)
-	if _drift:
+	if _drift and results.is_empty():
 		_text("DRIFT", Vector2(vp.x * 0.5 - 62, 92 if not touch_layout else 60), 40, Color(1.0, 0.8, 0.15))
+	if countdown > 0:
+		_centred(str(countdown), Vector2(vp.x * 0.5, vp.y * 0.46), 190, Color.WHITE)
+	elif go_flash:
+		_centred("GO!", Vector2(vp.x * 0.5, vp.y * 0.46), 170, Color(0.3, 1.0, 0.45))
+	if split_text != "" and results.is_empty():
+		_centred(split_text, Vector2(vp.x * 0.5, vp.y * 0.26), 34, Color(1.0, 0.92, 0.3))
+	if not results.is_empty():
+		_draw_results(vp)
+
+
+func _centred(s: String, centre_baseline: Vector2, fs: int, col: Color) -> void:
+	var w := _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	_text(s, centre_baseline - Vector2(w * 0.5, 0), fs, col)
+
+
+func _draw_results(vp: Vector2) -> void:
+	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.55))
+	var c := vp * 0.5
+	var card := Rect2(c + Vector2(-340, -250), Vector2(680, 480))
+	draw_rect(card, Color(0.04, 0.045, 0.055, 0.94))
+	draw_rect(Rect2(card.position, Vector2(card.size.x, 6)), Color(0.86, 0.12, 0.1))
+	_centred("FINISH", Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
+	_centred(title_text, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
+	var final_ms: int = results.get("final_ms", 0)
+	_centred(SaveService.format_ms(final_ms), Vector2(c.x, card.position.y + 190), 84, Color(1.0, 0.92, 0.3))
+	var y := card.position.y + 236
+	var pen: int = results.get("penalty_ms", 0)
+	if pen > 0:
+		_centred("includes +%.1f s reset penalty" % (pen / 1000.0), Vector2(c.x, y), 20, Color(1.0, 0.45, 0.4))
+		y += 30
+	if results.get("new_record", false):
+		_centred("NEW RECORD", Vector2(c.x, y + 8), 34, Color(0.4, 1.0, 0.5))
+		var prev: int = results.get("prev_best_ms", 0)
+		if prev > 0:
+			_centred("%.3f s faster than before" % ((prev - final_ms) / 1000.0), Vector2(c.x, y + 38), 18, Color(1, 1, 1, 0.7))
+	elif not results.get("valid", true):
+		_centred("practice start - not recorded", Vector2(c.x, y + 8), 22, Color(1, 1, 1, 0.7))
+	else:
+		_centred("BEST  " + SaveService.format_ms(results.get("best_ms", 0)), Vector2(c.x, y + 8), 28, Color(1, 1, 1, 0.9))
+		var best: int = results.get("best_ms", 0)
+		if best > 0:
+			_centred("+%.3f s" % ((final_ms - best) / 1000.0), Vector2(c.x, y + 38), 18, Color(1.0, 0.6, 0.5))
+	var splits: Array = results.get("splits", [])
+	var parts: PackedStringArray = []
+	for i in splits.size():
+		parts.append("S%d %s" % [i + 1, SaveService.format_ms(int(splits[i]))])
+	if not parts.is_empty():
+		_centred("   ".join(parts), Vector2(c.x, card.position.y + 340), 18, Color(1, 1, 1, 0.7))
 
 
 func _draw_timer(pos: Vector2, k: float) -> void:
@@ -138,6 +217,8 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 	var total_ms := int(_time_s * 1000.0)
 	var txt := "%d'%02d\"%03d" % [total_ms / 60000, (total_ms / 1000) % 60, total_ms % 1000]
 	_text(txt, pos + Vector2(4 * k, 84 * k), int(50 * k), Color(1.0, 0.92, 0.3) if _finished else Color.WHITE)
+	if penalty_ms > 0:
+		_text("+%d s" % (penalty_ms / 1000), pos + Vector2(w + 10 * k, 84 * k), int(26 * k), Color(1.0, 0.4, 0.35))
 	# distance bar
 	var bar := Rect2(pos + Vector2(0, 96 * k), Vector2(w, 9 * k))
 	draw_rect(bar, Color(0, 0, 0, 0.55))

@@ -2,7 +2,8 @@ class_name SaveService
 extends RefCounted
 ## Local best times (user://, IndexedDB on web). Keyed by track + car. Milliseconds.
 
-const PATH := "user://touge_save.json"
+## Headless runs (tests) use their own file so automated laps never touch a player's records.
+static var PATH: String = "user://touge_save_headless.json" if DisplayServer.get_name() == "headless" else "user://touge_save.json"
 static var _data: Dictionary = {}
 static var _loaded: bool = false
 
@@ -43,3 +44,11 @@ static func format_ms(ms: int) -> String:
 	if ms <= 0:
 		return "--'--\"---"
 	return "%d'%02d\"%03d" % [ms / 60000, (ms / 1000) % 60, ms % 1000]
+
+
+## Test helper: forget everything in memory and on disk for the current PATH.
+static func wipe() -> void:
+	_data = {}
+	_loaded = true
+	if FileAccess.file_exists(PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))

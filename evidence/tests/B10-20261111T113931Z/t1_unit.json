@@ -1,0 +1,325 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "failed": 0,
+  "results": [
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 21.04,
+      "notes": [
+        "0-100 km/h: 3.67 s, speed after 60 s: 170.8 km/h"
+      ],
+      "pass": true,
+      "test": "test_straight_acceleration_and_top_speed"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 19.683,
+      "notes": [
+        "coast 108 km/h -> 21.20 km/h after 60 s"
+      ],
+      "pass": true,
+      "test": "test_coast_down_no_reverse"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 3.046,
+      "notes": [
+        "100->0: 2.42 s, max decel 11.92 m/s², reverse began at 2.82 s, final v -6.00 m/s"
+      ],
+      "pass": true,
+      "test": "test_brake_then_reverse"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 8.512,
+      "notes": [
+        "50 km/h, 45% steer: max slip 5.0°, lat acc 12.1 m/s², state GRIP",
+        "100 km/h, 45% steer: max slip 2.8°, lat acc 12.0 m/s², state GRIP",
+        "150 km/h, 45% steer: max slip 1.9°, lat acc 12.0 m/s², state GRIP"
+      ],
+      "pass": true,
+      "test": "test_partial_steer_corners_on_grip"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 6.396,
+      "notes": [
+        "60 km/h full steer 3 s then release: max slip 22.3°, peak lat acc 22.7 m/s², end GRIP at 141 km/h",
+        "100 km/h full steer 3 s then release: max slip 15.2°, peak lat acc 22.3 m/s², end GRIP at 156 km/h",
+        "150 km/h full steer 3 s then release: max slip 11.4°, peak lat acc 22.1 m/s², end GRIP at 167 km/h"
+      ],
+      "pass": true,
+      "test": "test_full_steer_auto_drifts_and_releases"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 1.656,
+      "notes": [
+        "brake tap + 45% steer at 90 km/h: max slip 19.5°, states [\"INITIATING\", \"DRIFTING\", \"RECOVERY\", \"GRIP\"]"
+      ],
+      "pass": true,
+      "test": "test_brake_tap_starts_a_drift"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 3.165,
+      "notes": [
+        "hairpin: turned 615°, exit speed 110 km/h, max slip 37.2°"
+      ],
+      "pass": true,
+      "test": "test_hairpin_180"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 2.757,
+      "notes": [
+        "timeline 0.5s:DRIFTING/15°/87kmh 1.0s:DRIFTING/19°/97kmh 1.5s:DRIFTING/19°/106kmh 2.0s:DRIFTING/18°/114kmh 2.5s:DRIFTING/17°/122kmh 3.0s:DRIFTING/16°/129kmh 3.5s:RECOVERY/-3°/130kmh 4.0s:DRIFTING/-11°/132kmh 4.5s:RECOVERY/-8°/133kmh 5.0s:GRIP/-0°/136kmh 5.5s:GRIP/-0°/139kmh 6.0s:GRIP/-0°/142kmh 6.5s:GRIP/-0°/145kmh 7.0s:GRIP/-0°/147kmh 7.5s:GRIP/0°/149kmh"
+      ],
+      "pass": true,
+      "test": "test_drift_initiate_sustain_recover"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 6.938,
+      "notes": [
+        "S-bends: max slip 3.7°, max yaw 0.56"
+      ],
+      "pass": true,
+      "test": "test_s_bends_stay_stable"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 32.695,
+      "notes": [
+        "fuzz: max slip 31.2°, max yaw 1.96 rad/s"
+      ],
+      "pass": true,
+      "test": "test_no_infinite_spin_fuzz"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 12.449,
+      "notes": [
+        "30 Hz vs 60 Hz: Δpos 1.18 m (0.6% of 207 m), Δheading 0.1°, Δspeed 0.07 km/h, max slip 18.6° vs 18.2°",
+        "120 Hz vs 60 Hz: Δpos 0.11 m (0.1% of 207 m), Δheading 0.2°, Δspeed 0.03 km/h, max slip 18.0° vs 18.2°"
+      ],
+      "pass": true,
+      "test": "test_timestep_independence"
+    },
+    {
+      "failures": [],
+      "file": "test_gear_display.gd",
+      "ms": 0.317,
+      "notes": [],
+      "pass": true,
+      "test": "test_gear_and_rpm_ranges"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.006,
+      "notes": [],
+      "pass": true,
+      "test": "test_frame_sanitizes_out_of_range_and_nan"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.159,
+      "notes": [],
+      "pass": true,
+      "test": "test_multi_finger_combos"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.002,
+      "notes": [],
+      "pass": true,
+      "test": "test_release_one_finger_keeps_others"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.004,
+      "notes": [],
+      "pass": true,
+      "test": "test_slide_between_and_off_controls"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.007,
+      "notes": [],
+      "pass": true,
+      "test": "test_edge_buttons_fire_once_and_never_latch"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.002,
+      "notes": [],
+      "pass": true,
+      "test": "test_clear_all_prevents_stuck_throttle"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.034,
+      "notes": [],
+      "pass": true,
+      "test": "test_adapter_merges_touch_and_releases"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.002,
+      "notes": [],
+      "pass": true,
+      "test": "test_ctl_of_tracks_each_finger_separately"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.006,
+      "notes": [],
+      "pass": true,
+      "test": "test_floating_stick_is_analog_and_centres_on_release"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.027,
+      "notes": [],
+      "pass": true,
+      "test": "test_stick_curve_has_deadzone_and_full_lock"
+    },
+    {
+      "failures": [],
+      "file": "test_race_director.gd",
+      "ms": 0.041,
+      "notes": [],
+      "pass": true,
+      "test": "test_countdown_locks_input_and_is_not_timed"
+    },
+    {
+      "failures": [],
+      "file": "test_race_director.gd",
+      "ms": 0.953,
+      "notes": [],
+      "pass": true,
+      "test": "test_full_run_takes_checkpoints_in_order_and_finishes"
+    },
+    {
+      "failures": [],
+      "file": "test_race_director.gd",
+      "ms": 0.014,
+      "notes": [],
+      "pass": true,
+      "test": "test_cannot_finish_by_skipping_checkpoints"
+    },
+    {
+      "failures": [],
+      "file": "test_race_director.gd",
+      "ms": 0.15,
+      "notes": [],
+      "pass": true,
+      "test": "test_driving_backwards_gives_nothing"
+    },
+    {
+      "failures": [],
+      "file": "test_race_director.gd",
+      "ms": 0.037,
+      "notes": [],
+      "pass": true,
+      "test": "test_reset_penalty_adds_to_final_time_only_while_running"
+    },
+    {
+      "failures": [],
+      "file": "test_race_director.gd",
+      "ms": 0.002,
+      "notes": [],
+      "pass": true,
+      "test": "test_dev_start_is_not_a_valid_record_run"
+    },
+    {
+      "failures": [],
+      "file": "test_track.gd",
+      "ms": 0.576,
+      "notes": [
+        "length 1899 m, corners 14, hairpins 3, longest straight 250 m, drop 93.1 m"
+      ],
+      "pass": true,
+      "test": "test_trk01_meets_layout_spec"
+    },
+    {
+      "failures": [],
+      "file": "test_track.gd",
+      "ms": 13.466,
+      "notes": [
+        "min separation 30.0 m"
+      ],
+      "pass": true,
+      "test": "test_trk01_does_not_cross_itself"
+    },
+    {
+      "failures": [],
+      "file": "test_track.gd",
+      "ms": 0.659,
+      "notes": [
+        "max grade 8.0%, max grade change per 2 m 0.14%"
+      ],
+      "pass": true,
+      "test": "test_grade_is_smooth_and_drivable"
+    },
+    {
+      "failures": [],
+      "file": "test_track.gd",
+      "ms": 0.883,
+      "notes": [],
+      "pass": true,
+      "test": "test_bake_matches_centreline_for_every_track"
+    },
+    {
+      "failures": [],
+      "file": "test_track.gd",
+      "ms": 46.606,
+      "notes": [
+        "TRK-01 MOUNTAIN PASS: 1899 m, 14 corners, min separation 30.0 m",
+        "TRK-02 FOREST RUN: 1643 m, 10 corners, min separation 45.1 m",
+        "TRK-03 SNOW RIDGE: 1819 m, 8 corners, min separation 58.4 m",
+        "TRK-04 DOWNTOWN DUSK: 1974 m, 9 corners, min separation 62.2 m"
+      ],
+      "pass": true,
+      "test": "test_every_track_is_valid"
+    },
+    {
+      "failures": [],
+      "file": "test_track.gd",
+      "ms": 1.339,
+      "notes": [],
+      "pass": true,
+      "test": "test_car_catalog_specs_are_sane"
+    },
+    {
+      "failures": [],
+      "file": "test_track.gd",
+      "ms": 4.79,
+      "notes": [],
+      "pass": true,
+      "test": "test_reversed_path_mirrors_the_forward_one"
+    }
+  ],
+  "total": 35
+}

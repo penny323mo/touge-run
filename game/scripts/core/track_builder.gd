@@ -295,14 +295,20 @@ static func _gantry(track: Node3D, path: TrackPath, s: float, banner: Color) -> 
 	g.transform = t
 	var dark := StandardMaterial3D.new()
 	dark.albedo_color = Color(0.16, 0.17, 0.2)
-	var ban := StandardMaterial3D.new()
-	ban.albedo_color = banner
-	ban.emission_enabled = true
-	ban.emission = banner
-	ban.emission_energy_multiplier = 0.5
+	var ban := ShaderMaterial.new()
+	ban.shader = load("res://game/assets/shaders/checker.gdshader")
+	ban.set_shader_parameter("stripe", Vector3(banner.r, banner.g, banner.b))
 	for x: float in [-4.9, 4.9]:
 		g.add_child(_box(Vector3(0.3, 6.0, 0.3), Vector3(x, 3.0, 0), dark))
-	g.add_child(_box(Vector3(10.1, 0.9, 0.25), Vector3(0, 5.6, 0), ban))
+	for face_z: float in [-0.13, 0.13]:            # one quad per side so the chequers read from both directions
+		var q := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(10.1, 0.95)
+		q.mesh = qm
+		q.material_override = ban
+		q.position = Vector3(0, 5.6, face_z)
+		g.add_child(q)
+	g.add_child(_box(Vector3(10.1, 0.9, 0.22), Vector3(0, 5.6, 0), dark))
 	g.add_child(_box(Vector3(10.1, 0.12, 0.3), Vector3(0, 6.1, 0), dark))
 	track.add_child(g)
 
