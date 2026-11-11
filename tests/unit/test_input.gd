@@ -92,3 +92,39 @@ func test_ctl_of_tracks_each_finger_separately() -> void:
 	t.touch_move(1, C.NONE)
 	check(t.ctl_of(1) == C.NONE and t.is_down(C.GAS), "finger 1 sliding off never affects finger 0's GAS")
 	check(t.ctl_of(99) == C.NONE, "unknown finger owns nothing")
+
+
+func test_floating_stick_is_analog_and_centres_on_release() -> void:
+	var t := TouchState.new()
+	t.touch_down(0, C.STICK)
+	t.set_stick(0, 0.4)
+	check(is_equal_approx(t.steer_value(), 0.4), "partial deflection = partial steering")
+	t.set_stick(0, -3.0)
+	check(t.steer_value() == -1.0, "clamped to full lock")
+	t.set_stick(0, NAN)
+	check(t.steer_value() == 0.0, "NaN stick -> centred")
+	t.touch_down(1, C.GAS)
+	t.set_stick(1, 1.0)
+	check(t.steer_value() == 0.0, "only the stick finger can steer")
+	t.set_stick(0, 0.8)
+	t.touch_move(0, C.NONE)
+	check(is_equal_approx(t.steer_value(), 0.8) and t.is_down(C.STICK), "stick finger keeps the stick wherever it drags")
+	check(t.is_down(C.GAS), "gas held with the other thumb at the same time")
+	t.touch_up(0)
+	check(t.steer_value() == 0.0 and t.is_down(C.GAS), "releasing the stick centres steering, gas stays")
+	t.touch_down(0, C.STICK)
+	t.set_stick(0, 1.0)
+	t.clear_all()
+	check(t.steer_value() == 0.0, "focus loss centres the stick")
+
+
+func test_stick_curve_has_deadzone_and_full_lock() -> void:
+	var tc := TouchControls.new()
+	tc.touch = TouchState.new()
+	tc._stick_radius = 100.0
+	check(tc.stick_value_for(4.0) == 0.0, "inside dead zone = no steering")
+	check(tc.stick_value_for(100.0) == 1.0 and tc.stick_value_for(-250.0) == -1.0, "rim and beyond = full lock")
+	var half := tc.stick_value_for(50.0)
+	check(half > 0.2 and half < 0.5, "half travel gives gentle steering (%.2f)" % half)
+	check(tc.stick_value_for(30.0) < tc.stick_value_for(60.0), "monotonic")
+	tc.free()

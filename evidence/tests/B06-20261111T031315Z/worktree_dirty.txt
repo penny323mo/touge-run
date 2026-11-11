@@ -1,0 +1,7 @@
+ M game/scripts/input/touch_controls.gd
+ M game/scripts/input/touch_state.gd
+ M tests/unit/test_input.gd
+?? evidence/tests/B06-20261111T031315Z/
+?? evidence/web/B06-stick-full-left.png
+?? evidence/web/B06-stick-idle-down.png
+?? evidence/web/B06-stick-partial-right.png

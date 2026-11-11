@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+434e266f.dirty","built_utc":"2026-11-11T03:12:35Z","commit":"434e266fe22b67c0506818eda865edfcbca265fd","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  TRK-01 MOUNTAIN PASS FORWARD end_to_end
+      · finished=true time=85.5 s, avg 77 km/h, top 136 km/h, max lateral dev 0.94 m, wall hits 0, airborne frames 0, max below road 0.12 m, grip 1.00
+      · rail test: wall hits 38, worst lateral 3.27 m (rail at 4.35)
+      · wedge test: after 5 s progress 48 m, speed 56 km/h
+[TougeRun] boot {"build_id":"0.1.0-m0+434e266f.dirty","built_utc":"2026-11-11T03:12:35Z","commit":"434e266fe22b67c0506818eda865edfcbca265fd","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  TRK-01 MOUNTAIN PASS REVERSE end_to_end
+      · finished=true time=87.6 s, avg 76 km/h, top 131 km/h, max lateral dev 0.94 m, wall hits 0, airborne frames 0, max below road 0.05 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+434e266f.dirty","built_utc":"2026-11-11T03:12:35Z","commit":"434e266fe22b67c0506818eda865edfcbca265fd","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  TRK-02 FOREST RUN FORWARD end_to_end
+      · finished=true time=70.7 s, avg 81 km/h, top 131 km/h, max lateral dev 0.86 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+434e266f.dirty","built_utc":"2026-11-11T03:12:35Z","commit":"434e266fe22b67c0506818eda865edfcbca265fd","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  TRK-02 FOREST RUN REVERSE end_to_end
+      · finished=true time=70.8 s, avg 80 km/h, top 133 km/h, max lateral dev 0.86 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+434e266f.dirty","built_utc":"2026-11-11T03:12:35Z","commit":"434e266fe22b67c0506818eda865edfcbca265fd","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  TRK-03 SNOW RIDGE FORWARD end_to_end
+      · finished=true time=80.9 s, avg 78 km/h, top 119 km/h, max lateral dev 0.50 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 0.72
+[TougeRun] boot {"build_id":"0.1.0-m0+434e266f.dirty","built_utc":"2026-11-11T03:12:35Z","commit":"434e266fe22b67c0506818eda865edfcbca265fd","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  TRK-03 SNOW RIDGE REVERSE end_to_end
+      · finished=true time=80.7 s, avg 78 km/h, top 133 km/h, max lateral dev 0.50 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 0.72
+[TougeRun] boot {"build_id":"0.1.0-m0+434e266f.dirty","built_utc":"2026-11-11T03:12:35Z","commit":"434e266fe22b67c0506818eda865edfcbca265fd","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  TRK-04 DOWNTOWN DUSK FORWARD end_to_end
+      · finished=true time=81.1 s, avg 85 km/h, top 140 km/h, max lateral dev 0.97 m, wall hits 0, airborne frames 0, max below road 0.00 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+434e266f.dirty","built_utc":"2026-11-11T03:12:35Z","commit":"434e266fe22b67c0506818eda865edfcbca265fd","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  TRK-04 DOWNTOWN DUSK REVERSE end_to_end
+      · finished=true time=80.9 s, avg 85 km/h, top 143 km/h, max lateral dev 0.94 m, wall hits 0, airborne frames 0, max below road 0.00 m, grip 1.00
+
+T2-TRACK SUMMARY: 8 PASS / 8 RUN / 0 FAIL
