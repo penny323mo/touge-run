@@ -135,6 +135,28 @@ func _track(def: Dictionary, rev: bool) -> void:
 		if not done: fails.append("beginner flat-out run got stuck at s=%.0f" % nov.progress())
 		if nh > 6: fails.append("beginner flat-out run hit walls %d times (limit 6)" % nh)
 
+	# Keyboard-style hairpin: throttle pinned, steering either centred or held at FULL lock.
+	if def["id"] == "TRK-01" and not rev:
+		car.reset_to_spawn(path.transform_at(560.0, 0.0, 0.05))
+		var h0 := car.telemetry.wall_hits
+		var kd := PathDriver.new(path)
+		var saw_drift := false
+		var min_kmh := 999.0
+		for k in 60 * 12:
+			kd.index = path.nearest_index(car.global_position, kd.index)
+			var sdist := kd.progress()
+			car.set_input(VehicleInputFrame.make(1.0 if sdist > 657.0 and sdist < 706.0 else 0.0, 1.0, 0.0))
+			await physics_frame
+			if sdist > 657.0 and sdist < 712.0:
+				saw_drift = saw_drift or car.telemetry.drift_state == "DRIFTING"
+				min_kmh = minf(min_kmh, car.telemetry.speed_kmh)
+			if sdist > 740.0: break
+		var hh := car.telemetry.wall_hits - h0
+		notes.append("full-lock hairpin (digital steer, no brake): wall hits %d, drifted=%s, min speed %.0f km/h, reached s=%.0f" % [hh, saw_drift, min_kmh, kd.progress()])
+		if kd.progress() <= 740.0: fails.append("full-lock hairpin: did not get through (s=%.0f)" % kd.progress())
+		if hh > 2: fails.append("full-lock hairpin hit walls %d times (limit 2)" % hh)
+		if not saw_drift: fails.append("full-lock hairpin did not drift")
+
 	var ok := fails.is_empty()
 	if not ok: failed += 1
 	results.append({"test": "%s%s_end_to_end" % [def["id"], "_rev" if rev else ""], "pass": ok, "failures": fails, "notes": notes})

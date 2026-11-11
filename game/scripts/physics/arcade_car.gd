@@ -87,7 +87,8 @@ func _physics_process(dt: float) -> void:
 	state.v_lat = v.dot(right)
 	var slope_accel := -GRAVITY * fwd.y if on_floor else 0.0
 
-	CarDynamics.step(state, spec, input_frame, dt, on_floor, slope_accel, _assist_yaw())
+	var assist_yaw := _assist_yaw()
+	CarDynamics.step(state, spec, input_frame, dt, on_floor, slope_accel, assist_yaw, _inside_yaw_limit())
 	_corner_scrub(dt)
 
 	if on_floor:
@@ -130,6 +131,29 @@ func _assist_yaw() -> float:
 		if absf(err) < 0.6:    # only nudge when roughly pointing along the road (never fight a spin or a U-turn)
 			yaw += spec.assist_strength * 1.6 * err
 	return yaw
+
+
+## In a bend, holding full steering would turn the car tighter than the road and into the inside
+## rail (most visible with a keyboard or a stick held at the stop). Limit the turn-in rate to a bit
+## more than the road needs, tightening to exactly the road's rate as the car nears the inside edge.
+func _inside_yaw_limit() -> Vector2:
+	var lim := Vector2(-INF, INF)
+	if assist_path == null or spec.assist_strength <= 0.0 or _assist_idx < 0 or state.v_fwd < 5.0:
+		return lim
+	var ahead := mini(_assist_idx + 3, assist_path.count() - 1)
+	var k := assist_path.curvature[_assist_idx]
+	if absf(assist_path.curvature[ahead]) > absf(k):
+		k = assist_path.curvature[ahead]
+	if absf(k) < 0.01:
+		return lim
+	var lat := (global_position - assist_path.positions[_assist_idx]).dot(assist_path.right(_assist_idx))
+	var inside := -lat * signf(k)                       # metres towards the inside of the bend
+	var allowed := absf(state.v_fwd * k) * lerpf(1.8, 0.95, smoothstep(0.4, 2.4, inside)) + 0.2
+	if k > 0.0:
+		lim.y = allowed
+	else:
+		lim.x = -allowed
+	return lim
 
 
 ## Corner-entry assist: eases the car down, in time, to the fastest speed the bends ahead can be

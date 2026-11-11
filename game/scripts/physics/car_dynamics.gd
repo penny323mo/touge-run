@@ -17,7 +17,8 @@ const PARK_HOLD_SLOPE := 1.5   ## m/s² slope accel below which a stopped car st
 
 
 static func step(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float,
-		on_ground: bool = true, slope_accel: float = 0.0, assist_yaw: float = 0.0) -> void:
+		on_ground: bool = true, slope_accel: float = 0.0, assist_yaw: float = 0.0,
+		yaw_limit: Vector2 = Vector2(-INF, INF)) -> void:
 	if dt <= 0.0:
 		return
 	s.state_time += dt
@@ -58,6 +59,8 @@ static func step(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float
 	else:
 		var gcap := spec.max_lateral_accel / v_abs
 		r_target = clampf(r_target, -gcap, gcap)
+	# Optional road-aware limit (x = most negative, y = most positive yaw rate) from the host.
+	r_target = clampf(r_target, yaw_limit.x, yaw_limit.y)
 	var max_slip := deg_to_rad(spec.max_slip_angle_deg)
 	if absf(beta) > max_slip * 0.8 and signf(r_target) == signf(beta):
 		# Anti-spin: near the slip cap, yaw may not push the slide further.
