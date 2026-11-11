@@ -1,0 +1,5 @@
+{"date":"2026-11-11","url":"https://touge-run-five.vercel.app/","vercel_project":"touge-run (new)","target":"production (Vercel promotes a new project's first deployment automatically)","deployment":"touge-73304y1eq-penny323s-projects.vercel.app","build_id":"0.1.0-m0+b50c4969","build_sha256":"75cbb43480dc0c284fdcbeb82ea58319cf6f9daeef1ab67da919735c1afae510","manifest_served_matches_local":true,
+"http":{"index.html":"200 text/html","index.wasm":"200 application/wasm, 9,550,647 bytes transferred (brotli)","index.pck":"200 application/octet-stream, 34,811,561 bytes transferred","total_transfer_main_assets_mb":44.4},
+"browser":"Playwright Chromium 157, Apple M6, 1280x720","secure_context":true,
+"flow":"menu -> DOWNTOWN DUSK -> direction REVERSE -> START -> drive 4 s (85 km/h) ; deep link ?track=TRK-01&car=gt","console_errors":0,"http_errors":0,"perf":{"median_fps":120,"p95_frame_ms":8.33,"shadows":true},
+"not_verified":["iPhone Safari (DEVICE_UNVERIFIED)","cold-cache load time on a phone network"]}

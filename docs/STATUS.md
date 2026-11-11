@@ -10,7 +10,8 @@
 | B02 | 物理架構實驗 | IMPLEMENTED（實驗 v2）· ADR-PHY-001 = **Proposed** | 有列明嘅實驗限制；最終決定等試車 |
 | M0 Gate | iPhone 可顯示、可操作、可復位 | **BLOCKED on T5** | 需要 Penny 用真機跑 `docs/IPHONE_TEST_CHECKLIST.md` |
 
-未部署任何嘢（冇 Vercel 專案、冇 preview、冇 production）。
+**已部署**：https://touge-run-five.vercel.app/ （Vercel 新專案 `touge-run`，Penny 2026-11-11 指示「接上去 vercel」）。build `0.1.0-m0+b50c4969`。
+注意：Vercel 將新專案第一次部署自動設為 **production target**，唔係原本打算嘅 preview。狀態 = DEPLOYED，桌面 Chromium smoke test 通過（`evidence/web/PROD-smoke-20261111.json`）；**iPhone 未驗證，唔可以叫 PRODUCTION_VERIFIED**。重新部署：`tools/build_web.sh release && tools/deploy_vercel.sh`（加 `--prod` 先會更新正式網址）。
 
 ## 執行者紀錄
 Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境、B01 第一版、commit 64a94d4 / 28a95ea）由 Claude Opus 5.5 執行，後半（review、TRK-01、B02、文件，commit 0ed24ea 起）由 Claude Fable 5.2 執行。全部審核屬 SELF_REVIEW，冇獨立審核。冇用 subagent。
@@ -44,6 +45,9 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - B02m：**選單 + 4 條賽道 + 4 架車**。賽道：MOUNTAIN PASS（山路）、FOREST RUN（森林晨霧）、SNOW RIDGE（雪地，抓地 ×0.72）、NIGHT CITY（城市夜景，樓宇外牆程序生成）。車：CONCEPT GT / DRIFT / R（同一車身、唔同塗裝同調校）+ RETRO COUPE。每條賽道 + 每架車有本機最佳時間。
 - 測試：T1 24/24、T2 7/7、T2-track **4/4（四條賽道都由自動駕駛全程跑通，0 撞欄）**、引擎錯誤行 0。
 
+- B03：每條賽道 **順行 + 逆行**（獨立最佳時間；8 次自動駕駛全程 8/8）。城市重做為 DOWNTOWN DUSK：掃描牆身材質、反射天空嘅玻璃、地舖同招牌、退台 + 天台機房、150 幢遠景天際線、行道樹、濕滑路面、黃昏斜陽陰影。
+- 傳輸量實測（Vercel brotli）：wasm 9.6 MB + pck 34.8 MB ≈ **44 MB**，達 §14.3 ≤ 80 MB。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
@@ -57,5 +61,5 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - iPhone 性能完全未量：實時陰影、2 張 2048×1024 樹卡、4096×2048 天空。有自動降級，但未喺真機驗證過。
 - 樹木係平面卡片，貼近或者由上方睇會穿崩。
 - 選單喺手機尺寸嘅掣高約 40 CSS px，低過 §8.5 建議嘅 56 px；未做專門手機選單版面。
-- 城市賽道嘅樓宇係程式方盒 + 程序外牆，質素明顯低過其他三個主題。
+- 城市樓宇仍然係方盒體量 + shader 外牆（已有真材質同玻璃反射），冇真實建築模型、冇路牌 / 車輛 / 行人等街道細節。
 - 車輛嘅「三架 CONCEPT」外形一樣；要真正唔同車身需要更多授權車模（見交付說明）。
