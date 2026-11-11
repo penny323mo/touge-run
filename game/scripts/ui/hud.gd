@@ -5,6 +5,8 @@ extends Control
 ## the top so they never sit under the thumbs — Master Plan §10.3).
 ## ASCII-only text for now: no CJK font is bundled yet (R-011, M3).
 
+const CREDITS := "Car model: \"Car Concept\" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0 (modified).\nTextures, sky and tree sources: Poly Haven (CC0).  Engine: Godot (MIT)."
+
 var touch_layout: bool = false: set = _set_touch_layout
 var pause_panel: ColorRect
 var rotate_panel: ColorRect
@@ -48,6 +50,13 @@ func _ready() -> void:
 	resume_button.add_theme_font_size_override("font_size", 40)
 	pause_panel.add_child(resume_button)
 	_place(resume_button, Control.PRESET_CENTER, Rect2(-160, 20, 320, 110))
+	var credits := Label.new()
+	credits.text = CREDITS
+	credits.add_theme_font_size_override("font_size", 15)
+	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	credits.modulate = Color(1, 1, 1, 0.8)
+	pause_panel.add_child(credits)
+	_place(credits, Control.PRESET_CENTER_BOTTOM, Rect2(-520, -96, 1040, 70))
 	rotate_panel = _overlay("Rotate your phone to landscape")
 	get_viewport().size_changed.connect(queue_redraw)
 

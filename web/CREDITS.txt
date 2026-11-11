@@ -1,0 +1,12 @@
+Touge Run — third-party credits
+
+Car model: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH.
+  Licensed under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+  Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+  Changes: rescaled; logo/plate and tyre sidewall textures removed; interior hidden; materials re-authored.
+  The license excludes logos and trademarks; none are used.
+
+Textures, sky panorama and tree sources: Poly Haven — CC0 1.0 — https://polyhaven.com/license
+  asphalt_02, forrest_ground_01, leafy_grass, kloofendal_48d_partly_cloudy_puresky, jacaranda_tree, island_tree_02
+
+Engine: Godot Engine 4.7.2 — MIT — https://godotengine.org/license

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+9d0f4178.dirty","built_utc":"2026-11-11T02:35:17Z","commit":"9d0f4178e242775a56834942195635dfdb2585f0","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  trk01_end_to_end
+      · finished=true time=85.5 s, avg 77 km/h, top 136 km/h, max lateral deviation 0.94 m, wall hits 0, airborne frames 0, max below road 0.12 m, resets 0
+      · rail test: wall hits 38, worst lateral 3.27 m (rail at 4.35), speed 27 km/h
+      · wedge test: after 5 s progress 48 m, speed 56 km/h
+
+T2-TRACK SUMMARY: 1 PASS / 1 RUN / 0 FAIL

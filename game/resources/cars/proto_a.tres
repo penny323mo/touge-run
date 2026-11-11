@@ -12,3 +12,7 @@ car_id = "proto_a"
 display_name = "Proto A (M0 placeholder)"
 acceleration_curve = SubResource("Curve_accel")
 drag = 0.001
+length = 3.9
+width = 1.94
+wheelbase = 2.52
+wheel_radius = 0.343

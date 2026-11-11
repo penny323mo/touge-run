@@ -70,6 +70,12 @@ func _ready() -> void:
 	web = WebBridge.new()
 	add_child(web)
 	web.interrupted.connect(_on_interrupted)
+	var orbit := web.query_param("orbit")
+	if orbit.is_valid_float():
+		camera.orbit_deg = orbit.to_float()
+		camera.distance = 6.2
+		camera.height = 1.5
+		camera.snap_to_target()
 	if web.query_param("shadows") == "0":
 		set_shadows(false)
 		_quality_locked = true

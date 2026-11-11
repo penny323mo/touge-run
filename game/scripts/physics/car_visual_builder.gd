@@ -5,6 +5,10 @@ extends RefCounted
 ## Also adds the collision shapes. Visual nodes never take part in collision.
 ## Final art (Blender source, per §5.1 / AC-016) is still M4; this is the interim first-pass look.
 
+const MODEL_PATH := "res://game/assets/models/car_concept.glb"
+const PAINT_COLOR := Color(0.55, 0.012, 0.02)
+
+# --- procedural fallback body (used only if the licensed model is missing) ---
 # Body stations front -> rear: [z, half_width, y_bottom, y_top, crown]
 const BODY: Array = [
 	[-2.12, 0.60, 0.40, 0.52, 0.010],
@@ -34,6 +38,122 @@ static func build(car: CharacterBody3D, spec: CarSpec) -> void:
 	visual.name = "Visual"
 	car.add_child(visual)
 
+	if ResourceLoader.exists(MODEL_PATH):
+		_build_model(car, visual, spec)
+	else:
+		_build_procedural(car, visual, spec)
+	_contact_shadow(visual, spec)
+
+
+## Licensed model: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0
+## (Khronos glTF Sample Assets). Modified here: rescaled, logos/plate texture removed, interior hidden,
+## materials re-authored for this renderer. See licenses/LICENSE_LEDGER.md.
+static func _build_model(car: CharacterBody3D, visual: Node3D, spec: CarSpec) -> void:
+	var body := Node3D.new()
+	body.name = "Body"
+	visual.add_child(body)
+	var model := (load(MODEL_PATH) as PackedScene).instantiate() as Node3D
+	model.name = "Model"
+	body.add_child(model)
+
+	# Orient (front -> -Z) and scale using the wheel nodes as reference.
+	var fl := model.find_child("WheelFrontL", true, false) as Node3D
+	var fr := model.find_child("WheelFrontR", true, false) as Node3D
+	var rl := model.find_child("WheelRearL", true, false) as Node3D
+	var rr := model.find_child("WheelRearR", true, false) as Node3D
+	var to_body := body.global_transform.affine_inverse()
+	var front := to_body * ((fl.global_position + fr.global_position) * 0.5)
+	var rear := to_body * ((rl.global_position + rr.global_position) * 0.5)
+	var dir := front - rear
+	var k := spec.wheelbase / dir.length()
+	var yaw := atan2(-dir.x, -dir.z)          # current forward heading
+	model.transform = Transform3D(Basis(Vector3.UP, -yaw).scaled(Vector3(k, k, k)), Vector3.ZERO)
+	front = to_body * ((fl.global_position + fr.global_position) * 0.5)
+	rear = to_body * ((rl.global_position + rr.global_position) * 0.5)
+	# centre between the axles, wheels resting on y = 0
+	model.position -= Vector3((front.x + rear.x) * 0.5, front.y - spec.wheel_radius, (front.z + rear.z) * 0.5)
+
+	# Hide what the chase camera never sees (≈65k triangles): cabin interior, engine, wipers.
+	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var nm := String(n.name)
+		if nm.begins_with("Interior") or nm == "Engine" or nm.begins_with("BodyWindshieldWipers") or nm.begins_with("BodyHoodInterior"):
+			(n as MeshInstance3D).visible = false
+	_restyle_materials(car, model)
+
+	# Wheels: pivot (steer) -> Spin (roll) -> model wheel; brake calipers stay on the pivot.
+	var wheels := Node3D.new()
+	wheels.name = "Wheels"
+	visual.add_child(wheels)
+	for def: Array in [["FL", fl], ["FR", fr], ["RL", rl], ["RR", rr]]:
+		var src: Node3D = def[1]
+		var pivot := Node3D.new()
+		pivot.name = def[0]
+		wheels.add_child(pivot)
+		pivot.global_position = src.global_position
+		var spin := Node3D.new()
+		spin.name = "Spin"
+		pivot.add_child(spin)
+		for part: Node in src.get_children():
+			if String(part.name).contains("BrakePad"):
+				part.reparent(pivot, true)
+		src.reparent(spin, true)
+
+
+static func _restyle_materials(car: CharacterBody3D, model: Node3D) -> void:
+	var seen: Dictionary = {}
+	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		for sidx in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(sidx) as BaseMaterial3D
+			if m == null or seen.has(m):
+				continue
+			seen[m] = true
+			var nm := m.resource_name
+			if nm.begins_with("Paint 1"):
+				m.albedo_color = PAINT_COLOR
+				m.metallic = 0.62
+				m.roughness = 0.3
+				m.clearcoat_enabled = true
+				m.clearcoat = 1.0
+				m.clearcoat_roughness = 0.04
+			elif nm.begins_with("Paint 2"):
+				m.albedo_color = Color(0.05, 0.052, 0.058)
+				m.metallic = 0.5
+				m.roughness = 0.38
+			elif nm == "Glass":
+				# KHR_materials_transmission is not available here: dark reflective glass instead.
+				m.albedo_color = Color(0.015, 0.02, 0.028)
+				m.metallic = 0.9
+				m.roughness = 0.03
+				m.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+			elif nm == "Brakelight":
+				m.albedo_color = Color(0.5, 0.02, 0.02)
+				m.emission_enabled = true
+				m.emission = Color(1.0, 0.05, 0.03)
+				m.emission_energy_multiplier = 0.9
+				car.set_meta("tail_material", m)
+			elif nm == "Headlight":
+				m.albedo_color = Color(0.9, 0.9, 0.85)
+				m.emission_enabled = true
+				m.emission = Color(1.0, 0.96, 0.86)
+				m.emission_energy_multiplier = 0.7
+			elif nm == "Signallight":
+				m.albedo_color = Color(0.75, 0.35, 0.03)
+			elif nm == "License":
+				m.albedo_texture = null          # source plate carries a third-party logo: blank it
+				m.albedo_color = Color(0.9, 0.9, 0.86)
+			elif nm == "Tireside":
+				m.albedo_texture = null          # sidewall lettering texture removed (logo-free)
+				m.albedo_color = Color(0.035, 0.035, 0.038)
+				m.roughness = 0.85
+			elif nm == "Tiretread":
+				m.albedo_color = Color(0.03, 0.03, 0.033)
+				m.roughness = 0.9
+			elif nm == "Rim2":
+				m.roughness = 0.18
+
+
+static func _build_procedural(car: CharacterBody3D, visual: Node3D, spec: CarSpec) -> void:
 	var paint := _mat(Color(0.42, 0.015, 0.025), 0.24, 0.55)
 	paint.clearcoat_enabled = true
 	paint.clearcoat = 0.9
@@ -116,7 +236,10 @@ static func build(car: CharacterBody3D, spec: CarSpec) -> void:
 		lip.visible = false
 		spin.add_child(lip)
 
-	# Contact shadow (follows the road tilt with the visual root, not body roll).
+
+
+static func _contact_shadow(visual: Node3D, spec: CarSpec) -> void:
+	# Soft ambient-occlusion card under the car (real-time shadow handles the cast shadow).
 	var blob := MeshInstance3D.new()
 	blob.name = "ContactShadow"
 	var q := QuadMesh.new()
@@ -128,6 +251,7 @@ static func build(car: CharacterBody3D, spec: CarSpec) -> void:
 	sm.shader = load("res://game/assets/shaders/blob_shadow.gdshader")
 	blob.material_override = sm
 	visual.add_child(blob)
+
 
 
 static func _cyl(radius: float, width: float, segs: int, mat: Material) -> MeshInstance3D:

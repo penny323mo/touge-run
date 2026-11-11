@@ -20,7 +20,7 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 ./tools/godot.sh --headless --path . --import > /dev/null 2>&1
 ./tools/godot.sh --headless --path . "--export-$MODE" "Web" "$OUT/index.html" 2>&1 | tee build/export.log | grep -E "ERROR|WARNING|error" || true
 [[ -f "$OUT/index.wasm" && -f "$OUT/index.pck" ]] || { echo "EXPORT FAILED (see build/export.log)"; exit 1; }
-cp web/touge_shell.css web/touge_shell.js web/vercel.json "$OUT/"
+cp web/touge_shell.css web/touge_shell.js web/vercel.json web/CREDITS.txt "$OUT/"
 
 # Manifest: per-file sha256 + aggregate sha256 over the sorted "hash  path" list.
 ( cd "$OUT" && find . -type f ! -name BUILD_MANIFEST.json ! -name SHA256SUMS | sed 's|^\./||' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS )

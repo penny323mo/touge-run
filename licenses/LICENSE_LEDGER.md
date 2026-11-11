@@ -10,6 +10,7 @@
 | 地面貼圖 forrest_ground_01、leafy_grass（diffuse，1k） | polyhaven.com/a/forrest_ground_01、/a/leafy_grass | **CC0 1.0** | 係 | 同上 |
 | 天空 kloofendal_48d_partly_cloudy_puresky | polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | **CC0 1.0** | 係（由官方 tonemapped JPG 縮細到 4096×2048） | 同上 |
 | 樹木 impostor 卡片（jacaranda_tree、island_tree_02） | polyhaven.com/a/jacaranda_tree、/a/island_tree_02 | **CC0 1.0** | 只發佈由模型渲染出嚟嘅卡片貼圖（`imp_*.png`）；原模型唔發佈 | 原模型放 repo 外 `../_toolchain/assets_src/`；`tools/bake_impostors.gd` 可重現 |
+| **車模 "Car Concept"**（`game/assets/models/car_concept.glb`） | github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept（SHA256 `c272098089d78c5cd9fd9f24ff50ee8acf8d932c55f2d55fc10adb6c8998966b`） | **CC BY 4.0** — Eric Chadwick，© 2024 Darmstadt Graphics Group GmbH。**必須署名** | 係 | 虛構概念車（源自 Unity Fan 嘅 CC0 模型）。授權**唔包括** Khronos / 3D Commerce 商標：車牌同輪胎側壁貼圖已喺 runtime 移除、方向盤徽章連內飾一齊隱藏。署名喺暫停畫面同 `CREDITS.txt`。**注意：有商標圖案嘅貼圖檔仍然喺 .glb 入面（冇顯示），正式發佈前要由檔案剔走** |
 | 視覺參考 | Penny 提供嘅遊戲截圖 | 只作風格參考 | 否 | 冇複製其素材、HUD 圖像、賽道或車款 |
 | 音效 / 音樂 | — | — | — | 未有任何音訊資產 |
 

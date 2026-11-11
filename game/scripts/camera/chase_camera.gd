@@ -3,15 +3,17 @@ extends Camera3D
 ## Third-person chase camera (Master Plan §7). Frame-rate-independent smoothing; blends
 ## follow direction between heading and velocity while drifting so the road stays visible.
 
-@export var distance: float = 5.5
-@export var height: float = 2.3
-@export var look_ahead: float = 4.0
+@export var distance: float = 4.9
+@export var height: float = 1.85
+@export var look_ahead: float = 5.0
 @export var fov_min: float = 68.0
 @export var fov_max: float = 76.0
 @export var follow_rate: float = 7.0      ## 1/s
 @export var direction_rate: float = 4.0   ## 1/s
 
 var target: ArcadeCar
+## Dev/photo aid: rotates the camera around the car (degrees, 0 = behind). Not a gameplay feature.
+var orbit_deg: float = 0.0
 var _dir: Vector3 = Vector3.FORWARD
 
 
@@ -56,8 +58,10 @@ func _physics_process(dt: float) -> void:
 
 
 func _desired_position() -> Vector3:
-	return target.global_position - _dir * distance + Vector3.UP * height
+	return target.global_position - _dir.rotated(Vector3.UP, deg_to_rad(orbit_deg)) * distance + Vector3.UP * height
 
 
 func _look_point() -> Vector3:
+	if orbit_deg != 0.0:
+		return target.global_position + Vector3.UP * 0.6
 	return target.global_position + _dir * look_ahead + Vector3.UP * 0.9
