@@ -1,0 +1,5 @@
+{"date":"2026-11-11","url":"https://touge-run-five.vercel.app/","target":"production","build_id":"0.1.0-m0+8c02ec38","build_sha256":"3a1652166c0aa6412bb0392076dbd6ef606fc0655c109e86e0cf8ba2d5301710",
+"browser":"Playwright Chromium 157, 1280x720, keyboard",
+"flow":{"menu START":"phase COUNTDOWN","throttle held during countdown":"0 km/h","after GO +3 s":"85 km/h, race clock 2.94 s","practice start to finish (TRK-01, drift car)":"phase FINISHED, car braked to 0 km/h, results card shown","RETRY":"phase COUNTDOWN"},
+"console_errors":0,"http_errors":0,
+"not_verified":["iPhone Safari on this build","nobody has listened to the audio","a complete human-driven lap (autopilot laps only)"]}
