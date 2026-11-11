@@ -1,6 +1,6 @@
 # STATUS
 
-更新：2026-11-11 · 最新 build：`0.1.0-m0+afd99139`（commit afd9913；之後嘅 commit 只有文件同證據）
+更新：2026-11-11 · 最新 build：`0.1.0-m0+12445723`（commit 1244572，build SHA256 9b7f54b1528315b9f9f42b31eb36b30925cb0c717f43ff0df09faad93677f563；之後嘅 commit 只有文件同證據）
 
 ## Batch 狀態
 | Batch | 範圍 | 狀態 | 備註 |
@@ -32,3 +32,9 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 
 ## 下一個 Batch（需要 Penny 先做 T5 / 答 Q-01–Q-03）
 見交付報告 §H。
+
+## B01c（2026-11-11）按 Penny 參考圖改視覺方向
+日間、程序生成寫實貼圖、闊葉樹 + 灌木牆 + 長草、平滑車身、街機 HUD（轉速錶 / 檔位 / 小地圖 / 自由行計時）。只跟風格，冇用參考遊戲素材或真實車款。
+測試：T1 22/22、T2 7/7、T2-track 1/1（`evidence/tests/B01c-20261111T014307Z/`）。截圖：`evidence/web/B01c-day-*.png`。
+**未更新**：TEST_MATRIX / EVIDENCE_INDEX / SPEC-M0-001 / DECISIONS / LICENSE_LEDGER 仍然寫住 B01b（afd9913）嘅資料——session 用量到頂，下次補。
+新增已知問題：車模仍係程序生成，未達參考圖質素（要 Blender 或有授權車模）；植被 alpha 卡片 overdraw 同未壓縮貼圖對 iPhone 性能未知；轉速 / 檔位只係顯示；冇速度模糊。
