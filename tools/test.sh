@@ -6,11 +6,13 @@ STAMP="${STAMP:-$(date -u +%Y%m%dT%H%M%SZ)}"
 OUT="evidence/tests/$STAMP"; mkdir -p "$OUT"
 ./tools/godot.sh --headless --path . --import > "$OUT/t0_import.log" 2>&1
 if grep -E "SCRIPT ERROR|Parse Error" "$OUT/t0_import.log"; then echo "T0 FAIL (see $OUT/t0_import.log)"; T0=1; else echo "T0 PASS: import/parse clean"; T0=0; fi
-TOUGE_TEST_JSON="$PWD/$OUT/t1_unit.json" ./tools/godot.sh --headless --path . --script tests/run_unit.gd 2>&1 | tee "$OUT/t1_unit.log" | grep -vE '^\s*$|^Godot Engine'
+TOUGE_TEST_JSON="$PWD/$OUT/t1_unit.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/run_unit.gd 2>&1 | tee "$OUT/t1_unit.log" | grep -vE '^\s*$|^Godot Engine'
 T1=${PIPESTATUS[0]}
-TOUGE_TEST_JSON="$PWD/$OUT/t2_scene.json" ./tools/godot.sh --headless --path . --script tests/integration/run_scene_tests.gd 2>&1 | tee "$OUT/t2_scene.log" | grep -vE '^\s*$|^Godot Engine'
+TOUGE_TEST_JSON="$PWD/$OUT/t2_scene.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_scene_tests.gd 2>&1 | tee "$OUT/t2_scene.log" | grep -vE '^\s*$|^Godot Engine'
 T2=${PIPESTATUS[0]}
+TOUGE_TEST_JSON="$PWD/$OUT/t2_track.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_track_tests.gd 2>&1 | tee "$OUT/t2_track.log" | grep -vE '^\s*$|^Godot Engine'
+T2B=${PIPESTATUS[0]}
 git rev-parse HEAD > "$OUT/commit.txt" 2>/dev/null || echo "no-commit" > "$OUT/commit.txt"
 git status --porcelain > "$OUT/worktree_dirty.txt" 2>/dev/null || true
-echo "evidence: $OUT  (T0=$T0 T1=$T1 T2=$T2)"
-exit $(( T0 | T1 | T2 ))
+echo "evidence: $OUT  (T0=$T0 T1=$T1 T2=$T2 T2-track=$T2B)"
+exit $(( T0 | T1 | T2 | T2B ))

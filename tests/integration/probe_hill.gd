@@ -1,7 +1,7 @@
 extends SceneTree
 func _initialize() -> void: _run()
 func _run() -> void:
-	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
+	var main: Node3D = (load("res://game/scenes/boot/proving_ground.tscn") as PackedScene).instantiate()
 	root.add_child(main)
 	await physics_frame
 	var car: ArcadeCar = main.get("car")

@@ -1,0 +1,84 @@
+extends SceneTree
+## T2 track end-to-end: the real TRK-01 scene driven start->finish by PathDriver (headless, real physics).
+## godot --headless --fixed-fps 60 --path . --script tests/integration/run_track_tests.gd
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	await physics_frame
+	var car: ArcadeCar = main.get("car")
+	var path: TrackPath = main.get("track_path")
+	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(car.set_input)
+	var fails: Array = []
+	var notes: Array = []
+
+	# 1. settle on the road at spawn
+	for i in 60:
+		car.set_input(VehicleInputFrame.new())
+		await physics_frame
+	var i0 := path.nearest_index(car.global_position)
+	if not car.is_on_floor(): fails.append("not on floor at spawn")
+	if absf(car.global_position.y - path.positions[i0].y) > 0.3: fails.append("spawn height off road by %.2f" % (car.global_position.y - path.positions[i0].y))
+
+	# 2. full run
+	var driver := PathDriver.new(path)
+	driver.index = i0
+	var finish_s := path.length - 40.0
+	var t := 0.0
+	var max_dev := 0.0
+	var max_below := 0.0
+	var air := 0
+	var top := 0.0
+	var stuck_t := 0.0
+	var finished := false
+	while t < 300.0:
+		car.set_input(driver.drive(car))
+		await physics_frame
+		t += 1.0 / 60.0
+		var i := driver.index
+		var d := car.global_position - path.positions[i]
+		max_dev = maxf(max_dev, absf(d.dot(path.right(i))))
+		max_below = maxf(max_below, path.positions[i].y - car.global_position.y)
+		if not car.is_on_floor(): air += 1
+		top = maxf(top, car.telemetry.speed_kmh)
+		stuck_t = stuck_t + 1.0 / 60.0 if car.state.speed() < 1.0 else 0.0
+		if stuck_t > 5.0:
+			fails.append("stuck at s=%.0f m" % driver.progress())
+			break
+		if driver.progress() >= finish_s:
+			finished = true
+			break
+	notes.append("finished=%s time=%.1f s, avg %.0f km/h, top %.0f km/h, max lateral deviation %.2f m, wall hits %d, airborne frames %d, max below road %.2f m, resets %d" % [
+		finished, t, (finish_s - path.distance_at(i0)) / t * 3.6, top, max_dev, car.telemetry.wall_hits, air, max_below, car.telemetry.resets])
+	if not finished: fails.append("did not reach finish (s=%.0f / %.0f)" % [driver.progress(), finish_s])
+	if t < 60.0 or t > 240.0: fails.append("run time %.1f s outside 60..240 s" % t)
+	if max_below > 1.5: fails.append("fell through road")
+	if car.telemetry.resets > 0: fails.append("fell out of world (auto reset)")
+	if max_dev > 4.4: fails.append("left the road corridor")
+
+	# 3. wall containment: aim at the rail at speed from the long straight
+	car.reset_to_spawn(path.transform_at(1150.0, 0.0, 0.05))
+	var hits0 := car.telemetry.wall_hits
+	var worst := 0.0
+	for k in 60 * 6:
+		car.set_input(VehicleInputFrame.make(0.5 if k < 150 else -0.5, 1.0, 0.0))
+		await physics_frame
+		var j := path.nearest_index(car.global_position)
+		worst = maxf(worst, absf((car.global_position - path.positions[j]).dot(path.right(j))))
+	notes.append("rail test: wall hits %d, worst lateral %.2f m (rail at %.2f), speed %.0f km/h" % [car.telemetry.wall_hits - hits0, worst, TrackBuilder.RAIL_OFFSET, car.telemetry.speed_kmh])
+	if car.telemetry.wall_hits == hits0: fails.append("rail never hit")
+	if worst > TrackBuilder.RAIL_OFFSET: fails.append("car centre passed the rail")
+
+	var ok := fails.is_empty()
+	print("%s  trk01_end_to_end" % ("PASS" if ok else "FAIL"))
+	for x: String in fails: print("      ✗ ", x)
+	for x: String in notes: print("      · ", x)
+	print("\nT2-TRACK SUMMARY: %d PASS / 1 RUN / %d FAIL" % [1 if ok else 0, 0 if ok else 1])
+	var out := OS.get_environment("TOUGE_TEST_JSON")
+	if out != "":
+		FileAccess.open(out, FileAccess.WRITE).store_string(JSON.stringify({"pass": ok, "failures": fails, "notes": notes}, "  "))
+	quit(0 if ok else 1)

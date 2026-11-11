@@ -57,3 +57,11 @@ func publish(data: Dictionary) -> void:
 	if not enabled:
 		return
 	JavaScriptBridge.eval("window.__tougeRun = " + JSON.stringify(data) + ";", true)
+
+
+## URL query parameter (web only), e.g. ?s=560 -> "560". Empty string if absent.
+func query_param(key: String) -> String:
+	if not enabled:
+		return ""
+	var v: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get(%s) || ''" % JSON.stringify(key), true)
+	return str(v)

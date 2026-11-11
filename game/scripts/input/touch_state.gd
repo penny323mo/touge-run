@@ -45,6 +45,11 @@ func clear_all() -> void:
 	_fingers.clear()
 
 
+## Control currently owned by this finger (NONE if it owns nothing).
+func ctl_of(index: int) -> int:
+	return _fingers.get(index, Ctl.NONE)
+
+
 func is_down(ctl: int) -> bool:
 	for v: int in _fingers.values():
 		if v == ctl:

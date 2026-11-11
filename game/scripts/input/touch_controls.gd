@@ -58,10 +58,10 @@ func _hit_with_hysteresis(index: int, p: Vector2) -> int:
 	var c := hit_test(p)
 	if c != Ctl.NONE:
 		return c
-	# Still close to the button it was holding? keep it.
-	for held: int in _rects:
-		if touch.is_down(held) and (_rects[held] as Rect2).grow(HYSTERESIS).has_point(p):
-			return held
+	# Still close to the button THIS finger was holding? keep it (never another finger's button).
+	var held := touch.ctl_of(index)
+	if held != Ctl.NONE and (_rects[held] as Rect2).grow(HYSTERESIS).has_point(p):
+		return held
 	return Ctl.NONE
 
 

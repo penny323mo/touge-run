@@ -13,7 +13,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	main = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
+	main = (load("res://game/scenes/boot/proving_ground.tscn") as PackedScene).instantiate()
 	root.add_child(main)
 	await physics_frame
 	car = main.get("car")

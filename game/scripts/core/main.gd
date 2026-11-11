@@ -12,7 +12,11 @@ var touch_controls: TouchControls
 var perf: PerformanceMonitor
 var web: WebBridge
 var build: Dictionary
+var track_path: TrackPath
 var _publish_timer: float = 0.0
+
+## "touge" = TRK-01 mountain road (default); "proving" = flat physics proving ground (tests).
+@export var world_kind: String = "touge"
 
 
 func _ready() -> void:
@@ -21,12 +25,18 @@ func _ready() -> void:
 	build = BuildInfo.load_info()
 	print("[TougeRun] boot ", JSON.stringify(build))
 	_build_environment()
-	TestGroundBuilder.build(self)
+	var spawn := Transform3D(Basis.IDENTITY, TestGroundBuilder.SPAWN)
+	if world_kind == "proving":
+		TestGroundBuilder.build(self)
+	else:
+		track_path = Trk01.build()
+		TrackBuilder.build(self, track_path, Trk01.ROAD_WIDTH)
+		spawn = TrackBuilder.spawn_transform(track_path)
 
 	car = ArcadeCar.new()
 	car.name = "Car"
 	car.spec = load(CAR_SPEC_PATH) as CarSpec
-	car.position = TestGroundBuilder.SPAWN
+	car.transform = spawn
 	car.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(car)
 
@@ -35,7 +45,7 @@ func _ready() -> void:
 	camera.target = car
 	camera.process_mode = Node.PROCESS_MODE_PAUSABLE
 	camera.near = 0.1
-	camera.far = 600.0
+	camera.far = 900.0
 	add_child(camera)
 	camera.current = true
 	camera.snap_to_target()
@@ -51,6 +61,11 @@ func _ready() -> void:
 	web = WebBridge.new()
 	add_child(web)
 	web.interrupted.connect(_on_interrupted)
+	# Dev aid: ?s=<metres> starts at that distance along the track (not a gameplay feature).
+	var s_param := web.query_param("s")
+	if track_path != null and s_param.is_valid_float():
+		car.reset_to_spawn(TrackBuilder.spawn_transform(track_path, clampf(s_param.to_float(), 0.0, track_path.length - 5.0)))
+		camera.snap_to_target()
 	web.layout_changed.connect(_on_layout_changed)
 
 	var ui := CanvasLayer.new()
@@ -67,29 +82,38 @@ func _ready() -> void:
 
 
 func _build_environment() -> void:
+	# Dusk: readable road first (Master Plan §11.2) — bright horizon, cool ambient, light distance fog.
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var mat := ProceduralSkyMaterial.new()
-	mat.sky_top_color = Color(0.22, 0.3, 0.5)
-	mat.sky_horizon_color = Color(0.85, 0.6, 0.45)
-	mat.ground_horizon_color = Color(0.4, 0.35, 0.3)
+	mat.sky_top_color = Color(0.07, 0.1, 0.24)
+	mat.sky_horizon_color = Color(0.95, 0.5, 0.28)
+	mat.sky_curve = 0.09
+	mat.ground_horizon_color = Color(0.5, 0.33, 0.3)
+	mat.ground_bottom_color = Color(0.06, 0.07, 0.1)
+	mat.sun_angle_max = 12.0
+	mat.sun_curve = 0.08
 	sky.sky_material = mat
+	sky.radiance_size = Sky.RADIANCE_SIZE_64
 	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.9
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.5, 0.56, 0.78)
+	env.ambient_light_energy = 0.85
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 1.05
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.75, 0.62, 0.55)
-	env.fog_density = 0.002
+	env.fog_light_color = Color(0.47, 0.4, 0.5)
+	env.fog_density = 0.0042
+	env.fog_sky_affect = 0.25
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-35, -40, 0)
-	sun.light_energy = 1.1
-	sun.light_color = Color(1.0, 0.88, 0.75)
-	sun.shadow_enabled = false  # M0 default: no shadows (mobile cost); quality option in M3
+	sun.rotation_degrees = Vector3(-14, -128, 0)   # low sun
+	sun.light_energy = 1.0
+	sun.light_color = Color(1.0, 0.76, 0.58)
+	sun.shadow_enabled = false  # default off for mobile; contact shadow under the car instead
 	add_child(sun)
 
 

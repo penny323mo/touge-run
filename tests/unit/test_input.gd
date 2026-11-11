@@ -82,3 +82,13 @@ func test_adapter_merges_touch_and_releases() -> void:
 	var f3 := a.sample()
 	check(f3.throttle == 0.0 and f3.steer == 0.0 and not f3.drift, "release_all -> neutral frame")
 	a.free()
+
+
+func test_ctl_of_tracks_each_finger_separately() -> void:
+	var t := TouchState.new()
+	t.touch_down(0, C.GAS)
+	t.touch_down(1, C.LEFT)
+	check(t.ctl_of(0) == C.GAS and t.ctl_of(1) == C.LEFT, "per-finger ownership")
+	t.touch_move(1, C.NONE)
+	check(t.ctl_of(1) == C.NONE and t.is_down(C.GAS), "finger 1 sliding off never affects finger 0's GAS")
+	check(t.ctl_of(99) == C.NONE, "unknown finger owns nothing")

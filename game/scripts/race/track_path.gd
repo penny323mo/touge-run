@@ -1,0 +1,117 @@
+class_name TrackPath
+extends RefCounted
+## Single source of truth for a track centreline (Master Plan §6.3).
+## Built from a segment list: ["S", length_m, grade] | ["L"|"R", radius_m, angle_deg, grade].
+## grade = rise/run (negative = downhill). Sampled every DS metres.
+## Conventions match CarState: heading + = left (CCW from above), forward = (-sin h, 0, -cos h).
+
+const DS := 2.0
+const GRADE_SMOOTH_HALF_WINDOW := 10  ## samples (±20 m) — rounds off crests and dips
+
+var positions: PackedVector3Array = PackedVector3Array()
+var headings: PackedFloat32Array = PackedFloat32Array()
+var curvature: PackedFloat32Array = PackedFloat32Array()  ## 1/m, + = left
+var segment_index: PackedInt32Array = PackedInt32Array()
+var length: float = 0.0
+var segments: Array = []
+
+
+static func from_segments(segs: Array, start: Vector3 = Vector3.ZERO, start_heading: float = 0.0) -> TrackPath:
+	var p := TrackPath.new()
+	p.segments = segs
+	var xz := Vector2(start.x, start.z)
+	var h := start_heading
+	var flat: PackedVector2Array = PackedVector2Array()
+	var grades: PackedFloat32Array = PackedFloat32Array()
+	for si in segs.size():
+		var seg: Array = segs[si]
+		var kind: String = seg[0]
+		var seg_len: float
+		var k := 0.0
+		var grade: float
+		if kind == "S":
+			seg_len = seg[1]
+			grade = seg[2]
+		else:
+			seg_len = float(seg[1]) * deg_to_rad(float(seg[2]))
+			k = (1.0 if kind == "L" else -1.0) / float(seg[1])
+			grade = seg[3]
+		var n := maxi(1, roundi(seg_len / DS))
+		var step := seg_len / n
+		for i in n:
+			flat.append(xz)
+			p.headings.append(h)
+			p.curvature.append(k)
+			p.segment_index.append(si)
+			grades.append(grade)
+			var hm := h + k * step * 0.5
+			xz += Vector2(-sin(hm), -cos(hm)) * step
+			h += k * step
+		p.length += seg_len
+	flat.append(xz)
+	p.headings.append(h)
+	p.curvature.append(0.0)
+	p.segment_index.append(segs.size() - 1)
+	grades.append(grades[grades.size() - 1])
+	# Smooth grades, then integrate height.
+	var y := start.y
+	var count := flat.size()
+	for i in count:
+		var acc := 0.0
+		var c := 0
+		for j in range(maxi(0, i - GRADE_SMOOTH_HALF_WINDOW), mini(count, i + GRADE_SMOOTH_HALF_WINDOW + 1)):
+			acc += grades[j]
+			c += 1
+		p.positions.append(Vector3(flat[i].x, y, flat[i].y))
+		if i < count - 1:
+			y += (acc / c) * flat[i].distance_to(flat[i + 1])
+	return p
+
+
+func count() -> int:
+	return positions.size()
+
+
+func forward(i: int) -> Vector3:
+	var a := positions[maxi(i - 1, 0)]
+	var b := positions[mini(i + 1, count() - 1)]
+	return (b - a).normalized()
+
+
+func right(i: int) -> Vector3:
+	var h := headings[i]
+	return Vector3(cos(h), 0.0, -sin(h))
+
+
+func distance_at(i: int) -> float:
+	return length * float(i) / float(count() - 1)
+
+
+func index_at(s: float) -> int:
+	return clampi(roundi(s / length * (count() - 1)), 0, count() - 1)
+
+
+## Transform on the road surface at arc distance s, offset `lateral` metres to the right.
+func transform_at(s: float, lateral: float = 0.0, lift: float = 0.0) -> Transform3D:
+	var i := index_at(s)
+	var f := forward(i)
+	var r := right(i)
+	var up := r.cross(f).normalized()
+	return Transform3D(Basis(r, up, -f), positions[i] + r * lateral + up * lift)
+
+
+## Nearest sample index to world point, searching [from - back, from + ahead] (pass from = -1 for global).
+func nearest_index(p: Vector3, from: int = -1, back: int = 10, ahead: int = 60) -> int:
+	var lo := 0
+	var hi := count() - 1
+	if from >= 0:
+		lo = maxi(0, from - back)
+		hi = mini(count() - 1, from + ahead)
+	var best := lo
+	var best_d := INF
+	for i in range(lo, hi + 1):
+		var d := Vector2(positions[i].x - p.x, positions[i].z - p.z).length_squared()
+		if d < best_d:
+			best_d = d
+			best = i
+	return best
