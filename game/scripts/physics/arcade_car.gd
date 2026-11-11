@@ -88,8 +88,9 @@ func _physics_process(dt: float) -> void:
 	var slope_accel := -GRAVITY * fwd.y if on_floor else 0.0
 
 	var assist_yaw := _assist_yaw()
+	var v_before := state.speed()
 	CarDynamics.step(state, spec, input_frame, dt, on_floor, slope_accel, assist_yaw, _inside_yaw_limit())
-	_corner_scrub(dt)
+	_corner_scrub(dt, v_before)
 
 	if on_floor:
 		_vy = 0.0
@@ -126,10 +127,12 @@ func _assist_yaw() -> float:
 	var ahead := mini(_assist_idx + int(state.v_fwd * 0.3 / TrackPath.DS), assist_path.count() - 1)
 	var k := (assist_path.curvature[_assist_idx] + assist_path.curvature[ahead]) * 0.5
 	var yaw := spec.assist_strength * state.v_fwd * k
-	if absf(input_frame.steer) < 0.15 and state.drift_state == CarState.Drift.GRIP:
-		var err := wrapf(assist_path.headings[_assist_idx] - state.heading, -PI, PI)
-		if absf(err) < 0.6:    # only nudge when roughly pointing along the road (never fight a spin or a U-turn)
-			yaw += spec.assist_strength * 1.6 * err
+	if absf(input_frame.steer) < 0.15 and state.drift_state != CarState.Drift.INITIATING:
+		# Hands off the steering: bring the nose back along the road. Strongest while gathering up a
+		# slide (otherwise the car leaves a drift still pointing at the inside rail).
+		var err := wrapf(assist_path.headings[ahead] - state.heading, -PI, PI)
+		if absf(err) < 0.9:    # never fight a spin or a U-turn
+			yaw += spec.assist_strength * (1.6 if state.drift_state == CarState.Drift.GRIP else 5.0) * err
 	return yaw
 
 
@@ -148,7 +151,10 @@ func _inside_yaw_limit() -> Vector2:
 		return lim
 	var lat := (global_position - assist_path.positions[_assist_idx]).dot(assist_path.right(_assist_idx))
 	var inside := -lat * signf(k)                       # metres towards the inside of the bend
-	var allowed := absf(state.v_fwd * k) * lerpf(1.8, 0.95, smoothstep(0.4, 2.4, inside)) + 0.2
+	# ...and also once the nose already points well inside the road direction (over-rotation).
+	var nose_in := wrapf(state.heading - assist_path.headings[_assist_idx], -PI, PI) * signf(k)
+	var tighten := maxf(smoothstep(0.4, 2.4, inside), smoothstep(deg_to_rad(12.0), deg_to_rad(32.0), nose_in))
+	var allowed := absf(state.v_fwd * k) * lerpf(1.8, 0.9, tighten) + 0.15 * (1.0 - tighten)
 	if k > 0.0:
 		lim.y = allowed
 	else:
@@ -160,7 +166,7 @@ func _inside_yaw_limit() -> Vector2:
 ## DRIFTED at (well above the grip limit). A flat-out player still has to throw the car into the
 ## corner; braking earlier and harder is still what keeps it on the grip line. Planned over the
 ## braking distance, so the slowing starts before the corner instead of in the wall.
-func _corner_scrub(dt: float) -> void:
+func _corner_scrub(dt: float, v_before: float) -> void:
 	assist_braking = false
 	if assist_path == null or spec.drift_corner_brake <= 0.0 or _assist_idx < 0 or state.v_fwd < 5.0:
 		return
@@ -176,7 +182,9 @@ func _corner_scrub(dt: float) -> void:
 		var corner_v2 := spec.drift_max_lateral_accel * 0.7 / k
 		allowed = minf(allowed, sqrt(corner_v2 + 2.0 * a * 0.8 * float(i - _assist_idx) * TrackPath.DS))
 	if v > allowed:
-		var f := maxf(v - a * dt, allowed) / v
+		# Measured from the speed BEFORE this tick's engine force, so a pinned throttle cannot
+		# cancel part of the assist (it used to: 14 m/s² asked, ~8 delivered, corner entered too fast).
+		var f := minf(maxf(v_before - a * dt, allowed) / v, 1.0)
 		state.v_fwd *= f
 		state.v_lat *= f
 		assist_braking = true
