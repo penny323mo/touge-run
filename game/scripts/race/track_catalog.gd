@@ -71,13 +71,13 @@ const CITY: Array = [
 static func all() -> Array:
 	return [
 		{"id": "TRK-01", "name": "MOUNTAIN PASS", "theme": "mountain", "segments": Trk01.SEGMENTS, "start_y": 120.0,
-			"blurb": "Downhill touge. 3 hairpins."},
+			"blurb": "Downhill, 3 hairpins"},
 		{"id": "TRK-02", "name": "FOREST RUN", "theme": "forest", "segments": FOREST, "start_y": 60.0,
-			"blurb": "Misty woodland. Flowing S-bends."},
+			"blurb": "Misty, flowing bends"},
 		{"id": "TRK-03", "name": "SNOW RIDGE", "theme": "snow", "segments": SNOW, "start_y": 40.0,
-			"blurb": "Low grip. Brake early."},
+			"blurb": "Low grip, brake early"},
 		{"id": "TRK-04", "name": "NIGHT CITY", "theme": "city", "segments": CITY, "start_y": 0.0,
-			"blurb": "Flat streets. 90-degree corners."},
+			"blurb": "Flat, 90-degree turns"},
 	]
 
 

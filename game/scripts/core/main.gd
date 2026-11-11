@@ -194,9 +194,9 @@ func _add_car_lights() -> void:
 		var fill := OmniLight3D.new()
 		fill.name = "StreetFill"
 		fill.position = Vector3(0, 7.0, 1.0)
-		fill.omni_range = 22.0
-		fill.omni_attenuation = 1.2
-		fill.light_energy = 2.2
+		fill.omni_range = 30.0
+		fill.omni_attenuation = 0.8
+		fill.light_energy = 4.5
 		fill.light_color = Color(1.0, 0.82, 0.58)
 		fill.shadow_enabled = false
 		car.add_child(fill)

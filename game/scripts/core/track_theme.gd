@@ -30,8 +30,8 @@ static func get_theme(name: String) -> Dictionary:
 				"bake": {"tree_count": 1300, "tree_lat_min": 8.5, "tree_big_ratio": 0.35, "bush_rows": [[6.2, 9.5, 0.35]],
 					"tufts": false, "noise_amp": 1.3, "far_rise": 46.0, "buildings": false}}, true)
 		"city":
-			t.merge({"sky": "sky_night.jpg", "sky_energy": 0.32, "sun_euler": Vector3(-55, 30, 0), "sun_energy": 0.22, "sun_color": Color(0.6, 0.7, 1.0),
-				"shadows": false, "ambient_energy": 1.0, "ambient_color": Color(0.24, 0.27, 0.4), "fog_color": Color(0.05, 0.06, 0.1), "fog_density": 0.003,
+			t.merge({"sky": "sky_night.jpg", "sky_energy": 0.4, "sun_euler": Vector3(-55, 30, 0), "sun_energy": 0.45, "sun_color": Color(0.6, 0.7, 1.0),
+				"shadows": false, "ambient_energy": 2.1, "ambient_color": Color(0.24, 0.27, 0.4), "fog_color": Color(0.05, 0.06, 0.1), "fog_density": 0.003,
 				"road_tint": Color(0.8, 0.82, 0.88), "centre_color": Color(0.85, 0.85, 0.8), "centre_dash": 1.0,
 				"grass_tex": "concrete_pavement_diffuse_1k.jpg", "ground_tex": "concrete_pavement_diffuse_1k.jpg", "green_tint": Color(0.75, 0.75, 0.78),
 				"rail": "concrete", "lamp_step": 14, "lamps_lit": true, "headlight": true, "fill_light": true,
