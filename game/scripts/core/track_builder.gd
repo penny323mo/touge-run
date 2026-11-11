@@ -16,6 +16,11 @@ const SUN_EULER_DEG := Vector3(-50, -35, 0)
 static var _tex_cache: Dictionary = {}
 
 
+## Imported (VRAM-compressed) CC0 texture from game/assets/textures/ph/.
+static func ph(file: String) -> Texture2D:
+	return load(TEX_DIR + "ph/" + file) as Texture2D
+
+
 ## Baked Image resource -> ImageTexture (cached). Returns null if the bake is missing.
 static func tex(name: String) -> ImageTexture:
 	if _tex_cache.has(name):
@@ -59,9 +64,11 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 		var r := path.right(i)
 		var s := path.distance_at(i)
 		# right edge first: clockwise from above = Godot front face
+		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
 		st.set_normal(Vector3.UP)
 		st.set_uv(Vector2(lat_b if uv_metres else 1.0, s))
 		st.add_vertex(c + r * lat_b + Vector3.UP * lift_b)
+		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
 		st.set_normal(Vector3.UP)
 		st.set_uv(Vector2(lat_a if uv_metres else 0.0, s))
 		st.add_vertex(c + r * lat_a + Vector3.UP * lift_a)
@@ -75,17 +82,20 @@ static func _road(track: Node3D, path: TrackPath, hw: float) -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://game/assets/shaders/road.gdshader")
 	mat.set_shader_parameter("half_width", hw)
-	mat.set_shader_parameter("asphalt", tex("asphalt"))
+	mat.set_shader_parameter("albedo_tex", ph("asphalt_02_diffuse_1k.jpg"))
+	mat.set_shader_parameter("normal_tex", ph("asphalt_02_nor_gl_1k.jpg"))
+	mat.set_shader_parameter("rough_tex", ph("asphalt_02_rough_1k.jpg"))
 	mat.set_shader_parameter("dapple", tex("dapple"))
+	track.set_meta("road_material", mat)
 	mi.material_override = mat
 	track.add_child(mi)
 
 
 static func _shoulders(track: Node3D, path: TrackPath, hw: float) -> void:
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(1.25, 1.2, 1.1)   # lighter, worn concrete gutter
-	mat.albedo_texture = tex("asphalt")
-	mat.uv1_scale = Vector3(1.0, 0.25, 1.0)
+	mat.albedo_color = Color(1.15, 1.1, 1.0)   # lighter, worn concrete gutter
+	mat.albedo_texture = ph("asphalt_02_diffuse_1k.jpg")
+	mat.uv1_scale = Vector3(1.0, 0.2, 1.0)
 	mat.roughness = 1.0
 	for side: float in [-1.0, 1.0]:
 		var mi := MeshInstance3D.new()
@@ -278,38 +288,35 @@ static func _baked(track: Node3D) -> void:
 		mi.mesh = load(TERRAIN_PATH)
 		var tm := ShaderMaterial.new()
 		tm.shader = load("res://game/assets/shaders/terrain.gdshader")
-		tm.set_shader_parameter("grass", tex("grass"))
+		tm.set_shader_parameter("grass_tex", ph("leafy_grass_diffuse_1k.jpg"))
+		tm.set_shader_parameter("ground_tex", ph("forrest_ground_01_diffuse_1k.jpg"))
 		tm.set_shader_parameter("dapple", tex("dapple"))
 		mi.material_override = tm
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(mi)
+		track.set_meta("terrain_material", tm)
 	else:
 		push_warning("TRK-01 terrain not baked: run tools/bake_trk01.gd")
-	var leaf := _cutout(tex("foliage"))
-	var bark := StandardMaterial3D.new()
-	bark.albedo_texture = tex("bark")
-	bark.uv1_scale = Vector3(1, 4, 1)
-	bark.roughness = 1.0
-	if ResourceLoader.exists(TREES_PATH):
-		var tf := load(TREES_PATH) as TreeField
-		tf.mesh.surface_set_material(0, bark)
-		tf.mesh.surface_set_material(1, leaf)
-		var mmi := MultiMeshInstance3D.new()
-		mmi.name = "Trees"
-		mmi.multimesh = tf.to_multimesh()
-		track.add_child(mmi)
-	for def: Array in [[BUSHES_PATH, "Bushes", leaf], [TUFTS_PATH, "Tufts", _cutout(tex("tuft"))]]:
+	var big := _cutout(ph("imp_jacaranda_tree.png"), 0.74, 0.38)
+	var small := _cutout(ph("imp_island_tree_02.png"), 0.74, 0.38)
+	var tuft := _cutout(tex("tuft"), 0.34, 0.42)
+	for def: Array in [[TREES_PATH, "Trees", big, true], ["res://game/assets/models/trk01_trees_b.res", "TreesB", small, true],
+			[BUSHES_PATH, "Bushes", small, false], [TUFTS_PATH, "Tufts", tuft, false]]:
 		if ResourceLoader.exists(def[0]):
 			var mmi := MultiMeshInstance3D.new()
 			mmi.name = def[1]
 			mmi.multimesh = (load(def[0]) as TreeField).to_multimesh()
 			mmi.material_override = def[2]
+			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if def[3] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			track.add_child(mmi)
 
 
 ## Alpha-scissor foliage card material (no blending => no sorting, depth-tested, mobile friendly).
-static func _cutout(t: Texture2D) -> ShaderMaterial:
+static func _cutout(t: Texture2D, wrap_min: float, wrap_gain: float) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://game/assets/shaders/foliage.gdshader")
 	m.set_shader_parameter("tex", t)
+	m.set_shader_parameter("wrap_min", wrap_min)
+	m.set_shader_parameter("wrap_gain", wrap_gain)
 	m.set_shader_parameter("sun_dir", Basis.from_euler(SUN_EULER_DEG * PI / 180.0).z)
 	return m

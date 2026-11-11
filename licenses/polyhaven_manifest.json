@@ -1,0 +1,63 @@
+{
+  "source": "https://polyhaven.com",
+  "license": "CC0 1.0 (https://polyhaven.com/license)",
+  "shipped": [
+    {
+      "asset": "asphalt_02",
+      "page": "https://polyhaven.com/a/asphalt_02",
+      "file": "game/assets/textures/ph/asphalt_02_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+    },
+    {
+      "asset": "asphalt_02",
+      "page": "https://polyhaven.com/a/asphalt_02",
+      "file": "game/assets/textures/ph/asphalt_02_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+      "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+    },
+    {
+      "asset": "asphalt_02",
+      "page": "https://polyhaven.com/a/asphalt_02",
+      "file": "game/assets/textures/ph/asphalt_02_rough_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg",
+      "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712"
+    },
+    {
+      "asset": "forrest_ground_01",
+      "page": "https://polyhaven.com/a/forrest_ground_01",
+      "file": "game/assets/textures/ph/forrest_ground_01_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg",
+      "sha256": "3dd6875cb3908e022a3c45ebbffa5e84c670ff2691fbbb6dc9ea4bff88523800"
+    },
+    {
+      "asset": "leafy_grass",
+      "page": "https://polyhaven.com/a/leafy_grass",
+      "file": "game/assets/textures/ph/leafy_grass_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+      "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
+    },
+    {
+      "asset": "kloofendal_48d_partly_cloudy_puresky",
+      "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "file": "game/assets/textures/ph/sky_4k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy_puresky.jpg",
+      "derived": "downscaled to 4096x2048 JPEG q82 with sips",
+      "sha256": "0b8f824884beb27affa16f40cfda3f59b605ad1430f0136430948909b16d6b43"
+    }
+  ],
+  "bake_sources": [
+    {
+      "asset": "jacaranda_tree",
+      "page": "https://polyhaven.com/a/jacaranda_tree",
+      "use": "rendered to impostor card textures by tools/bake_impostors.gd; model itself is not shipped",
+      "bytes": 214609299
+    },
+    {
+      "asset": "island_tree_02",
+      "page": "https://polyhaven.com/a/island_tree_02",
+      "use": "rendered to impostor card textures by tools/bake_impostors.gd; model itself is not shipped",
+      "bytes": 46172406
+    }
+  ]
+}

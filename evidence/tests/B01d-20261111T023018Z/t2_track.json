@@ -1,0 +1,9 @@
+{
+  "failures": [],
+  "notes": [
+    "finished=true time=85.4 s, avg 77 km/h, top 136 km/h, max lateral deviation 0.97 m, wall hits 0, airborne frames 0, max below road 0.12 m, resets 0",
+    "rail test: wall hits 36, worst lateral 3.33 m (rail at 4.35), speed 25 km/h",
+    "wedge test: after 5 s progress 48 m, speed 51 km/h"
+  ],
+  "pass": true
+}

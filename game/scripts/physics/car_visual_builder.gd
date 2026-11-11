@@ -34,7 +34,7 @@ static func build(car: CharacterBody3D, spec: CarSpec) -> void:
 	visual.name = "Visual"
 	car.add_child(visual)
 
-	var paint := _mat(Color(0.7, 0.035, 0.045), 0.2, 0.35)
+	var paint := _mat(Color(0.42, 0.015, 0.025), 0.24, 0.55)
 	paint.clearcoat_enabled = true
 	paint.clearcoat = 0.9
 	paint.clearcoat_roughness = 0.08

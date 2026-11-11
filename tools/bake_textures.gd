@@ -10,13 +10,8 @@ var rng := RandomNumberGenerator.new()
 func _initialize() -> void:
 	rng.seed = 4711
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
-	_save("asphalt", _asphalt(512))
-	_save("grass", _grass(512))
 	_save("dapple", _dapple(256))
-	_save("clouds", _clouds(1024, 512))
-	_save("foliage", _foliage(512))
 	_save("tuft", _tuft(256, 128))
-	_save("bark", _bark(64))
 	quit()
 
 

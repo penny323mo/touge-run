@@ -43,14 +43,16 @@ func _initialize() -> void:
 	var mesh := st.commit()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://game/assets/models"))
 	var e1 := ResourceSaver.save(mesh, "res://game/assets/models/trk01_terrain.res", ResourceSaver.FLAG_COMPRESS)
-	var mm := _trees()
+	var both := _trees()
+	var mm: TreeField = both[0]
 	var e2 := ResourceSaver.save(mm, "res://game/assets/models/trk01_trees.res", ResourceSaver.FLAG_COMPRESS)
+	ResourceSaver.save(both[1], "res://game/assets/models/trk01_trees_b.res", ResourceSaver.FLAG_COMPRESS)
 	var bushes := _bushes()
 	var tufts := _tufts()
 	ResourceSaver.save(bushes, "res://game/assets/models/trk01_bushes.res", ResourceSaver.FLAG_COMPRESS)
 	ResourceSaver.save(tufts, "res://game/assets/models/trk01_tufts.res", ResourceSaver.FLAG_COMPRESS)
 	var info := {"track": Trk01.TRACK_ID, "segments_hash": str(Trk01.SEGMENTS).sha256_text(), "terrain_tris": tris,
-		"trees": mm.instance_count(), "bushes": bushes.instance_count(), "tufts": tufts.instance_count(), "grid_m": GRID, "radius_m": RADIUS, "bake_ms": Time.get_ticks_msec() - t0}
+		"trees": mm.instance_count() + (both[1] as TreeField).instance_count(), "bushes": bushes.instance_count(), "tufts": tufts.instance_count(), "grid_m": GRID, "radius_m": RADIUS, "bake_ms": Time.get_ticks_msec() - t0}
 	FileAccess.open("res://game/assets/models/trk01_bake.json", FileAccess.WRITE).store_string(JSON.stringify(info, "  "))
 	print("bake ", JSON.stringify(info), " save=", e1, ",", e2)
 	quit(0 if e1 == OK and e2 == OK else 1)
@@ -212,43 +214,31 @@ func _quad(st: SurfaceTool, centre: Vector3, r: Vector3, u: Vector3, w: float, h
 		st.add_vertex(v)
 
 
-func _broadleaf() -> ArrayMesh:
-	var r := RandomNumberGenerator.new()
-	r.seed = 77
-	var mesh := ArrayMesh.new()
-	# surface 0: trunk
+## Two crossed cards textured with the two views of a baked impostor atlas (left half | right half).
+func _impostor_mesh(name: String, sink_frac: float = 0.0) -> ArrayMesh:
+	var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://game/assets/textures/ph/imp_%s.json" % name))
+	var card: float = meta["card_m"]
+	var cy: float = meta["centre_y_m"]
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var sides := 6
-	for i in sides:
-		var a0 := TAU * i / sides
-		var a1 := TAU * (i + 1) / sides
-		var b0 := Vector3(cos(a0) * 0.28, -0.4, sin(a0) * 0.28)
-		var b1 := Vector3(cos(a1) * 0.28, -0.4, sin(a1) * 0.28)
-		var t0 := Vector3(cos(a0) * 0.14, 5.4, sin(a0) * 0.14)
-		var t1 := Vector3(cos(a1) * 0.14, 5.4, sin(a1) * 0.14)
-		var data: Array = [[b0, Vector2(0, 1)], [b1, Vector2(1, 1)], [t0, Vector2(0, 0)], [b1, Vector2(1, 1)], [t1, Vector2(1, 0)], [t0, Vector2(0, 0)]]
-		for d: Array in data:
-			var v: Vector3 = d[0]
-			st.set_normal(Vector3(v.x, 0, v.z).normalized())
-			st.set_uv(d[1])
+	for v in 2:
+		var yaw := v * PI * 0.5
+		var rv := Vector3(cos(yaw), 0, -sin(yaw))
+		var centre := Vector3(0, cy - card * sink_frac, 0)
+		var a := centre - rv * card * 0.5 - Vector3.UP * card * 0.5
+		var b := centre + rv * card * 0.5 - Vector3.UP * card * 0.5
+		var c := centre - rv * card * 0.5 + Vector3.UP * card * 0.5
+		var d := centre + rv * card * 0.5 + Vector3.UP * card * 0.5
+		var u0 := v * 0.5
+		var pts: Array = [a, b, c, b, d, c]
+		var uvs: Array = [Vector2(u0, 1), Vector2(u0 + 0.5, 1), Vector2(u0, 0), Vector2(u0 + 0.5, 1), Vector2(u0 + 0.5, 0), Vector2(u0, 0)]
+		for k in 6:
+			var p: Vector3 = pts[k]
+			st.set_normal(((p - Vector3(0, cy * 0.6, 0)).normalized() + Vector3.UP * 0.8).normalized())
+			st.set_uv(uvs[k])
 			st.set_color(Color.WHITE)
-			st.add_vertex(v)
-	st.commit(mesh)
-	# surface 1: canopy cards
-	st = SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var centre := Vector3(0, 6.4, 0)
-	for i in 11:
-		var off := Vector3(r.randf_range(-1.9, 1.9), r.randf_range(-1.7, 1.9), r.randf_range(-1.9, 1.9))
-		var yaw := r.randf() * TAU
-		var rv := Vector3(cos(yaw), 0, sin(yaw))
-		var tilt := r.randf_range(-0.5, 0.5)
-		var uv := (Vector3.UP + rv.cross(Vector3.UP) * tilt).normalized()
-		var size := r.randf_range(3.6, 5.2)
-		_quad(st, centre + off, rv, uv, size, size, centre + Vector3.DOWN * 1.5)
-	st.commit(mesh)
-	return mesh
+			st.add_vertex(p)
+	return st.commit()
 
 
 func _cross_card(w: float, h: float, sink: float) -> ArrayMesh:
@@ -278,29 +268,34 @@ func _leaf_tint(rng: RandomNumberGenerator) -> Color:
 	return Color(t * rng.randf_range(0.9, 1.05), t, t * rng.randf_range(0.8, 1.0))
 
 
-func _trees() -> TreeField:
+## species 0 = big spreading canopy tree (roadside tunnel), 1 = small tree. Returns [field0, field1].
+func _trees() -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2026
-	var xf: Array[Transform3D] = []
-	var cols: Array[Color] = []
+	var xf: Array = [[] as Array[Transform3D], [] as Array[Transform3D]]
+	var cols: Array = [[] as Array[Color], [] as Array[Color]]
 	var n := path.count()
 	var guard := 0
-	while xf.size() < TREE_COUNT and guard < TREE_COUNT * 40:
+	var placed := 0
+	while placed < TREE_COUNT and guard < TREE_COUNT * 40:
 		guard += 1
 		var i := rng.randi_range(0, n - 1)
 		var side := -1.0 if rng.randf() < 0.5 else 1.0
-		var lat := 8.5 + pow(rng.randf(), 2.2) * 115.0
+		var lat := 8.0 + pow(rng.randf(), 2.0) * 115.0
 		var p := path.positions[i] + path.right(i) * side * lat + path.forward(i) * rng.randf_range(-3.0, 3.0)
 		var t := _terrain(p.x, p.z)
-		if t.y < 8.0:
+		if t.y < 7.5:
 			continue  # too close to another part of the road
 		if lat > 30.0 and noise.get_noise_2d(p.x * 2.0 + 500.0, p.z * 2.0) < -0.3:
 			continue  # clearings further out
-		var s := rng.randf_range(0.8, 1.55)
-		p.y = (_verge_y(i, side, lat) if lat < VERGE_OUT else t.x) - 0.2
-		xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.9, 1.2), s)), p))
-		cols.append(_leaf_tint(rng))
-	return _field(_broadleaf(), xf, cols)
+		var sp := 0 if rng.randf() < (0.62 if lat < 20.0 else 0.4) else 1
+		var s := rng.randf_range(0.42, 0.78) if sp == 0 else rng.randf_range(1.5, 3.0)
+		p.y = (_verge_y(i, side, lat) if lat < VERGE_OUT else t.x) - 0.15
+		(xf[sp] as Array[Transform3D]).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.9, 1.15), s)), p))
+		var tint := rng.randf_range(0.82, 1.12)
+		(cols[sp] as Array[Color]).append(Color(tint * rng.randf_range(0.92, 1.05), tint, tint * rng.randf_range(0.85, 1.0)))
+		placed += 1
+	return [_field(_impostor_mesh("jacaranda_tree"), xf[0], cols[0]), _field(_impostor_mesh("island_tree_02"), xf[1], cols[1])]
 
 
 func _bushes() -> TreeField:
@@ -316,10 +311,11 @@ func _bushes() -> TreeField:
 				var lat := rng.randf_range(row[0], row[1])
 				var p := path.positions[i] + path.right(i) * side * lat + path.forward(i) * rng.randf_range(-1.0, 1.0)
 				p.y = _verge_y(i, side, lat)
-				var s := rng.randf_range(0.7, 1.35)
-				xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.3), s)), p))
-				cols.append(_leaf_tint(rng) * 0.92)
-	return _field(_cross_card(2.9, 2.3, 0.25), xf, cols)
+				var s := rng.randf_range(0.75, 1.3)
+				xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.2), s)), p))
+				var bt := rng.randf_range(0.8, 1.05)
+				cols.append(Color(bt, bt, bt * 0.92))
+	return _field(_impostor_mesh("island_tree_02", 0.22), xf, cols)
 
 
 func _tufts() -> TreeField:

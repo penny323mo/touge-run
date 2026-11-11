@@ -1,28 +1,37 @@
 shader_type spatial;
-// Textured asphalt + painted lines + leaf-shadow dapples. UV.x = lateral metres, UV.y = metres along road.
-uniform sampler2D asphalt : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+// Scanned asphalt (albedo / normal / roughness, CC0 Poly Haven "asphalt_02") + painted lines.
+// UV.x = lateral metres from the centre line, UV.y = metres along the road.
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rough_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D dapple : filter_linear_mipmap, repeat_enable;
 uniform float half_width = 3.5;
-uniform float shade_strength = 0.42;
+uniform float shade_strength = 0.0;     // baked leaf-shadow fallback when real-time shadows are off
+uniform float tile = 0.2;               // 1 / metres per texture repeat
 varying vec3 wp;
 void vertex() {
 	wp = VERTEX;
 }
 void fragment() {
 	float x = UV.x;
-	vec3 tex = texture(asphalt, UV * 0.31).rgb;
-	float broad = texture(asphalt, UV * 0.023).g;
-	vec3 col = tex * (0.78 + 0.55 * broad);
+	vec2 uv = UV * tile;
+	// Break up visible repetition: blend a second, differently scaled/offset sample by a slow mask.
+	vec2 uv2 = UV * tile * 0.61 + vec2(0.37, 0.19);
+	float pick = smoothstep(0.35, 0.65, texture(dapple, wp.xz * 0.006 + vec2(0.5, 0.2)).r);
+	vec3 tex = mix(texture(albedo_tex, uv).rgb, texture(albedo_tex, uv2).rgb, pick);
+	float broad = texture(albedo_tex, UV * 0.017).g;
+	vec3 col = tex * (0.62 + 0.5 * broad);
 	float lane = 1.0 - smoothstep(0.3, 1.0, abs(abs(x) - 1.7));
-	col *= 1.0 - 0.2 * lane;                                     // rubbered-in tyre lanes
-	float wear = 0.7 + 0.5 * tex.r;
-	float edge = 1.0 - smoothstep(0.06, 0.1, abs(abs(x) - (half_width - 0.28)));
-	float centre = 1.0 - smoothstep(0.065, 0.105, abs(x));
-	col = mix(col, vec3(0.86, 0.86, 0.82) * wear, edge * 0.92);
-	col = mix(col, vec3(0.93, 0.55, 0.1) * wear, centre * 0.92);    // solid orange centre line
-	float shade = texture(dapple, wp.xz * 0.03).r;
-	col *= 1.0 - shade * shade_strength;
+	col *= 1.0 - 0.16 * lane;                                        // rubbered-in tyre lanes
+	float wear = 0.55 + 1.1 * tex.g;                                  // paint wears where the stone shows
+	float edge = (1.0 - smoothstep(0.06, 0.1, abs(abs(x) - (half_width - 0.28)))) * clamp(wear, 0.0, 1.0);
+	float centre = (1.0 - smoothstep(0.065, 0.105, abs(x))) * clamp(wear, 0.0, 1.0);
+	col = mix(col, vec3(0.8, 0.8, 0.76), edge * 0.9);
+	col = mix(col, vec3(0.86, 0.5, 0.08), centre * 0.9);
+	col *= 1.0 - texture(dapple, wp.xz * 0.03).r * shade_strength;
 	ALBEDO = col;
-	ROUGHNESS = 0.78;
-	SPECULAR = 0.3;
+	NORMAL_MAP = mix(texture(normal_tex, uv).rgb, texture(normal_tex, uv2).rgb, pick);
+	NORMAL_MAP_DEPTH = 1.1;
+	ROUGHNESS = clamp(mix(texture(rough_tex, uv).r, texture(rough_tex, uv2).r, pick) * 0.95 + 0.25 * max(edge, centre), 0.0, 1.0);
+	SPECULAR = 0.45;
 }

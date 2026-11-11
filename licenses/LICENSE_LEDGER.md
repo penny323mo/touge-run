@@ -4,7 +4,15 @@
 |---|---|---|---|---|
 | Godot Engine 4.7.2 + Web export template | github.com/godotengine/godot（官方 release，SHA512 驗證） | MIT（另有第三方元件授權，見 Godot `COPYRIGHT.txt`） | 係（index.wasm / index.js） | 發佈前要喺遊戲內加第三方授權聲明頁（待辦，M5） |
 | HUD 字型 | Godot 內置預設字型（Open Sans） | 隨引擎授權（發佈前核實 Godot COPYRIGHT.txt 入面嘅字型條目——**未逐條核實**） | 係 | M3 會換成自選 OFL CJK 字型 |
-| 車、賽道、地形、樹、shader | 本 repo 程式生成 | 自製 | 係 | 原創設計，冇用任何車廠標誌或商業遊戲素材 |
+| 車、賽道、地形網格、shader、HUD | 本 repo 程式生成 | 自製 | 係 | 原創設計，冇用任何車廠標誌或商業遊戲素材 |
+| 貼圖 dapple / tuft | `tools/bake_textures.gd` 程序生成 | 自製 | 係 | — |
+| 路面貼圖 asphalt_02（diffuse / normal / roughness，1k） | polyhaven.com/a/asphalt_02 | **CC0 1.0** | 係 | 逐檔 URL + SHA256 見 `licenses/polyhaven_manifest.json` |
+| 地面貼圖 forrest_ground_01、leafy_grass（diffuse，1k） | polyhaven.com/a/forrest_ground_01、/a/leafy_grass | **CC0 1.0** | 係 | 同上 |
+| 天空 kloofendal_48d_partly_cloudy_puresky | polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | **CC0 1.0** | 係（由官方 tonemapped JPG 縮細到 4096×2048） | 同上 |
+| 樹木 impostor 卡片（jacaranda_tree、island_tree_02） | polyhaven.com/a/jacaranda_tree、/a/island_tree_02 | **CC0 1.0** | 只發佈由模型渲染出嚟嘅卡片貼圖（`imp_*.png`）；原模型唔發佈 | 原模型放 repo 外 `../_toolchain/assets_src/`；`tools/bake_impostors.gd` 可重現 |
+| 視覺參考 | Penny 提供嘅遊戲截圖 | 只作風格參考 | 否 | 冇複製其素材、HUD 圖像、賽道或車款 |
 | 音效 / 音樂 | — | — | — | 未有任何音訊資產 |
 
 冇使用任何《頭文字D》素材。
+
+Poly Haven 授權頁：https://polyhaven.com/license（CC0：可商用、毋須署名）。授權以該頁為準；Agent 於 2026-11-11 經 API 下載，**冇另外人手核對每個資產頁嘅授權標示**。

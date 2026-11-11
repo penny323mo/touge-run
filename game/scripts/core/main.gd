@@ -14,6 +14,10 @@ var web: WebBridge
 var build: Dictionary
 var track_path: TrackPath
 var _publish_timer: float = 0.0
+var sun: DirectionalLight3D
+var shadows_on: bool = true
+var _quality_locked: bool = false
+const SKY_YAW_DEG := 0.0
 var _run_time: float = 0.0
 var _run_started: bool = false
 var _run_finished: bool = false
@@ -66,6 +70,9 @@ func _ready() -> void:
 	web = WebBridge.new()
 	add_child(web)
 	web.interrupted.connect(_on_interrupted)
+	if web.query_param("shadows") == "0":
+		set_shadows(false)
+		_quality_locked = true
 	# Dev aid: ?s=<metres> starts at that distance along the track (not a gameplay feature).
 	var s_param := web.query_param("s")
 	if track_path != null and s_param.is_valid_float():
@@ -94,46 +101,76 @@ func _ready() -> void:
 
 
 func _build_environment() -> void:
-	# Clear daytime mountain light: the road must read instantly (Master Plan §11.2).
+	# Real photographed sky (CC0 Poly Haven HDRI, tonemapped) drives ambient light and paint reflections.
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
-	var mat := ProceduralSkyMaterial.new()
-	mat.sky_top_color = Color(0.16, 0.36, 0.74)
-	mat.sky_horizon_color = Color(0.66, 0.79, 0.93)
-	mat.sky_curve = 0.12
-	mat.ground_horizon_color = Color(0.6, 0.7, 0.78)
-	mat.ground_bottom_color = Color(0.2, 0.26, 0.2)
-	mat.sky_cover = TrackBuilder.tex("clouds")
-	mat.sky_cover_modulate = Color(0.62, 0.64, 0.68)
+	var mat := PanoramaSkyMaterial.new()
+	mat.panorama = TrackBuilder.ph("sky_4k.jpg")
+	mat.energy_multiplier = 1.0
 	sky.sky_material = mat
-	sky.radiance_size = Sky.RADIANCE_SIZE_128
+	sky.radiance_size = Sky.RADIANCE_SIZE_256
+	sky.process_mode = Sky.PROCESS_MODE_QUALITY
 	env.sky = sky
+	env.sky_rotation = Vector3(0, deg_to_rad(SKY_YAW_DEG), 0)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = 1.0
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = 1.0
+	env.tonemap_white = 6.0
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.72, 0.82, 0.93)
-	env.fog_density = 0.0016
+	env.fog_light_color = Color(0.74, 0.83, 0.93)
+	env.fog_density = 0.0014
 	env.fog_sky_affect = 0.0
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
-	var sun := DirectionalLight3D.new()
+	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = TrackBuilder.SUN_EULER_DEG
 	sun.light_energy = 1.3
-	sun.light_color = Color(1.0, 0.96, 0.88)
-	# No real-time shadows (mobile cost): leaf shadows are baked dapples in the road/terrain shaders,
-	# the car has a contact-shadow card.
-	sun.shadow_enabled = false
+	sun.light_color = Color(1.0, 0.95, 0.86)
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sun.directional_shadow_max_distance = 95.0
+	sun.shadow_bias = 0.06
+	sun.shadow_normal_bias = 1.5
+	sun.shadow_blur = 1.2
 	add_child(sun)
+
+
+## Real-time shadows are the first thing to go when the device cannot hold frame rate; the baked
+## leaf-shadow dapple in the road / terrain shaders takes over so the road never looks flat.
+func set_shadows(on: bool) -> void:
+	shadows_on = on
+	sun.shadow_enabled = on
+	var track := get_node_or_null("Track")
+	if track != null:
+		for key: String in ["road_material", "terrain_material"]:
+			if track.has_meta(key):
+				(track.get_meta(key) as ShaderMaterial).set_shader_parameter("shade_strength", 0.0 if on else 0.4)
+
+
+func _auto_quality(stats: Dictionary) -> void:
+	if _quality_locked or float(stats.get("window_s", 0.0)) < 6.0:
+		return
+	var fps := float(stats.get("median_fps", 60.0))
+	if shadows_on and fps < 40.0:
+		set_shadows(false)
+		perf.reset()
+		print("[TougeRun] quality: shadows off (median fps %.0f)" % fps)
+	elif not shadows_on and fps < 28.0 and get_viewport().scaling_3d_scale > 0.8:
+		get_viewport().scaling_3d_scale = 0.75
+		perf.reset()
+		print("[TougeRun] quality: render scale 0.75 (median fps %.0f)" % fps)
+	else:
+		_quality_locked = true
 
 
 func _process(delta: float) -> void:
 	var stats := perf.stats()
 	_update_run(delta)
+	_auto_quality(stats)
 	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string(), _run_time, _run_finished,
 		_progress, BuildInfo.short_label(build))
 	_publish_timer += delta
@@ -146,6 +183,7 @@ func _process(delta: float) -> void:
 			"input": input_adapter.current.to_dict(),
 			"touch": {"fingers": input_adapter.touch.finger_count(), "desc": input_adapter.touch.debug_string()},
 			"paused": get_tree().paused,
+			"quality": {"shadows": shadows_on, "render_scale": get_viewport().scaling_3d_scale},
 			"run": {"time_s": snappedf(_run_time, 0.001), "finished": _run_finished, "progress": snappedf(_progress, 0.0001)},
 		})
 
