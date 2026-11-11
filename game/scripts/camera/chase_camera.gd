@@ -4,7 +4,7 @@ extends Camera3D
 ## follow direction between heading and velocity while drifting so the road stays visible.
 
 @export var distance: float = 4.3
-@export var height: float = 1.62
+@export var height: float = 2.0
 @export var look_ahead: float = 5.0
 @export var fov_min: float = 58.0
 @export var fov_max: float = 66.0
@@ -69,4 +69,4 @@ func _desired_position() -> Vector3:
 func _look_point() -> Vector3:
 	if orbit_deg != 0.0:
 		return target.global_position + Vector3.UP * 0.6
-	return target.global_position + _dir * look_ahead + Vector3.UP * 0.9
+	return target.global_position + _dir * look_ahead + Vector3.UP * 0.75

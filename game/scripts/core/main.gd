@@ -20,6 +20,8 @@ var reverse: bool = false
 var new_record: bool = false
 var _publish_timer: float = 0.0
 var sun: DirectionalLight3D
+var world_env: Environment
+var is_phone: bool = false
 var shadows_on: bool = true
 var _quality_locked: bool = false
 const SKY_YAW_DEG := 0.0
@@ -54,6 +56,9 @@ func _ready() -> void:
 	reverse = GameConfig.reverse
 	track_def = TrackCatalog.get_def(GameConfig.track_id)
 	car_def = CarCatalog.get_def(GameConfig.car_id)
+	# Edge anti-aliasing: 4x on desktop, 2x on phones (tile GPUs resolve MSAA cheaply).
+	is_phone = OS.has_feature("web_ios") or OS.has_feature("web_android") or DisplayServer.is_touchscreen_available()
+	get_viewport().msaa_3d = Viewport.MSAA_2X if is_phone else Viewport.MSAA_4X
 	theme = TrackTheme.get_theme(track_def["theme"] if world_kind != "proving" else "mountain")
 	_build_environment()
 	var spawn := Transform3D(Basis.IDENTITY, TestGroundBuilder.SPAWN)
@@ -159,6 +164,17 @@ func _build_environment() -> void:
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = float(theme["exposure"])
 	env.tonemap_white = 6.0
+	# Bloom on bright things (lamps, tail lights, shop signs, sun glints) + a light colour grade.
+	env.glow_enabled = true
+	env.glow_intensity = 0.3
+	env.glow_strength = 0.85
+	env.glow_bloom = 0.0
+	env.glow_hdr_threshold = 1.35
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.05
+	env.adjustment_saturation = 1.04
+	world_env = env
 	env.fog_enabled = true
 	env.fog_light_color = theme["fog_color"]
 	env.fog_density = float(theme["fog_density"])
@@ -171,7 +187,6 @@ func _build_environment() -> void:
 	sun.light_energy = float(theme["sun_energy"])
 	sun.light_color = theme["sun_color"]
 	shadows_on = bool(theme["shadows"])
-	_quality_locked = not shadows_on          # nothing to auto-disable on shadowless themes
 	sun.shadow_enabled = shadows_on
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = 95.0
@@ -227,6 +242,11 @@ func _auto_quality(stats: Dictionary) -> void:
 		set_shadows(false)
 		perf.reset()
 		print("[TougeRun] quality: shadows off (median fps %.0f)" % fps)
+	elif fps < 34.0 and (get_viewport().msaa_3d != Viewport.MSAA_DISABLED or world_env.glow_enabled):
+		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+		world_env.glow_enabled = false
+		perf.reset()
+		print("[TougeRun] quality: MSAA + glow off (median fps %.0f)" % fps)
 	elif not shadows_on and fps < 28.0 and get_viewport().scaling_3d_scale > 0.8:
 		get_viewport().scaling_3d_scale = 0.75
 		perf.reset()
@@ -254,7 +274,7 @@ func _process(delta: float) -> void:
 			"touch": {"fingers": input_adapter.touch.finger_count(), "desc": input_adapter.touch.debug_string()},
 			"paused": get_tree().paused,
 			"track": track_def.get("id", ""), "reverse": reverse, "car": car_def.get("id", ""), "best_ms": best_ms,
-			"quality": {"shadows": shadows_on, "render_scale": get_viewport().scaling_3d_scale},
+			"quality": {"shadows": shadows_on, "render_scale": get_viewport().scaling_3d_scale, "msaa": get_viewport().msaa_3d, "glow": world_env.glow_enabled},
 			"run": {"time_s": snappedf(_run_time, 0.001), "finished": _run_finished, "progress": snappedf(_progress, 0.0001)},
 		})
 

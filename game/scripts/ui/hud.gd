@@ -122,7 +122,7 @@ func _draw() -> void:
 	if touch_layout:
 		_draw_timer(Vector2(safe_left + 22, 14), 0.8)
 		_draw_minimap(Rect2(safe_left + 22, 124, 140, 140))
-		_draw_tacho(Vector2(vp.x - safe_right - 392, 84), 70.0)
+		_draw_tacho(Vector2(vp.x - safe_right - 300, 84), 70.0)
 	else:
 		_draw_timer(Vector2(26, 18), 1.0)
 		_draw_minimap(Rect2(26, vp.y - 236, 200, 200))

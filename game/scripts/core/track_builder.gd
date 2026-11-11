@@ -111,9 +111,9 @@ static func _shoulders(track: Node3D, path: TrackPath, hw: float, theme: Diction
 
 static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	var steel := StandardMaterial3D.new()
-	steel.albedo_color = Color(0.8, 0.81, 0.82)
-	steel.metallic = 0.25
-	steel.roughness = 0.5
+	steel.albedo_color = Color(0.74, 0.75, 0.77)
+	steel.metallic = 0.7
+	steel.roughness = 0.42
 	steel.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var concrete: bool = theme["rail"] == "concrete"
 	if concrete:
@@ -125,21 +125,32 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 		steel.roughness = 0.9
 	var post_xf: Array[Transform3D] = []
 	var refl_xf: Array[Transform3D] = []
+	# Cross-section, as [offset towards the road (m), height (m)]: corrugated W-beam, or a plain
+	# concrete barrier face with a chamfered top.
+	var profile: Array = [[0.0, 0.0], [0.0, 0.7], [0.07, 0.85], [0.14, 0.85]] if concrete else \
+		[[0.0, 0.40], [0.055, 0.455], [0.0, 0.51], [0.03, 0.565], [0.0, 0.62], [0.055, 0.675], [0.0, 0.73]]
 	for side: float in [-1.0, 1.0]:
 		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var np := profile.size()
 		for i in path.count():
 			var base := path.positions[i] + path.right(i) * RAIL_OFFSET * side
-			var n := -path.right(i) * side
-			st.set_normal(n)
-			st.add_vertex(base + Vector3.UP * (0.0 if concrete else 0.42))
-			st.set_normal(n)
-			st.add_vertex(base + Vector3.UP * (0.85 if concrete else 0.74))
+			var inward := -path.right(i) * side
+			for k in np:
+				st.set_uv(Vector2(path.distance_at(i) * 0.5, float(k) / float(np - 1)))
+				st.add_vertex(base + inward * float(profile[k][0]) + Vector3.UP * float(profile[k][1]))
 			if i % 2 == 0:
 				var basis := Basis(Vector3.UP, path.headings[i])
 				post_xf.append(Transform3D(basis, base + path.right(i) * 0.08 * side + Vector3.UP * 0.37))
 				if i % 6 == 0:
 					refl_xf.append(Transform3D(basis, base - path.right(i) * 0.03 * side + Vector3.UP * 0.58))
+		for i in path.count() - 1:
+			for k in np - 1:
+				var a := i * np + k
+				var b := (i + 1) * np + k
+				for idx: int in [a, b, a + 1, a + 1, b, b + 1]:
+					st.add_index(idx)
+		st.generate_normals()
 		var mi := MeshInstance3D.new()
 		mi.name = "Rail"
 		mi.mesh = st.commit()

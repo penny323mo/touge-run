@@ -13,7 +13,7 @@ const STICK_CURVE := 1.35  ## > 1 = finer control near the centre
 
 var touch: TouchState
 var safe_insets: Rect2 = Rect2()  ## position = (left, top), size = (right, bottom) in canvas px
-var _rects: Dictionary = {}       ## Ctl -> Rect2 (buttons)
+var _btn: Dictionary = {}         ## Ctl -> {"c": Vector2 centre, "r": float radius}
 var _stick_zone: Rect2 = Rect2()  ## where a touch starts the floating stick
 var _stick_radius: float = 96.0
 var _stick_home: Vector2 = Vector2.ZERO   ## where the idle hint is drawn
@@ -47,14 +47,15 @@ func _layout() -> void:
 	var t := safe_insets.position.y + 16.0
 	var r := vp.x - safe_insets.size.x - 24.0
 	var b := vp.y - safe_insets.size.y - 20.0
-	var big := clampf(vp.y * 0.24, 120.0, 200.0)
-	var gap := big * 0.14
-	_rects = {
-		Ctl.GAS: Rect2(r - big, b - big * 1.35, big, big * 1.35),
-		Ctl.BRAKE: Rect2(r - big * 2.0 - gap, b - big * 0.85, big, big * 0.85),
-		Ctl.DRIFT: Rect2(r - big * 2.0 - gap, b - big * 1.75 - gap, big, big * 0.8),
-		Ctl.PAUSE: Rect2(r - 120.0, t, 120.0, 84.0),
-		Ctl.RESET: Rect2(r - 260.0, t, 120.0, 84.0),
+	# Right thumb cluster: one big accelerator with brake and drift on an arc around it.
+	var gr := clampf(vp.y * 0.15, 86.0, 124.0)
+	var gas_c := Vector2(r - gr - 6.0, b - gr - 4.0)
+	_btn = {
+		Ctl.GAS: {"c": gas_c, "r": gr},
+		Ctl.BRAKE: {"c": gas_c + Vector2(-gr * 1.95, gr * 0.2), "r": gr * 0.74},
+		Ctl.DRIFT: {"c": gas_c + Vector2(-gr * 1.2, -gr * 1.55), "r": gr * 0.66},
+		Ctl.PAUSE: {"c": Vector2(r - 44.0, t + 44.0), "r": 42.0},
+		Ctl.RESET: {"c": Vector2(r - 150.0, t + 44.0), "r": 42.0},
 	}
 	_stick_radius = clampf(vp.y * 0.135, 78.0, 120.0)
 	# Whole left 46% of the screen below the top HUD strip starts the stick.
@@ -63,9 +64,14 @@ func _layout() -> void:
 	queue_redraw()
 
 
+func _in_button(c: int, p: Vector2, grow: float = 0.0) -> bool:
+	var d: Dictionary = _btn[c]
+	return p.distance_to(d["c"]) <= float(d["r"]) * 1.08 + grow
+
+
 func hit_test(p: Vector2) -> int:
-	for c: int in _rects:
-		if (_rects[c] as Rect2).has_point(p):
+	for c: int in _btn:
+		if _in_button(c, p):
 			return c
 	if _stick_zone.has_point(p):
 		return Ctl.STICK
@@ -73,12 +79,12 @@ func hit_test(p: Vector2) -> int:
 
 
 func _hit_with_hysteresis(index: int, p: Vector2) -> int:
-	for c: int in _rects:
-		if (_rects[c] as Rect2).has_point(p):
+	for c: int in _btn:
+		if _in_button(c, p):
 			return c
 	# Still close to the button THIS finger was holding? keep it (never another finger's button).
 	var held := touch.ctl_of(index)
-	if _rects.has(held) and (_rects[held] as Rect2).grow(HYSTERESIS).has_point(p):
+	if _btn.has(held) and _in_button(held, p, HYSTERESIS):
 		return held
 	return Ctl.NONE
 
@@ -144,24 +150,66 @@ func _process(_delta: float) -> void:
 		queue_redraw()
 
 
+const ACCENT := {
+	TouchState.Ctl.GAS: Color(0.25, 0.9, 0.5),
+	TouchState.Ctl.BRAKE: Color(1.0, 0.3, 0.25),
+	TouchState.Ctl.DRIFT: Color(1.0, 0.78, 0.2),
+	TouchState.Ctl.PAUSE: Color(1, 1, 1),
+	TouchState.Ctl.RESET: Color(1, 1, 1),
+}
+
+
 func _draw() -> void:
 	if touch == null:
 		return
-	var labels := {Ctl.GAS: "GAS", Ctl.BRAKE: "BRAKE", Ctl.DRIFT: "DRIFT", Ctl.PAUSE: "II", Ctl.RESET: "RESET"}
-	for c: int in _rects:
-		var rect: Rect2 = _rects[c]
+	for c: int in _btn:
+		var centre: Vector2 = _btn[c]["c"]
+		var rad: float = _btn[c]["r"]
 		var down := touch.is_down(c)
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(1, 1, 1, 0.34) if down else Color(0, 0, 0, 0.2)
-		sb.set_corner_radius_all(int(minf(rect.size.x, rect.size.y) * 0.22))
-		sb.set_border_width_all(3)
-		sb.border_color = Color(1, 1, 1, 0.8 if down else 0.42)
-		draw_style_box(sb, rect)
-		var text: String = labels[c]
-		var fs := 26
-		var sz := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
-		draw_string(_font, rect.get_center() + Vector2(-sz.x * 0.5, sz.y * 0.3), text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs, Color(1, 1, 1, 0.9))
+		var acc: Color = ACCENT[c]
+		draw_circle(centre, rad, Color(acc.r, acc.g, acc.b, 0.5) if down else Color(0.02, 0.03, 0.04, 0.34))
+		draw_arc(centre, rad, 0.0, TAU, 56, Color(acc.r, acc.g, acc.b, 1.0 if down else 0.75), 3.5 if rad > 60.0 else 2.5, true)
+		draw_arc(centre, rad * 0.86, 0.0, TAU, 48, Color(1, 1, 1, 0.12), 1.5, true)
+		_draw_icon(c, centre, rad, Color(1, 1, 1, 1.0 if down else 0.88))
 	_draw_stick()
+
+
+## Procedural icons (no font glyphs, no image assets).
+func _draw_icon(c: int, o: Vector2, r: float, col: Color) -> void:
+	var w := maxf(r * 0.085, 3.0)
+	match c:
+		Ctl.GAS:      # double chevron up
+			for k in 2:
+				var y := o.y + r * (0.2 - k * 0.34)
+				draw_polyline(PackedVector2Array([Vector2(o.x - r * 0.34, y), Vector2(o.x, y - r * 0.3), Vector2(o.x + r * 0.34, y)]), col, w * 1.25, true)
+			_label("GAS", o + Vector2(0, r * 0.62), int(r * 0.2), col)
+		Ctl.BRAKE:    # brake warning symbol: disc between two shoes
+			var co := o + Vector2(0, -r * 0.1)
+			draw_arc(co, r * 0.26, 0.0, TAU, 32, col, w, true)
+			draw_arc(co, r * 0.44, deg_to_rad(-48), deg_to_rad(48), 16, col, w, true)
+			draw_arc(co, r * 0.44, deg_to_rad(132), deg_to_rad(228), 16, col, w, true)
+			draw_line(co + Vector2(0, -r * 0.12), co + Vector2(0, r * 0.03), col, w, true)
+			draw_circle(co + Vector2(0, r * 0.12), w * 0.55, col)
+			_label("BRAKE", o + Vector2(0, r * 0.66), int(r * 0.22), col)
+		Ctl.DRIFT:    # sliding-car swoosh: arc with an arrow head
+			var cd := o + Vector2(-r * 0.02, r * 0.02)
+			draw_arc(cd, r * 0.36, deg_to_rad(150), deg_to_rad(330), 24, col, w, true)
+			var tip := cd + Vector2(cos(deg_to_rad(330)), sin(deg_to_rad(330))) * r * 0.36
+			draw_colored_polygon(PackedVector2Array([tip + Vector2(r * 0.18, r * 0.2), tip + Vector2(-r * 0.2, r * 0.06), tip + Vector2(r * 0.12, -r * 0.18)]), col)
+			_label("DRIFT", o + Vector2(0, r * 0.68), int(r * 0.24), col)
+		Ctl.PAUSE:
+			for dx: float in [-0.2, 0.2]:
+				draw_line(o + Vector2(r * dx, -r * 0.3), o + Vector2(r * dx, r * 0.3), col, w * 1.6, true)
+		Ctl.RESET:    # circular arrow
+			draw_arc(o, r * 0.36, deg_to_rad(-60), deg_to_rad(230), 28, col, w, true)
+			var tp := o + Vector2(cos(deg_to_rad(-60)), sin(deg_to_rad(-60))) * r * 0.36
+			draw_colored_polygon(PackedVector2Array([tp + Vector2(r * 0.22, r * 0.02), tp + Vector2(-r * 0.12, -r * 0.2), tp + Vector2(-r * 0.1, r * 0.18)]), col)
+
+
+func _label(text: String, centre: Vector2, fs: int, col: Color) -> void:
+	var size_px := maxi(fs, 12)
+	var sz := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px)
+	draw_string(_font, centre + Vector2(-sz.x * 0.5, sz.y * 0.3), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, Color(col.r, col.g, col.b, col.a * 0.8))
 
 
 func _draw_stick() -> void:

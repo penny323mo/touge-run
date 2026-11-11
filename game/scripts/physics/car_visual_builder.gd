@@ -90,6 +90,11 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 		(n as MeshInstance3D).lod_bias = 64.0 if String(n.get_parent().name).begins_with("Wheel") else 3.0   # wheels: never simplify (a decimated tyre is a visibly rotating polygon)
 	_restyle_materials(car, model, paint_color)
 
+	# The source model is posed with its FRONT wheels steered 30° (showroom pose). Straighten every
+	# wheel so its real axle is the car's lateral axis; otherwise it sits crooked and wobbles when spun.
+	for w: Node3D in [fl, fr, rl, rr]:
+		_straighten_wheel(w, body)
+
 	# Wheels: pivot (steer) -> Spin (roll) -> model wheel; brake calipers stay on the pivot.
 	var wheels := Node3D.new()
 	wheels.name = "Wheels"
@@ -108,6 +113,37 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 				part.reparent(pivot, true)
 		src.reparent(spin, true)
 		_blur_disc(pivot, spec.wheel_radius * 0.72, 0.16)   # must sit INSIDE the tyre (0.25 m wide) or it shows as a grey drum when steering
+
+
+## Rotates a wheel assembly about the vertical through its hub so its axle (thin axis of the rim
+## mesh) lines up with the car's lateral axis. Returns the correction applied, in degrees.
+static func _straighten_wheel(wheel: Node3D, body: Node3D) -> float:
+	var rim: MeshInstance3D = null
+	for c: Node in wheel.get_children():
+		if c is MeshInstance3D and String(c.name).contains("Rim"):
+			rim = c
+	if rim == null:
+		return 0.0
+	var ab := rim.get_aabb()
+	var axis := Vector3.RIGHT
+	if ab.size.y < ab.size.x and ab.size.y < ab.size.z:
+		axis = Vector3.UP
+	elif ab.size.z < ab.size.x and ab.size.z < ab.size.y:
+		axis = Vector3.BACK
+	var axle := body.global_transform.basis.inverse() * (rim.global_transform.basis * axis)
+	axle.y = 0.0
+	if axle.length() < 0.001:
+		return 0.0
+	axle = axle.normalized()
+	if axle.x < 0.0:
+		axle = -axle                      # an axle has no direction: compare against +X either way
+	var yaw := atan2(axle.z, axle.x)      # angle from body +X towards +Z; rotating about +Y by +yaw undoes it
+	if absf(yaw) < 0.001:
+		return 0.0
+	var up := body.global_transform.basis.y.normalized()
+	var t := wheel.global_transform
+	wheel.global_transform = Transform3D(Basis(up, yaw) * t.basis, t.origin)
+	return rad_to_deg(yaw)
 
 
 static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -> void:

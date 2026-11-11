@@ -28,6 +28,7 @@ func _run() -> void:
 	await _case("wall_collision_no_tunnel_no_launch_not_stuck", _t_wall)
 	await _case("hill_up_and_down_stays_on_road", _t_hill)
 	await _case("drift_in_engine_physics", _t_drift)
+	await _case("wheels_are_straight_and_do_not_wobble", _t_wheels)
 	await _case("pause_and_interrupt_release_input", _t_pause)
 
 	print("\nT2 SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
@@ -182,3 +183,44 @@ func _t_pause(ctx: Dictionary) -> void:
 	main.call("set_paused", false)
 	_check(ctx, not paused, "resume")
 	_check(ctx, adapter.sample().throttle == 0.0, "no stuck throttle after resume")
+
+
+## Regression for the "crooked / deforming wheels" device reports: the licensed model ships with its
+## front wheels posed at 30° steer. Every wheel's real axle (thin axis of the rim mesh) must match the
+## car's lateral axis when driving straight, and must stay on it while the wheel spins (no wobble).
+func _wheel_axle_error_deg(pivot_name: String) -> float:
+	var pivot := car.get_node("Visual/Wheels/" + pivot_name) as Node3D
+	var wheel := (pivot.get_node("Spin") as Node3D).get_child(0) as Node3D
+	var rim: MeshInstance3D = null
+	for c: Node in wheel.get_children():
+		if c is MeshInstance3D and String(c.name).contains("Rim"):
+			rim = c
+	if rim == null:
+		return 0.0   # procedural fallback body: wheels are built axis-aligned
+	var ab := rim.get_aabb()
+	var axis := Vector3.RIGHT
+	if ab.size.y < ab.size.x and ab.size.y < ab.size.z: axis = Vector3.UP
+	elif ab.size.z < ab.size.x and ab.size.z < ab.size.y: axis = Vector3.BACK
+	var axle := (rim.global_transform.basis * axis).normalized()
+	var lateral := (car.get_node("Visual") as Node3D).global_transform.basis.x.normalized()
+	return rad_to_deg(acos(clampf(absf(axle.dot(lateral)), 0.0, 1.0)))
+
+
+func _t_wheels(ctx: Dictionary) -> void:
+	_place(Vector3(-120, 0.05, 150), 0.0)
+	await _drive(0.5, VehicleInputFrame.new())
+	for w: String in ["FL", "FR", "RL", "RR"]:
+		var e := _wheel_axle_error_deg(w)
+		_check(ctx, e < 1.0, "%s axle aligned at rest (off by %.2f deg)" % [w, e])
+	var worst := [0.0]
+	await _drive(3.0, VehicleInputFrame.make(0, 1, 0), func() -> void:
+		for w: String in ["FL", "FR", "RL", "RR"]:
+			worst[0] = maxf(worst[0], _wheel_axle_error_deg(w)))
+	_note(ctx, "max axle deviation while rolling straight for 3 s: %.3f deg" % worst[0])
+	_check(ctx, worst[0] < 1.0, "no wobble while spinning (max %.2f deg)" % worst[0])
+	await _drive(0.6, VehicleInputFrame.make(1, 0.3, 0))
+	var fl := _wheel_axle_error_deg("FL")
+	var shown := rad_to_deg(minf(absf(car.state.steer_angle), ArcadeCar.MAX_VISUAL_STEER))
+	_note(ctx, "front-left axle while steering: %.1f deg (shown steer %.1f deg)" % [fl, shown])
+	_check(ctx, absf(fl - shown) < 1.5, "front wheel turns by exactly the shown steer angle")
+	_check(ctx, _wheel_axle_error_deg("RL") < 1.0, "rear wheel unaffected by steering")
