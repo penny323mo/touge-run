@@ -16,6 +16,8 @@ var _publish_timer: float = 0.0
 
 
 func _ready() -> void:
+	# Main keeps running while paused (publishes state, handles UI); gameplay nodes are PAUSABLE.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	build = BuildInfo.load_info()
 	print("[TougeRun] boot ", JSON.stringify(build))
 	_build_environment()
@@ -25,11 +27,13 @@ func _ready() -> void:
 	car.name = "Car"
 	car.spec = load(CAR_SPEC_PATH) as CarSpec
 	car.position = TestGroundBuilder.SPAWN
+	car.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(car)
 
 	camera = ChaseCamera.new()
 	camera.name = "ChaseCamera"
 	camera.target = car
+	camera.process_mode = Node.PROCESS_MODE_PAUSABLE
 	camera.near = 0.1
 	camera.far = 600.0
 	add_child(camera)
@@ -134,7 +138,10 @@ func _notification(what: int) -> void:
 func _on_layout_changed() -> void:
 	if hud == null:
 		return
-	hud.rotate_panel.visible = web.is_portrait() if web.enabled else false
+	var portrait := web.is_portrait() if web.enabled else false
+	hud.rotate_panel.visible = portrait
+	if portrait and not get_tree().paused:
+		set_paused(true)  # never keep driving behind the rotate overlay (AC-011)
 	var css := web.safe_area_css()
 	if css.is_empty():
 		touch_controls.set_safe_insets(0, 0, 0, 0)

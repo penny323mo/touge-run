@@ -1,0 +1,5 @@
+ M .gitignore
+ M game/scripts/core/main.gd
+ M game/scripts/input/touch_controls.gd
+ M game/scripts/ui/hud.gd
+?? evidence/

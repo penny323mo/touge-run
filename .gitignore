@@ -6,3 +6,4 @@ game/resources/settings/build_info.gen.json
 evidence/**/tmp/
 node_modules/
 .vercel
+.playwright-mcp/

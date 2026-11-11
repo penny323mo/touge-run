@@ -1,0 +1,156 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "failed": 0,
+  "results": [
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 17.844,
+      "notes": [
+        "0-100 km/h: 5.00 s, speed after 60 s: 147.1 km/h"
+      ],
+      "pass": true,
+      "test": "test_straight_acceleration_and_top_speed"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 16.871,
+      "notes": [
+        "coast 108 km/h -> 21.20 km/h after 60 s"
+      ],
+      "pass": true,
+      "test": "test_coast_down_no_reverse"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 2.243,
+      "notes": [
+        "100->0: 3.10 s, max decel 9.42 m/s², reverse began at 3.50 s, final v -6.00 m/s"
+      ],
+      "pass": true,
+      "test": "test_brake_then_reverse"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 8.658,
+      "notes": [
+        "50 km/h full-lock: max slip 4.1°, yaw 0.30 rad/s, lat acc 9.5 m/s², state GRIP",
+        "100 km/h full-lock: max slip 2.2°, yaw 0.27 rad/s, lat acc 9.5 m/s², state GRIP",
+        "150 km/h full-lock: max slip 1.7°, yaw 0.25 rad/s, lat acc 9.5 m/s², state GRIP"
+      ],
+      "pass": true,
+      "test": "test_full_lock_at_speed_is_grip_limited"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 2.501,
+      "notes": [
+        "hairpin: turned 188°, exit speed 102 km/h, max slip 4.4°"
+      ],
+      "pass": true,
+      "test": "test_hairpin_180"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 2.624,
+      "notes": [
+        "timeline 0.5s:DRIFTING/15°/83kmh 1.0s:DRIFTING/22°/89kmh 1.5s:DRIFTING/25°/95kmh 2.0s:DRIFTING/27°/99kmh 2.5s:DRIFTING/28°/103kmh 3.0s:DRIFTING/27°/106kmh 3.5s:DRIFTING/-0°/104kmh 4.0s:RECOVERY/-4°/105kmh 4.5s:GRIP/-1°/107kmh 5.0s:GRIP/-0°/110kmh 5.5s:GRIP/-0°/113kmh 6.0s:GRIP/-0°/116kmh 6.5s:GRIP/0°/118kmh 7.0s:GRIP/0°/121kmh 7.5s:GRIP/0°/123kmh"
+      ],
+      "pass": true,
+      "test": "test_drift_initiate_sustain_recover"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 5.529,
+      "notes": [
+        "S-bends: max slip 3.0°, max yaw 0.45"
+      ],
+      "pass": true,
+      "test": "test_s_bends_stay_stable"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 26.153,
+      "notes": [
+        "fuzz: max slip 40.8°, max yaw 1.88 rad/s"
+      ],
+      "pass": true,
+      "test": "test_no_infinite_spin_fuzz"
+    },
+    {
+      "failures": [],
+      "file": "test_car_dynamics.gd",
+      "ms": 10.551,
+      "notes": [
+        "30 Hz vs 60 Hz: Δpos 1.18 m (0.7% of 161 m), Δheading 0.2°, Δspeed 0.08 km/h, max slip 31.3° vs 30.9°",
+        "120 Hz vs 60 Hz: Δpos 0.09 m (0.1% of 161 m), Δheading 0.2°, Δspeed 0.00 km/h, max slip 30.7° vs 30.9°"
+      ],
+      "pass": true,
+      "test": "test_timestep_independence"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.003,
+      "notes": [],
+      "pass": true,
+      "test": "test_frame_sanitizes_out_of_range_and_nan"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.139,
+      "notes": [],
+      "pass": true,
+      "test": "test_multi_finger_combos"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.002,
+      "notes": [],
+      "pass": true,
+      "test": "test_release_one_finger_keeps_others"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.004,
+      "notes": [],
+      "pass": true,
+      "test": "test_slide_between_and_off_controls"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.006,
+      "notes": [],
+      "pass": true,
+      "test": "test_edge_buttons_fire_once_and_never_latch"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.002,
+      "notes": [],
+      "pass": true,
+      "test": "test_clear_all_prevents_stuck_throttle"
+    },
+    {
+      "failures": [],
+      "file": "test_input.gd",
+      "ms": 0.032,
+      "notes": [],
+      "pass": true,
+      "test": "test_adapter_merges_touch_and_releases"
+    }
+  ],
+  "total": 16
+}

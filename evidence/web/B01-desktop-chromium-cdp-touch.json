@@ -1,0 +1,22 @@
+{
+  "level": "T4 (desktop browser E2E) — NOT T5 iPhone",
+  "build_id": "0.1.0-m0+64a94d44.dirty",
+  "browser": "Playwright Chromium 157, viewport 1280x720",
+  "method": "Chrome DevTools Protocol Input.dispatchTouchEvent with multiple simultaneous touch points (real browser TouchEvent path into Godot web)",
+  "results": {
+    "gas": {"thr":1,"steer":0,"desc":"1 finger(s) GAS","kmh":59.46},
+    "gas_left": {"thr":1,"steer":-1,"desc":"2 finger(s) LEFT+GAS"},
+    "gas_left_drift": {"thr":1,"steer":-1,"drift":true,"desc":"3 finger(s) LEFT+GAS+DRIFT","state":"DRIFTING","slip":8.79},
+    "slide_left_to_right": {"thr":1,"steer":1,"drift":true,"desc":"3 finger(s) RIGHT+GAS+DRIFT","state":"DRIFTING"},
+    "slide_gas_off": {"thr":0,"steer":1,"drift":true,"desc":"2 finger(s) RIGHT+DRIFT"},
+    "all_up": {"thr":0,"steer":0,"drift":false,"desc":"0 finger(s)"},
+    "brake_left": {"brk":1,"steer":-1,"desc":"2 finger(s) LEFT+BRAKE"},
+    "touchcancel": {"thr":0,"brk":0,"steer":0,"desc":"0 finger(s)"},
+    "blur_while_gas_held": {"thr":0,"desc":"0 finger(s)","paused":true}
+  },
+  "not_run": ["lift one finger while others stay down (CDP touchMove with a missing point does not emit touchend; covered at logic level by T1 test_release_one_finger_keeps_others)"],
+  "defects_found_and_fixed": [
+    "window.__tougeRun stopped updating while paused (main node was pausable) -> main PROCESS_MODE_ALWAYS, car/camera PAUSABLE",
+    "HUD root had zero size (anchor preset without offsets) -> speed label / overlays misplaced"
+  ]
+}
