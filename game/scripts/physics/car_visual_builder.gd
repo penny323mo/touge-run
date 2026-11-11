@@ -87,7 +87,7 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 	# Auto-LOD is tuned for scenery; on a small phone viewport it collapses rims and body creases
 	# visibly (shape "pops"). The car is the hero object: keep it at higher detail.
 	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
-		(n as MeshInstance3D).lod_bias = 6.0 if String(n.get_parent().name).begins_with("Wheel") else 3.0
+		(n as MeshInstance3D).lod_bias = 64.0 if String(n.get_parent().name).begins_with("Wheel") else 3.0   # wheels: never simplify (a decimated tyre is a visibly rotating polygon)
 	_restyle_materials(car, model, paint_color)
 
 	# Wheels: pivot (steer) -> Spin (roll) -> model wheel; brake calipers stay on the pivot.
@@ -107,7 +107,7 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 			if String(part.name).contains("BrakePad"):
 				part.reparent(pivot, true)
 		src.reparent(spin, true)
-		_blur_disc(pivot, spec.wheel_radius * 0.8, 0.3)
+		_blur_disc(pivot, spec.wheel_radius * 0.72, 0.16)   # must sit INSIDE the tyre (0.25 m wide) or it shows as a grey drum when steering
 
 
 static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -> void:

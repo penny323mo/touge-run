@@ -12,6 +12,7 @@ var look: Dictionary = {}   ## {"body", "paint"} — see CarCatalog
 
 const GRAVITY := 9.81
 const FALL_RESET_Y := -30.0
+const MAX_VISUAL_STEER := 0.3   ## rad (≈17°) shown on the front wheels
 const MAX_VISUAL_SPIN := 14.0   ## rad/s shown on the wheels (≈13°/frame at 60 fps)
 const GROUND_PRESS := 1.0  ## m/s into the floor while grounded
 
@@ -198,8 +199,11 @@ func _update_visuals(dt: float) -> void:
 		if disc != null:
 			disc.visible = blur > 0.02
 			(disc.material_override as StandardMaterial3D).albedo_color.a = blur * 0.82
+	# Shown steering lock is capped: at the physical 31° the front wheels of this tight-arched body
+	# swing out through the wings and read as bent/deformed wheels. Handling is unaffected.
+	var shown := clampf(state.steer_angle, -MAX_VISUAL_STEER, MAX_VISUAL_STEER)
 	for w in _wheels_front:
-		w.rotation.y = state.steer_angle
+		w.rotation.y = shown
 	# Body roll / pitch: visual only.
 	var lat_acc := state.v_fwd * state.yaw_rate
 	var roll := clampf(-lat_acc * 0.006, -0.07, 0.07)
