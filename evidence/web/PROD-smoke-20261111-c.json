@@ -1,0 +1,4 @@
+{"date":"2026-11-11","url":"https://touge-run-five.vercel.app/","target":"production","build_id":"0.1.0-m0+b38aedae","build_sha256":"3130d586ea68d1ca335bb8288f2daf42c55c701fd15dcf682a67ada018b020ea","manifest_served_matches_local":true,
+"transfer":{"wasm_bytes":9550647,"pck_bytes":19625293,"total_mb":29.2},
+"browser":"Playwright Chromium 157, 844x390, CDP multi-touch","check":"deep link TRK-02 -> thumb down at (200,280) + GAS -> drag 25 px right","result":{"touch":"2 finger(s) STICK(+0.33)+GAS","steer":0.325,"kmh":66},"console_errors":0,"http_errors":0,
+"not_verified":["iPhone Safari on this build: stick feel, front-wheel appearance, load time"]}
