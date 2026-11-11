@@ -68,6 +68,19 @@ static func from_segments(segs: Array, start: Vector3 = Vector3.ZERO, start_head
 	return p
 
 
+## Same road driven the other way: start and finish swap, lefts become rights, climbs become descents.
+func reversed() -> TrackPath:
+	var p := TrackPath.new()
+	p.segments = segments
+	p.length = length
+	for i in range(count() - 1, -1, -1):
+		p.positions.append(positions[i])
+		p.headings.append(headings[i] + PI)
+		p.curvature.append(-curvature[i])
+		p.segment_index.append(segment_index[i])
+	return p
+
+
 func count() -> int:
 	return positions.size()
 

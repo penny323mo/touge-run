@@ -7,3 +7,4 @@ evidence/**/tmp/
 node_modules/
 .vercel
 .playwright-mcp/
+.vercel-link/

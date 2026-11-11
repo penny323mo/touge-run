@@ -19,13 +19,16 @@ TEXTURES = {  # asset: (resolution, maps)
     "snow_02": ("1k", ["Diffuse"]),               # snow theme
     "asphalt_snow": ("1k", ["Diffuse"]),          # snow theme road
     "concrete_pavement": ("1k", ["Diffuse"]),     # city theme
+    "concrete_tile_facade": ("1k", ["Diffuse"]),  # city facades
+    "rectangular_facade_tiles_02": ("1k", ["Diffuse"]),
+    "brick_wall_006": ("1k", ["Diffuse"]),
 }
 MODELS = ["jacaranda_tree", "island_tree_02"]   # impostor sources only; never shipped
 HDRIS = {  # shipped name: Poly Haven asset
     "sky_day": "kloofendal_48d_partly_cloudy_puresky",
     "sky_mist": "kloofendal_misty_morning_puresky",
     "sky_overcast": "kloofendal_overcast_puresky",
-    "sky_night": "kloppenheim_02_puresky",
+    "sky_dusk": "qwantani_dusk_2_puresky",
 }
 
 

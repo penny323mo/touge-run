@@ -66,6 +66,27 @@
       "sha256": "70d3ff969a7421c7ae057b5d16386d11f5e59c6740db643352e1039413f419c4"
     },
     {
+      "asset": "concrete_tile_facade",
+      "page": "https://polyhaven.com/a/concrete_tile_facade",
+      "file": "game/assets/textures/ph/concrete_tile_facade_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_tile_facade/concrete_tile_facade_diff_1k.jpg",
+      "sha256": "5ee9dbcaf3351b3d8193a5bd9e024adb484a078a60acf90eb240f7aaae1b53cd"
+    },
+    {
+      "asset": "rectangular_facade_tiles_02",
+      "page": "https://polyhaven.com/a/rectangular_facade_tiles_02",
+      "file": "game/assets/textures/ph/rectangular_facade_tiles_02_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_facade_tiles_02/rectangular_facade_tiles_02_diff_1k.jpg",
+      "sha256": "146f98ad9f724faeff81836e585ed109e5efce99325d752ed1961b764c03a27c"
+    },
+    {
+      "asset": "brick_wall_006",
+      "page": "https://polyhaven.com/a/brick_wall_006",
+      "file": "game/assets/textures/ph/brick_wall_006_diffuse_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_006/brick_wall_006_diff_1k.jpg",
+      "sha256": "4af90c68ddaee080daaa41f3c3d974d47d7549fdf33014d756dd0d6d75622819"
+    },
+    {
       "asset": "kloofendal_48d_partly_cloudy_puresky",
       "page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
       "file": "game/assets/textures/ph/sky_day.jpg",
@@ -90,12 +111,12 @@
       "sha256": "88f5678be07582d8094bc2a59e19a15372e05a50b95c2084e701f80de8b2376f"
     },
     {
-      "asset": "kloppenheim_02_puresky",
-      "page": "https://polyhaven.com/a/kloppenheim_02_puresky",
-      "file": "game/assets/textures/ph/sky_night.jpg",
-      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloppenheim_02_puresky.jpg",
+      "asset": "qwantani_dusk_2_puresky",
+      "page": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+      "file": "game/assets/textures/ph/sky_dusk.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/qwantani_dusk_2_puresky.jpg",
       "derived": "downscaled to 4096x2048 JPEG q82 with sips",
-      "sha256": "fb4d8a8fa45032530717de96412aa0abdd19415ee2e64b02aabdab6a948def15"
+      "sha256": "a205d8f49c8f578cc534b71851bf5c1932e5d5ad09e8f7ad33a7ddc21576c1c9"
     }
   ],
   "bake_sources": [

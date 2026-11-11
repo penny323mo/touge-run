@@ -88,3 +88,17 @@ func test_car_catalog_specs_are_sane() -> void:
 			check(s.drift_grip < s.normal_grip, "%s drift grip below normal grip" % def["id"])
 			check(s.max_lateral_accel > 5.0, "%s can corner (grip %.2f)" % [def["id"], grip])
 	check(CarCatalog.make_spec(CarCatalog.get_def("gt"), 0.72).brake_force < CarCatalog.make_spec(CarCatalog.get_def("gt")).brake_force, "snow reduces braking")
+
+
+func test_reversed_path_mirrors_the_forward_one() -> void:
+	for def: Dictionary in TrackCatalog.all():
+		var f := TrackCatalog.build_path(def)
+		var r := TrackCatalog.build_path(def, true)
+		var n := f.count()
+		check(r.count() == n and is_equal_approx(r.length, f.length), "%s same length reversed" % def["id"])
+		check(r.positions[0].is_equal_approx(f.positions[n - 1]) and r.positions[n - 1].is_equal_approx(f.positions[0]), "%s start/finish swapped" % def["id"])
+		var mid := n / 2
+		check(r.forward(n - 1 - mid).dot(f.forward(mid)) < -0.99, "%s travel direction flipped" % def["id"])
+		check(r.right(n - 1 - mid).dot(f.right(mid)) < -0.99, "%s right-hand side flipped" % def["id"])
+		check(is_equal_approx(r.curvature[n - 1 - mid], -f.curvature[mid]), "%s lefts become rights" % def["id"])
+	check(TrackCatalog.run_key(TrackCatalog.all()[0], true) != TrackCatalog.run_key(TrackCatalog.all()[0], false), "direction has its own best-time key")

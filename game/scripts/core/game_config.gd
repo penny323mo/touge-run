@@ -4,3 +4,4 @@ extends RefCounted
 
 static var track_id: String = "TRK-01"
 static var car_id: String = "gt"
+static var reverse: bool = false   ## drive the selected track finish -> start

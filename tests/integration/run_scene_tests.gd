@@ -13,6 +13,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	GameConfig.reverse = false
 	main = (load("res://game/scenes/boot/proving_ground.tscn") as PackedScene).instantiate()
 	root.add_child(main)
 	await physics_frame

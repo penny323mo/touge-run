@@ -10,6 +10,7 @@ uniform float shade_strength = 0.0;     // baked leaf-shadow fallback when real-
 uniform float tile = 0.2;               // 1 / metres per texture repeat
 uniform vec3 albedo_tint = vec3(1.0);
 uniform vec3 centre_color = vec3(0.86, 0.5, 0.08);
+uniform float rough_scale = 1.0;         // < 1 = damp, glossy road (city)
 uniform float centre_dash = 0.0;        // 1 = dashed centre line (city), 0 = solid
 varying vec3 wp;
 void vertex() {
@@ -37,5 +38,6 @@ void fragment() {
 	NORMAL_MAP = mix(texture(normal_tex, uv).rgb, texture(normal_tex, uv2).rgb, pick);
 	NORMAL_MAP_DEPTH = 1.1;
 	ROUGHNESS = clamp(mix(texture(rough_tex, uv).r, texture(rough_tex, uv2).r, pick) * 0.95 + 0.25 * max(edge, centre), 0.0, 1.0);
+	ROUGHNESS *= rough_scale;
 	SPECULAR = 0.45;
 }

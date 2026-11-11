@@ -16,6 +16,7 @@ var track_def: Dictionary = {}
 var car_def: Dictionary = {}
 var theme: Dictionary = {}
 var best_ms: int = 0
+var reverse: bool = false
 var new_record: bool = false
 var _publish_timer: float = 0.0
 var sun: DirectionalLight3D
@@ -47,6 +48,10 @@ func _ready() -> void:
 		GameConfig.track_id = q_track
 	if q_car != "":
 		GameConfig.car_id = q_car
+	var q_dir := web.query_param("dir")
+	if q_dir != "":
+		GameConfig.reverse = q_dir == "rev"
+	reverse = GameConfig.reverse
 	track_def = TrackCatalog.get_def(GameConfig.track_id)
 	car_def = CarCatalog.get_def(GameConfig.car_id)
 	theme = TrackTheme.get_theme(track_def["theme"] if world_kind != "proving" else "mountain")
@@ -55,7 +60,7 @@ func _ready() -> void:
 	if world_kind == "proving":
 		TestGroundBuilder.build(self)
 	else:
-		track_path = TrackCatalog.build_path(track_def)
+		track_path = TrackCatalog.build_path(track_def, reverse)
 		TrackBuilder.build(self, track_path, track_def, theme)
 		spawn = TrackBuilder.spawn_transform(track_path)
 
@@ -116,9 +121,9 @@ func _ready() -> void:
 	hud.restart_button.pressed.connect(func() -> void:
 		car.reset_to_spawn()
 		set_paused(false))
-	hud.title_text = "%s  /  %s" % [track_def.get("name", ""), car_def.get("name", "")]
+	hud.title_text = "%s%s  /  %s" % [track_def.get("name", ""), " (REVERSE)" if reverse else "", car_def.get("name", "")]
 	if not track_def.is_empty():
-		best_ms = SaveService.best_ms(track_def["id"], car_def["id"])
+		best_ms = SaveService.best_ms(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 	hud.set_track(track_path)
 	hud.touch_layout = touch_controls.visible
 	touch_controls.touch_detected.connect(func() -> void: hud.touch_layout = true)
@@ -248,7 +253,7 @@ func _process(delta: float) -> void:
 			"input": input_adapter.current.to_dict(),
 			"touch": {"fingers": input_adapter.touch.finger_count(), "desc": input_adapter.touch.debug_string()},
 			"paused": get_tree().paused,
-			"track": track_def.get("id", ""), "car": car_def.get("id", ""), "best_ms": best_ms,
+			"track": track_def.get("id", ""), "reverse": reverse, "car": car_def.get("id", ""), "best_ms": best_ms,
 			"quality": {"shadows": shadows_on, "render_scale": get_viewport().scaling_3d_scale},
 			"run": {"time_s": snappedf(_run_time, 0.001), "finished": _run_finished, "progress": snappedf(_progress, 0.0001)},
 		})
@@ -271,8 +276,8 @@ func _update_run(delta: float) -> void:
 			_run_finished = true
 			# Only full runs from the start line count (not ?s= dev starts).
 			if _run_from_start:
-				new_record = SaveService.submit(track_def["id"], car_def["id"], int(_run_time * 1000.0))
-				best_ms = SaveService.best_ms(track_def["id"], car_def["id"])
+				new_record = SaveService.submit(TrackCatalog.run_key(track_def, reverse), car_def["id"], int(_run_time * 1000.0))
+				best_ms = SaveService.best_ms(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 
 
 func go_to_menu() -> void:

@@ -83,6 +83,7 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary) 
 	mat.set_shader_parameter("albedo_tint", Vector3(rt.r, rt.g, rt.b))
 	mat.set_shader_parameter("centre_color", Vector3(cc.r, cc.g, cc.b))
 	mat.set_shader_parameter("centre_dash", theme["centre_dash"])
+	mat.set_shader_parameter("rough_scale", theme["rough_scale"])
 	mat.set_shader_parameter("normal_tex", ph("asphalt_02_nor_gl_1k.jpg"))
 	mat.set_shader_parameter("rough_tex", ph("asphalt_02_rough_1k.jpg"))
 	mat.set_shader_parameter("dapple", tex("dapple"))
@@ -116,7 +117,10 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	steel.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var concrete: bool = theme["rail"] == "concrete"
 	if concrete:
-		steel.albedo_color = Color(0.5, 0.5, 0.52)
+		steel.albedo_texture = ph("concrete_pavement_diffuse_1k.jpg")
+		steel.uv1_triplanar = true
+		steel.uv1_scale = Vector3(0.4, 0.4, 0.4)
+		steel.albedo_color = Color(0.95, 0.95, 0.97)
 		steel.metallic = 0.0
 		steel.roughness = 0.9
 	var post_xf: Array[Transform3D] = []
@@ -242,7 +246,7 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 		quad.size = Vector2(22.0, 22.0)
 		var glow := ShaderMaterial.new()
 		glow.shader = load("res://game/assets/shaders/glow.gdshader")
-		glow.set_shader_parameter("strength", 0.42)
+		glow.set_shader_parameter("strength", 0.2)
 		var pm := _multimesh("LampPools", quad, pools, glow)
 		pm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(pm)
@@ -338,6 +342,9 @@ static func _baked(track: Node3D, key: String, theme: Dictionary) -> void:
 		box.size = Vector3.ONE
 		var fm := ShaderMaterial.new()
 		fm.shader = load("res://game/assets/shaders/facade.gdshader")
+		fm.set_shader_parameter("wall_a", ph("concrete_tile_facade_diffuse_1k.jpg"))
+		fm.set_shader_parameter("wall_b", ph("rectangular_facade_tiles_02_diffuse_1k.jpg"))
+		fm.set_shader_parameter("wall_c", ph("brick_wall_006_diffuse_1k.jpg"))
 		var bm := MultiMeshInstance3D.new()
 		bm.name = "Buildings"
 		bm.multimesh = (load(dir + "buildings.res") as TreeField).to_multimesh(box)

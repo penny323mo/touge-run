@@ -1,0 +1,60 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "failed": 0,
+  "results": [
+    {
+      "failures": [],
+      "notes": [
+        "pos (0.0, 0.002326, 40.0) on_ground true"
+      ],
+      "pass": true,
+      "test": "boot_settles_on_ground"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "after 5 s: 100.2 km/h, moved 76.5 m, airborne frames 0, x drift 0.000"
+      ],
+      "pass": true,
+      "test": "straight_line_acceleration"
+    },
+    {
+      "failures": [],
+      "notes": [],
+      "pass": true,
+      "test": "reset_returns_to_spawn"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "impact ≈52 km/h, min x -6.55, max y 0.01, hits 12, speed after 2.5 km/h",
+        "reversed 9.7 m away from wall"
+      ],
+      "pass": true,
+      "test": "wall_collision_no_tunnel_no_launch_not_stuck"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "z end 95.2, max y 3.86 (plateau 3.68), min y -0.02, airborne frames 0, speed 123 km/h"
+      ],
+      "pass": true,
+      "test": "hill_up_and_down_stays_on_road"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "states [\"INITIATING\", \"DRIFTING\", \"RECOVERY\", \"GRIP\"], max slip 27.9°, final GRIP, 107 km/h"
+      ],
+      "pass": true,
+      "test": "drift_in_engine_physics"
+    },
+    {
+      "failures": [],
+      "notes": [],
+      "pass": true,
+      "test": "pause_and_interrupt_release_input"
+    }
+  ],
+  "total": 7
+}

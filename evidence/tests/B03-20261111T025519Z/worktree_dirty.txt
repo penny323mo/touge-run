@@ -1,0 +1,38 @@
+ M game/assets/models/trk01_bake.json
+ M game/assets/models/trk02_bake.json
+ M game/assets/models/trk03_bake.json
+ M game/assets/models/trk04_bake.json
+ M game/assets/models/trk04_buildings.res
+ M game/assets/shaders/facade.gdshader
+ M game/assets/shaders/road.gdshader
+D  game/assets/textures/ph/sky_night.jpg
+D  game/assets/textures/ph/sky_night.jpg.import
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/core/track_builder.gd
+ M game/scripts/core/track_theme.gd
+ M game/scripts/race/track_catalog.gd
+ M game/scripts/race/track_path.gd
+ M game/scripts/ui/menu.gd
+ M licenses/polyhaven_manifest.json
+ M tests/integration/run_scene_tests.gd
+ M tests/integration/run_track_tests.gd
+ M tests/unit/test_track.gd
+ M tools/bake_tracks.gd
+ M tools/fetch_assets.py
+?? evidence/tests/B03-20261111T025519Z/
+?? evidence/web/B03-city-a.png
+?? evidence/web/B03-city-a.png.import
+?? evidence/web/B03-city-b.png
+?? evidence/web/B03-city-b.png.import
+?? evidence/web/B03-city-c.png
+?? evidence/web/B03-city-c.png.import
+?? game/assets/models/trk04_trees_b.res
+?? game/assets/textures/ph/brick_wall_006_diffuse_1k.jpg
+?? game/assets/textures/ph/brick_wall_006_diffuse_1k.jpg.import
+?? game/assets/textures/ph/concrete_tile_facade_diffuse_1k.jpg
+?? game/assets/textures/ph/concrete_tile_facade_diffuse_1k.jpg.import
+?? game/assets/textures/ph/rectangular_facade_tiles_02_diffuse_1k.jpg
+?? game/assets/textures/ph/rectangular_facade_tiles_02_diffuse_1k.jpg.import
+?? game/assets/textures/ph/sky_dusk.jpg
+?? game/assets/textures/ph/sky_dusk.jpg.import

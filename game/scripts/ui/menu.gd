@@ -19,6 +19,7 @@ var _corners: int = 0
 var _turntable: Node3D
 var _vp: SubViewport
 var _start: Button
+var _dir_button: Button
 
 
 func _ready() -> void:
@@ -28,7 +29,7 @@ func _ready() -> void:
 	_cars = CarCatalog.all()
 	var web := WebBridge.new()
 	add_child(web)
-	if web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "":
+	if web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != "":
 		get_tree().change_scene_to_file.call_deferred(GAME_SCENE)
 		return
 	for i in _tracks.size():
@@ -141,6 +142,11 @@ func _build_ui() -> void:
 		var b := _button(_cars[i]["name"], 24)
 		b.pressed.connect(_select_car.bind(i))
 		_car_buttons.append(b)
+	_dir_button = _button("", 20)
+	_dir_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_dir_button.pressed.connect(func() -> void:
+		GameConfig.reverse = not GameConfig.reverse
+		_select_track(_track_i))
 	_start = _button("START", 40)
 	_start.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var st := StyleBoxFlat.new()
@@ -163,6 +169,7 @@ func _layout() -> void:
 	for i in _car_buttons.size():
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	_place(_start, Rect2(vp.x * 0.5 - 170, vp.y - 108, 340, 80))
+	_place(_dir_button, Rect2(28, vp.y - 100, col_w, 64))
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
 		_place(show, Rect2(col_w + 40, 70, vp.x - 2.0 * col_w - 80, vp.y - 190))
@@ -179,7 +186,9 @@ func _select_track(i: int) -> void:
 	GameConfig.track_id = _tracks[i]["id"]
 	for k in _track_buttons.size():
 		_track_buttons[k].disabled = k == i
-	var path := TrackCatalog.build_path(_tracks[i])
+	var path := TrackCatalog.build_path(_tracks[i], GameConfig.reverse)
+	if _dir_button != null:
+		_dir_button.text = "DIRECTION:  REVERSE" if GameConfig.reverse else "DIRECTION:  FORWARD"
 	_track_len = path.length
 	_corners = 0
 	for seg: Array in _tracks[i]["segments"]:
@@ -222,6 +231,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_on_start()
 		elif key == KEY_UP or key == KEY_DOWN:
 			_select_track(posmod(_track_i + (1 if key == KEY_DOWN else -1), _tracks.size()))
+		elif key == KEY_R:
+			_dir_button.pressed.emit()
 		elif key == KEY_LEFT or key == KEY_RIGHT:
 			_select_car(posmod(_car_i + (1 if key == KEY_RIGHT else -1), _cars.size()))
 
@@ -254,7 +265,7 @@ func _draw() -> void:
 	_text("%.2f km" % (_track_len / 1000.0), Vector2(tx, ty + 28), 26, Color.WHITE)
 	_text("%d corners" % _corners, Vector2(tx, ty + 56), 18, Color(1, 1, 1, 0.75))
 	_text(String(_tracks[_track_i]["blurb"]), Vector2(tx, ty + 84), 15, Color(1, 1, 1, 0.6))
-	var best := SaveService.best_ms(_tracks[_track_i]["id"], _cars[_car_i]["id"])
+	var best := SaveService.best_ms(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse), _cars[_car_i]["id"])
 	_text("BEST", Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
 	_text(SaveService.format_ms(best), Vector2(tx, ty + 132), 22, Color(1.0, 0.86, 0.3))
 

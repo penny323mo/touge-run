@@ -76,8 +76,8 @@ static func all() -> Array:
 			"blurb": "Misty, flowing bends"},
 		{"id": "TRK-03", "name": "SNOW RIDGE", "theme": "snow", "segments": SNOW, "start_y": 40.0,
 			"blurb": "Low grip, brake early"},
-		{"id": "TRK-04", "name": "NIGHT CITY", "theme": "city", "segments": CITY, "start_y": 0.0,
-			"blurb": "Flat, 90-degree turns"},
+		{"id": "TRK-04", "name": "DOWNTOWN DUSK", "theme": "city", "segments": CITY, "start_y": 0.0,
+			"blurb": "Street circuit, 90-degree turns"},
 	]
 
 
@@ -88,8 +88,14 @@ static func get_def(id: String) -> Dictionary:
 	return all()[0]
 
 
-static func build_path(def: Dictionary) -> TrackPath:
-	return TrackPath.from_segments(def["segments"], Vector3(0, float(def["start_y"]), 0), 0.0)
+static func build_path(def: Dictionary, reverse: bool = false) -> TrackPath:
+	var p := TrackPath.from_segments(def["segments"], Vector3(0, float(def["start_y"]), 0), 0.0)
+	return p.reversed() if reverse else p
+
+
+## Key for best times: direction is a separate leaderboard.
+static func run_key(def: Dictionary, reverse: bool) -> String:
+	return String(def["id"]) + ("-REV" if reverse else "")
 
 
 static func file_key(def: Dictionary) -> String:

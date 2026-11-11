@@ -13,7 +13,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	for def: Dictionary in TrackCatalog.all():
-		await _track(def)
+		await _track(def, false)
+		await _track(def, true)
 	print("\nT2-TRACK SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
 	var out := OS.get_environment("TOUGE_TEST_JSON")
 	if out != "":
@@ -21,8 +22,9 @@ func _run() -> void:
 	quit(1 if failed > 0 else 0)
 
 
-func _track(def: Dictionary) -> void:
+func _track(def: Dictionary, rev: bool) -> void:
 	GameConfig.track_id = def["id"]
+	GameConfig.reverse = rev
 	GameConfig.car_id = "gt"
 	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
 	root.add_child(main)
@@ -79,7 +81,7 @@ func _track(def: Dictionary) -> void:
 	if max_dev > 4.4: fails.append("left the road corridor")
 	if car.telemetry.wall_hits > 3: fails.append("autopilot hit walls %d times" % car.telemetry.wall_hits)
 
-	if def["id"] == "TRK-01":
+	if def["id"] == "TRK-01" and not rev:
 		# rail containment at speed on the long straight
 		car.reset_to_spawn(path.transform_at(1150.0, 0.0, 0.05))
 		var hits0 := car.telemetry.wall_hits
@@ -106,8 +108,8 @@ func _track(def: Dictionary) -> void:
 
 	var ok := fails.is_empty()
 	if not ok: failed += 1
-	results.append({"test": "%s_end_to_end" % def["id"], "pass": ok, "failures": fails, "notes": notes})
-	print("%s  %s %s end_to_end" % ["PASS" if ok else "FAIL", def["id"], def["name"]])
+	results.append({"test": "%s%s_end_to_end" % [def["id"], "_rev" if rev else ""], "pass": ok, "failures": fails, "notes": notes})
+	print("%s  %s %s %s end_to_end" % ["PASS" if ok else "FAIL", def["id"], def["name"], "REVERSE" if rev else "FORWARD"])
 	for x: String in fails: print("      ✗ ", x)
 	for x: String in notes: print("      · ", x)
 	main.queue_free()

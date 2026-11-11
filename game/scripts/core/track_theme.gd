@@ -7,7 +7,7 @@ static func get_theme(name: String) -> Dictionary:
 		"sky": "sky_day.jpg", "sky_energy": 1.0, "sun_euler": Vector3(-50, -35, 0), "sun_energy": 1.3,
 		"sun_color": Color(1.0, 0.95, 0.86), "shadows": true, "ambient_energy": 1.0, "ambient_color": Color(0, 0, 0, 0),
 		"fog_color": Color(0.74, 0.83, 0.93), "fog_density": 0.0014, "exposure": 1.0,
-		"road_albedo": "asphalt_02_diffuse_1k.jpg", "road_tint": Color(1, 1, 1), "centre_color": Color(0.86, 0.5, 0.08), "centre_dash": 0.0,
+		"road_albedo": "asphalt_02_diffuse_1k.jpg", "road_tint": Color(1, 1, 1), "centre_color": Color(0.86, 0.5, 0.08), "centre_dash": 0.0, "rough_scale": 1.0,
 		"grass_tex": "leafy_grass_diffuse_1k.jpg", "ground_tex": "forrest_ground_01_diffuse_1k.jpg", "green_tint": Color(0.5, 0.74, 0.36),
 		"foliage_tone": Color(1, 1, 1), "frost": 0.0, "rail": "steel", "lamp_step": 60, "lamps_lit": false,
 		"headlight": false, "fill_light": false, "grip": 1.0,
@@ -30,11 +30,12 @@ static func get_theme(name: String) -> Dictionary:
 				"bake": {"tree_count": 1300, "tree_lat_min": 8.5, "tree_big_ratio": 0.35, "bush_rows": [[6.2, 9.5, 0.35]],
 					"tufts": false, "noise_amp": 1.3, "far_rise": 46.0, "buildings": false}}, true)
 		"city":
-			t.merge({"sky": "sky_night.jpg", "sky_energy": 0.4, "sun_euler": Vector3(-55, 30, 0), "sun_energy": 0.45, "sun_color": Color(0.6, 0.7, 1.0),
-				"shadows": false, "ambient_energy": 2.1, "ambient_color": Color(0.24, 0.27, 0.4), "fog_color": Color(0.05, 0.06, 0.1), "fog_density": 0.003,
-				"road_tint": Color(0.8, 0.82, 0.88), "centre_color": Color(0.85, 0.85, 0.8), "centre_dash": 1.0,
-				"grass_tex": "concrete_pavement_diffuse_1k.jpg", "ground_tex": "concrete_pavement_diffuse_1k.jpg", "green_tint": Color(0.75, 0.75, 0.78),
-				"rail": "concrete", "lamp_step": 14, "lamps_lit": true, "headlight": true, "fill_light": true,
+			# Downtown street circuit at dusk: low warm sun, glass reflecting the sky, shop fronts lit.
+			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.25, "sun_euler": Vector3(-13, 118, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.68, 0.45),
+				"shadows": true, "ambient_energy": 1.15, "fog_color": Color(0.62, 0.52, 0.56), "fog_density": 0.0021,
+				"road_tint": Color(0.72, 0.73, 0.78), "rough_scale": 0.52, "centre_color": Color(0.85, 0.85, 0.8), "centre_dash": 1.0,
+				"grass_tex": "concrete_pavement_diffuse_1k.jpg", "ground_tex": "concrete_pavement_diffuse_1k.jpg", "green_tint": Color(0.8, 0.8, 0.82),
+				"foliage_tone": Color(0.85, 0.82, 0.7), "rail": "concrete", "lamp_step": 14, "lamps_lit": true, "headlight": true,
 				"bake": {"tree_count": 0, "tree_lat_min": 9.0, "tree_big_ratio": 0.0, "bush_rows": [], "tufts": false,
 					"noise_amp": 0.0, "far_rise": 0.0, "buildings": true}}, true)
 	return t

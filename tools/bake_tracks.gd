@@ -64,6 +64,7 @@ func _bake_one(def: Dictionary) -> bool:
 		fields["tufts"] = _tufts()
 	if bk["buildings"]:
 		fields["buildings"] = _buildings()
+		fields["trees_b"] = _street_trees()
 	for name: String in fields:
 		var file := OUT + key + "_" + name + ".res"
 		if fields[name] != null:
@@ -362,7 +363,8 @@ func _tufts() -> TreeField:
 	return _field(_cross_card(1.7, 0.85, 0.05), xf, cols)
 
 
-## City blocks: boxes hugging the pavement on both sides (unit cube instances; mesh supplied at runtime).
+## City blocks. Each lot = podium + (for tall lots) a set-back tower + rooftop plant; plus a ring of
+## distant towers for the skyline. Unit-cube instances; colour = style seeds for facade.gdshader.
 func _buildings() -> TreeField:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 404
@@ -371,14 +373,69 @@ func _buildings() -> TreeField:
 	for side: float in [-1.0, 1.0]:
 		var i := 2
 		while i < path.count() - 2:
-			var w := rng.randf_range(12.0, 28.0)
-			var depth := rng.randf_range(12.0, 22.0)
-			var height := rng.randf_range(10.0, 26.0) if rng.randf() < 0.7 else rng.randf_range(30.0, 62.0)
-			var lat := 9.0 + depth * 0.5
+			var w := rng.randf_range(14.0, 30.0)
+			var depth := rng.randf_range(14.0, 24.0)
+			var tall := rng.randf() < 0.42
+			var podium := rng.randf_range(9.0, 21.0)
+			var lat := 9.2 + depth * 0.5
 			var c := path.positions[i] + path.right(i) * side * lat
 			if _terrain(c.x, c.z).y >= lat - 1.0:   # not sitting on another part of the track
-				var basis := Basis(Vector3.UP, path.headings[i]).scaled(Vector3(depth, height, w))
-				xf.append(Transform3D(basis, Vector3(c.x, path.positions[i].y + height * 0.5 - 0.6, c.z)))
-				cols.append(Color(rng.randf(), rng.randf(), rng.randf()))
-			i += int((w + rng.randf_range(1.5, 7.0)) / TrackPath.DS)
+				var yaw := path.headings[i]
+				var by := path.positions[i].y - 0.6
+				var col := Color(rng.randf(), rng.randf(), rng.randf())
+				xf.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(depth, podium, w)), Vector3(c.x, by + podium * 0.5, c.z)))
+				cols.append(col)
+				var top := podium
+				if tall:
+					var th := rng.randf_range(22.0, 70.0)
+					var inset := rng.randf_range(0.62, 0.86)
+					var tc := c + path.right(i) * side * depth * (1.0 - inset) * 0.4
+					var tcol := Color(col.r, col.g if rng.randf() < 0.5 else rng.randf_range(0.8, 1.0), rng.randf())
+					xf.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(depth * inset, th, w * inset)), Vector3(tc.x, by + podium + th * 0.5, tc.z)))
+					cols.append(tcol)
+					top = podium + th
+					c = tc
+				if rng.randf() < 0.75:               # rooftop plant room
+					var rs := rng.randf_range(3.0, 7.0)
+					xf.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(rs, rng.randf_range(2.0, 4.5), rs * 1.4)), Vector3(c.x, by + top + 1.2, c.z)))
+					cols.append(Color(col.r, 0.1, col.b * 0.4))
+			i += int((w + rng.randf_range(1.0, 5.0)) / TrackPath.DS)
+	# skyline ring
+	var mn := Vector3(INF, 0, INF)
+	var mx := Vector3(-INF, 0, -INF)
+	for p in path.positions:
+		mn.x = minf(mn.x, p.x); mn.z = minf(mn.z, p.z); mx.x = maxf(mx.x, p.x); mx.z = maxf(mx.z, p.z)
+	var placed := 0
+	var guard := 0
+	while placed < 150 and guard < 4000:
+		guard += 1
+		var p := Vector3(rng.randf_range(mn.x - 330.0, mx.x + 330.0), 0, rng.randf_range(mn.z - 330.0, mx.z + 330.0))
+		var d := _terrain(p.x, p.z).y
+		if d < 62.0 or d > 340.0:
+			continue
+		var h := rng.randf_range(28.0, 70.0) + (rng.randf_range(40.0, 110.0) if rng.randf() < 0.3 else 0.0)
+		var fw := rng.randf_range(18.0, 40.0)
+		xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(fw, h, fw * rng.randf_range(0.7, 1.3))), Vector3(p.x, path.positions[0].y + h * 0.5 - 1.0, p.z)))
+		cols.append(Color(rng.randf(), rng.randf(), rng.randf()))
+		placed += 1
 	return _field(null, xf, cols)
+
+
+## Street trees in the pavement strip between barrier and buildings (uses the small-tree impostor).
+func _street_trees() -> TreeField:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 505
+	var xf: Array[Transform3D] = []
+	var cols: Array[Color] = []
+	for side: float in [-1.0, 1.0]:
+		var i := 6 + (5 if side > 0.0 else 0)
+		while i < path.count() - 4:
+			if absf(path.curvature[i]) < 0.03:      # keep tight corners clear
+				var p := path.positions[i] + path.right(i) * side * 6.5
+				if _terrain(p.x, p.z).y >= 6.0:
+					var s := rng.randf_range(1.5, 2.1)
+					xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s)), p + Vector3.DOWN * 0.1))
+					var t := rng.randf_range(0.75, 1.0)
+					cols.append(Color(t, t, t * 0.9))
+			i += rng.randi_range(10, 15)
+	return _field(_impostor_mesh("island_tree_02"), xf, cols)
