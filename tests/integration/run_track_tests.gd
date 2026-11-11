@@ -106,6 +106,35 @@ func _track(def: Dictionary, rev: bool) -> void:
 		notes.append("wedge test: after 5 s progress %.0f m, speed %.0f km/h" % [gained, car.telemetry.speed_kmh])
 		if gained < 20.0 or car.telemetry.speed_kmh < 25.0: fails.append("stays pinned on the rail (progress %.0f m, %.0f km/h)" % [gained, car.telemetry.speed_kmh])
 
+	# Beginner run: throttle pinned, no braking, full-stick steering. The car must still get round
+	# (drifts scrub the speed) without being pinned on a wall. This is the "not too hard" criterion.
+	if not rev:
+		car.reset_to_spawn()
+		for i in 30:
+			car.set_input(VehicleInputFrame.new())
+			await physics_frame
+		var nov := PathDriver.new(path)
+		nov.index = path.nearest_index(car.global_position)
+		var hits0n := car.telemetry.wall_hits
+		var tn := 0.0
+		var drift_frames := 0
+		var slow_t := 0.0
+		var done := false
+		while tn < 200.0:
+			car.set_input(nov.drive_flat_out(car))
+			await physics_frame
+			tn += 1.0 / 60.0
+			if car.telemetry.drift_state == "DRIFTING": drift_frames += 1
+			slow_t = slow_t + 1.0 / 60.0 if car.state.speed() < 3.0 and tn > 3.0 else 0.0
+			if slow_t > 3.0: break
+			if nov.progress() >= finish_s:
+				done = true
+				break
+		var nh := car.telemetry.wall_hits - hits0n
+		notes.append("beginner flat-out run: finished=%s time=%.1f s, wall hits %d, drifting %.0f%% of the time" % [done, tn, nh, drift_frames / (tn * 60.0) * 100.0])
+		if not done: fails.append("beginner flat-out run got stuck at s=%.0f" % nov.progress())
+		if nh > 6: fails.append("beginner flat-out run hit walls %d times (limit 6)" % nh)
+
 	var ok := fails.is_empty()
 	if not ok: failed += 1
 	results.append({"test": "%s%s_end_to_end" % [def["id"], "_rev" if rev else ""], "pass": ok, "failures": fails, "notes": notes})

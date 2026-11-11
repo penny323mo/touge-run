@@ -1,0 +1,16 @@
+ M game/scripts/ai/path_driver.gd
+ M game/scripts/camera/chase_camera.gd
+ M game/scripts/core/main.gd
+ M game/scripts/physics/arcade_car.gd
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_dynamics.gd
+ M game/scripts/physics/car_spec.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M tests/integration/run_scene_tests.gd
+ M tests/unit/test_car_dynamics.gd
+?? evidence/tests/B08-20261111T034234Z/
+?? game/assets/audio/
+?? game/scripts/physics/car_fx.gd
+?? game/scripts/physics/car_fx.gd.uid
+?? tools/bake_audio.gd
+?? tools/bake_audio.gd.uid

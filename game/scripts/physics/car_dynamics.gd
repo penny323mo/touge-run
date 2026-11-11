@@ -17,7 +17,7 @@ const PARK_HOLD_SLOPE := 1.5   ## m/s² slope accel below which a stopped car st
 
 
 static func step(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float,
-		on_ground: bool = true, slope_accel: float = 0.0) -> void:
+		on_ground: bool = true, slope_accel: float = 0.0, assist_yaw: float = 0.0) -> void:
 	if dt <= 0.0:
 		return
 	s.state_time += dt
@@ -49,7 +49,8 @@ static func step(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float
 
 	# 3. Yaw.
 	var v_abs := maxf(absf(s.v_fwd), 0.5)
-	var r_target := s.v_fwd / spec.wheelbase * tan(s.steer_angle)
+	# assist_yaw = the share of the road's bend the car takes by itself (ArcadeCar supplies it).
+	var r_target := s.v_fwd / spec.wheelbase * tan(s.steer_angle) + assist_yaw
 	if drifting:
 		r_target *= spec.drift_steer_gain
 		var dcap := spec.drift_max_lateral_accel / v_abs
@@ -83,13 +84,20 @@ static func _update_drift_state(s: CarState, spec: CarSpec, input: VehicleInputF
 		steer_cmd: float, beta: float, dt: float) -> void:
 	var enter := deg_to_rad(spec.drift_enter_angle_deg)
 	var exit := deg_to_rad(spec.drift_exit_angle_deg)
-	var can_start := input.drift and absf(steer_cmd) > 0.2 and s.v_fwd > spec.drift_min_speed
+	var fast := s.v_fwd > spec.drift_min_speed
+	# Three ways in (touge-arcade style): handbrake + steer, a brake tap while steering, or simply
+	# pushing the steering further than the tyres can follow at this speed.
+	var by_button := input.drift and absf(steer_cmd) > 0.2 and fast
+	var by_brake := spec.auto_drift and input.brake > 0.3 and absf(steer_cmd) > spec.brake_drift_steer and fast
+	var by_steer := spec.auto_drift and absf(steer_cmd) > spec.auto_drift_steer and fast
+	var can_start := by_button or by_brake or by_steer
+	var kick := spec.handbrake_effect * (0.5 if by_button else 0.32)
 	match s.drift_state:
 		CarState.Drift.GRIP:
 			if can_start:
 				_set_state(s, CarState.Drift.INITIATING)
-				s.yaw_rate += signf(steer_cmd) * spec.handbrake_effect * 0.5
-			elif absf(beta) > enter and s.v_fwd > spec.drift_min_speed:
+				s.yaw_rate += signf(steer_cmd) * kick
+			elif absf(beta) > enter and fast:
 				_set_state(s, CarState.Drift.DRIFTING)
 		CarState.Drift.INITIATING:
 			if absf(beta) >= enter:
@@ -97,14 +105,17 @@ static func _update_drift_state(s: CarState, spec: CarSpec, input: VehicleInputF
 			elif s.state_time > spec.initiate_timeout:
 				_set_state(s, CarState.Drift.RECOVERY)
 		CarState.Drift.DRIFTING:
-			s.low_slip_time = s.low_slip_time + dt if absf(beta) < exit else 0.0
-			if s.low_slip_time > 0.25 or s.v_fwd < spec.drift_min_speed * 0.6:
+			# The slide ends when it has straightened out, or as soon as the driver lets the steering go:
+			# the car then gathers itself up (RECOVERY) without needing manual counter-steer.
+			var settling := absf(beta) < exit or (absf(steer_cmd) < spec.release_steer and not input.drift)
+			s.low_slip_time = s.low_slip_time + dt if settling else 0.0
+			if s.low_slip_time > 0.16 or s.v_fwd < spec.drift_min_speed * 0.6:
 				_set_state(s, CarState.Drift.RECOVERY)
 		CarState.Drift.RECOVERY:
-			if can_start:
+			if can_start and s.state_time > 0.12:
 				_set_state(s, CarState.Drift.INITIATING)
-				s.yaw_rate += signf(steer_cmd) * spec.handbrake_effect * 0.5
-			elif s.state_time >= spec.recovery_time:
+				s.yaw_rate += signf(steer_cmd) * kick
+			elif s.state_time >= spec.recovery_time and absf(beta) < enter:
 				_set_state(s, CarState.Drift.GRIP)
 
 

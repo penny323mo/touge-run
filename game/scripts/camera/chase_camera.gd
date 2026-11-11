@@ -7,7 +7,7 @@ extends Camera3D
 @export var height: float = 2.0
 @export var look_ahead: float = 5.0
 @export var fov_min: float = 58.0
-@export var fov_max: float = 66.0
+@export var fov_max: float = 77.0   ## wide at top speed: the main sense-of-speed cue
 @export var follow_rate: float = 7.0      ## 1/s
 @export var direction_rate: float = 4.0   ## 1/s
 

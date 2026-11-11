@@ -73,9 +73,13 @@ func _ready() -> void:
 	car.name = "Car"
 	car.spec = CarCatalog.make_spec(car_def, float(theme["grip"]))
 	car.look = CarCatalog.look(car_def)
+	car.assist_path = track_path
 	car.transform = spawn
 	car.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(car)
+	var fx := CarFx.new()
+	fx.name = "Fx"
+	car.add_child(fx)
 
 	camera = ChaseCamera.new()
 	camera.name = "ChaseCamera"

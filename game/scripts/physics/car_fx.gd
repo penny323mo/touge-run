@@ -1,0 +1,136 @@
+class_name CarFx
+extends Node3D
+## Feel layer for the car: synthesized engine / tyre / wind / impact audio and rear-tyre smoke.
+## Reads the car's state only; never affects handling. Add as a child of the ArcadeCar.
+
+const AUDIO := "res://game/assets/audio/"
+
+var car: ArcadeCar
+var _engine: AudioStreamPlayer
+var _skid: AudioStreamPlayer
+var _wind: AudioStreamPlayer
+var _impact: AudioStreamPlayer
+var _smoke: Array[CPUParticles3D] = []
+var _rpm: float = 900.0
+var _skid_level: float = 0.0
+
+
+func _ready() -> void:
+	car = get_parent() as ArcadeCar
+	_engine = _player("engine", true)
+	_skid = _player("skid", true)
+	_wind = _player("wind", true)
+	_impact = _player("impact", false)
+	car.wall_hit.connect(_on_wall_hit)
+	var hx := car.spec.width * 0.5 - 0.15
+	for sx: float in [-1.0, 1.0]:
+		var p := _make_smoke()
+		p.position = Vector3(sx * hx, 0.15, car.spec.wheelbase * 0.5)
+		add_child(p)
+		_smoke.append(p)
+
+
+func _player(name: String, autoplay: bool) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.name = name.capitalize()
+	if ResourceLoader.exists(AUDIO + name + ".res"):
+		p.stream = load(AUDIO + name + ".res")
+	p.volume_db = -60.0
+	add_child(p)
+	# Headless runs (tests, bakes) have no audio device: the dummy driver never retires playbacks,
+	# so starting loops there only produces "resources still in use at exit".
+	if autoplay and p.stream != null and DisplayServer.get_name() != "headless":
+		p.play()
+	return p
+
+
+func _make_smoke() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.emitting = false
+	p.amount = 26
+	p.lifetime = 0.75
+	p.local_coords = false
+	p.direction = Vector3(0, 0.35, 1.0)
+	p.spread = 28.0
+	p.initial_velocity_min = 1.2
+	p.initial_velocity_max = 3.2
+	p.gravity = Vector3(0, 0.9, 0)
+	p.damping_min = 1.0
+	p.damping_max = 2.0
+	p.scale_amount_min = 0.7
+	p.scale_amount_max = 1.3
+	var grow := Curve.new()
+	grow.add_point(Vector2(0, 0.35))
+	grow.add_point(Vector2(1, 1.6))
+	p.scale_amount_curve = grow
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0.34))
+	fade.set_color(1, Color(1, 1, 1, 0.0))
+	p.color_ramp = fade
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.5, 1.5)
+	p.mesh = quad
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 64
+	tex.height = 64
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.vertex_color_use_as_albedo = true
+	m.albedo_texture = tex
+	m.albedo_color = Color(0.93, 0.93, 0.95)
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	p.material_override = m
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return p
+
+
+func _process(delta: float) -> void:
+	if car == null:
+		return
+	var t := car.telemetry
+	var kmh := t.speed_kmh
+	var inp := car.input_frame
+	var reverse := t.forward_speed_mps < -0.5
+	# Engine: pitch follows the displayed revs (so gear changes are audible), louder on throttle.
+	_rpm = lerpf(_rpm, GearDisplay.rpm_for(kmh, reverse) + inp.throttle * 350.0, 1.0 - exp(-10.0 * delta))
+	_engine.pitch_scale = clampf(_rpm / 2400.0, 0.4, 3.6)
+	_engine.volume_db = lerpf(_engine.volume_db, lerpf(-15.0, -6.0, inp.throttle), 1.0 - exp(-8.0 * delta))
+	# Tyres: squeal with slip angle, harder with speed; also under heavy braking.
+	var sliding := t.drift_state == "DRIFTING" or t.drift_state == "INITIATING"
+	var slip := clampf((absf(t.slip_angle_deg) - 5.0) / 22.0, 0.0, 1.0)
+	var brake_squeal := inp.brake * clampf((kmh - 40.0) / 80.0, 0.0, 0.6)
+	var target := maxf(slip, brake_squeal) * clampf(kmh / 50.0, 0.0, 1.0) if t.on_ground else 0.0
+	_skid_level = lerpf(_skid_level, target, 1.0 - exp(-12.0 * delta))
+	_skid.volume_db = linear_to_db(maxf(_skid_level * 0.55, 0.0001))
+	_skid.pitch_scale = 0.85 + 0.3 * _skid_level
+	_wind.volume_db = linear_to_db(maxf(pow(clampf(kmh / 190.0, 0.0, 1.0), 1.6) * 0.5, 0.0001))
+	_wind.pitch_scale = 0.8 + 0.5 * clampf(kmh / 190.0, 0.0, 1.0)
+	var smoking := sliding and t.on_ground and kmh > 35.0
+	for p in _smoke:
+		p.emitting = smoking
+
+
+func _on_wall_hit(impact_speed: float) -> void:
+	if _impact.stream == null or DisplayServer.get_name() == "headless":
+		return
+	_impact.volume_db = linear_to_db(clampf(impact_speed / 14.0, 0.15, 1.0) * 0.9)
+	_impact.pitch_scale = randf_range(0.85, 1.15)
+	_impact.play()
+
+
+## Stop the looping players when the car leaves the tree; otherwise the audio server keeps their
+## playbacks (and streams) alive past scene changes and reports them as leaked at exit.
+func _exit_tree() -> void:
+	for p: AudioStreamPlayer in [_engine, _skid, _wind, _impact]:
+		if p != null:
+			p.stop()
+			p.stream = null

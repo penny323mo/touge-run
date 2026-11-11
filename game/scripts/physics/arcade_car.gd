@@ -9,6 +9,9 @@ signal was_reset
 
 @export var spec: CarSpec
 var look: Dictionary = {}   ## {"body", "paint"} — see CarCatalog
+var assist_path: TrackPath    ## optional: enables the road-following assist
+var assist_braking: bool = false   ## true on ticks where the corner-entry assist is slowing the car
+var _assist_idx: int = -1
 
 const GRAVITY := 9.81
 const FALL_RESET_Y := -30.0
@@ -84,7 +87,8 @@ func _physics_process(dt: float) -> void:
 	state.v_lat = v.dot(right)
 	var slope_accel := -GRAVITY * fwd.y if on_floor else 0.0
 
-	CarDynamics.step(state, spec, input_frame, dt, on_floor, slope_accel)
+	CarDynamics.step(state, spec, input_frame, dt, on_floor, slope_accel, _assist_yaw())
+	_corner_scrub(dt)
 
 	if on_floor:
 		_vy = 0.0
@@ -109,6 +113,49 @@ func _physics_process(dt: float) -> void:
 		reset_to_spawn()
 	_update_telemetry(on_floor)
 	_update_visuals(dt)
+
+
+## Road-following assist: the car takes a share of the bend it is in (and of the one just ahead) by
+## itself, and eases its nose back along the road when the steering is centred. Keeps touch driving
+## relaxed without taking the corner away from the player. 0 when no track path is attached.
+func _assist_yaw() -> float:
+	if assist_path == null or spec.assist_strength <= 0.0 or state.v_fwd < 3.0:
+		return 0.0
+	_assist_idx = assist_path.nearest_index(global_position, _assist_idx)
+	var ahead := mini(_assist_idx + int(state.v_fwd * 0.3 / TrackPath.DS), assist_path.count() - 1)
+	var k := (assist_path.curvature[_assist_idx] + assist_path.curvature[ahead]) * 0.5
+	var yaw := spec.assist_strength * state.v_fwd * k
+	if absf(input_frame.steer) < 0.15 and state.drift_state == CarState.Drift.GRIP:
+		var err := wrapf(assist_path.headings[_assist_idx] - state.heading, -PI, PI)
+		if absf(err) < 0.6:    # only nudge when roughly pointing along the road (never fight a spin or a U-turn)
+			yaw += spec.assist_strength * 1.6 * err
+	return yaw
+
+
+## Corner-entry assist: eases the car down, in time, to the fastest speed the bends ahead can be
+## DRIFTED at (well above the grip limit). A flat-out player still has to throw the car into the
+## corner; braking earlier and harder is still what keeps it on the grip line. Planned over the
+## braking distance, so the slowing starts before the corner instead of in the wall.
+func _corner_scrub(dt: float) -> void:
+	assist_braking = false
+	if assist_path == null or spec.drift_corner_brake <= 0.0 or _assist_idx < 0 or state.v_fwd < 5.0:
+		return
+	var v := state.speed()
+	var a := spec.drift_corner_brake
+	var horizon := int((v * v / (2.0 * a) + 20.0) / TrackPath.DS)
+	var last := mini(_assist_idx + horizon, assist_path.count() - 1)
+	var allowed := INF
+	for i in range(_assist_idx, last + 1):
+		var k := absf(assist_path.curvature[i])
+		if k < 0.002:
+			continue
+		var corner_v2 := spec.drift_max_lateral_accel * 0.7 / k
+		allowed = minf(allowed, sqrt(corner_v2 + 2.0 * a * 0.8 * float(i - _assist_idx) * TrackPath.DS))
+	if v > allowed:
+		var f := maxf(v - a * dt, allowed) / v
+		state.v_fwd *= f
+		state.v_lat *= f
+		assist_braking = true
 
 
 func _handle_walls(v: Vector3, dt: float) -> Vector3:
@@ -138,7 +185,7 @@ func _handle_walls(v: Vector3, dt: float) -> Vector3:
 		v -= n * into  # remove the into-wall component (no bounce)
 		if impact > 0.5:
 			var spd := maxf(v.length() + impact, 1.0)
-			v *= clampf(1.0 - spec.wall_friction * impact / spd, 0.4, 1.0)
+			v *= clampf(1.0 - spec.wall_friction * impact / spd, 0.72, 1.0)
 			state.yaw_rate *= spec.wall_yaw_damping
 			if not _touching_wall:
 				telemetry.wall_hits += 1  # count contact episodes, not frames
@@ -162,6 +209,7 @@ func reset_to_spawn(t: Transform3D = spawn_transform) -> void:
 	_vy = 0.0
 	_up = Vector3.UP
 	_touching_wall = false
+	_assist_idx = -1
 	state.reset(t.basis.get_euler().y)
 	telemetry.resets += 1
 	was_reset.emit()
@@ -214,7 +262,7 @@ func _update_visuals(dt: float) -> void:
 		pitch = 0.015 * input_frame.throttle
 	var k := 1.0 - exp(-8.0 * dt)
 	if has_meta("tail_material"):
-		var braking := input_frame.brake > 0.0 or input_frame.drift
+		var braking := input_frame.brake > 0.0 or input_frame.drift or assist_braking
 		(get_meta("tail_material") as StandardMaterial3D).emission_energy_multiplier = 3.2 if braking else 0.9
 	_body_mesh.rotation.z = lerpf(_body_mesh.rotation.z, roll, k)
 	_body_mesh.rotation.x = lerpf(_body_mesh.rotation.x, pitch, k)

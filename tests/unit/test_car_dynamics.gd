@@ -74,21 +74,49 @@ func test_brake_then_reverse() -> void:
 			if first_reverse_t[0] < 0 and s.v_fwd < -0.3: first_reverse_t[0] = t)
 	note("100->0: %.2f s, max decel %.2f m/s², reverse began at %.2f s, final v %.2f m/s" % [stop_t[0], max_decel[0], first_reverse_t[0], r.state.v_fwd])
 	check(max_decel[0] <= spec.brake_force + 2.5, "decel bounded by brake_force + drag/rolling")
-	check(stop_t[0] > 2.5 and stop_t[0] < 4.0, "stops from 100 km/h in ~3.3 s")
+	check(stop_t[0] > 1.8 and stop_t[0] < 4.0, "stops from 100 km/h in about 2.4 s")
 	check(first_reverse_t[0] >= stop_t[0] + 0.25, "reverse only after standstill hold")
 	check(r.state.v_fwd >= -spec.reverse_max_speed - 0.01 and r.state.v_fwd < -1.0, "reverses, capped")
 
 
-# 2 + 4. Gentle and full-lock steering at speed: grip-limited, no spin.
-func test_full_lock_at_speed_is_grip_limited() -> void:
+# 2. Moderate steering at speed corners on grip: no slide, lateral accel within the tyre limit.
+func test_partial_steer_corners_on_grip() -> void:
 	for kmh: float in [50.0, 100.0, 150.0]:
-		var v0 := kmh / 3.6
-		var r := sim(10.0, 1.0 / 60.0, func(_t: float) -> VehicleInputFrame: return _f(-1, 0.6, 0), v0)
+		var r := sim(8.0, 1.0 / 60.0, func(_t: float) -> VehicleInputFrame: return _f(-0.45, 0.6, 0), kmh / 3.6)
 		var lat_acc: float = r.state.v_fwd * absf(r.state.yaw_rate)
-		note("%d km/h full-lock: max slip %.1f°, yaw %.2f rad/s, lat acc %.1f m/s², state %s" % [kmh, r.max_beta_deg, r.state.yaw_rate, lat_acc, CarState.Drift.keys()[r.state.drift_state]])
-		check(r.max_beta_deg < spec.drift_enter_angle_deg, "%d km/h: full lock without handbrake stays in grip" % kmh)
+		note("%d km/h, 45%% steer: max slip %.1f°, lat acc %.1f m/s², state %s" % [kmh, r.max_beta_deg, lat_acc, CarState.Drift.keys()[r.state.drift_state]])
+		check(not r.states.has("DRIFTING"), "%d km/h: partial steer never starts a drift" % kmh)
+		check(r.max_beta_deg < spec.drift_enter_angle_deg, "%d km/h: no slide" % kmh)
 		check(lat_acc <= spec.max_lateral_accel * 1.1, "%d km/h: lateral accel within grip limit" % kmh)
+
+
+# 4. Touge-arcade behaviour: full steering at speed slides the car on its own, the slide is bounded
+#    (never a spin), corners harder than grip, and ends by itself when the steering is released.
+func test_full_steer_auto_drifts_and_releases() -> void:
+	for kmh: float in [60.0, 100.0, 150.0]:
+		var peak_lat := [0.0]
+		var r := sim(6.0, 1.0 / 60.0, func(t: float) -> VehicleInputFrame:
+			return _f(-1, 0.8, 0) if t < 3.0 else _f(0, 0.8, 0), kmh / 3.6,
+			func(_t: float, st: CarState) -> void: peak_lat[0] = maxf(peak_lat[0], st.v_fwd * absf(st.yaw_rate)))
+		note("%d km/h full steer 3 s then release: max slip %.1f°, peak lat acc %.1f m/s², end %s at %.0f km/h" % [kmh, r.max_beta_deg, peak_lat[0], CarState.Drift.keys()[r.state.drift_state], r.speed * 3.6])
+		check(r.states.has("DRIFTING"), "%d km/h: full steer starts a drift without the handbrake" % kmh)
+		check(r.max_beta_deg > 10.0, "%d km/h: visible slip angle" % kmh)
+		check(r.max_beta_deg <= spec.max_slip_angle_deg + 8.0, "%d km/h: slip bounded (no spin)" % kmh)
 		check(r.max_yaw <= spec.max_yaw_rate, "%d km/h: yaw clamp" % kmh)
+		check(peak_lat[0] > spec.max_lateral_accel, "%d km/h: drifting corners harder than grip" % kmh)
+		check(r.state.drift_state == CarState.Drift.GRIP and absf(rad_to_deg(r.state.slip_angle)) < 3.0, "%d km/h: straightens by itself after release" % kmh)
+		check(r.speed * 3.6 > kmh * 0.75, "%d km/h: the drift keeps its speed (%.0f km/h)" % [kmh, r.speed * 3.6])
+
+
+# Brake-tap entry (classic touge-arcade input): a short dab of brake while steering moderately.
+func test_brake_tap_starts_a_drift() -> void:
+	var r := sim(4.0, 1.0 / 60.0, func(t: float) -> VehicleInputFrame:
+		if t < 0.25: return _f(-0.45, 0, 1)
+		if t < 2.5: return _f(-0.45, 1, 0)
+		return _f(0, 1, 0), 90.0 / 3.6)
+	note("brake tap + 45%% steer at 90 km/h: max slip %.1f°, states %s" % [r.max_beta_deg, r.states.keys()])
+	check(r.states.has("DRIFTING"), "brake tap while steering starts a drift")
+	check(r.state.drift_state == CarState.Drift.GRIP, "recovers after release")
 
 
 # 3. 180° hairpin at sensible entry speed: brake, turn, exit.
@@ -122,10 +150,10 @@ func test_drift_initiate_sustain_recover() -> void:
 	check(r.speed * 3.6 > 30.0, "drift does not kill all speed (%.0f km/h)" % (r.speed * 3.6))
 
 
-# 4. Continuous S-bends: alternating input stays controllable.
+# Continuous S-bends on moderate steering: stays on grip.
 func test_s_bends_stay_stable() -> void:
 	var r := sim(20.0, 1.0 / 60.0, func(t: float) -> VehicleInputFrame:
-		return _f(1.0 if fmod(t, 3.0) < 1.5 else -1.0, 0.7, 0), 70.0 / 3.6)
+		return _f(0.45 if fmod(t, 3.0) < 1.5 else -0.45, 0.7, 0), 70.0 / 3.6)
 	note("S-bends: max slip %.1f°, max yaw %.2f" % [r.max_beta_deg, r.max_yaw])
 	check(r.max_beta_deg < 15.0, "no unintended slide in S-bends")
 	check(r.finite, "finite")

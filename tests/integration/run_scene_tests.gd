@@ -36,6 +36,11 @@ func _run() -> void:
 	if out != "":
 		var fa := FileAccess.open(out, FileAccess.WRITE)
 		fa.store_string(JSON.stringify({"engine": Engine.get_version_info().string, "total": results.size(), "failed": failed, "results": results}, "  "))
+	# Free the scene before quitting so looping audio streams are released (otherwise the engine
+	# reports "resources still in use at exit", which tools/test.sh treats as a failure).
+	main.queue_free()
+	await process_frame
+	await process_frame
 	quit(1 if failed > 0 else 0)
 
 
@@ -89,7 +94,7 @@ func _t_straight(ctx: Dictionary) -> void:
 	await _drive(5.0, VehicleInputFrame.make(0, 1, 0), func() -> void: if not car.is_on_floor(): air[0] += 1)
 	var kmh := car.telemetry.speed_kmh
 	_note(ctx, "after 5 s: %.1f km/h, moved %.1f m, airborne frames %d, x drift %.3f" % [kmh, z0 - car.global_position.z, air[0], car.global_position.x])
-	_check(ctx, kmh > 80.0 and kmh < 110.0, "≈ unit-model speed (80..110 km/h)")
+	_check(ctx, kmh > 100.0 and kmh < 145.0, "≈ unit-model speed (100..145 km/h)")
 	_check(ctx, air[0] <= 2, "stays grounded on flat road")
 	_check(ctx, absf(car.global_position.x) < 0.2, "tracks straight")
 
@@ -148,17 +153,19 @@ func _t_hill(ctx: Dictionary) -> void:
 
 
 func _t_drift(ctx: Dictionary) -> void:
-	_place(Vector3(-120, 0.05, 150), 0.0)  # open grass, nothing to hit
-	await _drive(3.5, VehicleInputFrame.make(0, 1, 0))
+	_place(Vector3(-60, 0.05, 225), 0.0)   # open grass: 460 m ahead, 180 m to the left before any wall
+	await _drive(2.5, VehicleInputFrame.make(0, 1, 0))
 	var seen := {}
+	var hits0 := car.telemetry.wall_hits
 	var max_slip := [0.0]
 	var probe := func() -> void:
 		seen[car.telemetry.drift_state] = true
 		max_slip[0] = maxf(max_slip[0], absf(car.telemetry.slip_angle_deg))
 	await _drive(0.4, VehicleInputFrame.make(-1, 1, 0, true), probe)
-	await _drive(1.6, VehicleInputFrame.make(-0.6, 1, 0), probe)
-	await _drive(1.0, VehicleInputFrame.make(0.6, 0.5, 0), probe)
-	await _drive(2.5, VehicleInputFrame.make(0, 0.5, 0), probe)
+	await _drive(1.2, VehicleInputFrame.make(-0.6, 1, 0), probe)
+	await _drive(0.5, VehicleInputFrame.make(0.6, 0.5, 0), probe)
+	await _drive(1.6, VehicleInputFrame.make(0, 0.5, 0), probe)
+	_check(ctx, car.telemetry.wall_hits == hits0, "scenario stayed clear of walls (%d hits)" % (car.telemetry.wall_hits - hits0))
 	_note(ctx, "states %s, max slip %.1f°, final %s, %.0f km/h" % [seen.keys(), max_slip[0], car.telemetry.drift_state, car.telemetry.speed_kmh])
 	_check(ctx, seen.has("DRIFTING"), "entered DRIFTING in engine physics")
 	_check(ctx, max_slip[0] > 12.0, "observable slip angle")

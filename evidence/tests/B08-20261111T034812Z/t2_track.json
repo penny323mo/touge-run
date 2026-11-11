@@ -1,0 +1,76 @@
+{
+  "failed": 0,
+  "results": [
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=82.9 s, avg 80 km/h, top 149 km/h, max lateral dev 1.29 m, wall hits 0, airborne frames 0, max below road 0.12 m, grip 1.00",
+        "rail test: wall hits 64, worst lateral 3.33 m (rail at 4.35)",
+        "wedge test: after 5 s progress 60 m, speed 74 km/h",
+        "beginner flat-out run: finished=true time=66.4 s, wall hits 3, drifting 15% of the time"
+      ],
+      "pass": true,
+      "test": "TRK-01_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=84.5 s, avg 78 km/h, top 145 km/h, max lateral dev 1.27 m, wall hits 0, airborne frames 0, max below road 0.05 m, grip 1.00"
+      ],
+      "pass": true,
+      "test": "TRK-01_rev_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=68.5 s, avg 83 km/h, top 148 km/h, max lateral dev 1.47 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 1.00",
+        "beginner flat-out run: finished=true time=54.5 s, wall hits 0, drifting 15% of the time"
+      ],
+      "pass": true,
+      "test": "TRK-02_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=68.7 s, avg 83 km/h, top 148 km/h, max lateral dev 1.49 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 1.00"
+      ],
+      "pass": true,
+      "test": "TRK-02_rev_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=78.6 s, avg 80 km/h, top 134 km/h, max lateral dev 0.92 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 0.72",
+        "beginner flat-out run: finished=true time=62.5 s, wall hits 5, drifting 17% of the time"
+      ],
+      "pass": true,
+      "test": "TRK-03_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=78.4 s, avg 81 km/h, top 148 km/h, max lateral dev 0.92 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 0.72"
+      ],
+      "pass": true,
+      "test": "TRK-03_rev_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=77.6 s, avg 89 km/h, top 151 km/h, max lateral dev 1.54 m, wall hits 0, airborne frames 0, max below road 0.00 m, grip 1.00",
+        "beginner flat-out run: finished=true time=63.9 s, wall hits 1, drifting 14% of the time"
+      ],
+      "pass": true,
+      "test": "TRK-04_end_to_end"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "finished=true time=77.5 s, avg 89 km/h, top 151 km/h, max lateral dev 1.53 m, wall hits 0, airborne frames 0, max below road 0.00 m, grip 1.00"
+      ],
+      "pass": true,
+      "test": "TRK-04_rev_end_to_end"
+    }
+  ],
+  "total": 8
+}

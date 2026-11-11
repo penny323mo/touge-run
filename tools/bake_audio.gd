@@ -1,0 +1,134 @@
+extends SceneTree
+## Offline synthesis of every sound in the game (no recordings, no third-party audio).
+## godot --headless --path . --script tools/bake_audio.gd  ->  game/assets/audio/*.res (AudioStreamWAV)
+const RATE := 22050
+const OUT := "res://game/assets/audio/"
+var rng := RandomNumberGenerator.new()
+
+
+func _initialize() -> void:
+	rng.seed = 8086
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
+	_save("engine", _engine(2.0), true)
+	_save("skid", _skid(1.6), true)
+	_save("wind", _wind(2.0), true)
+	_save("impact", _impact(0.35), false)
+	quit()
+
+
+func _save(name: String, samples: PackedFloat32Array, loop: bool) -> void:
+	var peak := 0.0001
+	for v in samples:
+		peak = maxf(peak, absf(v))
+	var bytes := PackedByteArray()
+	bytes.resize(samples.size() * 2)
+	for i in samples.size():
+		bytes.encode_s16(i * 2, int(clampf(samples[i] / peak * 0.85, -1.0, 1.0) * 32767.0))
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = RATE
+	wav.stereo = false
+	wav.data = bytes
+	if loop:
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_begin = 0
+		wav.loop_end = samples.size()
+	var e := ResourceSaver.save(wav, OUT + name + ".res", ResourceSaver.FLAG_COMPRESS)
+	print("audio ", name, " ", samples.size(), " samples save=", e)
+
+
+## Engine note at a nominal 2400 rpm: harmonics of a 30 Hz half-order (integer cycles in 2 s => seamless
+## loop), firing order emphasis on 60/120/180 Hz, soft clipping for grit. Pitch-shifted at runtime.
+func _engine(secs: float) -> PackedFloat32Array:
+	var n := int(secs * RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var harm := {1: 0.22, 2: 1.0, 3: 0.3, 4: 0.72, 5: 0.26, 6: 0.5, 8: 0.32, 10: 0.2, 12: 0.14, 16: 0.08, 20: 0.05}
+	var phase := {}
+	for h: int in harm:
+		phase[h] = rng.randf() * TAU
+	for i in n:
+		var t := float(i) / RATE
+		var v := 0.0
+		for h: int in harm:
+			v += float(harm[h]) * sin(TAU * 30.0 * h * t + float(phase[h]))
+		v *= 1.0 + 0.12 * sin(TAU * 15.0 * t)                 # slight lope
+		out[i] = tanh(v * 0.9) + rng.randf_range(-0.02, 0.02)
+	return out
+
+
+func _bandpass(src: PackedFloat32Array, freq: float, q: float) -> PackedFloat32Array:
+	var w := TAU * freq / RATE
+	var alpha := sin(w) / (2.0 * q)
+	var b0 := alpha
+	var a0 := 1.0 + alpha
+	var a1 := -2.0 * cos(w)
+	var a2 := 1.0 - alpha
+	var out := PackedFloat32Array()
+	out.resize(src.size())
+	var x1 := 0.0; var x2 := 0.0; var y1 := 0.0; var y2 := 0.0
+	for i in src.size():
+		var x := src[i]
+		var y := (b0 * x - b0 * x2 - a1 * y1 - a2 * y2) / a0
+		x2 = x1; x1 = x; y2 = y1; y1 = y
+		out[i] = y
+	return out
+
+
+func _noise(n: int) -> PackedFloat32Array:
+	var a := PackedFloat32Array()
+	a.resize(n)
+	for i in n:
+		a[i] = rng.randf_range(-1.0, 1.0)
+	return a
+
+
+## Make the buffer loop seamlessly by cross-fading its tail into its head.
+func _loopable(src: PackedFloat32Array, fade: int) -> PackedFloat32Array:
+	var n := src.size() - fade
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for i in n:
+		out[i] = src[i]
+	for i in fade:
+		var k := float(i) / fade
+		out[i] = src[i] * k + src[n + i] * (1.0 - k)
+	return out
+
+
+## Tyre squeal: two narrow noise bands with a slow flutter.
+func _skid(secs: float) -> PackedFloat32Array:
+	var n := int(secs * RATE) + 2205
+	var a := _bandpass(_noise(n), 1150.0, 9.0)
+	var b := _bandpass(_noise(n), 1750.0, 12.0)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for i in n:
+		var t := float(i) / RATE
+		out[i] = (a[i] + b[i] * 0.6) * (0.75 + 0.25 * sin(TAU * 7.0 * t))
+	return _loopable(out, 2205)
+
+
+func _wind(secs: float) -> PackedFloat32Array:
+	var n := int(secs * RATE) + 4410
+	var src := _noise(n)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var y := 0.0
+	for i in n:
+		y += (src[i] - y) * 0.07          # one-pole low-pass (~250 Hz)
+		out[i] = y
+	return _loopable(out, 4410)
+
+
+func _impact(secs: float) -> PackedFloat32Array:
+	var n := int(secs * RATE)
+	var src := _noise(n)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var y := 0.0
+	for i in n:
+		var t := float(i) / RATE
+		y += (src[i] - y) * 0.25
+		out[i] = (y * 0.8 + sin(TAU * 70.0 * t) * 0.9) * exp(-t * 16.0)
+	return out

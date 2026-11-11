@@ -14,10 +14,10 @@ extends Resource
 @export var wheel_radius: float = 0.32             ## m
 
 @export_group("Longitudinal")
-@export var max_speed: float = 43.0                ## m/s (≈155 km/h)
-@export var engine_accel: float = 7.0              ## m/s² at standstill, scaled by acceleration_curve
+@export var max_speed: float = 50.0                ## m/s (180 km/h)
+@export var engine_accel: float = 9.0              ## m/s² at standstill, scaled by acceleration_curve
 @export var acceleration_curve: Curve              ## x = speed/max_speed (0..1), y = multiplier
-@export var brake_force: float = 8.5               ## m/s² max service-brake deceleration
+@export var brake_force: float = 11.0               ## m/s² max service-brake deceleration
 @export var reverse_accel: float = 3.0             ## m/s²
 @export var reverse_max_speed: float = 6.0         ## m/s
 @export var drag: float = 0.0012                   ## 1/m  (a = drag · v²)
@@ -27,33 +27,42 @@ extends Resource
 @export_group("Steering")
 @export var steering_response: float = 2.2         ## rad/s steer-angle slew rate
 @export var steering_limit: float = 0.55           ## rad max steer angle at standstill
-@export var steering_limit_high_speed: float = 0.10 ## rad max steer angle at max_speed
+@export var steering_limit_high_speed: float = 0.14 ## rad max steer angle at max_speed
 @export var yaw_response: float = 8.0              ## 1/s yaw-rate convergence
 @export var max_yaw_rate: float = 2.6              ## rad/s absolute clamp (anti-spin)
-@export var max_lateral_accel: float = 9.5         ## m/s² grip-mode cornering limit
+@export var max_lateral_accel: float = 12.0         ## m/s² grip-mode cornering limit
 
 @export_group("Grip")
 @export var normal_grip: float = 9.0               ## 1/s slip-angle decay in GRIP
-@export var drift_grip: float = 1.1                ## 1/s slip-angle decay in DRIFTING (full throttle)
-@export var lift_off_grip_multiplier: float = 1.8  ## grip multiplier at zero throttle while drifting
+@export var drift_grip: float = 2.4                ## 1/s slip-angle decay in DRIFTING (full throttle)
+@export var lift_off_grip_multiplier: float = 1.4  ## grip multiplier at zero throttle while drifting
 @export var countersteer_grip_gain: float = 2.5    ## extra grip multiplier per unit of countersteer
-@export var grip_scrub: float = 0.06               ## speed fraction lost per rad of slip decayed (grip)
-@export var drift_scrub: float = 0.12              ## speed fraction lost per rad of slip decayed (drift)
+@export var grip_scrub: float = 0.04               ## speed fraction lost per rad of slip decayed (grip)
+@export var drift_scrub: float = 0.035              ## speed fraction lost per rad of slip decayed (drift)
 
 @export_group("Drift")
 @export var handbrake_effect: float = 1.4          ## rad/s yaw kick when initiating
 @export var handbrake_decel: float = 3.0           ## m/s² while handbrake held
 @export var drift_min_speed: float = 11.0          ## m/s (≈40 km/h) to start a drift
-@export var drift_steer_gain: float = 1.5          ## yaw target multiplier while drifting
-@export var drift_max_lateral_accel: float = 15.0  ## m/s² cap on yaw·speed while drifting
+@export var drift_steer_gain: float = 1.6          ## yaw target multiplier while drifting
+@export var drift_max_lateral_accel: float = 22.0  ## m/s² cap on yaw·speed while drifting
 @export var drift_enter_angle_deg: float = 8.0
 @export var drift_exit_angle_deg: float = 4.0
-@export var max_slip_angle_deg: float = 50.0       ## grip ramps back to normal near this (anti-spin)
+@export var max_slip_angle_deg: float = 48.0       ## grip ramps back to normal near this (anti-spin)
 @export var initiate_timeout: float = 0.6          ## s
-@export var recovery_time: float = 0.45            ## s grip blend drift -> normal
+@export var recovery_time: float = 0.3            ## s grip blend drift -> normal
+
+@export var auto_drift: bool = true                 ## pushing the steering hard at speed slides the car (no button needed)
+@export var auto_drift_steer: float = 0.62          ## |steer| beyond which auto-drift starts
+@export var brake_drift_steer: float = 0.3          ## |steer| needed for a brake-tap drift entry
+@export var release_steer: float = 0.12             ## |steer| below which a drift ends by itself
+
+@export_group("Assist")
+@export var drift_corner_brake: float = 14.0        ## m/s² the corner-entry assist may shed (0 = off)
+@export var assist_strength: float = 0.4            ## 0..1 share of the road's curvature the car follows by itself
 
 @export_group("Collision")
-@export var wall_friction: float = 0.35            ## speed loss factor per (impact speed / speed)
+@export var wall_friction: float = 0.18            ## speed loss factor per (impact speed / speed)
 @export var wall_yaw_damping: float = 0.5          ## yaw-rate multiplier on wall hit
 @export var wall_align_rate: float = 2.4           ## rad/s the nose is deflected along a wall it is pressed into
 

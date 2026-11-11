@@ -14,6 +14,19 @@ func _init(p: TrackPath) -> void:
 	path = p
 
 
+## "Beginner" input: throttle pinned, never brakes, steers hard at the road ahead (full stick in
+## corners). Used to prove the handling is forgiving: this must get round every track.
+func drive_flat_out(car: ArcadeCar) -> VehicleInputFrame:
+	index = path.nearest_index(car.global_position, index)
+	var look := index + int((8.0 + car.state.speed() * 0.5) / TrackPath.DS)
+	var to := path.positions[mini(look, path.count() - 1)] - car.global_position
+	var ang := atan2(to.dot(car.global_transform.basis.x), to.dot(-car.global_transform.basis.z))
+	var f := VehicleInputFrame.new()
+	f.steer = clampf(ang * 3.5, -1.0, 1.0)
+	f.throttle = 1.0
+	return f
+
+
 func drive(car: ArcadeCar) -> VehicleInputFrame:
 	index = path.nearest_index(car.global_position, index)
 	var v := car.state.speed()
@@ -24,7 +37,7 @@ func drive(car: ArcadeCar) -> VehicleInputFrame:
 	var right := car.global_transform.basis.x
 	var ang := atan2(to.dot(right), to.dot(fwd))  # + = target to the right
 	var f := VehicleInputFrame.new()
-	f.steer = clampf(ang * 2.2, -1.0, 1.0)
+	f.steer = clampf(ang * 2.2, -0.55, 0.55)   # stays below the auto-drift threshold: this driver corners on grip
 	# Speed plan: tightest allowed speed over the braking horizon.
 	var allowed := max_speed
 	var horizon := int((v * v / (2.0 * brake_decel) + 25.0) / TrackPath.DS)

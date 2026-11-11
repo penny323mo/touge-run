@@ -160,20 +160,24 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				m.albedo_color = paint_color
 				m.normal_enabled = false     # source flake normal map tiles wrongly here -> blotchy paint
 				m.ao_enabled = false
-				m.metallic = 0.62
-				m.roughness = 0.3
+				# Solid paint with a modest clearcoat. The earlier near-mirror setting (metallic 0.62,
+				# full clearcoat) made the car look oily and detached from the matte, hazy scenery.
+				m.metallic = 0.18
+				m.roughness = 0.46
+				m.metallic_specular = 0.45
 				m.clearcoat_enabled = true
-				m.clearcoat = 1.0
-				m.clearcoat_roughness = 0.04
+				m.clearcoat = 0.3
+				m.clearcoat_roughness = 0.28
 			elif nm.begins_with("Paint 2"):
-				m.albedo_color = Color(0.05, 0.052, 0.058)
-				m.metallic = 0.5
-				m.roughness = 0.38
+				m.albedo_color = Color(0.06, 0.062, 0.068)
+				m.metallic = 0.15
+				m.roughness = 0.55
 			elif nm == "Glass":
 				# KHR_materials_transmission is not available here: dark reflective glass instead.
-				m.albedo_color = Color(0.015, 0.02, 0.028)
-				m.metallic = 0.9
-				m.roughness = 0.03
+				m.albedo_color = Color(0.03, 0.036, 0.045)
+				m.metallic = 0.45
+				m.roughness = 0.14
+				m.metallic_specular = 0.5
 				m.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 			elif nm == "Brakelight":
 				m.albedo_color = Color(0.5, 0.02, 0.02)
@@ -199,7 +203,10 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				m.albedo_color = Color(0.03, 0.03, 0.033)
 				m.roughness = 0.9
 			elif nm == "Rim2":
-				m.roughness = 0.18
+				m.roughness = 0.4
+				m.metallic = 0.75
+			elif nm == "Mirror" or nm == "Hardware":
+				m.roughness = maxf(m.roughness, 0.35)
 
 
 static func _build_procedural(car: Node3D, visual: Node3D, spec: CarSpec, paint_color: Color) -> void:
