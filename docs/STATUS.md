@@ -28,7 +28,7 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 | KI-08 | P3 | 自動駕駛 85 s 跑完 TRK-01；人手估計 100–130 s，可能短過 §6.2 目標 2–4 分鐘 | 試車後決定加長定接受 |
 | KI-09 | P3 | T4 瀏覽器測試係人手驅動 Playwright，未入 repo 做可重跑腳本 | M3 前補 tests/e2e |
 | KI-10 | P3 | 車頭燈 SpotLight 同地形 34.6k 三角 + 1900 棵樹對 iPhone 嘅性能影響未知 | T5 量度後決定要唔要 Low 畫質 |
-| KI-11 | P3 | `../_toolchain/godot-4.7.2/tpl/`（解壓咗嘅全套 export templates，約 1.3 GB）係多餘嘅，Agent 嘅刪除被安全檢查擋咗 | Penny 可以自己刪 |
+| KI-11 | P3 | `../_toolchain/godot-4.7.2/tpl/`（解壓咗嘅全套 export templates，約 1.9 GB）係多餘嘅，Agent 嘅刪除被安全檢查擋咗 | Penny 可以自己刪 |
 
 ## 下一個 Batch（需要 Penny 先做 T5 / 答 Q-01–Q-03）
 見交付報告 §H。
