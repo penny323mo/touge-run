@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS  test_car_dynamics.gd::test_straight_acceleration_and_top_speed  (18.1 ms)
+      · 0-100 km/h: 5.00 s, speed after 60 s: 147.1 km/h
+PASS  test_car_dynamics.gd::test_coast_down_no_reverse  (17.0 ms)
+      · coast 108 km/h -> 21.20 km/h after 60 s
+PASS  test_car_dynamics.gd::test_brake_then_reverse  (2.4 ms)
+      · 100->0: 3.10 s, max decel 9.42 m/s², reverse began at 3.50 s, final v -6.00 m/s
+PASS  test_car_dynamics.gd::test_full_lock_at_speed_is_grip_limited  (8.9 ms)
+      · 50 km/h full-lock: max slip 4.1°, yaw 0.30 rad/s, lat acc 9.5 m/s², state GRIP
+      · 100 km/h full-lock: max slip 2.2°, yaw 0.27 rad/s, lat acc 9.5 m/s², state GRIP
+      · 150 km/h full-lock: max slip 1.7°, yaw 0.25 rad/s, lat acc 9.5 m/s², state GRIP
+PASS  test_car_dynamics.gd::test_hairpin_180  (2.5 ms)
+      · hairpin: turned 188°, exit speed 102 km/h, max slip 4.4°
+PASS  test_car_dynamics.gd::test_drift_initiate_sustain_recover  (2.6 ms)
+      · timeline 0.5s:DRIFTING/15°/83kmh 1.0s:DRIFTING/22°/89kmh 1.5s:DRIFTING/25°/95kmh 2.0s:DRIFTING/27°/99kmh 2.5s:DRIFTING/28°/103kmh 3.0s:DRIFTING/27°/106kmh 3.5s:DRIFTING/-0°/104kmh 4.0s:RECOVERY/-4°/105kmh 4.5s:GRIP/-1°/107kmh 5.0s:GRIP/-0°/110kmh 5.5s:GRIP/-0°/113kmh 6.0s:GRIP/-0°/116kmh 6.5s:GRIP/0°/118kmh 7.0s:GRIP/0°/121kmh 7.5s:GRIP/0°/123kmh
+PASS  test_car_dynamics.gd::test_s_bends_stay_stable  (5.7 ms)
+      · S-bends: max slip 3.0°, max yaw 0.45
+PASS  test_car_dynamics.gd::test_no_infinite_spin_fuzz  (28.3 ms)
+      · fuzz: max slip 40.8°, max yaw 1.88 rad/s
+PASS  test_car_dynamics.gd::test_timestep_independence  (10.6 ms)
+      · 30 Hz vs 60 Hz: Δpos 1.18 m (0.7% of 161 m), Δheading 0.2°, Δspeed 0.08 km/h, max slip 31.3° vs 30.9°
+      · 120 Hz vs 60 Hz: Δpos 0.09 m (0.1% of 161 m), Δheading 0.2°, Δspeed 0.00 km/h, max slip 30.7° vs 30.9°
+PASS  test_gear_display.gd::test_gear_and_rpm_ranges  (0.3 ms)
+PASS  test_input.gd::test_frame_sanitizes_out_of_range_and_nan  (0.0 ms)
+PASS  test_input.gd::test_multi_finger_combos  (0.3 ms)
+PASS  test_input.gd::test_release_one_finger_keeps_others  (0.0 ms)
+PASS  test_input.gd::test_slide_between_and_off_controls  (0.0 ms)
+PASS  test_input.gd::test_edge_buttons_fire_once_and_never_latch  (0.0 ms)
+PASS  test_input.gd::test_clear_all_prevents_stuck_throttle  (0.0 ms)
+PASS  test_input.gd::test_adapter_merges_touch_and_releases  (0.0 ms)
+PASS  test_input.gd::test_ctl_of_tracks_each_finger_separately  (0.0 ms)
+PASS  test_track.gd::test_trk01_meets_layout_spec  (0.6 ms)
+      · length 1899 m, corners 14, hairpins 3, longest straight 250 m, drop 93.1 m
+PASS  test_track.gd::test_trk01_does_not_cross_itself  (12.2 ms)
+      · min separation 30.0 m
+PASS  test_track.gd::test_grade_is_smooth_and_drivable  (0.7 ms)
+      · max grade 8.0%, max grade change per 2 m 0.14%
+PASS  test_track.gd::test_bake_matches_centreline  (0.2 ms)
+
+T1 SUMMARY: 22 PASS / 22 RUN / 0 FAIL

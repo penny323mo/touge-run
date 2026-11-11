@@ -14,6 +14,11 @@ var web: WebBridge
 var build: Dictionary
 var track_path: TrackPath
 var _publish_timer: float = 0.0
+var _run_time: float = 0.0
+var _run_started: bool = false
+var _run_finished: bool = false
+var _progress: float = 0.0
+var _progress_index: int = -1
 
 ## "touge" = TRK-01 mountain road (default); "proving" = flat physics proving ground (tests).
 @export var world_kind: String = "touge"
@@ -77,49 +82,60 @@ func _ready() -> void:
 	touch_controls.touch = input_adapter.touch
 	ui.add_child(touch_controls)
 	hud.resume_button.pressed.connect(func() -> void: set_paused(false))
-	hud.build_label.text = BuildInfo.short_label(build)
+	hud.set_track(track_path)
+	hud.touch_layout = touch_controls.visible
+	touch_controls.touch_detected.connect(func() -> void: hud.touch_layout = true)
+	car.was_reset.connect(func() -> void:
+		_run_time = 0.0
+		_run_started = false
+		_run_finished = false
+		_progress_index = -1)
 	_on_layout_changed()
 
 
 func _build_environment() -> void:
-	# Dusk: readable road first (Master Plan §11.2) — bright horizon, cool ambient, light distance fog.
+	# Clear daytime mountain light: the road must read instantly (Master Plan §11.2).
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var mat := ProceduralSkyMaterial.new()
-	mat.sky_top_color = Color(0.07, 0.1, 0.24)
-	mat.sky_horizon_color = Color(0.95, 0.5, 0.28)
-	mat.sky_curve = 0.09
-	mat.ground_horizon_color = Color(0.5, 0.33, 0.3)
-	mat.ground_bottom_color = Color(0.06, 0.07, 0.1)
-	mat.sun_angle_max = 12.0
-	mat.sun_curve = 0.08
+	mat.sky_top_color = Color(0.16, 0.36, 0.74)
+	mat.sky_horizon_color = Color(0.66, 0.79, 0.93)
+	mat.sky_curve = 0.12
+	mat.ground_horizon_color = Color(0.6, 0.7, 0.78)
+	mat.ground_bottom_color = Color(0.2, 0.26, 0.2)
+	mat.sky_cover = TrackBuilder.tex("clouds")
+	mat.sky_cover_modulate = Color(0.62, 0.64, 0.68)
 	sky.sky_material = mat
-	sky.radiance_size = Sky.RADIANCE_SIZE_64
+	sky.radiance_size = Sky.RADIANCE_SIZE_128
 	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.5, 0.56, 0.78)
-	env.ambient_light_energy = 0.85
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 1.0
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 1.05
+	env.tonemap_exposure = 1.0
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.47, 0.4, 0.5)
-	env.fog_density = 0.0042
-	env.fog_sky_affect = 0.25
+	env.fog_light_color = Color(0.72, 0.82, 0.93)
+	env.fog_density = 0.0016
+	env.fog_sky_affect = 0.0
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-14, -128, 0)   # low sun
-	sun.light_energy = 1.0
-	sun.light_color = Color(1.0, 0.76, 0.58)
-	sun.shadow_enabled = false  # default off for mobile; contact shadow under the car instead
+	sun.rotation_degrees = TrackBuilder.SUN_EULER_DEG
+	sun.light_energy = 1.3
+	sun.light_color = Color(1.0, 0.96, 0.88)
+	# No real-time shadows (mobile cost): leaf shadows are baked dapples in the road/terrain shaders,
+	# the car has a contact-shadow card.
+	sun.shadow_enabled = false
 	add_child(sun)
 
 
 func _process(delta: float) -> void:
 	var stats := perf.stats()
-	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string())
+	_update_run(delta)
+	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string(), _run_time, _run_finished,
+		_progress, BuildInfo.short_label(build))
 	_publish_timer += delta
 	if _publish_timer >= 0.25:
 		_publish_timer = 0.0
@@ -130,7 +146,24 @@ func _process(delta: float) -> void:
 			"input": input_adapter.current.to_dict(),
 			"touch": {"fingers": input_adapter.touch.finger_count(), "desc": input_adapter.touch.debug_string()},
 			"paused": get_tree().paused,
+			"run": {"time_s": snappedf(_run_time, 0.001), "finished": _run_finished, "progress": snappedf(_progress, 0.0001)},
 		})
+
+
+## Free-run timer: starts on first movement after a reset, stops at the finish gantry.
+## (Not the race system — no countdown, checkpoints or validity yet; that is M2 / RaceDirector.)
+func _update_run(delta: float) -> void:
+	if track_path == null or get_tree().paused:
+		return
+	_progress_index = track_path.nearest_index(car.global_position, _progress_index)
+	var s := track_path.distance_at(_progress_index)
+	_progress = s / track_path.length
+	if not _run_started and car.state.speed() > 0.5:
+		_run_started = true
+	if _run_started and not _run_finished:
+		_run_time += delta
+		if s >= track_path.length - 40.0:
+			_run_finished = true
 
 
 func toggle_pause() -> void:
@@ -176,3 +209,5 @@ func _on_layout_changed() -> void:
 	var k := vp.x / maxf(inner_w, 1.0)
 	touch_controls.set_safe_insets(float(css.get("left", 0)) * k, float(css.get("top", 0)) * k,
 		float(css.get("right", 0)) * k, float(css.get("bottom", 0)) * k)
+	hud.safe_left = float(css.get("left", 0)) * k
+	hud.safe_right = float(css.get("right", 0)) * k

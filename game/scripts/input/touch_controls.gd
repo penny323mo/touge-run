@@ -12,12 +12,16 @@ var safe_insets: Rect2 = Rect2()  ## position = (left, top), size = (right, bott
 var _rects: Dictionary = {}       ## Ctl -> Rect2
 var _font: Font
 
+## Emitted the first time a touch arrives on a device that did not report a touchscreen.
+signal touch_detected
+
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_font = ThemeDB.fallback_font
+	visible = DisplayServer.is_touchscreen_available()   # keyboard-only desktops get a clean screen
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 
@@ -66,8 +70,11 @@ func _hit_with_hysteresis(index: int, p: Vector2) -> int:
 
 
 func _input(event: InputEvent) -> void:
-	if touch == null or not visible:
+	if touch == null:
 		return
+	if not visible and (event is InputEventScreenTouch or event is InputEventScreenDrag):
+		visible = true            # first real touch reveals the on-screen controls
+		touch_detected.emit()
 	if event is InputEventScreenTouch:
 		var e := event as InputEventScreenTouch
 		if e.pressed:
@@ -91,9 +98,13 @@ func _draw() -> void:
 	for c: int in _rects:
 		var rect: Rect2 = _rects[c]
 		var down := touch.is_down(c)
-		var fill := Color(1, 1, 1, 0.38) if down else Color(0, 0, 0, 0.28)
-		draw_rect(rect, fill, true)
-		draw_rect(rect, Color(1, 1, 1, 0.75 if down else 0.45), false, 3.0)
+		var fill := Color(1, 1, 1, 0.34) if down else Color(0, 0, 0, 0.2)
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = fill
+		sb.set_corner_radius_all(int(minf(rect.size.x, rect.size.y) * 0.22))
+		sb.set_border_width_all(3)
+		sb.border_color = Color(1, 1, 1, 0.8 if down else 0.42)
+		draw_style_box(sb, rect)
 		var cpos := rect.get_center()
 		if c == Ctl.LEFT or c == Ctl.RIGHT:
 			var s := rect.size.x * 0.22

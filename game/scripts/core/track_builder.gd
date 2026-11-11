@@ -8,6 +8,26 @@ const SHOULDER_OUT := 4.7
 const COLLISION_HALF_WIDTH := 5.2
 const TERRAIN_PATH := "res://game/assets/models/trk01_terrain.res"
 const TREES_PATH := "res://game/assets/models/trk01_trees.res"
+const BUSHES_PATH := "res://game/assets/models/trk01_bushes.res"
+const TUFTS_PATH := "res://game/assets/models/trk01_tufts.res"
+const TEX_DIR := "res://game/assets/textures/"
+const SUN_EULER_DEG := Vector3(-50, -35, 0)
+
+static var _tex_cache: Dictionary = {}
+
+
+## Baked Image resource -> ImageTexture (cached). Returns null if the bake is missing.
+static func tex(name: String) -> ImageTexture:
+	if _tex_cache.has(name):
+		return _tex_cache[name]
+	var path := TEX_DIR + name + ".res"
+	var t: ImageTexture = null
+	if ResourceLoader.exists(path):
+		t = ImageTexture.create_from_image(load(path) as Image)
+	else:
+		push_warning("texture not baked: %s (run tools/bake_textures.gd)" % name)
+	_tex_cache[name] = t
+	return t
 
 
 static func build(root: Node3D, path: TrackPath, road_width: float) -> void:
@@ -55,13 +75,17 @@ static func _road(track: Node3D, path: TrackPath, hw: float) -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://game/assets/shaders/road.gdshader")
 	mat.set_shader_parameter("half_width", hw)
+	mat.set_shader_parameter("asphalt", tex("asphalt"))
+	mat.set_shader_parameter("dapple", tex("dapple"))
 	mi.material_override = mat
 	track.add_child(mi)
 
 
 static func _shoulders(track: Node3D, path: TrackPath, hw: float) -> void:
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.2, 0.185, 0.165)
+	mat.albedo_color = Color(1.25, 1.2, 1.1)   # lighter, worn concrete gutter
+	mat.albedo_texture = tex("asphalt")
+	mat.uv1_scale = Vector3(1.0, 0.25, 1.0)
 	mat.roughness = 1.0
 	for side: float in [-1.0, 1.0]:
 		var mi := MeshInstance3D.new()
@@ -75,9 +99,9 @@ static func _shoulders(track: Node3D, path: TrackPath, hw: float) -> void:
 
 static func _rails(track: Node3D, path: TrackPath) -> void:
 	var steel := StandardMaterial3D.new()
-	steel.albedo_color = Color(0.62, 0.64, 0.66)
-	steel.metallic = 0.55
-	steel.roughness = 0.45
+	steel.albedo_color = Color(0.8, 0.81, 0.82)
+	steel.metallic = 0.25
+	steel.roughness = 0.5
 	steel.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var post_xf: Array[Transform3D] = []
 	var refl_xf: Array[Transform3D] = []
@@ -170,7 +194,6 @@ static func _collision(track: Node3D, path: TrackPath) -> void:
 static func _lamps(track: Node3D, path: TrackPath) -> void:
 	var poles: Array[Transform3D] = []
 	var heads: Array[Transform3D] = []
-	var pools: Array[Transform3D] = []
 	var k := 0
 	var i := 20
 	while i < path.count() - 10:
@@ -180,9 +203,8 @@ static func _lamps(track: Node3D, path: TrackPath) -> void:
 		var basis := Basis(Vector3.UP, path.headings[i])
 		poles.append(Transform3D(basis, base + Vector3.UP * 3.2))
 		heads.append(Transform3D(basis, base - r * side * 1.6 + Vector3.UP * 6.4))
-		pools.append(Transform3D(basis.rotated(basis.x, -PI * 0.5), path.positions[i] + r * side * 1.2 + Vector3.UP * 0.05))
 		k += 1
-		i += 34
+		i += 60
 	var pole := BoxMesh.new()
 	pole.size = Vector3(0.16, 6.6, 0.16)
 	var pole_mat := StandardMaterial3D.new()
@@ -191,15 +213,8 @@ static func _lamps(track: Node3D, path: TrackPath) -> void:
 	var head := BoxMesh.new()
 	head.size = Vector3(3.4, 0.14, 0.34)
 	var head_mat := StandardMaterial3D.new()
-	head_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	head_mat.albedo_color = Color(1.0, 0.8, 0.5)
+	head_mat.albedo_color = Color(0.3, 0.31, 0.33)
 	track.add_child(_multimesh("LampHeads", head, heads, head_mat))
-	var quad := QuadMesh.new()
-	quad.size = Vector2(15.0, 15.0)
-	var glow := ShaderMaterial.new()
-	glow.shader = load("res://game/assets/shaders/glow.gdshader")
-	glow.set_shader_parameter("strength", 0.16)
-	track.add_child(_multimesh("LampPools", quad, pools, glow))
 
 
 static func _chevrons(track: Node3D, path: TrackPath) -> void:
@@ -257,20 +272,44 @@ static func _box(size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
 
 # ---------- baked scenery ----------
 static func _baked(track: Node3D) -> void:
-	var vc := StandardMaterial3D.new()
-	vc.vertex_color_use_as_albedo = true
-	vc.roughness = 1.0
 	if ResourceLoader.exists(TERRAIN_PATH):
 		var mi := MeshInstance3D.new()
 		mi.name = "Terrain"
 		mi.mesh = load(TERRAIN_PATH)
-		mi.material_override = vc
+		var tm := ShaderMaterial.new()
+		tm.shader = load("res://game/assets/shaders/terrain.gdshader")
+		tm.set_shader_parameter("grass", tex("grass"))
+		tm.set_shader_parameter("dapple", tex("dapple"))
+		mi.material_override = tm
 		track.add_child(mi)
 	else:
 		push_warning("TRK-01 terrain not baked: run tools/bake_trk01.gd")
+	var leaf := _cutout(tex("foliage"))
+	var bark := StandardMaterial3D.new()
+	bark.albedo_texture = tex("bark")
+	bark.uv1_scale = Vector3(1, 4, 1)
+	bark.roughness = 1.0
 	if ResourceLoader.exists(TREES_PATH):
+		var tf := load(TREES_PATH) as TreeField
+		tf.mesh.surface_set_material(0, bark)
+		tf.mesh.surface_set_material(1, leaf)
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = "Trees"
-		mmi.multimesh = (load(TREES_PATH) as TreeField).to_multimesh()
-		mmi.material_override = vc
+		mmi.multimesh = tf.to_multimesh()
 		track.add_child(mmi)
+	for def: Array in [[BUSHES_PATH, "Bushes", leaf], [TUFTS_PATH, "Tufts", _cutout(tex("tuft"))]]:
+		if ResourceLoader.exists(def[0]):
+			var mmi := MultiMeshInstance3D.new()
+			mmi.name = def[1]
+			mmi.multimesh = (load(def[0]) as TreeField).to_multimesh()
+			mmi.material_override = def[2]
+			track.add_child(mmi)
+
+
+## Alpha-scissor foliage card material (no blending => no sorting, depth-tested, mobile friendly).
+static func _cutout(t: Texture2D) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://game/assets/shaders/foliage.gdshader")
+	m.set_shader_parameter("tex", t)
+	m.set_shader_parameter("sun_dir", Basis.from_euler(SUN_EULER_DEG * PI / 180.0).z)
+	return m

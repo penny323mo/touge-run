@@ -5,23 +5,26 @@ extends RefCounted
 ## Also adds the collision shapes. Visual nodes never take part in collision.
 ## Final art (Blender source, per §5.1 / AC-016) is still M4; this is the interim first-pass look.
 
-# Lower body stations front -> rear: [z, half_width, y_bottom, y_belt]
+# Body stations front -> rear: [z, half_width, y_bottom, y_top, crown]
 const BODY: Array = [
-	[-2.10, 0.66, 0.36, 0.50],
-	[-1.96, 0.80, 0.25, 0.555],
-	[-1.30, 0.86, 0.20, 0.66],
-	[-0.55, 0.875, 0.20, 0.80],
-	[0.60, 0.875, 0.20, 0.83],
-	[1.30, 0.865, 0.20, 0.87],
-	[1.96, 0.82, 0.27, 0.86],
-	[2.10, 0.72, 0.38, 0.80],
+	[-2.12, 0.60, 0.40, 0.52, 0.010],
+	[-2.03, 0.78, 0.27, 0.575, 0.020],
+	[-1.75, 0.85, 0.20, 0.625, 0.030],
+	[-1.20, 0.875, 0.19, 0.69, 0.035],
+	[-0.60, 0.88, 0.19, 0.76, 0.030],
+	[0.00, 0.885, 0.19, 0.80, 0.010],
+	[0.90, 0.885, 0.19, 0.83, 0.010],
+	[1.45, 0.875, 0.19, 0.86, 0.020],
+	[1.85, 0.86, 0.22, 0.87, 0.020],
+	[2.04, 0.80, 0.29, 0.85, 0.015],
+	[2.12, 0.70, 0.41, 0.78, 0.010],
 ]
-# Glasshouse stations: [z, half_width_base, y_base, half_width_top, y_top]
+# Cabin stations: [z, half_width_base, y_base, half_width_top, y_top]
 const CABIN: Array = [
-	[-0.62, 0.78, 0.79, 0.76, 0.80],
-	[0.02, 0.81, 0.81, 0.61, 1.225],
-	[0.82, 0.81, 0.835, 0.61, 1.225],
-	[1.52, 0.79, 0.865, 0.72, 0.875],
+	[-0.74, 0.79, 0.745, 0.77, 0.75],
+	[-0.06, 0.83, 0.80, 0.63, 1.21],
+	[0.76, 0.83, 0.83, 0.63, 1.215],
+	[1.52, 0.80, 0.86, 0.71, 0.872],
 ]
 
 
@@ -31,33 +34,53 @@ static func build(car: CharacterBody3D, spec: CarSpec) -> void:
 	visual.name = "Visual"
 	car.add_child(visual)
 
-	var paint := _mat(Color(0.86, 0.87, 0.9), 0.32, 0.15)
-	var lower := _mat(Color(0.07, 0.075, 0.085), 0.6, 0.0)
-	var glass := _mat(Color(0.03, 0.045, 0.07), 0.08, 0.0)
-	glass.metallic_specular = 0.9
-	var rubber := _mat(Color(0.035, 0.035, 0.04), 0.9, 0.0)
-	var rim := _mat(Color(0.72, 0.73, 0.76), 0.3, 0.6)
-	var lamp := _emissive(Color(1.0, 0.94, 0.78), 2.2)
-	var tail := _emissive(Color(0.95, 0.04, 0.03), 0.9)
-	var accent := _mat(Color(0.05, 0.42, 0.5), 0.4, 0.1)
+	var paint := _mat(Color(0.7, 0.035, 0.045), 0.2, 0.35)
+	paint.clearcoat_enabled = true
+	paint.clearcoat = 0.9
+	paint.clearcoat_roughness = 0.08
+	var trim := _mat(Color(0.045, 0.047, 0.052), 0.55, 0.0)
+	var glass := _mat(Color(0.02, 0.03, 0.045), 0.04, 0.75)
+	glass.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var rubber := _mat(Color(0.03, 0.03, 0.034), 0.92, 0.0)
+	var rim := _mat(Color(0.78, 0.79, 0.82), 0.25, 0.85)
+	var chrome := _mat(Color(0.8, 0.8, 0.82), 0.15, 0.95)
+	var lamp := _emissive(Color(1.0, 0.96, 0.85), 0.6)
+	var tail := _emissive(Color(0.75, 0.03, 0.03), 0.6)
+	var plate := _mat(Color(0.92, 0.92, 0.88), 0.6, 0.0)
 	car.set_meta("tail_material", tail)
 
 	var body := Node3D.new()
 	body.name = "Body"
 	visual.add_child(body)
-	body.add_child(_mesh("Shell", _loft_body(), paint))
-	body.add_child(_mesh("Glass", _loft_cabin(), glass))
-	body.add_child(_box(Vector3(1.2, 0.035, 0.84), Vector3(0, 1.238, 0.42), paint))          # roof panel
-	body.add_child(_box(Vector3(1.6, 0.13, 0.1), Vector3(0, 0.3, -2.06), lower))              # front lip
-	body.add_child(_box(Vector3(1.78, 0.14, 2.5), Vector3(0, 0.25, 0.0), lower))              # sills
-	body.add_child(_box(Vector3(1.6, 0.16, 0.1), Vector3(0, 0.33, 2.06), lower))              # rear valance
-	body.add_child(_box(Vector3(1.757, 0.05, 3.3), Vector3(0, 0.47, 0.0), accent))            # side stripe
+	body.add_child(_mesh("Shell", _loft_smooth(BODY, true), paint))
+	body.add_child(_mesh("Cabin", _loft_smooth(CABIN, false), paint))
+	body.add_child(_mesh("Glass", _glass(), glass))
+	# lower trim
+	body.add_child(_box(Vector3(1.5, 0.11, 0.08), Vector3(0, 0.3, -2.07), trim))             # front splitter
+	body.add_child(_box(Vector3(1.0, 0.07, 0.05), Vector3(0, 0.45, -2.115), trim))           # grille slot
+	body.add_child(_box(Vector3(1.775, 0.1, 2.35), Vector3(0, 0.235, 0.0), trim))            # sills
+	body.add_child(_box(Vector3(1.5, 0.17, 0.08), Vector3(0, 0.37, 2.075), trim))            # rear diffuser
+	# rear: lamp clusters, garnish, plate, exhausts, ducktail
+	body.add_child(_box(Vector3(1.36, 0.13, 0.04), Vector3(0, 0.705, 2.105), trim))          # garnish strip
 	for sx: float in [-1.0, 1.0]:
-		body.add_child(_box(Vector3(0.36, 0.085, 0.06), Vector3(sx * 0.5, 0.47, -2.085), lamp))  # headlamps
-		body.add_child(_box(Vector3(0.1, 0.07, 0.16), Vector3(sx * 0.93, 0.86, -0.38), paint))   # mirrors
-		body.add_child(_box(Vector3(0.05, 0.16, 0.05), Vector3(sx * 0.6, 0.93, 1.9), lower))     # wing stands
-	body.add_child(_box(Vector3(1.34, 0.095, 0.05), Vector3(0, 0.71, 2.09), tail))            # full-width tail bar
-	body.add_child(_box(Vector3(1.62, 0.035, 0.3), Vector3(0, 1.02, 1.93), paint))            # wing
+		body.add_child(_box(Vector3(0.4, 0.105, 0.05), Vector3(sx * 0.46, 0.705, 2.112), tail))
+		body.add_child(_box(Vector3(0.32, 0.075, 0.05), Vector3(sx * 0.5, 0.5, -2.1), lamp))  # headlamps
+		body.add_child(_box(Vector3(0.11, 0.07, 0.17), Vector3(sx * 0.94, 0.87, -0.42), paint))   # mirrors
+		body.add_child(_box(Vector3(0.03, 0.1, 0.34), Vector3(sx * 0.8, 0.93, 1.93), paint))  # wing end plates
+	body.add_child(_box(Vector3(0.36, 0.17, 0.02), Vector3(0, 0.52, 2.118), plate))
+	body.add_child(_box(Vector3(1.64, 0.035, 0.3), Vector3(0, 0.975, 1.93), paint))          # ducktail wing
+	for ex: float in [0.38, 0.52]:
+		var pipe := MeshInstance3D.new()
+		var pm := CylinderMesh.new()
+		pm.top_radius = 0.045
+		pm.bottom_radius = 0.045
+		pm.height = 0.16
+		pm.radial_segments = 8
+		pipe.mesh = pm
+		pipe.material_override = chrome
+		pipe.rotation.x = PI * 0.5
+		pipe.position = Vector3(ex, 0.3, 2.1)
+		body.add_child(pipe)
 
 	var wheels := Node3D.new()
 	wheels.name = "Wheels"
@@ -67,16 +90,8 @@ static func build(car: CharacterBody3D, spec: CarSpec) -> void:
 	var r := spec.wheel_radius
 	for def: Array in [["FL", -1.0, -hz], ["FR", 1.0, -hz], ["RL", -1.0, hz], ["RR", 1.0, hz]]:
 		var sx: float = def[1]
-		var arch := MeshInstance3D.new()   # dark wheel-arch disc, body-fixed
-		var am := CylinderMesh.new()
-		am.top_radius = r + 0.085
-		am.bottom_radius = r + 0.085
-		am.height = 0.05
-		am.radial_segments = 16
-		arch.mesh = am
-		arch.material_override = lower
-		arch.rotation.z = PI * 0.5
-		arch.position = Vector3(sx * (spec.width * 0.5 - 0.012), r + 0.02, def[2])
+		var arch := _cyl(r + 0.09, 0.05, 20, trim)   # dark wheel-arch disc, body-fixed
+		arch.position = Vector3(sx * (spec.width * 0.5 + 0.004), r + 0.02, def[2])
 		body.add_child(arch)
 		var pivot := Node3D.new()
 		pivot.name = def[0]
@@ -85,56 +100,48 @@ static func build(car: CharacterBody3D, spec: CarSpec) -> void:
 		var spin := Node3D.new()
 		spin.name = "Spin"
 		pivot.add_child(spin)
-		var tire := MeshInstance3D.new()
-		var cyl := CylinderMesh.new()
-		cyl.top_radius = r
-		cyl.bottom_radius = r
-		cyl.height = 0.23
-		cyl.radial_segments = 16
-		cyl.rings = 1
-		tire.mesh = cyl
-		tire.material_override = rubber
-		tire.rotation.z = PI * 0.5
-		spin.add_child(tire)
-		var disc := MeshInstance3D.new()
-		var dm := CylinderMesh.new()
-		dm.top_radius = r * 0.66
-		dm.bottom_radius = r * 0.66
-		dm.height = 0.24
-		dm.radial_segments = 10
-		disc.mesh = dm
-		disc.material_override = rim
-		disc.rotation.z = PI * 0.5
-		spin.add_child(disc)
-		for k in 5:   # spokes (visible rotation cue)
-			var spoke := _box(Vector3(0.245, r * 1.5, 0.05), Vector3.ZERO, rubber)
-			spoke.rotation.x = TAU * k / 5.0 * 0.5
+		spin.add_child(_cyl(r, 0.23, 20, rubber))
+		var face := _cyl(r * 0.7, 0.236, 14, trim)
+		spin.add_child(face)
+		var hub := _cyl(r * 0.2, 0.25, 8, rim)
+		spin.add_child(hub)
+		for k in 5:
+			var spoke := _box(Vector3(0.245, r * 0.68, 0.055), Vector3.ZERO, rim)
+			spoke.rotation.x = TAU * k / 5.0
+			spoke.position = Vector3(0, cos(TAU * k / 5.0) * r * 0.36, sin(TAU * k / 5.0) * r * 0.36)
 			spin.add_child(spoke)
+		var lip := _cyl(r * 0.72, 0.2, 14, rim)
+		lip.scale = Vector3(1, 1, 1)
+		lip.position.x = 0.0
+		lip.visible = false
+		spin.add_child(lip)
 
 	# Contact shadow (follows the road tilt with the visual root, not body roll).
 	var blob := MeshInstance3D.new()
 	blob.name = "ContactShadow"
 	var q := QuadMesh.new()
-	q.size = Vector2(spec.width * 1.55, spec.length * 1.3)
+	q.size = Vector2(spec.width * 1.5, spec.length * 1.25)
 	blob.mesh = q
 	blob.rotation.x = -PI * 0.5
-	blob.position = Vector3(0, 0.035, 0.05)
+	blob.position = Vector3(0.12, 0.035, 0.1)
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://game/assets/shaders/blob_shadow.gdshader")
 	blob.material_override = sm
 	visual.add_child(blob)
 
-	var beam := SpotLight3D.new()
-	beam.name = "Headlight"
-	beam.position = Vector3(0, 0.75, -1.9)
-	beam.rotation_degrees = Vector3(-7.0, 0, 0)
-	beam.spot_range = 46.0
-	beam.spot_angle = 30.0
-	beam.spot_attenuation = 0.8
-	beam.light_energy = 5.0
-	beam.light_color = Color(1.0, 0.95, 0.82)
-	beam.shadow_enabled = false
-	visual.add_child(beam)
+
+static func _cyl(radius: float, width: float, segs: int, mat: Material) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = radius
+	cm.bottom_radius = radius
+	cm.height = width
+	cm.radial_segments = segs
+	cm.rings = 1
+	m.mesh = cm
+	m.material_override = mat
+	m.rotation.z = PI * 0.5
+	return m
 
 
 static func _collision(car: CharacterBody3D, spec: CarSpec) -> void:
@@ -162,76 +169,102 @@ static func _collision(car: CharacterBody3D, spec: CarSpec) -> void:
 
 
 # ---------- lofting ----------
-static func _ring_body(st: Array) -> PackedVector3Array:
-	var z: float = st[0]
+## Half cross-section (x >= 0), bottom centre -> top centre, as [x, y] pairs.
+static func _half_body(st: Array) -> Array:
 	var hw: float = st[1]
 	var yb: float = st[2]
 	var yt: float = st[3]
-	var half: Array = [Vector2(hw * 0.86, yb), Vector2(hw, yb + 0.14), Vector2(hw, yt - 0.07), Vector2(hw * 0.94, yt)]
-	return _ring(z, yb, yt + 0.022, half)
+	var crown: float = st[4]
+	var mid := (yb + yt) * 0.5
+	return [Vector2(0, yb), Vector2(hw * 0.8, yb), Vector2(hw * 0.96, yb + 0.06), Vector2(hw, yb + 0.2),
+		Vector2(hw * 1.005, mid), Vector2(hw * 0.985, yt - 0.11), Vector2(hw * 0.93, yt - 0.03),
+		Vector2(hw * 0.74, yt + crown * 0.6), Vector2(hw * 0.4, yt + crown * 0.9), Vector2(0, yt + crown)]
 
 
-static func _ring_cabin(st: Array) -> PackedVector3Array:
-	var half: Array = [Vector2(st[1], st[2]), Vector2(st[3], st[4])]
-	return _ring(st[0], st[2], float(st[4]) + 0.012, half)
+static func _half_cabin(st: Array) -> Array:
+	var hb: float = st[1]
+	var yb: float = st[2]
+	var ht: float = st[3]
+	var yt: float = st[4]
+	return [Vector2(0, yb - 0.05), Vector2(hb, yb - 0.05), Vector2(hb, yb), Vector2(lerpf(hb, ht, 0.55) + 0.012, lerpf(yb, yt, 0.55)),
+		Vector2(ht, yt - 0.035), Vector2(ht * 0.86, yt - 0.004), Vector2(ht * 0.45, yt + 0.008), Vector2(0, yt + 0.012)]
 
 
-## Closed ring: bottom centre -> +X side going up -> top centre -> -X side going down.
-static func _ring(z: float, y_bottom: float, y_top: float, half: Array) -> PackedVector3Array:
-	var pts := PackedVector3Array()
-	pts.append(Vector3(0, y_bottom, z))
-	for p: Vector2 in half:
-		pts.append(Vector3(p.x, p.y, z))
-	pts.append(Vector3(0, y_top, z))
-	for i in range(half.size() - 1, -1, -1):
-		var p: Vector2 = half[i]
-		pts.append(Vector3(-p.x, p.y, z))
-	return pts
-
-
-static func _loft(rings: Array) -> ArrayMesh:
+## Smooth-shaded loft through cross-sections (shared vertices => averaged normals).
+static func _loft_smooth(stations: Array, body: bool) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_smooth_group(-1)  # faceted: intentional low-poly look
-	for s in rings.size() - 1:
-		var a: PackedVector3Array = rings[s]
-		var b: PackedVector3Array = rings[s + 1]
-		var n := a.size()
-		for i in n:
-			var j := (i + 1) % n
-			for v: Vector3 in [a[i], b[i], a[j], a[j], b[i], b[j]]:
-				st.add_vertex(v)
-	_cap(st, rings[0], false)
-	_cap(st, rings[rings.size() - 1], true)
+	var ring_n := 0
+	for s: Array in stations:
+		var half: Array = _half_body(s) if body else _half_cabin(s)
+		var ring: Array = []
+		for p: Vector2 in half:
+			ring.append(Vector3(p.x, p.y, s[0]))
+		for i in range(half.size() - 2, 0, -1):
+			var p: Vector2 = half[i]
+			ring.append(Vector3(-p.x, p.y, s[0]))
+		ring_n = ring.size()
+		for v: Vector3 in ring:
+			st.add_vertex(v)
+	for s in stations.size() - 1:
+		for i in ring_n:
+			var j := (i + 1) % ring_n
+			var a := s * ring_n + i
+			var b := (s + 1) * ring_n + i
+			var a2 := s * ring_n + j
+			var b2 := (s + 1) * ring_n + j
+			for idx: int in [a, b, a2, a2, b, b2]:
+				st.add_index(idx)
+	# end caps (fans around ring vertex 0 are fine for these small convex ends)
+	var last := (stations.size() - 1) * ring_n
+	for i in range(1, ring_n - 1):
+		for idx: int in [0, i, i + 1]:
+			st.add_index(idx)
+		for idx: int in [last, last + i + 1, last + i]:
+			st.add_index(idx)
 	st.generate_normals()
 	return st.commit()
 
 
-static func _cap(st: SurfaceTool, ring: PackedVector3Array, rear: bool) -> void:
-	var c := Vector3.ZERO
-	for p in ring:
-		c += p
-	c /= ring.size()
-	var n := ring.size()
-	for i in n:
-		var j := (i + 1) % n
-		var tri: Array = [c, ring[j], ring[i]] if rear else [c, ring[i], ring[j]]
-		for v: Vector3 in tri:
-			st.add_vertex(v)
+## Window panels sitting just proud of the cabin surface.
+static func _glass() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	var e := 0.014
+	# windscreen (front) and rear window: [bottom z, bottom y, bottom half-width, top z, top y, top half-width]
+	# Front / rear screens are built with a raised centre line so they follow the roof crown.
+	var k := 0.02
+	_screen(st, Vector3(0.56, 0.775 + e, -0.685), Vector3(0.52, 1.185 + e, -0.115), k)
+	_screen(st, Vector3(0.6, 0.9 + e, 1.44), Vector3(0.53, 1.19 + e, 0.8), k)
+	for sx: float in [-1.0, 1.0]:
+		var xb := (0.795 + e) * sx   # lower window edge (on the slanted cabin side)
+		var xt := (0.665 + e) * sx   # upper edge
+		var pts: Array = [Vector3(xb, 0.885, -0.42), Vector3(xb, 0.905, 1.22), Vector3(xt, 1.165, 0.76), Vector3(xt, 1.16, -0.02)]
+		if sx > 0.0:
+			_panel(st, pts[1], pts[0], pts[3], pts[2])
+		else:
+			_panel(st, pts[0], pts[1], pts[2], pts[3])
+	st.generate_normals()
+	return st.commit()
 
 
-static func _loft_body() -> ArrayMesh:
-	var rings: Array = []
-	for s: Array in BODY:
-		rings.append(_ring_body(s))
-	return _loft(rings)
+## Symmetric screen from a lower edge (right corner `lo`) to an upper edge (right corner `hi`),
+## split along the centre line which is lifted by `crown`.
+static func _screen(st: SurfaceTool, lo: Vector3, hi: Vector3, crown: float) -> void:
+	var lo_c := Vector3(0, lo.y + crown, lo.z)
+	var hi_c := Vector3(0, hi.y + crown, hi.z)
+	var lo_l := Vector3(-lo.x, lo.y, lo.z)
+	var hi_l := Vector3(-hi.x, hi.y, hi.z)
+	_panel(st, lo_l, lo_c, hi_c, hi_l)
+	_panel(st, lo_c, lo, hi, hi_c)
 
 
-static func _loft_cabin() -> ArrayMesh:
-	var rings: Array = []
-	for s: Array in CABIN:
-		rings.append(_ring_cabin(s))
-	return _loft(rings)
+## Quad a,b,c,d wound so that it faces the viewer when a->b->c->d appears counter-clockwise... callers
+## pass corners so the visible side is outward; the glass material is double-sided as a safety net.
+static func _panel(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
+	for v: Vector3 in [a, c, b, a, d, c]:
+		st.add_vertex(v)
 
 
 # ---------- helpers ----------
