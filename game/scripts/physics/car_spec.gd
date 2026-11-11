@@ -55,6 +55,7 @@ extends Resource
 @export_group("Collision")
 @export var wall_friction: float = 0.35            ## speed loss factor per (impact speed / speed)
 @export var wall_yaw_damping: float = 0.5          ## yaw-rate multiplier on wall hit
+@export var wall_align_rate: float = 2.4           ## rad/s the nose is deflected along a wall it is pressed into
 
 
 func accel_multiplier(speed_ratio: float) -> float:

@@ -73,6 +73,18 @@ func _run() -> void:
 	if car.telemetry.wall_hits == hits0: fails.append("rail never hit")
 	if worst > TrackBuilder.RAIL_OFFSET: fails.append("car centre passed the rail")
 
+	# 4. wedged nose-first into the outside rail of hairpin 1: throttle + steering must get the car going
+	var wedge := path.transform_at(690.0, -2.6, 0.05)
+	wedge.basis = wedge.basis.rotated(Vector3.UP, deg_to_rad(40.0))  # 40° toward the outer (left) rail
+	car.reset_to_spawn(wedge)
+	var i_start := path.nearest_index(car.global_position)
+	for k in 60 * 5:
+		car.set_input(VehicleInputFrame.make(0.6, 1.0, 0.0))  # right-hander: steer right, full throttle
+		await physics_frame
+	var gained := (path.nearest_index(car.global_position, i_start) - i_start) * TrackPath.DS
+	notes.append("wedge test: after 5 s progress %.0f m, speed %.0f km/h" % [gained, car.telemetry.speed_kmh])
+	if gained < 20.0 or car.telemetry.speed_kmh < 25.0: fails.append("stays pinned on the rail (progress %.0f m, %.0f km/h)" % [gained, car.telemetry.speed_kmh])
+
 	var ok := fails.is_empty()
 	print("%s  trk01_end_to_end" % ("PASS" if ok else "FAIL"))
 	for x: String in fails: print("      ✗ ", x)

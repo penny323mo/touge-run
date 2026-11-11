@@ -97,7 +97,7 @@ func _physics_process(dt: float) -> void:
 	if on_floor and not is_on_floor():
 		# Glue to the road over crests / slope changes (snap within floor_snap_length, any velocity).
 		apply_floor_snap()
-	_vel = _handle_walls(v)
+	_vel = _handle_walls(v, dt)
 	_was_on_floor = on_floor
 
 	if global_position.y < FALL_RESET_Y:
@@ -106,7 +106,7 @@ func _physics_process(dt: float) -> void:
 	_update_visuals(dt)
 
 
-func _handle_walls(v: Vector3) -> Vector3:
+func _handle_walls(v: Vector3, dt: float) -> Vector3:
 	var touching := false
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i)
@@ -115,8 +115,19 @@ func _handle_walls(v: Vector3) -> Vector3:
 			continue  # floor/ceiling
 		n.y = 0.0
 		n = n.normalized()
+		# Deflect the nose along the wall. Yaw is proportional to speed, so without this a car
+		# pressed nose-first into a rail at ~0 km/h could never steer away (only reverse out).
+		var nose := -global_transform.basis.z
+		nose.y = 0.0
+		nose = nose.normalized()
+		var nose_into := nose.dot(n)
+		if nose_into < -0.05:
+			var tangent := nose - n * nose_into
+			if tangent.length() > 0.15:  # not (nearly) head-on
+				state.heading = rotate_toward(state.heading, atan2(-tangent.x, -tangent.z), spec.wall_align_rate * dt)
 		var into := v.dot(n)
 		if into >= 0.0:
+			touching = true
 			continue
 		var impact := -into
 		v -= n * into  # remove the into-wall component (no bounce)
