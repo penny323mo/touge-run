@@ -15,6 +15,7 @@ const ZH := {
 	"DIRECTION:  FORWARD": "方向：順行",
 	"DIRECTION:  REVERSE": "方向：逆行",
 	"BEST": "最佳",
+	"F": "順", "R": "逆",
 	"%d corners": "%d 個彎",
 	"Enter / START to drive   -   arrows change course / car": "Enter／開始 出發　　方向鍵 揀賽道／車輛",
 	"SPEED": "極速", "ACCEL": "加速", "GRIP": "抓地", "DRIFT": "甩尾",

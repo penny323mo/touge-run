@@ -20,6 +20,7 @@ var _turntable: Node3D
 var _vp: SubViewport
 var _start: Button
 var _dir_button: Button
+var _badges: Control
 
 
 func _ready() -> void:
@@ -42,6 +43,12 @@ func _ready() -> void:
 			_car_i = i
 	_build_showroom()
 	_build_ui()
+	# Medal dots sit on top of the course buttons (the buttons' own backgrounds would hide _draw output).
+	_badges = Control.new()
+	_badges.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badges.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_badges.draw.connect(_draw_badges)
+	add_child(_badges)
 	# Same backing loop as in the race (browsers start audio on the first tap / key press).
 	if SaveService.option("music", true) and DisplayServer.get_name() != "headless" and ResourceLoader.exists("res://game/assets/audio/music.res"):
 		var music := AudioStreamPlayer.new()
@@ -203,6 +210,8 @@ func _layout() -> void:
 	if show != null:
 		_place(show, Rect2(col_w + 40, 70, vp.x - 2.0 * col_w - 80, vp.y - 190))
 	queue_redraw()
+	if _badges != null:
+		_badges.queue_redraw()
 
 
 static func _place(c: Control, r: Rect2) -> void:
@@ -247,6 +256,8 @@ func _select_car(i: int) -> void:
 	_turntable.add_child(holder)
 	CarVisualBuilder.build_visual(holder, CarCatalog.make_spec(_cars[i]), CarCatalog.look(_cars[i]))
 	queue_redraw()
+	if _badges != null:
+		_badges.queue_redraw()
 
 
 func _on_start() -> void:
@@ -322,3 +333,21 @@ func _draw() -> void:
 
 func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
 	draw_string(_font, baseline, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+
+
+## Records at a glance: two dots per course (forward, reverse) for the selected car, filled in the
+## medal colour that car has earned there, hollow when it has none yet.
+func _draw_badges() -> void:
+	var col_w := clampf(size.x * 0.25, 280.0, 360.0)
+	for k in 2:
+		_badges.draw_string(_font, Vector2(28 + col_w - 53 + k * 24, 106), Loc.t("F" if k == 0 else "R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.45))
+	for i in _tracks.size():
+		var cy := 118.0 + i * 84 + 37.0
+		for k in 2:
+			var key := TrackCatalog.run_key(_tracks[i], k == 1)
+			var rank := Medals.rank_for(SaveService.best_ms(key, _cars[_car_i]["id"]), Medals.pace_ms(key))
+			var c := Vector2(28 + col_w - 46 + k * 24, cy)
+			if rank > 0:
+				_badges.draw_circle(c, 8.0, Medals.COLORS[rank])
+			else:
+				_badges.draw_arc(c, 7.0, 0.0, TAU, 20, Color(1, 1, 1, 0.22), 1.5, true)
