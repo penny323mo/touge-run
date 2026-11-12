@@ -31,6 +31,7 @@ var director: RaceDirector          ## null on the proving ground (no track)
 var _spawn: Transform3D
 var _beep: AudioStreamPlayer
 var _go: AudioStreamPlayer
+var _music: AudioStreamPlayer
 var _split_text: String = ""
 var _split_timer: float = 0.0
 var _progress: float = 0.0
@@ -143,6 +144,12 @@ func _ready() -> void:
 	ui.add_child(touch_controls)
 	hud.resume_button.pressed.connect(func() -> void: set_paused(false))
 	hud.menu_button.pressed.connect(go_to_menu)
+	_music = _sfx("music")
+	_music.volume_db = -19.0
+	hud.set_music_label(SaveService.option("music", true))
+	hud.music_button.pressed.connect(_toggle_music)
+	if SaveService.option("music", true):
+		_play(_music)
 	hud.restart_button.pressed.connect(restart_run)
 	hud.retry_button.pressed.connect(restart_run)
 	hud.results_menu_button.pressed.connect(go_to_menu)
@@ -292,6 +299,16 @@ func _auto_quality(stats: Dictionary) -> void:
 		print("[TougeRun] quality: render scale 0.75 (median fps %.0f)" % fps)
 	else:
 		_quality_locked = true
+
+
+func _toggle_music() -> void:
+	var on := not SaveService.option("music", true)
+	SaveService.set_option("music", on)
+	hud.set_music_label(on)
+	if on:
+		_play(_music)
+	else:
+		_music.stop()
 
 
 func _sfx(name: String) -> AudioStreamPlayer:

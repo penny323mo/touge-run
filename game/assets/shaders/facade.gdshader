@@ -54,14 +54,40 @@ void fragment() {
 	float sign_on = step(0.45, fract(sh * 5.7));
 	vec3 sign_col = 0.5 + 0.5 * cos(6.2831 * (fract(sh * 3.3) + vec3(0.0, 0.33, 0.67)));
 
-	float glass = max(win, pane) * (1.0 - roof);
+	// shop front detail: entrance door, awning strip under the sign, kick plate, mullion
+	float door_shop = step(0.55, fract(sh * 9.1));
+	float door = step(0.38, sf.x) * step(sf.x, 0.62) * step(0.0, sf.y) * step(sf.y, 0.62) * street * door_shop;
+	float door_frame = door * (1.0 - step(0.405, sf.x) * step(sf.x, 0.595) * step(sf.y, 0.585) * (1.0 - step(0.492, sf.x) * step(sf.x, 0.508)));
+	float mullion = pane * (1.0 - door) * step(abs(fract(sf.x * 2.0 + 0.5) - 0.5), 0.02);
+	float awning = step(0.72, sf.y) * step(sf.y, 0.78) * step(0.04, sf.x) * step(sf.x, 0.96) * street;
+	// signage: a row of blocky 3x5 "characters" so the band reads as lettering, not a colour swatch
+	vec2 sg = vec2((sf.x - 0.08) / 0.84, (sf.y - 0.78) / 0.19);
+	float nchar = 4.0 + floor(fract(sh * 17.3) * 5.0);
+	float cx = sg.x * (nchar + 1.0) - 0.5;
+	float ci = floor(cx);
+	vec2 gp = vec2((fract(cx) - 0.14) / 0.72, (sg.y - 0.24) / 0.52);
+	float in_glyph = step(0.0, gp.x) * step(gp.x, 1.0) * step(0.0, gp.y) * step(gp.y, 1.0) * step(0.0, ci) * step(ci, nchar - 1.0);
+	vec2 px = floor(vec2(gp.x * 3.0, gp.y * 5.0));
+	float mx = min(px.x, 2.0 - px.x);                                   // mirrored columns: looks like letterforms
+	float bit = step(0.42, hash(vec2(ci * 5.0 + mx, px.y) + sh * 53.0));
+	bit = max(bit, step(px.x, 0.5) * step(0.3, hash(vec2(ci, sh * 7.0))));   // most glyphs get a full stem
+	float glyph = in_glyph * bit * step(0.12, hash(vec2(ci, sh * 29.0))) * sign_band;
+	float sign_dark = step(0.5, fract(sh * 21.7));                       // dark board with neon letters, or lit box with dark letters
+	float sign_edge = sign_band * (1.0 - step(0.03, sg.x) * step(sg.x, 0.97) * step(0.1, sg.y) * step(sg.y, 0.9));
+
+	float glass = max(win, pane * (1.0 - door_frame)) * (1.0 - roof);
 	vec3 alb = wall;
 	alb = mix(alb, wall * 0.55, clamp(frame, 0.0, 1.0));
 	alb = mix(alb, wall * 0.7, sill);
 	alb = mix(alb, wall * 0.8, street * (1.0 - pane));
 	alb = mix(alb, vec3(0.04, 0.055, 0.075), glass);
+	alb = mix(alb, vec3(0.06, 0.06, 0.065), max(door_frame, mullion));
+	alb = mix(alb, sign_col * 0.22 + 0.03, awning);
+	alb = mix(alb, mix(sign_col * 0.5, vec3(0.03), sign_dark), sign_band);
+	alb = mix(alb, vec3(0.75), sign_edge * (1.0 - sign_dark));
 	alb = mix(alb, vec3(0.1, 0.1, 0.105), roof);
 	ALBEDO = alb;
+	glass *= 1.0 - max(mullion, awning);
 	ROUGHNESS = mix(0.88, 0.07, glass);
 	METALLIC = glass * 0.82;
 	SPECULAR = 0.5;
@@ -69,8 +95,14 @@ void fragment() {
 	// interiors: brighter near the ceiling, a darker "furniture" band low down, so lit rooms are not flat cards
 	float room = mix(0.45, 1.0, smoothstep(lo.y, hi.y, f.y)) * (0.75 + 0.25 * step(0.5, fract(h * 13.0 + f.x)));
 	vec3 em = win * lit * warm * room * (0.22 + 0.4 * fract(h * 3.1));
-	float shop_grad = mix(0.55, 1.0, smoothstep(0.1, 0.72, sf.y)) * (0.8 + 0.2 * step(0.5, fract(sf.x * 3.0 + sh)));
-	em += pane * shop_lit * vec3(1.0, 0.82, 0.58) * 0.5 * shop_grad;
-	em += sign_band * sign_on * sign_col * 0.85;
+	// shop interior: ceiling light strip, shelf rows with stock, darker floor
+	float shelf = 0.62 + 0.38 * step(0.35, fract(sf.y * 7.0));
+	float stock = 0.8 + 0.2 * hash(floor(vec2(sf.x * 14.0, sf.y * 7.0)) + sh * 11.0);
+	float ceiling = smoothstep(0.6, 0.7, sf.y) * 0.6;
+	float shop_grad = mix(0.4, 1.0, smoothstep(0.1, 0.6, sf.y)) * shelf * stock + ceiling;
+	vec3 shop_tone = mix(vec3(1.0, 0.82, 0.58), vec3(0.8, 0.9, 1.0), step(0.7, fract(sh * 4.3)));
+	em += pane * (1.0 - max(door_frame, mullion)) * shop_lit * shop_tone * 0.5 * shop_grad;
+	vec3 neon = sign_col * sign_col * 1.6 + 0.08;
+	em += sign_band * sign_on * mix(sign_col * 0.55 * (1.0 - glyph), neon * glyph * 1.5, sign_dark);
 	EMISSION = em * (1.0 - roof);
 }

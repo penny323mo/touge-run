@@ -1,0 +1,10 @@
+ M game/assets/shaders/facade.gdshader
+ M game/scripts/core/main.gd
+ M game/scripts/core/save_service.gd
+ M game/scripts/core/track_builder.gd
+ M game/scripts/ui/hud.gd
+ M tools/bake_audio.gd
+?? evidence/tests/B14-20261112T013255Z/
+?? game/assets/audio/music.res
+?? tests/unit/test_save_options.gd
+?? tests/unit/test_save_options.gd.uid

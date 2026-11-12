@@ -13,6 +13,7 @@ var rotate_panel: ColorRect
 var resume_button: Button
 var menu_button: Button
 var restart_button: Button
+var music_button: Button
 var best_ms: int = 0
 var new_record: bool = false
 var title_text: String = ""
@@ -78,6 +79,11 @@ func _ready() -> void:
 	menu_button.add_theme_font_size_override("font_size", 30)
 	pause_panel.add_child(menu_button)
 	_place(menu_button, Control.PRESET_CENTER, Rect2(10, 96, 320, 80))
+	music_button = Button.new()
+	music_button.add_theme_font_size_override("font_size", 24)
+	pause_panel.add_child(music_button)
+	_place(music_button, Control.PRESET_CENTER, Rect2(-160, 190, 320, 64))
+	set_music_label(true)
 	var credits := Label.new()
 	credits.text = CREDITS
 	credits.add_theme_font_size_override("font_size", 15)
@@ -345,3 +351,7 @@ static func _place(c: Control, preset: int, r: Rect2) -> void:
 	c.offset_top = r.position.y
 	c.offset_right = r.position.x + r.size.x
 	c.offset_bottom = r.position.y + r.size.y
+
+
+func set_music_label(on: bool) -> void:
+	music_button.text = "MUSIC: ON" if on else "MUSIC: OFF"

@@ -59,6 +59,22 @@ static func submit_drift(track_id: String, car_id: String, points: int) -> bool:
 	return true
 
 
+## Player options (e.g. "music"). Unknown keys return the given default.
+static func option(key: String, default: bool) -> bool:
+	_load()
+	return bool((_data.get("options", {}) as Dictionary).get(key, default))
+
+
+static func set_option(key: String, value: bool) -> void:
+	_load()
+	if not _data.has("options"):
+		_data["options"] = {}
+	(_data["options"] as Dictionary)[key] = value
+	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(_data))
+
+
 static func format_ms(ms: int) -> String:
 	if ms <= 0:
 		return "--'--\"---"

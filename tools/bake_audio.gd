@@ -15,6 +15,7 @@ func _initialize() -> void:
 	_save("impact", _impact(0.35), false)
 	_save("beep", _tone(0.16, 660.0), false)
 	_save("go", _tone(0.5, 1320.0), false)
+	_save("music", _music(), true)
 	quit()
 
 
@@ -145,3 +146,61 @@ func _tone(secs: float, freq: float) -> PackedFloat32Array:
 		var env := minf(t / 0.008, 1.0) * minf((secs - t) / 0.05, 1.0)
 		out[i] = (sin(TAU * freq * t) + 0.3 * sin(TAU * freq * 2.0 * t)) * env
 	return out
+
+
+## Original backing loop written for this game (no samples, no existing tune): 150 BPM, 8 bars,
+## one chord per bar (Am F G Em Am F G E), four-on-the-floor kick, off-beat hats, octave bass, 16th arp.
+func _music() -> PackedFloat32Array:
+	var beat := 8820                       # samples per beat at 150 BPM (0.4 s)
+	var n := beat * 32
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var noise := _noise(n)
+	# chord roots (MIDI) and triads as semitone offsets
+	var roots := [45, 41, 43, 40, 45, 41, 43, 40]
+	var triads := [[0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 3, 7], [0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 4, 7]]
+	var arp_pat := [0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 3, 4, 3, 2, 1]    # index into triad spread over two octaves
+	for i in n:
+		var t := float(i) / RATE
+		var bar := (i / (beat * 4)) % 8
+		var in_beat := float(i % beat) / RATE                # seconds since this beat
+		var beat_i := (i / beat) % 4
+		var half := float(i % (beat / 2)) / RATE             # since this 8th
+		var eighth := (i / (beat / 2)) % 8
+		var six := float(i % (beat / 4)) / RATE              # since this 16th
+		var six_i := (i / (beat / 4)) % 16
+		var root: int = roots[bar]
+		var tri: Array = triads[bar]
+		var v := 0.0
+		# kick
+		var kf := 46.0 + 90.0 * exp(-in_beat * 28.0)
+		v += sin(TAU * (46.0 * in_beat + 90.0 / 28.0 * (1.0 - exp(-in_beat * 28.0)))) * exp(-in_beat * 9.0) * 0.95 + kf * 0.0
+		# snare on 2 and 4
+		if beat_i == 1 or beat_i == 3:
+			v += (noise[i] * 0.5 + sin(TAU * 190.0 * in_beat) * 0.3) * exp(-in_beat * 17.0) * 0.5
+		# hat on the off-beat 8ths (differenced noise = bright)
+		if eighth % 2 == 1 and i > 0:
+			v += (noise[i] - noise[i - 1]) * exp(-half * 55.0) * 0.16
+		# bass: 8ths, root then octave; ducks under the kick
+		var bf := _hz(root - 12 + (12 if eighth % 2 == 1 else 0))
+		var bass := 0.0
+		for h in range(1, 6):
+			bass += sin(TAU * bf * h * t) / h
+		v += bass * minf(half / 0.004, 1.0) * exp(-half * 5.0) * 0.3 * (1.0 - 0.6 * exp(-in_beat * 10.0))
+		# pad: soft triad
+		var pad := 0.0
+		for k: int in tri:
+			pad += sin(TAU * _hz(root + 12 + k) * t)
+		v += pad * 0.045
+		# arp: 16ths over the chord, squarish
+		var step: int = arp_pat[six_i]
+		var note := root + 24 + int(tri[step % 3]) + 12 * (step / 3)
+		var af := _hz(note)
+		var arp := sin(TAU * af * t) + sin(TAU * af * 3.0 * t) / 3.0 + sin(TAU * af * 5.0 * t) / 5.0
+		v += arp * minf(six / 0.003, 1.0) * exp(-six * 11.0) * 0.13
+		out[i] = tanh(v * 1.1)
+	return out
+
+
+func _hz(midi: int) -> float:
+	return 440.0 * pow(2.0, (midi - 69) / 12.0)

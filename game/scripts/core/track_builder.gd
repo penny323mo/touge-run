@@ -237,7 +237,7 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 		var base := path.positions[i] + r * 5.0 * side
 		var basis := Basis(Vector3.UP, path.headings[i])
 		poles.append(Transform3D(basis, base + Vector3.UP * 3.2))
-		heads.append(Transform3D(basis, base - r * side * 1.6 + Vector3.UP * 6.4))
+		heads.append(Transform3D(basis, base - r * side * 0.85 + Vector3.UP * 6.4))
 		pools.append(Transform3D(basis.rotated(basis.x, -PI * 0.5), path.positions[i] + r * side * 1.0 + Vector3.UP * 0.06))
 		k += 1
 		i += int(theme["lamp_step"])
@@ -247,7 +247,7 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	pole_mat.albedo_color = Color(0.2, 0.21, 0.23)
 	track.add_child(_multimesh("LampPoles", pole, poles, pole_mat))
 	var head := BoxMesh.new()
-	head.size = Vector3(3.4, 0.14, 0.34)
+	head.size = Vector3(1.9, 0.12, 0.3)
 	var head_mat := StandardMaterial3D.new()
 	head_mat.albedo_color = Color(0.3, 0.31, 0.33)
 	if lit:
@@ -261,6 +261,34 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 		var pm := _multimesh("LampPools", quad, pools, glow)
 		pm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(pm)
+		# Halo around each lit head (camera-facing, additive): reads as a light source at dusk.
+		var halo_mat := StandardMaterial3D.new()
+		halo_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		halo_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		halo_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		halo_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		halo_mat.billboard_keep_scale = true
+		halo_mat.disable_fog = true
+		halo_mat.albedo_color = Color(1.0, 0.72, 0.4, 1.0)
+		var hg := Gradient.new()
+		hg.offsets = PackedFloat32Array([0.0, 0.18, 1.0])
+		hg.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.4), Color(1, 1, 1, 0)])
+		var ht := GradientTexture2D.new()
+		ht.gradient = hg
+		ht.width = 64
+		ht.height = 64
+		ht.fill = GradientTexture2D.FILL_RADIAL
+		ht.fill_from = Vector2(0.5, 0.5)
+		ht.fill_to = Vector2(1.0, 0.5)
+		halo_mat.albedo_texture = ht
+		var hq := QuadMesh.new()
+		hq.size = Vector2(5.5, 5.5)
+		var halos: Array[Transform3D] = []
+		for h: Transform3D in heads:
+			halos.append(Transform3D(Basis.IDENTITY, h.origin + Vector3.DOWN * 0.12))
+		var hm := _multimesh("LampHalos", hq, halos, halo_mat)
+		hm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		track.add_child(hm)
 	track.add_child(_multimesh("LampHeads", head, heads, head_mat))
 
 
