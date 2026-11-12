@@ -57,6 +57,8 @@ func _ready() -> void:
 	print("[TougeRun] boot ", JSON.stringify(build))
 	web = WebBridge.new()
 	add_child(web)
+	if web.query_param("lang") == "en":
+		Loc.lang = "en"
 	# Selection: menu (GameConfig), overridable by URL (?track=TRK-03&car=drift) for dev / deep links.
 	var q_track := web.query_param("track")
 	var q_car := web.query_param("car")
@@ -156,7 +158,7 @@ func _ready() -> void:
 	hud.restart_button.pressed.connect(restart_run)
 	hud.retry_button.pressed.connect(restart_run)
 	hud.results_menu_button.pressed.connect(go_to_menu)
-	hud.title_text = "%s%s  /  %s" % [track_def.get("name", ""), " (REVERSE)" if reverse else "", car_def.get("name", "")]
+	hud.title_text = "%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
 	if not track_def.is_empty():
 		best_ms = SaveService.best_ms(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 	hud.set_track(track_path)
@@ -424,7 +426,7 @@ func _on_countdown_tick(number: int) -> void:
 
 
 func _on_checkpoint(index: int, time_ms: int) -> void:
-	_split_text = "SECTOR %d   %s" % [index + 1, SaveService.format_ms(time_ms)]
+	_split_text = Loc.t("SECTOR %d   %s") % [index + 1, SaveService.format_ms(time_ms)]
 	_split_timer = 2.5
 	_play(_beep)
 

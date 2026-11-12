@@ -17,7 +17,8 @@
 | **車模 "Car Concept"**（`game/assets/models/car_concept.glb`） | github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept（SHA256 `c272098089d78c5cd9fd9f24ff50ee8acf8d932c55f2d55fc10adb6c8998966b`） | **CC BY 4.0** — Eric Chadwick，© 2024 Darmstadt Graphics Group GmbH。**必須署名** | 係 | 虛構概念車（源自 Unity Fan 嘅 CC0 模型）。授權**唔包括** Khronos / 3D Commerce 商標：車牌同輪胎側壁貼圖已喺 runtime 移除、方向盤徽章連內飾一齊隱藏。署名喺暫停畫面同 `CREDITS.txt`。2026-11-11 起發佈嘅 `.glb` 由 `tools/strip_car.gd` 生成，商標貼圖（原檔以發光貼圖印喺卡鉗、倒後鏡、門把、輪圈等）已由檔案剔走；剩低嘅內嵌貼圖只有煞車碟、機械件法線 / ORM、胎紋法線 |
 | **車模 SPORT COUPE / STREET SEDAN / V8 MUSCLE**（`game/assets/models/cars/{coupe,sedan,muscle}.scn`） | Quaternius，經 poly.pizza 下載：/m/1mkmFkAz5v（"Sports Car"，SHA256 `bbb1c718…`）、/m/OyqKvX9xNh（"Sports Car"，`2878182e…`）、/m/Gzj704DXdr（"Sports Car"，`e802a66e…`） | **CC0 1.0**（poly.pizza 模型頁標示 Public Domain / CC0；Agent 2026-11-11 讀頁面核對，冇另外向作者求證） | 係（由 `tools/prep_cars.gd` 轉換：轉向、縮放、收窄 7%、拆開車輪、平滑法線、重做材質） | 低面數（3–6 千三角）、通用造型、冇品牌標誌。原檔放 repo 外 `../_toolchain/assets_src/cars/` |
 | 視覺參考 | Penny 提供嘅遊戲截圖 | 只作風格參考 | 否 | 冇複製其素材、HUD 圖像、賽道或車款 |
-| 音效（engine / skid / wind / impact） | `tools/bake_audio.gd` 程式合成（諧波 + 濾波噪聲） | 自製 | 係 | 冇用任何錄音或第三方音訊；冇音樂 |
+| 音效（engine / skid / wind / impact / beep / go）同背景音樂（music） | `tools/bake_audio.gd` 程式合成（諧波 + 濾波噪聲；音樂係為本遊戲寫嘅 150 BPM 循環） | 自製 | 係 | 冇用任何錄音、取樣或第三方音訊 |
+| **UI 字型 Noto Sans TC**（`game/assets/fonts/ui_tc.ttf`） | github.com/google/fonts/tree/main/ofl/notosanstc（可變字型，2026-11-12 下載） | **SIL Open Font License 1.1**（© 2014-2021 Adobe，Reserved Font Name 'Source'） | 係（由 `tools/subset_font.sh` 定為 wght 600 並裁剪到 ASCII + 介面用到嘅漢字，約 106 KB） | 授權全文 `licenses/OFL-NotoSansTC.txt`。OFL 容許修改同隨軟件發佈；裁剪版冇用 Reserved Font Name 做字型檔名 |
 
 冇使用任何《頭文字D》素材。
 

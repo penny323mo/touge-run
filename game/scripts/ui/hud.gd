@@ -5,7 +5,7 @@ extends Control
 ## the top so they never sit under the thumbs — Master Plan §10.3).
 ## ASCII-only text for now: no CJK font is bundled yet (R-011, M3).
 
-const CREDITS := "Car model: \"Car Concept\" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0 (modified).\nOther cars: Quaternius (CC0).  Textures, sky and tree sources: Poly Haven (CC0).  Engine: Godot (MIT)."
+const CREDITS := "Car model: \"Car Concept\" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0 (modified).\nOther cars: Quaternius (CC0).  Textures, sky and tree sources: Poly Haven (CC0).  Engine: Godot (MIT).  Font: Noto Sans TC (OFL)."
 
 var touch_layout: bool = false: set = _set_touch_layout
 var pause_panel: ColorRect
@@ -63,19 +63,19 @@ func _ready() -> void:
 	add_child(debug_label)
 	_place(debug_label, Control.PRESET_CENTER_BOTTOM, Rect2(-330, -24, 660, 20))
 
-	pause_panel = _overlay("PAUSED")
+	pause_panel = _overlay(Loc.t("PAUSED"))
 	resume_button = Button.new()
-	resume_button.text = "RESUME"
+	resume_button.text = Loc.t("RESUME")
 	resume_button.add_theme_font_size_override("font_size", 40)
 	pause_panel.add_child(resume_button)
 	_place(resume_button, Control.PRESET_CENTER, Rect2(-160, -20, 320, 96))
 	restart_button = Button.new()
-	restart_button.text = "RESTART"
+	restart_button.text = Loc.t("RESTART")
 	restart_button.add_theme_font_size_override("font_size", 30)
 	pause_panel.add_child(restart_button)
 	_place(restart_button, Control.PRESET_CENTER, Rect2(-330, 96, 320, 80))
 	menu_button = Button.new()
-	menu_button.text = "MENU"
+	menu_button.text = Loc.t("MENU")
 	menu_button.add_theme_font_size_override("font_size", 30)
 	pause_panel.add_child(menu_button)
 	_place(menu_button, Control.PRESET_CENTER, Rect2(10, 96, 320, 80))
@@ -98,16 +98,16 @@ func _ready() -> void:
 	results_panel.visible = false
 	add_child(results_panel)
 	retry_button = Button.new()
-	retry_button.text = "RETRY"
+	retry_button.text = Loc.t("RETRY")
 	retry_button.add_theme_font_size_override("font_size", 32)
 	results_panel.add_child(retry_button)
 	_place(retry_button, Control.PRESET_CENTER, Rect2(-300, 120, 290, 84))
 	results_menu_button = Button.new()
-	results_menu_button.text = "MENU"
+	results_menu_button.text = Loc.t("MENU")
 	results_menu_button.add_theme_font_size_override("font_size", 32)
 	results_panel.add_child(results_menu_button)
 	_place(results_menu_button, Control.PRESET_CENTER, Rect2(10, 120, 290, 84))
-	rotate_panel = _overlay("Rotate your phone to landscape")
+	rotate_panel = _overlay(Loc.t("Rotate your phone to landscape"))
 	get_viewport().size_changed.connect(queue_redraw)
 
 
@@ -173,7 +173,7 @@ func _draw() -> void:
 		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 76.0))
 		if not is_nan(ghost_gap_s) and countdown == 0:
 			var ahead := ghost_gap_s >= 0.0
-			_centred("%s  %s%.2f" % [ghost_label, "-" if ahead else "+", absf(ghost_gap_s)], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0),
+			_centred("%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0),
 				28 if not touch_layout else 22, Color(0.4, 1.0, 0.5) if ahead else Color(1.0, 0.5, 0.42))
 	if countdown > 0:
 		_centred(str(countdown), Vector2(vp.x * 0.5, vp.y * 0.46), 190, Color.WHITE)
@@ -189,21 +189,21 @@ func _draw() -> void:
 func _draw_drift(c: Vector2) -> void:
 	if drift == null:
 		if _drift:
-			_centred("DRIFT", c, 40, Color(1.0, 0.8, 0.15))
+			_centred(Loc.t("DRIFT"), c, 40, Color(1.0, 0.8, 0.15))
 		return
 	if drift.active():
 		var m := drift.multiplier()
 		var col := Color(1.0, 0.8, 0.15).lerp(Color(1.0, 0.35, 0.1), (m - 1.0) / (DriftScore.MAX_MULT - 1.0))
-		_centred("DRIFT  %d" % int(drift.chain), c, 40, col)
+		_centred(Loc.t("DRIFT  %d") % int(drift.chain), c, 40, col)
 		if m > 1.0:
 			_centred("x%.1f" % m, c + Vector2(0, 34), 26, col)
 	elif drift.banked_age < 1.6:
 		var a := clampf(1.6 - drift.banked_age, 0.0, 1.0)
 		_centred("+%d" % drift.last_banked, c - Vector2(0, drift.banked_age * 14.0), 40, Color(0.4, 1.0, 0.5, a))
 	elif drift.lost_age < 1.0:
-		_centred("CHAIN LOST", c, 30, Color(1.0, 0.4, 0.35, 1.0 - drift.lost_age))
+		_centred(Loc.t("CHAIN LOST"), c, 30, Color(1.0, 0.4, 0.35, 1.0 - drift.lost_age))
 	elif _drift:
-		_centred("DRIFT", c, 40, Color(1.0, 0.8, 0.15))
+		_centred(Loc.t("DRIFT"), c, 40, Color(1.0, 0.8, 0.15))
 
 
 func _centred(s: String, centre_baseline: Vector2, fs: int, col: Color) -> void:
@@ -217,24 +217,24 @@ func _draw_results(vp: Vector2) -> void:
 	var card := Rect2(c + Vector2(-340, -250), Vector2(680, 480))
 	draw_rect(card, Color(0.04, 0.045, 0.055, 0.94))
 	draw_rect(Rect2(card.position, Vector2(card.size.x, 6)), Color(0.86, 0.12, 0.1))
-	_centred("FINISH", Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
+	_centred(Loc.t("FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
 	_centred(title_text, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
 	var final_ms: int = results.get("final_ms", 0)
 	_centred(SaveService.format_ms(final_ms), Vector2(c.x, card.position.y + 190), 84, Color(1.0, 0.92, 0.3))
 	var y := card.position.y + 236
 	var pen: int = results.get("penalty_ms", 0)
 	if pen > 0:
-		_centred("includes +%.1f s reset penalty" % (pen / 1000.0), Vector2(c.x, y), 20, Color(1.0, 0.45, 0.4))
+		_centred(Loc.t("includes +%.1f s reset penalty") % (pen / 1000.0), Vector2(c.x, y), 20, Color(1.0, 0.45, 0.4))
 		y += 30
 	if results.get("new_record", false):
-		_centred("NEW RECORD", Vector2(c.x, y + 8), 34, Color(0.4, 1.0, 0.5))
+		_centred(Loc.t("NEW RECORD"), Vector2(c.x, y + 8), 34, Color(0.4, 1.0, 0.5))
 		var prev: int = results.get("prev_best_ms", 0)
 		if prev > 0:
-			_centred("%.3f s faster than before" % ((prev - final_ms) / 1000.0), Vector2(c.x, y + 38), 18, Color(1, 1, 1, 0.7))
+			_centred(Loc.t("%.3f s faster than before") % ((prev - final_ms) / 1000.0), Vector2(c.x, y + 38), 18, Color(1, 1, 1, 0.7))
 	elif not results.get("valid", true):
-		_centred("practice start - not recorded", Vector2(c.x, y + 8), 22, Color(1, 1, 1, 0.7))
+		_centred(Loc.t("practice start - not recorded"), Vector2(c.x, y + 8), 22, Color(1, 1, 1, 0.7))
 	else:
-		_centred("BEST  " + SaveService.format_ms(results.get("best_ms", 0)), Vector2(c.x, y + 8), 28, Color(1, 1, 1, 0.9))
+		_centred(Loc.t("BEST  ") + SaveService.format_ms(results.get("best_ms", 0)), Vector2(c.x, y + 8), 28, Color(1, 1, 1, 0.9))
 		var best: int = results.get("best_ms", 0)
 		if best > 0:
 			_centred("+%.3f s" % ((final_ms - best) / 1000.0), Vector2(c.x, y + 38), 18, Color(1.0, 0.6, 0.5))
@@ -245,9 +245,12 @@ func _draw_results(vp: Vector2) -> void:
 		var my := card.position.y + 126
 		if medal > 0:
 			draw_circle(Vector2(c.x - 78, my - 8), 11.0, Medals.COLORS[medal])
-			_centred(Medals.NAMES[medal] + " MEDAL", Vector2(c.x + 14, my), 22, Medals.COLORS[medal])
+			_centred(Loc.t("%s MEDAL") % Loc.t(Medals.NAMES[medal]), Vector2(c.x + 14, my), 22, Medals.COLORS[medal])
+		var gap := (int(results.get("final_ms", 0)) - pace) / 1000.0
+		_centred(Loc.t("vs pace car  %s%.3f s") % ["-" if gap < 0.0 else "+", absf(gap)], Vector2(c.x, card.position.y + 290),
+			18, Color(0.4, 1.0, 0.5) if gap < 0.0 else Color(1.0, 0.6, 0.5))
 		if nxt > 0:
-			_centred("%s target  %s" % [Medals.NAMES[nxt], SaveService.format_ms(Medals.target_ms(nxt, pace))],
+			_centred(Loc.t("%s target  %s") % [Loc.t(Medals.NAMES[nxt]), SaveService.format_ms(Medals.target_ms(nxt, pace))],
 				Vector2(c.x, my + (24 if medal > 0 else 0)), 16, Color(1, 1, 1, 0.6))
 	var splits: Array = results.get("splits", [])
 	var parts: PackedStringArray = []
@@ -257,14 +260,14 @@ func _draw_results(vp: Vector2) -> void:
 		_centred("   ".join(parts), Vector2(c.x, card.position.y + 322), 18, Color(1, 1, 1, 0.7))
 	var dp: int = results.get("drift", 0)
 	if dp > 0:
-		var tail := "NEW BEST" if results.get("drift_record", false) else "best %d" % int(results.get("drift_best", 0))
-		_centred("DRIFT  %d pts   (%s)" % [dp, tail], Vector2(c.x, card.position.y + 352), 20, Color(1.0, 0.8, 0.15))
+		var tail := Loc.t("NEW BEST") if results.get("drift_record", false) else Loc.t("best %d") % int(results.get("drift_best", 0))
+		_centred(Loc.t("DRIFT  %d pts   (%s)") % [dp, tail], Vector2(c.x, card.position.y + 352), 20, Color(1.0, 0.8, 0.15))
 
 
 func _draw_timer(pos: Vector2, k: float) -> void:
 	var w := 300.0 * k
 	_plate(Rect2(pos, Vector2(w, 34 * k)), Color(0.75, 0.08, 0.08, 0.9))
-	_text("FINISH" if _finished else "TIME", pos + Vector2(12 * k, 26 * k), int(24 * k), Color.WHITE)
+	_text(Loc.t("FINISH" if _finished else "TIME"), pos + Vector2(12 * k, 26 * k), int(24 * k), Color.WHITE)
 	var total_ms := int(_time_s * 1000.0)
 	var txt := "%d'%02d\"%03d" % [total_ms / 60000, (total_ms / 1000) % 60, total_ms % 1000]
 	_text(txt, pos + Vector2(4 * k, 84 * k), int(50 * k), Color(1.0, 0.92, 0.3) if _finished else Color.WHITE)
@@ -275,9 +278,9 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 	draw_rect(bar, Color(0, 0, 0, 0.55))
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(_progress, 0.0, 1.0), bar.size.y)), Color(1.0, 0.75, 0.1))
 	var best_col := Color(0.4, 1.0, 0.5) if new_record else Color(1, 1, 1, 0.9)
-	_text(("NEW RECORD  " if new_record else "BEST  ") + SaveService.format_ms(best_ms), pos + Vector2(0, 128 * k), int(20 * k), best_col)
+	_text(Loc.t("NEW RECORD  " if new_record else "BEST  ") + SaveService.format_ms(best_ms), pos + Vector2(0, 128 * k), int(20 * k), best_col)
 	if drift != null and drift.total > 0:
-		_text("DRIFT  %d" % drift.total, pos + Vector2(0, 154 * k), int(20 * k), Color(1.0, 0.8, 0.15))
+		_text(Loc.t("DRIFT  %d") % drift.total, pos + Vector2(0, 154 * k), int(20 * k), Color(1.0, 0.8, 0.15))
 
 
 func _draw_minimap(r: Rect2) -> void:
@@ -365,4 +368,4 @@ static func _place(c: Control, preset: int, r: Rect2) -> void:
 
 
 func set_music_label(on: bool) -> void:
-	music_button.text = "MUSIC: ON" if on else "MUSIC: OFF"
+	music_button.text = Loc.t("MUSIC: ON" if on else "MUSIC: OFF")

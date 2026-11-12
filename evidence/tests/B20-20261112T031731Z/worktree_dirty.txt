@@ -1,0 +1,15 @@
+ M game/scripts/core/main.gd
+ M game/scripts/input/touch_controls.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/menu.gd
+ M licenses/LICENSE_LEDGER.md
+ M project.godot
+ M web/CREDITS.txt
+?? evidence/tests/B20-20261112T031731Z/
+?? game/assets/fonts/
+?? game/scripts/ui/loc.gd
+?? game/scripts/ui/loc.gd.uid
+?? licenses/OFL-NotoSansTC.txt
+?? tests/unit/test_loc.gd
+?? tests/unit/test_loc.gd.uid
+?? tools/subset_font.sh

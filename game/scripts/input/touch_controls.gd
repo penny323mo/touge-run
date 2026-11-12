@@ -182,7 +182,7 @@ func _draw_icon(c: int, o: Vector2, r: float, col: Color) -> void:
 			for k in 2:
 				var y := o.y + r * (0.2 - k * 0.34)
 				draw_polyline(PackedVector2Array([Vector2(o.x - r * 0.34, y), Vector2(o.x, y - r * 0.3), Vector2(o.x + r * 0.34, y)]), col, w * 1.25, true)
-			_label("GAS", o + Vector2(0, r * 0.62), int(r * 0.2), col)
+			_label(Loc.t("GAS"), o + Vector2(0, r * 0.62), int(r * 0.2), col)
 		Ctl.BRAKE:    # brake warning symbol: disc between two shoes
 			var co := o + Vector2(0, -r * 0.1)
 			draw_arc(co, r * 0.26, 0.0, TAU, 32, col, w, true)
@@ -190,13 +190,13 @@ func _draw_icon(c: int, o: Vector2, r: float, col: Color) -> void:
 			draw_arc(co, r * 0.44, deg_to_rad(132), deg_to_rad(228), 16, col, w, true)
 			draw_line(co + Vector2(0, -r * 0.12), co + Vector2(0, r * 0.03), col, w, true)
 			draw_circle(co + Vector2(0, r * 0.12), w * 0.55, col)
-			_label("BRAKE", o + Vector2(0, r * 0.66), int(r * 0.22), col)
+			_label(Loc.t("BRAKE"), o + Vector2(0, r * 0.66), int(r * 0.22), col)
 		Ctl.DRIFT:    # sliding-car swoosh: arc with an arrow head
 			var cd := o + Vector2(-r * 0.02, r * 0.02)
 			draw_arc(cd, r * 0.36, deg_to_rad(150), deg_to_rad(330), 24, col, w, true)
 			var tip := cd + Vector2(cos(deg_to_rad(330)), sin(deg_to_rad(330))) * r * 0.36
 			draw_colored_polygon(PackedVector2Array([tip + Vector2(r * 0.18, r * 0.2), tip + Vector2(-r * 0.2, r * 0.06), tip + Vector2(r * 0.12, -r * 0.18)]), col)
-			_label("DRIFT", o + Vector2(0, r * 0.68), int(r * 0.24), col)
+			_label(Loc.t("DRIFT"), o + Vector2(0, r * 0.68), int(r * 0.24), col)
 		Ctl.PAUSE:
 			for dx: float in [-0.2, 0.2]:
 				draw_line(o + Vector2(r * dx, -r * 0.3), o + Vector2(r * dx, r * 0.3), col, w * 1.6, true)

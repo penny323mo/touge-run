@@ -29,6 +29,8 @@ func _ready() -> void:
 	_cars = CarCatalog.all()
 	var web := WebBridge.new()
 	add_child(web)
+	if web.query_param("lang") == "en":
+		Loc.lang = "en"
 	if web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != "":
 		get_tree().change_scene_to_file.call_deferred(GAME_SCENE)
 		return
@@ -162,7 +164,7 @@ func _button(text: String, size: int) -> Button:
 
 func _build_ui() -> void:
 	for i in _tracks.size():
-		var b := _button(_tracks[i]["name"], 24)
+		var b := _button(Loc.t(_tracks[i]["name"]), 24)
 		b.pressed.connect(_select_track.bind(i))
 		_track_buttons.append(b)
 	for i in _cars.size():
@@ -174,7 +176,7 @@ func _build_ui() -> void:
 	_dir_button.pressed.connect(func() -> void:
 		GameConfig.reverse = not GameConfig.reverse
 		_select_track(_track_i))
-	_start = _button("START", 40)
+	_start = _button(Loc.t("START"), 40)
 	_start.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var st := StyleBoxFlat.new()
 	st.bg_color = ACCENT
@@ -215,7 +217,7 @@ func _select_track(i: int) -> void:
 		_track_buttons[k].disabled = k == i
 	var path := TrackCatalog.build_path(_tracks[i], GameConfig.reverse)
 	if _dir_button != null:
-		_dir_button.text = "DIRECTION:  REVERSE" if GameConfig.reverse else "DIRECTION:  FORWARD"
+		_dir_button.text = Loc.t("DIRECTION:  REVERSE" if GameConfig.reverse else "DIRECTION:  FORWARD")
 	_track_len = path.length
 	_corners = 0
 	for seg: Array in _tracks[i]["segments"]:
@@ -271,10 +273,10 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, vp.x, 64), Color(0, 0, 0, 0.55))
 	draw_rect(Rect2(0, 64, vp.x, 3), ACCENT)
 	_text("TOUGE RUN", Vector2(28, 46), 36, Color.WHITE)
-	_text("TIME ATTACK", Vector2(270, 44), 18, Color(1, 1, 1, 0.55))
+	_text(Loc.t("TIME ATTACK"), Vector2(270, 44), 18, Color(1, 1, 1, 0.55))
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
-	_text("COURSE", Vector2(28, 104), 16, Color(1, 1, 1, 0.5))
-	_text("CAR", Vector2(vp.x - col_w - 28, 104), 16, Color(1, 1, 1, 0.5))
+	_text(Loc.t("COURSE"), Vector2(28, 104), 16, Color(1, 1, 1, 0.5))
+	_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, 104), 16, Color(1, 1, 1, 0.5))
 
 	# track card
 	var ty := 118.0 + _tracks.size() * 84 + 6
@@ -290,10 +292,10 @@ func _draw() -> void:
 		draw_circle(pts[pts.size() - 1], 5.0, ACCENT)
 	var tx := map.end.x + 16
 	_text("%.2f km" % (_track_len / 1000.0), Vector2(tx, ty + 28), 26, Color.WHITE)
-	_text("%d corners" % _corners, Vector2(tx, ty + 56), 18, Color(1, 1, 1, 0.75))
-	_text(String(_tracks[_track_i]["blurb"]), Vector2(tx, ty + 84), 15, Color(1, 1, 1, 0.6))
+	_text(Loc.t("%d corners") % _corners, Vector2(tx, ty + 56), 18, Color(1, 1, 1, 0.75))
+	_text(Loc.t(String(_tracks[_track_i]["blurb"])), Vector2(tx, ty + 84), 15, Color(1, 1, 1, 0.6))
 	var best := SaveService.best_ms(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse), _cars[_car_i]["id"])
-	_text("BEST", Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
+	_text(Loc.t("BEST"), Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
 	_text(SaveService.format_ms(best), Vector2(tx, ty + 132), 22, Color(1.0, 0.86, 0.3))
 	var pace := Medals.pace_ms(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse))
 	var medal := Medals.rank_for(best, pace)
@@ -301,21 +303,21 @@ func _draw() -> void:
 	if medal > 0:
 		draw_circle(Vector2(tx + 118, ty + 124), 8.0, Medals.COLORS[medal])
 	if goal > 0 and pace > 0:
-		_text("%s %s" % [Medals.NAMES[goal], SaveService.format_ms(Medals.target_ms(goal, pace))], Vector2(tx, ty + 152), 13, Medals.COLORS[goal])
+		_text("%s %s" % [Loc.t(Medals.NAMES[goal]), SaveService.format_ms(Medals.target_ms(goal, pace))], Vector2(tx, ty + 152), 13, Medals.COLORS[goal])
 
 	# car card
 	var cx := vp.x - col_w - 28
 	var cy := 118.0 + _cars.size() * 84 + 14
-	_text(String(_cars[_car_i]["tag"]), Vector2(cx, cy + 6), 17, Color(1, 1, 1, 0.75))
+	_text(Loc.t(String(_cars[_car_i]["tag"])), Vector2(cx, cy + 6), 17, Color(1, 1, 1, 0.75))
 	var stats := CarCatalog.stats(_cars[_car_i])
 	var row := 0
 	for label: String in stats:
 		var y := cy + 30 + row * 26
-		_text(label, Vector2(cx, y + 12), 15, Color(1, 1, 1, 0.6))
+		_text(Loc.t(label), Vector2(cx, y + 12), 15, Color(1, 1, 1, 0.6))
 		draw_rect(Rect2(cx + 76, y, col_w - 76, 12), Color(1, 1, 1, 0.1))
 		draw_rect(Rect2(cx + 76, y, (col_w - 76) * float(stats[label]), 12), Color.WHITE)
 		row += 1
-	_text("Enter / START to drive   -   arrows change course / car", Vector2(vp.x * 0.5 - 220, vp.y - 14), 14, Color(1, 1, 1, 0.4))
+	_text(Loc.t("Enter / START to drive   -   arrows change course / car"), Vector2(vp.x * 0.5 - 220, vp.y - 14), 14, Color(1, 1, 1, 0.4))
 
 
 func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:

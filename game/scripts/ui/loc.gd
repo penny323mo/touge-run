@@ -1,0 +1,62 @@
+class_name Loc
+extends RefCounted
+## UI text. Source strings are English; `t()` returns Traditional Chinese (Hong Kong usage) unless
+## the language is "en" (?lang=en). Unknown strings pass through unchanged.
+## After adding entries run tools/subset_font.sh so the bundled font contains the new characters.
+
+static var lang: String = "zh"
+
+const ZH := {
+	# menu
+	"TIME ATTACK": "計時賽",
+	"COURSE": "賽道",
+	"CAR": "車輛",
+	"START": "開始",
+	"DIRECTION:  FORWARD": "方向：順行",
+	"DIRECTION:  REVERSE": "方向：逆行",
+	"BEST": "最佳",
+	"%d corners": "%d 個彎",
+	"Enter / START to drive   -   arrows change course / car": "Enter／開始 出發　　方向鍵 揀賽道／車輛",
+	"SPEED": "極速", "ACCEL": "加速", "GRIP": "抓地", "DRIFT": "甩尾",
+	"GOLD": "金牌", "SILVER": "銀牌", "BRONZE": "銅牌",
+	# courses
+	"MOUNTAIN PASS": "山道", "FOREST RUN": "森林", "SNOW RIDGE": "雪嶺", "DOWNTOWN DUSK": "黃昏市區",
+	"Downhill, 3 hairpins": "落山，三個髮夾彎",
+	"Misty, flowing bends": "晨霧，連續彎",
+	"Low grip, brake early": "路滑，早啲煞車",
+	"Street circuit, 90-degree turns": "街道賽，直角彎",
+	# cars
+	"Supercar: fastest, most grip": "超跑：最快、抓地最好",
+	"Balanced all-rounder": "平衡全能",
+	"Slides early, big angles": "易甩尾、角度大",
+	"Light and easy": "輕巧易揸",
+	# race HUD
+	"TIME": "時間", "FINISH": "完成",
+	"NEW RECORD  ": "新紀錄  ", "BEST  ": "最佳  ",
+	"DRIFT  %d": "甩尾  %d",
+	"CHAIN LOST": "連段中斷",
+	"SECTOR %d   %s": "第 %d 段   %s",
+	"PACE": "配速車", "GHOST": "幽靈車",
+	"GAS": "油門", "BRAKE": "煞車",
+	# pause / results
+	"PAUSED": "暫停", "RESUME": "繼續", "RESTART": "重新開始", "MENU": "選單", "RETRY": "再嚟一次",
+	"MUSIC: ON": "音樂：開", "MUSIC: OFF": "音樂：關",
+	"Rotate your phone to landscape": "請將手機打橫",
+	"NEW RECORD": "新紀錄",
+	"includes +%.1f s reset penalty": "已包括復位罰時 +%.1f 秒",
+	"%.3f s faster than before": "比之前快 %.3f 秒",
+	"practice start - not recorded": "練習起步 — 唔計紀錄",
+	"NEW BEST": "新最佳",
+	"best %d": "最佳 %d",
+	"DRIFT  %d pts   (%s)": "甩尾  %d 分   （%s）",
+	"%s MEDAL": "%s",
+	" (REVERSE)": "（逆行）",
+	"%s target  %s": "%s目標  %s",
+	"vs pace car  %s%.3f s": "對配速車  %s%.3f 秒",
+}
+
+
+static func t(s: String) -> String:
+	if lang == "en":
+		return s
+	return ZH.get(s, s)
