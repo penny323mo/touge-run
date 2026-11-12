@@ -1,0 +1,3 @@
+ M game/scripts/ui/hud.gd
+?? evidence/tests/B41-20261112T140622Z/
+?? evidence/web/B41-close-drift-cue-668x902-local.png

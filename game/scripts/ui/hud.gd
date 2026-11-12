@@ -196,10 +196,10 @@ func _draw() -> void:
 		_draw_minimap(Rect2(26, vp.y - 236, 200, 200))
 		_draw_tacho(Vector2(vp.x - 178, vp.y - 176), 138.0)
 	if results.is_empty():
-		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 98.0))
+		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 98.0 + _top_row_drop(vp)))
 		if not is_nan(ghost_gap_s) and countdown == 0:
 			var ahead := ghost_gap_s >= 0.0
-			_centred("%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0),
+			_centred("%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)),
 				28 if not touch_layout else 22, Color(0.4, 1.0, 0.5) if ahead else Color(1.0, 0.5, 0.42))
 	if countdown > 0:
 		_centred(str(countdown), Vector2(vp.x * 0.5, vp.y * 0.46), 190, Color.WHITE)
@@ -214,6 +214,12 @@ func _draw() -> void:
 		_draw_help(vp)
 	if not results.is_empty():
 		_draw_results(vp)
+
+
+## On a narrow touch canvas (opened foldable held upright) the dial and the two round buttons take the
+## top row right up to the centre, so the centred read-outs move below them.
+func _top_row_drop(vp: Vector2) -> float:
+	return 150.0 if touch_layout and vp.x < 1000.0 else 0.0
 
 
 ## How-to-drive card shown under the countdown until the player has finished a run once.
