@@ -314,6 +314,9 @@ func _trees() -> Array:
 		guard += 1
 		var i := rng.randi_range(0, n - 1)
 		var side := -1.0 if rng.randf() < 0.5 else 1.0
+		# (the extra random draw happens only on coast themes, so other courses bake exactly as before)
+		if float(bk.get("sea_side_clear", 0.0)) > 0.0 and side > 0.0 and rng.randf() < float(bk["sea_side_clear"]):
+			continue  # coast: keep the seaward side open so the water is visible from the road
 		var lat := lat_min + pow(rng.randf(), 2.0) * 115.0
 		var p := path.positions[i] + path.right(i) * side * lat + path.forward(i) * rng.randf_range(-3.0, 3.0)
 		var t := _terrain(p.x, p.z)

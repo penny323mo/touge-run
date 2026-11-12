@@ -1,0 +1,6 @@
+ M game/assets/models/trk06_bake.json
+ M game/assets/models/trk06_trees.res
+ M game/assets/models/trk06_trees_b.res
+ M game/scripts/core/track_theme.gd
+ M tools/bake_tracks.gd
+?? evidence/tests/B52-20261112T224435Z/

@@ -41,7 +41,7 @@ static func get_theme(name: String) -> Dictionary:
 			t.merge({"sun_euler": Vector3(-46, 150, 0), "sun_energy": 1.4, "fog_color": Color(0.72, 0.85, 0.95), "fog_density": 0.0017,
 				"green_tint": Color(0.6, 0.72, 0.38), "sea": 16.0,
 				"bake": {"tree_count": 500, "tree_lat_min": 10.0, "tree_big_ratio": 0.25, "bush_rows": [[5.9, 7.6, 0.45]],
-					"tufts": true, "noise_amp": 0.7, "far_rise": 0.0, "sea_drop": 30.0, "buildings": false}}, true)
+					"tufts": true, "noise_amp": 0.7, "far_rise": 0.0, "sea_drop": 30.0, "sea_side_clear": 0.9, "buildings": false}}, true)
 		"night":
 			# Unlit mountain road at night: faint moonlight, the car's headlights do the work.
 			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.09, "sun_euler": Vector3(-52, -140, 0), "sun_energy": 0.16, "sun_color": Color(0.62, 0.72, 1.0),
