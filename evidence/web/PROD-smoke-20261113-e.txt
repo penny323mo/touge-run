@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+3da8b15b  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390): ?track=TRK-07&car=gt&quality=low -> quality {shadows:false, msaa:0, glow:false, fx:false, render_scale:0.75}, 122 km/h, night road still readable (PROD46-quality-low-night.png); build 0.1.0-m0+3da8b15b; console/HTTP errors: 0
