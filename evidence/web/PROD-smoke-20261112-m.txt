@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+d81cedcf  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): menu -> select SPORT COUPE -> Enter -> race; build 0.1.0-m0+d81cedcf, car coupe, TRK-01, 104 km/h after 4 s, console/HTTP errors: 0
