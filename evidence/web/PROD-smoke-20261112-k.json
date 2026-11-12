@@ -1,0 +1,1 @@
+{"url":"https://touge-run-five.vercel.app/?track=TRK-02&car=coupe","build":"0.1.0-m0+ed7dc961","car":"coupe","track":"TRK-02","kmh":107.89,"perf":{"engine_fps":120,"frames":1135,"max_frame_ms":142.8,"median_fps":120,"p95_frame_ms":8.33,"window_s":9.76},"errors":[],"note":"desktop Chromium via Playwright, 1280x590"}
