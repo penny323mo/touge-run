@@ -8,8 +8,17 @@ uniform float frost = 0.0;               // 0..1 snow dusting
 uniform float wrap_min = 0.42;
 uniform float wrap_gain = 0.78;
 varying vec3 wn;
+uniform float sway = 0.014;              // wind: sideways lean of the card top as a fraction of its height
 void vertex() {
 	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	// Wind sway: the base stays planted, the crown leans. Phase comes from the instance position so
+	// neighbouring trees do not move in step.
+	vec3 origin = MODEL_MATRIX[3].xyz;
+	float phase = origin.x * 0.37 + origin.z * 0.23;
+	float lift = 1.0 - UV.y;
+	float gust = sin(TIME * 1.1 + phase) + 0.45 * sin(TIME * 2.7 + phase * 1.7);
+	VERTEX.x += gust * sway * VERTEX.y * lift;
+	VERTEX.z += cos(TIME * 0.9 + phase) * sway * 0.6 * VERTEX.y * lift;
 }
 void fragment() {
 	vec4 t = texture(tex, UV);
