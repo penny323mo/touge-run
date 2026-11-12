@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+0b0ee0ce  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): ?track=TRK-01&car=muscle, throttle held through the countdown; at GO+0.4 s white launch smoke and no black square (PROD19-launch-smoke-fixed.png); build 0.1.0-m0+0b0ee0ce, 120 km/h after 4.4 s, console/HTTP errors: 0
