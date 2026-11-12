@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+a752d8e5  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): ?track=TRK-06&car=muscle&dir=rev (sea on the left in reverse); build 0.1.0-m0+a752d8e5, 145 km/h after 6 s, median 120 fps, p95 8.33 ms, console/HTTP errors: 0
