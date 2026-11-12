@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+5c553628  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): ?track=TRK-06&car=gt, throttle only (no steering) to the first checkpoint: split 21.108 s recorded, PROD27-sector-split.png; first run on this profile so no delta line expected; 36 rail contacts because nothing was steering; build 0.1.0-m0+5c553628; console/HTTP errors: 0
