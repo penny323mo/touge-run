@@ -12,6 +12,6 @@ html, body { margin: 0; padding: 0; overflow: hidden; background: #000;
 #status-splash { display: none !important; }
 #status::before { content: "TOUGE RUN"; position: absolute; left: 0; right: 0; top: 38%; text-align: center;
   color: #fff; font: 700 34px/1 -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.12em; }
-#status::after { content: "Loading\2026  first visit downloads about 30 MB"; position: absolute; left: 0; right: 0; top: calc(38% + 52px);
+#status::after { content: "載入中\2026  首次開啟要下載約 33 MB\A Loading\2026  first visit downloads about 33 MB"; white-space: pre-line; position: absolute; left: 0; right: 0; top: calc(38% + 52px);
   text-align: center; color: rgba(255,255,255,0.55); font: 400 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
 #status-progress { accent-color: #dc1f1a; }
