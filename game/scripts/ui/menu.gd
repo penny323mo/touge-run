@@ -249,6 +249,7 @@ func _layout() -> void:
 	_place(_dir_button, Rect2(vp.x - 28 - 130 - 12 - 210 - 12 - 196, 4, 196, 56))
 	_place(_lang_button, Rect2(vp.x - 28 - 130, 4, 130, 56))
 	_place(_random_button, _track_rect(_tracks.size()))
+	_random_button.add_theme_font_size_override("font_size", fit_font_size(_font, _random_button.text, _track_rect(_tracks.size()).size.x - 16.0, 24, 12))
 	for sn: String in ["normal", "hover", "pressed", "disabled"]:      # the default right margin is for wide buttons
 		var rsb := _random_button.get_theme_stylebox(sn) as StyleBoxFlat
 		rsb.content_margin_left = 6.0
