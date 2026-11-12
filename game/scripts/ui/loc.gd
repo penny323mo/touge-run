@@ -42,6 +42,13 @@ const ZH := {
 	"SECTOR %d   %s": "第 %d 段   %s",
 	"PACE": "配速車", "GHOST": "幽靈車",
 	"GAS": "油門", "BRAKE": "煞車",
+	# first-run help
+	"Left thumb: steer   -   Right thumb: gas / brake": "左手拇指：轉向　　右手拇指：油門／煞車",
+	"Tap DRIFT in a corner to slide the tail": "入彎時撳「甩尾」令車尾滑出去",
+	"Top right: reset to the road, pause": "右上角：復位返路面、暫停",
+	"Arrows / WASD: steer, gas, brake": "方向鍵／WASD：轉向、油門、煞車",
+	"Space: drift   -   R: reset to the road": "空白鍵：甩尾　　R：復位返路面",
+	"C: camera view   -   Esc: pause": "C：切換視角　　Esc：暫停",
 	# pause / results
 	"PAUSED": "暫停", "RESUME": "繼續", "RESTART": "重新開始", "MENU": "選單", "RETRY": "再嚟一次",
 	"MUSIC: ON": "音樂：開", "MUSIC: OFF": "音樂：關",

@@ -166,6 +166,7 @@ func _ready() -> void:
 	hud.set_music_label(SaveService.option("music", true))
 	hud.music_button.pressed.connect(_toggle_music)
 	hud.view_button.pressed.connect(toggle_view)
+	hud.show_help = not SaveService.option("help_done", false)
 	hud.set_view_label(camera.hood)
 	if SaveService.option("music", true):
 		_play(_music)
@@ -476,6 +477,9 @@ func _on_checkpoint(index: int, time_ms: int) -> void:
 
 
 func _on_finished(final_ms: int) -> void:
+	if hud.show_help:
+		hud.show_help = false                 # finished once: the player knows the controls
+		SaveService.set_option("help_done", true)
 	var key := TrackCatalog.run_key(track_def, reverse)
 	var prev := SaveService.best_ms(key, car_def["id"])
 	drift_score.bank()

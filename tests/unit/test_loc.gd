@@ -29,3 +29,11 @@ func test_catalog_text_is_translated() -> void:
 		check(Loc.ZH.has(d["name"]) and Loc.ZH.has(d["blurb"]), "course text missing: %s" % d["name"])
 	for d: Dictionary in CarCatalog.all():
 		check(Loc.ZH.has(d["tag"]), "car tag missing: %s" % d["tag"])
+
+
+func test_help_card_lines_are_translated() -> void:
+	for touch: bool in [true, false]:
+		var lines := Hud.help_lines(touch)
+		check(lines.size() == 3, "three lines for %s" % ("touch" if touch else "keyboard"))
+		for l: String in lines:
+			check(Loc.ZH.has(l), "missing translation: %s" % l)

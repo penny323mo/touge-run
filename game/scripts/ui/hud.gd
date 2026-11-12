@@ -39,6 +39,7 @@ var _font: Font
 var _speed_kmh: float = 0.0
 var _rpm: float = 900.0
 var _results_at_ms: int = 0
+var show_help: bool = false       ## first-run how-to-drive card under the countdown
 var free_rev_rpm: float = 0.0     ## engine speed while revving on the start line (0 = not revving)
 var _gear_text: String = "1"
 var _drift: bool = false
@@ -195,8 +196,29 @@ func _draw() -> void:
 		if split_delta_ms != NO_DELTA:
 			_centred(SaveService.format_delta(split_delta_ms), Vector2(vp.x * 0.5, vp.y * 0.26 + 38.0), 30,
 				Color(0.4, 1.0, 0.5) if split_delta_ms < 0 else Color(1.0, 0.5, 0.42))
+	if show_help and countdown > 0 and results.is_empty():
+		_draw_help(vp)
 	if not results.is_empty():
 		_draw_results(vp)
+
+
+## How-to-drive card shown under the countdown until the player has finished a run once.
+func _draw_help(vp: Vector2) -> void:
+	var lines: Array = help_lines(touch_layout)
+	var w := 620.0
+	var h := 34.0 + lines.size() * 30.0
+	var r := Rect2(vp.x * 0.5 - w * 0.5, vp.y * 0.66, w, h)
+	draw_rect(r, Color(0.03, 0.035, 0.045, 0.82))
+	draw_rect(Rect2(r.position, Vector2(w, 4)), Color(0.86, 0.12, 0.1))
+	for i in lines.size():
+		_centred(Loc.t(lines[i]), Vector2(vp.x * 0.5, r.position.y + 40.0 + i * 30.0), 21, Color(1, 1, 1, 0.92))
+
+
+## Source strings of the how-to-drive card for touch or keyboard players.
+static func help_lines(touch: bool) -> Array:
+	if touch:
+		return ["Left thumb: steer   -   Right thumb: gas / brake", "Tap DRIFT in a corner to slide the tail", "Top right: reset to the road, pause"]
+	return ["Arrows / WASD: steer, gas, brake", "Space: drift   -   R: reset to the road", "C: camera view   -   Esc: pause"]
 
 
 ## Drift chain (live), banked pop-up and lost notice, centred at the top.
