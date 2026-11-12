@@ -148,21 +148,27 @@ func _tone(secs: float, freq: float) -> PackedFloat32Array:
 	return out
 
 
-## Original backing loop written for this game (no samples, no existing tune): 150 BPM, 8 bars,
-## one chord per bar (Am F G Em Am F G E), four-on-the-floor kick, off-beat hats, octave bass, 16th arp.
+## Original backing loop written for this game (no samples, no existing tune): 150 BPM, 16 bars.
+## A section (bars 1-8): Am F G Em Am F G E, 16th arp. B section (bars 9-16): F G Am Am F G E E with a
+## held lead line over a sparser arp and a drum fill into the repeat. Four-on-the-floor kick, off-beat
+## hats, octave bass throughout.
 func _music() -> PackedFloat32Array:
 	var beat := 8820                       # samples per beat at 150 BPM (0.4 s)
-	var n := beat * 32
+	var n := beat * 64
 	var out := PackedFloat32Array()
 	out.resize(n)
 	var noise := _noise(n)
 	# chord roots (MIDI) and triads as semitone offsets
-	var roots := [45, 41, 43, 40, 45, 41, 43, 40]
-	var triads := [[0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 3, 7], [0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 4, 7]]
+	var roots := [45, 41, 43, 40, 45, 41, 43, 40,  41, 43, 45, 45, 41, 43, 40, 40]
+	var triads := [[0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 3, 7], [0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 4, 7],
+		[0, 4, 7], [0, 4, 7], [0, 3, 7], [0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 4, 7], [0, 4, 7]]
+	# B-section lead: one note per half bar (MIDI), written for this loop
+	var lead := [72, 76, 74, 79, 76, 72, 76, 81, 77, 72, 79, 74, 76, 71, 76, 80]
 	var arp_pat := [0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 3, 4, 3, 2, 1]    # index into triad spread over two octaves
 	for i in n:
 		var t := float(i) / RATE
-		var bar := (i / (beat * 4)) % 8
+		var bar := (i / (beat * 4)) % 16
+		var in_b := bar >= 8
 		var in_beat := float(i % beat) / RATE                # seconds since this beat
 		var beat_i := (i / beat) % 4
 		var half := float(i % (beat / 2)) / RATE             # since this 8th
@@ -197,7 +203,20 @@ func _music() -> PackedFloat32Array:
 		var note := root + 24 + int(tri[step % 3]) + 12 * (step / 3)
 		var af := _hz(note)
 		var arp := sin(TAU * af * t) + sin(TAU * af * 3.0 * t) / 3.0 + sin(TAU * af * 5.0 * t) / 5.0
-		v += arp * minf(six / 0.003, 1.0) * exp(-six * 11.0) * 0.13
+		v += arp * minf(six / 0.003, 1.0) * exp(-six * 11.0) * (0.07 if in_b else 0.13)
+		if in_b:
+			# lead: soft saw with slow vibrato, one note per half bar
+			var hb := beat * 2
+			var lt := float(i % hb) / RATE
+			var lf := _hz(int(lead[((i / hb) % 16)]))
+			var vib := 0.22 * sin(TAU * 5.5 * t)          # phase vibrato (a frequency factor on t would drift)
+			var ld := 0.0
+			for h in range(1, 5):
+				ld += sin((TAU * lf * t + vib) * h) / h
+			v += ld * minf(lt / 0.02, 1.0) * exp(-lt * 1.6) * 0.11
+			# fill: 16th snare hits through the last two beats before the loop point
+			if bar == 15 and beat_i >= 2:
+				v += noise[i] * exp(-six * 30.0) * 0.28
 		out[i] = tanh(v * 1.1)
 	return out
 
