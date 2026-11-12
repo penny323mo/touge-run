@@ -66,6 +66,7 @@ const ZH := {
 	"%.3f s faster than before": "比之前快 %.3f 秒",
 	"practice start - not recorded": "練習起步 — 唔計紀錄",
 	"NEW BEST": "新最佳",
+	"NEW!": "新獲得！",
 	"best %d": "最佳 %d",
 	"DRIFT  %d pts   (%s)": "甩尾  %d 分   （%s）",
 	"%s MEDAL": "%s",

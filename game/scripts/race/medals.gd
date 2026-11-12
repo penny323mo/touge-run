@@ -36,6 +36,11 @@ static func next_rank(rank: int) -> int:
 	return rank + 1 if rank < Rank.GOLD else Rank.NONE
 
 
+## True when a run of `new_ms` earns a better medal than the previous best `prev_ms` did (0 = no previous run).
+static func upgraded(prev_ms: int, new_ms: int, pace_ms: int) -> bool:
+	return rank_for(new_ms, pace_ms) > rank_for(prev_ms, pace_ms)
+
+
 ## Size factor of the medal badge on the results card, `age` seconds after the card appears:
 ## hidden for a beat, pops past full size, settles at 1.
 static func pop_scale(age: float) -> float:

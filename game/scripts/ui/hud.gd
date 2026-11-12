@@ -342,7 +342,10 @@ func _draw_results(vp: Vector2) -> void:
 			if pop > 0.0:
 				draw_circle(Vector2(c.x - 78, my - 8), 11.0 * pop, Medals.COLORS[medal])
 				draw_arc(Vector2(c.x - 78, my - 8), 15.0 * pop, 0.0, TAU, 28, Color(Medals.COLORS[medal], 0.5), 2.0, true)
-				_centred(Loc.t("%s MEDAL") % Loc.t(Medals.NAMES[medal]), Vector2(c.x + 14, my), 22, Medals.COLORS[medal])
+				var mtxt := Loc.t("%s MEDAL") % Loc.t(Medals.NAMES[medal])
+				if Medals.upgraded(int(results.get("prev_best_ms", 0)), int(results.get("final_ms", 0)), pace):
+					mtxt += "  " + Loc.t("NEW!")
+				_centred(mtxt, Vector2(c.x + 14, my), 22, Medals.COLORS[medal])
 		var gap := (int(results.get("final_ms", 0)) - pace) / 1000.0
 		_centred(Loc.t("vs pace car  %s%.3f s") % ["-" if gap < 0.0 else "+", absf(gap)], Vector2(c.x, card.position.y + 290),
 			18, Color(0.4, 1.0, 0.5) if gap < 0.0 else Color(1.0, 0.6, 0.5))

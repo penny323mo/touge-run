@@ -1,0 +1,6 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/race/medals.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M tests/unit/test_medals.gd
+?? evidence/tests/B66-20261112T235122Z/

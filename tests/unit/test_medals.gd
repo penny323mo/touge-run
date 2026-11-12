@@ -43,3 +43,14 @@ func test_badge_pop_animation() -> void:
 	check(peak > 1.05, "overshoots full size (peak %.2f)" % peak)
 	near(Medals.pop_scale(0.8), 1.0, 0.001, "settled at full size")
 	near(Medals.pop_scale(5.0), 1.0, 0.001, "stays at full size")
+
+
+func test_medal_upgrade_detection() -> void:
+	var pace := 80000
+	check(Medals.upgraded(0, 95000, pace), "first medal counts as new (none -> bronze)")
+	check(Medals.upgraded(95000, 85000, pace), "bronze -> silver")
+	check(Medals.upgraded(85000, 79000, pace), "silver -> gold")
+	check(not Medals.upgraded(85000, 84000, pace), "faster but still silver: not new")
+	check(not Medals.upgraded(79000, 78000, pace), "gold stays gold")
+	check(not Medals.upgraded(0, 120000, pace), "no medal earned")
+	check(not Medals.upgraded(79000, 90000, pace), "a slower run never upgrades")
