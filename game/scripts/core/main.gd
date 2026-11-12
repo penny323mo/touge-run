@@ -401,7 +401,8 @@ func _on_finished(final_ms: int) -> void:
 	hud.results = {"time_ms": director.time_ms(), "penalty_ms": director.penalty_ms, "final_ms": final_ms,
 		"best_ms": best_ms, "prev_best_ms": prev, "new_record": new_record, "valid": director.valid,
 		"splits": Array(director.splits_ms), "drift": drift_score.total, "drift_best_chain": drift_score.best_chain,
-		"drift_best": best_drift, "drift_record": drift_record}
+		"drift_best": best_drift, "drift_record": drift_record,
+		"pace_ms": Medals.pace_ms(key), "medal": Medals.rank_for(final_ms if director.valid else 0, Medals.pace_ms(key))}
 	_play(_go)
 
 

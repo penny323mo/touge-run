@@ -268,6 +268,13 @@ func _draw() -> void:
 	var best := SaveService.best_ms(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse), _cars[_car_i]["id"])
 	_text("BEST", Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
 	_text(SaveService.format_ms(best), Vector2(tx, ty + 132), 22, Color(1.0, 0.86, 0.3))
+	var pace := Medals.pace_ms(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse))
+	var medal := Medals.rank_for(best, pace)
+	var goal := Medals.next_rank(medal)
+	if medal > 0:
+		draw_circle(Vector2(tx + 118, ty + 124), 8.0, Medals.COLORS[medal])
+	if goal > 0 and pace > 0:
+		_text("%s %s" % [Medals.NAMES[goal], SaveService.format_ms(Medals.target_ms(goal, pace))], Vector2(tx, ty + 152), 13, Medals.COLORS[goal])
 
 	# car card
 	var cx := vp.x - col_w - 28

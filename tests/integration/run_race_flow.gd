@@ -79,6 +79,11 @@ func _run() -> void:
 	_check(hud.results_panel.visible and not hud.results.is_empty(), "results panel shown")
 	_check(hud.results.get("final_ms", 0) == dir.final_ms(), "results show the final time")
 	_check(hud.results.get("new_record", false), "first valid run is a new record")
+	var pace_ms := int(hud.results.get("pace_ms", 0))
+	_check(pace_ms > 0, "results carry the course pace lap")
+	_check(int(hud.results.get("medal", -1)) == Medals.rank_for(dir.final_ms(), pace_ms), "medal matches the final time (rank %d)" % int(hud.results.get("medal", -1)))
+	hud.queue_redraw()
+	await process_frame          # the result card (medal line included) draws without script errors
 	_check(SaveService.best_ms("TRK-02", "gt") == dir.final_ms(), "best time saved")
 	var stop_p := car.global_position
 	for i in 240:

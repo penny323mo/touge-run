@@ -238,6 +238,17 @@ func _draw_results(vp: Vector2) -> void:
 		var best: int = results.get("best_ms", 0)
 		if best > 0:
 			_centred("+%.3f s" % ((final_ms - best) / 1000.0), Vector2(c.x, y + 38), 18, Color(1.0, 0.6, 0.5))
+	var pace: int = results.get("pace_ms", 0)
+	if pace > 0 and results.get("valid", true):
+		var medal: int = results.get("medal", 0)
+		var nxt := Medals.next_rank(medal)
+		var my := card.position.y + 126
+		if medal > 0:
+			draw_circle(Vector2(c.x - 78, my - 8), 11.0, Medals.COLORS[medal])
+			_centred(Medals.NAMES[medal] + " MEDAL", Vector2(c.x + 14, my), 22, Medals.COLORS[medal])
+		if nxt > 0:
+			_centred("%s target  %s" % [Medals.NAMES[nxt], SaveService.format_ms(Medals.target_ms(nxt, pace))],
+				Vector2(c.x, my + (24 if medal > 0 else 0)), 16, Color(1, 1, 1, 0.6))
 	var splits: Array = results.get("splits", [])
 	var parts: PackedStringArray = []
 	for i in splits.size():

@@ -1,0 +1,9 @@
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/menu.gd
+ M tests/run_unit.gd
+?? evidence/tests/B16-20261112T014034Z/
+?? game/scripts/race/medals.gd
+?? game/scripts/race/medals.gd.uid
+?? tests/unit/test_medals.gd
+?? tests/unit/test_medals.gd.uid

@@ -71,6 +71,9 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - B15（2026-11-12，自主迴圈）：三架低面數車加車尾配件令輪廓各自唔同——全部有擴散器 + 雙排氣喉；SPORT COUPE 高尾翼、V8 MUSCLE 鴨尾擾流、STREET SEDAN 尾箱唇（`car_visual_builder.gd::_dress_prepared`，尺寸由車殼頂點量出嚟）。文件 TEST_MATRIX / EVIDENCE_INDEX 更新到現況。
 - 測試（`evidence/tests/B15-20261112T013821Z`）：T1 46/46、T2 8/8、賽道 11/11、賽事 1/1、引擎錯誤 0。配件位置只由桌面截圖核對；iPhone 未驗證。
 
+- B16（2026-11-12，自主迴圈）：**獎牌目標**——每條賽道每個方向按配速車時間定 GOLD（快過配速車）/ SILVER（慢 8% 內）/ BRONZE（慢 20% 內）（`game/scripts/race/medals.gd`）；選單顯示現有獎牌同下一個目標時間，結果畫面顯示攞到嘅獎牌。順手補咗測試漏洞：單元測試檔 parse 失敗之前會被靜靜跳過，而家計做 FAIL。
+- 測試（`evidence/tests/B16-20261112T014034Z` + 之後單獨重跑賽事流程 1/1）：T1 50/50、T2 8/8、賽道 11/11、賽事 1/1、引擎錯誤 0。結果畫面嘅獎牌行未喺瀏覽器影到相（要完整跑一圈）；獎牌門檻未有真人試過難度。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

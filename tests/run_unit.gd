@@ -14,6 +14,13 @@ func _initialize() -> void:
 	var results: Array = []
 	for f in files:
 		var script: GDScript = load("res://tests/unit/" + f)
+		if script == null or not script.can_instantiate():
+			# A test file that does not parse must fail the run, not silently drop its tests.
+			total += 1
+			failed += 1
+			results.append({"file": f, "test": "<load>", "pass": false, "ms": 0.0, "failures": ["script failed to load"], "notes": []})
+			print("FAIL  %s  (script failed to load)" % f)
+			continue
 		for m in script.get_script_method_list():
 			var name: String = m["name"]
 			if not name.begins_with("test_"):
