@@ -221,8 +221,14 @@ func _layout() -> void:
 		# long English name push the button past its cell.
 		_track_buttons[i].clip_text = true
 		_track_buttons[i].text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		_track_buttons[i].add_theme_font_size_override("font_size", 24 if _track_cols() == 1 or Loc.lang != "en" else 13)
 		var cell := _track_rect(i)
+		var left := 18.0 if _track_cols() == 1 else 10.0
+		var room := cell.size.x - left - 52.0 - 4.0
+		var label := Loc.t(_tracks[i]["name"])
+		if _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x > room:
+			label = label.get_slice(" ", 0)       # long English name in a narrow cell: first word only
+		_track_buttons[i].text = label
+		_track_buttons[i].add_theme_font_size_override("font_size", fit_font_size(_font, label, room, 24, 12))
 		for sn: String in ["normal", "hover", "pressed", "disabled"]:      # keep the name clear of the medal dots
 			var sb := _track_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat
 			sb.content_margin_right = 52.0
@@ -298,6 +304,15 @@ func _on_clear_pressed() -> void:
 	queue_redraw()
 	if _badges != null:
 		_badges.queue_redraw()
+
+
+## Largest font size from `max_size` down to `min_size` at which `text` fits in `width` px
+## (`min_size` if nothing fits: the button then trims with an ellipsis).
+static func fit_font_size(font: Font, text: String, width: float, max_size: int, min_size: int) -> int:
+	var fs := max_size
+	while fs > min_size and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
+		fs -= 1
+	return fs
 
 
 static func _place(c: Control, r: Rect2) -> void:
@@ -390,7 +405,8 @@ func _draw() -> void:
 	var tx := map.end.x + 16
 	_text("%.2f km" % (_track_len / 1000.0), Vector2(tx, ty + 28), 26, Color.WHITE)
 	_text(Loc.t("%d corners") % _corners, Vector2(tx, ty + 56), 18, Color(1, 1, 1, 0.75))
-	_text(Loc.t(String(_tracks[_track_i]["blurb"])), Vector2(tx, ty + 84), 15, Color(1, 1, 1, 0.6))
+	var blurb := Loc.t(String(_tracks[_track_i]["blurb"]))
+	_text(blurb, Vector2(tx, ty + 84), fit_font_size(_font, blurb, 28.0 + col_w - tx, 15, 10), Color(1, 1, 1, 0.6))
 	var best := SaveService.best_ms(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse), _cars[_car_i]["id"])
 	_text(Loc.t("BEST"), Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
 	_text(SaveService.format_ms(best), Vector2(tx, ty + 132), 22, Color(1.0, 0.86, 0.3))
