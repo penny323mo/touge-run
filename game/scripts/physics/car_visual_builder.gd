@@ -153,10 +153,56 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 		mi.position = Vector3.ZERO
 		spin.add_child(mi)
 		_blur_disc(pivot, float(src.get_meta("wheel_radius", spec.wheel_radius)) * 0.7, 0.12)
+	_dress_prepared(body, body.get_node("Shell") as MeshInstance3D, path.get_file().get_basename(), paint_color)
 	# The holder outlives its mesh instances: keep the shared override materials referenced until
 	# then, otherwise freeing the scene updates instances that still point at freed materials.
 	car.set_meta("body_materials", mats.values())
 	src.free()
+
+
+## Add-on parts for the low-poly bodies so each has its own rear silhouette: diffuser + exhaust
+## tips on all, a raised wing on the coupe, a ducktail lip on the muscle car, a boot lip on the sedan.
+## Sizes come from the shell itself (rear deck height is measured from its vertices).
+static func _dress_prepared(body: Node3D, shell: MeshInstance3D, body_id: String, paint: Color) -> void:
+	var ab := shell.get_aabb()
+	var x0 := shell.position.x + ab.position.x + ab.size.x * 0.5
+	var rear_z := shell.position.z + ab.position.z + ab.size.z
+	var floor_y := shell.position.y + ab.position.y
+	var w := ab.size.x
+	# rear deck: highest vertex in the last 9% of the body, away from the edges
+	var deck := floor_y
+	var rear_low := deck + 10.0     # underside of the rear bumper
+	for sfc in shell.mesh.get_surface_count():
+		var verts: PackedVector3Array = shell.mesh.surface_get_arrays(sfc)[Mesh.ARRAY_VERTEX]
+		for v: Vector3 in verts:
+			if v.z > ab.position.z + ab.size.z * 0.91 and absf(v.x - (ab.position.x + ab.size.x * 0.5)) < w * 0.3:
+				deck = maxf(deck, shell.position.y + v.y)
+				rear_low = minf(rear_low, shell.position.y + v.y)
+	var dark := _mat(Color(0.03, 0.03, 0.035), 0.75, 0.1)
+	var chrome := _mat(Color(0.62, 0.63, 0.66), 0.22, 0.9)
+	var parts: Array[MeshInstance3D] = []
+	parts.append(_box(Vector3(w * 0.56, 0.1, 0.12), Vector3(x0, rear_low + 0.03, rear_z - 0.09), dark))          # diffuser
+	for sx: float in [-1.0, 1.0]:
+		var tip := _cyl(0.045, 0.16, 12, chrome)
+		tip.rotation = Vector3(PI * 0.5, 0, 0)
+		tip.position = Vector3(x0 + sx * w * 0.19, rear_low + 0.04, rear_z - 0.05)
+		parts.append(tip)
+	var body_mat := _mat(paint.darkened(0.25), 0.45, 0.2)
+	match body_id:
+		"coupe":
+			for sx: float in [-1.0, 1.0]:
+				parts.append(_box(Vector3(0.04, 0.2, 0.14), Vector3(x0 + sx * w * 0.22, deck + 0.08, rear_z - 0.22), dark))
+			parts.append(_box(Vector3(w * 0.7, 0.03, 0.26), Vector3(x0, deck + 0.19, rear_z - 0.2), dark))
+			for sx: float in [-1.0, 1.0]:
+				parts.append(_box(Vector3(0.03, 0.12, 0.3), Vector3(x0 + sx * w * 0.35, deck + 0.16, rear_z - 0.2), dark))
+		"muscle":
+			var lip := _box(Vector3(w * 0.6, 0.045, 0.2), Vector3(x0, deck + 0.0, rear_z - 0.16), dark)
+			lip.rotation.x = deg_to_rad(14.0)
+			parts.append(lip)
+		"sedan":
+			parts.append(_box(Vector3(w * 0.52, 0.03, 0.12), Vector3(x0, deck + 0.005, rear_z - 0.14), body_mat))
+	for p: MeshInstance3D in parts:
+		body.add_child(p)
 
 
 static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color: Color) -> StandardMaterial3D:

@@ -68,6 +68,9 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - B14（2026-11-12，自主迴圈）：城市賽道舖面——招牌由純色方塊改為有「字樣」嘅燈箱 / 霓虹牌，舖面加門口、窗框、簷篷同貨架室內；路燈頭縮細並加光暈。**背景音樂**：程式合成嘅原創 150 BPM 循環（`tools/bake_audio.gd::_music`，0.56 MB），暫停選單有 MUSIC ON/OFF 並會記住。
 - 測試（`evidence/tests/B14-20261112T013255Z`）：T1 46/46、T2 8/8、賽道 11/11、賽事 1/1、引擎錯誤 0。**音樂冇人聽過**（Agent 聽唔到聲，只確認到檔案生成、播放器接駁同開關儲存）；iPhone 未驗證。
 
+- B15（2026-11-12，自主迴圈）：三架低面數車加車尾配件令輪廓各自唔同——全部有擴散器 + 雙排氣喉；SPORT COUPE 高尾翼、V8 MUSCLE 鴨尾擾流、STREET SEDAN 尾箱唇（`car_visual_builder.gd::_dress_prepared`，尺寸由車殼頂點量出嚟）。文件 TEST_MATRIX / EVIDENCE_INDEX 更新到現況。
+- 測試（`evidence/tests/B15-20261112T013821Z`）：T1 46/46、T2 8/8、賽道 11/11、賽事 1/1、引擎錯誤 0。配件位置只由桌面截圖核對；iPhone 未驗證。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
