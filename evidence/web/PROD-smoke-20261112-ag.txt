@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+898e474c  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390): menu shows the clear-records button (PROD32-menu-clear-button-phone.png, not pressed on production) -> Enter -> race, 92 km/h after 3 s; build 0.1.0-m0+898e474c; console/HTTP errors: 0
