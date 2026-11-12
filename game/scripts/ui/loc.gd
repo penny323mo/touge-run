@@ -55,7 +55,7 @@ const ZH := {
 	"Space: drift   -   R: reset to the road": "空白鍵：甩尾　　R：復位返路面",
 	"C: camera view   -   Esc: pause": "C：切換視角　　Esc：暫停",
 	# pause / results
-	"PAUSED": "暫停", "RESUME": "繼續", "RESTART": "重新開始", "MENU": "選單", "RETRY": "再嚟一次",
+	"PAUSED": "暫停", "RESUME": "繼續", "RESTART": "重新開始", "MENU": "選單", "RETRY": "再嚟一次", "NEXT COURSE": "下一條",
 	"MUSIC: ON": "音樂：開", "MUSIC: OFF": "音樂：關",
 	"VIEW: CHASE": "視角：車尾", "VIEW: BONNET": "視角：車頭",
 	"Rotate your phone to landscape": "請將手機打橫",

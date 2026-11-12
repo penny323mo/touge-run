@@ -35,7 +35,7 @@ func _ready() -> void:
 	var web := WebBridge.new()
 	add_child(web)
 	Loc.lang = Loc.resolve(web.query_param("lang"), SaveService.option("lang_en", false))
-	if web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != "":
+	if not GameConfig.query_applied and (web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != ""):
 		get_tree().change_scene_to_file.call_deferred(GAME_SCENE)
 		return
 	for i in _tracks.size():

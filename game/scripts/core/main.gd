@@ -37,6 +37,7 @@ var _go: AudioStreamPlayer
 var _music: AudioStreamPlayer
 var _split_text: String = ""
 var _record_splits: Array = []
+var _first_query: bool = false
 var _split_timer: float = 0.0
 var _progress: float = 0.0
 var _progress_index: int = -1
@@ -65,13 +66,16 @@ func _ready() -> void:
 	# Selection: menu (GameConfig), overridable by URL (?track=TRK-03&car=drift) for dev / deep links.
 	var q_track := web.query_param("track")
 	var q_car := web.query_param("car")
-	if q_track != "":
-		GameConfig.track_id = q_track
-	if q_car != "":
-		GameConfig.car_id = q_car
 	var q_dir := web.query_param("dir")
-	if q_dir != "":
-		GameConfig.reverse = q_dir == "rev"
+	_first_query = not GameConfig.query_applied
+	if not GameConfig.query_applied:
+		GameConfig.query_applied = true
+		if q_track != "":
+			GameConfig.track_id = q_track
+		if q_car != "":
+			GameConfig.car_id = q_car
+		if q_dir != "":
+			GameConfig.reverse = q_dir == "rev"
 	reverse = GameConfig.reverse
 	track_def = TrackCatalog.get_def(GameConfig.track_id)
 	car_def = CarCatalog.get_def(GameConfig.car_id)
@@ -142,7 +146,7 @@ func _ready() -> void:
 		set_shadows(false)
 		_quality_locked = true
 	# Dev aid: ?s=<metres> starts at that distance along the track (not a gameplay feature).
-	var s_param := web.query_param("s")
+	var s_param := web.query_param("s") if _first_query else ""   # like the other URL selections: first load only
 	if track_path != null and s_param.is_valid_float():
 		car.reset_to_spawn(TrackBuilder.spawn_transform(track_path, clampf(s_param.to_float(), 0.0, track_path.length - 5.0)))
 		camera.snap_to_target()
@@ -172,6 +176,7 @@ func _ready() -> void:
 	hud.restart_button.pressed.connect(restart_run)
 	hud.retry_button.pressed.connect(restart_run)
 	hud.results_menu_button.pressed.connect(go_to_menu)
+	hud.next_button.pressed.connect(next_course)
 	hud.title_text = "%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
 	if not track_def.is_empty():
 		best_ms = SaveService.best_ms(TrackCatalog.run_key(track_def, reverse), car_def["id"])
@@ -622,6 +627,13 @@ func _ghost_gap() -> float:
 	_ghost_index = track_path.nearest_index(gp, _ghost_index)
 	var gap_m := track_path.distance_at(_progress_index) - track_path.distance_at(_ghost_index)
 	return gap_m / maxf(car.state.speed(), 8.0)
+
+
+## Results screen: same car and direction on the next course in the list.
+func next_course() -> void:
+	GameConfig.track_id = GameConfig.next_track_id(track_def.get("id", GameConfig.track_id))
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 
 func go_to_menu() -> void:

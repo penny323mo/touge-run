@@ -27,6 +27,7 @@ var split_delta_ms: int = NO_DELTA   ## vs the record run at the same checkpoint
 var results: Dictionary = {}: set = _set_results
 var results_panel: ColorRect
 var retry_button: Button
+var next_button: Button
 var results_menu_button: Button
 var debug_label: Label
 var drift: DriftScore
@@ -124,14 +125,19 @@ func _ready() -> void:
 	add_child(results_panel)
 	retry_button = Button.new()
 	retry_button.text = Loc.t("RETRY")
-	retry_button.add_theme_font_size_override("font_size", 32)
+	retry_button.add_theme_font_size_override("font_size", 26)
 	results_panel.add_child(retry_button)
-	_place(retry_button, Control.PRESET_CENTER, Rect2(-300, 120, 290, 84))
+	_place(retry_button, Control.PRESET_CENTER, Rect2(-306, 120, 198, 84))
+	next_button = Button.new()
+	next_button.text = Loc.t("NEXT COURSE")
+	next_button.add_theme_font_size_override("font_size", 26)
+	results_panel.add_child(next_button)
+	_place(next_button, Control.PRESET_CENTER, Rect2(-99, 120, 198, 84))
 	results_menu_button = Button.new()
 	results_menu_button.text = Loc.t("MENU")
-	results_menu_button.add_theme_font_size_override("font_size", 32)
+	results_menu_button.add_theme_font_size_override("font_size", 26)
 	results_panel.add_child(results_menu_button)
-	_place(results_menu_button, Control.PRESET_CENTER, Rect2(10, 120, 290, 84))
+	_place(results_menu_button, Control.PRESET_CENTER, Rect2(108, 120, 198, 84))
 	rotate_panel = _overlay(Loc.t("Rotate your phone to landscape"))
 	get_viewport().size_changed.connect(queue_redraw)
 

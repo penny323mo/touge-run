@@ -1,0 +1,10 @@
+ M docs/STATUS.md
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+?? evidence/tests/B47-20261112T152824Z/
+?? tests/unit/test_game_config.gd
+?? tests/unit/test_game_config.gd.uid
