@@ -17,6 +17,10 @@ func _run() -> void:
 		await _track(def, true)
 	for car_id: String in ["coupe", "muscle", "sedan"]:
 		await _car_lap(car_id)
+	# the newer courses with the other bodies too (tight hairpins / flat-out sweepers)
+	await _car_lap("coupe", "TRK-05")
+	await _car_lap("muscle", "TRK-06")
+	await _car_lap("sedan", "TRK-06")
 	print("\nT2-TRACK SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
 	var out := OS.get_environment("TOUGE_TEST_JSON")
 	if out != "":
@@ -170,9 +174,9 @@ func _track(def: Dictionary, rev: bool) -> void:
 	await physics_frame
 
 
-## Every other car body: built from the catalog, driven start to finish on TRK-01 by the autopilot.
-func _car_lap(car_id: String) -> void:
-	GameConfig.track_id = "TRK-01"
+## Every other car body: built from the catalog, driven start to finish on a course by the autopilot.
+func _car_lap(car_id: String, track_id: String = "TRK-01") -> void:
+	GameConfig.track_id = track_id
 	GameConfig.reverse = false
 	GameConfig.car_id = car_id
 	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
@@ -208,8 +212,8 @@ func _car_lap(car_id: String) -> void:
 	if car.telemetry.resets > 0: fails.append("fell out of world (auto reset)")
 	var ok := fails.is_empty()
 	if not ok: failed += 1
-	results.append({"test": "car_%s_TRK-01_lap" % car_id, "pass": ok, "failures": fails, "notes": notes})
-	print("%s  car %s TRK-01 lap" % ["PASS" if ok else "FAIL", car_id])
+	results.append({"test": "car_%s_%s_lap" % [car_id, track_id], "pass": ok, "failures": fails, "notes": notes})
+	print("%s  car %s %s lap" % ["PASS" if ok else "FAIL", car_id, track_id])
 	for x: String in fails: print("      ✗ ", x)
 	for x: String in notes: print("      · ", x)
 	main.queue_free()

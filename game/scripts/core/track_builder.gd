@@ -183,11 +183,8 @@ static func _sea(track: Node3D, path: TrackPath, below: float) -> void:
 	mid /= float(path.count())
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(6000.0, 6000.0)
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.03, 0.2, 0.3)
-	m.roughness = 0.1
-	m.metallic = 0.35
-	m.metallic_specular = 0.7
+	var m := ShaderMaterial.new()
+	m.shader = load("res://game/assets/shaders/sea.gdshader")
 	var mi := MeshInstance3D.new()
 	mi.name = "Sea"
 	mi.mesh = plane
