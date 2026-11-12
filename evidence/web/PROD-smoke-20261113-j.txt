@@ -1,1 +1,2 @@
 smoke https://touge-run-five.vercel.app  build 0.1.0-m0+6607d703  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390): ?track=TRK-04&car=sedan, 115 km/h, median 120 fps (PROD49-city-puddles-v2.png: sky reflection down the street, dark wet patches near the car, spray at the rear wheels); build 0.1.0-m0+6607d703; console/HTTP errors: 0
