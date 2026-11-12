@@ -39,6 +39,7 @@ var _music: AudioStreamPlayer
 var _split_text: String = ""
 var _record_splits: Array = []
 var _first_query: bool = false
+var _auto: PathDriver
 var _split_timer: float = 0.0
 var _progress: float = 0.0
 var _progress_index: int = -1
@@ -147,6 +148,9 @@ func _ready() -> void:
 	if web.query_param("shadows") == "0":
 		set_shadows(false)
 		_quality_locked = true
+	if web.query_param("auto") == "1" and track_path != null:
+		_auto = PathDriver.new(track_path)
+		_auto.index = track_path.nearest_index(car.global_position)
 	# Dev aid: ?quality=low applies every step of the quality ladder at once (what the slowest device ends up with).
 	if web.query_param("quality") == "low" or SaveService.option("quality_low", false):
 		set_quality_low(true)
@@ -448,6 +452,8 @@ func _play(p: AudioStreamPlayer) -> void:
 ## Every input frame goes through here: reset = recover on the road (not back to the start), and
 ## the car gets neutral input while the race is not running (countdown / after the finish).
 func _on_frame(frame: VehicleInputFrame) -> void:
+	if _auto != null and director != null and not frame.reset:
+		frame = _auto.drive(car)               # dev aid ?auto=1: the test autopilot drives (browser end-to-end checks)
 	if frame.reset:
 		frame.reset = false
 		recover_car()

@@ -314,7 +314,7 @@ func _draw_results(vp: Vector2) -> void:
 	_centred(Loc.t("FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
 	_centred(title_text, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
 	var final_ms: int = results.get("final_ms", 0)
-	_centred(SaveService.format_ms(final_ms), Vector2(c.x, card.position.y + 190), 84, Color(1.0, 0.92, 0.3))
+	_centred(SaveService.format_ms(final_ms), Vector2(c.x, card.position.y + 200), 74, Color(1.0, 0.92, 0.3))
 	var y := card.position.y + 236
 	var pen: int = results.get("penalty_ms", 0)
 	if pen > 0:
@@ -336,7 +336,7 @@ func _draw_results(vp: Vector2) -> void:
 	if pace > 0 and results.get("valid", true):
 		var medal: int = results.get("medal", 0)
 		var nxt := Medals.next_rank(medal)
-		var my := card.position.y + 126
+		var my := card.position.y + 124
 		if medal > 0:
 			var pop := Medals.pop_scale((Time.get_ticks_msec() - _results_at_ms) / 1000.0)
 			if pop > 0.0:
@@ -347,11 +347,10 @@ func _draw_results(vp: Vector2) -> void:
 					mtxt += "  " + Loc.t("NEW!")
 				_centred(mtxt, Vector2(c.x + 14, my), 22, Medals.COLORS[medal])
 		var gap := (int(results.get("final_ms", 0)) - pace) / 1000.0
-		_centred(Loc.t("vs pace car  %s%.3f s") % ["-" if gap < 0.0 else "+", absf(gap)], Vector2(c.x, card.position.y + 290),
-			18, Color(0.4, 1.0, 0.5) if gap < 0.0 else Color(1.0, 0.6, 0.5))
-		if nxt > 0:
-			_centred(Loc.t("%s target  %s") % [Loc.t(Medals.NAMES[nxt]), SaveService.format_ms(Medals.target_ms(nxt, pace))],
-				Vector2(c.x, my + (24 if medal > 0 else 0)), 16, Color(1, 1, 1, 0.6))
+		var gtxt := Loc.t("vs pace car  %s%.3f s") % ["-" if gap < 0.0 else "+", absf(gap)]
+		if nxt > 0:      # same line as the gap: there is no free row between the medal and the time
+			gtxt += "     " + Loc.t("%s target  %s") % [Loc.t(Medals.NAMES[nxt]), SaveService.format_ms(Medals.target_ms(nxt, pace))]
+		_centred(gtxt, Vector2(c.x, card.position.y + 290), 18, Color(0.4, 1.0, 0.5) if gap < 0.0 else Color(1.0, 0.6, 0.5))
 	var splits: Array = results.get("splits", [])
 	var parts: PackedStringArray = []
 	for i in splits.size():

@@ -1,0 +1,5 @@
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+?? evidence/tests/B67-20261112T235336Z/
+?? evidence/tests/B67-20261112T235613Z/
+?? evidence/web/B67-full-lap-results-local.png
