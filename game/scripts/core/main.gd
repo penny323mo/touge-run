@@ -145,6 +145,8 @@ func _ready() -> void:
 		car.reset_to_spawn(TrackBuilder.spawn_transform(track_path, clampf(s_param.to_float(), 0.0, track_path.length - 5.0)))
 		camera.snap_to_target()
 	web.layout_changed.connect(_on_layout_changed)
+	get_tree().root.size_changed.connect(_on_layout_changed)   # desktop windows and fold / unfold
+	ScreenFit.apply(get_tree())
 
 	var ui := CanvasLayer.new()
 	ui.name = "UI"
@@ -481,6 +483,7 @@ func _on_finished(final_ms: int) -> void:
 
 
 func _process(delta: float) -> void:
+	touch_controls.suppressed = get_tree().paused or hud.results_panel.visible or hud.rotate_panel.visible
 	var stats := perf.stats()
 	_update_run(delta)
 	_auto_quality(stats)
@@ -629,6 +632,7 @@ func _notification(what: int) -> void:
 
 
 func _on_layout_changed() -> void:
+	ScreenFit.apply(get_tree())
 	if hud == null:
 		return
 	var portrait := web.is_portrait() if web.enabled else false

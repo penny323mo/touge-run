@@ -49,8 +49,9 @@ func safe_area_css() -> Dictionary:
 func is_portrait() -> bool:
 	if not enabled:
 		var sz := DisplayServer.window_get_size()
-		return sz.y > sz.x
-	return bool(JavaScriptBridge.eval("window.innerHeight > window.innerWidth", true))
+		return ScreenFit.needs_rotate(sz.x, sz.y)
+	# CSS px: an opened foldable held upright is wide enough to play; a phone held upright is not.
+	return ScreenFit.needs_rotate(float(JavaScriptBridge.eval("window.innerWidth", true)), float(JavaScriptBridge.eval("window.innerHeight", true)))
 
 
 func publish(data: Dictionary) -> void:

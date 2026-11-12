@@ -21,6 +21,7 @@ var _vp: SubViewport
 var _start: Button
 var _dir_button: Button
 var _badges: Control
+var _cam: Camera3D
 
 
 func _ready() -> void:
@@ -58,7 +59,10 @@ func _ready() -> void:
 		music.play()
 	_select_track(_track_i)
 	_select_car(_car_i)
-	get_viewport().size_changed.connect(_layout)
+	ScreenFit.apply(get_tree())
+	get_viewport().size_changed.connect(func() -> void:
+		ScreenFit.apply(get_tree())
+		_layout())
 	_layout()
 
 
@@ -131,6 +135,7 @@ func _build_showroom() -> void:
 	_turntable = Node3D.new()
 	_vp.add_child(_turntable)
 	var cam := Camera3D.new()
+	_cam = cam
 	cam.fov = 38.0
 	cam.position = Vector3(0.0, 1.45, 6.7)
 	_vp.add_child(cam)
@@ -199,16 +204,23 @@ func _build_ui() -> void:
 func _layout() -> void:
 	var vp := size
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
-	var top := 118.0
+	var top := _top()
 	for i in _track_buttons.size():
 		_place(_track_buttons[i], Rect2(28, top + i * _track_pitch(), col_w, _track_pitch() - 10.0))
 	for i in _car_buttons.size():
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
-	_place(_start, Rect2(vp.x * 0.5 - 170, vp.y - 108, 340, 80))
+	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
+	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
 	_place(_dir_button, Rect2(28, vp.y - 100, col_w, 64))
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
-		_place(show, Rect2(col_w + 40, 70, vp.x - 2.0 * col_w - 80, vp.y - 190))
+		if ScreenFit.is_tall_canvas(vp):
+			_place(show, Rect2(0, 70, vp.x, _top() - 118.0))      # stacked: car on top, lists underneath
+		else:
+			_place(show, Rect2(col_w + 40, 70, vp.x - 2.0 * col_w - 80, vp.y - 190))
+		if _cam != null:
+			var sr := show.size
+			_cam.fov = ScreenFit.fov_for_aspect(38.0, sr.x / maxf(sr.y, 1.0))
 	queue_redraw()
 	if _badges != null:
 		_badges.queue_redraw()
@@ -217,7 +229,15 @@ func _layout() -> void:
 ## Vertical spacing of the course buttons: the list, the course card and the direction button have to
 ## fit in the left column whatever the number of courses.
 func _track_pitch() -> float:
-	return minf(84.0, (size.y - 118.0 - 6.0 - 162.0 - 108.0) / maxf(_tracks.size(), 1.0))
+	return minf(84.0, (size.y - _top() - 6.0 - 162.0 - 108.0) / maxf(_tracks.size(), 1.0))
+
+
+## Y where the two lists start. On a tall canvas (opened foldable held upright) the showroom takes
+## the band above them instead of the middle column.
+func _top() -> float:
+	if ScreenFit.is_tall_canvas(size):
+		return 118.0 + clampf(size.y - 118.0 - 6.0 * 84.0 - 162.0 - 120.0, 200.0, 460.0)
+	return 118.0
 
 
 static func _place(c: Control, r: Rect2) -> void:
@@ -292,11 +312,11 @@ func _draw() -> void:
 	_text("TOUGE RUN", Vector2(28, 46), 36, Color.WHITE)
 	_text(Loc.t("TIME ATTACK"), Vector2(270, 44), 18, Color(1, 1, 1, 0.55))
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
-	_text(Loc.t("COURSE"), Vector2(28, 104), 16, Color(1, 1, 1, 0.5))
-	_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, 104), 16, Color(1, 1, 1, 0.5))
+	_text(Loc.t("COURSE"), Vector2(28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
+	_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 
 	# track card
-	var ty := 118.0 + _tracks.size() * _track_pitch() + 6
+	var ty := _top() + _tracks.size() * _track_pitch() + 6
 	var map := Rect2(28, ty, 134, 134)
 	draw_rect(map, Color(1, 1, 1, 0.05))
 	if _map_pts.size() > 1:
@@ -324,7 +344,7 @@ func _draw() -> void:
 
 	# car card
 	var cx := vp.x - col_w - 28
-	var cy := 118.0 + _cars.size() * 84 + 14
+	var cy := _top() + _cars.size() * 84 + 14
 	_text(Loc.t(String(_cars[_car_i]["tag"])), Vector2(cx, cy + 6), 17, Color(1, 1, 1, 0.75))
 	var stats := CarCatalog.stats(_cars[_car_i])
 	var row := 0
@@ -346,9 +366,9 @@ func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
 func _draw_badges() -> void:
 	var col_w := clampf(size.x * 0.25, 280.0, 360.0)
 	for k in 2:
-		_badges.draw_string(_font, Vector2(28 + col_w - 53 + k * 24, 106), Loc.t("F" if k == 0 else "R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.45))
+		_badges.draw_string(_font, Vector2(28 + col_w - 53 + k * 24, _top() - 12.0), Loc.t("F" if k == 0 else "R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.45))
 	for i in _tracks.size():
-		var cy := 118.0 + i * _track_pitch() + (_track_pitch() - 10.0) * 0.5
+		var cy := _top() + i * _track_pitch() + (_track_pitch() - 10.0) * 0.5
 		for k in 2:
 			var key := TrackCatalog.run_key(_tracks[i], k == 1)
 			var rank := Medals.rank_for(SaveService.best_ms(key, _cars[_car_i]["id"]), Medals.pace_ms(key))

@@ -12,6 +12,13 @@ const STICK_DEADZONE := 0.07
 const STICK_CURVE := 1.35  ## > 1 = finer control near the centre
 
 var touch: TouchState
+## True while a full-screen panel (pause, results, rotate prompt) is up: the driving controls are
+## neither drawn nor pressable, so they cannot sit on top of the panel's buttons.
+var suppressed: bool = false:
+	set(v):
+		if v != suppressed:
+			suppressed = v
+			queue_redraw()
 var safe_insets: Rect2 = Rect2()  ## position = (left, top), size = (right, bottom) in canvas px
 var _btn: Dictionary = {}         ## Ctl -> {"c": Vector2 centre, "r": float radius}
 var _stick_zone: Rect2 = Rect2()  ## where a touch starts the floating stick
@@ -115,6 +122,8 @@ func _input(event: InputEvent) -> void:
 	if not visible and (event is InputEventScreenTouch or event is InputEventScreenDrag):
 		visible = true            # first real touch reveals the on-screen controls
 		touch_detected.emit()
+	if suppressed:
+		return
 	if event is InputEventScreenTouch:
 		var e := event as InputEventScreenTouch
 		if e.pressed:
@@ -160,7 +169,7 @@ const ACCENT := {
 
 
 func _draw() -> void:
-	if touch == null:
+	if touch == null or suppressed:
 		return
 	for c: int in _btn:
 		var centre: Vector2 = _btn[c]["c"]

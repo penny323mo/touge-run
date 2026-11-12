@@ -1,0 +1,11 @@
+ M game/scripts/camera/chase_camera.gd
+ M game/scripts/core/main.gd
+ M game/scripts/core/web_bridge.gd
+ M game/scripts/input/touch_controls.gd
+ M game/scripts/ui/menu.gd
+?? evidence/tests/B30-20261112T084643Z/
+?? evidence/tests/B30-20261112T084954Z/
+?? game/scripts/core/screen_fit.gd
+?? game/scripts/core/screen_fit.gd.uid
+?? tests/unit/test_screen_fit.gd
+?? tests/unit/test_screen_fit.gd.uid

@@ -15,6 +15,10 @@ var target: ArcadeCar
 ## Dev/photo aid: rotates the camera around the car (degrees, 0 = behind). Not a gameplay feature.
 var orbit_deg: float = 0.0
 var _dir: Vector3 = Vector3.FORWARD
+var _fov_v: float = 58.0   ## designed vertical FOV before the screen-shape correction
+## 0..1: how upright the screen is (0 = landscape, 1 = opened foldable held upright). The camera then
+## sits higher and looks further down so the car rides above the touch controls instead of under them.
+var _tall: float = 0.0
 
 
 func snap_to_target() -> void:
@@ -59,14 +63,17 @@ func _physics_process(dt: float) -> void:
 	look_at(_look_point(), Vector3.UP)
 
 	var ratio := clampf(target.state.speed() / target.spec.max_speed, 0.0, 1.0)
-	fov = lerpf(fov, lerpf(fov_min, fov_max, ratio), 1.0 - exp(-3.0 * dt))
+	_fov_v = lerpf(_fov_v, lerpf(fov_min, fov_max, ratio), 1.0 - exp(-3.0 * dt))
+	var vp := get_viewport().get_visible_rect().size
+	fov = ScreenFit.fov_for_aspect(_fov_v, vp.x / maxf(vp.y, 1.0))   # squarer screens (opened foldables): keep the side view
+	_tall = ScreenFit.tall_bias(vp.x / maxf(vp.y, 1.0))
 
 
 func _desired_position() -> Vector3:
-	return target.global_position - _dir.rotated(Vector3.UP, deg_to_rad(orbit_deg)) * distance + Vector3.UP * height
+	return target.global_position - _dir.rotated(Vector3.UP, deg_to_rad(orbit_deg)) * distance + Vector3.UP * (height + 0.9 * _tall)
 
 
 func _look_point() -> Vector3:
 	if orbit_deg != 0.0:
 		return target.global_position + Vector3.UP * 0.6
-	return target.global_position + _dir * look_ahead + Vector3.UP * 0.75
+	return target.global_position + _dir * look_ahead + Vector3.UP * (0.75 - 2.6 * _tall)
