@@ -201,7 +201,7 @@ func _layout() -> void:
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	var top := 118.0
 	for i in _track_buttons.size():
-		_place(_track_buttons[i], Rect2(28, top + i * 84, col_w, 74))
+		_place(_track_buttons[i], Rect2(28, top + i * _track_pitch(), col_w, _track_pitch() - 10.0))
 	for i in _car_buttons.size():
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	_place(_start, Rect2(vp.x * 0.5 - 170, vp.y - 108, 340, 80))
@@ -212,6 +212,12 @@ func _layout() -> void:
 	queue_redraw()
 	if _badges != null:
 		_badges.queue_redraw()
+
+
+## Vertical spacing of the course buttons: the list, the course card and the direction button have to
+## fit in the left column whatever the number of courses.
+func _track_pitch() -> float:
+	return minf(84.0, (size.y - 118.0 - 6.0 - 162.0 - 108.0) / maxf(_tracks.size(), 1.0))
 
 
 static func _place(c: Control, r: Rect2) -> void:
@@ -290,7 +296,7 @@ func _draw() -> void:
 	_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, 104), 16, Color(1, 1, 1, 0.5))
 
 	# track card
-	var ty := 118.0 + _tracks.size() * 84 + 6
+	var ty := 118.0 + _tracks.size() * _track_pitch() + 6
 	var map := Rect2(28, ty, 134, 134)
 	draw_rect(map, Color(1, 1, 1, 0.05))
 	if _map_pts.size() > 1:
@@ -342,7 +348,7 @@ func _draw_badges() -> void:
 	for k in 2:
 		_badges.draw_string(_font, Vector2(28 + col_w - 53 + k * 24, 106), Loc.t("F" if k == 0 else "R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.45))
 	for i in _tracks.size():
-		var cy := 118.0 + i * 84 + 37.0
+		var cy := 118.0 + i * _track_pitch() + (_track_pitch() - 10.0) * 0.5
 		for k in 2:
 			var key := TrackCatalog.run_key(_tracks[i], k == 1)
 			var rank := Medals.rank_for(SaveService.best_ms(key, _cars[_car_i]["id"]), Medals.pace_ms(key))

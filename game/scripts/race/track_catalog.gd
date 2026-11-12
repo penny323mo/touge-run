@@ -46,6 +46,28 @@ const SNOW: Array = [
 	["S", 160.0, 0.0],
 ]
 
+## Stacked switchbacks down a ridge at sunset: five hairpins, two fast sweepers, an S-bend to the line.
+const SUNSET: Array = [
+	["S", 150.0, -0.03],
+	["R", 24.0, 180.0, -0.04],
+	["S", 115.0, -0.05],
+	["L", 24.0, 180.0, -0.04],
+	["S", 115.0, -0.05],
+	["R", 26.0, 180.0, -0.04],
+	["S", 115.0, -0.05],
+	["L", 24.0, 180.0, -0.04],
+	["S", 115.0, -0.05],
+	["R", 28.0, 180.0, -0.04],
+	["S", 140.0, -0.04],
+	["L", 70.0, 80.0, -0.03],
+	["S", 110.0, -0.02],
+	["R", 90.0, 60.0, -0.02],
+	["S", 90.0, -0.01],
+	["L", 55.0, 50.0, -0.01],     # S-bend before the line
+	["R", 55.0, 50.0, -0.01],
+	["S", 170.0, -0.01],
+]
+
 const CITY: Array = [
 	["S", 220.0, 0.0],
 	["R", 20.0, 90.0, 0.0],
@@ -78,6 +100,8 @@ static func all() -> Array:
 			"blurb": "Low grip, brake early"},
 		{"id": "TRK-04", "name": "DOWNTOWN DUSK", "theme": "city", "segments": CITY, "start_y": 0.0,
 			"blurb": "Street circuit, 90-degree turns"},
+		{"id": "TRK-05", "name": "SUNSET HAIRPINS", "theme": "sunset", "segments": SUNSET, "start_y": 90.0,
+			"blurb": "Five stacked hairpins"},
 	]
 
 

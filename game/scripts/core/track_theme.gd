@@ -29,6 +29,13 @@ static func get_theme(name: String) -> Dictionary:
 				"foliage_tone": Color(0.82, 0.9, 0.95), "frost": 0.5, "grip": 0.72,
 				"bake": {"tree_count": 1300, "tree_lat_min": 8.5, "tree_big_ratio": 0.35, "bush_rows": [[6.2, 9.5, 0.35]],
 					"tufts": false, "noise_amp": 1.3, "far_rise": 46.0, "buildings": false}}, true)
+		"sunset":
+			# Mountain road in the last light: low orange sun, long shadows, warm haze.
+			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.15, "sun_euler": Vector3(-16, 62, 0), "sun_energy": 1.25, "sun_color": Color(1.0, 0.66, 0.4),
+				"ambient_energy": 1.05, "fog_color": Color(0.78, 0.6, 0.52), "fog_density": 0.0026,
+				"road_tint": Color(1.02, 0.94, 0.88), "green_tint": Color(0.62, 0.66, 0.3), "foliage_tone": Color(1.0, 0.86, 0.66),
+				"bake": {"tree_count": 1400, "tree_lat_min": 8.5, "tree_big_ratio": 0.5, "bush_rows": [[5.9, 7.6, 0.6], [7.8, 10.5, 0.4]],
+					"tufts": true, "noise_amp": 1.0, "far_rise": 30.0, "buildings": false}}, true)
 		"city":
 			# Downtown street circuit at dusk: low warm sun, glass reflecting the sky, shop fronts lit.
 			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.25, "sun_euler": Vector3(-13, 118, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.68, 0.45),

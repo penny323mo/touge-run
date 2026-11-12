@@ -1,0 +1,16 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/track_theme.gd
+ M game/scripts/race/track_catalog.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+?? evidence/tests/B27-20261112T083316Z/
+?? evidence/web/PROD20-drift-smoke.png
+?? evidence/web/PROD20-snow-spray.png
+?? game/assets/models/trk05_bake.json
+?? game/assets/models/trk05_bushes.res
+?? game/assets/models/trk05_terrain.res
+?? game/assets/models/trk05_trees.res
+?? game/assets/models/trk05_trees_b.res
+?? game/assets/models/trk05_tufts.res
+?? game/resources/ghosts/trk-05-rev.res
+?? game/resources/ghosts/trk-05.res
