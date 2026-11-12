@@ -217,6 +217,8 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 
 - B63（2026-11-13，自主迴圈）：補 B62 欠嘅正式網址瀏覽器檢查——城市賽道手機尺寸行車到 115 km/h，中位 120 FPS，0 console / HTTP error；截圖見到遠處路面反光、近車有深色濕痕、後輪有水霧（`evidence/web/PROD49-city-puddles-v2.png`）。純核對，冇改動、冇部署。
 
+- B64（2026-11-13，自主迴圈）：授權紀錄覆核。`game/assets/textures/ph/` 全部 18 個檔案逐個對過 `licenses/polyhaven_manifest.json`，冇漏記。`web/CREDITS.txt` 嘅 Poly Haven 清單之前只列咗 6 個，補齊到 16 個（CC0 本身唔要求署名，純粹令清單準確），加一行講明音效 / 音樂係自製。`LICENSE_LEDGER.md` 加一行記錄 TRK-05/06/07 同新特效係自製、冇新增第三方素材。冇改遊戲邏輯。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

@@ -19,6 +19,7 @@
 | 視覺參考 | Penny 提供嘅遊戲截圖 | 只作風格參考 | 否 | 冇複製其素材、HUD 圖像、賽道或車款 |
 | 音效（engine / skid / wind / impact / beep / go）同背景音樂（music） | `tools/bake_audio.gd` 程式合成（諧波 + 濾波噪聲；音樂係為本遊戲寫嘅 150 BPM 循環） | 自製 | 係 | 冇用任何錄音、取樣或第三方音訊 |
 | **UI 字型 Noto Sans TC**（`game/assets/fonts/ui_tc.ttf`） | github.com/google/fonts/tree/main/ofl/notosanstc（可變字型，2026-11-12 下載） | **SIL Open Font License 1.1**（© 2014-2021 Adobe，Reserved Font Name 'Source'） | 係（由 `tools/subset_font.sh` 定為 wght 600 並裁剪到 ASCII + 介面用到嘅漢字，約 106 KB） | 授權全文 `licenses/OFL-NotoSansTC.txt`。OFL 容許修改同隨軟件發佈；裁剪版冇用 Reserved Font Name 做字型檔名 |
+| 賽道 TRK-05 夕陽髮夾 / TRK-06 海岸公路 / TRK-07 午夜山道（路線、地形、海面、積水、白煙 / 火花 / 落雪 / 風線等特效） | `track_catalog.gd` 路線定義 + `tools/bake_tracks.gd` 程序生成；`sea.gdshader`、`road.gdshader`、`smoke.gdshader` 自寫 | 自製 | 係 | 冇新增第三方素材：三條賽道沿用已記錄嘅 Poly Haven 貼圖 / 天空（夕陽同夜間用 qwantani_dusk_2_puresky）。2026-11-13 核對：`game/assets/textures/ph/` 全部 18 個檔案都對得返 `polyhaven_manifest.json` |
 
 冇使用任何《頭文字D》素材。
 
