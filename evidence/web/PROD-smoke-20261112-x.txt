@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+733fc5f2  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): menu -> 6th course (TRK-06) -> Enter -> race; build 0.1.0-m0+733fc5f2, 154 km/h after 6.5 s, median 120 fps, p95 8.33 ms, console/HTTP errors: 0. Build total 70.6 MB uncompressed.
