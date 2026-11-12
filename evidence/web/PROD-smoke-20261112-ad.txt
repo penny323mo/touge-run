@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+2153ee7d  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390, CDP touch; emulated): ?track=TRK-05&car=gt; how-to-drive card shown during the countdown (PROD29-first-run-help-touch.png), gone after GO (PROD29-after-go-no-help.png); touch throttle to 104 km/h; build 0.1.0-m0+2153ee7d; console/HTTP errors: 0
