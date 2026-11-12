@@ -40,7 +40,7 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_rails(track, path, theme)
 	_collision(track, path)
 	_lamps(track, path, theme)
-	_chevrons(track, path)
+	_chevrons(track, path, float(theme.get("chevron_radius", 40.0)))
 	_gantry(track, path, 30.0, Color(0.9, 0.15, 0.1))
 	_gantry(track, path, path.length - 40.0, Color(0.95, 0.95, 0.95))
 	_baked(track, TrackCatalog.file_key(def), theme)
@@ -166,7 +166,8 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	post_mat.albedo_color = Color(0.42, 0.43, 0.45)
 	track.add_child(_multimesh("RailPosts", post, post_xf, post_mat))
 	var refl := BoxMesh.new()
-	refl.size = Vector3(0.06, 0.07, 0.07)
+	var rs := float(theme.get("reflector_scale", 1.0))
+	refl.size = Vector3(0.06, 0.07, 0.07) * rs
 	var refl_mat := StandardMaterial3D.new()
 	refl_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	refl_mat.albedo_color = Color(1.0, 0.55, 0.12)
@@ -315,15 +316,16 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	track.add_child(_multimesh("LampHeads", head, heads, head_mat))
 
 
-static func _chevrons(track: Node3D, path: TrackPath) -> void:
-	# Boards on the outside of every corner tighter than 40 m radius, facing oncoming traffic.
+static func _chevrons(track: Node3D, path: TrackPath, max_radius: float = 40.0) -> void:
+	# Boards on the outside of every corner tighter than `max_radius` (40 m by day; wider at night,
+	# where the boards are how the driver reads the road), facing oncoming traffic.
 	var quad := QuadMesh.new()
 	quad.size = Vector2(2.6, 0.75)
 	var groups := {1.0: [] as Array[Transform3D], -1.0: [] as Array[Transform3D]}
 	var last := -100
 	for i in path.count():
 		var k := path.curvature[i]
-		if absf(k) < 1.0 / 40.0 or i - last < 4:
+		if absf(k) < 1.0 / max_radius or i - last < 4:
 			continue
 		last = i
 		var turn_left := k > 0.0
