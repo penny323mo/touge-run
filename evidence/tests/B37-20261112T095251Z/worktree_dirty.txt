@@ -1,0 +1,6 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/save_service.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_save_options.gd
+?? evidence/tests/B37-20261112T095251Z/

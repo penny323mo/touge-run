@@ -103,6 +103,17 @@ static func format_ms(ms: int) -> String:
 	return "%d'%02d\"%03d" % [ms / 60000, (ms / 1000) % 60, ms % 1000]
 
 
+## Player action "clear records": drops times, drift scores and checkpoint times but keeps options
+## (music, language, view). Ghost files are removed by the caller (GhostRun.wipe).
+static func clear_records() -> void:
+	_load()
+	for k: String in ["best", "drift", "splits"]:
+		_data.erase(k)
+	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(_data))
+
+
 ## Test helper: forget everything in memory and on disk for the current PATH.
 static func wipe() -> void:
 	_data = {}

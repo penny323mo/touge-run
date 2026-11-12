@@ -21,6 +21,8 @@ var _vp: SubViewport
 var _start: Button
 var _dir_button: Button
 var _lang_button: Button
+var _clear_button: Button
+var _clear_armed_ms: int = 0
 var _badges: Control
 var _cam: Camera3D
 
@@ -194,6 +196,9 @@ func _build_ui() -> void:
 		SaveService.set_option("lang_en", Loc.lang != "en")
 		Loc.lang = "en" if Loc.lang != "en" else "zh"
 		get_tree().reload_current_scene())
+	_clear_button = _button(Loc.t("CLEAR RECORDS"), 16)
+	_clear_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_clear_button.pressed.connect(_on_clear_pressed)
 	_start = _button(Loc.t("START"), 40)
 	_start.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var st := StyleBoxFlat.new()
@@ -229,6 +234,7 @@ func _layout() -> void:
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
 	_place(_dir_button, Rect2(28, vp.y - 100, col_w, 64))
 	_place(_lang_button, Rect2(vp.x - 28 - 130, 4, 130, 56))
+	_place(_clear_button, Rect2(vp.x - 28 - 130 - 12 - 210, 4, 210, 56))
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
 		if ScreenFit.is_tall_canvas(vp):
@@ -272,6 +278,29 @@ func _top() -> float:
 	if ScreenFit.is_tall_canvas(size):
 		return 118.0 + clampf(size.y - 118.0 - 6.0 * 84.0 - 180.0 - 120.0, 200.0, 460.0)
 	return 118.0
+
+
+## Clearing records cannot be undone, so it takes two presses within 4 s.
+func _on_clear_pressed() -> void:
+	var now := Time.get_ticks_msec()
+	if _clear_armed_ms == 0 or now - _clear_armed_ms > 4000:
+		_clear_armed_ms = now
+		_clear_button.text = Loc.t("TAP AGAIN TO CLEAR")
+		get_tree().create_timer(4.0).timeout.connect(func() -> void:
+			if is_instance_valid(_clear_button) and _clear_armed_ms == now:
+				_clear_armed_ms = 0
+				_clear_button.text = Loc.t("CLEAR RECORDS"))
+		return
+	_clear_armed_ms = 0
+	SaveService.clear_records()
+	for def: Dictionary in _tracks:
+		for rev: bool in [false, true]:
+			for car: Dictionary in _cars:
+				GhostRun.wipe(TrackCatalog.run_key(def, rev), car["id"])
+	_clear_button.text = Loc.t("RECORDS CLEARED")
+	queue_redraw()
+	if _badges != null:
+		_badges.queue_redraw()
 
 
 static func _place(c: Control, r: Rect2) -> void:
