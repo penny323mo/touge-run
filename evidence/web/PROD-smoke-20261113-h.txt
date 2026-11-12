@@ -1,1 +1,4 @@
 smoke https://touge-run-five.vercel.app  build 0.1.0-m0+11f26a00  files 12  failures 0  index cache-control: no-cache
+full flow on production (desktop Chromium via Playwright, 844x390 emulated, CDP touch), build 0.1.0-m0+11f26a00:
+  deep link TRK-06 -> touch throttle to the finish -> results -> tap 選單 -> menu (PROD48-flow-menu.png) -> tap 開始 -> TRK-06 countdown from the start line
+  console/HTTP errors: 0
