@@ -219,6 +219,8 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 
 - B64（2026-11-13，自主迴圈）：授權紀錄覆核。`game/assets/textures/ph/` 全部 18 個檔案逐個對過 `licenses/polyhaven_manifest.json`，冇漏記。`web/CREDITS.txt` 嘅 Poly Haven 清單之前只列咗 6 個，補齊到 16 個（CC0 本身唔要求署名，純粹令清單準確），加一行講明音效 / 音樂係自製。`LICENSE_LEDGER.md` 加一行記錄 TRK-05/06/07 同新特效係自製、冇新增第三方素材。冇改遊戲邏輯。
 
+- B65（2026-11-13，自主迴圈）：B64 部署後嘅覆核——全套測試（`evidence/tests/B65-20261112T231440Z`）：T1 76/76、T2 8/8、賽道 20/20、賽事 1/1、引擎錯誤 0；正式網址（build 49bb9283）手機尺寸模擬觸控：選單撳「雪嶺」→「V8 MUSCLE」→「開始」→ 觸控油門到 111 km/h，中位 120 FPS，0 console / HTTP error。純核對，冇改動、冇部署。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
