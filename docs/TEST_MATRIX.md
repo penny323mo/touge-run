@@ -1,19 +1,19 @@
 # TEST MATRIX
 
-更新：2026-11-12 · Build `0.1.0-m0+6fe4a879`（正式網址 https://touge-run-five.vercel.app/） · Reviewer：Coordinator（**SELF_REVIEW**，未有獨立審核）
+更新：2026-11-13 · Build `0.1.0-m0+7dd3a366`（正式網址 https://touge-run-five.vercel.app/） · Reviewer：Coordinator（**SELF_REVIEW**，未有獨立審核）
 
-## 層級結果（最新一次：`evidence/tests/B14-20261112T013255Z/`）
+## 層級結果（最新一次：`evidence/tests/B56-20261112T230336Z/`）
 | 層級 | 內容 | 結果 | 環境 |
 |---|---|---|---|
 | T0 | import / parse | PASS | Godot 4.7.2 headless，macOS 27.0，Mac mini |
-| T1 | 單元（輸入、觸控、CarDynamics、賽道、RaceDirector、甩尾計分、幽靈車、速度特效、存檔選項） | 46 PASS / 46 RUN | 同上 |
+| T1 | 單元（輸入、觸控、CarDynamics、賽道、RaceDirector、甩尾計分含貼欄、幽靈車、獎牌、畫面適配 / iPhone Duo、選單字號、翻譯、存檔 / 選項、畫質降級次序、隨機 / 下一條賽道） | 76 PASS / 76 RUN | 同上 |
 | T2 場景 | 測試場：落地、直線、復位、撞牆、上落坡、漂移、車輪對位、暫停 | 8 PASS / 8 RUN | 同上，真 Godot 物理 |
-| T2 賽道 | 4 條賽道 × 順 / 逆行自動駕駛全程（8）+ COUPE / MUSCLE / SEDAN 各跑 TRK-01 一圈（3）；含撞欄、卡欄脫困、新手全油、鍵盤髮夾彎 | 11 PASS / 11 RUN | 同上 |
-| T2 賽事 | 倒數→計時→分段→衝線→結果→紀錄→幽靈車存檔 / 重播 | 1 PASS / 1 RUN | 同上 |
+| T2 賽道 | 7 條賽道 × 順 / 逆行自動駕駛全程（14）+ 另外三架車喺 TRK-01 / 05 / 06 跑圈（6）；含撞欄、卡欄脫困、新手全油、鍵盤髮夾彎 | 20 PASS / 20 RUN | 同上 |
+| T2 賽事 | 倒數（含補油、操作提示卡、畫質切換）→計時→分段→衝線→結果（獎牌、紀錄、檢查點時間）→重試→幽靈車重播→第二次跑嘅分段差距 | 1 PASS / 1 RUN | 同上 |
 | — | T2 日誌入面嘅引擎 ERROR 行 | 0 | `tools/test.sh` 有任何 ERROR 即判失敗 |
-| T3 | Web export + manifest | PASS | `evidence/builds/BUILD_MANIFEST-6fe4a87.json`，build SHA256 `257c8f98…c74d74` |
-| T4 | 桌面瀏覽器（Playwright Chromium）：正式網址載入、鍵盤行車、0 console / HTTP error | 每次部署人手驅動一次（`evidence/web/PROD-smoke-*.json`）；**未做成可重跑嘅自動化腳本** | Apple Silicon，ANGLE Metal |
-| T5 | iPhone 真機 | **只有一次用戶回報（2026-11-11，B03 build）**；之後所有改動 **DEVICE_UNVERIFIED** | `evidence/device/` |
+| T3 | Web export + manifest + 部署核對 | PASS | `evidence/builds/BUILD_MANIFEST-7dd3a36.json`；`tools/smoke_prod.sh` 逐檔比對正式網址 SHA-256（12 / 12） |
+| T4 | 桌面瀏覽器（Playwright Chromium）：正式網址選單、行車、觸控模擬（CDP）、四種視窗尺寸（1280×590、844×390、951×640、668×902） | 每次部署人手驅動（`evidence/web/PROD-smoke-*.txt` / `.json`）；**未做成可重跑嘅瀏覽器腳本** | Apple Silicon，ANGLE Metal |
+| T5 | iPhone / iPhone Duo 真機 | **只有一次用戶回報（2026-11-11，B03 build，普通 iPhone）**；B04–B56 全部 **DEVICE_UNVERIFIED**；iPhone Duo 從未喺真機行過 | `evidence/device/` |
 | T6 | 用戶試玩 | 有零散回饋（鏡頭、車輪、操控、車漆、車款），未有完整一輪 | — |
 
 ## 18 個 AC

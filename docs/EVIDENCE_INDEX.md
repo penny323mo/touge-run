@@ -1,13 +1,15 @@
 # EVIDENCE INDEX
 
-更新：2026-11-12（build `0.1.0-m0+6fe4a879`）
+更新：2026-11-13（build `0.1.0-m0+7dd3a366`；最新測試 `B56-20261112T230336Z`）
 
 | 證據 | 路徑 | 對應 |
 |---|---|---|
 | Toolchain | `../_toolchain/godot-4.7.2/`（SHA512-SUMS.txt 驗證 OK；`4.7.2.stable.official.ed1daf0bf`） | B00 |
-| T0–T2 日誌 + JSON | `evidence/tests/<批次>-<UTC>/`（最新 `B14-20261112T013255Z`；每個目錄有 `commit.txt` + `worktree_dirty.txt`） | T0–T2 |
-| Build manifest | `evidence/builds/BUILD_MANIFEST-<commit>.json`（最新 `6fe4a87`，build SHA256 `257c8f98150cbadd181fb6912460d69f8c1a05fb2da5cfb3e201adacc9c74d74`） | AC-013 |
-| 正式網址 smoke | `evidence/web/PROD-smoke-*.json`（最新 `-20261112-j`）、截圖 `evidence/web/PROD*.png` | T4 |
+| T0–T2 日誌 + JSON | `evidence/tests/<批次>-<UTC>/`（最新 `B56-20261112T230336Z`；每個目錄有 `commit.txt` + `worktree_dirty.txt`） | T0–T2 |
+| Build manifest | `evidence/builds/BUILD_MANIFEST-<commit>.json`（B13 起每次部署一個；最新 `7dd3a36`） | AC-013 |
+| 正式網址 smoke | `evidence/web/PROD-smoke-*.json`（至 2026-11-12-l）、`PROD-smoke-*.txt`（之後，含 `tools/smoke_prod.sh` 輸出）；截圖 `evidence/web/PROD*.png` | T4 |
+| 實際傳輸量 | `evidence/web/PROD-transfer-size-20261112.txt`（32.7 MB，六條賽道時量；七條賽道後未重量） | §14.3 |
+| 自動降級實測（CPU 節流） | `evidence/web/B23-cpu-throttle-20x.json` | AC-017（部分） |
 | iPhone 真機（一次，B03 build） | `evidence/device/iphone-20261111-*.png` | T5（部分） |
 | CDP 多點觸控（舊 build） | `evidence/web/B01-desktop-chromium-cdp-touch.json` | AC-002（T4） |
 | 桌面 120 s 性能（舊測試場） | `evidence/web/B01-desktop-chromium-perf-120s.json` | AC-017（桌面部分） |
