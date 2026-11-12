@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+34519df5  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): ?track=TRK-01&car=muscle&s=1150, handbrake drift on the straight: chain 30 building (PROD31-drift-chain.png); the "close" cue was not triggered in this run; build 0.1.0-m0+34519df5; console/HTTP errors: 0
