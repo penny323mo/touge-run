@@ -196,8 +196,8 @@ static func _dress_prepared(body: Node3D, shell: MeshInstance3D, body_id: String
 			for sx: float in [-1.0, 1.0]:
 				parts.append(_box(Vector3(0.03, 0.12, 0.3), Vector3(x0 + sx * w * 0.35, deck + 0.16, rear_z - 0.2), dark))
 		"muscle":
-			var lip := _box(Vector3(w * 0.6, 0.045, 0.2), Vector3(x0, deck + 0.0, rear_z - 0.16), dark)
-			lip.rotation.x = deg_to_rad(14.0)
+			var lip := _box(Vector3(w * 0.5, 0.03, 0.12), Vector3(x0, deck - 0.01, rear_z - 0.12), dark)
+			lip.rotation.x = deg_to_rad(10.0)
 			parts.append(lip)
 		"sedan":
 			parts.append(_box(Vector3(w * 0.52, 0.03, 0.12), Vector3(x0, deck + 0.005, rear_z - 0.14), body_mat))

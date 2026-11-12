@@ -93,6 +93,7 @@ func _ready() -> void:
 	add_child(car)
 	var fx := CarFx.new()
 	fx.name = "Fx"
+	fx.loose_surface = float(theme["frost"]) > 0.0
 	car.add_child(fx)
 
 	camera = ChaseCamera.new()
@@ -107,6 +108,8 @@ func _ready() -> void:
 	speed_fx = SpeedFx.new()
 	speed_fx.name = "SpeedFx"
 	camera.add_child(speed_fx)
+	if float(theme["frost"]) > 0.0:
+		camera.add_child(_make_snowfall())
 
 	input_adapter = InputAdapter.new()
 	input_adapter.name = "InputAdapter"
@@ -299,6 +302,50 @@ func _auto_quality(stats: Dictionary) -> void:
 		print("[TougeRun] quality: render scale 0.75 (median fps %.0f)" % fps)
 	else:
 		_quality_locked = true
+
+
+## Snowfall that travels with the camera: flakes are emitted in a box ahead of and above the lens
+## (CPU particles: fine on WebGL 2).
+func _make_snowfall() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.name = "Snowfall"
+	p.amount = 320
+	p.lifetime = 1.6
+	p.preprocess = 1.6
+	p.local_coords = true          # the cloud rides with the camera: density stays the same at any speed
+	p.position = Vector3(0, 3.0, -7.0)
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	p.emission_box_extents = Vector3(6.5, 2.5, 6.0)
+	p.direction = Vector3(0.25, -1.0, 0.5)
+	p.spread = 12.0
+	p.gravity = Vector3.ZERO
+	p.initial_velocity_min = 3.2
+	p.initial_velocity_max = 5.0
+	p.scale_amount_min = 0.6
+	p.scale_amount_max = 1.4
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.075, 0.075)
+	p.mesh = quad
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.width = 16
+	tex.height = 16
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.albedo_texture = tex
+	m.albedo_color = Color(1, 1, 1, 0.9)
+	m.disable_fog = true
+	p.material_override = m
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return p
 
 
 func _toggle_music() -> void:

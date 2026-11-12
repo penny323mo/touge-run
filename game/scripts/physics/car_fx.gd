@@ -13,6 +13,8 @@ var _impact: AudioStreamPlayer
 var _smoke: Array[CPUParticles3D] = []
 var _rpm: float = 900.0
 var _skid_level: float = 0.0
+## Loose surface (snow): the rear wheels throw a spray whenever the car is moving, not only in a slide.
+var loose_surface: bool = false
 
 
 func _ready() -> void:
@@ -114,7 +116,7 @@ func _process(delta: float) -> void:
 	_skid.pitch_scale = 0.85 + 0.3 * _skid_level
 	_wind.volume_db = linear_to_db(maxf(pow(clampf(kmh / 190.0, 0.0, 1.0), 1.6) * 0.5, 0.0001))
 	_wind.pitch_scale = 0.8 + 0.5 * clampf(kmh / 190.0, 0.0, 1.0)
-	var smoking := sliding and t.on_ground and kmh > 35.0
+	var smoking := t.on_ground and ((sliding and kmh > 35.0) or (loose_surface and kmh > 25.0))
 	for p in _smoke:
 		p.emitting = smoking
 
