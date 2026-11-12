@@ -125,6 +125,8 @@ func _ready() -> void:
 	add_child(input_adapter)
 	input_adapter.frame_ready.connect(_on_frame)
 	input_adapter.pause_requested.connect(toggle_pause)
+	input_adapter.view_requested.connect(toggle_view)
+	camera.hood = SaveService.option("hood_view", false)
 
 	perf = PerformanceMonitor.new()
 	add_child(perf)
@@ -162,6 +164,8 @@ func _ready() -> void:
 	_music.volume_db = -19.0
 	hud.set_music_label(SaveService.option("music", true))
 	hud.music_button.pressed.connect(_toggle_music)
+	hud.view_button.pressed.connect(toggle_view)
+	hud.set_view_label(camera.hood)
 	if SaveService.option("music", true):
 		_play(_music)
 	hud.restart_button.pressed.connect(restart_run)
@@ -370,6 +374,15 @@ func _make_snowfall() -> CPUParticles3D:
 	p.material_override = m
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return p
+
+
+## Chase view <-> bonnet view (key C / V, or the pause-menu button). Remembered between sessions.
+func toggle_view() -> void:
+	camera.hood = not camera.hood
+	SaveService.set_option("hood_view", camera.hood)
+	hud.set_view_label(camera.hood)
+	if not camera.hood:
+		camera.snap_to_target()
 
 
 func _toggle_music() -> void:

@@ -1,0 +1,7 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/camera/chase_camera.gd
+ M game/scripts/core/main.gd
+ M game/scripts/input/input_adapter.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+?? evidence/tests/B31-20261112T085428Z/

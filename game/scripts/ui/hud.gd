@@ -14,6 +14,7 @@ var resume_button: Button
 var menu_button: Button
 var restart_button: Button
 var music_button: Button
+var view_button: Button
 var best_ms: int = 0
 var new_record: bool = false
 var title_text: String = ""
@@ -84,7 +85,12 @@ func _ready() -> void:
 	music_button = Button.new()
 	music_button.add_theme_font_size_override("font_size", 24)
 	pause_panel.add_child(music_button)
-	_place(music_button, Control.PRESET_CENTER, Rect2(-160, 190, 320, 64))
+	_place(music_button, Control.PRESET_CENTER, Rect2(-330, 190, 320, 64))
+	view_button = Button.new()
+	view_button.add_theme_font_size_override("font_size", 24)
+	pause_panel.add_child(view_button)
+	_place(view_button, Control.PRESET_CENTER, Rect2(10, 190, 320, 64))
+	set_view_label(false)
 	set_music_label(true)
 	var credits := Label.new()
 	credits.text = CREDITS
@@ -375,3 +381,7 @@ static func _place(c: Control, preset: int, r: Rect2) -> void:
 
 func set_music_label(on: bool) -> void:
 	music_button.text = Loc.t("MUSIC: ON" if on else "MUSIC: OFF")
+
+
+func set_view_label(hood: bool) -> void:
+	view_button.text = Loc.t("VIEW: BONNET" if hood else "VIEW: CHASE")

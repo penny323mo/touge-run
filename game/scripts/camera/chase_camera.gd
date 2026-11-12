@@ -14,6 +14,8 @@ extends Camera3D
 var target: ArcadeCar
 ## Dev/photo aid: rotates the camera around the car (degrees, 0 = behind). Not a gameplay feature.
 var orbit_deg: float = 0.0
+## Front view: the camera rides on the nose of the car and looks where the car points.
+var hood: bool = false
 var _dir: Vector3 = Vector3.FORWARD
 var _fov_v: float = 58.0   ## designed vertical FOV before the screen-shape correction
 ## 0..1: how upright the screen is (0 = landscape, 1 = opened foldable held upright). The camera then
@@ -33,6 +35,9 @@ func snap_to_target() -> void:
 
 func _physics_process(dt: float) -> void:
 	if target == null:
+		return
+	if hood and orbit_deg == 0.0:
+		_hood_view(dt)
 		return
 	var heading_dir := -target.global_transform.basis.z
 	heading_dir.y = 0.0
@@ -67,6 +72,29 @@ func _physics_process(dt: float) -> void:
 	var vp := get_viewport().get_visible_rect().size
 	fov = ScreenFit.fov_for_aspect(_fov_v, vp.x / maxf(vp.y, 1.0))   # squarer screens (opened foldables): keep the side view
 	_tall = ScreenFit.tall_bias(vp.x / maxf(vp.y, 1.0))
+
+
+## Where the front camera sits, in the car's local frame (front is -Z): just ahead of the nose, at
+## headlight height. Anywhere further back is inside one of the bodies (they differ in bonnet height),
+## and the camera would look through back faces.
+static func hood_offset(spec: CarSpec) -> Vector3:
+	return Vector3(0.0, 0.66, -(spec.length * 0.5 + 0.08))
+
+
+func _hood_view(dt: float) -> void:
+	var b := target.global_transform.basis
+	var fwd := -b.z
+	# Lean the view a little into the slide so the road stays on screen while the nose points away.
+	var vel := target.velocity
+	if vel.length() > 3.0 and target.state.drift_state != CarState.Drift.GRIP:
+		fwd = fwd.lerp(vel.normalized(), 0.3).normalized()
+	_dir = Vector3(fwd.x, 0.0, fwd.z).normalized()
+	global_position = target.global_transform * hood_offset(target.spec)
+	look_at(global_position + fwd * 12.0 - b.y * 0.35, b.y)
+	var ratio := clampf(target.state.speed() / target.spec.max_speed, 0.0, 1.0)
+	_fov_v = lerpf(_fov_v, lerpf(fov_min + 8.0, fov_max + 6.0, ratio), 1.0 - exp(-3.0 * dt))
+	var vp := get_viewport().get_visible_rect().size
+	fov = ScreenFit.fov_for_aspect(_fov_v, vp.x / maxf(vp.y, 1.0))
 
 
 func _desired_position() -> Vector3:

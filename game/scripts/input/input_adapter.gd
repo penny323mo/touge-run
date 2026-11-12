@@ -4,6 +4,7 @@ extends Node
 ## Runs before the car each tick (process_physics_priority = -100).
 
 signal pause_requested
+signal view_requested
 signal frame_ready(frame: VehicleInputFrame)
 
 const ACTIONS: Dictionary = {
@@ -14,6 +15,7 @@ const ACTIONS: Dictionary = {
 	"tr_drift": [KEY_SPACE],
 	"tr_reset": [KEY_R],
 	"tr_pause": [KEY_ESCAPE, KEY_P],
+	"tr_view": [KEY_C, KEY_V],
 }
 
 var touch: TouchState = TouchState.new()
@@ -47,6 +49,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		pause_requested.emit()
 	elif event.is_action_pressed("tr_reset"):
 		_reset_latched = true
+	elif event.is_action_pressed("tr_view"):
+		view_requested.emit()
 
 
 func _on_touch_edge(ctl: int) -> void:
