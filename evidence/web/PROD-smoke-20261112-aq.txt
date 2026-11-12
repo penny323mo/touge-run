@@ -1,0 +1,6 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+b7d1c05f  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390 emulated, CDP touch), build 0.1.0-m0+b7d1c05f:
+  ?track=TRK-07&car=muscle&s=1470 -> finish -> results card with three buttons (PROD42-results-three-buttons.png)
+  tap 下一條 -> TRK-01 (wraps from the last course), car still muscle, phase COUNTDOWN (the ?s= start is not re-applied)
+  Esc, tap 選單 -> the menu stays (PROD42-menu-after-deeplink.png: 山道 + V8 MUSCLE selected; the "甩尾最佳" line is visible there too)
+  console/HTTP errors: 0
