@@ -1,0 +1,5 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+875618d9  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, CDP touch; emulated viewport sizes, NOT a real iPhone Duo), build 0.1.0-m0+875618d9:
+  951x640 (inner display, landscape): menu + TRK-06 race by touch throttle, 133 km/h, not paused, median 120 fps
+  668x902 (inner display, upright):   stacked menu + race by touch throttle, 133 km/h, not paused (no rotate prompt), median 120 fps
+  console/HTTP errors: 0. Screenshots: PROD24-duo-*.png
