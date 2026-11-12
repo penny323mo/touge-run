@@ -42,6 +42,14 @@ static func get_theme(name: String) -> Dictionary:
 				"green_tint": Color(0.6, 0.72, 0.38), "sea": 16.0,
 				"bake": {"tree_count": 500, "tree_lat_min": 10.0, "tree_big_ratio": 0.25, "bush_rows": [[5.9, 7.6, 0.45]],
 					"tufts": true, "noise_amp": 0.7, "far_rise": 0.0, "sea_drop": 30.0, "buildings": false}}, true)
+		"night":
+			# Unlit mountain road at night: faint moonlight, the car's headlights do the work.
+			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.09, "sun_euler": Vector3(-52, -140, 0), "sun_energy": 0.16, "sun_color": Color(0.62, 0.72, 1.0),
+				"shadows": false, "ambient_energy": 0.5, "fog_color": Color(0.02, 0.03, 0.05), "fog_density": 0.006,
+				"road_tint": Color(0.85, 0.87, 0.95), "green_tint": Color(0.4, 0.55, 0.42), "foliage_tone": Color(0.42, 0.5, 0.56),
+				"headlight": true, "fill_light": true,
+				"bake": {"tree_count": 1300, "tree_lat_min": 8.5, "tree_big_ratio": 0.5, "bush_rows": [[5.9, 7.6, 0.55], [7.8, 10.5, 0.35]],
+					"tufts": true, "noise_amp": 1.0, "far_rise": 36.0, "buildings": false}}, true)
 		"city":
 			# Downtown street circuit at dusk: low warm sun, glass reflecting the sky, shop fronts lit.
 			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.25, "sun_euler": Vector3(-13, 118, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.68, 0.45),

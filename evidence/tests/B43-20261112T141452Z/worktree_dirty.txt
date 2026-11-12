@@ -1,0 +1,13 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/track_theme.gd
+ M game/scripts/race/track_catalog.gd
+ M game/scripts/ui/loc.gd
+?? evidence/tests/B43-20261112T141452Z/
+?? game/assets/models/trk07_bake.json
+?? game/assets/models/trk07_bushes.res
+?? game/assets/models/trk07_terrain.res
+?? game/assets/models/trk07_trees.res
+?? game/assets/models/trk07_trees_b.res
+?? game/assets/models/trk07_tufts.res
+?? game/resources/ghosts/trk-07-rev.res
+?? game/resources/ghosts/trk-07.res

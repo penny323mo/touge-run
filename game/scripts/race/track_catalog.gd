@@ -89,6 +89,26 @@ const COAST: Array = [
 	["S", 200.0, 0.0],
 ]
 
+## Night run over a pass: climbs through linked bends to a summit hairpin, then drops down the far side.
+const NIGHT: Array = [
+	["S", 180.0, 0.02],
+	["L", 60.0, 60.0, 0.04],
+	["S", 80.0, 0.05],
+	["R", 45.0, 90.0, 0.05],
+	["S", 70.0, 0.04],
+	["L", 38.0, 110.0, 0.04],
+	["S", 150.0, 0.03],
+	["R", 24.0, 175.0, 0.01],     # summit hairpin
+	["S", 120.0, -0.04],
+	["L", 50.0, 70.0, -0.05],
+	["R", 50.0, 70.0, -0.05],     # S-bend on the descent
+	["S", 170.0, -0.04],
+	["L", 30.0, 140.0, -0.04],
+	["S", 90.0, -0.03],
+	["R", 70.0, 60.0, -0.02],
+	["S", 180.0, -0.01],
+]
+
 const CITY: Array = [
 	["S", 220.0, 0.0],
 	["R", 20.0, 90.0, 0.0],
@@ -125,6 +145,8 @@ static func all() -> Array:
 			"blurb": "Five stacked hairpins"},
 		{"id": "TRK-06", "name": "COAST HIGHWAY", "theme": "coast", "segments": COAST, "start_y": 40.0,
 			"blurb": "Fast sweepers above the sea"},
+		{"id": "TRK-07", "name": "MIDNIGHT PASS", "theme": "night", "segments": NIGHT, "start_y": 30.0,
+			"blurb": "Dark climb, headlights only"},
 	]
 
 

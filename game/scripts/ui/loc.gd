@@ -24,13 +24,14 @@ const ZH := {
 	"SPEED": "極速", "ACCEL": "加速", "GRIP": "抓地", "DRIFT": "甩尾",
 	"GOLD": "金牌", "SILVER": "銀牌", "BRONZE": "銅牌",
 	# courses
-	"MOUNTAIN PASS": "山道", "FOREST RUN": "森林", "SNOW RIDGE": "雪嶺", "DOWNTOWN DUSK": "黃昏市區", "SUNSET HAIRPINS": "夕陽髮夾", "COAST HIGHWAY": "海岸公路",
+	"MOUNTAIN PASS": "山道", "FOREST RUN": "森林", "SNOW RIDGE": "雪嶺", "DOWNTOWN DUSK": "黃昏市區", "SUNSET HAIRPINS": "夕陽髮夾", "COAST HIGHWAY": "海岸公路", "MIDNIGHT PASS": "午夜山道",
 	"Downhill, 3 hairpins": "落山，三個髮夾彎",
 	"Misty, flowing bends": "晨霧，連續彎",
 	"Low grip, brake early": "路滑，早啲煞車",
 	"Street circuit, 90-degree turns": "街道賽，直角彎",
 	"Five stacked hairpins": "五連髮夾彎",
 	"Fast sweepers above the sea": "臨海高速彎",
+	"Dark climb, headlights only": "夜間爬坡，全靠車頭燈",
 	# cars
 	"Supercar: fastest, most grip": "超跑：最快、抓地最好",
 	"Balanced all-rounder": "平衡全能",
