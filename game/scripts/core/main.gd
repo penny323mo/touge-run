@@ -282,7 +282,7 @@ func _add_car_lights() -> void:
 		fill.position = Vector3(0, 7.0, 1.0)
 		fill.omni_range = 30.0
 		fill.omni_attenuation = 0.8
-		fill.light_energy = 4.5
+		fill.light_energy = float(theme.get("fill_energy", 4.5))
 		fill.light_color = Color(1.0, 0.82, 0.58)
 		fill.shadow_enabled = false
 		car.add_child(fill)
