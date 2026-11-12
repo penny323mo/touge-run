@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+0799492b  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390, CDP touch; emulated): tapped 海岸公路 in the two-column course list (PROD28-menu-two-columns-phone.png) then 開始 -> race started on TRK-06 with gt; build 0.1.0-m0+0799492b; console/HTTP errors: 0
