@@ -11,6 +11,7 @@ const SHAKE_HIT := 0.16     ## metres at a full-trauma impact
 var camera: ChaseCamera
 var level: float = 0.0      ## 0..1, smoothed
 var trauma: float = 0.0     ## 0..1, decays
+var streaks_enabled: bool = true   ## turned off by the quality ladder on slow devices
 var _streaks: CPUParticles3D
 var _streak_mat: StandardMaterial3D
 var _vignette: ColorRect
@@ -80,7 +81,7 @@ func _process(dt: float) -> void:
 	trauma = maxf(0.0, trauma - 2.2 * dt)
 	_t += dt
 
-	_streaks.emitting = level > 0.03
+	_streaks.emitting = streaks_enabled and level > 0.03
 	_streak_mat.albedo_color.a = 0.34 * level
 	(_vignette.material as ShaderMaterial).set_shader_parameter("strength", 0.55 * level + 0.3 * trauma)
 

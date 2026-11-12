@@ -24,6 +24,8 @@ var sun: DirectionalLight3D
 var world_env: Environment
 var is_phone: bool = false
 var shadows_on: bool = true
+var fx_on: bool = true
+var _snowfall: CPUParticles3D
 var _quality_locked: bool = false
 const SKY_YAW_DEG := 0.0
 const GHOST_ALPHA := 0.55
@@ -111,7 +113,10 @@ func _ready() -> void:
 	speed_fx.name = "SpeedFx"
 	camera.add_child(speed_fx)
 	if float(theme["frost"]) > 0.0:
-		camera.add_child(_make_snowfall())
+		_snowfall = _make_snowfall()
+		if is_phone:
+			_snowfall.amount = 170          # phones: half the flakes
+		camera.add_child(_snowfall)
 
 	input_adapter = InputAdapter.new()
 	input_adapter.name = "InputAdapter"
@@ -289,21 +294,34 @@ func _auto_quality(stats: Dictionary) -> void:
 	if _quality_locked or float(stats.get("window_s", 0.0)) < 6.0:
 		return
 	var fps := float(stats.get("median_fps", 60.0))
-	if shadows_on and fps < 40.0:
-		set_shadows(false)
-		perf.reset()
-		print("[TougeRun] quality: shadows off (median fps %.0f)" % fps)
-	elif fps < 34.0 and (get_viewport().msaa_3d != Viewport.MSAA_DISABLED or world_env.glow_enabled):
-		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
-		world_env.glow_enabled = false
-		perf.reset()
-		print("[TougeRun] quality: MSAA + glow off (median fps %.0f)" % fps)
-	elif not shadows_on and fps < 28.0 and get_viewport().scaling_3d_scale > 0.8:
-		get_viewport().scaling_3d_scale = 0.75
-		perf.reset()
-		print("[TougeRun] quality: render scale 0.75 (median fps %.0f)" % fps)
-	else:
-		_quality_locked = true
+	var step := QualityLadder.next_step(fps, {"shadows": shadows_on,
+		"msaa_glow": get_viewport().msaa_3d != Viewport.MSAA_DISABLED or world_env.glow_enabled,
+		"fx": fx_on, "scale": get_viewport().scaling_3d_scale > 0.8})
+	match step:
+		"shadows":
+			set_shadows(false)
+		"msaa_glow":
+			get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+			world_env.glow_enabled = false
+		"fx":
+			set_fx(false)
+		"scale":
+			get_viewport().scaling_3d_scale = 0.75
+		_:
+			_quality_locked = true
+			return
+	perf.reset()
+	print("[TougeRun] quality: %s off (median fps %.0f)" % [step, fps])
+
+
+## Decorative particles (wind streaks, snowfall). Tyre smoke and sparks stay: they are gameplay feedback.
+func set_fx(on: bool) -> void:
+	fx_on = on
+	if speed_fx != null:
+		speed_fx.streaks_enabled = on
+	if _snowfall != null:
+		_snowfall.emitting = on
+		_snowfall.visible = on
 
 
 ## Snowfall that travels with the camera: flakes are emitted in a box ahead of and above the lens
@@ -488,7 +506,7 @@ func _process(delta: float) -> void:
 			"touch": {"fingers": input_adapter.touch.finger_count(), "desc": input_adapter.touch.debug_string()},
 			"paused": get_tree().paused,
 			"track": track_def.get("id", ""), "reverse": reverse, "car": car_def.get("id", ""), "best_ms": best_ms,
-			"quality": {"shadows": shadows_on, "render_scale": get_viewport().scaling_3d_scale, "msaa": get_viewport().msaa_3d, "glow": world_env.glow_enabled},
+			"quality": {"shadows": shadows_on, "fx": fx_on, "render_scale": get_viewport().scaling_3d_scale, "msaa": get_viewport().msaa_3d, "glow": world_env.glow_enabled},
 			"run": {"time_s": snappedf((director.final_ms() / 1000.0) if director != null else 0.0, 0.001), "finished": finished, "progress": snappedf(_progress, 0.0001)},
 			"race": race,
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},

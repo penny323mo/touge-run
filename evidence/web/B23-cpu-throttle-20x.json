@@ -1,0 +1,5 @@
+{"what":"local build, desktop Chromium via Playwright, CDP Emulation.setCPUThrottlingRate rate=20, TRK-03 (snow) + gt, throttle held; snapshots every 8 s",
+ "snaps":[{"fps":36,"q":{"fx":true,"glow":true,"msaa":2,"render_scale":1,"shadows":true}},{"fps":20,"q":{"fx":true,"glow":false,"msaa":0,"render_scale":1,"shadows":false}},{"fps":39.8,"q":{"fx":true,"glow":false,"msaa":0,"render_scale":1,"shadows":false}},{"fps":40,"q":{"fx":true,"glow":false,"msaa":0,"render_scale":1,"shadows":false}},{"fps":39.4,"q":{"fx":true,"glow":false,"msaa":0,"render_scale":1,"shadows":false}},{"fps":37.2,"q":{"fx":true,"glow":false,"msaa":0,"render_scale":1,"shadows":false}}],
+ "logs":["[TougeRun] quality: shadows off (median fps 36)","[TougeRun] quality: msaa_glow off (median fps 30)"],
+ "errors":[],
+ "caveat":"CPU throttling only; the GPU is not slowed, so this is not an iPhone measurement. It shows the ladder steps fire and then lock once the frame rate recovers."}

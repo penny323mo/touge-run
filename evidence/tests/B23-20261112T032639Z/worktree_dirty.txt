@@ -1,0 +1,7 @@
+ M game/scripts/camera/speed_fx.gd
+ M game/scripts/core/main.gd
+?? evidence/tests/B23-20261112T032639Z/
+?? game/scripts/core/quality_ladder.gd
+?? game/scripts/core/quality_ladder.gd.uid
+?? tests/unit/test_quality_ladder.gd
+?? tests/unit/test_quality_ladder.gd.uid
