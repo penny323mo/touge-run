@@ -1,0 +1,6 @@
+Measured 2026-11-13 against https://touge-run-five.vercel.app (build 0.1.0-m0+7dd3a366, seven courses), curl with "Accept-Encoding: br, gzip", size_download per file:
+  .pck   23,744,485 bytes (br)
+  .wasm   9,550,647 bytes (br)
+  other     120,081 bytes
+  TOTAL  33,415,213 bytes  (~33.4 MB)   -- Master Plan §14.3 target: transfer <= 80 MB
+Uncompressed build total: 71.4 MB.  Previous measurement (six courses, build 733fc5f2): 32.7 MB.

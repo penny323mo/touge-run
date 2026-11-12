@@ -8,7 +8,7 @@
 | T0–T2 日誌 + JSON | `evidence/tests/<批次>-<UTC>/`（最新 `B56-20261112T230336Z`；每個目錄有 `commit.txt` + `worktree_dirty.txt`） | T0–T2 |
 | Build manifest | `evidence/builds/BUILD_MANIFEST-<commit>.json`（B13 起每次部署一個；最新 `7dd3a36`） | AC-013 |
 | 正式網址 smoke | `evidence/web/PROD-smoke-*.json`（至 2026-11-12-l）、`PROD-smoke-*.txt`（之後，含 `tools/smoke_prod.sh` 輸出）；截圖 `evidence/web/PROD*.png` | T4 |
-| 實際傳輸量 | `evidence/web/PROD-transfer-size-20261112.txt`（32.7 MB，六條賽道時量；七條賽道後未重量） | §14.3 |
+| 實際傳輸量 | `evidence/web/PROD-transfer-size-20261113.txt`（33.4 MB，七條賽道；之前六條時 32.7 MB） | §14.3 |
 | 自動降級實測（CPU 節流） | `evidence/web/B23-cpu-throttle-20x.json` | AC-017（部分） |
 | iPhone 真機（一次，B03 build） | `evidence/device/iphone-20261111-*.png` | T5（部分） |
 | CDP 多點觸控（舊 build） | `evidence/web/B01-desktop-chromium-cdp-touch.json` | AC-002（T4） |
