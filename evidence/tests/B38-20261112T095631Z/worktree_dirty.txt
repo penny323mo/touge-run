@@ -1,0 +1,4 @@
+ M game/scripts/race/ghost_run.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_ghost_run.gd
+?? evidence/tests/B38-20261112T095631Z/

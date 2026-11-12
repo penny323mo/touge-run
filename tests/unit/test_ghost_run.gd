@@ -32,3 +32,15 @@ func test_save_and_load_round_trip() -> void:
 		check((l.sample(4.9)["pos"] as Vector3).distance_to(Vector3(49, 2, -49)) < 0.01, "last sample intact")
 	GhostRun.wipe("UNIT|fwd", "gt")
 	check(GhostRun.load_run("UNIT|fwd", "gt") == null, "wiped")
+
+
+func test_wipe_all_removes_every_saved_ghost() -> void:
+	GhostRun.wipe_all()
+	var g := GhostRun.new()
+	for i in 30:
+		g.record(i * 0.1, Vector3(i, 0, 0), 0.0)
+	check(g.save("TRK-05-REV", "muscle") and g.save("TRK-01", "gt"), "two ghosts saved")
+	check(GhostRun.load_run("TRK-05-REV", "muscle") != null, "saved ghost loads")
+	check(GhostRun.wipe_all() == 2, "both files removed")
+	check(GhostRun.load_run("TRK-05-REV", "muscle") == null and GhostRun.load_run("TRK-01", "gt") == null, "nothing left to load")
+	check(GhostRun.wipe_all() == 0, "second call finds nothing")

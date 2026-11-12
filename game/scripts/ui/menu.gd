@@ -190,13 +190,13 @@ func _build_ui() -> void:
 	_dir_button.pressed.connect(func() -> void:
 		GameConfig.reverse = not GameConfig.reverse
 		_select_track(_track_i))
-	_lang_button = _button("EN" if Loc.lang != "en" else Loc.NAME_ZH, 18)
+	_lang_button = _button("EN" if Loc.lang != "en" else Loc.NAME_ZH, 22)
 	_lang_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_lang_button.pressed.connect(func() -> void:
 		SaveService.set_option("lang_en", Loc.lang != "en")
 		Loc.lang = "en" if Loc.lang != "en" else "zh"
 		get_tree().reload_current_scene())
-	_clear_button = _button(Loc.t("CLEAR RECORDS"), 16)
+	_clear_button = _button(Loc.t("CLEAR RECORDS"), 20)
 	_clear_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_clear_button.pressed.connect(_on_clear_pressed)
 	_start = _button(Loc.t("START"), 40)
@@ -293,10 +293,7 @@ func _on_clear_pressed() -> void:
 		return
 	_clear_armed_ms = 0
 	SaveService.clear_records()
-	for def: Dictionary in _tracks:
-		for rev: bool in [false, true]:
-			for car: Dictionary in _cars:
-				GhostRun.wipe(TrackCatalog.run_key(def, rev), car["id"])
+	GhostRun.wipe_all()
 	_clear_button.text = Loc.t("RECORDS CLEARED")
 	queue_redraw()
 	if _badges != null:

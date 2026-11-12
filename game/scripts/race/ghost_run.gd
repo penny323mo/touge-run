@@ -82,3 +82,17 @@ static func wipe(run_key: String, car_id: String) -> void:
 	var p := path_for(run_key, car_id)
 	if FileAccess.file_exists(p):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+
+
+## Removes the saved ghost of every course, direction and car (player action "clear records").
+## Returns how many files were removed.
+static func wipe_all() -> int:
+	var n := 0
+	for def: Dictionary in TrackCatalog.all():
+		for rev: bool in [false, true]:
+			for car: Dictionary in CarCatalog.all():
+				var key := TrackCatalog.run_key(def, rev)
+				if FileAccess.file_exists(path_for(key, car["id"])):
+					wipe(key, car["id"])
+					n += 1
+	return n
