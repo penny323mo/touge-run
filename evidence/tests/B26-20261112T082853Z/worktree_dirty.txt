@@ -1,0 +1,9 @@
+ M game/assets/shaders/blob_shadow.gdshader
+ M game/scripts/physics/car_fx.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M game/scripts/race/medals.gd
+ M game/scripts/ui/hud.gd
+ M tests/unit/test_medals.gd
+?? evidence/tests/B26-20261112T082853Z/
+?? game/assets/shaders/smoke.gdshader
+?? game/assets/shaders/smoke.gdshader.uid

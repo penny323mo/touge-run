@@ -88,14 +88,9 @@ func _make_smoke() -> CPUParticles3D:
 	tex.fill_to = Vector2(1.0, 0.5)
 	tex.width = 64
 	tex.height = 64
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	m.vertex_color_use_as_albedo = true
-	m.albedo_texture = tex
-	m.albedo_color = Color(0.93, 0.93, 0.95)
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var m := ShaderMaterial.new()
+	m.shader = load("res://game/assets/shaders/smoke.gdshader")
+	m.set_shader_parameter("tex", tex)
 	p.material_override = m
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return p

@@ -29,3 +29,17 @@ func test_every_course_has_a_pace_lap() -> void:
 			var key := TrackCatalog.run_key(def, rev)
 			var ms := Medals.pace_ms(key)
 			check(ms > 50000 and ms < 120000, "%s pace lap %d ms" % [key, ms])
+
+
+func test_badge_pop_animation() -> void:
+	check(Medals.pop_scale(0.0) == 0.0 and Medals.pop_scale(0.3) == 0.0, "hidden before the delay")
+	var peak := 0.0
+	var prev_ok := true
+	for i in 60:
+		var v := Medals.pop_scale(0.35 + i * 0.0075)
+		peak = maxf(peak, v)
+		prev_ok = prev_ok and v >= 0.0 and v < 1.5
+	check(prev_ok, "stays within 0..1.5")
+	check(peak > 1.05, "overshoots full size (peak %.2f)" % peak)
+	near(Medals.pop_scale(0.8), 1.0, 0.001, "settled at full size")
+	near(Medals.pop_scale(5.0), 1.0, 0.001, "stays at full size")

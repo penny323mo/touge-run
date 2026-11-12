@@ -36,6 +36,17 @@ static func next_rank(rank: int) -> int:
 	return rank + 1 if rank < Rank.GOLD else Rank.NONE
 
 
+## Size factor of the medal badge on the results card, `age` seconds after the card appears:
+## hidden for a beat, pops past full size, settles at 1.
+static func pop_scale(age: float) -> float:
+	var t := (age - 0.35) / 0.45
+	if t <= 0.0:
+		return 0.0
+	if t >= 1.0:
+		return 1.0
+	return 1.0 + 0.45 * sin(t * PI) * (1.0 - t) - pow(1.0 - t, 3.0)
+
+
 ## Pace lap for a run key ("TRK-01", "TRK-01-REV"); 0 when no pace run is baked.
 static func pace_ms(run_key: String) -> int:
 	var path := "res://game/resources/ghosts/%s.res" % run_key.to_lower()

@@ -443,7 +443,7 @@ static func _contact_shadow(visual: Node3D, spec: CarSpec) -> void:
 	var blob := MeshInstance3D.new()
 	blob.name = "ContactShadow"
 	var q := QuadMesh.new()
-	q.size = Vector2(spec.width * 1.5, spec.length * 1.25)
+	q.size = Vector2(spec.width * 1.3, spec.length * 1.15)   # just past the body outline: a wider card reads as a black patch from a high camera
 	blob.mesh = q
 	blob.rotation.x = -PI * 0.5
 	blob.position = Vector3(0.12, 0.035, 0.1)

@@ -35,6 +35,7 @@ var ghost_world: Vector3 = Vector3.ZERO
 var _font: Font
 var _speed_kmh: float = 0.0
 var _rpm: float = 900.0
+var _results_at_ms: int = 0
 var free_rev_rpm: float = 0.0     ## engine speed while revving on the start line (0 = not revving)
 var _gear_text: String = "1"
 var _drift: bool = false
@@ -114,6 +115,7 @@ func _ready() -> void:
 
 func _set_results(v: Dictionary) -> void:
 	results = v
+	_results_at_ms = Time.get_ticks_msec()
 	if results_panel != null:
 		results_panel.visible = not v.is_empty()
 	queue_redraw()
@@ -245,8 +247,11 @@ func _draw_results(vp: Vector2) -> void:
 		var nxt := Medals.next_rank(medal)
 		var my := card.position.y + 126
 		if medal > 0:
-			draw_circle(Vector2(c.x - 78, my - 8), 11.0, Medals.COLORS[medal])
-			_centred(Loc.t("%s MEDAL") % Loc.t(Medals.NAMES[medal]), Vector2(c.x + 14, my), 22, Medals.COLORS[medal])
+			var pop := Medals.pop_scale((Time.get_ticks_msec() - _results_at_ms) / 1000.0)
+			if pop > 0.0:
+				draw_circle(Vector2(c.x - 78, my - 8), 11.0 * pop, Medals.COLORS[medal])
+				draw_arc(Vector2(c.x - 78, my - 8), 15.0 * pop, 0.0, TAU, 28, Color(Medals.COLORS[medal], 0.5), 2.0, true)
+				_centred(Loc.t("%s MEDAL") % Loc.t(Medals.NAMES[medal]), Vector2(c.x + 14, my), 22, Medals.COLORS[medal])
 		var gap := (int(results.get("final_ms", 0)) - pace) / 1000.0
 		_centred(Loc.t("vs pace car  %s%.3f s") % ["-" if gap < 0.0 else "+", absf(gap)], Vector2(c.x, card.position.y + 290),
 			18, Color(0.4, 1.0, 0.5) if gap < 0.0 else Color(1.0, 0.6, 0.5))
