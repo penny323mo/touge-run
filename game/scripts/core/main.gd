@@ -145,6 +145,14 @@ func _ready() -> void:
 	if web.query_param("shadows") == "0":
 		set_shadows(false)
 		_quality_locked = true
+	# Dev aid: ?quality=low applies every step of the quality ladder at once (what the slowest device ends up with).
+	if web.query_param("quality") == "low":
+		set_shadows(false)
+		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+		world_env.glow_enabled = false
+		set_fx(false)
+		get_viewport().scaling_3d_scale = 0.75
+		_quality_locked = true
 	# Dev aid: ?s=<metres> starts at that distance along the track (not a gameplay feature).
 	var s_param := web.query_param("s") if _first_query else ""   # like the other URL selections: first load only
 	if track_path != null and s_param.is_valid_float():
