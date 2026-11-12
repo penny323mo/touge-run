@@ -16,6 +16,9 @@ var _rpm: float = 900.0
 var _skid_level: float = 0.0
 ## Loose surface (snow): the rear wheels throw a spray whenever the car is moving, not only in a slide.
 var loose_surface: bool = false
+## Throttle held on the start line while the car is locked (0..1): free-revs the engine note.
+var rev_throttle: float = 0.0
+var _launch_t: float = 0.0
 
 
 func _ready() -> void:
@@ -106,9 +109,9 @@ func _process(delta: float) -> void:
 	var inp := car.input_frame
 	var reverse := t.forward_speed_mps < -0.5
 	# Engine: pitch follows the displayed revs (so gear changes are audible), louder on throttle.
-	_rpm = lerpf(_rpm, GearDisplay.rpm_for(kmh, reverse) + inp.throttle * 350.0, 1.0 - exp(-10.0 * delta))
+	_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(kmh, reverse) + inp.throttle * 350.0, free_rev_rpm(rev_throttle)), 1.0 - exp(-10.0 * delta))
 	_engine.pitch_scale = clampf(_rpm / 2400.0, 0.4, 3.6)
-	_engine.volume_db = lerpf(_engine.volume_db, lerpf(-15.0, -6.0, inp.throttle), 1.0 - exp(-8.0 * delta))
+	_engine.volume_db = lerpf(_engine.volume_db, lerpf(-15.0, -6.0, maxf(inp.throttle, rev_throttle)), 1.0 - exp(-8.0 * delta))
 	# Tyres: squeal with slip angle, harder with speed; also under heavy braking.
 	var sliding := t.drift_state == "DRIFTING" or t.drift_state == "INITIATING"
 	var slip := clampf((absf(t.slip_angle_deg) - 5.0) / 22.0, 0.0, 1.0)
@@ -119,9 +122,27 @@ func _process(delta: float) -> void:
 	_skid.pitch_scale = 0.85 + 0.3 * _skid_level
 	_wind.volume_db = linear_to_db(maxf(pow(clampf(kmh / 190.0, 0.0, 1.0), 1.6) * 0.5, 0.0001))
 	_wind.pitch_scale = 0.8 + 0.5 * clampf(kmh / 190.0, 0.0, 1.0)
-	var smoking := t.on_ground and ((sliding and kmh > 35.0) or (loose_surface and kmh > 25.0))
+	_launch_t = maxf(0.0, _launch_t - delta)
+	var smoking := t.on_ground and ((sliding and kmh > 35.0) or (loose_surface and kmh > 25.0) or _launch_t > 0.0)
 	for p in _smoke:
 		p.emitting = smoking
+
+
+## Engine speed while free-revving on the line: idle at no throttle, near the limiter at full.
+static func free_rev_rpm(throttle: float) -> float:
+	return 0.0 if throttle <= 0.0 else lerpf(1500.0, 6800.0, clampf(throttle, 0.0, 1.0))
+
+
+## GO with the engine on the boil: a short burst of wheelspin smoke off the line.
+func launch() -> void:
+	if rev_throttle > 0.5:
+		_launch_t = 0.9
+	rev_throttle = 0.0
+
+
+## Displayed engine speed (HUD tachometer follows the same value the sound uses).
+func rpm() -> float:
+	return _rpm
 
 
 ## One-shot spark burst, fired at the contact point of a wall hit.

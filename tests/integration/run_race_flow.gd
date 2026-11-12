@@ -42,6 +42,9 @@ func _run() -> void:
 	_check(car.global_position.distance_to(p0) < 0.3, "car held during the countdown (moved %.2f m)" % car.global_position.distance_to(p0))
 	_check(dir.time_ms() == 0, "timer at zero during the countdown")
 	_check(hud.countdown >= 1, "HUD shows the countdown")
+	var fx: CarFx = main.get("car_fx")
+	_check(fx.rev_throttle > 0.9, "throttle on the line revs the engine (rev %.2f)" % fx.rev_throttle)
+	_check(fx.rpm() > 5000.0 and hud.free_rev_rpm > 5000.0, "engine note and tachometer rise while held (%.0f rpm)" % fx.rpm())
 
 	# 2. drive with the autopilot; recover once mid-run
 	var driver := PathDriver.new(path)
@@ -67,6 +70,7 @@ func _run() -> void:
 			_check(absf((car.global_position - path.positions[i]).dot(path.right(i))) < 0.5, "recovery puts the car on the centreline")
 			driver.index = i
 		t += 1.0 / 60.0
+	_check(fx.rev_throttle == 0.0, "free-rev cleared once the race is running")
 	_check(dir.phase == RaceDirector.Phase.FINISHED, "race finished (phase %s)" % RaceDirector.Phase.keys()[dir.phase])
 	_check(dir.splits_ms.size() == 2, "both sector splits recorded")
 	_check(dir.penalty_ms == RaceDirector.RESET_PENALTY_MS, "one reset penalty applied")

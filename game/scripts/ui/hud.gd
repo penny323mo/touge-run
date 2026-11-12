@@ -35,6 +35,7 @@ var ghost_world: Vector3 = Vector3.ZERO
 var _font: Font
 var _speed_kmh: float = 0.0
 var _rpm: float = 900.0
+var free_rev_rpm: float = 0.0     ## engine speed while revving on the start line (0 = not revving)
 var _gear_text: String = "1"
 var _drift: bool = false
 var _time_s: float = 0.0
@@ -145,7 +146,7 @@ func set_track(path: TrackPath) -> void:
 func show_state(t: CarTelemetry, perf: Dictionary, touch_dbg: String, run_time: float, finished: bool, progress: float, build_text: String) -> void:
 	_speed_kmh = t.speed_kmh
 	var reverse := t.forward_speed_mps < -0.5
-	_rpm = lerpf(_rpm, GearDisplay.rpm_for(t.speed_kmh, reverse), 0.25)
+	_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(t.speed_kmh, reverse), free_rev_rpm), 0.25)
 	_gear_text = "R" if reverse else str(GearDisplay.gear_for(t.speed_kmh))
 	_drift = t.drift_state == "DRIFTING" or t.drift_state == "INITIATING"
 	_time_s = run_time

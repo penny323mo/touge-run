@@ -7,6 +7,7 @@ var input_adapter: InputAdapter
 var car: ArcadeCar
 var camera: ChaseCamera
 var speed_fx: SpeedFx
+var car_fx: CarFx
 var hud: Hud
 var touch_controls: TouchControls
 var perf: PerformanceMonitor
@@ -96,6 +97,7 @@ func _ready() -> void:
 	car.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(car)
 	var fx := CarFx.new()
+	car_fx = fx
 	fx.name = "Fx"
 	fx.loose_surface = float(theme["frost"]) > 0.0
 	car.add_child(fx)
@@ -404,7 +406,10 @@ func _on_frame(frame: VehicleInputFrame) -> void:
 		# After the finish: brake to a stop, then release (a held brake at standstill means reverse).
 		hold.brake = 1.0 if director.phase == RaceDirector.Phase.FINISHED and car.state.v_fwd > 0.6 else 0.0
 		car.set_input(hold)
+		# On the line: the throttle revs the engine (sound + tachometer) but the car stays put.
+		car_fx.rev_throttle = frame.throttle if director.phase == RaceDirector.Phase.COUNTDOWN else 0.0
 	else:
+		car_fx.rev_throttle = 0.0
 		car.set_input(frame)
 
 
@@ -441,6 +446,8 @@ func restart_run() -> void:
 
 func _on_countdown_tick(number: int) -> void:
 	_play(_go if number == 0 else _beep)
+	if number == 0:
+		car_fx.launch()
 
 
 func _on_checkpoint(index: int, time_ms: int) -> void:
@@ -481,6 +488,7 @@ func _process(delta: float) -> void:
 	var finished := director != null and director.phase == RaceDirector.Phase.FINISHED
 	hud.new_record = new_record and finished
 	hud.countdown = director.countdown_number() if director != null else 0
+	hud.free_rev_rpm = CarFx.free_rev_rpm(car_fx.rev_throttle) if car_fx != null else 0.0
 	hud.go_flash = director != null and director.phase == RaceDirector.Phase.RUNNING and director.elapsed < 0.9
 	hud.penalty_ms = director.penalty_ms if director != null else 0
 	_split_timer = maxf(_split_timer - delta, 0.0)
