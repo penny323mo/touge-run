@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+f6df3c57  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): ?track=TRK-07&car=coupe&s=250 with the final fill_energy 2.6 (PROD41-night-coupe-fill-2.6.png): body no longer washed out, road near the car still readable; 71 km/h; build 0.1.0-m0+f6df3c57; console/HTTP errors: 0
