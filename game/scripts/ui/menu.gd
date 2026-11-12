@@ -222,6 +222,7 @@ func _layout() -> void:
 	var vp := size
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	var top := _top()
+	var en_size := 24
 	for i in _track_buttons.size():
 		# Clip first: a button's minimum size follows its text, so placing it before clipping lets a
 		# long English name push the button past its cell.
@@ -235,11 +236,16 @@ func _layout() -> void:
 			label = label.get_slice(" ", 0)       # long English name in a narrow cell: first word only
 		_track_buttons[i].text = label
 		_track_buttons[i].add_theme_font_size_override("font_size", fit_font_size(_font, label, room, 24, 12))
+		if Loc.lang == "en":
+			en_size = mini(en_size, fit_font_size(_font, label, room, 24, 12))
 		for sn: String in ["normal", "hover", "pressed", "disabled"]:      # keep the name clear of the medal dots
 			var sb := _track_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat
 			sb.content_margin_right = 52.0
 			sb.content_margin_left = 18.0 if _track_cols() == 1 else 10.0
 		_place(_track_buttons[i], cell)
+	if Loc.lang == "en":                    # English names differ a lot in length: one size for the whole list
+		for b: Button in _track_buttons:
+			b.add_theme_font_size_override("font_size", en_size)
 	for i in _car_buttons.size():
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
