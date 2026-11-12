@@ -1,0 +1,10 @@
+ M game/scripts/core/main.gd
+ M game/scripts/core/save_service.gd
+ M game/scripts/ui/hud.gd
+ M tests/integration/run_race_flow.gd
+ M tests/unit/test_save_options.gd
+?? evidence/tests/B32-20261112T090103Z/
+?? evidence/web/PROD26-after-toggle-by-touch.png
+?? evidence/web/PROD26-pause-menu-after-view-tap.png
+?? evidence/web/PROD26-pause-menu-touch.png
+?? evidence/web/PROD26-view-toggle-touch.txt

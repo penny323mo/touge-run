@@ -36,6 +36,7 @@ var _beep: AudioStreamPlayer
 var _go: AudioStreamPlayer
 var _music: AudioStreamPlayer
 var _split_text: String = ""
+var _record_splits: Array = []
 var _split_timer: float = 0.0
 var _progress: float = 0.0
 var _progress_index: int = -1
@@ -189,6 +190,7 @@ func _ready() -> void:
 		_progress_index = track_path.nearest_index(car.global_position)
 		car.wall_hit.connect(func(_impact: float) -> void: _wall_hit_pending = true)
 		best_drift = SaveService.best_drift(TrackCatalog.run_key(track_def, reverse), car_def["id"])
+		_record_splits = SaveService.best_splits(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 		if web.query_param("ghost") != "0":
 			ghost_play = GhostRun.load_run(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 			if ghost_play == null:
@@ -467,6 +469,8 @@ func _on_countdown_tick(number: int) -> void:
 
 func _on_checkpoint(index: int, time_ms: int) -> void:
 	_split_text = Loc.t("SECTOR %d   %s") % [index + 1, SaveService.format_ms(time_ms)]
+	# Against the same checkpoint of the record run (none on a first run or after a practice start).
+	hud.split_delta_ms = time_ms - int(_record_splits[index]) if director.valid and index < _record_splits.size() else Hud.NO_DELTA
 	_split_timer = 2.5
 	_play(_beep)
 
@@ -483,6 +487,8 @@ func _on_finished(final_ms: int) -> void:
 		best_drift = SaveService.best_drift(key, car_def["id"])
 		# The ghost is always the run that holds the record.
 		if new_record:
+			_record_splits = Array(director.splits_ms)
+			SaveService.set_best_splits(key, car_def["id"], _record_splits)
 			ghost_rec.save(key, car_def["id"])
 			ghost_play = ghost_rec
 			ghost_rec = GhostRun.new()

@@ -22,6 +22,8 @@ var countdown: int = 0
 var go_flash: bool = false
 var penalty_ms: int = 0
 var split_text: String = ""
+const NO_DELTA := 2147483647
+var split_delta_ms: int = NO_DELTA   ## vs the record run at the same checkpoint
 var results: Dictionary = {}: set = _set_results
 var results_panel: ColorRect
 var retry_button: Button
@@ -190,6 +192,9 @@ func _draw() -> void:
 		_centred("GO!", Vector2(vp.x * 0.5, vp.y * 0.46), 170, Color(0.3, 1.0, 0.45))
 	if split_text != "" and results.is_empty():
 		_centred(split_text, Vector2(vp.x * 0.5, vp.y * 0.26), 34, Color(1.0, 0.92, 0.3))
+		if split_delta_ms != NO_DELTA:
+			_centred(SaveService.format_delta(split_delta_ms), Vector2(vp.x * 0.5, vp.y * 0.26 + 38.0), 30,
+				Color(0.4, 1.0, 0.5) if split_delta_ms < 0 else Color(1.0, 0.5, 0.42))
 	if not results.is_empty():
 		_draw_results(vp)
 

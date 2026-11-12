@@ -59,6 +59,28 @@ static func submit_drift(track_id: String, car_id: String, points: int) -> bool:
 	return true
 
 
+## Checkpoint times (ms from the start) of the run that holds the record; empty if none stored.
+static func best_splits(track_id: String, car_id: String) -> Array:
+	_load()
+	var v: Variant = (_data.get("splits", {}) as Dictionary).get(track_id + "|" + car_id, [])
+	return v if v is Array else []
+
+
+static func set_best_splits(track_id: String, car_id: String, splits: Array) -> void:
+	_load()
+	if not _data.has("splits"):
+		_data["splits"] = {}
+	(_data["splits"] as Dictionary)[track_id + "|" + car_id] = splits
+	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(_data))
+
+
+## "+0.321" / "-0.214": a time difference in seconds with its sign.
+static func format_delta(ms: int) -> String:
+	return "%s%.3f" % ["-" if ms < 0 else "+", absf(ms) / 1000.0]
+
+
 ## Player options (e.g. "music"). Unknown keys return the given default.
 static func option(key: String, default: bool) -> bool:
 	_load()

@@ -1,0 +1,6 @@
+Production build 0.1.0-m0+8e3c2f42, desktop Chromium via Playwright, 844x390, CDP touch (emulated, not a real iPhone):
+  tap pause button -> paused; pause menu showed "視角：車頭" (PROD26-pause-menu-touch.png)
+  tap the view button -> label "視角：車尾" and the camera changed behind the panel (PROD26-pause-menu-after-view-tap.png)
+  tap 繼續 -> resumed; driving in chase view (PROD26-after-toggle-by-touch.png)
+  console errors: 0
+First attempt tapped 25 px below the button (my coordinate error) and nothing toggled; second attempt above is the valid one.
