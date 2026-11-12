@@ -26,6 +26,7 @@ var world_env: Environment
 var is_phone: bool = false
 var shadows_on: bool = true
 var fx_on: bool = true
+var quality_low: bool = false
 var _snowfall: CPUParticles3D
 var _quality_locked: bool = false
 const SKY_YAW_DEG := 0.0
@@ -146,13 +147,8 @@ func _ready() -> void:
 		set_shadows(false)
 		_quality_locked = true
 	# Dev aid: ?quality=low applies every step of the quality ladder at once (what the slowest device ends up with).
-	if web.query_param("quality") == "low":
-		set_shadows(false)
-		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
-		world_env.glow_enabled = false
-		set_fx(false)
-		get_viewport().scaling_3d_scale = 0.75
-		_quality_locked = true
+	if web.query_param("quality") == "low" or SaveService.option("quality_low", false):
+		set_quality_low(true)
 	# Dev aid: ?s=<metres> starts at that distance along the track (not a gameplay feature).
 	var s_param := web.query_param("s") if _first_query else ""   # like the other URL selections: first load only
 	if track_path != null and s_param.is_valid_float():
@@ -177,6 +173,8 @@ func _ready() -> void:
 	hud.set_music_label(SaveService.option("music", true))
 	hud.music_button.pressed.connect(_toggle_music)
 	hud.view_button.pressed.connect(toggle_view)
+	hud.quality_button.pressed.connect(_toggle_quality)
+	hud.set_quality_label(quality_low)
 	hud.show_help = not SaveService.option("help_done", false)
 	hud.set_view_label(camera.hood)
 	if SaveService.option("music", true):
@@ -335,6 +333,27 @@ func _auto_quality(stats: Dictionary) -> void:
 			return
 	perf.reset()
 	print("[TougeRun] quality: %s off (median fps %.0f)" % [step, fps])
+
+
+## Player choice in the pause menu. Low = every step of the ladder at once, and it stays there;
+## Auto = full quality again, with the ladder free to step down if the device cannot keep up.
+func set_quality_low(low: bool) -> void:
+	quality_low = low
+	set_shadows(false if low else bool(theme["shadows"]))
+	get_viewport().msaa_3d = Viewport.MSAA_DISABLED if low else (Viewport.MSAA_2X if is_phone else Viewport.MSAA_4X)
+	world_env.glow_enabled = not low
+	set_fx(not low)
+	get_viewport().scaling_3d_scale = 0.75 if low else 1.0
+	_quality_locked = low
+	if perf != null:
+		perf.reset()
+	if hud != null:
+		hud.set_quality_label(low)
+
+
+func _toggle_quality() -> void:
+	set_quality_low(not quality_low)
+	SaveService.set_option("quality_low", quality_low)
 
 
 ## Decorative particles (wind streaks, snowfall). Tyre smoke and sparks stay: they are gameplay feedback.

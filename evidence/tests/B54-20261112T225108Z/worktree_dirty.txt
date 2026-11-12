@@ -1,0 +1,5 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+?? evidence/tests/B54-20261112T225108Z/

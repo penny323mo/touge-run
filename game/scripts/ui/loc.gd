@@ -59,6 +59,7 @@ const ZH := {
 	"PAUSED": "暫停", "RESUME": "繼續", "RESTART": "重新開始", "MENU": "選單", "RETRY": "再嚟一次", "NEXT COURSE": "下一條",
 	"MUSIC: ON": "音樂：開", "MUSIC: OFF": "音樂：關",
 	"VIEW: CHASE": "視角：車尾", "VIEW: BONNET": "視角：車頭",
+	"QUALITY: AUTO": "畫質：自動", "QUALITY: LOW": "畫質：低",
 	"Rotate your phone to landscape": "請將手機打橫",
 	"NEW RECORD": "新紀錄",
 	"includes +%.1f s reset penalty": "已包括復位罰時 +%.1f 秒",

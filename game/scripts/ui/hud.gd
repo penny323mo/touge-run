@@ -15,6 +15,7 @@ var menu_button: Button
 var restart_button: Button
 var music_button: Button
 var view_button: Button
+var quality_button: Button
 var best_ms: int = 0
 var new_record: bool = false
 var title_text: String = ""
@@ -87,13 +88,18 @@ func _ready() -> void:
 	pause_panel.add_child(menu_button)
 	_place(menu_button, Control.PRESET_CENTER, Rect2(10, 96, 320, 80))
 	music_button = Button.new()
-	music_button.add_theme_font_size_override("font_size", 24)
+	music_button.add_theme_font_size_override("font_size", 22)
 	pause_panel.add_child(music_button)
-	_place(music_button, Control.PRESET_CENTER, Rect2(-330, 190, 320, 64))
+	_place(music_button, Control.PRESET_CENTER, Rect2(-330, 190, 213, 64))
 	view_button = Button.new()
-	view_button.add_theme_font_size_override("font_size", 24)
+	view_button.add_theme_font_size_override("font_size", 22)
 	pause_panel.add_child(view_button)
-	_place(view_button, Control.PRESET_CENTER, Rect2(10, 190, 320, 64))
+	_place(view_button, Control.PRESET_CENTER, Rect2(-106, 190, 213, 64))
+	quality_button = Button.new()
+	quality_button.add_theme_font_size_override("font_size", 22)
+	pause_panel.add_child(quality_button)
+	_place(quality_button, Control.PRESET_CENTER, Rect2(117, 190, 213, 64))
+	set_quality_label(false)
 	set_view_label(false)
 	set_music_label(true)
 	var credits := Label.new()
@@ -462,3 +468,7 @@ func set_music_label(on: bool) -> void:
 
 func set_view_label(hood: bool) -> void:
 	view_button.text = Loc.t("VIEW: BONNET" if hood else "VIEW: CHASE")
+
+
+func set_quality_label(low: bool) -> void:
+	quality_button.text = Loc.t("QUALITY: LOW" if low else "QUALITY: AUTO")
