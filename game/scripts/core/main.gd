@@ -105,6 +105,7 @@ func _ready() -> void:
 	car_fx = fx
 	fx.name = "Fx"
 	fx.loose_surface = float(theme["frost"]) > 0.0
+	fx.wet_surface = float(theme.get("puddles", 0.0)) > 0.0
 	car.add_child(fx)
 
 	camera = ChaseCamera.new()

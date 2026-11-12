@@ -16,6 +16,8 @@ var _rpm: float = 900.0
 var _skid_level: float = 0.0
 ## Loose surface (snow): the rear wheels throw a spray whenever the car is moving, not only in a slide.
 var loose_surface: bool = false
+## Wet road (city puddles): a finer spray off the rear wheels, only at speed.
+var wet_surface: bool = false
 ## Throttle held on the start line while the car is locked (0..1): free-revs the engine note.
 var rev_throttle: float = 0.0
 var _launch_t: float = 0.0
@@ -118,9 +120,14 @@ func _process(delta: float) -> void:
 	_wind.volume_db = linear_to_db(maxf(pow(clampf(kmh / 190.0, 0.0, 1.0), 1.6) * 0.5, 0.0001))
 	_wind.pitch_scale = 0.8 + 0.5 * clampf(kmh / 190.0, 0.0, 1.0)
 	_launch_t = maxf(0.0, _launch_t - delta)
-	var smoking := t.on_ground and ((sliding and kmh > 35.0) or (loose_surface and kmh > 25.0) or _launch_t > 0.0)
+	var smoking := t.on_ground and ((sliding and kmh > 35.0) or (loose_surface and kmh > 25.0) or (wet_surface and kmh > spray_from_kmh()) or _launch_t > 0.0)
 	for p in _smoke:
 		p.emitting = smoking
+
+
+## Road speed above which a wet road throws visible spray.
+static func spray_from_kmh() -> float:
+	return 70.0
 
 
 ## Engine speed while free-revving on the line: idle at no throttle, near the limiter at full.
