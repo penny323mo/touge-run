@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+bf7c20ac  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390, CDP touch; emulated): tapped the language button -> English menu (PROD30-menu-en-by-touch.png), tapped again -> Chinese (PROD30-menu-back-zh.png), Enter -> race started; build 0.1.0-m0+bf7c20ac; console/HTTP errors: 0
