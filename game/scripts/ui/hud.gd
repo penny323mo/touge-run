@@ -101,7 +101,21 @@ func _ready() -> void:
 	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	credits.modulate = Color(1, 1, 1, 0.8)
 	pause_panel.add_child(credits)
-	_place(credits, Control.PRESET_CENTER_BOTTOM, Rect2(-520, -96, 1040, 70))
+	# Full width with wrapping: on a narrow canvas (opened foldable held upright) the two long lines
+	# no longer fit side to side, and the attribution must stay readable (CC BY).
+	credits.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	credits.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	credits.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	credits.offset_left = 24
+	credits.offset_right = -24
+	credits.offset_top = -22
+	credits.offset_bottom = -22
+	credits.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var cbg := StyleBoxFlat.new()            # the HUD dials sit behind this text on keyboard layouts
+	cbg.bg_color = Color(0, 0, 0, 0.62)
+	cbg.set_content_margin_all(8)
+	credits.add_theme_stylebox_override("normal", cbg)
+	credits.size_flags_vertical = Control.SIZE_SHRINK_END
 	results_panel = ColorRect.new()
 	results_panel.color = Color(0, 0, 0, 0.0)          # transparent: the result card is drawn in _draw
 	results_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
