@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+5858b0e9  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, emulated sizes): menu at 951x640, 668x902, 844x390, 1280x590 (PROD34-menu-*.png): all six Chinese course names shown in full at every size; Enter -> race started; build 0.1.0-m0+5858b0e9; console/HTTP errors: 0
