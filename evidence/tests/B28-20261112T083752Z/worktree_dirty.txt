@@ -1,0 +1,15 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/track_builder.gd
+ M game/scripts/core/track_theme.gd
+ M game/scripts/race/track_catalog.gd
+ M game/scripts/ui/loc.gd
+ M tools/bake_tracks.gd
+?? evidence/tests/B28-20261112T083752Z/
+?? game/assets/models/trk06_bake.json
+?? game/assets/models/trk06_bushes.res
+?? game/assets/models/trk06_terrain.res
+?? game/assets/models/trk06_trees.res
+?? game/assets/models/trk06_trees_b.res
+?? game/assets/models/trk06_tufts.res
+?? game/resources/ghosts/trk-06-rev.res
+?? game/resources/ghosts/trk-06.res

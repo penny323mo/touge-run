@@ -104,12 +104,14 @@ func _terrain(x: float, z: float) -> Vector2:
 	var wsum := 0.0
 	var rsum := 0.0
 	var dmin2 := INF
+	var imin := 0
 	for i in ctrl.size():
 		var dx := ctrl[i].x - x
 		var dz := ctrl[i].z - z
 		var d2 := dx * dx + dz * dz
 		if d2 < dmin2:
 			dmin2 = d2
+			imin = i
 		var w := 1.0 / ((d2 + 9.0) * (d2 + 9.0))
 		wsum += w
 		rsum += w * ctrl_res[i]
@@ -119,6 +121,12 @@ func _terrain(x: float, z: float) -> Vector2:
 	var far := smoothstep(45.0, 200.0, d)
 	var na: float = bk["noise_amp"]
 	var h := _plane_y(x, z) + res + (noise.get_noise_2d(x, z) * (9.0 + 14.0 * far) + noise2.get_noise_2d(x, z) * 0.8) * amp * na + far * far * float(bk["far_rise"])
+	# Coast themes: the ground falls to the sea on the road's right and climbs into a bluff on its left.
+	var drop := float(bk.get("sea_drop", 0.0))
+	if drop != 0.0:
+		var r := path.right(mini(imin * 3, path.count() - 1))
+		var side := (x - ctrl[imin].x) * r.x + (z - ctrl[imin].z) * r.z
+		h += (-drop if side > 0.0 else drop * 0.6) * smoothstep(9.0, 75.0, d)
 	return Vector2(h, d)
 
 

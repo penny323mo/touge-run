@@ -68,6 +68,27 @@ const SUNSET: Array = [
 	["S", 170.0, -0.01],
 ]
 
+## Fast cliff road above the sea: long sweepers, one tighter right, two S-bends. No switchbacks.
+const COAST: Array = [
+	["S", 200.0, 0.0],
+	["R", 140.0, 40.0, -0.01],
+	["S", 120.0, -0.02],
+	["L", 100.0, 55.0, -0.01],
+	["S", 90.0, 0.0],
+	["R", 80.0, 50.0, 0.01],      # S-bend
+	["L", 80.0, 50.0, 0.02],
+	["S", 180.0, 0.02],
+	["L", 160.0, 35.0, 0.01],
+	["S", 100.0, 0.0],
+	["R", 60.0, 80.0, -0.01],
+	["S", 120.0, -0.02],
+	["L", 70.0, 70.0, -0.02],
+	["S", 220.0, -0.01],
+	["R", 110.0, 45.0, 0.0],      # S-bend
+	["L", 110.0, 45.0, 0.0],
+	["S", 200.0, 0.0],
+]
+
 const CITY: Array = [
 	["S", 220.0, 0.0],
 	["R", 20.0, 90.0, 0.0],
@@ -102,6 +123,8 @@ static func all() -> Array:
 			"blurb": "Street circuit, 90-degree turns"},
 		{"id": "TRK-05", "name": "SUNSET HAIRPINS", "theme": "sunset", "segments": SUNSET, "start_y": 90.0,
 			"blurb": "Five stacked hairpins"},
+		{"id": "TRK-06", "name": "COAST HIGHWAY", "theme": "coast", "segments": COAST, "start_y": 40.0,
+			"blurb": "Fast sweepers above the sea"},
 	]
 
 

@@ -10,7 +10,7 @@ static func get_theme(name: String) -> Dictionary:
 		"road_albedo": "asphalt_02_diffuse_1k.jpg", "road_tint": Color(1, 1, 1), "centre_color": Color(0.86, 0.5, 0.08), "centre_dash": 0.0, "rough_scale": 1.0,
 		"grass_tex": "leafy_grass_diffuse_1k.jpg", "ground_tex": "forrest_ground_01_diffuse_1k.jpg", "green_tint": Color(0.5, 0.74, 0.36),
 		"foliage_tone": Color(1, 1, 1), "frost": 0.0, "rail": "steel", "lamp_step": 60, "lamps_lit": false,
-		"headlight": false, "fill_light": false, "grip": 1.0,
+		"headlight": false, "fill_light": false, "grip": 1.0, "sea": 0.0,
 		"bake": {"tree_count": 1000, "tree_lat_min": 9.0, "tree_big_ratio": 0.45, "bush_rows": [[5.9, 7.6, 0.55], [7.8, 10.5, 0.3]],
 			"tufts": true, "noise_amp": 1.0, "far_rise": 34.0, "buildings": false},
 	}
@@ -36,6 +36,12 @@ static func get_theme(name: String) -> Dictionary:
 				"road_tint": Color(1.02, 0.94, 0.88), "green_tint": Color(0.62, 0.66, 0.3), "foliage_tone": Color(1.0, 0.86, 0.66),
 				"bake": {"tree_count": 1400, "tree_lat_min": 8.5, "tree_big_ratio": 0.5, "bush_rows": [[5.9, 7.6, 0.6], [7.8, 10.5, 0.4]],
 					"tufts": true, "noise_amp": 1.0, "far_rise": 30.0, "buildings": false}}, true)
+		"coast":
+			# Cliff road above the sea on a clear day: sea on the right (forward), bluff on the left.
+			t.merge({"sun_euler": Vector3(-46, 150, 0), "sun_energy": 1.4, "fog_color": Color(0.72, 0.85, 0.95), "fog_density": 0.0017,
+				"green_tint": Color(0.6, 0.72, 0.38), "sea": 16.0,
+				"bake": {"tree_count": 500, "tree_lat_min": 10.0, "tree_big_ratio": 0.25, "bush_rows": [[5.9, 7.6, 0.45]],
+					"tufts": true, "noise_amp": 0.7, "far_rise": 0.0, "sea_drop": 30.0, "buildings": false}}, true)
 		"city":
 			# Downtown street circuit at dusk: low warm sun, glass reflecting the sky, shop fronts lit.
 			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.25, "sun_euler": Vector3(-13, 118, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.68, 0.45),

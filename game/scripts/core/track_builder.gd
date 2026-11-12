@@ -44,6 +44,8 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_gantry(track, path, 30.0, Color(0.9, 0.15, 0.1))
 	_gantry(track, path, path.length - 40.0, Color(0.95, 0.95, 0.95))
 	_baked(track, TrackCatalog.file_key(def), theme)
+	if float(theme.get("sea", 0.0)) > 0.0:
+		_sea(track, path, float(theme["sea"]))
 
 
 static func spawn_transform(path: TrackPath, s: float = 22.0) -> Transform3D:
@@ -169,6 +171,30 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	refl_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	refl_mat.albedo_color = Color(1.0, 0.55, 0.12)
 	track.add_child(_multimesh("Reflectors", refl, refl_xf, refl_mat))
+
+
+## Flat sea a fixed drop below the lowest point of the road (coast themes).
+static func _sea(track: Node3D, path: TrackPath, below: float) -> void:
+	var lo := INF
+	var mid := Vector3.ZERO
+	for p: Vector3 in path.positions:
+		lo = minf(lo, p.y)
+		mid += p
+	mid /= float(path.count())
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(6000.0, 6000.0)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.03, 0.2, 0.3)
+	m.roughness = 0.1
+	m.metallic = 0.35
+	m.metallic_specular = 0.7
+	var mi := MeshInstance3D.new()
+	mi.name = "Sea"
+	mi.mesh = plane
+	mi.material_override = m
+	mi.position = Vector3(mid.x, lo - below, mid.z)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	track.add_child(mi)
 
 
 static func _multimesh(n: String, mesh: Mesh, xf: Array[Transform3D], mat: Material) -> MultiMeshInstance3D:
