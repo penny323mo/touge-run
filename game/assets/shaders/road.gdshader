@@ -46,9 +46,15 @@ void fragment() {
 		// asphalt grain disappears under it so the sky and shop lights reflect cleanly.
 		float low = texture(dapple, wp.xz * 0.021 + vec2(0.13, 0.71)).r * 0.65 + texture(dapple, wp.xz * 0.006).r * 0.35;
 		float water = smoothstep(1.0 - puddles, 1.0 - puddles + 0.12, low + 0.1 * lane) * (1.0 - max(edge, centre));
-		ALBEDO = mix(ALBEDO, ALBEDO * 0.45, water);
-		ROUGHNESS = mix(ROUGHNESS, 0.04, water);
-		NORMAL_MAP_DEPTH = mix(1.1, 0.05, water);
-		SPECULAR = mix(0.45, 0.8, water);
+		// damp rim around each puddle: darker, half-glossy asphalt
+		float damp = smoothstep(1.0 - puddles - 0.16, 1.0 - puddles + 0.02, low + 0.1 * lane) * (1.0 - water);
+		ALBEDO = mix(ALBEDO, ALBEDO * 0.6, damp);
+		ROUGHNESS = mix(ROUGHNESS, ROUGHNESS * 0.55, damp);
+		// the water itself: nearly black body colour, so what you see is the reflection
+		ALBEDO = mix(ALBEDO, ALBEDO * 0.12, water);
+		ROUGHNESS = mix(ROUGHNESS, 0.03, water);
+		METALLIC = water * 0.85;
+		NORMAL_MAP_DEPTH = mix(1.1, 0.03, water);
+		SPECULAR = mix(0.45, 0.9, water);
 	}
 }
