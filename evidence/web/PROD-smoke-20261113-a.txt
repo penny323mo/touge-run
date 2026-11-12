@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+d771a3c3  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390 emulated, CDP touch): tapped 隨機 -> selection moved from 山道 to 午夜山道 (PROD44-menu-random.png) -> 開始 -> race on TRK-07; build 0.1.0-m0+d771a3c3; console/HTTP errors: 0. The 隨機 label renders smaller than the course names.
