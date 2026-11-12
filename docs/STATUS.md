@@ -73,7 +73,7 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
 - 冇速度模糊、冇 AO、冇反射探針；樹係平面卡片。
 
-**未更新嘅文件**：TEST_MATRIX / EVIDENCE_INDEX / SPEC-M0-001 仍然寫住 B01b（afd9913）嘅資料。
+**文件**：TEST_MATRIX / EVIDENCE_INDEX 已於 2026-11-12 更新到 build 6fe4a879；SPEC-M0-001 加咗現況註記（內文保留作 M0 歷史）。
 
 **新增風險**
 - 包體積：總計約 89 MB **未壓縮**（wasm 39.5 MB gzip 後約 10 MB；貼圖已係壓縮格式）。§14.3 目標係「傳輸量 ≤ 80 MB」，實際傳輸量要部署後量——**未量度**。車模 .glb 仲包住冇用到嘅內飾網格同貼圖，可以再瘦。

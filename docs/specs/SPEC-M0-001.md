@@ -3,6 +3,8 @@
 版本 1.1 · 2026-11-11 · 狀態：IMPLEMENTED / TESTED_LOCAL / WEB_EXPORTED · **DEVICE_UNVERIFIED**
 v1.1 變更：場景由方塊測試場升級為 TRK-01 山路同程序化車模（Penny 回饋「太簡單」；亦令性能量度有代表性）。
 
+> **2026-11-12 註**：本規格只描述 M0（可行性 Demo）當時嘅範圍，保留作歷史紀錄。之後已經做咗比賽流程、選單、四條賽道、四架車、音效 / 音樂、甩尾計分同幽靈車——現況見 `docs/STATUS.md`，測試現況見 `docs/TEST_MATRIX.md`。M0-5 / M0-6（iPhone Gate）只有 2026-11-11 一次真機回報（選單同行車正常、畫面顯示 FPS 60），未做 120 s 正式量度。漂移已改為街機式自動甩尾，第 5 節嘅狀態機觸發條件以 `car_dynamics.gd` 檔頭為準。
+
 ## 1. 目的
 證明 Godot 4.7.2 3D Web build 可以喺 iPhone Safari 橫向顯示、多指操作、復位，並量度 FPS。
 
