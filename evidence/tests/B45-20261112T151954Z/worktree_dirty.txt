@@ -1,0 +1,7 @@
+ M docs/STATUS.md
+ M evidence/web/PROD-smoke-20261112-an.txt
+ M game/scripts/ui/menu.gd
+?? evidence/tests/B45-20261112T151954Z/
+?? evidence/web/PROD39-night-s120.png
+?? evidence/web/PROD39-night-s330.png
+?? evidence/web/PROD39-night-s700.png

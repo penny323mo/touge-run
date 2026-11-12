@@ -185,7 +185,7 @@ func _build_ui() -> void:
 		var b := _button(_cars[i]["name"], 24)
 		b.pressed.connect(_select_car.bind(i))
 		_car_buttons.append(b)
-	_dir_button = _button("", 20)
+	_dir_button = _button("", 18)
 	_dir_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_dir_button.pressed.connect(func() -> void:
 		GameConfig.reverse = not GameConfig.reverse
@@ -238,7 +238,9 @@ func _layout() -> void:
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
-	_place(_dir_button, Rect2(28, vp.y - 100, col_w, 64))
+	# Direction lives in the top bar: the row it used to take under the course card goes to the list,
+	# which keeps the course buttons a comfortable touch size as courses are added.
+	_place(_dir_button, Rect2(vp.x - 28 - 130 - 12 - 210 - 12 - 196, 4, 196, 56))
 	_place(_lang_button, Rect2(vp.x - 28 - 130, 4, 130, 56))
 	_place(_clear_button, Rect2(vp.x - 28 - 130 - 12 - 210, 4, 210, 56))
 	var show := get_node_or_null("Showroom") as Control
@@ -258,7 +260,7 @@ func _layout() -> void:
 ## Vertical spacing of the course buttons: the list, the course card and the direction button have to
 ## fit in the left column whatever the number of courses.
 func _track_pitch() -> float:
-	return minf(84.0, (size.y - _top() - 6.0 - 180.0 - 108.0) / maxf(_track_rows(), 1.0))
+	return minf(84.0, (size.y - _top() - 6.0 - 180.0 - 20.0) / maxf(_track_rows(), 1.0))
 
 
 ## More than four courses go in two columns so every button stays a comfortable touch target
@@ -328,6 +330,7 @@ func _select_track(i: int) -> void:
 	var path := TrackCatalog.build_path(_tracks[i], GameConfig.reverse)
 	if _dir_button != null:
 		_dir_button.text = Loc.t("DIRECTION:  REVERSE" if GameConfig.reverse else "DIRECTION:  FORWARD")
+		_dir_button.add_theme_font_size_override("font_size", fit_font_size(_font, _dir_button.text, 196.0 - 36.0, 18, 11))
 	_track_len = path.length
 	_corners = 0
 	for seg: Array in _tracks[i]["segments"]:
@@ -385,7 +388,8 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, vp.x, 64), Color(0, 0, 0, 0.55))
 	draw_rect(Rect2(0, 64, vp.x, 3), ACCENT)
 	_text("TOUGE RUN", Vector2(28, 46), 36, Color.WHITE)
-	_text(Loc.t("TIME ATTACK"), Vector2(270, 44), 18, Color(1, 1, 1, 0.55))
+	if vp.x >= 1000.0:                       # on a narrow canvas the top-bar buttons need that space
+		_text(Loc.t("TIME ATTACK"), Vector2(270, 44), 18, Color(1, 1, 1, 0.55))
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	_text(Loc.t("COURSE"), Vector2(28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 	_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
