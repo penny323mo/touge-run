@@ -213,7 +213,9 @@ func _draw() -> void:
 			var ahead := ghost_gap_s >= 0.0
 			_centred("%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)),
 				28 if not touch_layout else 22, Color(0.4, 1.0, 0.5) if ahead else Color(1.0, 0.5, 0.42))
-	if countdown > 0:
+	if pause_panel.visible:
+		pass                                   # the big countdown digit / GO! would sit on top of the pause title
+	elif countdown > 0:
 		_centred(str(countdown), Vector2(vp.x * 0.5, vp.y * 0.46), 190, Color.WHITE)
 	elif go_flash:
 		_centred("GO!", Vector2(vp.x * 0.5, vp.y * 0.46), 170, Color(0.3, 1.0, 0.45))
@@ -222,7 +224,7 @@ func _draw() -> void:
 		if split_delta_ms != NO_DELTA:
 			_centred(SaveService.format_delta(split_delta_ms), Vector2(vp.x * 0.5, vp.y * 0.26 + 38.0), 30,
 				Color(0.4, 1.0, 0.5) if split_delta_ms < 0 else Color(1.0, 0.5, 0.42))
-	if show_help and countdown > 0 and results.is_empty():
+	if show_help and countdown > 0 and results.is_empty() and not pause_panel.visible:
 		_draw_help(vp)
 	if not results.is_empty():
 		_draw_results(vp)
