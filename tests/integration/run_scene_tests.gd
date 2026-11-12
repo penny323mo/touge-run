@@ -125,6 +125,8 @@ func _t_wall(ctx: Dictionary) -> void:
 	var after := car.telemetry.speed_kmh
 	_note(ctx, "impact ≈%.0f km/h, min x %.2f, max y %.2f, hits %d, speed after %.1f km/h" % [hit_speed, min_x[0], max_y[0], car.telemetry.wall_hits, after])
 	_check(ctx, car.telemetry.wall_hits >= 1, "wall hit registered")
+	var sparks := car.get_node_or_null("Fx/Sparks") as Node3D
+	_check(ctx, sparks != null and absf(sparks.global_position.x - (-8.5)) < 0.6, "spark burst placed at the wall face (x %.2f)" % (sparks.global_position.x if sparks != null else 999.0))
 	_check(ctx, min_x[0] > -8.5 + 1.5, "no tunnelling (front stays outside wall face)")
 	_check(ctx, max_y[0] < 1.0, "no launch / abnormal bounce")
 	var x_before := car.global_position.x

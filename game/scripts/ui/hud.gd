@@ -170,7 +170,7 @@ func _draw() -> void:
 		_draw_minimap(Rect2(26, vp.y - 236, 200, 200))
 		_draw_tacho(Vector2(vp.x - 178, vp.y - 176), 138.0)
 	if results.is_empty():
-		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 76.0))
+		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 98.0))
 		if not is_nan(ghost_gap_s) and countdown == 0:
 			var ahead := ghost_gap_s >= 0.0
 			_centred("%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0),

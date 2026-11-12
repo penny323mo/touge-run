@@ -11,6 +11,7 @@ var _skid: AudioStreamPlayer
 var _wind: AudioStreamPlayer
 var _impact: AudioStreamPlayer
 var _smoke: Array[CPUParticles3D] = []
+var _sparks: CPUParticles3D
 var _rpm: float = 900.0
 var _skid_level: float = 0.0
 ## Loose surface (snow): the rear wheels throw a spray whenever the car is moving, not only in a slide.
@@ -24,6 +25,8 @@ func _ready() -> void:
 	_wind = _player("wind", true)
 	_impact = _player("impact", false)
 	car.wall_hit.connect(_on_wall_hit)
+	_sparks = _make_sparks()
+	add_child(_sparks)
 	var hx := car.spec.width * 0.5 - 0.15
 	for sx: float in [-1.0, 1.0]:
 		var p := _make_smoke()
@@ -121,7 +124,54 @@ func _process(delta: float) -> void:
 		p.emitting = smoking
 
 
+## One-shot spark burst, fired at the contact point of a wall hit.
+func _make_sparks() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.name = "Sparks"
+	p.emitting = false
+	p.one_shot = true
+	p.explosiveness = 0.92
+	p.amount = 22
+	p.lifetime = 0.45
+	p.local_coords = false
+	p.direction = Vector3(0, 0.6, 0)
+	p.spread = 75.0
+	p.initial_velocity_min = 2.0
+	p.initial_velocity_max = 5.5
+	p.gravity = Vector3(0, -12.0, 0)
+	p.scale_amount_min = 0.5
+	p.scale_amount_max = 1.2
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1.0, 0.92, 0.6, 1.0))
+	fade.set_color(1, Color(1.0, 0.4, 0.05, 0.0))
+	p.color_ramp = fade
+	var box := BoxMesh.new()
+	box.size = Vector3(0.06, 0.06, 0.26)
+	p.mesh = box
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.vertex_color_use_as_albedo = true
+	p.material_override = m
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return p
+
+
+## World position of the wall contact from the car's last move, or the car's flank if none is reported.
+func _contact_point() -> Vector3:
+	for i in car.get_slide_collision_count():
+		var c := car.get_slide_collision(i)
+		if absf(c.get_normal().y) < 0.5:
+			return c.get_position()
+	return car.global_position + Vector3.UP * 0.4
+
+
 func _on_wall_hit(impact_speed: float) -> void:
+	if impact_speed > 1.5:
+		_sparks.global_position = _contact_point() + Vector3.UP * 0.15
+		_sparks.amount = 16 + int(clampf(impact_speed, 0.0, 14.0) * 2.5)
+		_sparks.restart()
 	if _impact.stream == null or DisplayServer.get_name() == "headless":
 		return
 	_impact.volume_db = linear_to_db(clampf(impact_speed / 14.0, 0.15, 1.0) * 0.9)
