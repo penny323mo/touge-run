@@ -1,0 +1,7 @@
+ M docs/STATUS.md
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_race_flow.gd
+?? evidence/tests/B33-20261112T090423Z/
+?? evidence/tests/B33b-20261112T090712Z/

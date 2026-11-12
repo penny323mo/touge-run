@@ -37,6 +37,7 @@ const ZH := {
 	"TIME": "時間", "FINISH": "完成",
 	"NEW RECORD  ": "新紀錄  ", "BEST  ": "最佳  ",
 	"DRIFT  %d": "甩尾  %d",
+	"DRIFT BEST  %d": "甩尾最佳  %d",
 	"CHAIN LOST": "連段中斷",
 	"SECTOR %d   %s": "第 %d 段   %s",
 	"PACE": "配速車", "GHOST": "幽靈車",

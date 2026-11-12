@@ -121,6 +121,22 @@ func _run() -> void:
 		_check(gnode.global_position.distance_to(car.global_position) > 20.0, "ghost drives away from a parked player (%.0f m)" % gnode.global_position.distance_to(car.global_position))
 		_check(absf(path.positions[path.nearest_index(gnode.global_position)].distance_to(gnode.global_position)) < 6.0, "ghost is on the road")
 	_check(float(main.call("_ghost_gap")) < -0.5, "gap shows the player behind the ghost")
+	# 6. second attempt: at the first checkpoint the HUD compares against the record run
+	var d2 := PathDriver.new(path)
+	d2.index = path.nearest_index(car.global_position)
+	var t2 := 0.0
+	while t2 < 60.0 and dir.splits_ms.size() < 1:
+		feed.call(d2.drive(car))
+		await physics_frame
+		await process_frame
+		t2 += 1.0 / 60.0
+	_check(dir.splits_ms.size() >= 1, "second attempt reached the first checkpoint")
+	if dir.splits_ms.size() >= 1:
+		var want := int(dir.splits_ms[0]) - int(stored[0])
+		_check(hud.split_delta_ms == want, "split delta vs the record shown (%s, want %d ms)" % [str(hud.split_delta_ms), want])
+		# Parked for a few seconds after GO; the record run lost time too (its mid-run recovery), so only the sign is asserted.
+		_check(hud.split_delta_ms > 500, "slower than the record at checkpoint 1 after a parked start (%s)" % SaveService.format_delta(hud.split_delta_ms))
+		notes.append("second attempt, checkpoint 1: %s vs record" % SaveService.format_delta(hud.split_delta_ms))
 	notes.append("drift score of the autopilot run: %d" % int(hud.results.get("drift", 0)) if false else "ghost samples: %d" % (ghost.count() if ghost != null else 0))
 	SaveService.wipe()
 	GhostRun.wipe("TRK-02", "gt")

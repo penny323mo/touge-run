@@ -206,7 +206,10 @@ func _layout() -> void:
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	var top := _top()
 	for i in _track_buttons.size():
-		_place(_track_buttons[i], Rect2(28, top + i * _track_pitch(), col_w, _track_pitch() - 10.0))
+		_place(_track_buttons[i], _track_rect(i))
+		_track_buttons[i].add_theme_font_size_override("font_size", 24 if _track_cols() == 1 or Loc.lang != "en" else 13)
+		_track_buttons[i].clip_text = true          # long English names must not push the button past its cell
+		_track_buttons[i].text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	for i in _car_buttons.size():
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
@@ -229,14 +232,31 @@ func _layout() -> void:
 ## Vertical spacing of the course buttons: the list, the course card and the direction button have to
 ## fit in the left column whatever the number of courses.
 func _track_pitch() -> float:
-	return minf(84.0, (size.y - _top() - 6.0 - 162.0 - 108.0) / maxf(_tracks.size(), 1.0))
+	return minf(84.0, (size.y - _top() - 6.0 - 180.0 - 108.0) / maxf(_track_rows(), 1.0))
+
+
+## More than four courses go in two columns so every button stays a comfortable touch target
+## (one column of six would be 27 CSS px high on a phone).
+func _track_cols() -> int:
+	return 2 if _tracks.size() > 4 else 1
+
+
+func _track_rows() -> int:
+	return int(ceil(_tracks.size() / float(_track_cols())))
+
+
+func _track_rect(i: int) -> Rect2:
+	var col_w := clampf(size.x * 0.25, 280.0, 360.0)
+	var cols := _track_cols()
+	var w := (col_w - 8.0 * (cols - 1)) / cols
+	return Rect2(28.0 + (i % cols) * (w + 8.0), _top() + (i / cols) * _track_pitch(), w, _track_pitch() - 10.0)
 
 
 ## Y where the two lists start. On a tall canvas (opened foldable held upright) the showroom takes
 ## the band above them instead of the middle column.
 func _top() -> float:
 	if ScreenFit.is_tall_canvas(size):
-		return 118.0 + clampf(size.y - 118.0 - 6.0 * 84.0 - 162.0 - 120.0, 200.0, 460.0)
+		return 118.0 + clampf(size.y - 118.0 - 6.0 * 84.0 - 180.0 - 120.0, 200.0, 460.0)
 	return 118.0
 
 
@@ -316,7 +336,7 @@ func _draw() -> void:
 	_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 
 	# track card
-	var ty := _top() + _tracks.size() * _track_pitch() + 6
+	var ty := _top() + _track_rows() * _track_pitch() + 6
 	var map := Rect2(28, ty, 134, 134)
 	draw_rect(map, Color(1, 1, 1, 0.05))
 	if _map_pts.size() > 1:
@@ -341,6 +361,9 @@ func _draw() -> void:
 		draw_circle(Vector2(tx + 118, ty + 124), 8.0, Medals.COLORS[medal])
 	if goal > 0 and pace > 0:
 		_text("%s %s" % [Loc.t(Medals.NAMES[goal]), SaveService.format_ms(Medals.target_ms(goal, pace))], Vector2(tx, ty + 152), 13, Medals.COLORS[goal])
+	var drift_best := SaveService.best_drift(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse), _cars[_car_i]["id"])
+	if drift_best > 0:
+		_text(Loc.t("DRIFT BEST  %d") % drift_best, Vector2(tx, ty + 172), 13, Color(1.0, 0.8, 0.15))
 
 	# car card
 	var cx := vp.x - col_w - 28
@@ -366,13 +389,13 @@ func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
 func _draw_badges() -> void:
 	var col_w := clampf(size.x * 0.25, 280.0, 360.0)
 	for k in 2:
-		_badges.draw_string(_font, Vector2(28 + col_w - 53 + k * 24, _top() - 12.0), Loc.t("F" if k == 0 else "R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.45))
+		_badges.draw_string(_font, Vector2(28 + col_w - 49 + k * 22, _top() - 12.0), Loc.t("F" if k == 0 else "R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.45))
 	for i in _tracks.size():
-		var cy := _top() + i * _track_pitch() + (_track_pitch() - 10.0) * 0.5
+		var r := _track_rect(i)
 		for k in 2:
 			var key := TrackCatalog.run_key(_tracks[i], k == 1)
 			var rank := Medals.rank_for(SaveService.best_ms(key, _cars[_car_i]["id"]), Medals.pace_ms(key))
-			var c := Vector2(28 + col_w - 46 + k * 24, cy)
+			var c := Vector2(r.end.x - 42.0 + k * 22.0, r.get_center().y)
 			if rank > 0:
 				_badges.draw_circle(c, 8.0, Medals.COLORS[rank])
 			else:
