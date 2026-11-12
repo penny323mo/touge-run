@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+50a671ee  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 668x902 emulated): ?track=TRK-06&car=gt, 90 km/h, Esc -> pause screen with the full attribution text wrapped inside the screen (PROD35-pause-credits-duo-upright.png); build 0.1.0-m0+50a671ee; console/HTTP errors: 0
