@@ -1,0 +1,3 @@
+ M game/scripts/ui/hud.gd
+ M tests/unit/test_screen_fit.gd
+?? evidence/tests/B42-20261112T141006Z/

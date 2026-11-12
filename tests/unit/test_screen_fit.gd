@@ -42,3 +42,16 @@ func test_tall_bias_only_for_upright_screens() -> void:
 	check(ScreenFit.tall_bias(2.16) == 0.0 and ScreenFit.tall_bias(1.42) == 0.0, "landscape phone and opened landscape: no change")
 	near(ScreenFit.tall_bias(0.74), 1.0, 0.001, "opened upright: full")
 	check(ScreenFit.tall_bias(1.0) > 0.2 and ScreenFit.tall_bias(1.0) < 0.6, "square: partial")
+
+
+func test_help_card_stays_clear_of_touch_controls() -> void:
+	# canvas sizes: phone 1280x720, opened landscape 1027x720, opened upright 860x1161
+	for vp: Vector2 in [Vector2(1280, 720), Vector2(1027, 720)]:
+		var r := Hud.help_rect(vp, true, 3)
+		check(r.end.y < 150.0, "landscape touch: card in the top row (%s)" % str(r))
+		check(r.position.x >= 300.0 and r.end.x <= vp.x - 420.0 + 0.01, "between the timer and the dial")
+		check(r.size.x >= 280.0, "still wide enough to read (%.0f)" % r.size.x)
+	var t := Hud.help_rect(Vector2(860, 1161), true, 3)
+	check(t.position.y > 1161 * 0.46 and t.end.y < 1161 * 0.62, "upright touch: between the digit and the buttons (%s)" % str(t))
+	var k := Hud.help_rect(Vector2(1280, 720), false, 3)
+	check(k.position.y > 720 * 0.6 and absf(k.get_center().x - 640.0) < 1.0, "keyboard: low centre")

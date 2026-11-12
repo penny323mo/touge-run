@@ -225,13 +225,35 @@ func _top_row_drop(vp: Vector2) -> float:
 ## How-to-drive card shown under the countdown until the player has finished a run once.
 func _draw_help(vp: Vector2) -> void:
 	var lines: Array = help_lines(touch_layout)
-	var w := 620.0
-	var h := 34.0 + lines.size() * 30.0
-	var r := Rect2(vp.x * 0.5 - w * 0.5, vp.y * 0.66, w, h)
+	var r := help_rect(vp, touch_layout, lines.size())
+	var fs := 21
+	for l: String in lines:
+		fs = mini(fs, _fit(Loc.t(l), r.size.x - 24.0, 21, 12))
 	draw_rect(r, Color(0.03, 0.035, 0.045, 0.82))
-	draw_rect(Rect2(r.position, Vector2(w, 4)), Color(0.86, 0.12, 0.1))
+	draw_rect(Rect2(r.position, Vector2(r.size.x, 4)), Color(0.86, 0.12, 0.1))
+	var step := (r.size.y - 22.0) / lines.size()
 	for i in lines.size():
-		_centred(Loc.t(lines[i]), Vector2(vp.x * 0.5, r.position.y + 40.0 + i * 30.0), 21, Color(1, 1, 1, 0.92))
+		_centred(Loc.t(lines[i]), Vector2(r.get_center().x, r.position.y + 14.0 + step * (i + 0.72)), fs, Color(1, 1, 1, 0.92))
+
+
+func _fit(text: String, width: float, max_size: int, min_size: int) -> int:
+	var fs := max_size
+	while fs > min_size and _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
+		fs -= 1
+	return fs
+
+
+## Where the how-to-drive card goes on a canvas of size `vp`. Keyboard: low centre. Touch: the thumbs
+## own the bottom corners, so the card sits in the gap of the top row (landscape) or, on an upright
+## screen, in the band between the countdown digit and the buttons.
+static func help_rect(vp: Vector2, touch: bool, line_count: int) -> Rect2:
+	var h := 34.0 + line_count * 30.0
+	if not touch:
+		return Rect2(vp.x * 0.5 - 310.0, vp.y * 0.66, 620.0, h)
+	if vp.x < vp.y:
+		var w := minf(620.0, vp.x - 40.0)
+		return Rect2(vp.x * 0.5 - w * 0.5, vp.y * 0.5, w, h)
+	return Rect2(300.0, 12.0, vp.x - 300.0 - 420.0, h - 12.0)
 
 
 ## Source strings of the how-to-drive card for touch or keyboard players.
