@@ -19,3 +19,10 @@ static func next_track_id(current: String) -> String:
 		if all[i]["id"] == current:
 			return all[(i + 1) % all.size()]["id"]
 	return all[0]["id"]
+
+
+## Index of a random course other than `current` out of `count`; `roll` is any non-negative integer.
+static func random_other_index(count: int, current: int, roll: int) -> int:
+	if count <= 1:
+		return 0
+	return (current + 1 + roll % (count - 1)) % count

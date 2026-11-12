@@ -1,0 +1,6 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_game_config.gd
+?? evidence/tests/B49-20261112T223231Z/

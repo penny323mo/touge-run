@@ -12,3 +12,13 @@ func test_next_course_follows_the_catalog_and_wraps() -> void:
 		seen[id] = true
 		id = GameConfig.next_track_id(id)
 	check(seen.size() == all.size() and id == all[0]["id"], "one full cycle visits every course once")
+
+
+func test_random_course_is_never_the_current_one() -> void:
+	var seen := {}
+	for roll in 50:
+		var i := GameConfig.random_other_index(7, 3, roll)
+		check(i != 3 and i >= 0 and i < 7, "roll %d gave %d" % [roll, i])
+		seen[i] = true
+	check(seen.size() == 6, "every other course is reachable")
+	check(GameConfig.random_other_index(1, 0, 5) == 0, "single course stays")

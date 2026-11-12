@@ -17,6 +17,7 @@ const ZH := {
 	"DIRECTION:  FORWARD": "方向：順行",
 	"DIRECTION:  REVERSE": "方向：逆行",
 	"BEST": "最佳",
+	"RANDOM": "隨機",
 	"CLEAR RECORDS": "清除紀錄", "TAP AGAIN TO CLEAR": "再撳一次確認", "RECORDS CLEARED": "已清除",
 	"F": "順", "R": "逆",
 	"%d corners": "%d 個彎",

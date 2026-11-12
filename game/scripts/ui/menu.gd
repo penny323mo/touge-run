@@ -22,6 +22,7 @@ var _start: Button
 var _dir_button: Button
 var _lang_button: Button
 var _clear_button: Button
+var _random_button: Button
 var _clear_armed_ms: int = 0
 var _badges: Control
 var _cam: Camera3D
@@ -196,6 +197,11 @@ func _build_ui() -> void:
 		SaveService.set_option("lang_en", Loc.lang != "en")
 		Loc.lang = "en" if Loc.lang != "en" else "zh"
 		get_tree().reload_current_scene())
+	# Takes the next free cell of the course grid.
+	_random_button = _button(Loc.t("RANDOM"), 20)
+	_random_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_random_button.pressed.connect(func() -> void:
+		_select_track(GameConfig.random_other_index(_tracks.size(), _track_i, randi())))
 	_clear_button = _button(Loc.t("CLEAR RECORDS"), 20)
 	_clear_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_clear_button.pressed.connect(_on_clear_pressed)
@@ -242,6 +248,11 @@ func _layout() -> void:
 	# which keeps the course buttons a comfortable touch size as courses are added.
 	_place(_dir_button, Rect2(vp.x - 28 - 130 - 12 - 210 - 12 - 196, 4, 196, 56))
 	_place(_lang_button, Rect2(vp.x - 28 - 130, 4, 130, 56))
+	_place(_random_button, _track_rect(_tracks.size()))
+	for sn: String in ["normal", "hover", "pressed", "disabled"]:      # the default right margin is for wide buttons
+		var rsb := _random_button.get_theme_stylebox(sn) as StyleBoxFlat
+		rsb.content_margin_left = 6.0
+		rsb.content_margin_right = 6.0
 	_place(_clear_button, Rect2(vp.x - 28 - 130 - 12 - 210, 4, 210, 56))
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
@@ -270,7 +281,7 @@ func _track_cols() -> int:
 
 
 func _track_rows() -> int:
-	return int(ceil(_tracks.size() / float(_track_cols())))
+	return int(ceil((_tracks.size() + 1) / float(_track_cols())))   # + 1: the RANDOM cell
 
 
 func _track_rect(i: int) -> Rect2:
