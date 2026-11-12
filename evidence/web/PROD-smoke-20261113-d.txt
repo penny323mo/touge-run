@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+6ceff800  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): ?track=TRK-06&car=sedan, 99 km/h (PROD45-coast-sea-visible.png, saved, not opened); build 0.1.0-m0+6ceff800; console/HTTP errors: 0
