@@ -233,6 +233,8 @@ func _draw_drift(c: Vector2) -> void:
 		_centred(Loc.t("DRIFT  %d") % int(drift.chain), c, 40, col)
 		if m > 1.0:
 			_centred("x%.1f" % m, c + Vector2(0, 34), 26, col)
+		if drift.close:
+			_centred(Loc.t("CLOSE!  x1.6"), c + Vector2(0, 62 if m > 1.0 else 34), 24, Color(1.0, 0.35, 0.3))
 	elif drift.banked_age < 1.6:
 		var a := clampf(1.6 - drift.banked_age, 0.0, 1.0)
 		_centred("+%d" % drift.last_banked, c - Vector2(0, drift.banked_age * 14.0), 40, Color(0.4, 1.0, 0.5, a))

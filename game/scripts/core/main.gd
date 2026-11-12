@@ -558,7 +558,9 @@ func _update_run(delta: float) -> void:
 	if running:
 		ghost_rec.record(director.elapsed, car.global_position, car.state.heading)
 		var t := car.telemetry
-		drift_score.update(delta, t.drift_state == "DRIFTING", t.slip_angle_deg, t.speed_kmh, _wall_hit_pending)
+		var lat := absf((car.global_position - track_path.positions[_progress_index]).dot(track_path.right(_progress_index)))
+		drift_score.update(delta, t.drift_state == "DRIFTING", t.slip_angle_deg, t.speed_kmh, _wall_hit_pending,
+			TrackBuilder.RAIL_OFFSET - lat - car.spec.width * 0.5)
 	_wall_hit_pending = false
 	_update_ghost(running)
 

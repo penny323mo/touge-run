@@ -41,3 +41,25 @@ func test_slow_or_straight_does_not_score() -> void:
 	_slide(d, 2.0, 30.0, 20.0)
 	_slide(d, 2.0, 3.0, 120.0)
 	check(d.chain == 0.0, "no points below min speed / slip")
+
+
+func test_close_to_the_rail_scores_more() -> void:
+	var far := DriftScore.new()
+	var near_rail := DriftScore.new()
+	for i in 60:
+		far.update(1.0 / 60.0, true, 30.0, 100.0, false, 2.5)
+		near_rail.update(1.0 / 60.0, true, 30.0, 100.0, false, 0.4)
+	check(near_rail.close and not far.close, "close flag only near the rail")
+	near(near_rail.chain / far.chain, DriftScore.CLOSE_BONUS, 0.01, "bonus factor applied")
+	near(near_rail.close_time, 1.0, 0.02, "close time counted")
+	near_rail.update(1.0 / 60.0, true, 30.0, 100.0, true, 0.0)
+	check(near_rail.chain == 0.0 and near_rail.close_time == 0.0, "touching the rail still loses everything")
+
+
+func test_unknown_gap_gives_no_bonus() -> void:
+	var a := DriftScore.new()
+	var b := DriftScore.new()
+	for i in 60:
+		a.update(1.0 / 60.0, true, 30.0, 100.0, false)
+		b.update(1.0 / 60.0, true, 30.0, 100.0, false, 3.0)
+	near(a.chain, b.chain, 0.001, "default gap = no bonus")
