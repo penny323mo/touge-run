@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+7eba872c  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390, CDP touch): ?track=TRK-01&car=gt&s=1760, one finger held on the GAS button drove the car over the finish line (6.643 s); results card shown in zh; build 0.1.0-m0+7eba872c; console/HTTP errors: 0. Emulated touch, not a real iPhone.
