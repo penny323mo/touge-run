@@ -54,7 +54,7 @@ static func get_theme(name: String) -> Dictionary:
 			# Downtown street circuit at dusk: low warm sun, glass reflecting the sky, shop fronts lit.
 			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.25, "sun_euler": Vector3(-13, 118, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.68, 0.45),
 				"shadows": true, "ambient_energy": 1.15, "fog_color": Color(0.62, 0.52, 0.56), "fog_density": 0.0021,
-				"road_tint": Color(0.72, 0.73, 0.78), "rough_scale": 0.52, "centre_color": Color(0.85, 0.85, 0.8), "centre_dash": 1.0,
+				"road_tint": Color(0.72, 0.73, 0.78), "rough_scale": 0.52, "puddles": 0.42, "centre_color": Color(0.85, 0.85, 0.8), "centre_dash": 1.0,
 				"grass_tex": "concrete_pavement_diffuse_1k.jpg", "ground_tex": "concrete_pavement_diffuse_1k.jpg", "green_tint": Color(0.8, 0.8, 0.82),
 				"foliage_tone": Color(0.85, 0.82, 0.7), "rail": "concrete", "lamp_step": 14, "lamps_lit": true, "headlight": true,
 				"bake": {"tree_count": 0, "tree_lat_min": 9.0, "tree_big_ratio": 0.0, "bush_rows": [], "tufts": false,

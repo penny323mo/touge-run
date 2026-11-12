@@ -12,6 +12,7 @@ uniform vec3 albedo_tint = vec3(1.0);
 uniform vec3 centre_color = vec3(0.86, 0.5, 0.08);
 uniform float rough_scale = 1.0;         // < 1 = damp, glossy road (city)
 uniform float centre_dash = 0.0;        // 1 = dashed centre line (city), 0 = solid
+uniform float puddles = 0.0;            // 0..1 share of the surface holding standing water (wet city street)
 varying vec3 wp;
 void vertex() {
 	wp = VERTEX;
@@ -40,4 +41,14 @@ void fragment() {
 	ROUGHNESS = clamp(mix(texture(rough_tex, uv).r, texture(rough_tex, uv2).r, pick) * 0.95 + 0.25 * max(edge, centre), 0.0, 1.0);
 	ROUGHNESS *= rough_scale;
 	SPECULAR = 0.45;
+	if (puddles > 0.0) {
+		// Standing water collects in the wheel ruts and low patches: mirror-smooth, darker, and the
+		// asphalt grain disappears under it so the sky and shop lights reflect cleanly.
+		float low = texture(dapple, wp.xz * 0.021 + vec2(0.13, 0.71)).r * 0.65 + texture(dapple, wp.xz * 0.006).r * 0.35;
+		float water = smoothstep(1.0 - puddles, 1.0 - puddles + 0.12, low + 0.1 * lane) * (1.0 - max(edge, centre));
+		ALBEDO = mix(ALBEDO, ALBEDO * 0.45, water);
+		ROUGHNESS = mix(ROUGHNESS, 0.04, water);
+		NORMAL_MAP_DEPTH = mix(1.1, 0.05, water);
+		SPECULAR = mix(0.45, 0.8, water);
+	}
 }
