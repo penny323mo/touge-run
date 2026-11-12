@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+9cf37b53  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390 emulated, CDP touch): ?track=TRK-03&car=gt; pause -> tap 畫質 -> quality all lowered (PROD47-pause-quality-low.png) -> tap again -> full quality restored; build 0.1.0-m0+9cf37b53; console/HTTP errors: 0
