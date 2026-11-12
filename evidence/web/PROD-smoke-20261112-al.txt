@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+cc77c3d7  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 951x640 emulated, CDP touch): ?track=TRK-02&car=sedan, touch throttle to 98 km/h, median 120 fps; build 0.1.0-m0+cc77c3d7; console/HTTP errors: 0. Help-card positions were checked on the local build of the same commit (four sizes), not re-shot on production.
