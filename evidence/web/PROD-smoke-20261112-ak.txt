@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+b0f3d533  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 668x902 emulated, touch layout): ?track=TRK-05&car=muscle; countdown (PROD36-duo-upright-countdown.png; no help card: this profile has finished a run before) and a drift with chain 48 (PROD36-duo-upright-drift.png); build 0.1.0-m0+b0f3d533; console/HTTP errors: 0
