@@ -40,6 +40,13 @@ func _ready() -> void:
 			_car_i = i
 	_build_showroom()
 	_build_ui()
+	# Same backing loop as in the race (browsers start audio on the first tap / key press).
+	if SaveService.option("music", true) and DisplayServer.get_name() != "headless" and ResourceLoader.exists("res://game/assets/audio/music.res"):
+		var music := AudioStreamPlayer.new()
+		music.stream = load("res://game/assets/audio/music.res")
+		music.volume_db = -22.0
+		add_child(music)
+		music.play()
 	_select_track(_track_i)
 	_select_car(_car_i)
 	get_viewport().size_changed.connect(_layout)
@@ -78,6 +85,26 @@ func _build_showroom() -> void:
 	key.rotation_degrees = Vector3(-42, -50, 0)
 	key.light_energy = 1.5
 	_vp.add_child(key)
+	# Cool rim light from behind-left so the roofline and shoulders separate from the dark backdrop.
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-18, 150, 0)
+	rim.light_energy = 1.1
+	rim.light_color = Color(0.62, 0.78, 1.0)
+	_vp.add_child(rim)
+	# Accent ring on the turntable edge.
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 4.06
+	torus.outer_radius = 4.14
+	torus.rings = 64
+	torus.ring_segments = 6
+	ring.mesh = torus
+	var rm := StandardMaterial3D.new()
+	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rm.albedo_color = ACCENT
+	ring.material_override = rm
+	ring.position.y = 0.01
+	_vp.add_child(ring)
 	var floor_mesh := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
 	disc.top_radius = 4.2
@@ -86,9 +113,9 @@ func _build_showroom() -> void:
 	disc.radial_segments = 48
 	floor_mesh.mesh = disc
 	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color(0.05, 0.052, 0.058)
-	fm.roughness = 0.25
-	fm.metallic = 0.6
+	fm.albedo_color = Color(0.045, 0.047, 0.052)
+	fm.roughness = 0.9
+	fm.metallic = 0.0
 	floor_mesh.material_override = fm
 	floor_mesh.position.y = -0.03
 	_vp.add_child(floor_mesh)
@@ -96,7 +123,7 @@ func _build_showroom() -> void:
 	_vp.add_child(_turntable)
 	var cam := Camera3D.new()
 	cam.fov = 38.0
-	cam.position = Vector3(0.0, 1.55, 7.6)
+	cam.position = Vector3(0.0, 1.45, 6.7)
 	_vp.add_child(cam)
 	cam.look_at(Vector3(0, 0.55, 0), Vector3.UP)
 
