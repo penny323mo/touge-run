@@ -5,6 +5,8 @@ extends RefCounted
 ## After adding entries run tools/subset_font.sh so the bundled font contains the new characters.
 
 static var lang: String = "zh"
+## Label of the button that switches back to Chinese (kept here so the font subset includes it).
+const NAME_ZH := "中文"
 
 const ZH := {
 	# menu
@@ -66,6 +68,13 @@ const ZH := {
 	"%s target  %s": "%s目標  %s",
 	"vs pace car  %s%.3f s": "對配速車  %s%.3f 秒",
 }
+
+
+## Language for this session: ?lang=en / ?lang=zh in the URL wins, otherwise the saved choice.
+static func resolve(query_lang: String, saved_en: bool) -> String:
+	if query_lang == "en" or query_lang == "zh":
+		return query_lang
+	return "en" if saved_en else "zh"
 
 
 static func t(s: String) -> String:

@@ -61,8 +61,7 @@ func _ready() -> void:
 	print("[TougeRun] boot ", JSON.stringify(build))
 	web = WebBridge.new()
 	add_child(web)
-	if web.query_param("lang") == "en":
-		Loc.lang = "en"
+	Loc.lang = Loc.resolve(web.query_param("lang"), SaveService.option("lang_en", false))
 	# Selection: menu (GameConfig), overridable by URL (?track=TRK-03&car=drift) for dev / deep links.
 	var q_track := web.query_param("track")
 	var q_car := web.query_param("car")

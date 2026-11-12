@@ -37,3 +37,11 @@ func test_help_card_lines_are_translated() -> void:
 		check(lines.size() == 3, "three lines for %s" % ("touch" if touch else "keyboard"))
 		for l: String in lines:
 			check(Loc.ZH.has(l), "missing translation: %s" % l)
+
+
+func test_language_resolution() -> void:
+	check(Loc.resolve("", false) == "zh", "default is Traditional Chinese")
+	check(Loc.resolve("", true) == "en", "saved choice is used")
+	check(Loc.resolve("en", false) == "en", "URL forces English")
+	check(Loc.resolve("zh", true) == "zh", "URL forces Chinese over a saved English choice")
+	check(Loc.resolve("xx", true) == "en", "unknown URL value falls back to the saved choice")

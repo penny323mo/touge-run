@@ -20,6 +20,7 @@ var _turntable: Node3D
 var _vp: SubViewport
 var _start: Button
 var _dir_button: Button
+var _lang_button: Button
 var _badges: Control
 var _cam: Camera3D
 
@@ -31,8 +32,7 @@ func _ready() -> void:
 	_cars = CarCatalog.all()
 	var web := WebBridge.new()
 	add_child(web)
-	if web.query_param("lang") == "en":
-		Loc.lang = "en"
+	Loc.lang = Loc.resolve(web.query_param("lang"), SaveService.option("lang_en", false))
 	if web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != "":
 		get_tree().change_scene_to_file.call_deferred(GAME_SCENE)
 		return
@@ -188,6 +188,12 @@ func _build_ui() -> void:
 	_dir_button.pressed.connect(func() -> void:
 		GameConfig.reverse = not GameConfig.reverse
 		_select_track(_track_i))
+	_lang_button = _button("EN" if Loc.lang != "en" else Loc.NAME_ZH, 18)
+	_lang_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lang_button.pressed.connect(func() -> void:
+		SaveService.set_option("lang_en", Loc.lang != "en")
+		Loc.lang = "en" if Loc.lang != "en" else "zh"
+		get_tree().reload_current_scene())
 	_start = _button(Loc.t("START"), 40)
 	_start.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var st := StyleBoxFlat.new()
@@ -206,15 +212,23 @@ func _layout() -> void:
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	var top := _top()
 	for i in _track_buttons.size():
-		_place(_track_buttons[i], _track_rect(i))
-		_track_buttons[i].add_theme_font_size_override("font_size", 24 if _track_cols() == 1 or Loc.lang != "en" else 13)
-		_track_buttons[i].clip_text = true          # long English names must not push the button past its cell
+		# Clip first: a button's minimum size follows its text, so placing it before clipping lets a
+		# long English name push the button past its cell.
+		_track_buttons[i].clip_text = true
 		_track_buttons[i].text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_track_buttons[i].add_theme_font_size_override("font_size", 24 if _track_cols() == 1 or Loc.lang != "en" else 13)
+		var cell := _track_rect(i)
+		for sn: String in ["normal", "hover", "pressed", "disabled"]:      # keep the name clear of the medal dots
+			var sb := _track_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat
+			sb.content_margin_right = 52.0
+			sb.content_margin_left = 18.0 if _track_cols() == 1 else 10.0
+		_place(_track_buttons[i], cell)
 	for i in _car_buttons.size():
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
 	_place(_dir_button, Rect2(28, vp.y - 100, col_w, 64))
+	_place(_lang_button, Rect2(vp.x - 28 - 130, 4, 130, 56))
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
 		if ScreenFit.is_tall_canvas(vp):
