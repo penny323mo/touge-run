@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+98a59f37  files 12  failures 0  index cache-control: no-cache
+playwright prod check 0.1.0-m0+98a59f37: TRK-07 gt vs=1 auto=1 @844x390 -> FINISHED 64.855 s, versus result win by 3.11 s vs STREET SEDAN, player wall hits 0, rival wall hits 0 / resets 0, median fps 120 (desktop Chromium). Screenshots PROD56-vs-*.png
