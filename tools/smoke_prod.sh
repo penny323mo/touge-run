@@ -8,6 +8,18 @@ BASE="${1:-https://touge-run-five.vercel.app}"
 MAN=build/web/BUILD_MANIFEST.json
 [[ -f "$MAN" ]] || { echo "no build manifest: run tools/build_web.sh release first"; exit 1; }
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+# The comparison only means something when the site serves THIS build. After a local rebuild without a
+# deploy the asset names differ, and every file would be reported as a failure (false alarm, B68).
+LOCAL_PREFIX=$(python3 -c "
+import json,re
+for f in json.load(open('$MAN'))['files']:
+    m=re.match(r'(g_[0-9a-f]+_[0-9]+)\\.', f['path'])
+    if m: print(m.group(1)); break")
+LIVE_PREFIX=$(curl -s "$BASE/" | grep -o 'g_[0-9a-f]*_[0-9]*' | sort -u | head -1)
+if [[ -n "$LOCAL_PREFIX" && "$LIVE_PREFIX" != "$LOCAL_PREFIX" ]]; then
+  echo "NOT COMPARABLE  $BASE serves $LIVE_PREFIX, local build is $LOCAL_PREFIX (deploy this build first, or rebuild the deployed commit)"
+  exit 2
+fi
 FAIL=0; N=0
 while IFS=$'\t' read -r path sha; do
   N=$((N+1))
