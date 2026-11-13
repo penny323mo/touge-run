@@ -233,6 +233,8 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 
 - B69（2026-11-13，自主迴圈）：`tools/smoke_prod.sh` 修正假警報——本機重 build 而未部署時，腳本之前會將每個檔案報做失敗（B68 撞到：9 個 FAIL，其實正式網址冇事）。而家先比對正式網址同本機 build 嘅資源檔名前綴，唔同就報「NOT COMPARABLE」並以 exit 2 結束，唔再逐檔誤報。實測：本機 b7073ea2 對正式 200a29ce → NOT COMPARABLE。純工具改動，冇部署。
 
+- B70（2026-11-13，自主迴圈）：重寫 `docs/IPHONE_TEST_CHECKLIST.md`——舊版仲係 M0 嘅內容（撳 GAS / RESET、英文遮罩）。新版對應而家嘅遊戲：最少要做 5 項（3 分鐘）、行車 9 項、逐條賽道留意點、iPhone Duo 專用 6 項、回報方法，並講明 Agent 嘅模擬驗證證明到乜、證明唔到乜。純文件，冇部署。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
