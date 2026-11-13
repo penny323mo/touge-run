@@ -20,6 +20,7 @@ var _turntable: Node3D
 var _vp: SubViewport
 var _start: Button
 var _dir_button: Button
+var _mode_button: Button
 var _lang_button: Button
 var _clear_button: Button
 var _random_button: Button
@@ -191,6 +192,12 @@ func _build_ui() -> void:
 	_dir_button.pressed.connect(func() -> void:
 		GameConfig.reverse = not GameConfig.reverse
 		_select_track(_track_i))
+	# Time attack alone, or against a computer-driven car at one of three paces.
+	_mode_button = _button("", 20)
+	_mode_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_mode_button.pressed.connect(func() -> void:
+		GameConfig.versus = (GameConfig.versus + 1) % (Rival.LEVELS.size() + 1)
+		_layout())
 	_lang_button = _button("EN" if Loc.lang != "en" else Loc.NAME_ZH, 22)
 	_lang_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_lang_button.pressed.connect(func() -> void:
@@ -250,6 +257,11 @@ func _layout() -> void:
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
+	_mode_button.text = mode_label(GameConfig.versus)
+	_mode_button.add_theme_font_size_override("font_size", fit_font_size(_font, _mode_button.text, start_w - 36.0, 20, 11))
+	for sn: String in ["normal", "hover"]:           # lit while a rival is selected
+		(_mode_button.get_theme_stylebox(sn) as StyleBoxFlat).border_color = ACCENT if GameConfig.versus > 0 else Color(1, 1, 1, 0.18)
+	_place(_mode_button, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108 - 58, start_w, 50))
 	# Direction lives in the top bar: the row it used to take under the course card goes to the list,
 	# which keeps the course buttons a comfortable touch size as courses are added.
 	_place(_dir_button, Rect2(vp.x - 28 - 130 - 12 - 210 - 12 - 196, 4, 196, 56))
@@ -382,6 +394,10 @@ func _select_car(i: int) -> void:
 		_badges.queue_redraw()
 
 
+static func mode_label(versus: int) -> String:
+	return Loc.t("MODE:  TIME ATTACK" if versus <= 0 else "MODE:  VS CPU  %s" % Rival.level(versus)["name"])
+
+
 func _on_start() -> void:
 	get_tree().change_scene_to_file(GAME_SCENE)
 
@@ -395,6 +411,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_select_track(posmod(_track_i + (1 if key == KEY_DOWN else -1), _tracks.size()))
 		elif key == KEY_R:
 			_dir_button.pressed.emit()
+		elif key == KEY_V:
+			_mode_button.pressed.emit()
 		elif key == KEY_LEFT or key == KEY_RIGHT:
 			_select_car(posmod(_car_i + (1 if key == KEY_RIGHT else -1), _cars.size()))
 
@@ -407,7 +425,7 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 64, vp.x, 3), ACCENT)
 	_text("TOUGE RUN", Vector2(28, 46), 36, Color.WHITE)
 	if vp.x >= 1000.0:                       # on a narrow canvas the top-bar buttons need that space
-		_text(Loc.t("TIME ATTACK"), Vector2(270, 44), 18, Color(1, 1, 1, 0.55))
+		_text(Loc.t("TIME ATTACK" if GameConfig.versus == 0 else "VS CPU"), Vector2(270, 44), 18, Color(1, 1, 1, 0.55))
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	_text(Loc.t("COURSE"), Vector2(28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 	_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))

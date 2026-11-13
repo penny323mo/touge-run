@@ -52,6 +52,13 @@ var _wall_hit_pending: bool = false
 var best_drift: int = 0
 var _ghost_index: int = -1
 var ghost_is_pace: bool = false
+var versus: bool = false                      ## racing a computer-driven car (Rival)
+var rival: ArcadeCar
+var rival_def: Dictionary = {}
+var rival_driver: PathDriver
+var rival_finish_s: float = -1.0              ## race time at which the rival took the flag; < 0 = still racing
+var _rival_spawn: Transform3D
+var _rival_stuck: float = 0.0
 
 ## "touge" = TRK-01 mountain road (default); "proving" = flat physics proving ground (tests).
 @export var world_kind: String = "touge"
@@ -93,6 +100,12 @@ func _ready() -> void:
 		track_path = TrackCatalog.build_path(track_def, reverse)
 		TrackBuilder.build(self, track_path, track_def, theme)
 		spawn = TrackBuilder.spawn_transform(track_path)
+		var q_vs := web.query_param("vs") if _first_query else ""
+		if q_vs.is_valid_int():
+			GameConfig.versus = clampi(q_vs.to_int(), 0, Rival.LEVELS.size())
+		versus = GameConfig.versus > 0
+		if versus:
+			spawn = track_path.transform_at(22.0, -Rival.GRID_LATERAL, 0.05)      # grid: player left, rival right
 
 	car = ArcadeCar.new()
 	car.name = "Car"
@@ -102,6 +115,8 @@ func _ready() -> void:
 	car.transform = spawn
 	car.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(car)
+	if versus:
+		_add_rival()
 	var fx := CarFx.new()
 	car_fx = fx
 	fx.name = "Fx"
@@ -115,6 +130,8 @@ func _ready() -> void:
 	camera.process_mode = Node.PROCESS_MODE_PAUSABLE
 	camera.near = 0.1
 	camera.far = 900.0
+	if rival != null:
+		camera.ignore = [rival.get_rid()]
 	add_child(camera)
 	camera.current = true
 	camera.snap_to_target()
@@ -189,6 +206,8 @@ func _ready() -> void:
 	hud.results_menu_button.pressed.connect(go_to_menu)
 	hud.next_button.pressed.connect(next_course)
 	hud.title_text = "%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
+	if rival != null:
+		hud.title_text += "  /  VS " + String(rival_def["name"])
 	if not track_def.is_empty():
 		best_ms = SaveService.best_ms(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 	hud.set_track(track_path)
@@ -207,7 +226,7 @@ func _ready() -> void:
 		car.wall_hit.connect(func(_impact: float) -> void: _wall_hit_pending = true)
 		best_drift = SaveService.best_drift(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 		_record_splits = SaveService.best_splits(TrackCatalog.run_key(track_def, reverse), car_def["id"])
-		if web.query_param("ghost") != "0":
+		if web.query_param("ghost") != "0" and not versus:      # versus: the rival is the car to beat
 			ghost_play = GhostRun.load_run(TrackCatalog.run_key(track_def, reverse), car_def["id"])
 			if ghost_play == null:
 				# No record yet: race the baked pace run (a tidy, unhurried lap) instead.
@@ -276,6 +295,102 @@ func _build_environment() -> void:
 	sun.shadow_normal_bias = 1.5
 	sun.shadow_blur = 1.2
 	add_child(sun)
+
+
+## Versus mode: a second real car, on the right of the grid, driven by PathDriver. It lives on its
+## own collision layer: both cars hit the rails, but each other only through Rival.contact().
+func _add_rival() -> void:
+	var track_i := 0
+	var tracks := TrackCatalog.all()
+	for i in tracks.size():
+		if tracks[i]["id"] == track_def.get("id", ""):
+			track_i = i
+	rival_def = Rival.pick_def(car_def, track_i + (1 if reverse else 0))
+	rival = ArcadeCar.new()
+	rival.name = "Rival"
+	rival.spec = CarCatalog.make_spec(rival_def, float(theme["grip"]))
+	rival.look = CarCatalog.look(rival_def)
+	rival.assist_path = track_path
+	rival.transform = track_path.transform_at(22.0, Rival.GRID_LATERAL, 0.05)
+	rival.collision_layer = 2
+	rival.collision_mask = 1          # the world only
+	car.collision_layer = 4           # ...and the player leaves layer 1, or the rival would hit it like a wall
+	rival.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(rival)
+	_rival_spawn = rival.global_transform
+	rival_driver = PathDriver.new(track_path)
+	rival_driver.index = track_path.nearest_index(rival.global_position)
+
+
+func _physics_process(dt: float) -> void:
+	if director == null or get_tree().paused:
+		return
+	# Past the flag there are only 40 m of road left: more than the brakes alone can do from top speed.
+	if director.phase == RaceDirector.Phase.FINISHED:
+		_slow_after_flag(car, dt)
+	if rival == null:
+		return
+	if rival_finish_s >= 0.0:
+		_slow_after_flag(rival, dt)
+	var racing := director.phase != RaceDirector.Phase.COUNTDOWN and rival_finish_s < 0.0
+	var frame := VehicleInputFrame.new()
+	if racing:
+		var gap := rival_gap_m()
+		rival_driver.lat_accel_budget = Rival.budget_for(gap, GameConfig.versus)
+		rival_driver.max_speed = rival.spec.max_speed * Rival.speed_share_for(gap)
+		var ahead_i := mini(rival_driver.index + 8, track_path.count() - 1)
+		var want := Rival.lane_for(gap, _lateral(car, _progress_index), _lateral(rival, rival_driver.index), track_path.curvature[ahead_i])
+		rival_driver.lane = move_toward(rival_driver.lane, want, 3.0 * dt)
+		frame = rival_driver.drive(rival)
+		if Rival.should_yield(gap, _lateral(rival, rival_driver.index)):
+			frame.throttle = 0.0
+		# Wedged against a rail: put it back on the road, like the player's own recovery.
+		_rival_stuck = _rival_stuck + dt if rival.state.speed() < 2.0 and director.elapsed > 3.0 else 0.0
+		if _rival_stuck > 2.5:
+			_rival_stuck = 0.0
+			rival.reset_to_spawn(TrackBuilder.spawn_transform(track_path, rival_driver.progress()))
+		if rival_driver.progress() >= director.finish_s:
+			rival_finish_s = director.elapsed
+	else:
+		# On the grid / past the flag: keep steering down the road, no throttle.
+		rival_driver.lane = move_toward(rival_driver.lane, 0.0, 3.0 * dt)
+		frame = rival_driver.drive(rival)
+		frame.throttle = 0.0
+		frame.brake = 1.0 if rival.state.v_fwd > 0.6 else 0.0
+	rival.set_input(frame)
+	_car_contact(dt)
+
+
+func _slow_after_flag(c: ArcadeCar, dt: float) -> void:
+	var v := c.state.speed()
+	# Only in the run-off itself: a car put back somewhere else on the course is left alone.
+	if v > 0.3 and track_path.distance_at(track_path.nearest_index(c.global_position)) >= director.finish_s - 5.0:
+		c.nudge(-c.velocity.normalized() * minf(14.0 * dt, v))
+
+
+func _lateral(c: ArcadeCar, index: int) -> float:
+	return (c.global_position - track_path.positions[index]).dot(track_path.right(index))
+
+
+## Metres the rival is ahead (+) or behind (-) of the player along the road.
+func rival_gap_m() -> float:
+	return rival_driver.progress() - track_path.distance_at(_progress_index)
+
+
+func _car_contact(dt: float) -> void:
+	var d := rival.global_position - car.global_position
+	if d.length_squared() > 36.0:
+		return
+	var fwd := -car.global_transform.basis.z
+	var right := car.global_transform.basis.x
+	var rel := car.velocity - rival.velocity
+	var a := Rival.contact(d.dot(fwd), d.dot(right), rel.dot(fwd) * signf(d.dot(fwd)),
+		(car.spec.width + rival.spec.width) * 0.5 + 0.4, (car.spec.length + rival.spec.length) * 0.5 + 0.1, rel.dot(right) * signf(d.dot(right)))
+	if a == Vector2.ZERO:
+		return
+	var dv := (right * a.x + fwd * a.y) * dt
+	rival.nudge(dv)
+	car.nudge(-dv)
 
 
 ## Night themes: headlights on the car plus a soft street-light fill that travels with it.
@@ -488,6 +603,12 @@ func restart_run() -> void:
 		car.reset_to_spawn()
 		return
 	car.reset_to_spawn(_spawn)
+	if rival != null:
+		rival.reset_to_spawn(_rival_spawn)
+		rival_driver.index = track_path.nearest_index(rival.global_position)
+		rival_driver.lane = 0.0
+		rival_finish_s = -1.0
+		_rival_stuck = 0.0
 	camera.snap_to_target()
 	_progress_index = track_path.nearest_index(car.global_position)
 	new_record = false
@@ -540,6 +661,10 @@ func _on_finished(final_ms: int) -> void:
 		"splits": Array(director.splits_ms), "drift": drift_score.total, "drift_best_chain": drift_score.best_chain,
 		"drift_best": best_drift, "drift_record": drift_record,
 		"pace_ms": Medals.pace_ms(key), "medal": Medals.rank_for(final_ms if director.valid else 0, Medals.pace_ms(key))}
+	if rival != null:
+		var left := director.finish_s - rival_driver.progress()
+		var gap := Rival.result_gap(director.elapsed, rival_finish_s, left, rival.state.speed())
+		hud.results["versus"] = {"win": gap > 0.0, "gap_s": absf(gap), "rival": rival_def["name"], "level": GameConfig.versus}
 	_play(_go)
 
 
@@ -560,6 +685,13 @@ func _process(delta: float) -> void:
 	hud.drift = drift_score
 	hud.ghost_gap_s = _ghost_gap()
 	hud.ghost_label = "PACE" if ghost_is_pace else "BEST"
+	if rival != null:
+		var racing := director.phase == RaceDirector.Phase.RUNNING
+		hud.versus = true
+		hud.ghost_visible = true
+		hud.ghost_world = rival.global_position
+		hud.ghost_gap_s = -rival_gap_m() / maxf(car.state.speed(), 12.0) if racing and director.elapsed > 1.0 else NAN
+		hud.rival_done = rival_finish_s >= 0.0
 	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string(),
 		(director.final_ms() / 1000.0) if director != null else 0.0, finished, _progress, BuildInfo.short_label(build))
 	_publish_timer += delta
@@ -582,6 +714,10 @@ func _process(delta: float) -> void:
 			"run": {"time_s": snappedf((director.final_ms() / 1000.0) if director != null else 0.0, 0.001), "finished": finished, "progress": snappedf(_progress, 0.0001)},
 			"race": race,
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
+			"versus": {"on": rival != null, "level": GameConfig.versus, "rival": rival_def.get("id", ""), "gap_m": snappedf(rival_gap_m(), 0.1) if rival != null else 0.0,
+				"rival_kmh": snappedf(rival.state.speed() * 3.6, 0.1) if rival != null else 0.0, "rival_finish_s": rival_finish_s,
+				"rival_wall_hits": rival.telemetry.wall_hits if rival != null else 0, "rival_resets": rival.telemetry.resets if rival != null else 0,
+				"result": hud.results.get("versus", {})},
 			"ghost": {"loaded": ghost_play != null, "pace": ghost_is_pace, "samples": ghost_play.count() if ghost_play != null else 0, "visible": ghost_node != null and ghost_node.visible, "recording": ghost_rec.count()},
 		})
 

@@ -8,6 +8,7 @@ var lat_accel_budget: float = 7.5   ## m/s² used to choose corner speed
 var brake_decel: float = 6.5        ## m/s² assumed when planning braking
 var max_speed: float = 43.0
 var index: int = 0
+var lane: float = 0.0               ## m right of the centreline the driver aims at (versus mode: passing room)
 
 
 func _init(p: TrackPath) -> void:
@@ -31,7 +32,8 @@ func drive(car: ArcadeCar) -> VehicleInputFrame:
 	index = path.nearest_index(car.global_position, index)
 	var v := car.state.speed()
 	var look := index + int((6.0 + v * 0.45) / TrackPath.DS)
-	var target := path.positions[mini(look, path.count() - 1)]
+	look = mini(look, path.count() - 1)
+	var target := path.positions[look] + path.right(look) * lane
 	var to := target - car.global_position
 	var fwd := -car.global_transform.basis.z
 	var right := car.global_transform.basis.x

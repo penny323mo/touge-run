@@ -4,6 +4,7 @@ extends Camera3D
 ## follow direction between heading and velocity while drifting so the road stays visible.
 
 @export var distance: float = 4.3
+var ignore: Array[RID] = []          ## bodies the wall-avoidance ray passes through (the rival car)
 @export var height: float = 2.0
 @export var look_ahead: float = 5.0
 @export var fov_min: float = 58.0
@@ -57,7 +58,7 @@ func _physics_process(dt: float) -> void:
 	# Wall / hill avoidance: pull in front of obstacles between car and camera.
 	var from := target.global_position + Vector3.UP * 1.2
 	var q := PhysicsRayQueryParameters3D.create(from, desired)
-	q.exclude = [target.get_rid()]
+	q.exclude = [target.get_rid()] + ignore
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	if not hit.is_empty():
 		desired = hit.position + (from - hit.position).normalized() * 0.4

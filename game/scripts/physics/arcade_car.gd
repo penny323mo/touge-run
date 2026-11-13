@@ -230,6 +230,11 @@ func _handle_walls(v: Vector3, dt: float) -> Vector3:
 	return v
 
 
+## Outside push (versus mode: soft contact with the other car). Changes the velocity the car owns.
+func nudge(dv: Vector3) -> void:
+	_vel += dv
+
+
 static func _project_keep_speed(v: Vector3, n: Vector3) -> Vector3:
 	var p := v - n * v.dot(n)
 	var l := p.length()

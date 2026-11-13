@@ -1,0 +1,32 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/ai/path_driver.gd
+ M game/scripts/camera/chase_camera.gd
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/physics/arcade_car.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tools/test.sh
+?? evidence/tests/B79-20261113T160205Z/
+?? evidence/tests/B79-20261113T160755Z/
+?? evidence/web/LOCAL79-menu-vs-1280x590.png
+?? evidence/web/LOCAL79-menu-vs-668x902.png
+?? evidence/web/LOCAL79-menu-vs-844x390.png
+?? evidence/web/LOCAL79-menu-vs-951x640.png
+?? evidence/web/LOCAL79-vs-grid-1280x590.png
+?? evidence/web/LOCAL79-vs-race-1280x590.png
+?? evidence/web/LOCAL79-vs-race-668x902.png
+?? evidence/web/LOCAL79-vs-race-844x390.png
+?? evidence/web/LOCAL79-vs-race-951x640.png
+?? evidence/web/LOCAL79-vs-race10-1280x590.png
+?? evidence/web/LOCAL79-vs-race30-1280x590.png
+?? evidence/web/LOCAL79-vs-result-1280x590.png
+?? game/scripts/ai/rival.gd
+?? game/scripts/ai/rival.gd.uid
+?? tests/integration/probe_versus.gd
+?? tests/integration/probe_versus.gd.uid
+?? tests/integration/run_versus.gd
+?? tests/integration/run_versus.gd.uid
+?? tests/unit/test_rival.gd
+?? tests/unit/test_rival.gd.uid

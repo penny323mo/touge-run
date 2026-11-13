@@ -1,0 +1,72 @@
+extends TestCase
+
+
+func test_rival_is_another_car_with_the_players_performance() -> void:
+	for def: Dictionary in CarCatalog.all():
+		for roll in 9:
+			var r := Rival.pick_def(def, roll)
+			check(r["id"] != def["id"], "%s never races itself (roll %d)" % [def["id"], roll])
+			var mine := CarCatalog.make_spec(def)
+			var theirs := CarCatalog.make_spec(r)
+			check(is_equal_approx(theirs.max_speed, mine.max_speed) and is_equal_approx(theirs.engine_accel, mine.engine_accel)
+				and is_equal_approx(theirs.max_lateral_accel, mine.max_lateral_accel), "%s vs %s: same speed, power and grip" % [def["id"], r["id"]])
+			var own := CarCatalog.make_spec(CarCatalog.get_def(r["id"]))
+			check(is_equal_approx(theirs.width, own.width) and is_equal_approx(theirs.wheelbase, own.wheelbase), "%s keeps its own body size" % r["id"])
+	var seen := {}
+	for roll in 9:
+		seen[Rival.pick_def(CarCatalog.get_def("gt"), roll)["id"]] = true
+	check(seen.size() == CarCatalog.all().size() - 1, "every other car turns up as the rival (%d)" % seen.size())
+	check(not CarCatalog.get_def("gt")["spec"].has("width"), "the catalogue entry itself is left untouched")
+
+
+func test_pace_follows_the_gap_and_the_level() -> void:
+	for lv in [1, 2, 3]:
+		var level := Rival.level(lv)
+		check(is_equal_approx(Rival.budget_for(0.0, lv), level["base"]), "level %d: base pace when level" % lv)
+		check(is_equal_approx(Rival.budget_for(10.0, lv), level["base"]), "no change inside the dead band")
+		check(is_equal_approx(Rival.budget_for(300.0, lv), level["ahead"]) and level["ahead"] < level["base"], "far ahead: eases off")
+		check(is_equal_approx(Rival.budget_for(-300.0, lv), level["behind"]) and level["behind"] > level["base"], "far behind: pushes")
+		check(Rival.budget_for(60.0, lv) < level["base"] and Rival.budget_for(60.0, lv) > level["ahead"], "in between: partly")
+	check(Rival.budget_for(0.0, 1) < Rival.budget_for(0.0, 2) and Rival.budget_for(0.0, 2) < Rival.budget_for(0.0, 3), "easy < normal < hard")
+	check(Rival.level(0)["name"] == "EASY" and Rival.level(99)["name"] == "HARD", "out-of-range levels clamp")
+	check(Rival.speed_share_for(300.0) < Rival.speed_share_for(0.0) and Rival.speed_share_for(-300.0) > Rival.speed_share_for(0.0), "top speed follows the gap too")
+	check(Rival.speed_share_for(-300.0) <= 1.0, "never beyond the car's own top speed")
+
+
+func test_lane_gives_the_player_room_only_when_close() -> void:
+	check(Rival.lane_for(60.0, 0.0, 0.0) == 0.0, "alone: the middle of the road")
+	check(Rival.lane_for(3.0, -1.0, 1.0) > 1.0, "player on the left: rival keeps right")
+	check(Rival.lane_for(-3.0, 1.0, -1.0) < -1.0, "player on the right: rival keeps left")
+	check(Rival.lane_for(3.0, 0.5, 0.5) != 0.0, "dead level: it still picks a side")
+	check(absf(Rival.lane_for(3.0, -1.0, 1.0, 0.05)) < absf(Rival.lane_for(3.0, -1.0, 1.0, 0.0)), "tighter to the middle in a bend")
+	check(absf(Rival.lane_for(16.0, -1.0, 1.0)) < absf(Rival.lane_for(3.0, -1.0, 1.0)), "fades with distance")
+	check(Rival.should_yield(2.0, 2.8) and not Rival.should_yield(2.0, 1.0) and not Rival.should_yield(30.0, 2.8), "lifts only when squeezed towards a rail door to door")
+
+
+func test_soft_contact() -> void:
+	check(Rival.contact(10.0, 0.0, 5.0) == Vector2.ZERO and Rival.contact(0.0, 3.0, 0.0) == Vector2.ZERO, "apart: nothing")
+	var side := Rival.contact(0.5, 1.5, 0.0)
+	check(side.x > 0.0 and side.y == 0.0, "rival on the right: pushed further right")
+	check(Rival.contact(0.5, -1.5, 0.0).x < 0.0, "rival on the left: pushed left")
+	check(absf(Rival.contact(0.0, 0.2, 0.0, 1.9, 4.3, 50.0).x) <= 34.0, "push is capped")
+	check(Rival.contact(0.5, 1.5, 0.0, 1.9, 4.3, 2.0).x > side.x, "harder while still moving together")
+	check(Rival.contact(0.5, 1.8, 0.0, 1.7) == Vector2.ZERO and Rival.contact(0.5, 1.8, 0.0, 2.0) != Vector2.ZERO, "touch distance follows the two cars' widths")
+	var tail := Rival.contact(4.0, 0.2, 6.0)
+	check(tail.x == 0.0 and tail.y > 0.0, "player runs into the rival's tail: rival shoved forward (player held back)")
+	check(Rival.contact(-4.0, 0.2, 6.0).y < 0.0, "rival runs into the player's tail: rival held back")
+	check(Rival.contact(4.0, 0.2, 6.0).y > Rival.contact(4.0, 0.2, 0.0).y, "harder the faster they close")
+
+
+func test_result_gap() -> void:
+	check(is_equal_approx(Rival.result_gap(80.0, 78.5, 0.0, 0.0), -1.5), "rival home first: lost by the difference")
+	check(Rival.result_gap(80.0, -1.0, 60.0, 30.0) > 1.9 and Rival.result_gap(80.0, -1.0, 60.0, 30.0) < 2.1, "rival 60 m short at 30 m/s: won by about 2 s")
+	check(Rival.result_gap(80.0, -1.0, 0.0, 0.0) > 0.0, "player first is always a win")
+	check(Rival.result_gap(80.0, -1.0, 60.0, 0.0) < 6.0, "a parked rival does not give an absurd margin")
+
+
+func test_menu_mode_labels_are_translated() -> void:
+	for v in Rival.LEVELS.size() + 1:
+		var key := "MODE:  TIME ATTACK" if v == 0 else "MODE:  VS CPU  %s" % Rival.level(v)["name"]
+		check(Loc.ZH.has(key), "missing translation: %s" % key)
+	for k: String in ["LEADING  %.1f s", "BEHIND  %.1f s", "RIVAL FINISHED", "YOU WIN", "YOU LOSE", "beat %s by %.2f s", "%s was %.2f s ahead"]:
+		check(Loc.ZH.has(k), "missing translation: %s" % k)

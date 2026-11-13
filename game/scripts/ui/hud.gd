@@ -36,6 +36,8 @@ var ghost_gap_s: float = NAN     ## + = ahead of the ghost
 var ghost_label: String = "GHOST"
 var ghost_visible: bool = false
 var ghost_world: Vector3 = Vector3.ZERO
+var versus: bool = false          ## the "ghost" read-outs describe a live rival car instead
+var rival_done: bool = false      ## the rival has taken the flag
 
 var _font: Font
 var _speed_kmh: float = 0.0
@@ -213,7 +215,12 @@ func _draw() -> void:
 		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 98.0 + _top_row_drop(vp)))
 		if not is_nan(ghost_gap_s) and countdown == 0:
 			var ahead := ghost_gap_s >= 0.0
-			_centred("%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)),
+			var gtext := "%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)]
+			if versus:
+				gtext = Loc.t("LEADING  %.1f s" if ahead else "BEHIND  %.1f s") % absf(ghost_gap_s)
+				if rival_done:
+					gtext = Loc.t("RIVAL FINISHED")
+			_centred(gtext, Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)),
 				28 if not touch_layout else 22, Color(0.4, 1.0, 0.5) if ahead else Color(1.0, 0.5, 0.42))
 	if pause_panel.visible:
 		pass                                   # the big countdown digit / GO! would sit on top of the pause title
@@ -317,7 +324,11 @@ func _draw_results(vp: Vector2) -> void:
 	var card := Rect2(c + Vector2(-340, -250), Vector2(680, 480))
 	draw_rect(card, Color(0.04, 0.045, 0.055, 0.94))
 	draw_rect(Rect2(card.position, Vector2(card.size.x, 6)), Color(0.86, 0.12, 0.1))
-	_centred(Loc.t("FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
+	var vs: Dictionary = results.get("versus", {})
+	if vs.is_empty():
+		_centred(Loc.t("FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
+	else:
+		_centred(Loc.t("YOU WIN" if vs["win"] else "YOU LOSE"), Vector2(c.x, card.position.y + 62), 44, Color(0.4, 1.0, 0.5) if vs["win"] else Color(1.0, 0.5, 0.42))
 	_centred(title_text, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
 	var final_ms: int = results.get("final_ms", 0)
 	_centred(SaveService.format_ms(final_ms), Vector2(c.x, card.position.y + 200), 74, Color(1.0, 0.92, 0.3))
@@ -339,6 +350,9 @@ func _draw_results(vp: Vector2) -> void:
 		if best > 0:
 			_centred("+%.3f s" % ((final_ms - best) / 1000.0), Vector2(c.x, y + 38), 18, Color(1.0, 0.6, 0.5))
 	var pace: int = results.get("pace_ms", 0)
+	if not vs.is_empty():
+		var vtxt := Loc.t("beat %s by %.2f s" if vs["win"] else "%s was %.2f s ahead") % [String(vs["rival"]), float(vs["gap_s"])]
+		_centred(vtxt, Vector2(c.x, card.position.y + 290), 20, Color(0.4, 1.0, 0.5) if vs["win"] else Color(1.0, 0.6, 0.5))
 	if pace > 0 and results.get("valid", true):
 		var medal: int = results.get("medal", 0)
 		var nxt := Medals.next_rank(medal)
@@ -356,7 +370,8 @@ func _draw_results(vp: Vector2) -> void:
 		var gtxt := Loc.t("vs pace car  %s%.3f s") % ["-" if gap < 0.0 else "+", absf(gap)]
 		if nxt > 0:      # same line as the gap: there is no free row between the medal and the time
 			gtxt += "     " + Loc.t("%s target  %s") % [Loc.t(Medals.NAMES[nxt]), SaveService.format_ms(Medals.target_ms(nxt, pace))]
-		_centred(gtxt, Vector2(c.x, card.position.y + 290), 18, Color(0.4, 1.0, 0.5) if gap < 0.0 else Color(1.0, 0.6, 0.5))
+		if vs.is_empty():                        # in a versus race that row belongs to the rival
+			_centred(gtxt, Vector2(c.x, card.position.y + 290), 18, Color(0.4, 1.0, 0.5) if gap < 0.0 else Color(1.0, 0.6, 0.5))
 	var splits: Array = results.get("splits", [])
 	var parts: PackedStringArray = []
 	for i in splits.size():
@@ -403,7 +418,7 @@ func _draw_minimap(r: Rect2) -> void:
 	draw_circle(pts[pts.size() - 1], 4.0, Color(0.95, 0.3, 0.25))
 	if ghost_visible and has_meta("map_min"):
 		var g := (Vector2(ghost_world.x, ghost_world.z) - (get_meta("map_min") as Vector2)) / float(get_meta("map_span"))
-		draw_circle(inner.position + g * inner.size.x, 4.5, Color(0.75, 0.95, 1.0, 0.9))
+		draw_circle(inner.position + g * inner.size.x, 5.0 if versus else 4.5, Color(1.0, 0.35, 0.3) if versus else Color(0.75, 0.95, 1.0, 0.9))
 	var c := inner.position + _car_map * inner.size.x
 	draw_circle(c, 7.0, Color(0, 0, 0, 0.9))
 	draw_circle(c, 5.0, Color(0.25, 0.75, 1.0))
