@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+ecd63cbb  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 844x390, ?auto=1): TRK-05 + tofu full lap 1'18"868, 0 rail contacts, median 120 fps; telemetry has the boost field; with the player's own ghost on top of the car (gap -0.00) no floating door text (PROD54-tofu-ghost-no-floating-text.png); build 0.1.0-m0+ecd63cbb; console/HTTP errors: 0
