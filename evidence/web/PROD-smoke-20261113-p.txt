@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+9c22a488  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): ?track=TRK-05&car=tofu at orbit 145 / 70 / 25 (PROD53-tofu-blender-*.png; only the rear three-quarter view was opened and checked on production, the other two angles were checked on the local build of the same commit); build 0.1.0-m0+9c22a488; console/HTTP errors: 0
