@@ -1,0 +1,11 @@
+{"what":"production build 0.1.0-m0+200a29ce, desktop Chromium via Playwright, 844x390, ?auto=1 (PathDriver autopilot), start line to finish, one lap per course",
+ "laps":[
+  {"track":"TRK-01","car":"gt","finished":true,"final_ms":82346,"wall_hits":0,"median_fps":120},
+  {"track":"TRK-02","car":"gt","finished":true,"final_ms":67953,"wall_hits":0,"median_fps":120},
+  {"track":"TRK-03","car":"gt","finished":true,"final_ms":68800,"wall_hits":0,"median_fps":120},
+  {"track":"TRK-04","car":"gt","finished":true,"final_ms":76897,"wall_hits":0,"median_fps":120},
+  {"track":"TRK-05","car":"gt","finished":true,"final_ms":77994,"wall_hits":0,"median_fps":120},
+  {"track":"TRK-06","car":"gt","finished":true,"final_ms":62762,"wall_hits":0,"median_fps":120},
+  {"track":"TRK-07","car":"sedan","finished":true,"final_ms":66207,"wall_hits":1,"median_fps":120}],
+ "console_errors":0,
+ "caveat":"forward direction only; desktop GPU, not an iPhone measurement; the autopilot does not see lighting, so finishing says nothing about how readable the night course is for a person"}
