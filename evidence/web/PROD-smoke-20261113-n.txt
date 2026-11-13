@@ -1,0 +1,5 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+bdf51425  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright), build 0.1.0-m0+bdf51425:
+  1280x590 ?track=TRK-05&car=tofu&orbit=70: two-tone body with door lettering 山道豆腐店（自家用） (PROD51-tofu-hatch-side.png)
+  844x390 ?track=TRK-05&car=tofu&auto=1: 19 s into the lap through the first hairpin, 0 rail contacts, median 120 fps (PROD51-tofu-hatch-hairpin.png)
+  console/HTTP errors: 0
