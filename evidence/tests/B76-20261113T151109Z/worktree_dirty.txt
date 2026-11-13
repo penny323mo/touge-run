@@ -1,0 +1,8 @@
+ M game/assets/models/cars/liftback.scn
+ M tools/build_liftback.gd
+?? evidence/builds/BUILD_MANIFEST-8ccdfa1.json
+?? evidence/tests/B76-20261113T151109Z/
+?? evidence/web/PROD-smoke-20261113-o.txt
+?? evidence/web/PROD52-tofu-liftback-145.png
+?? evidence/web/PROD52-tofu-liftback-25.png
+?? tools/blender/
