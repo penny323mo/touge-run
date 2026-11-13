@@ -50,6 +50,10 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 		_build_model(holder, visual, spec, paint)
 	elif ResourceLoader.exists(CARS_DIR + body_id + ".scn"):
 		_build_prepared(holder, visual, spec, paint, CARS_DIR + body_id + ".scn")
+		if look.has("two_tone"):
+			_two_tone(visual, paint, look["two_tone"], float(look.get("two_tone_split", 0.5)))
+		if String(look.get("door_text", "")) != "":
+			_door_text(visual, spec, String(look["door_text"]))
 	else:
 		_build_procedural(holder, visual, spec, paint)
 	_contact_shadow(visual, spec)
@@ -160,6 +164,42 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 	src.free()
 
 
+## Panda-style two-tone: the body's paint surfaces switch to a shader that paints everything below
+## `split` (fraction of the shell's height) in the second colour.
+static func _two_tone(visual: Node3D, top: Color, bottom: Color, split: float) -> void:
+	var shell := visual.get_node("Body/Shell") as MeshInstance3D
+	var ab := shell.get_aabb()
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://game/assets/shaders/two_tone.gdshader")
+	sm.set_shader_parameter("top", Vector3(top.r, top.g, top.b))
+	sm.set_shader_parameter("bottom", Vector3(bottom.r, bottom.g, bottom.b))
+	sm.set_shader_parameter("split", ab.position.y + ab.size.y * split)
+	for s in shell.mesh.get_surface_count():
+		var nm := (shell.mesh.surface_get_material(s) as StandardMaterial3D).resource_name
+		if nm in ["White", "Orange", "LightBlue"]:
+			shell.set_surface_override_material(s, sm)
+	shell.set_meta("two_tone_material", sm)       # keep it referenced as long as the shell (see body_materials)
+
+
+## Lettering on both doors (the delivery-car look). Sits a hair outside the widest point of the body.
+static func _door_text(visual: Node3D, spec: CarSpec, text: String) -> void:
+	var body := visual.get_node("Body") as Node3D
+	for sx: float in [-1.0, 1.0]:
+		var l := Label3D.new()
+		l.name = "DoorText"
+		l.text = text
+		l.font = load("res://game/assets/fonts/ui_tc.ttf")
+		l.font_size = 64
+		l.pixel_size = 0.0017
+		l.modulate = Color(0.04, 0.04, 0.045)
+		l.outline_size = 0
+		l.shaded = false
+		l.double_sided = false
+		l.position = Vector3(sx * (spec.width * 0.5 + 0.004), 0.74, -0.18)
+		l.rotation.y = sx * PI * 0.5
+		body.add_child(l)
+
+
 ## Add-on parts for the low-poly bodies so each has its own rear silhouette: diffuser + exhaust
 ## tips on all, a raised wing on the coupe, a ducktail lip on the muscle car, a boot lip on the sedan.
 ## Sizes come from the shell itself (rear deck height is measured from its vertices).
@@ -209,7 +249,7 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 	var m := StandardMaterial3D.new()
 	var nm := src.resource_name
 	match nm:
-		"White", "Orange":
+		"White", "Orange", "LightBlue":
 			m.albedo_color = paint_color
 			m.metallic = 0.18
 			m.roughness = 0.46

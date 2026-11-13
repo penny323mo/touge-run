@@ -38,6 +38,7 @@ const ZH := {
 	"Balanced all-rounder": "平衡全能",
 	"Slides early, big angles": "易甩尾、角度大",
 	"Light and easy": "輕巧易揸",
+	"Light 80s hatch, born for the downhill": "八十年代輕量掀背，為落山而生",
 	# race HUD
 	"TIME": "時間", "FINISH": "完成",
 	"NEW RECORD  ": "新紀錄  ", "BEST  ": "最佳  ",

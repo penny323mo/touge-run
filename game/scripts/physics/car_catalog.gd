@@ -5,6 +5,8 @@ extends RefCounted
 ## "concept" = licensed CC BY model; coupe / sedan / muscle = CC0 low-poly bodies (tools/prep_cars.gd).
 
 const BASE_SPEC := "res://game/resources/cars/proto_a.tres"
+## Door lettering of the tofu hatch: "Mountain-road tofu shop (private use)". An invented shop.
+const TOFU_DOOR_TEXT := "山道豆腐店（自家用）"
 
 static func all() -> Array:
 	return [
@@ -19,6 +21,13 @@ static func all() -> Array:
 		{"id": "sedan", "name": "STREET SEDAN", "tag": "Light and easy", "body": "sedan", "paint": Color(0.1, 0.22, 0.55),
 			"spec": {"length": 4.3, "width": 1.82, "wheelbase": 2.65, "wheel_radius": 0.28, "max_speed": 46.0, "engine_accel": 8.2,
 				"steering_response": 2.6, "max_lateral_accel": 11.5, "drift_grip": 2.3}},
+		# Homage to the downhill-tofu-delivery legend of mountain-pass racing fiction: an original CC0
+		# compact body in a white / black two-tone with an invented shop name. No real marque, model
+		# code, character or shop name from any existing work is used (Master Plan: no unlicensed material).
+		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "hatch", "paint": Color(0.86, 0.86, 0.84),
+			"two_tone": Color(0.03, 0.03, 0.035), "two_tone_split": 0.36, "door_text": TOFU_DOOR_TEXT,
+			"spec": {"length": 4.1, "width": 1.62, "wheelbase": 2.47, "wheel_radius": 0.307, "max_speed": 47.5, "engine_accel": 8.6,
+				"steering_response": 2.9, "max_lateral_accel": 12.6, "drift_grip": 2.0, "drift_steer_gain": 1.7}},
 	]
 
 
@@ -48,7 +57,11 @@ static func make_spec(def: Dictionary, grip: float = 1.0) -> CarSpec:
 
 
 static func look(def: Dictionary) -> Dictionary:
-	return {"body": def["body"], "paint": def["paint"]}
+	var l := {"body": def["body"], "paint": def["paint"]}
+	for k: String in ["two_tone", "two_tone_split", "door_text"]:
+		if def.has(k):
+			l[k] = def[k]
+	return l
 
 
 ## 0..1 bars for the menu.

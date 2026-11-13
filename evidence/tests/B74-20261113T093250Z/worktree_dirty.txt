@@ -1,0 +1,12 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M game/scripts/ui/loc.gd
+ M tests/integration/run_track_tests.gd
+ M tests/unit/test_loc.gd
+ M tools/prep_cars.gd
+ M tools/subset_font.sh
+?? evidence/tests/B74-20261113T093250Z/
+?? game/assets/models/cars/hatch.scn
+?? game/assets/shaders/two_tone.gdshader
+?? game/assets/shaders/two_tone.gdshader.uid

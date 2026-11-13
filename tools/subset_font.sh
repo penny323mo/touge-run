@@ -10,7 +10,7 @@ OUT=game/assets/fonts/ui_tc.ttf
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 "$PY" - "$TMP/chars.txt" <<'PY'
 import sys
-text = open('game/scripts/ui/loc.gd', encoding='utf-8').read()
+text = open('game/scripts/ui/loc.gd', encoding='utf-8').read() + open('game/scripts/physics/car_catalog.gd', encoding='utf-8').read()
 chars = {chr(c) for c in range(0x20, 0x7F)} | {c for c in text if ord(c) > 0x2000} | set('°×·…—“”‘’')
 open(sys.argv[1], 'w', encoding='utf-8').write(''.join(sorted(chars)))
 print('characters:', len(chars))

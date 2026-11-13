@@ -55,7 +55,7 @@ func test_bundled_font_has_every_ui_character() -> void:
 	for k: String in Loc.ZH:
 		text += k + String(Loc.ZH[k])
 	for d: Dictionary in CarCatalog.all():
-		text += String(d["name"])
+		text += String(d["name"]) + String(d.get("door_text", ""))
 	text += Hud.CREDITS + "0123456789'\"+-.:/%()!? "
 	var missing := {}
 	for i in text.length():

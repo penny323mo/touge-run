@@ -7,11 +7,12 @@ extends SceneTree
 
 const SRC := "../_toolchain/assets_src/cars/"
 const OUT := "res://game/assets/models/cars/"
-## id -> [source file, target length (m)]
+## id -> [source file, target length (m), optional width factor (default NARROW)]
 const CARS: Dictionary = {
 	"coupe": ["quaternius_sports_car_2.glb", 4.2],
 	"sedan": ["quaternius_sports_car.glb", 4.3],
 	"muscle": ["quaternius_sports.glb", 4.6],
+	"hatch": ["quaternius_car_hatch.glb", 4.1, 0.80],      # compact car: the source is short and wide, narrowed more
 }
 const NARROW := 0.93
 const SMOOTH_COS := 0.80          # faces within ~37° of each other share a smooth edge
@@ -24,11 +25,11 @@ func _initialize() -> void:
 func _run() -> void:
 	await process_frame
 	for id: String in CARS:
-		_prep(id, CARS[id][0], CARS[id][1])
+		_prep(id, CARS[id][0], CARS[id][1], CARS[id][2] if (CARS[id] as Array).size() > 2 else NARROW)
 	quit()
 
 
-func _prep(id: String, file: String, target_len: float) -> void:
+func _prep(id: String, file: String, target_len: float, narrow: float) -> void:
 	var doc := GLTFDocument.new()
 	var st := GLTFState.new()
 	var abs_path := ProjectSettings.globalize_path("res://").path_join(SRC).path_join(file).simplify_path()
@@ -104,7 +105,7 @@ func _prep(id: String, file: String, target_len: float) -> void:
 	var ground := _bounds(wheels["FL"]).position.y
 	var origin := Vector3(0.0, ground, (front_c.z + rear_c.z) * 0.5)
 	# The sources are toy-wide (over 2 m at a real length): narrow them a little.
-	var sc := Vector3(k * NARROW, k, k)
+	var sc := Vector3(k * narrow, k, k)
 	var norm := Transform3D(Basis.IDENTITY.scaled(sc), -origin * sc)
 
 	var scene_root := Node3D.new()
@@ -126,7 +127,7 @@ func _prep(id: String, file: String, target_len: float) -> void:
 	scene_root.set_meta("wheelbase", absf(front_c.z - rear_c.z) * k)
 	scene_root.set_meta("wheel_radius", wheel_radius)
 	scene_root.set_meta("length", body_box.size.z * k)
-	scene_root.set_meta("width", body_box.size.x * k * NARROW)
+	scene_root.set_meta("width", body_box.size.x * k * narrow)
 	var ps := PackedScene.new()
 	ps.pack(scene_root)
 	var err := ResourceSaver.save(ps, OUT + id + ".scn")
@@ -135,7 +136,7 @@ func _prep(id: String, file: String, target_len: float) -> void:
 		for ch: Dictionary in parts[key]:
 			tris += (ch["v"] as PackedVector3Array).size() / 3
 	print("%s  %s  length %.2f  width %.2f  wheelbase %.2f  wheel r %.3f  tris %d  materials %s" % [
-		"OK" if err == OK else "FAILED", id, body_box.size.z * k, body_box.size.x * k * NARROW, absf(front_c.z - rear_c.z) * k, wheel_radius, tris, str(mats.keys())])
+		"OK" if err == OK else "FAILED", id, body_box.size.z * k, body_box.size.x * k * narrow, absf(front_c.z - rear_c.z) * k, wheel_radius, tris, str(mats.keys())])
 	model.free()
 	scene_root.free()
 

@@ -15,12 +15,13 @@ func _run() -> void:
 	for def: Dictionary in TrackCatalog.all():
 		await _track(def, false)
 		await _track(def, true)
-	for car_id: String in ["coupe", "muscle", "sedan"]:
+	for car_id: String in ["coupe", "muscle", "sedan", "tofu"]:
 		await _car_lap(car_id)
 	# the newer courses with the other bodies too (tight hairpins / flat-out sweepers)
 	await _car_lap("coupe", "TRK-05")
 	await _car_lap("muscle", "TRK-06")
 	await _car_lap("sedan", "TRK-06")
+	await _car_lap("tofu", "TRK-05")
 	print("\nT2-TRACK SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
 	var out := OS.get_environment("TOUGE_TEST_JSON")
 	if out != "":
