@@ -1,0 +1,3 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+200a29ce  files 12  failures 0  index cache-control: no-cache
+full lap on production (desktop Chromium via Playwright, 844x390, ?auto=1 autopilot), build 0.1.0-m0+200a29ce:
+  TRK-07 + sedan from the start line to the finish: 1'06"207, 1 rail contact, median 120 fps; results card "銀牌 新獲得！", "新紀錄", gap to pace car and gold target on one line (PROD50-full-lap-results.png); console/HTTP errors: 0
