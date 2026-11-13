@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+e9e8b462  files 12  failures 0  index cache-control: no-cache
+browser (desktop Chromium via Playwright, 1280x590): tofu on TRK-05 at orbit 70 / 25 and on TRK-07 (night) chase view (PROD55-tofu-finish-*.png; the night one was opened and checked: body reads cream under the warm follow light, tail lamps dim at rest); build 0.1.0-m0+e9e8b462; console/HTTP errors: 0
