@@ -1,8 +1,63 @@
-{"what":"production build 0.1.0-m0+200a29ce, desktop Chromium via Playwright, 844x390, ?auto=1&dir=rev (PathDriver autopilot), start line to finish, one reverse lap per course, car gt",
- "laps":[
-  {"track":"TRK-02","reverse":true,"finished":true,"final_ms":68158,"wall_hits":0,"median_fps":120},
-  {"track":"TRK-03","reverse":true,"finished":true,"final_ms":68631,"wall_hits":0,"median_fps":120},
-  {"track":"TRK-06","reverse":true,"finished":true,"final_ms":62781,"wall_hits":0,"median_fps":120},
-  {"track":"TRK-07","reverse":true,"finished":true,"final_ms":64899,"wall_hits":0,"median_fps":120}],
- "not_run":["TRK-01","TRK-04","TRK-05"],
- "note":"an earlier attempt to run all seven in one browser call hung for hours and was stopped; laps are now run one per call. Desktop GPU, not an iPhone measurement."}
+{
+ "what": "production build 0.1.0-m0+200a29ce, desktop Chromium via Playwright, 844x390, ?auto=1&dir=rev (PathDriver autopilot), start line to finish, one reverse lap per course, car gt",
+ "laps": [
+  {
+   "track": "TRK-02",
+   "reverse": true,
+   "finished": true,
+   "final_ms": 68158,
+   "wall_hits": 0,
+   "median_fps": 120
+  },
+  {
+   "track": "TRK-03",
+   "reverse": true,
+   "finished": true,
+   "final_ms": 68631,
+   "wall_hits": 0,
+   "median_fps": 120
+  },
+  {
+   "track": "TRK-06",
+   "reverse": true,
+   "finished": true,
+   "final_ms": 62781,
+   "wall_hits": 0,
+   "median_fps": 120
+  },
+  {
+   "track": "TRK-07",
+   "reverse": true,
+   "finished": true,
+   "final_ms": 64899,
+   "wall_hits": 0,
+   "median_fps": 120
+  },
+  {
+   "track": "TRK-01",
+   "reverse": true,
+   "finished": true,
+   "final_ms": 83745,
+   "wall_hits": 0,
+   "median_fps": 120
+  },
+  {
+   "track": "TRK-04",
+   "reverse": true,
+   "finished": true,
+   "final_ms": 76760,
+   "wall_hits": 0,
+   "median_fps": 120
+  },
+  {
+   "track": "TRK-05",
+   "reverse": true,
+   "finished": true,
+   "final_ms": 79004,
+   "wall_hits": 0,
+   "median_fps": 120
+  }
+ ],
+ "not_run": [],
+ "note": "an earlier attempt to run all seven in one browser call hung for hours and was stopped; laps are now run one per call. Desktop GPU, not an iPhone measurement."
+}
