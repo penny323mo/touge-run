@@ -1,0 +1,13 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/physics/arcade_car.gd
+ M game/scripts/physics/car_dynamics.gd
+ M game/scripts/physics/car_spec.gd
+ M game/scripts/physics/car_state.gd
+ M game/scripts/telemetry/car_telemetry.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M tests/integration/run_race_flow.gd
+ M tests/integration/run_scene_tests.gd
+ M tests/unit/test_car_dynamics.gd
+?? evidence/tests/B77-20261113T153903Z/

@@ -194,3 +194,46 @@ func test_timestep_independence() -> void:
 		check(dpos / dist < 0.05, "%d Hz final position within 5%% of path length" % hz)
 		check(absf(o.heading - ref.heading) < deg_to_rad(10.0), "%d Hz heading within 10°" % hz)
 		check(o.states.has("DRIFTING") == ref.states.has("DRIFTING"), "%d Hz same drift outcome" % hz)
+
+
+# Weight transfer: lifting off the throttle lets the car turn harder than at full throttle.
+func test_lift_off_tightens_the_line() -> void:
+	var yaw := {"full": 0.0, "lift": 0.0, "brake": 0.0}
+	for mode: String in yaw:
+		var st := CarState.new()
+		st.v_fwd = 33.0
+		for i in 60:
+			st.v_fwd = 33.0                                     # hold the speed: compare the limit only
+			CarDynamics.step(st, spec, VehicleInputFrame.make(0.5, 1.0 if mode == "full" else 0.0, 0.3 if mode == "brake" else 0.0), 1.0 / 60.0)
+			check(st.drift_state == CarState.Drift.GRIP or mode == "brake", "%s stays in grip" % mode)
+		yaw[mode] = absf(st.yaw_rate)
+	note("yaw at 119 km/h: full %.3f, lift %.3f, trail-brake %.3f rad/s" % [yaw["full"], yaw["lift"], yaw["brake"]])
+	check(yaw["lift"] > yaw["full"] * 1.08, "lifting off turns in harder")
+	near(yaw["full"], spec.max_lateral_accel / 33.0, 0.02, "full throttle keeps the plain limit")
+
+
+# A held slide that ends cleanly earns an exit boost; a short flick does not; braking spends it.
+func test_drift_exit_boost() -> void:
+	var boost := [0.0]
+	var probe := func(_t: float, s: CarState) -> void: boost[0] = maxf(boost[0], s.boost_time)
+	var held := func(t: float) -> VehicleInputFrame: return VehicleInputFrame.make(1.0 if t < 2.2 else 0.0, 1.0, 0.0)
+	sim(3.2, 1.0 / 60.0, held, 30.0, probe)
+	check(boost[0] > 0.4, "held slide earns a boost (%.2f s)" % boost[0])
+	check(boost[0] <= spec.drift_boost_max_time + 0.001, "boost is capped")
+	boost[0] = 0.0
+	var flick := func(t: float) -> VehicleInputFrame: return VehicleInputFrame.make(1.0 if t < 0.45 else 0.0, 1.0, 0.0)
+	sim(2.0, 1.0 / 60.0, flick, 30.0, probe)
+	check(boost[0] == 0.0, "a short flick earns nothing (%.2f)" % boost[0])
+	# boosted exit is faster than the same exit without the boost
+	var st := CarState.new()
+	st.v_fwd = 25.0
+	var plain := CarState.new()
+	plain.v_fwd = 25.0
+	st.boost_time = 1.0
+	for i in 60:
+		CarDynamics.step(st, spec, VehicleInputFrame.make(0, 1, 0), 1.0 / 60.0)
+		CarDynamics.step(plain, spec, VehicleInputFrame.make(0, 1, 0), 1.0 / 60.0)
+	check(st.v_fwd > plain.v_fwd + 0.8, "boost adds speed (%.1f vs %.1f m/s after 1 s)" % [st.v_fwd, plain.v_fwd])
+	st.boost_time = 1.0
+	CarDynamics.step(st, spec, VehicleInputFrame.make(0, 0, 1), 1.0 / 60.0)
+	check(st.boost_time == 0.0, "braking cancels the boost")

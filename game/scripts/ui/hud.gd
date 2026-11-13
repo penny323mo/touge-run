@@ -41,6 +41,7 @@ var _font: Font
 var _speed_kmh: float = 0.0
 var _rpm: float = 900.0
 var _results_at_ms: int = 0
+var _boost: bool = false
 var show_help: bool = false       ## first-run how-to-drive card under the countdown
 var free_rev_rpm: float = 0.0     ## engine speed while revving on the start line (0 = not revving)
 var _gear_text: String = "1"
@@ -186,6 +187,7 @@ func show_state(t: CarTelemetry, perf: Dictionary, touch_dbg: String, run_time: 
 	_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(t.speed_kmh, reverse), free_rev_rpm), 0.25)
 	_gear_text = "R" if reverse else str(GearDisplay.gear_for(t.speed_kmh))
 	_drift = t.drift_state == "DRIFTING" or t.drift_state == "INITIATING"
+	_boost = t.boost
 	_time_s = run_time
 	_finished = finished
 	_progress = progress
@@ -291,6 +293,10 @@ func _draw_drift(c: Vector2) -> void:
 			_centred("x%.1f" % m, c + Vector2(0, 34), 26, col)
 		if drift.close:
 			_centred(Loc.t("CLOSE!  x1.6"), c + Vector2(0, 62 if m > 1.0 else 34), 24, Color(1.0, 0.35, 0.3))
+	if _boost and not drift.active():
+		_centred(Loc.t("BOOST!"), c + Vector2(0, 40), 30, Color(0.35, 0.85, 1.0))
+	if drift.active():
+		pass
 	elif drift.banked_age < 1.6:
 		var a := clampf(1.6 - drift.banked_age, 0.0, 1.0)
 		_centred("+%d" % drift.last_banked, c - Vector2(0, drift.banked_age * 14.0), 40, Color(0.4, 1.0, 0.5, a))

@@ -32,6 +32,8 @@ extends Resource
 @export var max_yaw_rate: float = 2.6              ## rad/s absolute clamp (anti-spin)
 @export var max_lateral_accel: float = 12.0         ## m/s² grip-mode cornering limit
 
+@export var lift_turn_in: float = 0.14              ## extra cornering yaw when off the throttle (weight on the nose); 0 at full throttle
+@export var brake_turn_in: float = 0.08             ## further extra while braking (trail braking)
 @export_group("Grip")
 @export var normal_grip: float = 9.0               ## 1/s slip-angle decay in GRIP
 @export var drift_grip: float = 2.4                ## 1/s slip-angle decay in DRIFTING (full throttle)
@@ -57,6 +59,9 @@ extends Resource
 @export var brake_drift_steer: float = 0.3          ## |steer| needed for a brake-tap drift entry
 @export var release_steer: float = 0.12             ## |steer| below which a drift ends by itself
 
+@export var drift_boost_accel: float = 1.6         ## engine multiplier during the exit boost earned by a held slide
+@export var drift_boost_min_slide: float = 0.9      ## s of DRIFTING needed to earn a boost
+@export var drift_boost_max_time: float = 1.5       ## s cap on one boost
 @export_group("Assist")
 @export var drift_corner_brake: float = 14.0        ## m/s² the corner-entry assist may shed (0 = off)
 @export var assist_strength: float = 0.4            ## 0..1 share of the road's curvature the car follows by itself

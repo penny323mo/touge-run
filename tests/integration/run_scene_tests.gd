@@ -174,6 +174,22 @@ func _t_drift(ctx: Dictionary) -> void:
 	_check(ctx, car.telemetry.drift_state == "GRIP", "recovered to GRIP")
 	_check(ctx, max_slip[0] <= car.spec.max_slip_angle_deg + 8.0, "slip bounded")
 	_check(ctx, car.telemetry.speed_kmh > 40.0, "keeps speed through drift")
+	# Exit boost in the real scene: hold a slide for 1.4 s, let the steering go, keep the throttle in.
+	_place(Vector3(-60, 0.05, 225), 0.0)
+	await _drive(2.5, VehicleInputFrame.make(0, 1, 0))
+	var hits1 := car.telemetry.wall_hits
+	await _drive(1.4, VehicleInputFrame.make(-1, 1, 0))
+	var boosted := [false]
+	var v_exit := [0.0]
+	await _drive(0.35, VehicleInputFrame.make(0, 1, 0), func() -> void:
+		boosted[0] = boosted[0] or car.telemetry.boost)
+	v_exit[0] = car.telemetry.speed_kmh
+	await _drive(1.0, VehicleInputFrame.make(0, 1, 0), func() -> void:
+		boosted[0] = boosted[0] or car.telemetry.boost)
+	_note(ctx, "exit boost: seen=%s, %.0f -> %.0f km/h in the next second" % [boosted[0], v_exit[0], car.telemetry.speed_kmh])
+	_check(ctx, car.telemetry.wall_hits == hits1, "boost scenario stayed clear of walls")
+	_check(ctx, boosted[0], "a held slide released cleanly gives the exit boost in the engine")
+	_check(ctx, car.telemetry.speed_kmh > v_exit[0] + 8.0, "car pulls away after the slide")
 
 
 func _t_pause(ctx: Dictionary) -> void:

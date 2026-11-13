@@ -626,6 +626,8 @@ func _build_ghost() -> void:
 		mi.material_override = _ghost_mat
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.lod_bias = 0.35        # a ghost can be a coarse silhouette: far fewer triangles than the hero car
+	for n: Node in ghost_node.find_children("*", "Label3D", true, false):
+		(n as Label3D).visible = false          # door lettering is not a mesh: it would float, fully opaque, where the ghost is
 	ghost_node.visible = false
 
 

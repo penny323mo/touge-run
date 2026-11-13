@@ -129,6 +129,11 @@ func _run() -> void:
 	var gnode: Node3D = main.get("ghost_node")
 	_check(gnode != null and gnode.visible, "ghost car visible after GO")
 	if gnode != null:
+		var loose := 0
+		for n: Node in gnode.find_children("*", "Label3D", true, false):
+			if (n as Label3D).visible: loose += 1
+		_check(loose == 0, "ghost shows no opaque lettering (%d visible labels)" % loose)
+	if gnode != null:
 		_check(gnode.global_position.distance_to(car.global_position) > 20.0, "ghost drives away from a parked player (%.0f m)" % gnode.global_position.distance_to(car.global_position))
 		_check(absf(path.positions[path.nearest_index(gnode.global_position)].distance_to(gnode.global_position)) < 6.0, "ghost is on the road")
 	_check(float(main.call("_ghost_gap")) < -0.5, "gap shows the player behind the ghost")

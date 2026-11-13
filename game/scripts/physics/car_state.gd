@@ -18,6 +18,7 @@ var slip_angle: float = 0.0   ## rad, last computed
 var grip_now: float = 0.0     ## 1/s, last applied (telemetry)
 var low_slip_time: float = 0.0 ## s the slip angle has stayed under the exit threshold
 var stopped_time: float = 0.0  ## s spent near standstill (gates reverse)
+var boost_time: float = 0.0    ## s of drift-exit boost left
 
 
 func reset(p_heading: float = 0.0) -> void:
@@ -32,6 +33,7 @@ func reset(p_heading: float = 0.0) -> void:
 	grip_now = 0.0
 	low_slip_time = 0.0
 	stopped_time = 0.0
+	boost_time = 0.0
 
 
 func speed() -> float:

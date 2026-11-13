@@ -57,7 +57,10 @@ static func step(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float
 		var dcap := spec.drift_max_lateral_accel / v_abs
 		r_target = clampf(r_target, -dcap, dcap)
 	else:
-		var gcap := spec.max_lateral_accel / v_abs
+		# Weight transfer, arcade style: off the throttle the nose bites and the car turns in harder;
+		# trail braking adds a little more. At full throttle the limit is the plain one.
+		var turn_in := (1.0 - input.throttle) * spec.lift_turn_in + input.brake * spec.brake_turn_in
+		var gcap := spec.max_lateral_accel * (1.0 + turn_in) / v_abs
 		r_target = clampf(r_target, -gcap, gcap)
 	# Optional road-aware limit (x = most negative, y = most positive yaw rate) from the host.
 	r_target = clampf(r_target, yaw_limit.x, yaw_limit.y)
@@ -113,6 +116,9 @@ static func _update_drift_state(s: CarState, spec: CarSpec, input: VehicleInputF
 			var settling := absf(beta) < exit or (absf(steer_cmd) < spec.release_steer and not input.drift)
 			s.low_slip_time = s.low_slip_time + dt if settling else 0.0
 			if s.low_slip_time > 0.16 or s.v_fwd < spec.drift_min_speed * 0.6:
+				# A slide held long enough and ended cleanly pays back some of the speed it scrubbed.
+				if s.low_slip_time > 0.16 and s.state_time >= spec.drift_boost_min_slide:
+					s.boost_time = minf(s.state_time * 0.7, spec.drift_boost_max_time)
 				_set_state(s, CarState.Drift.RECOVERY)
 		CarState.Drift.RECOVERY:
 			if can_start and s.state_time > 0.12:
@@ -148,6 +154,9 @@ static func _grip(s: CarState, spec: CarSpec, input: VehicleInputFrame, steer_cm
 
 static func _longitudinal(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float, slope_accel: float) -> void:
 	var v := s.v_fwd
+	s.boost_time = maxf(0.0, s.boost_time - dt)
+	if input.brake > 0.0 or input.drift:
+		s.boost_time = 0.0                    # braking or starting another slide spends it
 	if absf(v) < STOP_SPEED:
 		s.stopped_time += dt
 	else:
@@ -157,7 +166,7 @@ static func _longitudinal(s: CarState, spec: CarSpec, input: VehicleInputFrame, 
 	var resist := 0.0  # decel magnitude toward zero, never overshoots
 	if v >= -STOP_SPEED:
 		if input.throttle > 0.0:
-			drive += spec.engine_accel * input.throttle * spec.accel_multiplier(maxf(v, 0.0) / spec.max_speed)
+			drive += spec.engine_accel * input.throttle * spec.accel_multiplier(maxf(v, 0.0) / spec.max_speed) * (spec.drift_boost_accel if s.boost_time > 0.0 else 1.0)
 		if input.brake > 0.0:
 			if v > STOP_SPEED or input.throttle > 0.0 or s.stopped_time < REVERSE_HOLD:
 				resist += spec.brake_force * input.brake

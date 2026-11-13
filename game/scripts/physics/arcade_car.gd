@@ -223,6 +223,7 @@ func _handle_walls(v: Vector3, dt: float) -> Vector3:
 			state.yaw_rate *= spec.wall_yaw_damping
 			if not _touching_wall:
 				telemetry.wall_hits += 1  # count contact episodes, not frames
+				state.boost_time = 0.0
 				wall_hit.emit(impact)
 		touching = true
 	_touching_wall = touching
@@ -265,6 +266,7 @@ func _update_telemetry(on_floor: bool) -> void:
 	telemetry.on_ground = on_floor
 	telemetry.drift_state = CarState.Drift.keys()[state.drift_state]
 	telemetry.position = global_position
+	telemetry.boost = state.boost_time > 0.0
 
 
 func _update_visuals(dt: float) -> void:

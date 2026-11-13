@@ -12,6 +12,7 @@ var drift_state: String = "GRIP"
 var position: Vector3 = Vector3.ZERO
 var wall_hits: int = 0
 var resets: int = 0
+var boost: bool = false            ## drift-exit boost active
 
 
 func to_dict() -> Dictionary:
@@ -26,4 +27,5 @@ func to_dict() -> Dictionary:
 		"pos": [snappedf(position.x, 0.01), snappedf(position.y, 0.01), snappedf(position.z, 0.01)],
 		"wall_hits": wall_hits,
 		"resets": resets,
+		"boost": boost,
 	}
