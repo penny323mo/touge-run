@@ -24,7 +24,7 @@ static func all() -> Array:
 		# Homage to the downhill-tofu-delivery legend of mountain-pass racing fiction: an original CC0
 		# compact body in a white / black two-tone with an invented shop name. No real marque, model
 		# code, character or shop name from any existing work is used (Master Plan: no unlicensed material).
-		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "liftback", "paint": Color(0.86, 0.86, 0.84),
+		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "liftback", "paint": Color(0.8, 0.8, 0.77), "rim": Color(0.07, 0.07, 0.075),
 			"two_tone": Color(0.03, 0.03, 0.035), "two_tone_split": 0.29, "door_text": TOFU_DOOR_TEXT,
 			"spec": {"length": 4.2, "width": 1.63, "wheelbase": 2.4, "wheel_radius": 0.307, "max_speed": 47.5, "engine_accel": 8.6,
 				"steering_response": 2.9, "max_lateral_accel": 12.6, "drift_grip": 2.0, "drift_steer_gain": 1.7}},
@@ -58,7 +58,7 @@ static func make_spec(def: Dictionary, grip: float = 1.0) -> CarSpec:
 
 static func look(def: Dictionary) -> Dictionary:
 	var l := {"body": def["body"], "paint": def["paint"]}
-	for k: String in ["two_tone", "two_tone_split", "door_text"]:
+	for k: String in ["two_tone", "two_tone_split", "door_text", "rim"]:
 		if def.has(k):
 			l[k] = def[k]
 	return l

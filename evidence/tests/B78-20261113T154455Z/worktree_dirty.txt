@@ -1,0 +1,7 @@
+ M game/assets/models/cars/liftback.scn
+ M game/assets/shaders/two_tone.gdshader
+ M game/scripts/physics/arcade_car.gd
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M tools/blender/build_liftback.py
+?? evidence/tests/B78-20261113T154455Z/

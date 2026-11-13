@@ -50,6 +50,8 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 		_build_model(holder, visual, spec, paint)
 	elif ResourceLoader.exists(CARS_DIR + body_id + ".scn"):
 		_build_prepared(holder, visual, spec, paint, CARS_DIR + body_id + ".scn")
+		if look.has("rim"):
+			_paint_rims(visual, look["rim"])
 		if look.has("two_tone"):
 			_two_tone(visual, paint, look["two_tone"], float(look.get("two_tone_split", 0.5)))
 		if String(look.get("door_text", "")) != "":
@@ -174,11 +176,32 @@ static func _two_tone(visual: Node3D, top: Color, bottom: Color, split: float) -
 	sm.set_shader_parameter("top", Vector3(top.r, top.g, top.b))
 	sm.set_shader_parameter("bottom", Vector3(bottom.r, bottom.g, bottom.b))
 	sm.set_shader_parameter("split", ab.position.y + ab.size.y * split)
+	var liftback := false                          # the shut lines are laid out for the Blender liftback only
+	for s in shell.mesh.get_surface_count():
+		liftback = liftback or (shell.mesh.surface_get_material(s) as StandardMaterial3D).resource_name == "LampGlass"
+	sm.set_shader_parameter("lines", 1.0 if liftback else 0.0)
 	for s in shell.mesh.get_surface_count():
 		var nm := (shell.mesh.surface_get_material(s) as StandardMaterial3D).resource_name
 		if nm in ["White", "Orange", "LightBlue"]:
 			shell.set_surface_override_material(s, sm)
 	shell.set_meta("two_tone_material", sm)       # keep it referenced as long as the shell (see body_materials)
+
+
+## Wheel rims in a chosen finish (the stock light grey reads as a toy wheel).
+static func _paint_rims(visual: Node3D, colour: Color) -> void:
+	var rm := StandardMaterial3D.new()
+	rm.albedo_color = colour
+	rm.metallic = 0.75
+	rm.roughness = 0.35
+	for n: Node in visual.get_node("Wheels").find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.name == "Blur" or mi.mesh == null:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var src := mi.mesh.surface_get_material(s)
+			if src != null and src.resource_name == "Grey":
+				mi.set_surface_override_material(s, rm)
+	visual.set_meta("rim_material", rm)
 
 
 ## Lettering on both doors (the delivery-car look). Sits a hair outside the widest point of the body.
@@ -190,12 +213,12 @@ static func _door_text(visual: Node3D, spec: CarSpec, text: String) -> void:
 		l.text = text
 		l.font = load("res://game/assets/fonts/ui_tc.ttf")
 		l.font_size = 64
-		l.pixel_size = 0.0017
+		l.pixel_size = 0.00125
 		l.modulate = Color(0.04, 0.04, 0.045)
 		l.outline_size = 0
 		l.shaded = false
 		l.double_sided = false
-		l.position = Vector3(sx * (spec.width * 0.5 + 0.004), 0.74, -0.18)
+		l.position = Vector3(sx * (spec.width * 0.5 + 0.004), 0.66, -0.2)
 		l.rotation.y = sx * PI * 0.5
 		body.add_child(l)
 
@@ -282,6 +305,26 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 		"Black":
 			m.albedo_color = Color(0.035, 0.035, 0.038)
 			m.roughness = 0.88
+		"LampGlass":                        # lens over a reflector: glassy, only faintly lit by day
+			m.albedo_color = Color(0.72, 0.74, 0.76)
+			m.metallic = 0.65
+			m.roughness = 0.12
+			m.emission_enabled = true
+			m.emission = Color(1.0, 0.95, 0.82)
+			m.emission_energy_multiplier = 0.12
+		"TailRed":
+			m.albedo_color = Color(0.3, 0.015, 0.015)
+			m.roughness = 0.22
+			m.metallic_specular = 0.6
+			m.emission_enabled = true
+			m.emission = Color(1.0, 0.05, 0.03)
+			m.emission_energy_multiplier = 0.25
+			car.set_meta("tail_material", m)
+			car.set_meta("tail_rest", 0.25)
+		"Amber":
+			m.albedo_color = Color(0.7, 0.33, 0.04)
+			m.roughness = 0.25
+			m.metallic_specular = 0.6
 		"Headlights":
 			m.albedo_color = Color(0.9, 0.9, 0.85)
 			m.emission_enabled = true

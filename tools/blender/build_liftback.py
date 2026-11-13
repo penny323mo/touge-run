@@ -59,7 +59,8 @@ def mat(name, rgb):
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 MATS = {n: mat(n, c) for n, c in [("White", (0.86, 0.86, 0.84)), ("Windows", (0.03, 0.035, 0.045)), ("Black", (0.03, 0.03, 0.035)),
-                                   ("Headlights", (0.95, 0.93, 0.85)), ("TailLights", (0.8, 0.05, 0.03)), ("Grey", (0.42, 0.43, 0.45))]}
+                                   ("Headlights", (0.95, 0.93, 0.85)), ("TailLights", (0.8, 0.05, 0.03)), ("Grey", (0.42, 0.43, 0.45)),
+                                   ("LampGlass", (0.8, 0.82, 0.84)), ("TailRed", (0.32, 0.02, 0.02)), ("Amber", (0.75, 0.38, 0.05))]}
 ORDER = list(MATS.keys())
 
 # ---- body cage ----
@@ -87,6 +88,8 @@ for i in range(len(STATIONS) - 1):
         m = "White"
         if lo == 6 and in_spans(z0, z1, SIDE_GLASS):
             m = "Windows"
+        if lo == 6 and in_spans(z0, z1, [(0.22, 0.30)]):
+            m = "Black"                                     # B-pillar
         if lo >= 8 and (in_spans(z0, z1, [SCREEN]) or in_spans(z0, z1, [HATCH])):
             m = "Windows"
         f.material_index = ORDER.index(m)
@@ -175,13 +178,18 @@ parts = []
 parts.append(block("BumperF", "Black", (0, 0.36, -2.085), (1.50, 0.16, 0.13), 0.03))
 parts.append(block("BumperR", "Black", (0, 0.40, 2.085), (1.56, 0.16, 0.13), 0.03))
 parts.append(block("Grille", "Black", (0, 0.545, -2.098), (0.62, 0.10, 0.03), 0.006))
-parts.append(block("TailPanel", "Black", (0, 0.76, 2.098), (0.52, 0.13, 0.03), 0.006))
+parts.append(block("TailPanel", "Black", (0, 0.76, 2.098), (1.50, 0.15, 0.03), 0.006))      # full-width dark panel, lamps set into it
+parts.append(block("AirDam", "Black", (0, 0.255, -2.03), (1.44, 0.09, 0.10), 0.02))
 parts.append(block("Plate", "Grey", (0, 0.40, 2.152), (0.36, 0.11, 0.01), 0.0))
 parts.append(block("Lip", "Black", (0, 1.005, 1.69), (1.16, 0.025, 0.13), 0.008))
 for s in (1.0, -1.0):
-    parts.append(block("Lamp", "Headlights", (s * 0.52, 0.545, -2.096), (0.34, 0.10, 0.03), 0.006))
-    parts.append(block("Indicator", "Headlights", (s * 0.60, 0.40, -2.152), (0.16, 0.05, 0.01), 0.0))
-    parts.append(block("Tail", "TailLights", (s * 0.50, 0.76, 2.098), (0.44, 0.13, 0.03), 0.006))
+    parts.append(block("LampBezel", "Black", (s * 0.52, 0.545, -2.094), (0.38, 0.13, 0.03), 0.006))
+    parts.append(block("Lamp", "LampGlass", (s * 0.52, 0.545, -2.101), (0.31, 0.085, 0.03), 0.01))
+    parts.append(block("Indicator", "Amber", (s * 0.60, 0.40, -2.152), (0.16, 0.04, 0.01), 0.0))
+    parts.append(block("TailOuter", "TailRed", (s * 0.60, 0.76, 2.106), (0.25, 0.10, 0.03), 0.008))
+    parts.append(block("TailAmber", "Amber", (s * 0.405, 0.76, 2.106), (0.12, 0.10, 0.03), 0.008))
+    parts.append(block("TailClear", "LampGlass", (s * 0.305, 0.76, 2.106), (0.06, 0.10, 0.03), 0.008))
+    parts.append(block("Handle", "Black", (s * (HALF_W - 0.006), 0.80, 0.12), (0.014, 0.022, 0.11), 0.004))
     parts.append(block("Mirror", "White", (s * (HALF_W + 0.055), 0.93, -0.64), (0.11, 0.08, 0.06), 0.015))
     parts.append(block("Trim", "Black", (s * (HALF_W + 0.004), 0.50, 0.0), (0.012, 0.035, 1.62), 0.0))      # side moulding between the arches
 

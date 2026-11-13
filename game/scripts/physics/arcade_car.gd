@@ -299,6 +299,6 @@ func _update_visuals(dt: float) -> void:
 	var k := 1.0 - exp(-8.0 * dt)
 	if has_meta("tail_material"):
 		var braking := input_frame.brake > 0.0 or input_frame.drift or assist_braking
-		(get_meta("tail_material") as StandardMaterial3D).emission_energy_multiplier = 3.2 if braking else 0.9
+		(get_meta("tail_material") as StandardMaterial3D).emission_energy_multiplier = 3.2 if braking else float(get_meta("tail_rest", 0.9))
 	_body_mesh.rotation.z = lerpf(_body_mesh.rotation.z, roll, k)
 	_body_mesh.rotation.x = lerpf(_body_mesh.rotation.x, pitch, k)
