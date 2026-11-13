@@ -45,3 +45,21 @@ func test_language_resolution() -> void:
 	check(Loc.resolve("en", false) == "en", "URL forces English")
 	check(Loc.resolve("zh", true) == "zh", "URL forces Chinese over a saved English choice")
 	check(Loc.resolve("xx", true) == "en", "unknown URL value falls back to the saved choice")
+
+
+# The bundled font is a subset: a character used in the UI but missing from it renders as a box
+# (this happened with the language button). tools/subset_font.sh must be re-run after adding text.
+func test_bundled_font_has_every_ui_character() -> void:
+	var font: FontFile = load("res://game/assets/fonts/ui_tc.ttf")
+	var text := Loc.NAME_ZH
+	for k: String in Loc.ZH:
+		text += k + String(Loc.ZH[k])
+	for d: Dictionary in CarCatalog.all():
+		text += String(d["name"])
+	text += Hud.CREDITS + "0123456789'\"+-.:/%()!? "
+	var missing := {}
+	for i in text.length():
+		var c := text.unicode_at(i)
+		if c > 32 and not font.has_char(c):
+			missing[text[i]] = true
+	check(missing.is_empty(), "characters missing from ui_tc.ttf: %s" % "".join(missing.keys()))
