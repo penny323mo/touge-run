@@ -51,7 +51,7 @@ func test_language_resolution() -> void:
 # (this happened with the language button). tools/subset_font.sh must be re-run after adding text.
 func test_bundled_font_has_every_ui_character() -> void:
 	var font: FontFile = load("res://game/assets/fonts/ui_tc.ttf")
-	var text := Loc.NAME_ZH
+	var text := Loc.NAME_ZH + Loc.NAME_GAME_ZH
 	for k: String in Loc.ZH:
 		text += k + String(Loc.ZH[k])
 	for d: Dictionary in CarCatalog.all():

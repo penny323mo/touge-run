@@ -1,11 +1,32 @@
 extends Control
-## Title / selection screen (clean dark presentation in the spirit of sim-racing menus):
-## left = track list + map outline + data, centre = rotating showroom car, right = car list + spec bars.
+## Front end, one step per page like a console racing game:
+##   TITLE -> MAIN (start / settings) -> MODE -> CAR (showroom) -> COURSE -> race
+## SETTINGS hangs off MAIN. BACK (or Esc) goes one page back. The endless rally has no course page.
 ## Deep link: ?track=TRK-02&car=drift (or any ?s=) skips straight into the game.
 
 const GAME_SCENE := "res://game/scenes/boot/main.tscn"
 const ACCENT := Color(0.86, 0.12, 0.1)
 
+enum Page { TITLE, MAIN, MODE, CAR, COURSE, SETTINGS }
+## Mode page entries, in GameConfig.set_mode_index order: [name, one-line description].
+const MODES: Array = [
+	["TIME ATTACK", "Alone against the clock"],
+	["VS CPU  EASY", "Side by side start, first to the flag"],
+	["VS CPU  NORMAL", "Side by side start, first to the flag"],
+	["VS CPU  HARD", "Side by side start, first to the flag"],
+	["TRAFFIC", "Weave through ordinary traffic"],
+	["CHASE BATTLE (CHASER)", "Rival starts ahead: catch it"],
+	["CHASE BATTLE (LEADER)", "Rival hunts you: stay in front"],
+	["ENDLESS RALLY", "Random road, no finish: go as far as you can"],
+]
+const PAGE_TITLES: Array = ["", "MAIN MENU", "SELECT MODE", "SELECT CAR", "SELECT COURSE", "SETTINGS"]
+
+var page: int = Page.TITLE
+var _back: Button
+var _main_buttons: Array[Button] = []
+var _mode_buttons: Array[Button] = []
+var _set_buttons: Array[Button] = []
+var _music: AudioStreamPlayer
 var _font: Font
 var _tracks: Array = []
 var _cars: Array = []
@@ -20,7 +41,6 @@ var _turntable: Node3D
 var _vp: SubViewport
 var _start: Button
 var _dir_button: Button
-var _mode_button: Button
 var _lang_button: Button
 var _clear_button: Button
 var _random_button: Button
@@ -49,6 +69,7 @@ func _ready() -> void:
 	for i in _cars.size():
 		if _cars[i]["id"] == GameConfig.car_id:
 			_car_i = i
+	ControlPrefs.load_saved()
 	_build_showroom()
 	_build_ui()
 	# Medal dots sit on top of the course buttons (the buttons' own backgrounds would hide _draw output).
@@ -59,18 +80,18 @@ func _ready() -> void:
 	add_child(_badges)
 	# Same backing loop as in the race (browsers start audio on the first tap / key press).
 	if SaveService.option("music", true) and DisplayServer.get_name() != "headless" and ResourceLoader.exists("res://game/assets/audio/music.res"):
-		var music := AudioStreamPlayer.new()
-		music.stream = load("res://game/assets/audio/music.res")
-		music.volume_db = -22.0
-		add_child(music)
-		music.play()
+		_music = AudioStreamPlayer.new()
+		_music.stream = load("res://game/assets/audio/music.res")
+		_music.volume_db = -22.0
+		add_child(_music)
+		_music.play()
 	_select_track(_track_i)
 	_select_car(_car_i)
 	ScreenFit.apply(get_tree())
 	get_viewport().size_changed.connect(func() -> void:
 		ScreenFit.apply(get_tree())
 		_layout())
-	_layout()
+	set_page(GameConfig.menu_page)
 
 
 # ---------- 3D showroom ----------
@@ -152,6 +173,8 @@ func _build_showroom() -> void:
 func _process(delta: float) -> void:
 	if _turntable != null:
 		_turntable.rotation.y += delta * 0.45
+	if page == Page.TITLE and _badges != null:
+		_badges.queue_redraw()                  # blinking prompt
 
 
 # ---------- UI ----------
@@ -195,27 +218,38 @@ func _build_ui() -> void:
 	_dir_button.pressed.connect(func() -> void:
 		GameConfig.reverse = not GameConfig.reverse
 		_select_track(_track_i))
-	# Time attack alone, or against a computer-driven car at one of three paces.
-	_mode_button = _button("", 20)
-	_mode_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_mode_button.pressed.connect(func() -> void:
-		GameConfig.set_mode_index(GameConfig.mode_index() + 1)
-		SaveService.set_number("versus", GameConfig.mode_index())
-		_layout())
-	_lang_button = _button("EN" if Loc.lang != "en" else Loc.NAME_ZH, 22)
-	_lang_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_back = _button(Loc.t("BACK"), 22)
+	_back.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_back.pressed.connect(go_back)
+	for def: Array in [["START GAME", Page.MODE], ["SETTINGS", Page.SETTINGS]]:
+		var mb := _button(Loc.t(def[0]), 34)
+		mb.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		mb.pressed.connect(set_page.bind(int(def[1])))
+		_main_buttons.append(mb)
+	for i in MODES.size():
+		var b := _button(Loc.t(MODES[i][0]), 24)
+		b.pressed.connect(_pick_mode.bind(i))
+		_mode_buttons.append(b)
+	# Settings: the same choices as the in-race pause menu, reachable before driving.
+	_lang_button = _button("", 22)
 	_lang_button.pressed.connect(func() -> void:
 		SaveService.set_option("lang_en", Loc.lang != "en")
 		Loc.lang = "en" if Loc.lang != "en" else "zh"
 		get_tree().reload_current_scene())
+	_set_buttons.append(_lang_button)
+	for key: String in ["music", "quality", "easy", "auto_gas", "auto_brake", "steer_assist", "tilt", "tilt_level"]:
+		var sb := _button("", 22)
+		sb.pressed.connect(_toggle_setting.bind(key))
+		sb.set_meta("key", key)
+		_set_buttons.append(sb)
 	# Takes the next free cell of the course grid.
 	_random_button = _button(Loc.t("RANDOM"), 20)
 	_random_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_random_button.pressed.connect(func() -> void:
 		_select_track(GameConfig.random_other_index(_tracks.size(), _track_i, randi())))
-	_clear_button = _button(Loc.t("CLEAR RECORDS"), 20)
-	_clear_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_clear_button = _button(Loc.t("CLEAR RECORDS"), 22)
 	_clear_button.pressed.connect(_on_clear_pressed)
+	_set_buttons.append(_clear_button)
 	_start = _button(Loc.t("START"), 40)
 	_start.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var st := StyleBoxFlat.new()
@@ -226,7 +260,131 @@ func _build_ui() -> void:
 	sth.bg_color = ACCENT.lightened(0.15)
 	_start.add_theme_stylebox_override("hover", sth)
 	_start.add_theme_stylebox_override("pressed", sth)
-	_start.pressed.connect(_on_start)
+	_start.pressed.connect(advance)
+
+
+## Show one page: only its own controls are visible.
+func set_page(p: int) -> void:
+	page = clampi(p, Page.TITLE, Page.SETTINGS)
+	GameConfig.menu_page = page
+	for b: Button in _track_buttons:
+		b.visible = page == Page.COURSE
+	_random_button.visible = page == Page.COURSE
+	_dir_button.visible = page == Page.COURSE
+	for b: Button in _car_buttons:
+		b.visible = page == Page.CAR
+	for b: Button in _main_buttons:
+		b.visible = page == Page.MAIN
+	for b: Button in _mode_buttons:
+		b.visible = page == Page.MODE
+	for b: Button in _set_buttons:
+		b.visible = page == Page.SETTINGS
+	_back.visible = page != Page.TITLE
+	_start.visible = page == Page.CAR or page == Page.COURSE
+	_start.text = Loc.t("START" if page == Page.COURSE or GameConfig.rally else "NEXT")
+	var show := get_node_or_null("Showroom") as Control
+	if show != null:
+		show.visible = page == Page.TITLE or page == Page.CAR or page == Page.COURSE
+	_refresh_settings()
+	_layout()
+
+
+func go_back() -> void:
+	match page:
+		Page.MAIN:
+			set_page(Page.TITLE)
+		Page.MODE, Page.SETTINGS:
+			set_page(Page.MAIN)
+		Page.CAR:
+			set_page(Page.MODE)
+		Page.COURSE:
+			set_page(Page.CAR)
+
+
+## The page's main action (START / NEXT button, Enter).
+func advance() -> void:
+	match page:
+		Page.TITLE:
+			set_page(Page.MAIN)
+		Page.MAIN:
+			set_page(Page.MODE)
+		Page.MODE:
+			set_page(Page.CAR)
+		Page.CAR:
+			if GameConfig.rally:
+				_on_start()                   # the rally lays its own road: nothing to choose
+			else:
+				set_page(Page.COURSE)
+		Page.COURSE:
+			_on_start()
+
+
+func _pick_mode(i: int) -> void:
+	GameConfig.set_mode_index(i)
+	SaveService.set_number("versus", GameConfig.mode_index())
+	set_page(Page.CAR)
+
+
+func _toggle_setting(key: String) -> void:
+	match key:
+		"music":
+			var on := not SaveService.option("music", true)
+			SaveService.set_option("music", on)
+			if _music != null:
+				_music.stream_paused = not on
+		"quality":
+			SaveService.set_option("quality_low", not SaveService.option("quality_low", false))
+		"easy":
+			ControlPrefs.set_easy(not ControlPrefs.easy())
+		"auto_gas":
+			ControlPrefs.auto_gas = not ControlPrefs.auto_gas
+		"auto_brake":
+			ControlPrefs.auto_brake = not ControlPrefs.auto_brake
+		"steer_assist":
+			ControlPrefs.steer_assist = not ControlPrefs.steer_assist
+		"tilt":
+			ControlPrefs.tilt = not ControlPrefs.tilt
+		"tilt_level":
+			ControlPrefs.tilt_level = (ControlPrefs.tilt_level + 1) % ControlPrefs.TILT_LOCK_DEG.size()
+	ControlPrefs.save()
+	_refresh_settings()
+
+
+func _refresh_settings() -> void:
+	_lang_button.text = Loc.t("LANGUAGE:  %s") % (Loc.NAME_ZH if Loc.lang != "en" else "English")
+	for b: Button in _set_buttons:
+		match String(b.get_meta("key", "")):
+			"music":
+				b.text = Loc.t("MUSIC: ON" if SaveService.option("music", true) else "MUSIC: OFF")
+			"quality":
+				b.text = Loc.t("QUALITY: LOW" if SaveService.option("quality_low", false) else "QUALITY: AUTO")
+			"easy":
+				b.text = Loc.t("EASY MODE: ON" if ControlPrefs.easy() else "EASY MODE: OFF").get_slice("（", 0)
+			"auto_gas":
+				b.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
+			"auto_brake":
+				b.text = Loc.t("AUTO BRAKE: ON" if ControlPrefs.auto_brake else "AUTO BRAKE: OFF")
+			"steer_assist":
+				b.text = Loc.t("STEER ASSIST: STRONG" if ControlPrefs.steer_assist else "STEER ASSIST: NORMAL")
+			"tilt":
+				b.text = Loc.t("STEERING: TILT" if ControlPrefs.tilt else "STEERING: STICK")
+			"tilt_level":
+				b.text = Loc.t("TILT SENSITIVITY: %s" % ControlPrefs.TILT_NAMES[ControlPrefs.tilt_level])
+				b.modulate.a = 1.0 if ControlPrefs.tilt else 0.45
+
+
+## Centred grid of equal buttons.
+func _grid(buttons: Array[Button], cols: int, cell: Vector2, top: float, gap: float = 14.0) -> void:
+	var w := minf(cell.x, (size.x - 56.0 - gap * (cols - 1)) / cols)
+	var x0 := size.x * 0.5 - (cols * w + (cols - 1) * gap) * 0.5
+	for i in buttons.size():
+		buttons[i].clip_text = true
+		_place(buttons[i], Rect2(x0 + (i % cols) * (w + gap), top + (i / cols) * (cell.y + gap), w, cell.y))
+
+
+## Where the page grids start: centred in the room under the top bar.
+func _grid_top(rows: int, cell_h: float, gap: float = 14.0) -> float:
+	return maxf(92.0, 67.0 + (size.y - 67.0 - (rows * cell_h + (rows - 1) * gap)) * 0.5)
 
 
 func _layout() -> void:
@@ -261,26 +419,35 @@ func _layout() -> void:
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
-	_mode_button.text = mode_label(GameConfig.versus, GameConfig.traffic, GameConfig.chase, GameConfig.chase_lead)
-	_mode_button.add_theme_font_size_override("font_size", fit_font_size(_font, _mode_button.text, start_w - 36.0, 20, 11))
-	for sn: String in ["normal", "hover"]:           # lit while a rival is selected
-		(_mode_button.get_theme_stylebox(sn) as StyleBoxFlat).border_color = ACCENT if GameConfig.mode_index() > 0 else Color(1, 1, 1, 0.18)
-	_place(_mode_button, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108 - 58, start_w, 50))
+	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(2, 104.0, 22.0), 22.0)
+	_grid(_mode_buttons, 2, Vector2(410.0, 96.0), _grid_top(4, 96.0))
+	_grid(_set_buttons, 2, Vector2(410.0, 70.0), _grid_top(5, 70.0))
+	for i in _mode_buttons.size():
+		for sn: String in ["normal", "hover"]:           # the current mode is lit; the description sits under the name
+			var msb := _mode_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat
+			msb.border_color = ACCENT if i == GameConfig.mode_index() else Color(1, 1, 1, 0.18)
+			msb.content_margin_bottom = 30.0
+		_mode_buttons[i].add_theme_font_size_override("font_size", fit_font_size(_font, _mode_buttons[i].text, _mode_buttons[i].size.x - 36.0, 26, 14))
+	for b: Button in _set_buttons:
+		b.add_theme_font_size_override("font_size", fit_font_size(_font, b.text, b.size.x - 36.0, 22, 12))
 	# Direction lives in the top bar: the row it used to take under the course card goes to the list,
 	# which keeps the course buttons a comfortable touch size as courses are added.
-	_place(_dir_button, Rect2(vp.x - 28 - 130 - 12 - 210 - 12 - 196, 4, 196, 56))
-	_place(_lang_button, Rect2(vp.x - 28 - 130, 4, 130, 56))
+	_place(_dir_button, Rect2(vp.x - 28 - 150 - 12 - 196, 4, 196, 56))
+	_place(_back, Rect2(vp.x - 28 - 150, 4, 150, 56))
 	_place(_random_button, _track_rect(_tracks.size()))
 	_random_button.add_theme_font_size_override("font_size", fit_font_size(_font, _random_button.text, _track_rect(_tracks.size()).size.x - 16.0, 24, 12))
 	for sn: String in ["normal", "hover", "pressed", "disabled"]:      # the default right margin is for wide buttons
 		var rsb := _random_button.get_theme_stylebox(sn) as StyleBoxFlat
 		rsb.content_margin_left = 6.0
 		rsb.content_margin_right = 6.0
-	_place(_clear_button, Rect2(vp.x - 28 - 130 - 12 - 210, 4, 210, 56))
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
-		if ScreenFit.is_tall_canvas(vp):
+		if page == Page.TITLE:
+			_place(show, Rect2(0, 0, vp.x, vp.y))                   # the car fills the title screen
+		elif ScreenFit.is_tall_canvas(vp):
 			_place(show, Rect2(0, 70, vp.x, _top() - 118.0))      # stacked: car on top, lists underneath
+		elif page == Page.CAR:
+			_place(show, Rect2(28, 70, vp.x - col_w - 96, vp.y - 190))   # no course list on this page: the car takes its room
 		else:
 			_place(show, Rect2(col_w + 40, 70, vp.x - 2.0 * col_w - 80, vp.y - 190))
 		if _cam != null:
@@ -410,37 +577,82 @@ static func mode_label(versus: int, traffic: bool = false, chase: bool = false, 
 
 func _on_start() -> void:
 	GameConfig.rally_seed = 0             # a fresh stage every time the rally is started from the menu
+	GameConfig.menu_page = Page.MAIN      # coming back from the race lands on the main menu
 	get_tree().change_scene_to_file(GAME_SCENE)
+
+
+func _input(event: InputEvent) -> void:
+	# Title screen: any tap, click or key goes on.
+	if page != Page.TITLE:
+		return
+	var go := (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) \
+		or (event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed) \
+		or (event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo)
+	if go:
+		get_viewport().set_input_as_handled()
+		advance()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key := (event as InputEventKey).keycode
 		if key == KEY_ENTER or key == KEY_KP_ENTER or key == KEY_SPACE:
-			_on_start()
-		elif key == KEY_UP or key == KEY_DOWN:
+			advance()
+		elif key == KEY_ESCAPE or key == KEY_BACKSPACE:
+			go_back()
+		elif page == Page.COURSE and (key == KEY_UP or key == KEY_DOWN):
 			_select_track(posmod(_track_i + (1 if key == KEY_DOWN else -1), _tracks.size()))
-		elif key == KEY_R:
+		elif page == Page.COURSE and key == KEY_R:
 			_dir_button.pressed.emit()
-		elif key == KEY_V:
-			_mode_button.pressed.emit()
-		elif key == KEY_LEFT or key == KEY_RIGHT:
-			_select_car(posmod(_car_i + (1 if key == KEY_RIGHT else -1), _cars.size()))
+		elif page == Page.CAR and (key == KEY_LEFT or key == KEY_RIGHT or key == KEY_UP or key == KEY_DOWN):
+			_select_car(posmod(_car_i + (1 if key == KEY_RIGHT or key == KEY_DOWN else -1), _cars.size()))
+		elif page == Page.MODE and (key == KEY_UP or key == KEY_DOWN):
+			GameConfig.set_mode_index(posmod(GameConfig.mode_index() + (1 if key == KEY_DOWN else -1), MODES.size()))
+			SaveService.set_number("versus", GameConfig.mode_index())
+			_layout()
 
 
 # ---------- drawing ----------
 func _draw() -> void:
 	var vp := size
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0.035, 0.038, 0.045))
+	if page == Page.TITLE:
+		return                                  # the title is drawn over the showroom (_draw_badges)
 	draw_rect(Rect2(0, 0, vp.x, 64), Color(0, 0, 0, 0.55))
 	draw_rect(Rect2(0, 64, vp.x, 3), ACCENT)
 	_text("TOUGE RUN", Vector2(28, 46), 36, Color.WHITE)
-	if vp.x >= 1000.0:                       # on a narrow canvas the top-bar buttons need that space
-		_text(Loc.t("TRAFFIC" if GameConfig.traffic else ("TIME ATTACK" if GameConfig.versus == 0 else "VS CPU")), Vector2(270, 44), 18, Color(1, 1, 1, 0.55))
+	var sub := Loc.t(PAGE_TITLES[page])
+	if page == Page.CAR or page == Page.COURSE:
+		sub += "  ·  " + Loc.t(MODES[GameConfig.mode_index()][0])
+	_text(sub, Vector2(270, 44), fit_font_size(_font, sub, vp.x - 270.0 - (400.0 if page == Page.COURSE else 200.0), 18, 11), Color(1, 1, 1, 0.55))
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
-	_text(Loc.t("COURSE"), Vector2(28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
+	if page != Page.CAR and page != Page.COURSE:
+		return
 	_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
+	if page == Page.COURSE:
+		_text(Loc.t("COURSE"), Vector2(28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
+		_draw_course_card(col_w)
 
+	# car card: under the list on the car page; on the course page the list is gone, so name + figures only
+	var cx := vp.x - col_w - 28
+	var cy := _top() + _cars.size() * 84 + 14
+	if page == Page.COURSE:
+		_text(String(_cars[_car_i]["name"]), Vector2(cx, _top() + 26.0), 26, Color.WHITE)
+		cy = _top() + 52.0
+	_text(Loc.t(String(_cars[_car_i]["tag"])), Vector2(cx, cy + 6), 17, Color(1, 1, 1, 0.75))
+	var stats := CarCatalog.stats(_cars[_car_i])
+	var row := 0
+	for label: String in stats:
+		var y := cy + 30 + row * 26
+		_text(Loc.t(label), Vector2(cx, y + 12), 15, Color(1, 1, 1, 0.6))
+		draw_rect(Rect2(cx + 76, y, col_w - 76, 12), Color(1, 1, 1, 0.1))
+		draw_rect(Rect2(cx + 76, y, (col_w - 76) * float(stats[label]), 12), Color.WHITE)
+		row += 1
+	var hint := Loc.t("Enter = next   Esc = back   arrows = choose")
+	_text(hint, Vector2(vp.x * 0.5 - _font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x * 0.5, vp.y - 14), 14, Color(1, 1, 1, 0.4))
+
+
+func _draw_course_card(col_w: float) -> void:
 	# track card
 	var ty := _top() + _track_rows() * _track_pitch() + 6
 	var map := Rect2(28, ty, 134, 134)
@@ -472,20 +684,6 @@ func _draw() -> void:
 	if drift_best > 0:
 		_text(Loc.t("DRIFT BEST  %d") % drift_best, Vector2(tx, ty + 172), 13, Color(1.0, 0.8, 0.15))
 
-	# car card
-	var cx := vp.x - col_w - 28
-	var cy := _top() + _cars.size() * 84 + 14
-	_text(Loc.t(String(_cars[_car_i]["tag"])), Vector2(cx, cy + 6), 17, Color(1, 1, 1, 0.75))
-	var stats := CarCatalog.stats(_cars[_car_i])
-	var row := 0
-	for label: String in stats:
-		var y := cy + 30 + row * 26
-		_text(Loc.t(label), Vector2(cx, y + 12), 15, Color(1, 1, 1, 0.6))
-		draw_rect(Rect2(cx + 76, y, col_w - 76, 12), Color(1, 1, 1, 0.1))
-		draw_rect(Rect2(cx + 76, y, (col_w - 76) * float(stats[label]), 12), Color.WHITE)
-		row += 1
-	_text(Loc.t("Enter / START to drive   -   arrows change course / car"), Vector2(vp.x * 0.5 - 220, vp.y - 14), 14, Color(1, 1, 1, 0.4))
-
 
 func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
 	draw_string(_font, baseline, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
@@ -494,6 +692,25 @@ func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
 ## Records at a glance: two dots per course (forward, reverse) for the selected car, filled in the
 ## medal colour that car has earned there, hollow when it has none yet.
 func _draw_badges() -> void:
+	if page == Page.TITLE:
+		var c := size * 0.5
+		for def: Array in [[Loc.NAME_GAME_ZH, 96, size.y * 0.24, Color.WHITE], ["TOUGE RUN", 40, size.y * 0.24 + 58.0, Color(1, 1, 1, 0.8)]]:
+			var w := _font.get_string_size(String(def[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(def[1])).x
+			_badges.draw_string(_font, Vector2(c.x - w * 0.5, float(def[2])), String(def[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(def[1]), def[3])
+		_badges.draw_rect(Rect2(c.x - 130.0, size.y * 0.24 + 76.0, 260.0, 4.0), ACCENT)
+		var tap := Loc.t("TAP TO START")
+		var tw := _font.get_string_size(tap, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
+		var blink := 0.55 + 0.45 * sin(Time.get_ticks_msec() / 1000.0 * 3.0)
+		_badges.draw_string(_font, Vector2(c.x - tw * 0.5, size.y - 70.0), tap, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(1, 1, 1, blink))
+		return
+	if page == Page.MODE:
+		for i in _mode_buttons.size():
+			var mr := Rect2(_mode_buttons[i].position, _mode_buttons[i].size)
+			var d := Loc.t(MODES[i][1])
+			_badges.draw_string(_font, Vector2(mr.position.x + 18.0, mr.end.y - 16.0), d, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_font_size(_font, d, mr.size.x - 30.0, 18, 12), Color(1, 1, 1, 0.7))
+		return
+	if page != Page.COURSE:
+		return
 	var col_w := clampf(size.x * 0.25, 280.0, 360.0)
 	for k in 2:
 		_badges.draw_string(_font, Vector2(28 + col_w - 49 + k * 22, _top() - 12.0), Loc.t("F" if k == 0 else "R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.45))

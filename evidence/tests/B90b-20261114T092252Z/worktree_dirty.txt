@@ -1,0 +1,42 @@
+ M docs/STATUS.md
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_loc.gd
+ M tools/test.sh
+?? evidence/tests/B90-20261114T091454Z/
+?? evidence/tests/B90b-20261114T092252Z/
+?? evidence/web/LOCAL90-1title-1280x590.png
+?? evidence/web/LOCAL90-1title-668x902.png
+?? evidence/web/LOCAL90-1title-844x390.png
+?? evidence/web/LOCAL90-1title-951x640.png
+?? evidence/web/LOCAL90-2main-1280x590.png
+?? evidence/web/LOCAL90-2main-668x902.png
+?? evidence/web/LOCAL90-2main-844x390.png
+?? evidence/web/LOCAL90-2main-951x640.png
+?? evidence/web/LOCAL90-3mode-1280x590.png
+?? evidence/web/LOCAL90-3mode-668x902.png
+?? evidence/web/LOCAL90-3mode-844x390.png
+?? evidence/web/LOCAL90-3mode-951x640.png
+?? evidence/web/LOCAL90-4car-1280x590.png
+?? evidence/web/LOCAL90-4car-668x902.png
+?? evidence/web/LOCAL90-4car-844x390.png
+?? evidence/web/LOCAL90-4car-951x640.png
+?? evidence/web/LOCAL90-5course-1280x590.png
+?? evidence/web/LOCAL90-5course-668x902.png
+?? evidence/web/LOCAL90-5course-844x390.png
+?? evidence/web/LOCAL90-5course-951x640.png
+?? evidence/web/LOCAL90-6settings-1280x590.png
+?? evidence/web/LOCAL90-6settings-668x902.png
+?? evidence/web/LOCAL90-6settings-844x390.png
+?? evidence/web/LOCAL90-6settings-951x640.png
+?? evidence/web/LOCAL90-rally-hud-1280x590.png
+?? evidence/web/LOCAL90-rally-hud-668x902.png
+?? evidence/web/LOCAL90-rally-hud-844x390.png
+?? evidence/web/LOCAL90-rally-hud-951x640.png
+?? evidence/web/LOCAL90-rally-result-668x902.png
+?? evidence/web/LOCAL90-rally-result-844x390.png
+?? tests/integration/run_menu.gd
+?? tests/integration/run_menu.gd.uid

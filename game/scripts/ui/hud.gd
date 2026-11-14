@@ -251,8 +251,12 @@ func _draw() -> void:
 		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 98.0 + _top_row_drop(vp)))
 		if not is_nan(rally_left_s) and countdown == 0:
 			var low := rally_left_s < RallyRules.LOW_S
-			_centred(Loc.t("TIME  %.1f     %.2f km") % [rally_left_s, rally_km], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)),
-				(34 if low else 28) if not touch_layout else (26 if low else 22), Color(1.0, 0.35, 0.3) if low else Color(1.0, 0.92, 0.3))
+			var rtxt := Loc.t("TIME  %.1f     %.2f km") % [rally_left_s, rally_km]
+			var rfs := (34 if low else 28) if not touch_layout else (26 if low else 22)
+			# On a narrow canvas the centred line would run into the timer plate: keep it to the plate's right.
+			var plate_right := (safe_left + 22.0 + 240.0) if touch_layout else 326.0
+			var rcx := maxf(vp.x * 0.5, plate_right + 14.0 + _font.get_string_size(rtxt, HORIZONTAL_ALIGNMENT_LEFT, -1, rfs).x * 0.5)
+			_centred(rtxt, Vector2(rcx, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)), rfs, Color(1.0, 0.35, 0.3) if low else Color(1.0, 0.92, 0.3))
 		elif not is_nan(ghost_gap_s) and countdown == 0:
 			var ahead := ghost_gap_s >= 0.0
 			var gtext := "%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)]

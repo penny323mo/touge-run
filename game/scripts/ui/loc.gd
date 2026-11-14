@@ -7,6 +7,8 @@ extends RefCounted
 static var lang: String = "zh"
 ## Label of the button that switches back to Chinese (kept here so the font subset includes it).
 const NAME_ZH := "中文"
+## Game title on the title screen (kept here so the font subset includes it).
+const NAME_GAME_ZH := "山道疾走"
 
 const ZH := {
 	# menu
@@ -22,6 +24,11 @@ const ZH := {
 	"%s got away": "畀 %s 甩開咗", "on its tail %.1f s": "貼尾 %.1f 秒", "battle over - not recorded": "追逐戰結束（唔計紀錄）",
 	"MODE:  RALLY": "模式：無限拉力賽", "ENDLESS RALLY": "無限拉力賽", "TIME  %.1f     %.2f km": "剩餘 %.1f 秒   %.2f 公里", "CHECKPOINT  +%.1f s": "檢查站 +%.1f 秒",
 	"TIME UP": "時間到", "BEST  %.2f km": "最佳 %.2f 公里", "NEW BEST DISTANCE": "新最遠紀錄", "checkpoints %d     stage %d": "通過檢查站 %d 個     賽段編號 %d", "%.2f km": "%.2f 公里",
+	"TAP TO START": "撳任何位置開始", "START GAME": "開始遊戲", "SETTINGS": "設定", "NEXT": "下一步", "MAIN MENU": "主選單", "SELECT MODE": "選擇模式", "SELECT CAR": "選擇車輛", "SELECT COURSE": "選擇賽道",
+	"VS CPU  EASY": "VS 電腦（易）", "VS CPU  NORMAL": "VS 電腦（中）", "VS CPU  HARD": "VS 電腦（難）", "CHASE BATTLE (CHASER)": "追逐戰（後追）", "CHASE BATTLE (LEADER)": "追逐戰（先行）",
+	"Alone against the clock": "獨自跑，刷新最佳時間", "Side by side start, first to the flag": "同電腦車並排起步，鬥快到終點", "Weave through ordinary traffic": "喺車流中穿插，扒車計數",
+	"Rival starts ahead: catch it": "對手喺前面起步，追上佢", "Rival hunts you: stay in front": "對手喺後面追你，守住領先", "Random road, no finish: go as far as you can": "隨機賽道冇終點，過檢查站加時，鬥遠",
+	"LANGUAGE:  %s": "語言：%s", "Enter = next   Esc = back   arrows = choose": "Enter 下一步　Esc 返回　方向鍵選擇",
 	"YOU WIN": "你贏咗！", "YOU LOSE": "你輸咗", "beat %s by %.2f s": "贏 %s %.2f 秒", "%s was %.2f s ahead": "%s 快你 %.2f 秒",
 	"BEST": "最佳",
 	"RANDOM": "隨機",

@@ -1,0 +1,9 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_loc.gd
+ M tools/test.sh
+?? evidence/tests/B90-20261114T091454Z/
+?? tests/integration/run_menu.gd
+?? tests/integration/run_menu.gd.uid
