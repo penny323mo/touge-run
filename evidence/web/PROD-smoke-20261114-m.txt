@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+91962941  files 12  failures 0  index cache-control: no-cache
+playwright prod 91962941: title -> click -> main -> Enter -> mode page -> click ENDLESS RALLY -> car page -> Enter -> rally stage running (random seed 289945, 2 chunks, clock counting); console errors 0. PROD66-*.png. Local four-size page shots LOCAL90-*.png.
