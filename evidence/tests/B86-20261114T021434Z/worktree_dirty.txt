@@ -1,0 +1,16 @@
+ M game/assets/shaders/blob_shadow.gdshader
+ M game/assets/shaders/road.gdshader
+ M game/assets/shaders/terrain.gdshader
+ M game/scripts/core/main.gd
+ M game/scripts/core/track_builder.gd
+ M game/scripts/core/track_theme.gd
+ M game/scripts/physics/car_visual_builder.gd
+?? evidence/tests/B86-20261114T021434Z/
+?? evidence/web/LOCAL86-after-TRK-01.png
+?? evidence/web/LOCAL86-after-TRK-03.png
+?? evidence/web/LOCAL86-after-TRK-04.png
+?? evidence/web/LOCAL86-after-TRK-05.png
+?? evidence/web/LOCAL86-before-TRK-01.png
+?? evidence/web/LOCAL86-before-TRK-03.png
+?? evidence/web/LOCAL86-before-TRK-04.png
+?? evidence/web/LOCAL86-before-TRK-05.png

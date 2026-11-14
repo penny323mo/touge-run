@@ -318,6 +318,21 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試 `evidence/tests/B84-20261114T004651Z`：T1 102/102（新 `test_skid_trail.gd` 3 個）、其餘全過、引擎錯誤 0。本機截圖 `evidence/web/LOCAL84-skidmarks-*.png`（V8 MUSCLE 122 km/h 甩尾，120 fps）。
 - 範圍：只有玩家架車留痕（對手、車流冇）。Compatibility/WebGL2 渲染器冇 SSAO／SSR，今批冇掂光影同材質；下一步候選：近距離陰影分級、路面濕反光擴展到其他賽道、樹木近景模型。
 
+**B85（2026-11-14）追逐戰模式**
+- 新模式「追逐戰」（選單模式掣第 6 格；`?chase=1`）：對手（NORMAL 級）起步喺前面 50 m，要追上並喺終點前面先算贏；距離超過 170 m 持續 3 秒 = 畀佢甩開，即場結束，唔計紀錄（`RaceDirector.abort()`）。HUD 顯示距離（米），110 m 起警告；結果卡顯示「貼尾秒數」。
+- 新檔：`game/scripts/ai/chase.gd`、`tests/unit/test_chase.gd`、`tests/integration/run_chase.gd`（T2-chase 已入 `tools/test.sh`）。
+- 測試證據：`evidence/tests/B85-20261114T020826Z`（T1 108/108，T2-chase 1/1：停車 9.6 s 被甩開；autopilot 24.5 s 超車，贏 3.79 s）。
+- 未驗證：真人手感（50 m / 170 m 係咪合適）；四個尺寸嘅 HUD 截圖今次冇重影（文字位置同長度同 VS 模式一樣）。
+
+**B86（2026-11-14）3D 畫面升級（第一輪）**
+- 草地：兩個尺度混合貼圖、乾草斑、暗位，去咗螢光綠（雪地／城市 `dry=0` 唔受影響）。
+- 路面：兩邊積塵變暗；低角度望落去有反光帶（磨損瀝青）。
+- 光影：桌面版改用兩級 cascade 陰影（近車陰影清晰，距離 95→130 m），手機維持單張；有太陽嘅主題加 `fog_sun_scatter 0.22`。
+- 車：車底陰影由圓形淡斑改做車身形狀、中間較深（0.42→0.66）；車漆清漆 0.3→0.42。
+- `?quality=high`：鎖定全畫質（影對比圖用）。
+- 證據：`evidence/web/LOCAL86-before-*.png` / `LOCAL86-after-*.png`（TRK-01/03/04/05，1280×720，本機 build）；`evidence/tests/B86-20261114T021434Z` 全綠。
+- 未驗證：手機幀率影響（road / terrain shader 各多咗 2–3 次貼圖取樣）；真 iPhone 未試。雪地同城市賽道變化好細。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

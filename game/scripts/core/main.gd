@@ -182,6 +182,8 @@ func _ready() -> void:
 		camera.distance = 6.2
 		camera.height = 1.5
 		camera.snap_to_target()
+	if web.query_param("quality") == "high":
+		_quality_locked = true                # capture / comparison: full quality whatever the frame rate
 	if web.query_param("shadows") == "0":
 		set_shadows(false)
 		_quality_locked = true
@@ -340,6 +342,8 @@ func _build_environment() -> void:
 	env.fog_light_color = theme["fog_color"]
 	env.fog_density = float(theme["fog_density"])
 	env.fog_sky_affect = 0.0
+	# Haze lights up towards the sun (strongest with a low sun), as it does outdoors.
+	env.fog_sun_scatter = float(theme.get("sun_scatter", 0.0 if not bool(theme["shadows"]) else 0.22))
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -349,8 +353,12 @@ func _build_environment() -> void:
 	sun.light_color = theme["sun_color"]
 	shadows_on = bool(theme["shadows"])
 	sun.shadow_enabled = shadows_on
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	sun.directional_shadow_max_distance = 95.0
+	# Desktop: two cascades, so the shadows next to the car are crisp and distant ones still reach.
+	# Phones keep the single map (half the shadow draw cost).
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if is_phone else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_split_1 = 0.22
+	sun.directional_shadow_blend_splits = not is_phone
+	sun.directional_shadow_max_distance = 95.0 if is_phone else 130.0
 	sun.shadow_bias = 0.06
 	sun.shadow_normal_bias = 1.5
 	sun.shadow_blur = 1.2

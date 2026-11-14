@@ -28,6 +28,10 @@ void fragment() {
 	vec3 col = tex * albedo_tint * (0.62 + 0.5 * broad);
 	float lane = 1.0 - smoothstep(0.3, 1.0, abs(abs(x) - 1.7));
 	col *= 1.0 - 0.16 * lane;                                        // rubbered-in tyre lanes
+	// Dust and old oil collect where nobody drives: along both edges and in a faint strip mid-lane.
+	float verge = smoothstep(half_width - 1.15, half_width - 0.1, abs(x));
+	float grit = texture(dapple, wp.xz * 0.05 + vec2(0.61, 0.27)).r;
+	col = mix(col, col * vec3(0.74, 0.71, 0.66), verge * (0.45 + 0.4 * grit));
 	float wear = 0.55 + 1.1 * tex.g;                                  // paint wears where the stone shows
 	float edge = (1.0 - smoothstep(0.06, 0.1, abs(abs(x) - (half_width - 0.28)))) * clamp(wear, 0.0, 1.0);
 	float dash = mix(1.0, step(fract(UV.y / 9.0), 0.4), centre_dash);
@@ -40,6 +44,10 @@ void fragment() {
 	NORMAL_MAP_DEPTH = 1.1;
 	ROUGHNESS = clamp(mix(texture(rough_tex, uv).r, texture(rough_tex, uv2).r, pick) * 0.95 + 0.25 * max(edge, centre), 0.0, 1.0);
 	ROUGHNESS *= rough_scale;
+	// Worn asphalt shines at a low angle (the bright band you see down a sunlit road); the dusty
+	// verge stays dull.
+	float graze = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.0);
+	ROUGHNESS *= 1.0 - 0.38 * graze * (0.4 + 0.6 * lane) * (1.0 - verge);
 	SPECULAR = 0.45;
 	if (puddles > 0.0) {
 		// Standing water collects in the wheel ruts and low patches: mirror-smooth, darker, and the

@@ -278,8 +278,8 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.roughness = 0.46
 			m.metallic_specular = 0.45
 			m.clearcoat_enabled = true
-			m.clearcoat = 0.3
-			m.clearcoat_roughness = 0.28
+			m.clearcoat = 0.42
+			m.clearcoat_roughness = 0.2
 		"DarkOrange":                       # lower body / second tone
 			m.albedo_color = paint_color.darkened(0.45)
 			m.metallic = 0.15
@@ -393,8 +393,8 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				m.roughness = 0.46
 				m.metallic_specular = 0.45
 				m.clearcoat_enabled = true
-				m.clearcoat = 0.3
-				m.clearcoat_roughness = 0.28
+				m.clearcoat = 0.42
+				m.clearcoat_roughness = 0.2
 			elif nm.begins_with("Paint 2"):
 				m.albedo_color = Color(0.06, 0.062, 0.068)
 				m.metallic = 0.15

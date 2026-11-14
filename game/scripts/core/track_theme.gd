@@ -18,7 +18,7 @@ static func get_theme(name: String) -> Dictionary:
 		"forest":
 			t.merge({"sky": "sky_mist.jpg", "sun_euler": Vector3(-34, 40, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.93, 0.8),
 				"ambient_energy": 0.95, "fog_color": Color(0.66, 0.72, 0.7), "fog_density": 0.0075,
-				"grass_tex": "forest_floor_diffuse_1k.jpg", "green_tint": Color(0.62, 0.7, 0.45), "foliage_tone": Color(0.8, 0.88, 0.76),
+				"grass_tex": "forest_floor_diffuse_1k.jpg", "green_tint": Color(0.62, 0.7, 0.45), "foliage_tone": Color(0.8, 0.88, 0.76), "dry": 0.2,
 				"bake": {"tree_count": 2600, "tree_lat_min": 6.8, "tree_big_ratio": 0.7, "bush_rows": [[5.6, 7.4, 0.95], [7.4, 10.5, 0.8]],
 					"tufts": true, "noise_amp": 0.8, "far_rise": 22.0, "buildings": false}}, true)
 		"snow":
@@ -26,7 +26,7 @@ static func get_theme(name: String) -> Dictionary:
 				"ambient_energy": 1.35, "fog_color": Color(0.86, 0.89, 0.93), "fog_density": 0.0048,
 				"road_albedo": "asphalt_snow_diffuse_1k.jpg", "road_tint": Color(1.25, 1.27, 1.3), "centre_color": Color(0.8, 0.5, 0.15),
 				"grass_tex": "snow_02_diffuse_1k.jpg", "ground_tex": "snow_02_diffuse_1k.jpg", "green_tint": Color(1.2, 1.24, 1.32),
-				"foliage_tone": Color(0.82, 0.9, 0.95), "frost": 0.5, "grip": 0.72,
+				"foliage_tone": Color(0.82, 0.9, 0.95), "frost": 0.5, "dry": 0.0, "grip": 0.72,
 				"bake": {"tree_count": 1300, "tree_lat_min": 8.5, "tree_big_ratio": 0.35, "bush_rows": [[6.2, 9.5, 0.35]],
 					"tufts": false, "noise_amp": 1.3, "far_rise": 46.0, "buildings": false}}, true)
 		"sunset":
@@ -56,7 +56,7 @@ static func get_theme(name: String) -> Dictionary:
 				"shadows": true, "ambient_energy": 1.15, "fog_color": Color(0.62, 0.52, 0.56), "fog_density": 0.0021,
 				"road_tint": Color(0.72, 0.73, 0.78), "rough_scale": 0.52, "puddles": 0.42, "centre_color": Color(0.85, 0.85, 0.8), "centre_dash": 1.0,
 				"grass_tex": "concrete_pavement_diffuse_1k.jpg", "ground_tex": "concrete_pavement_diffuse_1k.jpg", "green_tint": Color(0.8, 0.8, 0.82),
-				"foliage_tone": Color(0.85, 0.82, 0.7), "rail": "concrete", "lamp_step": 14, "lamps_lit": true, "headlight": true,
+				"foliage_tone": Color(0.85, 0.82, 0.7), "rail": "concrete", "dry": 0.0, "lamp_step": 14, "lamps_lit": true, "headlight": true,
 				"bake": {"tree_count": 0, "tree_lat_min": 9.0, "tree_big_ratio": 0.0, "bush_rows": [], "tufts": false,
 					"noise_amp": 0.0, "far_rise": 0.0, "buildings": true}}, true)
 	return t
