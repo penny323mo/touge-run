@@ -48,6 +48,9 @@ var ghost_visible: bool = false
 var ghost_world: Vector3 = Vector3.ZERO
 var versus: bool = false          ## the "ghost" read-outs describe a live rival car instead
 var rival_done: bool = false      ## the rival has taken the flag
+var rally_left_s: float = NAN     ## endless rally: seconds on the clock; NAN in every other mode
+var rally_km: float = 0.0
+var _route_pts: PackedVector2Array = PackedVector2Array()   ## rally minimap: the road around the car, heading up
 var chase_lead: bool = false      ## lead battle: the player is the one being hunted
 var chase_gap_m: float = NAN      ## chase battle: metres to the rival (+ = it is in front); NAN otherwise
 
@@ -202,6 +205,20 @@ func set_track(path: TrackPath) -> void:
 	set_meta("map_span", span)
 
 
+## Endless rally minimap: 60 m behind to 340 m ahead of sample `index`, turned so the car points up.
+func set_route_window(path: TrackPath, index: int) -> void:
+	_route_pts.clear()
+	if index < 0 or index >= path.count():
+		return
+	var o := path.positions[index]
+	var h := path.headings[index]
+	for i in range(maxi(0, index - 30), mini(path.count(), index + 171), 3):
+		var d := path.positions[i] - o
+		var right := d.x * cos(h) - d.z * sin(h)
+		var fwd := -d.x * sin(h) - d.z * cos(h)
+		_route_pts.append(Vector2(0.5 + right / 400.0, 0.82 - fwd / 400.0))
+
+
 func show_state(t: CarTelemetry, perf: Dictionary, touch_dbg: String, run_time: float, finished: bool, progress: float, build_text: String) -> void:
 	_speed_kmh = t.speed_kmh
 	var reverse := t.forward_speed_mps < -0.5
@@ -232,7 +249,11 @@ func _draw() -> void:
 		_draw_tacho(Vector2(vp.x - 178, vp.y - 176), 138.0)
 	if results.is_empty():
 		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 98.0 + _top_row_drop(vp)))
-		if not is_nan(ghost_gap_s) and countdown == 0:
+		if not is_nan(rally_left_s) and countdown == 0:
+			var low := rally_left_s < RallyRules.LOW_S
+			_centred(Loc.t("TIME  %.1f     %.2f km") % [rally_left_s, rally_km], Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)),
+				(34 if low else 28) if not touch_layout else (26 if low else 22), Color(1.0, 0.35, 0.3) if low else Color(1.0, 0.92, 0.3))
+		elif not is_nan(ghost_gap_s) and countdown == 0:
 			var ahead := ghost_gap_s >= 0.0
 			var gtext := "%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)]
 			if versus:
@@ -351,6 +372,18 @@ func _draw_results(vp: Vector2) -> void:
 	var card := Rect2(c + Vector2(-340, -250), Vector2(680, 480))
 	draw_rect(card, Color(0.04, 0.045, 0.055, 0.94))
 	draw_rect(Rect2(card.position, Vector2(card.size.x, 6)), Color(0.86, 0.12, 0.1))
+	if results.has("rally"):
+		var ry: Dictionary = results["rally"]
+		_centred(Loc.t("TIME UP"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
+		_centred(title_text, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
+		_centred(Loc.t("%.2f km") % (int(ry["distance_m"]) / 1000.0), Vector2(c.x, card.position.y + 200), 74, Color(1.0, 0.92, 0.3))
+		if ry["new_best"]:
+			_centred(Loc.t("NEW BEST DISTANCE"), Vector2(c.x, card.position.y + 246), 30, Color(0.4, 1.0, 0.5))
+		else:
+			_centred(Loc.t("BEST  %.2f km") % (int(ry["best_m"]) / 1000.0), Vector2(c.x, card.position.y + 246), 26, Color(1, 1, 1, 0.9))
+		_centred(Loc.t("checkpoints %d     stage %d") % [int(ry["gates"]), int(ry["seed"])], Vector2(c.x, card.position.y + 290), 20, Color(1, 1, 1, 0.75))
+		_centred(SaveService.format_ms(int(results.get("time_ms", 0))), Vector2(c.x, card.position.y + 322), 18, Color(1, 1, 1, 0.55))
+		return
 	var vs: Dictionary = results.get("versus", {})
 	if vs.is_empty():
 		_centred(Loc.t("FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
@@ -443,6 +476,18 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 func _draw_minimap(r: Rect2) -> void:
 	draw_rect(r, Color(0.05, 0.12, 0.08, 0.6))
 	draw_rect(r, Color(1, 1, 1, 0.5), false, 2.0)
+	if not is_nan(rally_left_s):
+		var box := r.grow(-8)
+		if _route_pts.size() >= 2:
+			var rp := PackedVector2Array()
+			for p in _route_pts:
+				rp.append(box.position + Vector2(clampf(p.x, 0.0, 1.0), clampf(p.y, 0.0, 1.0)) * box.size.x)
+			draw_polyline(rp, Color(0, 0, 0, 0.8), 7.0, true)
+			draw_polyline(rp, Color(0.95, 0.95, 0.95), 3.5, true)
+		var me := box.position + Vector2(0.5, 0.82) * box.size.x
+		draw_circle(me, 7.0, Color(0, 0, 0, 0.9))
+		draw_circle(me, 5.0, Color(0.25, 0.75, 1.0))
+		return
 	if _map_pts.size() < 2:
 		return
 	var inner := r.grow(-14)

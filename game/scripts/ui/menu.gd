@@ -42,7 +42,7 @@ func _ready() -> void:
 		return
 	if not GameConfig.versus_restored:
 		GameConfig.versus_restored = true
-		GameConfig.set_mode_index(clampi(SaveService.number("versus", 0), 0, Rival.LEVELS.size() + 3))
+		GameConfig.set_mode_index(clampi(SaveService.number("versus", 0), 0, Rival.LEVELS.size() + 4))
 	for i in _tracks.size():
 		if _tracks[i]["id"] == GameConfig.track_id:
 			_track_i = i
@@ -399,6 +399,8 @@ func _select_car(i: int) -> void:
 
 
 static func mode_label(versus: int, traffic: bool = false, chase: bool = false, lead: bool = false) -> String:
+	if GameConfig.rally and versus == 0 and not traffic and not chase:
+		return Loc.t("MODE:  RALLY")
 	if chase:
 		return Loc.t("MODE:  LEAD" if lead else "MODE:  CHASE")
 	if traffic:
@@ -407,6 +409,7 @@ static func mode_label(versus: int, traffic: bool = false, chase: bool = false, 
 
 
 func _on_start() -> void:
+	GameConfig.rally_seed = 0             # a fresh stage every time the rally is started from the menu
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 

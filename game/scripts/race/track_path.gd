@@ -14,6 +14,7 @@ var curvature: PackedFloat32Array = PackedFloat32Array()  ## 1/m, + = left
 var segment_index: PackedInt32Array = PackedInt32Array()
 var length: float = 0.0
 var segments: Array = []
+var uv_offset: float = 0.0   ## m added to the along-road texture coordinate (a rally chunk continues the stage's)
 
 
 static func from_segments(segs: Array, start: Vector3 = Vector3.ZERO, start_heading: float = 0.0) -> TrackPath:
@@ -79,6 +80,32 @@ func reversed() -> TrackPath:
 		p.curvature.append(-curvature[i])
 		p.segment_index.append(segment_index[i])
 	return p
+
+
+## Endless stage: join `next` (built from this path's end point and heading) onto the end.
+## Append-only, so sample indices already handed out stay valid.
+func append_from(next: TrackPath) -> void:
+	var skip := 0 if positions.is_empty() else 1          # its first sample is our last
+	for i in range(skip, next.count()):
+		positions.append(next.positions[i])
+		headings.append(next.headings[i])
+		curvature.append(next.curvature[i])
+		segment_index.append(0)
+	if skip == 1:
+		curvature[count() - next.count()] = next.curvature[0]
+	length += next.length
+
+
+func clear() -> void:
+	positions.clear()
+	headings.clear()
+	curvature.clear()
+	segment_index.clear()
+	length = 0.0
+
+
+func end_heading() -> float:
+	return headings[count() - 1]
 
 
 func count() -> int:

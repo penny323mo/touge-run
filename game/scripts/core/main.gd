@@ -62,6 +62,10 @@ var rival: ArcadeCar
 var rival_def: Dictionary = {}
 var rival_driver: PathDriver
 var rival_finish_s: float = -1.0              ## race time at which the rival took the flag; < 0 = still racing
+var stage: RallyStage                           ## endless rally: the road is laid as the player goes; null otherwise
+var rally: RallyRules
+var _next_gate: int = 0
+var _route_timer: float = 0.0
 var chase: Chase                               ## chase battle rules; null in an ordinary versus race
 var _rival_spawn: Transform3D
 var _rival_stuck: float = 0.0
@@ -92,7 +96,19 @@ func _ready() -> void:
 		if q_dir != "":
 			GameConfig.reverse = q_dir == "rev"
 	reverse = GameConfig.reverse
+	if _first_query and web.query_param("rally") != "":
+		GameConfig.rally = web.query_param("rally") == "1"
+		if web.query_param("seed").is_valid_int():
+			GameConfig.rally_seed = web.query_param("seed").to_int()
 	track_def = TrackCatalog.get_def(GameConfig.track_id)
+	if GameConfig.rally and world_kind != "proving":
+		track_def = RallyStage.DEF
+		reverse = false
+		GameConfig.versus = 0
+		GameConfig.traffic = false
+		GameConfig.chase = false
+		if GameConfig.rally_seed == 0:
+			GameConfig.rally_seed = randi_range(1, 999999)
 	car_def = CarCatalog.get_def(GameConfig.car_id)
 	# Edge anti-aliasing: 4x on desktop, 2x on phones (tile GPUs resolve MSAA cheaply).
 	is_phone = OS.has_feature("web_ios") or OS.has_feature("web_android") or DisplayServer.is_touchscreen_available()
@@ -102,6 +118,14 @@ func _ready() -> void:
 	var spawn := Transform3D(Basis.IDENTITY, TestGroundBuilder.SPAWN)
 	if world_kind == "proving":
 		TestGroundBuilder.build(self)
+	elif GameConfig.rally:
+		stage = RallyStage.new()
+		stage.name = "Track"
+		add_child(stage)
+		stage.setup(theme, GameConfig.rally_seed)
+		track_path = stage.path
+		rally = RallyRules.new()
+		spawn = TrackBuilder.spawn_transform(track_path)
 	else:
 		track_path = TrackCatalog.build_path(track_def, reverse)
 		TrackBuilder.build(self, track_path, track_def, theme)
@@ -289,7 +313,7 @@ func _ready() -> void:
 		car.wall_hit.connect(func(_impact: float) -> void: _wall_hit_pending = true)
 		best_drift = SaveService.best_drift(_key(), car_def["id"])
 		_record_splits = SaveService.best_splits(_key(), car_def["id"])
-		if web.query_param("ghost") != "0" and not versus and traffic == null:      # versus: the rival is the car to beat
+		if web.query_param("ghost") != "0" and not versus and traffic == null and stage == null:      # versus: the rival is the car to beat
 			ghost_play = GhostRun.load_run(_key(), car_def["id"])
 			if ghost_play == null:
 				# No record yet: race the baked pace run (a tidy, unhurried lap) instead.
@@ -302,6 +326,7 @@ func _ready() -> void:
 		# Dev starts (?s=) skip the countdown and never count for records.
 		var s0 := track_path.distance_at(_progress_index)
 		director.start(track_path.length, s0, s0 < 60.0)
+		_rally_open_road()
 	_on_layout_changed()
 
 
@@ -444,8 +469,22 @@ func _physics_process(dt: float) -> void:
 	_car_contact(dt)
 
 
+## Endless rally: the director keeps the clock and the countdown, but there is no finish line and no
+## sector split - the RallyRules clock ends the run.
+func _rally_open_road() -> void:
+	if stage == null:
+		return
+	director.finish_s = INF
+	director.checkpoints.clear()
+	_next_gate = 0
+
+
 func _slow_after_flag(c: ArcadeCar, dt: float) -> void:
 	var v := c.state.speed()
+	if stage != null:
+		if v > 0.3:
+			c.nudge(-c.velocity.normalized() * minf(9.0 * dt, v))     # time up: roll to a stop wherever it is
+		return
 	# Only in the run-off itself: a car put back somewhere else on the course is left alone.
 	if v > 0.3 and track_path.distance_at(track_path.nearest_index(c.global_position)) >= director.finish_s - 5.0:
 		c.nudge(-c.velocity.normalized() * minf(14.0 * dt, v))
@@ -515,7 +554,9 @@ func set_shadows(on: bool) -> void:
 	shadows_on = on
 	sun.shadow_enabled = on
 	var track := get_node_or_null("Track")
-	if track != null:
+	if track is RallyStage:
+		(track as RallyStage).set_shade(0.0 if on else 0.4)
+	elif track != null:
 		for key: String in ["road_material", "terrain_material"]:
 			if track.has_meta(key):
 				(track.get_meta(key) as ShaderMaterial).set_shader_parameter("shade_strength", 0.0 if on else 0.4)
@@ -726,6 +767,9 @@ func restart_run() -> void:
 	if director == null:
 		car.reset_to_spawn()
 		return
+	if stage != null:
+		stage.rebuild()                       # the same stage again from the start line
+		rally.reset()
 	car.reset_to_spawn(_spawn)
 	if rival != null:
 		rival.reset_to_spawn(_rival_spawn)
@@ -749,6 +793,7 @@ func restart_run() -> void:
 	_ghost_index = -1
 	_wall_hit_pending = false
 	director.start(track_path.length, track_path.distance_at(_progress_index), true)
+	_rally_open_road()
 
 
 func _on_countdown_tick(number: int) -> void:
@@ -802,6 +847,13 @@ func _on_finished(final_ms: int) -> void:
 		"splits": Array(director.splits_ms), "drift": drift_score.total, "drift_best_chain": drift_score.best_chain,
 		"drift_best": best_drift, "drift_record": drift_record,
 		"pace_ms": _pace_ms(), "medal": Medals.rank_for(final_ms if director.valid else 0, _pace_ms())}
+	if stage != null:
+		var best_m := SaveService.number("rally_best_m", 0)
+		var dist := int(rally.distance_m)
+		var is_best := RallyRules.is_new_best(dist, best_m)
+		if is_best:
+			SaveService.set_number("rally_best_m", dist)
+		hud.results["rally"] = {"distance_m": dist, "best_m": maxi(best_m, dist), "new_best": is_best, "gates": rally.gates, "seed": stage.stage_seed}
 	if traffic != null:
 		hud.results["traffic"] = {"overtakes": traffic.overtakes, "hits": traffic.hits, "total": traffic.total()}
 	if rival != null:
@@ -871,6 +923,9 @@ func _process(delta: float) -> void:
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
 			"controls": {"tilt": ControlPrefs.tilt, "tilt_state": _tilt_state, "tilt_level": ControlPrefs.tilt_level, "tilt_steer": snappedf(input_adapter.tilt_steer, 0.001),
 				"auto_gas": ControlPrefs.auto_gas, "auto_brake": ControlPrefs.auto_brake, "steer_assist": ControlPrefs.steer_assist, "panel": hud.controls_panel.visible},
+			"rally": {"on": stage != null, "seed": stage.stage_seed if stage != null else 0, "time_left": snappedf(rally.time_left, 0.01) if rally != null else 0.0, "distance_m": snappedf(rally.distance_m, 0.1) if rally != null else 0.0,
+				"gates": rally.gates if rally != null else 0, "over": rally != null and rally.over, "chunks_live": stage.chunks.size() if stage != null else 0, "chunks_built": stage.chunks_built if stage != null else 0,
+				"path_m": snappedf(track_path.length, 0.1) if stage != null else 0.0, "result": hud.results.get("rally", {})},
 			"traffic": {"on": traffic != null, "cars": traffic.total() if traffic != null else 0, "overtakes": traffic.overtakes if traffic != null else 0, "hits": traffic.hits if traffic != null else 0},
 			"versus": {"on": rival != null, "level": GameConfig.versus, "rival": rival_def.get("id", ""), "gap_m": snappedf(rival_gap_m(), 0.1) if rival != null else 0.0,
 				"rival_kmh": snappedf(rival.state.speed() * 3.6, 0.1) if rival != null else 0.0, "rival_finish_s": rival_finish_s,
@@ -890,14 +945,38 @@ func _update_run(delta: float) -> void:
 	_progress = s / track_path.length
 	director.update(delta, s)
 	var running := director.phase == RaceDirector.Phase.RUNNING
+	if stage != null:
+		_update_rally(delta, s, running)
 	if running:
-		ghost_rec.record(director.elapsed, car.global_position, car.state.heading)
+		if stage == null:
+			ghost_rec.record(director.elapsed, car.global_position, car.state.heading)
 		var t := car.telemetry
 		var lat := absf((car.global_position - track_path.positions[_progress_index]).dot(track_path.right(_progress_index)))
 		drift_score.update(delta, t.drift_state == "DRIFTING", t.slip_angle_deg, t.speed_kmh, _wall_hit_pending,
 			TrackBuilder.RAIL_OFFSET - lat - car.spec.width * 0.5)
 	_wall_hit_pending = false
 	_update_ghost(running)
+
+
+func _update_rally(delta: float, s: float, running: bool) -> void:
+	stage.ensure(s)
+	if running:
+		rally.step(delta, s - 22.0)               # the start line (TrackBuilder.spawn_transform)
+		while _next_gate < stage.gates.size() and _progress_index >= stage.gates[_next_gate]:
+			var bonus := rally.pass_gate(stage.gate_sections[_next_gate])
+			_next_gate += 1
+			_split_text = Loc.t("CHECKPOINT  +%.1f s") % bonus
+			_split_timer = 2.2
+			_play(_beep)
+		if rally.over:
+			director.abort()
+	_progress = rally.time_left / RallyRules.MAX_S
+	hud.rally_left_s = rally.time_left
+	hud.rally_km = rally.distance_m / 1000.0
+	_route_timer -= delta
+	if _route_timer <= 0.0:
+		_route_timer = 0.15
+		hud.set_route_window(track_path, _progress_index)
 
 
 ## Translucent copy of the player's car that replays the record run.
@@ -963,6 +1042,7 @@ func _ghost_gap() -> float:
 
 ## Results screen: same car and direction on the next course in the list.
 func next_course() -> void:
+	GameConfig.rally_seed = 0             # rally: "next" = another random stage
 	GameConfig.track_id = GameConfig.next_track_id(track_def.get("id", GameConfig.track_id))
 	get_tree().paused = false
 	get_tree().reload_current_scene()

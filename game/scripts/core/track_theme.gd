@@ -50,6 +50,13 @@ static func get_theme(name: String) -> Dictionary:
 				"headlight": true, "fill_light": true, "fill_energy": 2.6, "chevron_radius": 75.0, "reflector_scale": 1.8,
 				"bake": {"tree_count": 1300, "tree_lat_min": 8.5, "tree_big_ratio": 0.5, "bush_rows": [[5.9, 7.6, 0.55], [7.8, 10.5, 0.35]],
 					"tufts": true, "noise_amp": 1.0, "far_rise": 36.0, "buildings": false}}, true)
+		"rally":
+			# Endless rally stage: unmarked gravel through misty woods (the mist also hides the stage being laid ahead).
+			t.merge({"sky": "sky_mist.jpg", "sun_euler": Vector3(-36, 35, 0), "sun_energy": 1.1, "sun_color": Color(1.0, 0.94, 0.82),
+				"ambient_energy": 1.0, "fog_color": Color(0.7, 0.73, 0.69), "fog_density": 0.006,
+				"road_albedo": "forrest_ground_01_diffuse_1k.jpg", "road_tint": Color(1.02, 0.92, 0.78), "paint": 0.0,
+				"grass_tex": "forest_floor_diffuse_1k.jpg", "green_tint": Color(0.62, 0.7, 0.45), "foliage_tone": Color(0.85, 0.9, 0.76),
+				"dry": 0.3, "grip": 0.9, "chevron_radius": 60.0}, true)
 		"city":
 			# Downtown street circuit at dusk: low warm sun, glass reflecting the sky, shop fronts lit.
 			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.25, "sun_euler": Vector3(-13, 118, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.68, 0.45),

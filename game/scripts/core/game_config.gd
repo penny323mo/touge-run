@@ -11,6 +11,8 @@ static var versus: int = 0         ## 0 = time attack alone; 1..3 = race a compu
 ## the in-game buttons decide. Without this, "MENU" or "NEXT COURSE" from a deep link snapped back to
 ## the URL's course.
 static var traffic: bool = false     ## time attack through ordinary traffic (own records; not combined with versus)
+static var rally: bool = false       ## endless rally stage (random road, checkpoint clock); the selected course is not used
+static var rally_seed: int = 0        ## 0 = pick a new stage at the next start
 static var chase_lead: bool = false  ## chase battle the other way round: the player starts in front, the rival hunts
 static var chase: bool = false       ## chase battle: the rival (CHASE_LEVEL) starts ahead; implies versus = CHASE_LEVEL
 const LEAD_LEVEL := 2       ## NORMAL pace when it is the rival doing the hunting
@@ -35,20 +37,23 @@ static func random_other_index(count: int, current: int, roll: int) -> int:
 	return (current + 1 + roll % (count - 1)) % count
 
 
-## The menu's mode button steps through: time attack, versus easy / normal / hard, traffic, chase (player hunts), lead (player is hunted).
+## The menu's mode button steps through: time attack, versus easy / normal / hard, traffic, chase (player hunts), lead (player is hunted), endless rally.
 static func mode_index() -> int:
+	if rally:
+		return Rival.LEVELS.size() + 4
 	if chase:
 		return Rival.LEVELS.size() + (3 if chase_lead else 2)
 	return Rival.LEVELS.size() + 1 if traffic else versus
 
 
 static func set_mode_index(i: int) -> void:
-	var n := Rival.LEVELS.size() + 4
+	var n := Rival.LEVELS.size() + 5
 	i = posmod(i, n)
-	chase_lead = i == n - 1
-	chase = i >= n - 2
-	traffic = i == n - 3
-	versus = (LEAD_LEVEL if chase_lead else CHASE_LEVEL) if chase else (0 if traffic else i)
+	rally = i == n - 1
+	chase_lead = i == n - 2
+	chase = i == n - 2 or i == n - 3
+	traffic = i == n - 4
+	versus = (LEAD_LEVEL if chase_lead else CHASE_LEVEL) if chase else (0 if traffic or rally else i)
 
 
 ## Records key for the current mode: traffic runs keep their own best times.

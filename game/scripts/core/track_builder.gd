@@ -59,7 +59,7 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 	for i in path.count():
 		var c := path.positions[i]
 		var r := path.right(i)
-		var s := path.distance_at(i)
+		var s := path.distance_at(i) + path.uv_offset
 		# right edge first: clockwise from above = Godot front face
 		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
 		st.set_normal(Vector3.UP)
@@ -87,6 +87,7 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary) 
 	mat.set_shader_parameter("centre_dash", theme["centre_dash"])
 	mat.set_shader_parameter("rough_scale", theme["rough_scale"])
 	mat.set_shader_parameter("puddles", float(theme.get("puddles", 0.0)))
+	mat.set_shader_parameter("paint", float(theme.get("paint", 1.0)))
 	mat.set_shader_parameter("normal_tex", ph("asphalt_02_nor_gl_1k.jpg"))
 	mat.set_shader_parameter("rough_tex", ph("asphalt_02_rough_1k.jpg"))
 	mat.set_shader_parameter("dapple", tex("dapple"))
@@ -140,7 +141,7 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 			var base := path.positions[i] + path.right(i) * RAIL_OFFSET * side
 			var inward := -path.right(i) * side
 			for k in np:
-				st.set_uv(Vector2(path.distance_at(i) * 0.5, float(k) / float(np - 1)))
+				st.set_uv(Vector2((path.distance_at(i) + path.uv_offset) * 0.5, float(k) / float(np - 1)))
 				st.add_vertex(base + inward * float(profile[k][0]) + Vector3.UP * float(profile[k][1]))
 			if i % 2 == 0:
 				var basis := Basis(Vector3.UP, path.headings[i])
@@ -211,7 +212,7 @@ static func _multimesh(n: String, mesh: Mesh, xf: Array[Transform3D], mat: Mater
 
 
 # ---------- collision ----------
-static func _collision(track: Node3D, path: TrackPath) -> void:
+static func _collision(track: Node3D, path: TrackPath, caps: bool = true) -> void:
 	var body := StaticBody3D.new()
 	body.name = "TrackCollision"
 	var faces := PackedVector3Array()
@@ -235,7 +236,7 @@ static func _collision(track: Node3D, path: TrackPath) -> void:
 			var hi := Vector3.UP * 2.2
 			faces.append_array([w0 + lo, w0 + hi, w1 + lo, w1 + lo, w0 + hi, w1 + hi])
 	# end caps so the car cannot leave either end of the road
-	for e: int in [0, n - 1]:
+	for e: int in ([0, n - 1] if caps else []):
 		var c := path.positions[e]
 		var r := path.right(e) * COLLISION_HALF_WIDTH
 		faces.append_array([c - r + Vector3.DOWN, c - r + Vector3.UP * 2.2, c + r + Vector3.DOWN, c + r + Vector3.DOWN, c - r + Vector3.UP * 2.2, c + r + Vector3.UP * 2.2])

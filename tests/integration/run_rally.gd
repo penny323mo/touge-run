@@ -1,0 +1,137 @@
+extends SceneTree
+## T2 endless rally through the real scene: road laid ahead and removed behind while the autopilot
+## drives several kilometres, checkpoints top the clock up, a parked car runs out of time, the result
+## card shows the distance, and retry gives the same stage again.
+## godot --headless --fixed-fps 60 --path . --script tests/integration/run_rally.gd
+
+var fails: Array = []
+var notes: Array = []
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _check(cond: bool, msg: String) -> void:
+	if not cond:
+		fails.append(msg)
+
+
+func _run() -> void:
+	SaveService.wipe()
+	GameConfig.track_id = "TRK-02"
+	GameConfig.car_id = "gt"
+	GameConfig.reverse = true                 # must be ignored by the rally
+	GameConfig.set_mode_index(7)
+	GameConfig.rally_seed = 4242
+	GameConfig.query_applied = true
+	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	await physics_frame
+	var car: ArcadeCar = main.get("car")
+	var path: TrackPath = main.get("track_path")
+	var dir: RaceDirector = main.get("director")
+	var hud: Hud = main.get("hud")
+	var stage: RallyStage = main.get("stage")
+	var rules: RallyRules = main.get("rally")
+	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
+	var feed := func(f: VehicleInputFrame) -> void: main.call("_on_frame", f)
+	_check(stage != null and rules != null and path == stage.path, "rally mode builds an endless stage")
+	if stage == null:
+		_finish(main)
+		return
+	_check(main.get("rival") == null and main.get("traffic") == null and main.get("ghost_play") == null and not bool(main.get("reverse")), "no rival, traffic, ghost or reverse in the rally")
+	_check(path.length >= RallyStage.AHEAD_M and stage.chunks.size() >= 1, "road is laid ahead before the start (%.0f m, %d chunks)" % [path.length, stage.chunks.size()])
+	var first_positions := path.positions.slice(0, 200)
+
+	# 1. drive: the stage keeps coming, old chunks go, checkpoints pay out
+	var driver := PathDriver.new(path)
+	driver.index = path.nearest_index(car.global_position)
+	driver.lat_accel_budget = 7.0 * 0.9
+	var t := 0.0
+	var max_live := 0
+	var min_ahead := INF
+	var min_left := INF
+	var fell := false
+	while t < 170.0 and dir.phase != RaceDirector.Phase.FINISHED:
+		feed.call(driver.drive(car))
+		await physics_frame
+		await process_frame
+		t += 1.0 / 60.0
+		max_live = maxi(max_live, stage.chunks.size())
+		if dir.phase == RaceDirector.Phase.RUNNING:
+			min_ahead = minf(min_ahead, path.length - path.distance_at(driver.index))
+			min_left = minf(min_left, rules.time_left)
+		fell = fell or car.global_position.y < path.positions[driver.index].y - 3.0
+	_check(dir.phase == RaceDirector.Phase.RUNNING, "a tidy drive is still going after %.0f s (clock %.1f s)" % [t, rules.time_left])
+	_check(rules.distance_m > 3000.0, "covered well over 3 km (%.0f m)" % rules.distance_m)
+	_check(stage.chunks_built >= 9 and max_live <= 6, "chunks are added ahead and removed behind (%d built, at most %d alive)" % [stage.chunks_built, max_live])
+	_check(min_ahead > 300.0, "always plenty of road in front (least %.0f m)" % min_ahead)
+	_check(not fell and car.telemetry.wall_hits <= 2, "the car stays on the road across every join (%d rail hits)" % car.telemetry.wall_hits)
+	_check(rules.gates >= 7 and rules.gates == _gates_behind(stage, driver.index), "one checkpoint per section passed (%d)" % rules.gates)
+	_check(not is_nan(hud.rally_left_s) and hud._route_pts.size() > 20, "HUD shows the clock and a local route map")
+	_check(stage.get_child_count() <= 7, "old chunks are really gone from the scene (%d children)" % stage.get_child_count())
+	notes.append("autopilot (budget 6.3) for %.0f s: %.2f km, %d checkpoints, clock never below %.1f s, %d chunks built, max %d alive, rail hits %d" % [t, rules.distance_m / 1000.0, rules.gates, min_left, stage.chunks_built, max_live, car.telemetry.wall_hits])
+	hud.queue_redraw()
+	await process_frame
+
+	# 2. park: the clock runs out, the run ends, the distance is the result
+	var d_stop := 0.0
+	t = 0.0
+	while t < RallyRules.MAX_S * 2.0 and dir.phase != RaceDirector.Phase.FINISHED:
+		feed.call(VehicleInputFrame.make(0, 0, 0))
+		await physics_frame
+		await process_frame
+		t += 1.0 / 60.0
+	d_stop = rules.distance_m
+	_check(dir.phase == RaceDirector.Phase.FINISHED and rules.over, "parked: time runs out and the run ends")
+	await process_frame
+	var res: Dictionary = hud.results.get("rally", {})
+	_check(not res.is_empty() and absi(int(res["distance_m"]) - int(d_stop)) <= 1 and bool(res["new_best"]) and int(res["seed"]) == 4242, "result card: distance, new best, stage number (%s)" % str(res))
+	_check(SaveService.number("rally_best_m", 0) == int(res.get("distance_m", -1)) and SaveService.best_ms("RALLY", "gt") == 0, "best distance saved; no lap time recorded")
+	hud.queue_redraw()
+	await process_frame
+
+	# 3. retry: the same stage from the start
+	main.call("restart_run")
+	await physics_frame
+	await process_frame
+	var same := path.count() >= 200
+	for i in mini(200, path.count()):
+		same = same and path.positions[i].is_equal_approx(first_positions[i])
+	_check(same, "retry lays the same stage again")
+	_check(not rules.over and rules.gates == 0 and is_equal_approx(rules.time_left, RallyRules.START_S) and hud.results.is_empty(), "retry: clock, checkpoints and result cleared")
+	_check(car.global_position.distance_to(path.positions[11]) < 3.0 and dir.phase == RaceDirector.Phase.COUNTDOWN and is_inf(dir.finish_s), "car back on the start line, countdown running, still no finish line")
+	for i in 240:
+		feed.call(driver.drive(car))
+		await physics_frame
+		await process_frame
+	_check(car.global_position.y > path.positions[0].y - 2.0, "the rebuilt road holds the car")
+	SaveService.wipe()
+	GameConfig.set_mode_index(0)
+	GameConfig.reverse = false
+	GameConfig.rally_seed = 0
+	_finish(main)
+
+
+## Checkpoints laid so far that the car has gone through.
+func _gates_behind(stage: RallyStage, index: int) -> int:
+	var n := 0
+	for g: int in stage.gates:
+		if g <= index:
+			n += 1
+	return n
+
+
+func _finish(main: Node) -> void:
+	var ok := fails.is_empty()
+	print("%s  rally_endless" % ("PASS" if ok else "FAIL"))
+	for x: String in fails: print("      ✗ ", x)
+	for x: String in notes: print("      · ", x)
+	print("\nT2-RALLY SUMMARY: %d PASS / 1 RUN / %d FAIL" % [1 if ok else 0, 0 if ok else 1])
+	var out := OS.get_environment("TOUGE_TEST_JSON")
+	if out != "":
+		FileAccess.open(out, FileAccess.WRITE).store_string(JSON.stringify({"pass": ok, "failures": fails, "notes": notes}, "  "))
+	main.queue_free()
+	await process_frame
+	quit(0 if ok else 1)

@@ -20,6 +20,8 @@ const ZH := {
 	"LEADING  %.1f s": "領先 %.1f 秒", "BEHIND  %.1f s": "落後 %.1f 秒", "RIVAL FINISHED": "對手已衝線",
 	"MODE:  CHASE": "模式：追逐戰（後追）", "CHASE": "後追", "MODE:  LEAD": "模式：追逐戰（先行）", "LEAD": "先行", "ON YOUR TAIL!  %d m": "貼尾！ %d 米", "OVERTAKEN!  %d m": "被扒！ %d 米", "under pressure %.1f s": "被貼尾 %.1f 秒", "GAP  %d m": "距離 %d 米", "LEADING  %d m": "領先 %d 米", "LOSING THEM!  %d m": "危險！ %d 米",
 	"%s got away": "畀 %s 甩開咗", "on its tail %.1f s": "貼尾 %.1f 秒", "battle over - not recorded": "追逐戰結束（唔計紀錄）",
+	"MODE:  RALLY": "模式：無限拉力賽", "ENDLESS RALLY": "無限拉力賽", "TIME  %.1f     %.2f km": "剩餘 %.1f 秒   %.2f 公里", "CHECKPOINT  +%.1f s": "檢查站 +%.1f 秒",
+	"TIME UP": "時間到", "BEST  %.2f km": "最佳 %.2f 公里", "NEW BEST DISTANCE": "新最遠紀錄", "checkpoints %d     stage %d": "通過檢查站 %d 個     賽段編號 %d", "%.2f km": "%.2f 公里",
 	"YOU WIN": "你贏咗！", "YOU LOSE": "你輸咗", "beat %s by %.2f s": "贏 %s %.2f 秒", "%s was %.2f s ahead": "%s 快你 %.2f 秒",
 	"BEST": "最佳",
 	"RANDOM": "隨機",
