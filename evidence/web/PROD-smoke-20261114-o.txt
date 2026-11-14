@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+792b8355  files 12  failures 0  index cache-control: no-cache
+playwright prod 792b8355: TRK-03 and TRK-04 auto at quality=high, desktop Chromium median 120 fps, console errors 0. PROD68-TRK-03.png / PROD68-TRK-04.png.
