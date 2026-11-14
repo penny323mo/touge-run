@@ -24,7 +24,6 @@ var auto_gas_button: Button
 var auto_brake_button: Button
 var steer_assist_button: Button
 var easy_button: Button
-var layout_button: Button
 var controls_back_button: Button
 var controls_status: Label
 var best_ms: int = 0
@@ -525,13 +524,14 @@ func _build_controls_panel() -> void:
 	auto_gas_button = Button.new()
 	auto_brake_button = Button.new()
 	steer_assist_button = Button.new()
-	layout_button = Button.new()
-	var grid: Array[Button] = [auto_gas_button, auto_brake_button, steer_assist_button, layout_button, tilt_button, tilt_level_button]
+	var grid: Array[Button] = [auto_gas_button, auto_brake_button, steer_assist_button, tilt_button, tilt_level_button]
 	for i in grid.size():
 		grid[i].add_theme_font_size_override("font_size", 22)
 		grid[i].clip_text = true
 		controls_panel.add_child(grid[i])
-		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (i % 2) * 340, -136 + (i / 2) * 78, 320, 68))
+		# rows: auto gas | auto brake, steering assist (full width), steering | tilt sensitivity
+		var cell := i if i < 2 else i + 1
+		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (cell % 2) * 340, -136 + (cell / 2) * 78, 660 if i == 2 else 320, 68))
 	controls_status = Label.new()
 	controls_status.add_theme_font_size_override("font_size", 18)
 	controls_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -557,7 +557,6 @@ func refresh_controls(tilt_state: String) -> void:
 	auto_gas_button.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
 	auto_brake_button.text = Loc.t("AUTO BRAKE: ON" if ControlPrefs.auto_brake else "AUTO BRAKE: OFF")
 	steer_assist_button.text = Loc.t("STEER ASSIST: STRONG" if ControlPrefs.steer_assist else "STEER ASSIST: NORMAL")
-	layout_button.text = Loc.t("PEDALS: LEFT" if ControlPrefs.mirrored else "PEDALS: RIGHT")
 	controls_status.text = Loc.t(ControlPrefs.status_text(tilt_state))
 
 

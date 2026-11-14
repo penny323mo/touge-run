@@ -1,0 +1,8 @@
+{
+  "failures": [],
+  "notes": [
+    "parked player: rival got away after 9.8 s",
+    "autopilot (pace-car budget 7.5): passed at 41.2 s, tail 23.0 s, finished 68.72 s, margin 1.47 s"
+  ],
+  "pass": true
+}

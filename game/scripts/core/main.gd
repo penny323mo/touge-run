@@ -240,9 +240,6 @@ func _ready() -> void:
 	hud.easy_button.pressed.connect(func() -> void:
 		ControlPrefs.set_easy(not ControlPrefs.easy())
 		_apply_controls(true))
-	hud.layout_button.pressed.connect(func() -> void:
-		ControlPrefs.mirrored = not ControlPrefs.mirrored
-		_apply_controls(true))
 	_apply_controls(false)
 	hud.set_quality_label(quality_low)
 	hud.show_help = not SaveService.option("help_done", false)
@@ -688,7 +685,6 @@ func _apply_controls(save: bool) -> void:
 		_brake_plan = PathDriver.new(track_path)
 		_brake_plan.lat_accel_budget = ControlPrefs.AUTO_BRAKE_BUDGET * float(theme["grip"])
 		_brake_plan.max_speed = car.spec.max_speed
-	touch_controls.mirrored = ControlPrefs.mirrored
 	web.tilt_enable(ControlPrefs.tilt)
 	if not ControlPrefs.tilt:
 		_tilt_state = "off"
@@ -868,7 +864,7 @@ func _process(delta: float) -> void:
 			"race": race,
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
 			"controls": {"tilt": ControlPrefs.tilt, "tilt_state": _tilt_state, "tilt_level": ControlPrefs.tilt_level, "tilt_steer": snappedf(input_adapter.tilt_steer, 0.001),
-				"auto_gas": ControlPrefs.auto_gas, "auto_brake": ControlPrefs.auto_brake, "steer_assist": ControlPrefs.steer_assist, "mirrored": ControlPrefs.mirrored, "panel": hud.controls_panel.visible},
+				"auto_gas": ControlPrefs.auto_gas, "auto_brake": ControlPrefs.auto_brake, "steer_assist": ControlPrefs.steer_assist, "panel": hud.controls_panel.visible},
 			"traffic": {"on": traffic != null, "cars": traffic.total() if traffic != null else 0, "overtakes": traffic.overtakes if traffic != null else 0, "hits": traffic.hits if traffic != null else 0},
 			"versus": {"on": rival != null, "level": GameConfig.versus, "rival": rival_def.get("id", ""), "gap_m": snappedf(rival_gap_m(), 0.1) if rival != null else 0.0,
 				"rival_kmh": snappedf(rival.state.speed() * 3.6, 0.1) if rival != null else 0.0, "rival_finish_s": rival_finish_s,

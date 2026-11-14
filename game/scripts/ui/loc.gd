@@ -77,7 +77,7 @@ const ZH := {
 	"AUTO BRAKE: ON": "自動煞車：開", "AUTO BRAKE: OFF": "自動煞車：關",
 	"STEER ASSIST: STRONG": "轉向輔助：強", "STEER ASSIST: NORMAL": "轉向輔助：普通",
 	"EASY MODE: ON": "簡易模式：開（自動油門＋煞車＋轉向輔助）", "EASY MODE: OFF": "簡易模式：關",
-	"PEDALS: RIGHT": "踏板：右手邊", "PEDALS: LEFT": "踏板：左手邊",
+	
 	"Tilt: active": "傾側感應：運作中",
 	"Tilt: tap the screen once to allow motion access": "傾側感應：請再撳一下畫面，然後允許動作感應",
 	"Tilt: access refused. Allow Motion & Orientation for this site, then reload": "傾側感應：權限被拒。請允許呢個網站用「動作與方向」，再重新載入",

@@ -38,18 +38,17 @@ func test_shell_report_is_parsed() -> void:
 func test_options_persist_and_status_text() -> void:
 	SaveService.wipe()
 	ControlPrefs.load_saved(true)
-	check(not ControlPrefs.tilt and ControlPrefs.tilt_level == 1 and not ControlPrefs.auto_gas and not ControlPrefs.mirrored, "defaults: stick, mid, manual gas, pedals right")
+	check(not ControlPrefs.tilt and ControlPrefs.tilt_level == 1 and not ControlPrefs.auto_gas, "defaults: stick, mid, manual gas")
 	check(ControlPrefs.status_text("needs_tap") == "", "no status line while tilt is off")
 	ControlPrefs.tilt = true
 	ControlPrefs.tilt_level = 2
 	ControlPrefs.auto_gas = true
-	ControlPrefs.mirrored = true
 	ControlPrefs.save()
 	ControlPrefs.tilt = false
 	SaveService._loaded = false
 	SaveService._data = {}
 	ControlPrefs.load_saved(true)
-	check(ControlPrefs.tilt and ControlPrefs.tilt_level == 2 and ControlPrefs.auto_gas and ControlPrefs.mirrored, "all four survive a reload")
+	check(ControlPrefs.tilt and ControlPrefs.tilt_level == 2 and ControlPrefs.auto_gas, "all three survive a reload")
 	for st: String in ["on", "needs_tap", "denied", "waiting", "nosensor", "unsupported"]:
 		var key := ControlPrefs.status_text(st)
 		check(key != "" and Loc.ZH.has(key), "status '%s' has a translated line" % st)

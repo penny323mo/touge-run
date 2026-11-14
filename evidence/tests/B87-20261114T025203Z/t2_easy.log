@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+17304571","built_utc":"2026-11-14T02:25:02Z","commit":"17304571158353dde71662051c16e936486e4b5f","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[TougeRun] boot {"build_id":"0.1.0-m0+17304571","built_utc":"2026-11-14T02:25:02Z","commit":"17304571158353dde71662051c16e936486e4b5f","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[TougeRun] boot {"build_id":"0.1.0-m0+17304571","built_utc":"2026-11-14T02:25:02Z","commit":"17304571158353dde71662051c16e936486e4b5f","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[TougeRun] boot {"build_id":"0.1.0-m0+17304571","built_utc":"2026-11-14T02:25:02Z","commit":"17304571158353dde71662051c16e936486e4b5f","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[TougeRun] boot {"build_id":"0.1.0-m0+17304571","built_utc":"2026-11-14T02:25:02Z","commit":"17304571158353dde71662051c16e936486e4b5f","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[TougeRun] boot {"build_id":"0.1.0-m0+17304571","built_utc":"2026-11-14T02:25:02Z","commit":"17304571158353dde71662051c16e936486e4b5f","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[TougeRun] boot {"build_id":"0.1.0-m0+17304571","built_utc":"2026-11-14T02:25:02Z","commit":"17304571158353dde71662051c16e936486e4b5f","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  easy_mode_all_courses
+      · TRK-01: finished in 78.3 s, top 155 km/h, auto-brake 2581 ticks, wall hits 0
+      · TRK-02: finished in 64.7 s, top 153 km/h, auto-brake 2007 ticks, wall hits 0
+      · TRK-03: finished in 72.7 s, top 140 km/h, auto-brake 2236 ticks, wall hits 0
+      · TRK-04: finished in 74.0 s, top 163 km/h, auto-brake 2135 ticks, wall hits 0
+      · TRK-05: finished in 74.3 s, top 155 km/h, auto-brake 2420 ticks, wall hits 0
+      · TRK-06: finished in 59.8 s, top 169 km/h, auto-brake 1548 ticks, wall hits 0
+      · TRK-07: finished in 61.9 s, top 160 km/h, auto-brake 1857 ticks, wall hits 0
+
+T2-EASY SUMMARY: 1 PASS / 1 RUN / 0 FAIL

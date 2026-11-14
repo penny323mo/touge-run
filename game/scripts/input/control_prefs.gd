@@ -4,7 +4,6 @@ extends RefCounted
 ##   tilt        steer by rolling the phone like a wheel (motion sensor) instead of / as well as the stick
 ##   tilt_level  how far the phone must be rolled for full lock (0 low .. 2 high sensitivity)
 ##   auto_gas    the accelerator is held for the player; BRAKE lifts it
-##   mirrored    pedals on the left, steering stick on the right
 ##   auto_brake  the car brakes itself down to a speed the next bends can be taken at on grip
 ##   steer_assist  the car follows the road much more strongly by itself
 ## "Easy mode" is simply auto_gas + auto_brake + steer_assist together.
@@ -19,7 +18,6 @@ const TILT_MIN_PLANE_G := 2.5
 static var tilt: bool = false
 static var tilt_level: int = 1
 static var auto_gas: bool = false
-static var mirrored: bool = false
 static var auto_brake: bool = false
 static var steer_assist: bool = false
 static var _loaded: bool = false
@@ -32,7 +30,6 @@ static func load_saved(force: bool = false) -> void:
 	tilt = SaveService.option("tilt", false)
 	tilt_level = clampi(SaveService.number("tilt_level", 1), 0, TILT_LOCK_DEG.size() - 1)
 	auto_gas = SaveService.option("auto_gas", false)
-	mirrored = SaveService.option("mirrored", false)
 	auto_brake = SaveService.option("auto_brake", false)
 	steer_assist = SaveService.option("steer_assist", false)
 
@@ -41,7 +38,6 @@ static func save() -> void:
 	SaveService.set_option("tilt", tilt)
 	SaveService.set_number("tilt_level", tilt_level)
 	SaveService.set_option("auto_gas", auto_gas)
-	SaveService.set_option("mirrored", mirrored)
 	SaveService.set_option("auto_brake", auto_brake)
 	SaveService.set_option("steer_assist", steer_assist)
 

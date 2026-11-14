@@ -19,13 +19,6 @@ var suppressed: bool = false:
 		if v != suppressed:
 			suppressed = v
 			queue_redraw()
-## Pedals on the left and the steering stick on the right (ControlPrefs.mirrored).
-var mirrored: bool = false:
-	set(v):
-		if v != mirrored:
-			mirrored = v
-			if is_inside_tree():
-				_layout()
 var safe_insets: Rect2 = Rect2()  ## position = (left, top), size = (right, bottom) in canvas px
 var _btn: Dictionary = {}         ## Ctl -> {"c": Vector2 centre, "r": float radius}
 var _stick_zone: Rect2 = Rect2()  ## where a touch starts the floating stick
@@ -75,11 +68,6 @@ func _layout() -> void:
 	# Whole left 46% of the screen below the top HUD strip starts the stick.
 	_stick_zone = Rect2(0.0, vp.y * 0.24, vp.x * 0.46, vp.y * 0.76)
 	_stick_home = Vector2(l + _stick_radius * 1.55, b - _stick_radius * 1.35)
-	if mirrored:
-		for c: int in [Ctl.GAS, Ctl.BRAKE, Ctl.DRIFT]:
-			_btn[c]["c"] = Vector2(vp.x - (_btn[c]["c"] as Vector2).x, (_btn[c]["c"] as Vector2).y)
-		_stick_zone.position.x = vp.x - _stick_zone.size.x
-		_stick_home.x = vp.x - _stick_home.x
 	queue_redraw()
 
 

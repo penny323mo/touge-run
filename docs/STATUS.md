@@ -333,6 +333,12 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 證據：`evidence/web/LOCAL86-before-*.png` / `LOCAL86-after-*.png`（TRK-01/03/04/05，1280×720，本機 build）；`evidence/tests/B86-20261114T021434Z` 全綠。
 - 未驗證：手機幀率影響（road / terrain shader 各多咗 2–3 次貼圖取樣）；真 iPhone 未試。雪地同城市賽道變化好細。
 
+**B87（2026-11-14）拎走「踏板左右互換」選項**
+- Penny 指示拎走（當初係我自己加嘅，冇人要求）。移除：控制面板個掣、`ControlPrefs.mirrored`、`TouchControls.mirrored`、相關測試、字串、iPhone checklist K7。
+- 以前撳過「左手邊」嘅存檔：設定值唔再讀取，踏板一律喺右手邊。
+- 控制面板改成：自動油門｜自動煞車／轉向輔助（成行）／轉向｜傾側靈敏度。
+- 測試證據：`evidence/tests/B87-20261114T025203Z` 全綠。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

@@ -1,0 +1,10 @@
+ M docs/IPHONE_TEST_CHECKLIST.md
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/input/control_prefs.gd
+ M game/scripts/input/touch_controls.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M tests/integration/run_scene_tests.gd
+ M tests/unit/test_control_prefs.gd
+?? evidence/tests/B87-20261114T025203Z/
