@@ -385,7 +385,7 @@ func _draw_results(vp: Vector2) -> void:
 			_centred(Loc.t("NEW BEST DISTANCE"), Vector2(c.x, card.position.y + 246), 30, Color(0.4, 1.0, 0.5))
 		else:
 			_centred(Loc.t("BEST  %.2f km") % (int(ry["best_m"]) / 1000.0), Vector2(c.x, card.position.y + 246), 26, Color(1, 1, 1, 0.9))
-		_centred(Loc.t("checkpoints %d     stage %d") % [int(ry["gates"]), int(ry["seed"])], Vector2(c.x, card.position.y + 290), 20, Color(1, 1, 1, 0.75))
+		_centred(Loc.t("checkpoints %d     stage %d") % [int(ry["gates"]), int(ry["seed"])] + "  " + Loc.t(String(ry.get("look", "WOODS"))), Vector2(c.x, card.position.y + 290), 20, Color(1, 1, 1, 0.75))
 		_centred(SaveService.format_ms(int(results.get("time_ms", 0))), Vector2(c.x, card.position.y + 322), 18, Color(1, 1, 1, 0.55))
 		return
 	var vs: Dictionary = results.get("versus", {})

@@ -14,6 +14,7 @@ var time_left: float = START_S
 var gates: int = 0
 var distance_m: float = 0.0
 var over: bool = false
+var pace: float = 1.0              ## < 1 on slippery stages: checkpoints assume a slower car and pay more
 
 
 func reset() -> void:
@@ -32,8 +33,8 @@ func step(dt: float, travelled_m: float) -> void:
 	over = time_left <= 0.0
 
 
-static func bonus_for(section_m: float, gate_index: int) -> float:
-	return section_m / lerpf(REF_SPEED_START, REF_SPEED_END, clampf(float(gate_index) / float(RAMP_GATES), 0.0, 1.0))
+static func bonus_for(section_m: float, gate_index: int, pace_k: float = 1.0) -> float:
+	return section_m / pace_k / lerpf(REF_SPEED_START, REF_SPEED_END, clampf(float(gate_index) / float(RAMP_GATES), 0.0, 1.0))
 
 
 ## A checkpoint at the end of a `section_m` long section. Returns the seconds added.
@@ -41,7 +42,7 @@ func pass_gate(section_m: float) -> float:
 	if over:
 		return 0.0
 	var before := time_left
-	time_left = minf(time_left + bonus_for(section_m, gates), MAX_S)
+	time_left = minf(time_left + bonus_for(section_m, gates, pace), MAX_S)
 	gates += 1
 	return time_left - before
 

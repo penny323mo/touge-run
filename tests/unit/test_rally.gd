@@ -94,6 +94,23 @@ func test_clock_runs_down_and_checkpoints_top_it_up() -> void:
 	check(RallyRules.is_new_best(1200.0, 1000.0) and not RallyRules.is_new_best(1000.0, 1000.0), "best distance only improves")
 
 
+func test_stage_looks_follow_the_stage_number() -> void:
+	var seen := {}
+	for s in range(100, 108):
+		var look := RallyStage.look_for(s)
+		seen[look] = true
+		check(look == RallyStage.look_for(s + 4) and RallyStage.LOOK_NAMES.has(look), "stage %d: fixed, named look" % s)
+		var th := TrackTheme.get_theme(look)
+		check(float(th["paint"]) == 0.0 and float(th["grip"]) <= 0.9, "%s: unmarked loose road" % look)
+	check(seen.size() == 4, "four looks in rotation")
+	check(float(TrackTheme.get_theme("rally_snow")["grip"]) < float(TrackTheme.get_theme("rally")["grip"]), "snow is the slippery one")
+	check(RallyRules.bonus_for(400.0, 5, 0.9) > RallyRules.bonus_for(400.0, 5), "a slower stage pays more per checkpoint")
+	var r := RallyRules.new()
+	r.pace = 0.9
+	r.time_left = 10.0
+	check(is_equal_approx(r.pass_gate(400.0), RallyRules.bonus_for(400.0, 0, 0.9)), "the rules use the stage pace")
+
+
 func test_rally_is_the_last_mode_and_named() -> void:
 	GameConfig.set_mode_index(7)
 	check(GameConfig.rally and GameConfig.versus == 0 and not GameConfig.traffic and not GameConfig.chase and GameConfig.mode_index() == 7, "7 = endless rally, nothing else on")

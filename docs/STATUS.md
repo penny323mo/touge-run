@@ -372,6 +372,13 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 證據：`evidence/web/LOCAL92-after-TRK-03.png`、`LOCAL92-after-TRK-04.png`（對比 `LOCAL86-after-*`）。
 - 如實：城市變化睇得出；雪地喺陰天霧下變化好細。手機幀率影響未量。
 
+**B93（2026-11-14）無限拉力賽第二版：四種賽段景色**
+- 賽段編號決定景色（編號 % 4）：黃昏、雪地、樹林、夜晚；同一個編號永遠同一條路、同一種景。`RallyStage.look_for()`、`TrackTheme` 新增 `rally_snow / rally_dusk / rally_night`（由 `rally` 主題疊加）。
+- 雪地賽段：積雪路面、落雪、抓地 0.78；檢查站加時按 `RallyRules.pace = sqrt(grip / 0.9)` 放寬，唔會因為路滑而唔公平。夜晚賽段：車頭燈 + 跟車補光。
+- 結果卡喺賽段編號後面顯示景色名（樹林／雪地／黃昏／夜晚）。
+- 測試：T1 116/116；T2-rally 加咗三種新景各 100 秒自動駕駛（雪地 2.44 km、夜晚 2.65 km、黃昏 2.65 km，時鐘最低 22.7 秒，撞欄 0）。證據 `evidence/tests/B93-20261114T114043Z`、`evidence/web/LOCAL93-*.png`。
+- 未驗證：真 iPhone／iPhone Duo；雪地賽段實際手感係咪太滑要人試。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

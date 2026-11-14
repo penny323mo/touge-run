@@ -23,6 +23,7 @@ const ZH := {
 	"MODE:  CHASE": "模式：追逐戰（後追）", "CHASE": "後追", "MODE:  LEAD": "模式：追逐戰（先行）", "LEAD": "先行", "ON YOUR TAIL!  %d m": "貼尾！ %d 米", "OVERTAKEN!  %d m": "被扒！ %d 米", "under pressure %.1f s": "被貼尾 %.1f 秒", "GAP  %d m": "距離 %d 米", "LEADING  %d m": "領先 %d 米", "LOSING THEM!  %d m": "危險！ %d 米",
 	"%s got away": "畀 %s 甩開咗", "on its tail %.1f s": "貼尾 %.1f 秒", "battle over - not recorded": "追逐戰結束（唔計紀錄）",
 	"MODE:  RALLY": "模式：無限拉力賽", "ENDLESS RALLY": "無限拉力賽", "TIME  %.1f     %.2f km": "剩餘 %.1f 秒   %.2f 公里", "CHECKPOINT  +%.1f s": "檢查站 +%.1f 秒",
+	"WOODS": "樹林", "SNOW": "雪地", "DUSK": "黃昏", "NIGHT": "夜晚",
 	"TIME UP": "時間到", "BEST  %.2f km": "最佳 %.2f 公里", "NEW BEST DISTANCE": "新最遠紀錄", "checkpoints %d     stage %d": "通過檢查站 %d 個     賽段編號 %d", "%.2f km": "%.2f 公里",
 	"TAP TO START": "撳任何位置開始", "START GAME": "開始遊戲", "SETTINGS": "設定", "NEXT": "下一步", "MAIN MENU": "主選單", "SELECT MODE": "選擇模式", "SELECT CAR": "選擇車輛", "SELECT COURSE": "選擇賽道",
 	"VS CPU  EASY": "VS 電腦（易）", "VS CPU  NORMAL": "VS 電腦（中）", "VS CPU  HARD": "VS 電腦（難）", "CHASE BATTLE (CHASER)": "追逐戰（後追）", "CHASE BATTLE (LEADER)": "追逐戰（先行）",

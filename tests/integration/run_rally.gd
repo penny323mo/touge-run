@@ -107,11 +107,59 @@ func _run() -> void:
 		await physics_frame
 		await process_frame
 	_check(car.global_position.y > path.positions[0].y - 2.0, "the rebuilt road holds the car")
+	_check(String((main.get("track_def") as Dictionary)["theme"]) == "rally" and is_equal_approx(rules.pace, 1.0), "stage 4242 is a woods stage at reference pace")
+	main.queue_free()
+	await process_frame
+	await physics_frame
+	# 4. the other looks: each one builds, is drivable and keeps a tidy driver on the clock
+	for pair: Array in [[4241, "rally_snow"], [4243, "rally_night"], [4240, "rally_dusk"]]:
+		main = await _look_run(int(pair[0]), String(pair[1]))
+		main.queue_free()
+		await process_frame
+		await physics_frame
 	SaveService.wipe()
 	GameConfig.set_mode_index(0)
 	GameConfig.reverse = false
 	GameConfig.rally_seed = 0
-	_finish(main)
+	_finish(null)
+
+
+func _look_run(seed_value: int, look: String) -> Node3D:
+	GameConfig.set_mode_index(7)
+	GameConfig.rally_seed = seed_value
+	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	await physics_frame
+	var car: ArcadeCar = main.get("car")
+	var path: TrackPath = main.get("track_path")
+	var dir: RaceDirector = main.get("director")
+	var rules: RallyRules = main.get("rally")
+	var theme: Dictionary = main.get("theme")
+	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
+	_check(String((main.get("track_def") as Dictionary)["theme"]) == look, "stage %d is a %s stage" % [seed_value, look])
+	_check(float(theme["paint"]) == 0.0, "%s: still an unmarked road" % look)
+	if look == "rally_snow":
+		_check(rules.pace < 0.97 and float(theme["frost"]) > 0.0 and main.get("_snowfall") != null, "snow stage: slippery, snowing, checkpoints pay more (pace %.2f)" % rules.pace)
+	if look == "rally_night":
+		_check(bool(theme["headlight"]), "night stage: headlights on")
+	var driver := PathDriver.new(path)
+	driver.index = path.nearest_index(car.global_position)
+	driver.lat_accel_budget = 7.0 * float(theme["grip"])
+	var t := 0.0
+	var min_left := INF
+	var fell := false
+	while t < 100.0 and dir.phase != RaceDirector.Phase.FINISHED:
+		main.call("_on_frame", driver.drive(car))
+		await physics_frame
+		await process_frame
+		t += 1.0 / 60.0
+		if dir.phase == RaceDirector.Phase.RUNNING:
+			min_left = minf(min_left, rules.time_left)
+		fell = fell or car.global_position.y < path.positions[driver.index].y - 3.0
+	_check(dir.phase == RaceDirector.Phase.RUNNING and not fell and car.telemetry.wall_hits <= 2, "%s: a tidy drive is still going after %.0f s (clock %.1f s, rail hits %d)" % [look, t, rules.time_left, car.telemetry.wall_hits])
+	_check(min_left > 12.0, "%s: the clock stays fair (never below %.1f s)" % [look, min_left])
+	notes.append("%s (stage %d): %.2f km in %.0f s, %d checkpoints, clock never below %.1f s, rail hits %d" % [look, seed_value, rules.distance_m / 1000.0, t, rules.gates, min_left, car.telemetry.wall_hits])
+	return main
 
 
 ## Checkpoints laid so far that the car has gone through.
@@ -132,6 +180,7 @@ func _finish(main: Node) -> void:
 	var out := OS.get_environment("TOUGE_TEST_JSON")
 	if out != "":
 		FileAccess.open(out, FileAccess.WRITE).store_string(JSON.stringify({"pass": ok, "failures": fails, "notes": notes}, "  "))
-	main.queue_free()
+	if main != null:
+		main.queue_free()
 	await process_frame
 	quit(0 if ok else 1)

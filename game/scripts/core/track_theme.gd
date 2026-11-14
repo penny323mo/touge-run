@@ -57,6 +57,27 @@ static func get_theme(name: String) -> Dictionary:
 				"road_albedo": "forrest_ground_01_diffuse_1k.jpg", "road_tint": Color(1.02, 0.92, 0.78), "paint": 0.0,
 				"grass_tex": "forest_floor_diffuse_1k.jpg", "green_tint": Color(0.62, 0.7, 0.45), "foliage_tone": Color(0.85, 0.9, 0.76),
 				"dry": 0.3, "grip": 0.9, "chevron_radius": 60.0}, true)
+		"rally_snow":
+			# Rally stage in falling snow: packed snow road, slippery, white woods.
+			t = get_theme("rally")
+			t.merge({"sky": "sky_overcast.jpg", "sky_energy": 1.15, "sun_euler": Vector3(-38, -60, 0), "sun_energy": 0.55, "sun_color": Color(0.9, 0.94, 1.0),
+				"ambient_energy": 1.35, "fog_color": Color(0.86, 0.89, 0.93), "fog_density": 0.0062,
+				"road_albedo": "asphalt_snow_diffuse_1k.jpg", "road_tint": Color(1.25, 1.27, 1.3),
+				"grass_tex": "snow_02_diffuse_1k.jpg", "ground_tex": "snow_02_diffuse_1k.jpg", "green_tint": Color(1.2, 1.24, 1.32),
+				"foliage_tone": Color(0.82, 0.9, 0.95), "frost": 0.5, "dry": 0.0, "grip": 0.78}, true)
+		"rally_dusk":
+			# Rally stage in the last light: low orange sun through the trees, warm haze.
+			t = get_theme("rally")
+			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.15, "sun_euler": Vector3(-16, 62, 0), "sun_energy": 1.25, "sun_color": Color(1.0, 0.66, 0.4),
+				"ambient_energy": 1.05, "fog_color": Color(0.74, 0.58, 0.5), "fog_density": 0.0055,
+				"road_tint": Color(1.04, 0.88, 0.72), "green_tint": Color(0.62, 0.66, 0.3), "foliage_tone": Color(1.0, 0.86, 0.66)}, true)
+		"rally_night":
+			# Rally stage at night: headlights on gravel, black woods.
+			t = get_theme("rally")
+			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.09, "sun_euler": Vector3(-52, -140, 0), "sun_energy": 0.16, "sun_color": Color(0.62, 0.72, 1.0),
+				"shadows": false, "ambient_energy": 0.5, "fog_color": Color(0.02, 0.03, 0.05), "fog_density": 0.006,
+				"road_tint": Color(0.9, 0.84, 0.78), "green_tint": Color(0.4, 0.55, 0.42), "foliage_tone": Color(0.42, 0.5, 0.56),
+				"headlight": true, "fill_light": true, "fill_energy": 2.6, "chevron_radius": 75.0, "reflector_scale": 1.8}, true)
 		"city":
 			# Downtown street circuit at dusk: low warm sun, glass reflecting the sky, shop fronts lit.
 			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.25, "sun_euler": Vector3(-13, 118, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.68, 0.45),

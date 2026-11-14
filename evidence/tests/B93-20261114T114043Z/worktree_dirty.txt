@@ -1,0 +1,10 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/core/track_theme.gd
+ M game/scripts/race/rally_rules.gd
+ M game/scripts/race/rally_stage.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M tests/integration/run_rally.gd
+ M tests/unit/test_rally.gd
+?? evidence/tests/B93-20261114T114043Z/

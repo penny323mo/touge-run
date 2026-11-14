@@ -109,6 +109,8 @@ func _ready() -> void:
 		GameConfig.chase = false
 		if GameConfig.rally_seed == 0:
 			GameConfig.rally_seed = randi_range(1, 999999)
+		track_def = track_def.duplicate()
+		track_def["theme"] = RallyStage.look_for(GameConfig.rally_seed)
 	car_def = CarCatalog.get_def(GameConfig.car_id)
 	# Edge anti-aliasing: 4x on desktop, 2x on phones (tile GPUs resolve MSAA cheaply).
 	is_phone = OS.has_feature("web_ios") or OS.has_feature("web_android") or DisplayServer.is_touchscreen_available()
@@ -125,6 +127,8 @@ func _ready() -> void:
 		stage.setup(theme, GameConfig.rally_seed)
 		track_path = stage.path
 		rally = RallyRules.new()
+		# cornering speed goes with the square root of grip; the woods stage (0.9) is the reference
+		rally.pace = sqrt(float(theme["grip"]) / float(TrackTheme.get_theme("rally")["grip"]))
 		spawn = TrackBuilder.spawn_transform(track_path)
 	else:
 		track_path = TrackCatalog.build_path(track_def, reverse)
@@ -853,7 +857,7 @@ func _on_finished(final_ms: int) -> void:
 		var is_best := RallyRules.is_new_best(dist, best_m)
 		if is_best:
 			SaveService.set_number("rally_best_m", dist)
-		hud.results["rally"] = {"distance_m": dist, "best_m": maxi(best_m, dist), "new_best": is_best, "gates": rally.gates, "seed": stage.stage_seed}
+		hud.results["rally"] = {"distance_m": dist, "best_m": maxi(best_m, dist), "new_best": is_best, "gates": rally.gates, "seed": stage.stage_seed, "look": RallyStage.LOOK_NAMES[track_def["theme"]]}
 	if traffic != null:
 		hud.results["traffic"] = {"overtakes": traffic.overtakes, "hits": traffic.hits, "total": traffic.total()}
 	if rival != null:
@@ -923,7 +927,7 @@ func _process(delta: float) -> void:
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
 			"controls": {"tilt": ControlPrefs.tilt, "tilt_state": _tilt_state, "tilt_level": ControlPrefs.tilt_level, "tilt_steer": snappedf(input_adapter.tilt_steer, 0.001),
 				"auto_gas": ControlPrefs.auto_gas, "auto_brake": ControlPrefs.auto_brake, "steer_assist": ControlPrefs.steer_assist, "panel": hud.controls_panel.visible},
-			"rally": {"on": stage != null, "seed": stage.stage_seed if stage != null else 0, "time_left": snappedf(rally.time_left, 0.01) if rally != null else 0.0, "distance_m": snappedf(rally.distance_m, 0.1) if rally != null else 0.0,
+			"rally": {"on": stage != null, "look": String(track_def["theme"]) if stage != null else "", "seed": stage.stage_seed if stage != null else 0, "time_left": snappedf(rally.time_left, 0.01) if rally != null else 0.0, "distance_m": snappedf(rally.distance_m, 0.1) if rally != null else 0.0,
 				"gates": rally.gates if rally != null else 0, "over": rally != null and rally.over, "chunks_live": stage.chunks.size() if stage != null else 0, "chunks_built": stage.chunks_built if stage != null else 0,
 				"path_m": snappedf(track_path.length, 0.1) if stage != null else 0.0, "result": hud.results.get("rally", {})},
 			"traffic": {"on": traffic != null, "cars": traffic.total() if traffic != null else 0, "overtakes": traffic.overtakes if traffic != null else 0, "hits": traffic.hits if traffic != null else 0},

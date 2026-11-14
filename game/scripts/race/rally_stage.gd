@@ -9,6 +9,9 @@ const AHEAD_M := 520.0             ## road is always laid at least this far in f
 const BEHIND_M := 240.0            ## chunks that end further back than this are removed
 const START_Y := 60.0
 const TERRAIN_RINGS: Array[float] = [4.7, 7.0, 10.5, 17.0, 28.0, 44.0]
+## The scenery a stage number gets (stage % 4): the same number always looks and drives the same.
+const LOOKS: Array[String] = ["rally_dusk", "rally_snow", "rally", "rally_night"]
+const LOOK_NAMES := {"rally": "WOODS", "rally_snow": "SNOW", "rally_dusk": "DUSK", "rally_night": "NIGHT"}
 const TREE_MODELS := "res://game/assets/models/trk02_"
 
 var path := TrackPath.new()
@@ -22,6 +25,10 @@ var chunks_built: int = 0
 var _noise := FastNoiseLite.new()
 var _mats: Dictionary = {}
 var _last_len: float = 0.0
+
+
+static func look_for(seed_value: int) -> String:
+	return LOOKS[posmod(seed_value, LOOKS.size())]
 
 
 func setup(theme_in: Dictionary, seed_value: int) -> void:
@@ -199,6 +206,7 @@ func _scenery(node: Node3D, cp: TrackPath, index: int) -> void:
 		tm.set_shader_parameter("green_tint", Vector3(gt.r, gt.g, gt.b))
 		tm.set_shader_parameter("dapple", TrackBuilder.tex("dapple"))
 		tm.set_shader_parameter("dry", float(theme.get("dry", 0.4)))
+		tm.set_shader_parameter("snow", 1.0 if float(theme["frost"]) > 0.0 else 0.0)
 		_mats["terrain"] = tm
 		_mats["big"] = TrackBuilder._cutout(TrackBuilder.ph("imp_jacaranda_tree.png"), 0.74, 0.38, theme)
 		_mats["small"] = TrackBuilder._cutout(TrackBuilder.ph("imp_island_tree_02.png"), 0.74, 0.38, theme)
