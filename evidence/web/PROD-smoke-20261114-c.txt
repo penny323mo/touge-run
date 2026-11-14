@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+7d45c0e6  files 12  failures 0  index cache-control: no-cache
+playwright 844x390 TRK-01 gt: build 0.1.0-m0+7d45c0e6; controls panel -> tilt on (HIGH), auto gas on; synthetic devicemotion (-9.6, 1.7) = -10 deg -> steer -0.469, throttle 1 without touching gas, 37.5 km/h after 2.5 s; console errors 0; options switched back off afterwards; screenshot PROD58-controls-844x390.png
