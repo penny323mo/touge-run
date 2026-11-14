@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+87a015ff  files 12  failures 0  index cache-control: no-cache
+playwright prod 87a015ff: ?chase=2 TRK-02 auto: lead battle won by 0.336 s, rival on the tail 59.4 s (closest 4 m), 0 passes, rival wall hits 0; console errors 0. PROD65-lead-result.png. Local four-size HUD shots LOCAL88-*.png. Note: one T1 run right after the font re-subset reported 1 FAIL (not captured); five later runs incl. full test.sh B88b were 109/109 - cause unconfirmed.
