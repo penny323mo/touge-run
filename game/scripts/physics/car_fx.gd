@@ -21,6 +21,13 @@ var wet_surface: bool = false
 ## Throttle held on the start line while the car is locked (0..1): free-revs the engine note.
 var rev_throttle: float = 0.0
 var _launch_t: float = 0.0
+## Rubber marks left on the road by the rear tyres while they slide (drawn in world space).
+var marks_enabled: bool = true
+var _trails: Array[SkidTrail] = [SkidTrail.new(), SkidTrail.new()]
+var _marks: MeshInstance3D
+var _marks_mesh: ImmediateMesh
+const MARK_TINT := Color(0.03, 0.03, 0.035, 0.62)
+const MARK_TINT_LOOSE := Color(0.32, 0.36, 0.42, 0.5)      ## on snow: packed, greyer snow rather than rubber
 
 
 func _ready() -> void:
@@ -38,6 +45,19 @@ func _ready() -> void:
 		p.position = Vector3(sx * hx, 0.15, car.spec.wheelbase * 0.5)
 		add_child(p)
 		_smoke.append(p)
+	_marks_mesh = ImmediateMesh.new()
+	_marks = MeshInstance3D.new()
+	_marks.name = "SkidMarks"
+	_marks.mesh = _marks_mesh
+	_marks.top_level = true                 # the marks stay on the road, not on the car
+	_marks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_marks.extra_cull_margin = 16384.0      # one mesh spread along the road: never cull it by its (stale) bounds
+	var mm := ShaderMaterial.new()
+	mm.shader = load("res://game/assets/shaders/skid.gdshader")
+	mm.render_priority = -1                 # under the smoke
+	_marks.material_override = mm
+	add_child(_marks)
+	_marks.global_transform = Transform3D.IDENTITY
 
 
 func _player(name: String, autoplay: bool) -> AudioStreamPlayer:
@@ -124,6 +144,52 @@ func _process(delta: float) -> void:
 	var smoking := t.on_ground and ((sliding and kmh > 35.0) or (loose_surface and kmh > 25.0) or (wet_surface and kmh > spray_from_kmh()) or _launch_t > 0.0)
 	for p in _smoke:
 		p.emitting = smoking
+	_lay_marks(mark_strength(_skid_level, kmh, t.on_ground, sliding))
+
+
+## How hard the rear tyres are marking the road, 0..1 (0 = no mark): a real slide at speed, or a
+## heavy stop. Below the threshold nothing is drawn, so ordinary cornering leaves the road clean.
+static func mark_strength(skid_level: float, kmh: float, on_ground: bool, sliding: bool) -> float:
+	if not on_ground or kmh < 25.0 or skid_level < 0.22:
+		return 0.0
+	return clampf((skid_level - 0.22) / 0.4, 0.15, 1.0) * (1.0 if sliding else 0.7)
+
+
+func _lay_marks(strength: float) -> void:
+	if not marks_enabled:
+		strength = 0.0
+	var xf := car.global_transform
+	var hx := car.spec.width * 0.5 - 0.15
+	var changed := false
+	for i in 2:
+		var wheel := xf * Vector3((-hx if i == 0 else hx), 0.035, car.spec.wheelbase * 0.5)
+		changed = _trails[i].lay(wheel, xf.basis.x, strength) or changed
+	if changed:
+		_redraw_marks()
+
+
+func _redraw_marks() -> void:
+	var verts := PackedVector3Array()
+	var colors := PackedColorArray()
+	var tint := MARK_TINT_LOOSE if loose_surface else MARK_TINT
+	for tr in _trails:
+		tr.append_to(verts, colors, tint)
+	_marks_mesh.clear_surfaces()
+	if verts.is_empty():
+		return
+	_marks_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in verts.size():
+		_marks_mesh.surface_set_color(colors[i])
+		_marks_mesh.surface_add_vertex(verts[i])
+	_marks_mesh.surface_end()
+
+
+## Wipe the marks (restart).
+func clear_marks() -> void:
+	for tr in _trails:
+		tr.clear()
+	if _marks_mesh != null:
+		_marks_mesh.clear_surfaces()
 
 
 ## Tyre noise level (linear) for a slide intensity 0..1: stays under the engine (0.5 on throttle).

@@ -1,0 +1,11 @@
+ M game/scripts/core/main.gd
+ M game/scripts/physics/car_fx.gd
+?? evidence/tests/B84-20261114T004651Z/
+?? evidence/web/LOCAL84-skidmarks-a-1280x590.png
+?? evidence/web/LOCAL84-skidmarks-b-1280x590.png
+?? game/assets/shaders/skid.gdshader
+?? game/assets/shaders/skid.gdshader.uid
+?? game/scripts/physics/skid_trail.gd
+?? game/scripts/physics/skid_trail.gd.uid
+?? tests/unit/test_skid_trail.gd
+?? tests/unit/test_skid_trail.gd.uid

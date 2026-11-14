@@ -712,6 +712,8 @@ func restart_run() -> void:
 		_rival_stuck = 0.0
 	if traffic != null:
 		traffic.reset()
+	if car_fx != null:
+		car_fx.clear_marks()
 	camera.snap_to_target()
 	_progress_index = track_path.nearest_index(car.global_position)
 	new_record = false
