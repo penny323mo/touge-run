@@ -55,6 +55,8 @@ var ghost_is_pace: bool = false
 var _brake_plan: PathDriver                   ## speed plan behind the automatic brake (ControlPrefs.auto_brake)
 var _base_assist: float = -1.0                ## the car's own road-following share, before steering assist
 var _tilt_state: String = "off"               ## motion-sensor state reported by the web shell
+const TRAFFIC_PACE_FACTOR := 1.06            ## medal targets in traffic mode: the pace lap + 6 %
+var traffic: Traffic                          ## traffic mode: ordinary cars on the course
 var versus: bool = false                      ## racing a computer-driven car (Rival)
 var rival: ArcadeCar
 var rival_def: Dictionary = {}
@@ -106,6 +108,12 @@ func _ready() -> void:
 		var q_vs := web.query_param("vs") if _first_query else ""
 		if q_vs.is_valid_int():
 			GameConfig.versus = clampi(q_vs.to_int(), 0, Rival.LEVELS.size())
+		if _first_query and web.query_param("traffic") != "":
+			GameConfig.traffic = web.query_param("traffic") == "1"
+			if GameConfig.traffic:
+				GameConfig.versus = 0
+		if GameConfig.versus > 0:
+			GameConfig.traffic = false
 		versus = GameConfig.versus > 0
 		if versus:
 			spawn = track_path.transform_at(22.0, -Rival.GRID_LATERAL, 0.05)      # grid: player left, rival right
@@ -237,8 +245,22 @@ func _ready() -> void:
 	hud.title_text = "%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
 	if rival != null:
 		hud.title_text += "  /  VS " + String(rival_def["name"])
+	if GameConfig.traffic and track_path != null and not versus:
+		traffic = Traffic.new()
+		traffic.name = "Traffic"
+		traffic.process_mode = Node.PROCESS_MODE_PAUSABLE
+		add_child(traffic)
+		traffic.setup(track_path, track_path.length - 40.0, hash(String(track_def.get("id", "")) + ("r" if reverse else "f")), float(theme["grip"]))
+		traffic.overtaken.connect(func(n: int) -> void:
+			_split_text = Loc.t("OVERTAKE  %d") % n
+			_split_timer = 1.6)
+		traffic.bumped.connect(func(_n: int) -> void:
+			_split_text = Loc.t("CONTACT!")
+			_split_timer = 1.2
+			_wall_hit_pending = true)          # a bump throws the drift chain away, like a rail
+		hud.title_text += "  /  " + Loc.t("TRAFFIC")
 	if not track_def.is_empty():
-		best_ms = SaveService.best_ms(TrackCatalog.run_key(track_def, reverse), car_def["id"])
+		best_ms = SaveService.best_ms(_key(), car_def["id"])
 	hud.set_track(track_path)
 	hud.touch_layout = touch_controls.visible
 	hud.debug_label.visible = web.query_param("debug") == "1"
@@ -253,10 +275,10 @@ func _ready() -> void:
 		_go = _sfx("go")
 		_progress_index = track_path.nearest_index(car.global_position)
 		car.wall_hit.connect(func(_impact: float) -> void: _wall_hit_pending = true)
-		best_drift = SaveService.best_drift(TrackCatalog.run_key(track_def, reverse), car_def["id"])
-		_record_splits = SaveService.best_splits(TrackCatalog.run_key(track_def, reverse), car_def["id"])
-		if web.query_param("ghost") != "0" and not versus:      # versus: the rival is the car to beat
-			ghost_play = GhostRun.load_run(TrackCatalog.run_key(track_def, reverse), car_def["id"])
+		best_drift = SaveService.best_drift(_key(), car_def["id"])
+		_record_splits = SaveService.best_splits(_key(), car_def["id"])
+		if web.query_param("ghost") != "0" and not versus and traffic == null:      # versus: the rival is the car to beat
+			ghost_play = GhostRun.load_run(_key(), car_def["id"])
 			if ghost_play == null:
 				# No record yet: race the baked pace run (a tidy, unhurried lap) instead.
 				var pace := "res://game/resources/ghosts/%s.res" % TrackCatalog.run_key(track_def, reverse).to_lower()
@@ -363,6 +385,8 @@ func _physics_process(dt: float) -> void:
 	# Past the flag there are only 40 m of road left: more than the brakes alone can do from top speed.
 	if director.phase == RaceDirector.Phase.FINISHED:
 		_slow_after_flag(car, dt)
+	if traffic != null:
+		traffic.step(dt, car, track_path.distance_at(_progress_index), director.phase != RaceDirector.Phase.COUNTDOWN)
 	if rival == null:
 		return
 	if rival_finish_s >= 0.0:
@@ -686,6 +710,8 @@ func restart_run() -> void:
 		rival_driver.lane = 0.0
 		rival_finish_s = -1.0
 		_rival_stuck = 0.0
+	if traffic != null:
+		traffic.reset()
 	camera.snap_to_target()
 	_progress_index = track_path.nearest_index(car.global_position)
 	new_record = false
@@ -712,11 +738,22 @@ func _on_checkpoint(index: int, time_ms: int) -> void:
 	_play(_beep)
 
 
+## Records key of this run (traffic runs keep their own times).
+func _key() -> String:
+	return GameConfig.mode_key(TrackCatalog.run_key(track_def, reverse)) if traffic != null else TrackCatalog.run_key(track_def, reverse)
+
+
+## Medal reference lap: the pace car's, with an allowance for getting through traffic.
+func _pace_ms() -> int:
+	var pace := Medals.pace_ms(TrackCatalog.run_key(track_def, reverse))
+	return int(pace * TRAFFIC_PACE_FACTOR) if traffic != null else pace
+
+
 func _on_finished(final_ms: int) -> void:
 	if hud.show_help:
 		hud.show_help = false                 # finished once: the player knows the controls
 		SaveService.set_option("help_done", true)
-	var key := TrackCatalog.run_key(track_def, reverse)
+	var key := _key()
 	var prev := SaveService.best_ms(key, car_def["id"])
 	drift_score.bank()
 	var drift_record := false
@@ -737,7 +774,9 @@ func _on_finished(final_ms: int) -> void:
 		"best_ms": best_ms, "prev_best_ms": prev, "new_record": new_record, "valid": director.valid,
 		"splits": Array(director.splits_ms), "drift": drift_score.total, "drift_best_chain": drift_score.best_chain,
 		"drift_best": best_drift, "drift_record": drift_record,
-		"pace_ms": Medals.pace_ms(key), "medal": Medals.rank_for(final_ms if director.valid else 0, Medals.pace_ms(key))}
+		"pace_ms": _pace_ms(), "medal": Medals.rank_for(final_ms if director.valid else 0, _pace_ms())}
+	if traffic != null:
+		hud.results["traffic"] = {"overtakes": traffic.overtakes, "hits": traffic.hits, "total": traffic.total()}
 	if rival != null:
 		var left := director.finish_s - rival_driver.progress()
 		var gap := Rival.result_gap(director.elapsed, rival_finish_s, left, rival.state.speed())
@@ -794,6 +833,7 @@ func _process(delta: float) -> void:
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
 			"controls": {"tilt": ControlPrefs.tilt, "tilt_state": _tilt_state, "tilt_level": ControlPrefs.tilt_level, "tilt_steer": snappedf(input_adapter.tilt_steer, 0.001),
 				"auto_gas": ControlPrefs.auto_gas, "auto_brake": ControlPrefs.auto_brake, "steer_assist": ControlPrefs.steer_assist, "mirrored": ControlPrefs.mirrored, "panel": hud.controls_panel.visible},
+			"traffic": {"on": traffic != null, "cars": traffic.total() if traffic != null else 0, "overtakes": traffic.overtakes if traffic != null else 0, "hits": traffic.hits if traffic != null else 0},
 			"versus": {"on": rival != null, "level": GameConfig.versus, "rival": rival_def.get("id", ""), "gap_m": snappedf(rival_gap_m(), 0.1) if rival != null else 0.0,
 				"rival_kmh": snappedf(rival.state.speed() * 3.6, 0.1) if rival != null else 0.0, "rival_finish_s": rival_finish_s,
 				"rival_wall_hits": rival.telemetry.wall_hits if rival != null else 0, "rival_resets": rival.telemetry.resets if rival != null else 0,

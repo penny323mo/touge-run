@@ -1,0 +1,21 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tools/test.sh
+?? evidence/tests/B83-20261114T004120Z/
+?? evidence/web/LOCAL83-menu-1280x590.png
+?? evidence/web/LOCAL83-menu-668x902.png
+?? evidence/web/LOCAL83-menu-844x390.png
+?? evidence/web/LOCAL83-menu-951x640.png
+?? evidence/web/LOCAL83-traffic-0-844x390.png
+?? evidence/web/LOCAL83-traffic-1-844x390.png
+?? evidence/web/LOCAL83-traffic-2-844x390.png
+?? game/scripts/ai/traffic.gd
+?? game/scripts/ai/traffic.gd.uid
+?? tests/integration/run_traffic.gd
+?? tests/integration/run_traffic.gd.uid
+?? tests/unit/test_traffic.gd
+?? tests/unit/test_traffic.gd.uid

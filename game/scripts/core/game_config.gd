@@ -10,6 +10,7 @@ static var versus: int = 0         ## 0 = time attack alone; 1..3 = race a compu
 ## The URL selection (?track= / ?car= / ?dir=) is applied once per page load; after that the menu and
 ## the in-game buttons decide. Without this, "MENU" or "NEXT COURSE" from a deep link snapped back to
 ## the URL's course.
+static var traffic: bool = false     ## time attack through ordinary traffic (own records; not combined with versus)
 static var query_applied: bool = false
 static var versus_restored: bool = false   ## the saved versus level is read once per page load (menu)
 
@@ -28,3 +29,20 @@ static func random_other_index(count: int, current: int, roll: int) -> int:
 	if count <= 1:
 		return 0
 	return (current + 1 + roll % (count - 1)) % count
+
+
+## The menu's mode button steps through: time attack, versus easy / normal / hard, traffic.
+static func mode_index() -> int:
+	return Rival.LEVELS.size() + 1 if traffic else versus
+
+
+static func set_mode_index(i: int) -> void:
+	var n := Rival.LEVELS.size() + 2
+	i = posmod(i, n)
+	traffic = i == n - 1
+	versus = 0 if traffic else i
+
+
+## Records key for the current mode: traffic runs keep their own best times.
+static func mode_key(run_key: String) -> String:
+	return run_key + "-TRF" if traffic else run_key

@@ -388,8 +388,12 @@ func _draw_results(vp: Vector2) -> void:
 		var gtxt := Loc.t("vs pace car  %s%.3f s") % ["-" if gap < 0.0 else "+", absf(gap)]
 		if nxt > 0:      # same line as the gap: there is no free row between the medal and the time
 			gtxt += "     " + Loc.t("%s target  %s") % [Loc.t(Medals.NAMES[nxt]), SaveService.format_ms(Medals.target_ms(nxt, pace))]
-		if vs.is_empty():                        # in a versus race that row belongs to the rival
+		if vs.is_empty() and not results.has("traffic"):      # in a versus / traffic run that row is taken
 			_centred(gtxt, Vector2(c.x, card.position.y + 290), 18, Color(0.4, 1.0, 0.5) if gap < 0.0 else Color(1.0, 0.6, 0.5))
+	if results.has("traffic"):
+		var tr: Dictionary = results["traffic"]
+		_centred(Loc.t("overtakes %d / %d     contacts %d") % [int(tr["overtakes"]), int(tr["total"]), int(tr["hits"])],
+			Vector2(c.x, card.position.y + 290), 20, Color(0.4, 1.0, 0.5) if int(tr["hits"]) == 0 else Color(1.0, 0.8, 0.45))
 	var splits: Array = results.get("splits", [])
 	var parts: PackedStringArray = []
 	for i in splits.size():
