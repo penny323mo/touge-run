@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+a64d807d  files 12  failures 0  index cache-control: no-cache
+playwright prod a64d807d: upright car page (PROD67-car-668x902.png); rally seed 4242 auto: 1089.9 m, 2 gates, clock 71.6 s, wall hits 0 (PROD67-rally.png); console errors 0.
