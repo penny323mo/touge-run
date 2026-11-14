@@ -41,3 +41,14 @@ func test_clear_records_keeps_options() -> void:
 	check(SaveService.best_splits("TRK-01", "gt").is_empty(), "checkpoint times gone")
 	check(not SaveService.option("music", true), "options kept")
 	SaveService.wipe()
+
+
+func test_number_setting_defaults_then_persists() -> void:
+	SaveService.wipe()
+	check(SaveService.number("versus", 0) == 0, "default returned when unset")
+	SaveService.set_number("versus", 2)
+	SaveService._loaded = false
+	SaveService._data = {}
+	check(SaveService.number("versus", 0) == 2, "survives a reload from disk")
+	check(SaveService.option("music", true), "other options untouched")
+	SaveService.wipe()

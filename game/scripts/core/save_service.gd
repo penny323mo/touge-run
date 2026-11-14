@@ -97,6 +97,22 @@ static func set_option(key: String, value: bool) -> void:
 		f.store_string(JSON.stringify(_data))
 
 
+## Whole-number settings (e.g. the last versus level picked in the menu).
+static func number(key: String, default: int) -> int:
+	_load()
+	return int((_data.get("options", {}) as Dictionary).get(key, default))
+
+
+static func set_number(key: String, value: int) -> void:
+	_load()
+	if not _data.has("options"):
+		_data["options"] = {}
+	(_data["options"] as Dictionary)[key] = value
+	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(_data))
+
+
 static func format_ms(ms: int) -> String:
 	if ms <= 0:
 		return "--'--\"---"

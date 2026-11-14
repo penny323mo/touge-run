@@ -1,0 +1,10 @@
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/core/save_service.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_versus.gd
+ M tests/unit/test_rival.gd
+ M tests/unit/test_save_options.gd
+?? evidence/tests/B80-20261114T001153Z/
+?? game/scripts/ai/rival_sound.gd
+?? game/scripts/ai/rival_sound.gd.uid

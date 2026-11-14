@@ -40,6 +40,9 @@ func _ready() -> void:
 	if not GameConfig.query_applied and (web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != ""):
 		get_tree().change_scene_to_file.call_deferred(GAME_SCENE)
 		return
+	if not GameConfig.versus_restored:
+		GameConfig.versus_restored = true
+		GameConfig.versus = clampi(SaveService.number("versus", 0), 0, Rival.LEVELS.size())
 	for i in _tracks.size():
 		if _tracks[i]["id"] == GameConfig.track_id:
 			_track_i = i
@@ -197,6 +200,7 @@ func _build_ui() -> void:
 	_mode_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_mode_button.pressed.connect(func() -> void:
 		GameConfig.versus = (GameConfig.versus + 1) % (Rival.LEVELS.size() + 1)
+		SaveService.set_number("versus", GameConfig.versus)
 		_layout())
 	_lang_button = _button("EN" if Loc.lang != "en" else Loc.NAME_ZH, 22)
 	_lang_button.alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -70,3 +70,19 @@ func test_menu_mode_labels_are_translated() -> void:
 		check(Loc.ZH.has(key), "missing translation: %s" % key)
 	for k: String in ["LEADING  %.1f s", "BEHIND  %.1f s", "RIVAL FINISHED", "YOU WIN", "YOU LOSE", "beat %s by %.2f s", "%s was %.2f s ahead"]:
 		check(Loc.ZH.has(k), "missing translation: %s" % k)
+
+
+func test_rival_engine_is_heard_by_distance_and_throttle() -> void:
+	var near := RivalSound.volume_db_for(2.0, 1.0)
+	check(is_equal_approx(near, RivalSound.PEAK_DB), "alongside on throttle: full level (%.1f dB)" % near)
+	check(near < -6.0, "never louder than the player's own engine")
+	var prev := near
+	for d: float in [10.0, 25.0, 45.0, 65.0]:
+		var v := RivalSound.volume_db_for(d, 1.0)
+		check(v < prev, "quieter at %d m (%.1f dB)" % [int(d), v])
+		prev = v
+	check(RivalSound.volume_db_for(RivalSound.SILENT_M, 1.0) <= -60.0 and RivalSound.volume_db_for(300.0, 1.0) <= -60.0, "silent when far away")
+	check(RivalSound.volume_db_for(10.0, 0.0) < RivalSound.volume_db_for(10.0, 1.0), "off the throttle it is quieter")
+	check(RivalSound.pitch_for(4800.0, 0.0) > RivalSound.pitch_for(2400.0, 0.0), "pitch rises with revs")
+	check(RivalSound.pitch_for(3000.0, 20.0) > RivalSound.pitch_for(3000.0, 0.0) and RivalSound.pitch_for(3000.0, -20.0) < RivalSound.pitch_for(3000.0, 0.0), "closing raises the note, pulling away lowers it")
+	check(RivalSound.pitch_for(3000.0, 500.0) <= RivalSound.pitch_for(3000.0, 0.0) * 1.1 + 0.001, "pitch shift is bounded")

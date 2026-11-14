@@ -282,6 +282,14 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
   - Production `0.1.0-m0+98a59f37`：smoke 12 檔 0 失敗（`evidence/web/PROD-smoke-20261114-a.txt`）；線上 TRK-07 易級對戰跑完一圈，結果卡「你贏咗！」（`PROD56-vs-*.png`）。選單同賽中畫面四個尺寸截圖係本機 build（`LOCAL79-*.png`）。
   - 未驗證：難度係用自動駕駛校，真人手感未試過，三級可能要再調；真人亂撞對手時軟接觸嘅觀感；iPhone / iPhone Duo 真機。對手冇引擎聲、夜間賽道冇頭燈。
 
+**B80（2026-11-14）對戰補完：對手引擎聲、夜間頭燈、記住難度**
+- `RivalSound`（`game/scripts/ai/rival_sound.gd`）：對手引擎聲，音量按同玩家距離衰減（4 m 內最大 -10 dB，70 m 外靜音），音調跟對手轉速，高少少（×1.12）同玩家引擎分得開，接近／拉開有輕微變調（±10% 封頂）。
+- 夜間賽道（theme `headlight`）對手有自己嘅頭燈（射程 30 m、亮度 4，比玩家嘅 55 m / 7 細）。
+- 選單模式掣嘅選擇存入存檔（`SaveService.number / set_number`，key `versus`），重開頁面會還原；`?vs=` 參數照舊優先。
+- 測試：`evidence/tests/B80-20261114T001153Z` — T1 88/88、T2 場景 8/8、賽道 22/22、賽事 1/1、對戰 1/1、引擎錯誤 0。
+- 本機瀏覽器（844×390，TRK-07 vs=3 auto）：對手頭燈照到路面、120 fps、console 0 錯誤；選單重開後顯示「模式：VS 電腦（中）」。截圖 `evidence/web/LOCAL80-*.png`。
+- 未驗證：引擎聲只有單元測試（音量／音調公式）同「冇報錯」，冇人實際聽過；多一盞燈喺真 iPhone 嘅幀率影響未測。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

@@ -11,6 +11,7 @@ static var versus: int = 0         ## 0 = time attack alone; 1..3 = race a compu
 ## the in-game buttons decide. Without this, "MENU" or "NEXT COURSE" from a deep link snapped back to
 ## the URL's course.
 static var query_applied: bool = false
+static var versus_restored: bool = false   ## the saved versus level is read once per page load (menu)
 
 
 ## The course after `current` in the catalog, wrapping at the end.

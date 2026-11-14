@@ -320,6 +320,12 @@ func _add_rival() -> void:
 	_rival_spawn = rival.global_transform
 	rival_driver = PathDriver.new(track_path)
 	rival_driver.index = track_path.nearest_index(rival.global_position)
+	var snd := RivalSound.new()
+	snd.name = "RivalSound"
+	snd.rival = rival
+	snd.listener = car
+	snd.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(snd)
 
 
 func _physics_process(dt: float) -> void:
@@ -407,6 +413,13 @@ func _add_car_lights() -> void:
 		beam.light_color = Color(1.0, 0.96, 0.86)
 		beam.shadow_enabled = false
 		car.visual_root.add_child(beam)
+		if rival != null:
+			# The rival's own lamps: a shorter, dimmer beam (it only has to read as "a car with its lights on").
+			var rb := beam.duplicate() as SpotLight3D
+			rb.name = "RivalHeadlight"
+			rb.spot_range = 30.0
+			rb.light_energy = 4.0
+			rival.visual_root.add_child(rb)
 	if theme.get("fill_light", false):
 		var fill := OmniLight3D.new()
 		fill.name = "StreetFill"

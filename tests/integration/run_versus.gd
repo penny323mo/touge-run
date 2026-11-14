@@ -41,6 +41,10 @@ func _run() -> void:
 	var rdef: Dictionary = main.get("rival_def")
 	_check(rdef["id"] != "gt", "the rival drives a different car (%s)" % rdef["id"])
 	_check(main.get("ghost_play") == null, "no ghost in a versus race")
+	var snd := main.get_node_or_null("RivalSound") as RivalSound
+	_check(snd != null and snd.rival == rival and snd.listener == car, "the rival has an engine note heard from the player's car")
+	var lit: bool = (main.get("theme") as Dictionary).get("headlight", false)
+	_check((rival.visual_root.get_node_or_null("RivalHeadlight") != null) == lit, "rival runs headlights exactly when the course is a night one (%s)" % str(lit))
 
 	# 1. grid + countdown
 	var side := (rival.global_position - car.global_position).dot(car.global_transform.basis.x)
