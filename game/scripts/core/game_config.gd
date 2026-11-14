@@ -11,6 +11,8 @@ static var versus: int = 0         ## 0 = time attack alone; 1..3 = race a compu
 ## the in-game buttons decide. Without this, "MENU" or "NEXT COURSE" from a deep link snapped back to
 ## the URL's course.
 static var traffic: bool = false     ## time attack through ordinary traffic (own records; not combined with versus)
+static var chase: bool = false       ## chase battle: the rival (CHASE_LEVEL) starts ahead; implies versus = CHASE_LEVEL
+const CHASE_LEVEL := 2
 static var query_applied: bool = false
 static var versus_restored: bool = false   ## the saved versus level is read once per page load (menu)
 
@@ -31,16 +33,19 @@ static func random_other_index(count: int, current: int, roll: int) -> int:
 	return (current + 1 + roll % (count - 1)) % count
 
 
-## The menu's mode button steps through: time attack, versus easy / normal / hard, traffic.
+## The menu's mode button steps through: time attack, versus easy / normal / hard, traffic, chase.
 static func mode_index() -> int:
+	if chase:
+		return Rival.LEVELS.size() + 2
 	return Rival.LEVELS.size() + 1 if traffic else versus
 
 
 static func set_mode_index(i: int) -> void:
-	var n := Rival.LEVELS.size() + 2
+	var n := Rival.LEVELS.size() + 3
 	i = posmod(i, n)
-	traffic = i == n - 1
-	versus = 0 if traffic else i
+	chase = i == n - 1
+	traffic = i == n - 2
+	versus = CHASE_LEVEL if chase else (0 if traffic else i)
 
 
 ## Records key for the current mode: traffic runs keep their own best times.

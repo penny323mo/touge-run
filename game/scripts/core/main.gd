@@ -62,6 +62,7 @@ var rival: ArcadeCar
 var rival_def: Dictionary = {}
 var rival_driver: PathDriver
 var rival_finish_s: float = -1.0              ## race time at which the rival took the flag; < 0 = still racing
+var chase: Chase                               ## chase battle rules; null in an ordinary versus race
 var _rival_spawn: Transform3D
 var _rival_stuck: float = 0.0
 
@@ -112,10 +113,18 @@ func _ready() -> void:
 			GameConfig.traffic = web.query_param("traffic") == "1"
 			if GameConfig.traffic:
 				GameConfig.versus = 0
+		if _first_query and web.query_param("chase") != "":
+			GameConfig.chase = web.query_param("chase") == "1"
+			if GameConfig.chase:
+				GameConfig.versus = GameConfig.CHASE_LEVEL
 		if GameConfig.versus > 0:
 			GameConfig.traffic = false
+		else:
+			GameConfig.chase = false
 		versus = GameConfig.versus > 0
-		if versus:
+		if versus and GameConfig.chase:
+			chase = Chase.new()                                                   # the rival starts down the road; the player keeps the usual spot
+		elif versus:
 			spawn = track_path.transform_at(22.0, -Rival.GRID_LATERAL, 0.05)      # grid: player left, rival right
 
 	car = ArcadeCar.new()
@@ -244,7 +253,7 @@ func _ready() -> void:
 	hud.next_button.pressed.connect(next_course)
 	hud.title_text = "%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
 	if rival != null:
-		hud.title_text += "  /  VS " + String(rival_def["name"])
+		hud.title_text += "  /  %s " % (Loc.t("CHASE") if chase != null else "VS") + String(rival_def["name"])
 	if GameConfig.traffic and track_path != null and not versus:
 		traffic = Traffic.new()
 		traffic.name = "Traffic"
@@ -363,6 +372,8 @@ func _add_rival() -> void:
 	rival.look = CarCatalog.look(rival_def)
 	rival.assist_path = track_path
 	rival.transform = track_path.transform_at(22.0, Rival.GRID_LATERAL, 0.05)
+	if chase != null:
+		rival.transform = track_path.transform_at(track_path.distance_at(track_path.nearest_index(car.global_position)) + Chase.HEAD_M, 0.0, 0.05)
 	rival.collision_layer = 2
 	rival.collision_mask = 1          # the world only
 	car.collision_layer = 4           # ...and the player leaves layer 1, or the rival would hit it like a wall
@@ -410,6 +421,10 @@ func _physics_process(dt: float) -> void:
 			rival.reset_to_spawn(TrackBuilder.spawn_transform(track_path, rival_driver.progress()))
 		if rival_driver.progress() >= director.finish_s:
 			rival_finish_s = director.elapsed
+		if chase != null and director.phase == RaceDirector.Phase.RUNNING:
+			chase.step(dt, gap)
+			if chase.escaped:
+				director.abort()
 	else:
 		# On the grid / past the flag: keep steering down the road, no throttle.
 		rival_driver.lane = move_toward(rival_driver.lane, 0.0, 3.0 * dt)
@@ -710,6 +725,8 @@ func restart_run() -> void:
 		rival_driver.lane = 0.0
 		rival_finish_s = -1.0
 		_rival_stuck = 0.0
+		if chase != null:
+			chase.reset()
 	if traffic != null:
 		traffic.reset()
 	if car_fx != null:
@@ -783,6 +800,14 @@ func _on_finished(final_ms: int) -> void:
 		var left := director.finish_s - rival_driver.progress()
 		var gap := Rival.result_gap(director.elapsed, rival_finish_s, left, rival.state.speed())
 		hud.results["versus"] = {"win": gap > 0.0, "gap_s": absf(gap), "rival": rival_def["name"], "level": GameConfig.versus}
+		if chase != null:
+			var vs: Dictionary = hud.results["versus"]
+			vs["chase"] = true
+			vs["escaped"] = chase.escaped
+			vs["tail_s"] = chase.tail_s
+			vs["passes"] = chase.passes
+			if chase.escaped:
+				vs["win"] = false
 	_play(_go)
 
 
@@ -811,6 +836,7 @@ func _process(delta: float) -> void:
 		hud.ghost_world = rival.global_position
 		hud.ghost_gap_s = -rival_gap_m() / maxf(car.state.speed(), 12.0) if racing and director.elapsed > 1.0 else NAN
 		hud.rival_done = rival_finish_s >= 0.0
+		hud.chase_gap_m = rival_gap_m() if chase != null and racing else NAN
 	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string(),
 		(director.final_ms() / 1000.0) if director != null else 0.0, finished, _progress, BuildInfo.short_label(build))
 	_publish_timer += delta
@@ -839,6 +865,8 @@ func _process(delta: float) -> void:
 			"versus": {"on": rival != null, "level": GameConfig.versus, "rival": rival_def.get("id", ""), "gap_m": snappedf(rival_gap_m(), 0.1) if rival != null else 0.0,
 				"rival_kmh": snappedf(rival.state.speed() * 3.6, 0.1) if rival != null else 0.0, "rival_finish_s": rival_finish_s,
 				"rival_wall_hits": rival.telemetry.wall_hits if rival != null else 0, "rival_resets": rival.telemetry.resets if rival != null else 0,
+				"chase": {"on": chase != null, "tail_s": snappedf(chase.tail_s, 0.01) if chase != null else 0.0, "closest_m": snappedf(chase.closest_m, 0.1) if chase != null else 0.0,
+					"passes": chase.passes if chase != null else 0, "escaped": chase != null and chase.escaped},
 				"result": hud.results.get("versus", {})},
 			"ghost": {"loaded": ghost_play != null, "pace": ghost_is_pace, "samples": ghost_play.count() if ghost_play != null else 0, "visible": ghost_node != null and ghost_node.visible, "recording": ghost_rec.count()},
 		})

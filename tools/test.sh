@@ -20,10 +20,12 @@ TOUGE_TEST_JSON="$PWD/$OUT/t2_versus.json" ./tools/godot.sh --headless --fixed-f
 T2D=${PIPESTATUS[0]}
 TOUGE_TEST_JSON="$PWD/$OUT/t2_easy.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_easy_mode.gd 2>&1 | tee "$OUT/t2_easy.log" | grep -vE '^\s*$|^Godot Engine'
 T2E=${PIPESTATUS[0]}
-TOUGE_TEST_JSON="$PWD/$OUT/t2_traffic.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_traffic.gd 2>&1 | tee "$OUT/t2_traffic.log" | grep -vE '^\s*$|^Godot Engine'
+TOUGE_TEST_JSON="$PWD/$OUT/t2_traffic.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_traffic.gd 2>&1 | tee "$OUT/t2_traffic.log" "$OUT/t2_chase.log" | grep -vE '^\s*$|^Godot Engine'
 T2F=${PIPESTATUS[0]}
+TOUGE_TEST_JSON="$PWD/$OUT/t2_chase.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_chase.gd 2>&1 | tee "$OUT/t2_chase.log" | grep -vE '^\s*$|^Godot Engine'
+T2G=${PIPESTATUS[0]}
 # Any engine ERROR line in the scene/track logs is a failure even if assertions passed.
-ERRS=$(grep -c "^ERROR\|SCRIPT ERROR" "$OUT/t2_scene.log" "$OUT/t2_track.log" "$OUT/t2_race.log" "$OUT/t2_versus.log" "$OUT/t2_easy.log" "$OUT/t2_traffic.log" | awk -F: '{s+=$2} END {print s+0}')
+ERRS=$(grep -c "^ERROR\|SCRIPT ERROR" "$OUT/t2_scene.log" "$OUT/t2_track.log" "$OUT/t2_race.log" "$OUT/t2_versus.log" "$OUT/t2_easy.log" "$OUT/t2_traffic.log" "$OUT/t2_chase.log" | awk -F: '{s+=$2} END {print s+0}')
 if [[ "$ERRS" != "0" ]]; then echo "ENGINE ERRORS in logs: $ERRS"; T2B=1; else echo "engine error lines in T2 logs: 0"; fi
-echo "evidence: $OUT  (T0=$T0 T1=$T1 T2=$T2 T2-track=$T2B T2-race=$T2C T2-versus=$T2D T2-easy=$T2E T2-traffic=$T2F)"
-exit $(( T0 | T1 | T2 | T2B | T2C | T2D | T2E | T2F ))
+echo "evidence: $OUT  (T0=$T0 T1=$T1 T2=$T2 T2-track=$T2B T2-race=$T2C T2-versus=$T2D T2-easy=$T2E T2-traffic=$T2F T2-chase=$T2G)"
+exit $(( T0 | T1 | T2 | T2B | T2C | T2D | T2E | T2F | T2G ))

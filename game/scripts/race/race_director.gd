@@ -73,6 +73,14 @@ func update(dt: float, s: float) -> void:
 			_last_s = s
 
 
+## Ends the run early without a result that counts (chase battle: the rival got away).
+func abort() -> void:
+	if phase == Phase.RUNNING:
+		valid = false
+		phase = Phase.FINISHED
+		finished.emit(final_ms())
+
+
 func add_reset_penalty() -> void:
 	if phase == Phase.RUNNING:
 		penalty_ms += RESET_PENALTY_MS

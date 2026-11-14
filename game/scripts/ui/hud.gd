@@ -49,6 +49,7 @@ var ghost_visible: bool = false
 var ghost_world: Vector3 = Vector3.ZERO
 var versus: bool = false          ## the "ghost" read-outs describe a live rival car instead
 var rival_done: bool = false      ## the rival has taken the flag
+var chase_gap_m: float = NAN      ## chase battle: metres to the rival (+ = it is in front); NAN otherwise
 
 var _font: Font
 var _speed_kmh: float = 0.0
@@ -236,6 +237,10 @@ func _draw() -> void:
 			var gtext := "%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)]
 			if versus:
 				gtext = Loc.t("LEADING  %.1f s" if ahead else "BEHIND  %.1f s") % absf(ghost_gap_s)
+				if not is_nan(chase_gap_m):
+					gtext = Loc.t("LEADING  %d m" if ahead else "GAP  %d m") % int(absf(chase_gap_m))
+					if Chase.danger(chase_gap_m) > 0.0:
+						gtext = Loc.t("LOSING THEM!  %d m") % int(chase_gap_m)
 				if rival_done:
 					gtext = Loc.t("RIVAL FINISHED")
 			_centred(gtext, Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)),
@@ -360,6 +365,8 @@ func _draw_results(vp: Vector2) -> void:
 		var prev: int = results.get("prev_best_ms", 0)
 		if prev > 0:
 			_centred(Loc.t("%.3f s faster than before") % ((prev - final_ms) / 1000.0), Vector2(c.x, y + 38), 18, Color(1, 1, 1, 0.7))
+	elif vs.get("escaped", false):
+		_centred(Loc.t("battle over - not recorded"), Vector2(c.x, y + 8), 22, Color(1, 1, 1, 0.7))
 	elif not results.get("valid", true):
 		_centred(Loc.t("practice start - not recorded"), Vector2(c.x, y + 8), 22, Color(1, 1, 1, 0.7))
 	else:
@@ -370,6 +377,10 @@ func _draw_results(vp: Vector2) -> void:
 	var pace: int = results.get("pace_ms", 0)
 	if not vs.is_empty():
 		var vtxt := Loc.t("beat %s by %.2f s" if vs["win"] else "%s was %.2f s ahead") % [String(vs["rival"]), float(vs["gap_s"])]
+		if vs.get("escaped", false):
+			vtxt = Loc.t("%s got away") % String(vs["rival"])
+		if vs.get("chase", false):
+			vtxt += "     " + Loc.t("on its tail %.1f s") % float(vs.get("tail_s", 0.0))
 		_centred(vtxt, Vector2(c.x, card.position.y + 290), 20, Color(0.4, 1.0, 0.5) if vs["win"] else Color(1.0, 0.6, 0.5))
 	if pace > 0 and results.get("valid", true):
 		var medal: int = results.get("medal", 0)

@@ -1,0 +1,16 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/race/race_director.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_traffic.gd
+ M tools/test.sh
+?? evidence/tests/B85-20261114T020826Z/
+?? game/scripts/ai/chase.gd
+?? game/scripts/ai/chase.gd.uid
+?? tests/integration/run_chase.gd
+?? tests/integration/run_chase.gd.uid
+?? tests/unit/test_chase.gd
+?? tests/unit/test_chase.gd.uid

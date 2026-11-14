@@ -42,7 +42,7 @@ func _ready() -> void:
 		return
 	if not GameConfig.versus_restored:
 		GameConfig.versus_restored = true
-		GameConfig.set_mode_index(clampi(SaveService.number("versus", 0), 0, Rival.LEVELS.size() + 1))
+		GameConfig.set_mode_index(clampi(SaveService.number("versus", 0), 0, Rival.LEVELS.size() + 2))
 	for i in _tracks.size():
 		if _tracks[i]["id"] == GameConfig.track_id:
 			_track_i = i
@@ -261,7 +261,7 @@ func _layout() -> void:
 		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
-	_mode_button.text = mode_label(GameConfig.versus, GameConfig.traffic)
+	_mode_button.text = mode_label(GameConfig.versus, GameConfig.traffic, GameConfig.chase)
 	_mode_button.add_theme_font_size_override("font_size", fit_font_size(_font, _mode_button.text, start_w - 36.0, 20, 11))
 	for sn: String in ["normal", "hover"]:           # lit while a rival is selected
 		(_mode_button.get_theme_stylebox(sn) as StyleBoxFlat).border_color = ACCENT if GameConfig.mode_index() > 0 else Color(1, 1, 1, 0.18)
@@ -398,7 +398,9 @@ func _select_car(i: int) -> void:
 		_badges.queue_redraw()
 
 
-static func mode_label(versus: int, traffic: bool = false) -> String:
+static func mode_label(versus: int, traffic: bool = false, chase: bool = false) -> String:
+	if chase:
+		return Loc.t("MODE:  CHASE")
 	if traffic:
 		return Loc.t("MODE:  TRAFFIC")
 	return Loc.t("MODE:  TIME ATTACK" if versus <= 0 else "MODE:  VS CPU  %s" % Rival.level(versus)["name"])
