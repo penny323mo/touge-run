@@ -363,7 +363,7 @@ func _draw_results(vp: Vector2) -> void:
 	if results.get("new_record", false):
 		_centred(Loc.t("NEW RECORD"), Vector2(c.x, y + 8), 34, Color(0.4, 1.0, 0.5))
 		var prev: int = results.get("prev_best_ms", 0)
-		if prev > 0:
+		if prev > 0 and vs.is_empty() and not results.has("traffic"):      # that row belongs to the versus / traffic line
 			_centred(Loc.t("%.3f s faster than before") % ((prev - final_ms) / 1000.0), Vector2(c.x, y + 38), 18, Color(1, 1, 1, 0.7))
 	elif vs.get("escaped", false):
 		_centred(Loc.t("battle over - not recorded"), Vector2(c.x, y + 8), 22, Color(1, 1, 1, 0.7))
@@ -372,7 +372,7 @@ func _draw_results(vp: Vector2) -> void:
 	else:
 		_centred(Loc.t("BEST  ") + SaveService.format_ms(results.get("best_ms", 0)), Vector2(c.x, y + 8), 28, Color(1, 1, 1, 0.9))
 		var best: int = results.get("best_ms", 0)
-		if best > 0:
+		if best > 0 and vs.is_empty() and not results.has("traffic"):
 			_centred("+%.3f s" % ((final_ms - best) / 1000.0), Vector2(c.x, y + 38), 18, Color(1.0, 0.6, 0.5))
 	var pace: int = results.get("pace_ms", 0)
 	if not vs.is_empty():

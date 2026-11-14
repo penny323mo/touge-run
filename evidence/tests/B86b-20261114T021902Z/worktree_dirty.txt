@@ -1,0 +1,6 @@
+ M game/scripts/ui/hud.gd
+?? evidence/builds/BUILD_MANIFEST-f8cc6881.json
+?? evidence/tests/B86b-20261114T021902Z/
+?? evidence/web/PROD-smoke-20261114-g.txt
+?? evidence/web/PROD61-chase-1280x720.png
+?? evidence/web/PROD61-chase-result.png
