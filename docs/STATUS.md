@@ -319,7 +319,7 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 範圍：只有玩家架車留痕（對手、車流冇）。Compatibility/WebGL2 渲染器冇 SSAO／SSR，今批冇掂光影同材質；下一步候選：近距離陰影分級、路面濕反光擴展到其他賽道、樹木近景模型。
 
 **B85（2026-11-14）追逐戰模式**
-- 新模式「追逐戰」（選單模式掣第 6 格；`?chase=1`）：對手（NORMAL 級）起步喺前面 50 m，要追上並喺終點前面先算贏；距離超過 170 m 持續 3 秒 = 畀佢甩開，即場結束，唔計紀錄（`RaceDirector.abort()`）。HUD 顯示距離（米），110 m 起警告；結果卡顯示「貼尾秒數」。
+- 新模式「追逐戰」（選單模式掣第 6 格；`?chase=1`）：對手（EASY 節奏；NORMAL 連金牌圈速都追唔到，已改）起步喺前面 50 m，要追上並喺終點前面先算贏；距離超過 170 m 持續 3 秒 = 畀佢甩開，即場結束，唔計紀錄（`RaceDirector.abort()`）。HUD 顯示距離（米），110 m 起警告；結果卡顯示「貼尾秒數」。
 - 新檔：`game/scripts/ai/chase.gd`、`tests/unit/test_chase.gd`、`tests/integration/run_chase.gd`（T2-chase 已入 `tools/test.sh`）。
 - 測試證據：`evidence/tests/B85-20261114T020826Z`（T1 108/108，T2-chase 1/1：停車 9.6 s 被甩開；autopilot 24.5 s 超車，贏 3.79 s）。
 - 未驗證：真人手感（50 m / 170 m 係咪合適）；四個尺寸嘅 HUD 截圖今次冇重影（文字位置同長度同 VS 模式一樣）。

@@ -78,7 +78,7 @@ func _run() -> void:
 	_check(rival.global_position.distance_to(r0) < 1.0 and not chase.escaped and chase.tail_s == 0.0 and dir.valid, "retry: rival back down the road, chase reset, run valid again")
 	var driver := PathDriver.new(path)
 	driver.index = path.nearest_index(car.global_position)
-	driver.lat_accel_budget = 9.6
+	driver.lat_accel_budget = 7.5
 	t = 0.0
 	var pass_t := -1.0
 	while t < 200.0 and dir.phase != RaceDirector.Phase.FINISHED:
@@ -100,7 +100,7 @@ func _run() -> void:
 	_check(not vs.is_empty() and bool(vs.get("win", false)) and bool(vs.get("chase", false)), "result card: chase won (%s)" % str(vs))
 	_check(bool(hud.results.get("valid", false)) and SaveService.best_ms("TRK-02", "gt") > 0, "a completed chase keeps its time")
 	_check(car.telemetry.wall_hits <= 2, "the passing move does not end in the rail (%d hits)" % car.telemetry.wall_hits)
-	notes.append("autopilot (budget 9.6): passed at %.1f s, tail %.1f s, finished %.2f s, margin %.2f s" % [pass_t, chase.tail_s, dir.elapsed, float(vs.get("gap_s", 0.0))])
+	notes.append("autopilot (pace-car budget 7.5): passed at %.1f s, tail %.1f s, finished %.2f s, margin %.2f s" % [pass_t, chase.tail_s, dir.elapsed, float(vs.get("gap_s", 0.0))])
 	hud.queue_redraw()
 	await process_frame
 	SaveService.wipe()
