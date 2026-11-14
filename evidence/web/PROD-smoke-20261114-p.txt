@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+d37f075b  files 12  failures 0  index cache-control: no-cache
+playwright prod check d37f075b: rally seeds 4240 dusk / 4241 snow / 4242 woods / 4243 night all running (auto, 16 s: 275-329 m, clock 31.7 s), median 120 fps desktop, console errors from this build 0 (3 RangeError entries in the session log belong to older builds 07d150ad / 83b2903b / 98a59f37); PROD69-rally-*.png
