@@ -1,0 +1,14 @@
+ M game/assets/audio/skid.res
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/input/control_prefs.gd
+ M game/scripts/physics/car_fx.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M tests/integration/run_scene_tests.gd
+ M tests/unit/test_control_prefs.gd
+ M tools/bake_audio.gd
+ M tools/test.sh
+?? evidence/tests/B82-20261114T002915Z/
+?? tests/integration/run_easy_mode.gd
+?? tests/integration/run_easy_mode.gd.uid

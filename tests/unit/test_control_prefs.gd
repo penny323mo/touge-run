@@ -78,3 +78,32 @@ func test_adapter_adds_tilt_and_auto_gas() -> void:
 	a.release_all()
 	check(a.tilt_steer == 0.0, "release_all centres tilt steering")
 	a.free()
+
+
+func test_easy_mode_is_the_three_assists_together() -> void:
+	SaveService.wipe()
+	ControlPrefs.load_saved(true)
+	check(not ControlPrefs.easy() and not ControlPrefs.auto_brake and not ControlPrefs.steer_assist, "assists off by default")
+	ControlPrefs.set_easy(true)
+	check(ControlPrefs.auto_gas and ControlPrefs.auto_brake and ControlPrefs.steer_assist and ControlPrefs.easy(), "easy mode switches all three on")
+	ControlPrefs.auto_brake = false
+	check(not ControlPrefs.easy(), "one assist off = no longer easy mode")
+	ControlPrefs.auto_brake = true
+	ControlPrefs.save()
+	ControlPrefs.set_easy(false)
+	SaveService._loaded = false
+	SaveService._data = {}
+	ControlPrefs.load_saved(true)
+	check(ControlPrefs.easy(), "easy mode survives a reload")
+	SaveService.wipe()
+	ControlPrefs.load_saved(true)
+
+
+func test_auto_brake_overrides_the_accelerator_only_when_needed() -> void:
+	var f := ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.3, 1.0, 0.0), 0.0)
+	check(f.throttle == 1.0 and f.brake == 0.0 and is_equal_approx(f.steer, 0.3), "no braking planned: the frame is untouched")
+	f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.3, 1.0, 0.0), 0.6)
+	check(f.throttle == 0.0 and is_equal_approx(f.brake, 0.6) and is_equal_approx(f.steer, 0.3), "braking planned: brake on, accelerator off, steering kept")
+	f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.0, 0.0, 1.0), 0.4)
+	check(f.brake == 1.0, "the player's own harder braking wins")
+	check(ControlPrefs.AUTO_BRAKE_BUDGET < CarCatalog.make_spec(CarCatalog.get_def("tofu")).max_lateral_accel, "plans inside every car's grip")

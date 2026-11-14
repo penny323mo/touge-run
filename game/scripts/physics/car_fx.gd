@@ -114,15 +114,27 @@ func _process(delta: float) -> void:
 	var slip := clampf((absf(t.slip_angle_deg) - 5.0) / 22.0, 0.0, 1.0)
 	var brake_squeal := inp.brake * clampf((kmh - 40.0) / 80.0, 0.0, 0.6)
 	var target := maxf(slip, brake_squeal) * clampf(kmh / 50.0, 0.0, 1.0) if t.on_ground else 0.0
-	_skid_level = lerpf(_skid_level, target, 1.0 - exp(-12.0 * delta))
-	_skid.volume_db = linear_to_db(maxf(_skid_level * 0.55, 0.0001))
-	_skid.pitch_scale = 0.85 + 0.3 * _skid_level
+	# quick to come in, slower to die away: a slide that ends does not cut the sound off
+	_skid_level = lerpf(_skid_level, target, 1.0 - exp(-(12.0 if target > _skid_level else 5.0) * delta))
+	_skid.volume_db = linear_to_db(maxf(skid_gain(_skid_level), 0.0001))
+	_skid.pitch_scale = skid_pitch(_skid_level, kmh)
 	_wind.volume_db = linear_to_db(maxf(pow(clampf(kmh / 190.0, 0.0, 1.0), 1.6) * 0.5, 0.0001))
 	_wind.pitch_scale = 0.8 + 0.5 * clampf(kmh / 190.0, 0.0, 1.0)
 	_launch_t = maxf(0.0, _launch_t - delta)
 	var smoking := t.on_ground and ((sliding and kmh > 35.0) or (loose_surface and kmh > 25.0) or (wet_surface and kmh > spray_from_kmh()) or _launch_t > 0.0)
 	for p in _smoke:
 		p.emitting = smoking
+
+
+## Tyre noise level (linear) for a slide intensity 0..1: stays under the engine (0.5 on throttle).
+static func skid_gain(level: float) -> float:
+	return clampf(level, 0.0, 1.0) * 0.4
+
+
+## Tyre noise pitch: deeper at low speed, a little higher in a hard, fast slide. Narrow range on
+## purpose: a wide sweep makes the loop sound like a siren.
+static func skid_pitch(level: float, kmh: float) -> float:
+	return 0.86 + 0.12 * clampf(kmh / 150.0, 0.0, 1.0) + 0.08 * clampf(level, 0.0, 1.0)
 
 
 ## Road speed above which a wet road throws visible spray.

@@ -52,6 +52,8 @@ var _wall_hit_pending: bool = false
 var best_drift: int = 0
 var _ghost_index: int = -1
 var ghost_is_pace: bool = false
+var _brake_plan: PathDriver                   ## speed plan behind the automatic brake (ControlPrefs.auto_brake)
+var _base_assist: float = -1.0                ## the car's own road-following share, before steering assist
 var _tilt_state: String = "off"               ## motion-sensor state reported by the web shell
 var versus: bool = false                      ## racing a computer-driven car (Rival)
 var rival: ArcadeCar
@@ -209,6 +211,15 @@ func _ready() -> void:
 		_apply_controls(true))
 	hud.auto_gas_button.pressed.connect(func() -> void:
 		ControlPrefs.auto_gas = not ControlPrefs.auto_gas
+		_apply_controls(true))
+	hud.auto_brake_button.pressed.connect(func() -> void:
+		ControlPrefs.auto_brake = not ControlPrefs.auto_brake
+		_apply_controls(true))
+	hud.steer_assist_button.pressed.connect(func() -> void:
+		ControlPrefs.steer_assist = not ControlPrefs.steer_assist
+		_apply_controls(true))
+	hud.easy_button.pressed.connect(func() -> void:
+		ControlPrefs.set_easy(not ControlPrefs.easy())
 		_apply_controls(true))
 	hud.layout_button.pressed.connect(func() -> void:
 		ControlPrefs.mirrored = not ControlPrefs.mirrored
@@ -600,6 +611,9 @@ func _play(p: AudioStreamPlayer) -> void:
 func _on_frame(frame: VehicleInputFrame) -> void:
 	if _auto != null and director != null and not frame.reset:
 		frame = _auto.drive(car)               # dev aid ?auto=1: the test autopilot drives (browser end-to-end checks)
+	elif ControlPrefs.auto_brake and _brake_plan != null and director != null and not director.input_locked():
+		_brake_plan.index = _progress_index
+		frame = ControlPrefs.with_auto_brake(frame, _brake_plan.drive(car).brake)
 	if frame.reset:
 		frame.reset = false
 		recover_car()
@@ -620,6 +634,13 @@ func _apply_controls(save: bool) -> void:
 	if save:
 		ControlPrefs.save()
 	input_adapter.auto_gas = ControlPrefs.auto_gas
+	if _base_assist < 0.0:
+		_base_assist = car.spec.assist_strength
+	car.spec.assist_strength = maxf(_base_assist, ControlPrefs.STEER_ASSIST_STRENGTH) if ControlPrefs.steer_assist else _base_assist
+	if ControlPrefs.auto_brake and track_path != null and _brake_plan == null:
+		_brake_plan = PathDriver.new(track_path)
+		_brake_plan.lat_accel_budget = ControlPrefs.AUTO_BRAKE_BUDGET * float(theme["grip"])
+		_brake_plan.max_speed = car.spec.max_speed
 	touch_controls.mirrored = ControlPrefs.mirrored
 	web.tilt_enable(ControlPrefs.tilt)
 	if not ControlPrefs.tilt:
@@ -772,7 +793,7 @@ func _process(delta: float) -> void:
 			"race": race,
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
 			"controls": {"tilt": ControlPrefs.tilt, "tilt_state": _tilt_state, "tilt_level": ControlPrefs.tilt_level, "tilt_steer": snappedf(input_adapter.tilt_steer, 0.001),
-				"auto_gas": ControlPrefs.auto_gas, "mirrored": ControlPrefs.mirrored, "panel": hud.controls_panel.visible},
+				"auto_gas": ControlPrefs.auto_gas, "auto_brake": ControlPrefs.auto_brake, "steer_assist": ControlPrefs.steer_assist, "mirrored": ControlPrefs.mirrored, "panel": hud.controls_panel.visible},
 			"versus": {"on": rival != null, "level": GameConfig.versus, "rival": rival_def.get("id", ""), "gap_m": snappedf(rival_gap_m(), 0.1) if rival != null else 0.0,
 				"rival_kmh": snappedf(rival.state.speed() * 3.6, 0.1) if rival != null else 0.0, "rival_finish_s": rival_finish_s,
 				"rival_wall_hits": rival.telemetry.wall_hits if rival != null else 0, "rival_resets": rival.telemetry.resets if rival != null else 0,

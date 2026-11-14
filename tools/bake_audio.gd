@@ -10,12 +10,15 @@ func _initialize() -> void:
 	rng.seed = 8086
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	_save("engine", _engine(2.0), true)
-	_save("skid", _skid(1.6), true)
+	_noise(37485)                          # the first skid recipe drew its two noise buffers here; keep
+	_noise(37485)                          # the sequence so every other sound bakes to the same samples
 	_save("wind", _wind(2.0), true)
 	_save("impact", _impact(0.35), false)
 	_save("beep", _tone(0.16, 660.0), false)
 	_save("go", _tone(0.5, 1320.0), false)
 	_save("music", _music(), true)
+	rng.seed = 4711
+	_save("skid", _skid(3.0), true)
 	quit()
 
 
@@ -99,17 +102,54 @@ func _loopable(src: PackedFloat32Array, fade: int) -> PackedFloat32Array:
 	return out
 
 
-## Tyre squeal: two narrow noise bands with a slow flutter.
+## Slowly wandering value in -1..1: random targets `hz` times a second, cosine-eased between them.
+func _wander(n: int, hz: float) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var step := maxi(int(RATE / hz), 1)
+	var a := rng.randf_range(-1.0, 1.0)
+	var b := rng.randf_range(-1.0, 1.0)
+	for i in n:
+		var k := i % step
+		if k == 0 and i > 0:
+			a = b
+			b = rng.randf_range(-1.0, 1.0)
+		var e := 0.5 - 0.5 * cos(PI * float(k) / step)
+		out[i] = lerpf(a, b, e)
+	return out
+
+
+## Tyres sliding on asphalt. Mostly a broad, rough rubber scrub (wide noise bands whose level keeps
+## shifting); on top, two screech voices with harmonics whose pitch wanders and which come and go, as
+## a real tyre's stick-slip howl does. (The first recipe was two narrow noise bands: it whistled.)
 func _skid(secs: float) -> PackedFloat32Array:
-	var n := int(secs * RATE) + 2205
-	var a := _bandpass(_noise(n), 1150.0, 9.0)
-	var b := _bandpass(_noise(n), 1750.0, 12.0)
+	var fade := 4410
+	var n := int(secs * RATE) + fade
+	var scrub := _bandpass(_noise(n), 560.0, 0.9)
+	var grit := _bandpass(_noise(n), 2100.0, 1.2)
+	var scrub_env := _wander(n, 11.0)
 	var out := PackedFloat32Array()
 	out.resize(n)
 	for i in n:
-		var t := float(i) / RATE
-		out[i] = (a[i] + b[i] * 0.6) * (0.75 + 0.25 * sin(TAU * 7.0 * t))
-	return _loopable(out, 2205)
+		out[i] = scrub[i] * (0.8 + 0.2 * scrub_env[i]) + grit[i] * 0.2
+	var peak := 0.0001
+	for v in out:
+		peak = maxf(peak, absf(v))
+	for i in n:
+		out[i] /= peak
+	for voice: Array in [[830.0, 0.30], [1090.0, 0.20]]:
+		var drift := _wander(n, 2.5)
+		var jitter := _wander(n, 40.0)
+		var breath := _wander(n, 3.5)
+		var ph := rng.randf() * TAU
+		for i in n:
+			ph += TAU * float(voice[0]) * (1.0 + 0.045 * drift[i] + 0.012 * jitter[i]) / RATE
+			var v := 0.0
+			for h in range(1, 6):
+				v += sin(ph * h) / pow(h, 1.6)
+			# each voice fades in and out on its own: never a steady whistle
+			out[i] += v * float(voice[1]) * clampf(0.35 + 0.9 * breath[i], 0.0, 1.0)
+	return _loopable(out, fade)
 
 
 func _wind(secs: float) -> PackedFloat32Array:

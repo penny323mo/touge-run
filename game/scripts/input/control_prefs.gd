@@ -5,6 +5,9 @@ extends RefCounted
 ##   tilt_level  how far the phone must be rolled for full lock (0 low .. 2 high sensitivity)
 ##   auto_gas    the accelerator is held for the player; BRAKE lifts it
 ##   mirrored    pedals on the left, steering stick on the right
+##   auto_brake  the car brakes itself down to a speed the next bends can be taken at on grip
+##   steer_assist  the car follows the road much more strongly by itself
+## "Easy mode" is simply auto_gas + auto_brake + steer_assist together.
 
 const TILT_LOCK_DEG: Array[float] = [38.0, 27.0, 18.0]
 const TILT_NAMES: Array[String] = ["LOW", "MID", "HIGH"]
@@ -17,6 +20,8 @@ static var tilt: bool = false
 static var tilt_level: int = 1
 static var auto_gas: bool = false
 static var mirrored: bool = false
+static var auto_brake: bool = false
+static var steer_assist: bool = false
 static var _loaded: bool = false
 
 
@@ -28,6 +33,8 @@ static func load_saved(force: bool = false) -> void:
 	tilt_level = clampi(SaveService.number("tilt_level", 1), 0, TILT_LOCK_DEG.size() - 1)
 	auto_gas = SaveService.option("auto_gas", false)
 	mirrored = SaveService.option("mirrored", false)
+	auto_brake = SaveService.option("auto_brake", false)
+	steer_assist = SaveService.option("steer_assist", false)
 
 
 static func save() -> void:
@@ -35,6 +42,34 @@ static func save() -> void:
 	SaveService.set_number("tilt_level", tilt_level)
 	SaveService.set_option("auto_gas", auto_gas)
 	SaveService.set_option("mirrored", mirrored)
+	SaveService.set_option("auto_brake", auto_brake)
+	SaveService.set_option("steer_assist", steer_assist)
+
+
+## Cornering budget (m/s², before the surface's grip factor) the automatic brake plans with: a safe
+## grip line, slower than a good driver but never into the rail.
+const AUTO_BRAKE_BUDGET := 8.5
+## Share of the road's curvature the car follows by itself with steering assist on (normal: CarSpec.assist_strength).
+const STEER_ASSIST_STRENGTH := 0.8
+
+
+static func easy() -> bool:
+	return auto_gas and auto_brake and steer_assist
+
+
+static func set_easy(on: bool) -> void:
+	auto_gas = on
+	auto_brake = on
+	steer_assist = on
+
+
+## The player's frame with the automatic brake applied: when the plan wants the car slowed, the
+## brake goes on (never less than the player's own) and the accelerator comes off.
+static func with_auto_brake(frame: VehicleInputFrame, plan_brake: float) -> VehicleInputFrame:
+	if plan_brake > 0.0:
+		frame.brake = maxf(frame.brake, plan_brake)
+		frame.throttle = 0.0
+	return frame
 
 
 ## Roll of the device in degrees (+ = turned clockwise, i.e. steering right) from the motion sensor's

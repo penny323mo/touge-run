@@ -21,6 +21,9 @@ var controls_panel: ColorRect      ## steering / pedal options, opened from the 
 var tilt_button: Button
 var tilt_level_button: Button
 var auto_gas_button: Button
+var auto_brake_button: Button
+var steer_assist_button: Button
+var easy_button: Button
 var layout_button: Button
 var controls_back_button: Button
 var controls_status: Label
@@ -496,40 +499,49 @@ func _overlay(text: String) -> ColorRect:
 func _build_controls_panel() -> void:
 	controls_panel = _overlay(Loc.t("CONTROLS"))
 	controls_panel.color = Color(0.03, 0.03, 0.04, 1.0)      # opaque: the pause menu underneath must not show through
-	(controls_panel.get_child(0) as Label).offset_top = -210
-	(controls_panel.get_child(0) as Label).offset_bottom = -130
+	(controls_panel.get_child(0) as Label).offset_top = -300
+	(controls_panel.get_child(0) as Label).offset_bottom = -230
+	easy_button = Button.new()
+	easy_button.add_theme_font_size_override("font_size", 26)
+	controls_panel.add_child(easy_button)
+	_place(easy_button, Control.PRESET_CENTER, Rect2(-330, -216, 660, 68))
 	tilt_button = Button.new()
 	tilt_level_button = Button.new()
 	auto_gas_button = Button.new()
+	auto_brake_button = Button.new()
+	steer_assist_button = Button.new()
 	layout_button = Button.new()
-	var grid: Array[Button] = [tilt_button, tilt_level_button, auto_gas_button, layout_button]
+	var grid: Array[Button] = [auto_gas_button, auto_brake_button, steer_assist_button, layout_button, tilt_button, tilt_level_button]
 	for i in grid.size():
 		grid[i].add_theme_font_size_override("font_size", 22)
 		grid[i].clip_text = true
 		controls_panel.add_child(grid[i])
-		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (i % 2) * 340, -110 + (i / 2) * 84, 320, 72))
+		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (i % 2) * 340, -136 + (i / 2) * 78, 320, 68))
 	controls_status = Label.new()
 	controls_status.add_theme_font_size_override("font_size", 18)
 	controls_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	controls_status.modulate = Color(1.0, 0.86, 0.5)
 	controls_panel.add_child(controls_status)
-	_place(controls_status, Control.PRESET_CENTER, Rect2(-330, 62, 660, 56))
+	_place(controls_status, Control.PRESET_CENTER, Rect2(-330, 100, 660, 52))
 	controls_back_button = Button.new()
 	controls_back_button.text = Loc.t("BACK")
 	controls_back_button.add_theme_font_size_override("font_size", 30)
 	controls_panel.add_child(controls_back_button)
-	_place(controls_back_button, Control.PRESET_CENTER, Rect2(-160, 128, 320, 80))
+	_place(controls_back_button, Control.PRESET_CENTER, Rect2(-160, 160, 320, 76))
 	controls_back_button.pressed.connect(func() -> void: controls_panel.visible = false)
 	refresh_controls("")
 
 
 ## Labels of the controls panel from ControlPrefs; `tilt_state` is the shell's sensor state.
 func refresh_controls(tilt_state: String) -> void:
+	easy_button.text = Loc.t("EASY MODE: ON" if ControlPrefs.easy() else "EASY MODE: OFF")
 	tilt_button.text = Loc.t("STEERING: TILT" if ControlPrefs.tilt else "STEERING: STICK")
 	tilt_level_button.text = Loc.t("TILT SENSITIVITY: %s" % ControlPrefs.TILT_NAMES[ControlPrefs.tilt_level])
 	tilt_level_button.disabled = not ControlPrefs.tilt
 	auto_gas_button.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
+	auto_brake_button.text = Loc.t("AUTO BRAKE: ON" if ControlPrefs.auto_brake else "AUTO BRAKE: OFF")
+	steer_assist_button.text = Loc.t("STEER ASSIST: STRONG" if ControlPrefs.steer_assist else "STEER ASSIST: NORMAL")
 	layout_button.text = Loc.t("PEDALS: LEFT" if ControlPrefs.mirrored else "PEDALS: RIGHT")
 	controls_status.text = Loc.t(ControlPrefs.status_text(tilt_state))
 
