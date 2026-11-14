@@ -1,0 +1,7 @@
+ M docs/STATUS.md
+ M game/assets/shaders/facade.gdshader
+ M game/assets/shaders/terrain.gdshader
+ M game/scripts/core/track_builder.gd
+?? evidence/tests/B92-20261114T103911Z/
+?? evidence/web/LOCAL92-after-TRK-03.png
+?? evidence/web/LOCAL92-after-TRK-04.png

@@ -393,6 +393,7 @@ static func _baked(track: Node3D, key: String, theme: Dictionary) -> void:
 		tm.set_shader_parameter("green_tint", Vector3(gt.r, gt.g, gt.b))
 		tm.set_shader_parameter("dapple", tex("dapple"))
 		tm.set_shader_parameter("dry", float(theme.get("dry", 0.4)))
+		tm.set_shader_parameter("snow", 1.0 if float(theme["frost"]) > 0.0 else 0.0)
 		mi.material_override = tm
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(mi)

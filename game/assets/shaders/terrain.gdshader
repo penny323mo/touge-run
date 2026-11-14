@@ -6,6 +6,7 @@ uniform sampler2D ground_tex : source_color, filter_linear_mipmap_anisotropic, r
 uniform sampler2D dapple : filter_linear_mipmap, repeat_enable;
 uniform float shade_strength = 0.0;
 uniform vec3 green_tint = vec3(0.5, 0.74, 0.36);
+uniform float snow = 0.0;               // 1 = snowfield: drift shading, cold shadows, glints
 uniform float dry = 0.4;                // 0..1 sun-bleached patches in the grass (0 on snow / paving)
 varying vec3 wp;
 void vertex() {
@@ -32,4 +33,19 @@ void fragment() {
 	ALBEDO = col;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.08;
+	if (snow > 0.0) {
+		// Wind-packed drifts: broad soft ridges, blue-grey in the hollows, and ice crystals that
+		// catch the light as the camera moves.
+		float drift = texture(dapple, wp.xz * vec2(0.012, 0.031) + vec2(0.4, 0.1)).r;
+		float hollow = smoothstep(0.3, 0.62, drift) * COLOR.a;
+		col = mix(col, col * vec3(0.6, 0.71, 0.93), hollow * 0.85 * snow);
+		vec2 cell = floor(wp.xz * 9.0);
+		float spark = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
+		float facing = fract(spark * 7.31 + dot(normalize(VIEW), vec3(0.6, 0.2, 0.75)) * 3.0);
+		float glint = step(0.985, spark) * smoothstep(0.75, 1.0, facing) * COLOR.a * snow;
+		ALBEDO = col;
+		EMISSION = vec3(0.9, 0.95, 1.0) * glint * 1.6;
+		ROUGHNESS = mix(1.0, 0.62, COLOR.a * snow);
+		SPECULAR = mix(0.08, 0.35, COLOR.a * snow);
+	}
 }

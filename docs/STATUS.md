@@ -366,6 +366,12 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 車：玻璃改成高反射（metallic 0.92／roughness 0.05），車漆 metallic 0.18→0.3、roughness 0.46→0.36、清漆 0.42→0.6。追車視角下變化唔大（車尾玻璃反射嘅係天頂深藍）。
 - 證據：`evidence/web/LOCAL91-*.png`。城市／雪地嘅畫面第二輪未做。
 
+**B92（2026-11-14）畫面第二輪：城市、雪地**
+- 城市（`facade.gdshader`）：著燈窗比例 0.2→0.36、室內光加強、部分窗簾半落；牆身加雨水痕同近地面煤灰、窗台下陰影。
+- 雪地（`terrain.gdshader` 新 `snow` uniform）：雪堆凹位偏藍灰、冰晶閃光、表面少少反光。
+- 證據：`evidence/web/LOCAL92-after-TRK-03.png`、`LOCAL92-after-TRK-04.png`（對比 `LOCAL86-after-*`）。
+- 如實：城市變化睇得出；雪地喺陰天霧下變化好細。手機幀率影響未量。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

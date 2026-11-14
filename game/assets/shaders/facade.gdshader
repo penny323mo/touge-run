@@ -5,7 +5,7 @@ shader_type spatial;
 uniform sampler2D wall_a : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // concrete tiles
 uniform sampler2D wall_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // facade tiles
 uniform sampler2D wall_c : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // brick
-uniform float lit_ratio = 0.2;
+uniform float lit_ratio = 0.36;
 varying vec3 wp;
 varying vec3 wn;
 varying float base_y;
@@ -28,6 +28,11 @@ void fragment() {
 	vec2 wuv = vec2(along, wp.y) * 0.22;
 	vec3 wall = style < 0.3 ? texture(wall_a, wuv).rgb : (style < 0.55 ? texture(wall_b, wuv).rgb : texture(wall_c, wuv * 1.3).rgb);
 	wall *= 0.7 + 0.5 * COLOR.b;
+	// Weathering: rain streaks running down from the parapet, soot near the pavement, so a wall is
+	// not one evenly lit sheet of texture.
+	float streak = hash(vec2(floor(along * 2.3), COLOR.b * 17.0));
+	wall *= 1.0 - 0.22 * streak * smoothstep(0.0, 14.0, hy) * step(0.55, streak);
+	wall *= mix(0.62, 1.0, smoothstep(0.0, 3.2, hy));
 	wall = mix(wall, vec3(0.045, 0.05, 0.058), glass_tower);          // mullions / spandrels on towers
 	// street level
 	float ground_h = 4.4;
@@ -79,6 +84,7 @@ void fragment() {
 	vec3 alb = wall;
 	alb = mix(alb, wall * 0.55, clamp(frame, 0.0, 1.0));
 	alb = mix(alb, wall * 0.7, sill);
+	alb *= 1.0 - 0.25 * (1.0 - street) * (1.0 - glass_tower) * smoothstep(0.16, 0.0, f.y - 0.045) * step(0.045, f.y);   // shadow under each sill line
 	alb = mix(alb, wall * 0.8, street * (1.0 - pane));
 	alb = mix(alb, vec3(0.04, 0.055, 0.075), glass);
 	alb = mix(alb, vec3(0.06, 0.06, 0.065), max(door_frame, mullion));
@@ -94,7 +100,9 @@ void fragment() {
 	vec3 warm = mix(vec3(1.0, 0.78, 0.46), vec3(0.72, 0.86, 1.0), step(0.82, fract(h * 7.3)));
 	// interiors: brighter near the ceiling, a darker "furniture" band low down, so lit rooms are not flat cards
 	float room = mix(0.45, 1.0, smoothstep(lo.y, hi.y, f.y)) * (0.75 + 0.25 * step(0.5, fract(h * 13.0 + f.x)));
-	vec3 em = win * lit * warm * room * (0.22 + 0.4 * fract(h * 3.1));
+	vec3 em = win * lit * warm * room * (0.4 + 0.75 * fract(h * 3.1));
+	// blinds / curtains drawn part of the way down in some lit rooms
+	em *= 1.0 - 0.7 * step(0.6, fract(h * 23.0)) * step(mix(lo.y, hi.y, 0.35 + 0.5 * fract(h * 41.0)), f.y);
 	// shop interior: ceiling light strip, shelf rows with stock, darker floor
 	float shelf = 0.62 + 0.38 * step(0.35, fract(sf.y * 7.0));
 	float stock = 0.8 + 0.2 * hash(floor(vec2(sf.x * 14.0, sf.y * 7.0)) + sh * 11.0);
