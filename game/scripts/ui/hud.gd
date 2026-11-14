@@ -48,6 +48,7 @@ var ghost_visible: bool = false
 var ghost_world: Vector3 = Vector3.ZERO
 var versus: bool = false          ## the "ghost" read-outs describe a live rival car instead
 var rival_done: bool = false      ## the rival has taken the flag
+var chase_lead: bool = false      ## lead battle: the player is the one being hunted
 var chase_gap_m: float = NAN      ## chase battle: metres to the rival (+ = it is in front); NAN otherwise
 
 var _font: Font
@@ -238,7 +239,11 @@ func _draw() -> void:
 				gtext = Loc.t("LEADING  %.1f s" if ahead else "BEHIND  %.1f s") % absf(ghost_gap_s)
 				if not is_nan(chase_gap_m):
 					gtext = Loc.t("LEADING  %d m" if ahead else "GAP  %d m") % int(absf(chase_gap_m))
-					if Chase.danger(chase_gap_m) > 0.0:
+					if chase_lead and ahead and absf(chase_gap_m) <= Chase.TAIL_M:
+						gtext = Loc.t("ON YOUR TAIL!  %d m") % int(absf(chase_gap_m))
+					elif chase_lead and not ahead:
+						gtext = Loc.t("OVERTAKEN!  %d m") % int(absf(chase_gap_m))
+					elif not chase_lead and Chase.danger(chase_gap_m) > 0.0:
 						gtext = Loc.t("LOSING THEM!  %d m") % int(chase_gap_m)
 				if rival_done:
 					gtext = Loc.t("RIVAL FINISHED")
@@ -379,7 +384,7 @@ func _draw_results(vp: Vector2) -> void:
 		if vs.get("escaped", false):
 			vtxt = Loc.t("%s got away") % String(vs["rival"])
 		if vs.get("chase", false):
-			vtxt += "     " + Loc.t("on its tail %.1f s") % float(vs.get("tail_s", 0.0))
+			vtxt += "     " + Loc.t("under pressure %.1f s" if vs.get("lead", false) else "on its tail %.1f s") % float(vs.get("tail_s", 0.0))
 		_centred(vtxt, Vector2(c.x, card.position.y + 290), 20, Color(0.4, 1.0, 0.5) if vs["win"] else Color(1.0, 0.6, 0.5))
 	if pace > 0 and results.get("valid", true):
 		var medal: int = results.get("medal", 0)

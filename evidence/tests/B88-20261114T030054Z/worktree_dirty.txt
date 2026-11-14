@@ -1,0 +1,14 @@
+ M docs/STATUS.md
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/ai/chase.gd
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_chase.gd
+ M tests/unit/test_traffic.gd
+ M tools/test.sh
+?? evidence/tests/B88-20261114T030054Z/
+?? tests/integration/run_lead.gd
+?? tests/integration/run_lead.gd.uid
