@@ -18,6 +18,7 @@ const MODES: Array = [
 	["CHASE BATTLE (CHASER)", "Rival starts ahead: catch it"],
 	["CHASE BATTLE (LEADER)", "Rival hunts you: stay in front"],
 	["ENDLESS RALLY", "Random road, no finish: go as far as you can"],
+	["DRIFT ATTACK", "Score by sliding: reach the medal points before time runs out"],
 ]
 const PAGE_TITLES: Array = ["", "MAIN MENU", "SELECT MODE", "SELECT CAR", "SELECT COURSE", "SETTINGS"]
 
@@ -62,7 +63,7 @@ func _ready() -> void:
 		return
 	if not GameConfig.versus_restored:
 		GameConfig.versus_restored = true
-		GameConfig.set_mode_index(clampi(SaveService.number("versus", 0), 0, Rival.LEVELS.size() + 4))
+		GameConfig.set_mode_index(clampi(SaveService.number("versus", 0), 0, Rival.LEVELS.size() + 5))
 	for i in _tracks.size():
 		if _tracks[i]["id"] == GameConfig.track_id:
 			_track_i = i
@@ -423,7 +424,7 @@ func _layout() -> void:
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
 	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(2, 104.0, 22.0), 22.0)
-	_grid(_mode_buttons, 2, Vector2(410.0, 96.0), _grid_top(4, 96.0))
+	_grid(_mode_buttons, 2, Vector2(410.0, 96.0), _grid_top(5, 96.0))
 	_grid(_set_buttons, 2, Vector2(410.0, 70.0), _grid_top(5, 70.0))
 	for i in _mode_buttons.size():
 		for sn: String in ["normal", "hover"]:           # the current mode is lit; the description sits under the name
@@ -575,6 +576,8 @@ func _select_car(i: int) -> void:
 
 
 static func mode_label(versus: int, traffic: bool = false, chase: bool = false, lead: bool = false) -> String:
+	if GameConfig.drift and versus == 0 and not traffic and not chase:
+		return Loc.t("MODE:  DRIFT")
 	if GameConfig.rally and versus == 0 and not traffic and not chase:
 		return Loc.t("MODE:  RALLY")
 	if chase:

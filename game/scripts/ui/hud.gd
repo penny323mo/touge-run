@@ -50,6 +50,8 @@ var versus: bool = false          ## the "ghost" read-outs describe a live rival
 var rival_done: bool = false      ## the rival has taken the flag
 var rally_left_s: float = NAN     ## endless rally: seconds on the clock; NAN in every other mode
 var rally_km: float = 0.0
+var drift_left_s: float = NAN     ## drift attack: seconds left; NAN in every other mode
+var drift_goal: int = 0           ## drift attack: points for the next medal
 var _route_pts: PackedVector2Array = PackedVector2Array()   ## rally minimap: the road around the car, heading up
 var chase_lead: bool = false      ## lead battle: the player is the one being hunted
 var chase_gap_m: float = NAN      ## chase battle: metres to the rival (+ = it is in front); NAN otherwise
@@ -249,9 +251,12 @@ func _draw() -> void:
 		_draw_tacho(Vector2(vp.x - 178, vp.y - 176), 138.0)
 	if results.is_empty():
 		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 98.0 + _top_row_drop(vp)))
-		if not is_nan(rally_left_s) and countdown == 0:
+		if (not is_nan(rally_left_s) or not is_nan(drift_left_s)) and countdown == 0:
 			var low := rally_left_s < RallyRules.LOW_S
 			var rtxt := Loc.t("TIME  %.1f     %.2f km") % [rally_left_s, rally_km]
+			if is_nan(rally_left_s):
+				low = drift_left_s < DriftRules.LOW_S
+				rtxt = Loc.t("%d / %d     TIME  %.1f") % [(drift.total + int(drift.chain)) if drift != null else 0, drift_goal, drift_left_s]
 			var rfs := (34 if low else 28) if not touch_layout else (26 if low else 22)
 			# On a narrow canvas the centred line would run into the timer plate: keep it to the plate's right.
 			var plate_right := (safe_left + 22.0 + 240.0) if touch_layout else 326.0
@@ -376,6 +381,23 @@ func _draw_results(vp: Vector2) -> void:
 	var card := Rect2(c + Vector2(-340, -250), Vector2(680, 480))
 	draw_rect(card, Color(0.04, 0.045, 0.055, 0.94))
 	draw_rect(Rect2(card.position, Vector2(card.size.x, 6)), Color(0.86, 0.12, 0.1))
+	if results.has("drift_run"):
+		var dr: Dictionary = results["drift_run"]
+		var medal := int(dr["medal"])
+		var dpace: int = results.get("pace_ms", 0)
+		_centred(Loc.t("TIME UP" if dr["timed_out"] else "FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
+		_centred(title_text, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
+		_centred(Loc.t("%d pts") % int(dr["points"]), Vector2(c.x, card.position.y + 200), 74, Color(1.0, 0.92, 0.3))
+		var mtxt := Loc.t(Medals.NAMES[medal]) if medal > 0 else ""
+		if medal < Medals.Rank.GOLD and dpace > 0:
+			mtxt += ("     " if mtxt != "" else "") + Loc.t("%s target  %s") % [Loc.t(Medals.NAMES[medal + 1]), Loc.t("%d pts") % DriftRules.target(medal + 1, dpace)]
+		_centred(mtxt, Vector2(c.x, card.position.y + 246), 26, Medals.COLORS[medal] if medal > 0 else Color(1, 1, 1, 0.8))
+		if dr["new_best"]:
+			_centred(Loc.t("NEW BEST SCORE"), Vector2(c.x, card.position.y + 290), 24, Color(0.4, 1.0, 0.5))
+		else:
+			_centred(Loc.t("BEST  %d pts") % int(dr["best"]), Vector2(c.x, card.position.y + 290), 22, Color(1, 1, 1, 0.9))
+		_centred(Loc.t("best chain %d") % int(dr["best_chain"]) + "     " + SaveService.format_ms(int(results.get("time_ms", 0))), Vector2(c.x, card.position.y + 322), 18, Color(1, 1, 1, 0.6))
+		return
 	if results.has("rally"):
 		var ry: Dictionary = results["rally"]
 		_centred(Loc.t("TIME UP"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)

@@ -379,6 +379,13 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：T1 116/116；T2-rally 加咗三種新景各 100 秒自動駕駛（雪地 2.44 km、夜晚 2.65 km、黃昏 2.65 km，時鐘最低 22.7 秒，撞欄 0）。證據 `evidence/tests/B93-20261114T114043Z`、`evidence/web/LOCAL93-*.png`。
 - 未驗證：真 iPhone／iPhone Duo；雪地賽段實際手感係咪太滑要人試。
 
+**B94（2026-11-14）新模式：甩尾挑戰（DRIFT ATTACK）**
+- 模式頁第 9 個（index 8，`GameConfig.drift`，網址 `?drift=1`）：一個人跑揀好嘅賽道，成績係甩尾分（沿用 `DriftScore`），唔計圈速、冇影子車。
+- `DriftRules`：時限 = pace 圈 × 1.6（時間到就結束，已入袋嘅分照計）；獎牌分數 = pace 圈秒數 × 12 / 24 / 40（銅／銀／金，取整到 50）。TRK-01：1000 / 2000 / 3300 分，時限 132 秒。
+- HUD 頂部顯示「而家分數 / 下一個獎牌分數 剩餘秒數」；結果卡顯示分數、獎牌或下個目標、最佳分、最長連段。最佳分存喺自己嘅 key（`<賽道>-DRF`），唔會同計時賽嘅甩尾分混埋；dev 起步（`?s=`）唔入紀錄。
+- 測試：T1 120/120（新增 `test_drift_rules.gd` 4 個）；新 T2 `run_drift.gd`（守規矩跑一圈 83.9 秒到終點、唔留圈速；停車到時限結束、已有分數照攞金牌同存檔）。四個尺寸截圖 `evidence/web/LOCAL94-*.png`。證據 `evidence/tests/B94b-20261114T120451Z`。
+- 未驗證：獎牌分數係按公式估，未有真人甩尾數據校準（自動駕駛唔識甩尾，一圈得 100 分左右）；真 iPhone／iPhone Duo。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

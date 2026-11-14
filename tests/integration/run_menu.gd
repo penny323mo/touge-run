@@ -59,7 +59,7 @@ func _run() -> void:
 	_check(int(menu.get("page")) == P.MAIN, "BACK from settings -> main menu")
 	# mode
 	(mains[0] as Button).pressed.emit()
-	_check(int(menu.get("page")) == P.MODE and _vis(modes) == 8 and modes.size() == MenuScript.MODES.size(), "mode page lists all 8 modes")
+	_check(int(menu.get("page")) == P.MODE and _vis(modes) == 9 and modes.size() == MenuScript.MODES.size(), "mode page lists all 9 modes")
 	for i in modes.size():
 		var b := modes[i] as Button
 		_check(b.position.x >= 0.0 and b.position.x + b.size.x <= menu.size.x + 0.5 and b.position.y + b.size.y <= menu.size.y + 0.5, "mode %d is on screen" % i)

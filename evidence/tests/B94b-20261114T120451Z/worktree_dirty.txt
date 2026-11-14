@@ -1,0 +1,30 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_menu.gd
+ M tests/unit/test_rally.gd
+ M tests/unit/test_traffic.gd
+ M tools/test.sh
+?? evidence/tests/B94-20261114T115453Z/
+?? evidence/tests/B94b-20261114T120451Z/
+?? evidence/web/LOCAL94-hud-1280x590.png
+?? evidence/web/LOCAL94-hud-668x902.png
+?? evidence/web/LOCAL94-hud-844x390.png
+?? evidence/web/LOCAL94-hud-951x640.png
+?? evidence/web/LOCAL94-mode-1280x590.png
+?? evidence/web/LOCAL94-mode-668x902.png
+?? evidence/web/LOCAL94-mode-844x390.png
+?? evidence/web/LOCAL94-mode-951x640.png
+?? evidence/web/LOCAL94-result-1280x590.png
+?? evidence/web/LOCAL94-result-668x902.png
+?? evidence/web/LOCAL94-result-844x390.png
+?? evidence/web/LOCAL94-result-951x640.png
+?? game/scripts/race/drift_rules.gd
+?? game/scripts/race/drift_rules.gd.uid
+?? tests/integration/run_drift.gd
+?? tests/integration/run_drift.gd.uid
+?? tests/unit/test_drift_rules.gd
+?? tests/unit/test_drift_rules.gd.uid

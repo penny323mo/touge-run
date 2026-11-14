@@ -35,10 +35,10 @@ func test_mode_button_cycle_and_record_key() -> void:
 	GameConfig.set_mode_index(0)
 	check(GameConfig.versus == 0 and not GameConfig.traffic and GameConfig.mode_key("TRK-01") == "TRK-01", "0 = time attack")
 	var seen: Array = []
-	for i in 8:
+	for i in 9:
 		seen.append([GameConfig.versus, GameConfig.traffic])
 		GameConfig.set_mode_index(GameConfig.mode_index() + 1)
-	check(str(seen) == str([[0, false], [1, false], [2, false], [3, false], [0, true], [1, false], [2, false], [0, false]]), "cycle: time attack, three rivals, traffic, chase, lead, rally (%s)" % str(seen))
+	check(str(seen) == str([[0, false], [1, false], [2, false], [3, false], [0, true], [1, false], [2, false], [0, false], [0, false]]), "cycle: time attack, three rivals, traffic, chase, lead, rally, drift (%s)" % str(seen))
 	check(GameConfig.mode_index() == 0, "and back to time attack")
 	GameConfig.set_mode_index(5)
 	check(GameConfig.chase and GameConfig.versus == GameConfig.CHASE_LEVEL and not GameConfig.traffic and GameConfig.mode_index() == 5, "5 = chase battle against the EASY-pace rival")

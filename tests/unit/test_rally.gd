@@ -115,7 +115,7 @@ func test_rally_is_the_last_mode_and_named() -> void:
 	GameConfig.set_mode_index(7)
 	check(GameConfig.rally and GameConfig.versus == 0 and not GameConfig.traffic and not GameConfig.chase and GameConfig.mode_index() == 7, "7 = endless rally, nothing else on")
 	check(preload("res://game/scripts/ui/menu.gd").mode_label(0) == Loc.t("MODE:  RALLY"), "the mode button names it")
-	GameConfig.set_mode_index(8)
+	GameConfig.set_mode_index(9)
 	check(not GameConfig.rally and GameConfig.mode_index() == 0, "and round to time attack")
 	for k: String in ["MODE:  RALLY", "ENDLESS RALLY", "TIME  %.1f     %.2f km", "CHECKPOINT  +%.1f s", "TIME UP", "BEST  %.2f km", "NEW BEST DISTANCE", "checkpoints %d     stage %d", "%.2f km"]:
 		check(Loc.ZH.has(k), "missing translation: %s" % k)

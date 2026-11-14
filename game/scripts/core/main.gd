@@ -64,6 +64,9 @@ var rival_driver: PathDriver
 var rival_finish_s: float = -1.0              ## race time at which the rival took the flag; < 0 = still racing
 var stage: RallyStage                           ## endless rally: the road is laid as the player goes; null otherwise
 var rally: RallyRules
+var drift_run: bool = false                     ## drift attack: points against a time limit
+var _drift_timed_out: bool = false
+var _run_counts: bool = true                    ## false for dev starts (?s=): nothing is saved
 var _next_gate: int = 0
 var _route_timer: float = 0.0
 var chase: Chase                               ## chase battle rules; null in an ordinary versus race
@@ -107,6 +110,7 @@ func _ready() -> void:
 		GameConfig.versus = 0
 		GameConfig.traffic = false
 		GameConfig.chase = false
+		GameConfig.drift = false
 		if GameConfig.rally_seed == 0:
 			GameConfig.rally_seed = randi_range(1, 999999)
 		track_def = track_def.duplicate()
@@ -146,6 +150,13 @@ func _ready() -> void:
 			GameConfig.chase_lead = web.query_param("chase") == "2"
 			if GameConfig.chase:
 				GameConfig.versus = GameConfig.LEAD_LEVEL if GameConfig.chase_lead else GameConfig.CHASE_LEVEL
+		if _first_query and web.query_param("drift") != "":
+			GameConfig.drift = web.query_param("drift") == "1"
+		if GameConfig.drift:
+			GameConfig.versus = 0
+			GameConfig.traffic = false
+			GameConfig.chase = false
+		drift_run = GameConfig.drift
 		if GameConfig.versus > 0:
 			GameConfig.traffic = false
 		else:
@@ -285,6 +296,8 @@ func _ready() -> void:
 	hud.title_text = "%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
 	if rival != null:
 		hud.title_text += "  /  %s " % (Loc.t("LEAD" if chase.lead else "CHASE") if chase != null else "VS") + String(rival_def["name"])
+	if drift_run:
+		hud.title_text += "  /  " + Loc.t("DRIFT ATTACK")
 	if GameConfig.traffic and track_path != null and not versus:
 		traffic = Traffic.new()
 		traffic.name = "Traffic"
@@ -317,7 +330,7 @@ func _ready() -> void:
 		car.wall_hit.connect(func(_impact: float) -> void: _wall_hit_pending = true)
 		best_drift = SaveService.best_drift(_key(), car_def["id"])
 		_record_splits = SaveService.best_splits(_key(), car_def["id"])
-		if web.query_param("ghost") != "0" and not versus and traffic == null and stage == null:      # versus: the rival is the car to beat
+		if web.query_param("ghost") != "0" and not versus and traffic == null and stage == null and not drift_run:      # versus: the rival is the car to beat
 			ghost_play = GhostRun.load_run(_key(), car_def["id"])
 			if ghost_play == null:
 				# No record yet: race the baked pace run (a tidy, unhurried lap) instead.
@@ -329,7 +342,8 @@ func _ready() -> void:
 		_build_ghost()
 		# Dev starts (?s=) skip the countdown and never count for records.
 		var s0 := track_path.distance_at(_progress_index)
-		director.start(track_path.length, s0, s0 < 60.0)
+		_run_counts = s0 < 60.0
+		director.start(track_path.length, s0, _run_counts)
 		_rally_open_road()
 	_on_layout_changed()
 
@@ -793,9 +807,11 @@ func restart_run() -> void:
 	hud.results = {}
 	_split_text = ""
 	drift_score.reset()
+	_drift_timed_out = false
 	ghost_rec.clear()
 	_ghost_index = -1
 	_wall_hit_pending = false
+	_run_counts = true
 	director.start(track_path.length, track_path.distance_at(_progress_index), true)
 	_rally_open_road()
 
@@ -816,7 +832,7 @@ func _on_checkpoint(index: int, time_ms: int) -> void:
 
 ## Records key of this run (traffic runs keep their own times).
 func _key() -> String:
-	return GameConfig.mode_key(TrackCatalog.run_key(track_def, reverse)) if traffic != null else TrackCatalog.run_key(track_def, reverse)
+	return GameConfig.mode_key(TrackCatalog.run_key(track_def, reverse)) if traffic != null or drift_run else TrackCatalog.run_key(track_def, reverse)
 
 
 ## Medal reference lap: the pace car's, with an allowance for getting through traffic.
@@ -833,7 +849,11 @@ func _on_finished(final_ms: int) -> void:
 	var prev := SaveService.best_ms(key, car_def["id"])
 	drift_score.bank()
 	var drift_record := false
-	if director.valid:
+	if drift_run:                             # points are the result: no lap record, no ghost; a run that timed out still counts
+		if _run_counts:
+			drift_record = SaveService.submit_drift(key, car_def["id"], drift_score.total)
+			best_drift = SaveService.best_drift(key, car_def["id"])
+	elif director.valid:
 		new_record = SaveService.submit(key, car_def["id"], final_ms)
 		best_ms = SaveService.best_ms(key, car_def["id"])
 		drift_record = SaveService.submit_drift(key, car_def["id"], drift_score.total)
@@ -851,6 +871,9 @@ func _on_finished(final_ms: int) -> void:
 		"splits": Array(director.splits_ms), "drift": drift_score.total, "drift_best_chain": drift_score.best_chain,
 		"drift_best": best_drift, "drift_record": drift_record,
 		"pace_ms": _pace_ms(), "medal": Medals.rank_for(final_ms if director.valid else 0, _pace_ms())}
+	if drift_run:
+		hud.results["drift_run"] = {"points": drift_score.total, "best": best_drift, "new_best": drift_record, "timed_out": _drift_timed_out,
+			"medal": DriftRules.rank_for(drift_score.total, _pace_ms()), "best_chain": drift_score.best_chain}
 	if stage != null:
 		var best_m := SaveService.number("rally_best_m", 0)
 		var dist := int(rally.distance_m)
@@ -927,6 +950,7 @@ func _process(delta: float) -> void:
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
 			"controls": {"tilt": ControlPrefs.tilt, "tilt_state": _tilt_state, "tilt_level": ControlPrefs.tilt_level, "tilt_steer": snappedf(input_adapter.tilt_steer, 0.001),
 				"auto_gas": ControlPrefs.auto_gas, "auto_brake": ControlPrefs.auto_brake, "steer_assist": ControlPrefs.steer_assist, "panel": hud.controls_panel.visible},
+			"drift_run": {"on": drift_run, "left_s": snappedf(hud.drift_left_s, 0.01) if drift_run and not is_nan(hud.drift_left_s) else 0.0, "goal": hud.drift_goal, "result": hud.results.get("drift_run", {})},
 			"rally": {"on": stage != null, "look": String(track_def["theme"]) if stage != null else "", "seed": stage.stage_seed if stage != null else 0, "time_left": snappedf(rally.time_left, 0.01) if rally != null else 0.0, "distance_m": snappedf(rally.distance_m, 0.1) if rally != null else 0.0,
 				"gates": rally.gates if rally != null else 0, "over": rally != null and rally.over, "chunks_live": stage.chunks.size() if stage != null else 0, "chunks_built": stage.chunks_built if stage != null else 0,
 				"path_m": snappedf(track_path.length, 0.1) if stage != null else 0.0, "result": hud.results.get("rally", {})},
@@ -958,6 +982,13 @@ func _update_run(delta: float) -> void:
 		var lat := absf((car.global_position - track_path.positions[_progress_index]).dot(track_path.right(_progress_index)))
 		drift_score.update(delta, t.drift_state == "DRIFTING", t.slip_angle_deg, t.speed_kmh, _wall_hit_pending,
 			TrackBuilder.RAIL_OFFSET - lat - car.spec.width * 0.5)
+		if drift_run:
+			var left := DriftRules.limit_s(_pace_ms()) - director.elapsed
+			hud.drift_left_s = maxf(left, 0.0)
+			hud.drift_goal = DriftRules.goal(drift_score.total + int(drift_score.chain), _pace_ms())
+			if left <= 0.0:
+				_drift_timed_out = true
+				director.abort()
 	_wall_hit_pending = false
 	_update_ghost(running)
 

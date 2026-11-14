@@ -1,0 +1,17 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_menu.gd
+ M tests/unit/test_rally.gd
+ M tests/unit/test_traffic.gd
+ M tools/test.sh
+?? evidence/tests/B94-20261114T115453Z/
+?? game/scripts/race/drift_rules.gd
+?? game/scripts/race/drift_rules.gd.uid
+?? tests/integration/run_drift.gd
+?? tests/integration/run_drift.gd.uid
+?? tests/unit/test_drift_rules.gd
+?? tests/unit/test_drift_rules.gd.uid

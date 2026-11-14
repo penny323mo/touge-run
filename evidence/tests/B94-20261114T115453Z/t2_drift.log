@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+d37f075b","built_utc":"2026-11-14T11:45:46Z","commit":"d37f075b8bdfcbd6ad9f2017b62a2373176b2a8b","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  drift_attack
+      · tidy autopilot lap: 83.9 s of 132 s limit, 4 pts (targets 1000 / 2000 / 3300)
+
+T2-DRIFT SUMMARY: 1 PASS / 1 RUN / 0 FAIL
