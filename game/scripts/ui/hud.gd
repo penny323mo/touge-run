@@ -530,7 +530,7 @@ func _build_controls_panel() -> void:
 		grid[i].clip_text = true
 		controls_panel.add_child(grid[i])
 		# rows: auto gas | auto brake, steering assist (full width), steering | tilt sensitivity
-		var cell := i if i < 2 else i + 1
+		var cell := i if i < 3 else i + 1
 		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (cell % 2) * 340, -136 + (cell / 2) * 78, 660 if i == 2 else 320, 68))
 	controls_status = Label.new()
 	controls_status.add_theme_font_size_override("font_size", 18)

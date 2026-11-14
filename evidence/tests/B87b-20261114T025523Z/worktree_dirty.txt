@@ -1,0 +1,9 @@
+ M game/scripts/ui/hud.gd
+ M tests/integration/run_scene_tests.gd
+?? evidence/builds/BUILD_MANIFEST-9ecdded5.json
+?? evidence/tests/B87b-20261114T025523Z/
+?? evidence/web/PROD-smoke-20261114-j.txt
+?? evidence/web/PROD64-controls-1280x590.png
+?? evidence/web/PROD64-controls-668x902.png
+?? evidence/web/PROD64-controls-844x390.png
+?? evidence/web/PROD64-controls-951x640.png

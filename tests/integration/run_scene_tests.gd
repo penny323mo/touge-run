@@ -221,6 +221,8 @@ func _t_controls(ctx: Dictionary) -> void:
 	main.call("set_paused", true)
 	hud.controls_button.pressed.emit()
 	_check(ctx, hud.controls_panel.visible, "CONTROLS opens the panel from the pause menu")
+	for b: Button in [hud.auto_gas_button, hud.auto_brake_button, hud.steer_assist_button, hud.tilt_button, hud.tilt_level_button]:
+		_check(ctx, b.offset_left >= hud.easy_button.offset_left - 0.5 and b.offset_right <= hud.easy_button.offset_right + 0.5, "%s sits inside the panel's column" % b.text)
 	hud.auto_gas_button.pressed.emit()
 	_check(ctx, ControlPrefs.auto_gas and adapter.auto_gas, "auto gas reaches the input layer")
 	hud.tilt_button.pressed.emit()
