@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+74c102c3  files 12  failures 0  index cache-control: no-cache
+playwright 844x390 TRK-04 muscle: build 0.1.0-m0+74c102c3, keyboard drift weave, 120 fps desktop Chromium, console errors 0; screenshot PROD60-skidmarks-844x390.png
