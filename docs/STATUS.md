@@ -290,6 +290,14 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 本機瀏覽器（844×390，TRK-07 vs=3 auto）：對手頭燈照到路面、120 fps、console 0 錯誤；選單重開後顯示「模式：VS 電腦（中）」。截圖 `evidence/web/LOCAL80-*.png`。
 - 未驗證：引擎聲只有單元測試（音量／音調公式）同「冇報錯」，冇人實際聽過；多一盞燈喺真 iPhone 嘅幀率影響未測。
 
+**B81（2026-11-14）控制設定：傾側轉向、靈敏度、自動油門、左右手踏板**（用戶要求「加入手機陀螺儀控制開關等控制選項」）
+- 暫停選單第三行變四個掣（音樂／視角／畫質／**控制設定**），「控制設定」開一個全屏面板：轉向（搖桿 ↔ 傾側手機）、傾側靈敏度（低 38° / 中 27° / 高 18° 打盡軚，死區 1.5°）、自動油門（煞車先收油）、踏板位置（右手邊 ↔ 左手邊，搖桿對調；暫停／復位留右上）。四項全部存檔（`ControlPrefs`，`game/scripts/input/control_prefs.gd`）。
+- 傾側嘅做法：`web/touge_shell.js` 聽 `devicemotion` 嘅重力讀數，遊戲每幀讀一次，計「重力線」同螢幕垂直軸嘅夾角（`ControlPrefs.roll_deg`）。咁計唔使知手機邊一邊向上，亦唔受 iOS / Android 讀數正負號相反影響。iOS 要喺真正嘅 tap 入面叫 `DeviceMotionEvent.requestPermission()`，而 Godot 掣嘅回呼唔喺 DOM 事件入面，所以由殼喺下一次 touchend / click 代問；狀態（等 tap／運作中／被拒／冇感應器）顯示喺面板黃字。傾側同搖桿、鍵盤可以同時用（相加後封頂）。
+- 測試：`evidence/tests/B81-20261114T002213Z` — T1 93/93（新 `test_control_prefs.gd` 5 個）、T2 場景 9/9（新 `controls_panel_options`）、賽道 22/22、賽事 1/1、對戰 1/1、引擎錯誤 0。
+- 本機瀏覽器：四個尺寸暫停同控制面板截圖 `evidence/web/LOCAL81-*.png`；用合成 `devicemotion` 事件（20° 側傾）得到 steer 0.692，同公式一致。
+- **未驗證（要真機）**：iOS Safari 權限視窗實際彈唔彈、真感應器嘅左右方向同手感、雜訊下嘅平滑度；左手踏板排版只有幾何測試，冇觸控裝置截圖。清單見 `docs/IPHONE_TEST_CHECKLIST.md` D2 節。
+- 範圍：控制設定只喺暫停選單入到，主選單未有入口。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

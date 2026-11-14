@@ -1,0 +1,80 @@
+extends TestCase
+
+
+func test_roll_angle_from_gravity_in_any_orientation() -> void:
+	var g := 9.81
+	# Landscape, held level: gravity along the device's x axis, whichever side is up and whichever
+	# sign convention the browser uses.
+	check(absf(ControlPrefs.roll_deg(g, 0.0, true)) < 0.01 and absf(ControlPrefs.roll_deg(-g, 0.0, true)) < 0.01, "landscape level = 0 deg")
+	for d: float in [10.0, 25.0, -25.0, 60.0]:
+		var r := deg_to_rad(d)
+		# right edge of the device up; reading points up (Android) and its negation (iOS)
+		var a := ControlPrefs.roll_deg(g * cos(r), g * sin(r), true)
+		var b := ControlPrefs.roll_deg(-g * cos(r), -g * sin(r), true)
+		check(absf(a - d) < 0.01 and absf(b - d) < 0.01, "landscape roll %d deg read the same under both conventions (%.1f / %.1f)" % [int(d), a, b])
+		# upright (opened foldable): the y axis is the vertical one
+		var p := ControlPrefs.roll_deg(-g * sin(r), g * cos(r), false)
+		check(absf(p - d) < 0.01, "upright roll %d deg (%.1f)" % [int(d), p])
+	check(ControlPrefs.roll_deg(0.4, -0.3, true) == 0.0, "phone lying flat gives no steering")
+	check(ControlPrefs.roll_deg(NAN, 1.0, true) == 0.0, "bad reading gives no steering")
+
+
+func test_tilt_steering_curve_and_levels() -> void:
+	for lv in 3:
+		check(ControlPrefs.tilt_steer(1.0, lv) == 0.0, "level %d: dead zone around level" % lv)
+		check(ControlPrefs.tilt_steer(ControlPrefs.TILT_LOCK_DEG[lv], lv) == 1.0 and ControlPrefs.tilt_steer(-80.0, lv) == -1.0, "level %d: full lock at its angle and beyond" % lv)
+		check(ControlPrefs.tilt_steer(8.0, lv) < ControlPrefs.tilt_steer(14.0, lv), "level %d: monotonic" % lv)
+	check(ControlPrefs.tilt_steer(12.0, 0) < ControlPrefs.tilt_steer(12.0, 1) and ControlPrefs.tilt_steer(12.0, 1) < ControlPrefs.tilt_steer(12.0, 2), "higher sensitivity steers more for the same roll")
+	check(ControlPrefs.tilt_steer(12.0, 99) == ControlPrefs.tilt_steer(12.0, 2), "out-of-range level is clamped")
+
+
+func test_shell_report_is_parsed() -> void:
+	var r := ControlPrefs.parse_report("on,9.2,3.35,1")
+	check(r["state"] == "on" and absf(float(r["deg"]) - 20.0) < 0.2, "on + reading -> roll angle (%.1f)" % float(r["deg"]))
+	check(ControlPrefs.parse_report("needs_tap,0,0,1")["state"] == "needs_tap" and float(ControlPrefs.parse_report("needs_tap,0,0,1")["deg"]) == 0.0, "state passes through")
+	check(ControlPrefs.parse_report("")["state"] == "unsupported", "no browser shell = unsupported")
+
+
+func test_options_persist_and_status_text() -> void:
+	SaveService.wipe()
+	ControlPrefs.load_saved(true)
+	check(not ControlPrefs.tilt and ControlPrefs.tilt_level == 1 and not ControlPrefs.auto_gas and not ControlPrefs.mirrored, "defaults: stick, mid, manual gas, pedals right")
+	check(ControlPrefs.status_text("needs_tap") == "", "no status line while tilt is off")
+	ControlPrefs.tilt = true
+	ControlPrefs.tilt_level = 2
+	ControlPrefs.auto_gas = true
+	ControlPrefs.mirrored = true
+	ControlPrefs.save()
+	ControlPrefs.tilt = false
+	SaveService._loaded = false
+	SaveService._data = {}
+	ControlPrefs.load_saved(true)
+	check(ControlPrefs.tilt and ControlPrefs.tilt_level == 2 and ControlPrefs.auto_gas and ControlPrefs.mirrored, "all four survive a reload")
+	for st: String in ["on", "needs_tap", "denied", "waiting", "nosensor", "unsupported"]:
+		var key := ControlPrefs.status_text(st)
+		check(key != "" and Loc.ZH.has(key), "status '%s' has a translated line" % st)
+	SaveService.wipe()
+	ControlPrefs.load_saved(true)
+
+
+func test_adapter_adds_tilt_and_auto_gas() -> void:
+	InputAdapter.register_actions()
+	var a := InputAdapter.new()
+	a.tilt_steer = 0.4
+	check(is_equal_approx(a.sample().steer, 0.4), "tilt steers on its own")
+	a.touch.touch_down(1, TouchState.Ctl.LEFT)
+	check(a.sample().steer < 0.0, "the on-screen control still works with tilt on")
+	a.touch.clear_all()
+	a.tilt_steer = 3.0
+	check(a.sample().steer == 1.0, "combined steering is clamped")
+	a.tilt_steer = 0.0
+	check(a.sample().throttle == 0.0, "manual gas by default")
+	a.auto_gas = true
+	check(a.sample().throttle == 1.0 and a.sample().brake == 0.0, "auto gas holds the accelerator")
+	a.touch.touch_down(0, TouchState.Ctl.BRAKE)
+	var f := a.sample()
+	check(f.throttle == 0.0 and f.brake == 1.0, "BRAKE lifts the automatic accelerator")
+	a.tilt_steer = 0.5
+	a.release_all()
+	check(a.tilt_steer == 0.0, "release_all centres tilt steering")
+	a.free()

@@ -66,3 +66,16 @@ func query_param(key: String) -> String:
 		return ""
 	var v: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get(%s) || ''" % JSON.stringify(key), true)
 	return str(v)
+
+
+## Tilt steering (web/touge_shell.js): start / stop listening to the motion sensor.
+func tilt_enable(on: bool) -> void:
+	if enabled:
+		JavaScriptBridge.eval("window.__tougeTilt && window.__tougeTilt.%s();" % ("enable" if on else "disable"), true)
+
+
+## "state,ax,ay,landscape" from the shell; "" where there is no browser.
+func tilt_report() -> String:
+	if not enabled:
+		return ""
+	return str(JavaScriptBridge.eval("window.__tougeTilt ? window.__tougeTilt.packed() : ''", true))

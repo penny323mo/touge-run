@@ -30,6 +30,7 @@ func _run() -> void:
 	await _case("drift_in_engine_physics", _t_drift)
 	await _case("wheels_are_straight_and_do_not_wobble", _t_wheels)
 	await _case("pause_and_interrupt_release_input", _t_pause)
+	await _case("controls_panel_options", _t_controls)
 
 	print("\nT2 SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
 	var out := OS.get_environment("TOUGE_TEST_JSON")
@@ -208,6 +209,37 @@ func _t_pause(ctx: Dictionary) -> void:
 	main.call("set_paused", false)
 	_check(ctx, not paused, "resume")
 	_check(ctx, adapter.sample().throttle == 0.0, "no stuck throttle after resume")
+
+
+func _t_controls(ctx: Dictionary) -> void:
+	var hud: Hud = main.get("hud")
+	var tc: TouchControls = main.get("touch_controls")
+	var adapter: InputAdapter = main.get("input_adapter")
+	var vp := tc.get_viewport_rect().size
+	var gas0: Vector2 = tc._btn[TouchState.Ctl.GAS]["c"]
+	_check(ctx, gas0.x > vp.x * 0.5 and tc.hit_test(Vector2(vp.x * 0.2, vp.y * 0.7)) == TouchState.Ctl.STICK, "default layout: pedals right, stick left")
+	main.call("set_paused", true)
+	hud.controls_button.pressed.emit()
+	_check(ctx, hud.controls_panel.visible, "CONTROLS opens the panel from the pause menu")
+	hud.layout_button.pressed.emit()
+	var gas1: Vector2 = tc._btn[TouchState.Ctl.GAS]["c"]
+	_check(ctx, ControlPrefs.mirrored and absf(gas1.x - (vp.x - gas0.x)) < 0.5 and is_equal_approx(gas1.y, gas0.y), "pedals move to the left")
+	_check(ctx, tc.hit_test(Vector2(vp.x * 0.8, vp.y * 0.7)) == TouchState.Ctl.STICK and tc.hit_test(gas1) == TouchState.Ctl.GAS, "stick zone moves to the right, pedal still pressable")
+	_check(ctx, tc.hit_test(tc._btn[TouchState.Ctl.PAUSE]["c"]) == TouchState.Ctl.PAUSE and (tc._btn[TouchState.Ctl.PAUSE]["c"] as Vector2).x > vp.x * 0.5, "pause / reset stay top right")
+	hud.auto_gas_button.pressed.emit()
+	_check(ctx, ControlPrefs.auto_gas and adapter.auto_gas, "auto gas reaches the input layer")
+	hud.tilt_button.pressed.emit()
+	_check(ctx, ControlPrefs.tilt and not hud.tilt_level_button.disabled and hud.controls_status.text != "", "tilt on: sensitivity unlocked, status line shown (%s)" % hud.controls_status.text)
+	var lv := ControlPrefs.tilt_level
+	hud.tilt_level_button.pressed.emit()
+	_check(ctx, ControlPrefs.tilt_level == (lv + 1) % 3, "sensitivity cycles")
+	_check(ctx, SaveService.option("tilt", false) and SaveService.option("mirrored", false) and SaveService.option("auto_gas", false), "choices are saved")
+	hud.tilt_button.pressed.emit()
+	hud.auto_gas_button.pressed.emit()
+	hud.layout_button.pressed.emit()
+	_check(ctx, not ControlPrefs.tilt and not adapter.auto_gas and not tc.mirrored and adapter.tilt_steer == 0.0, "everything switches back off")
+	main.call("set_paused", false)
+	_check(ctx, not hud.controls_panel.visible, "resuming closes the panel")
 
 
 ## Regression for the "crooked / deforming wheels" device reports: the licensed model ships with its

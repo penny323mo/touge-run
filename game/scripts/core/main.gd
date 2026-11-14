@@ -52,6 +52,7 @@ var _wall_hit_pending: bool = false
 var best_drift: int = 0
 var _ghost_index: int = -1
 var ghost_is_pace: bool = false
+var _tilt_state: String = "off"               ## motion-sensor state reported by the web shell
 var versus: bool = false                      ## racing a computer-driven car (Rival)
 var rival: ArcadeCar
 var rival_def: Dictionary = {}
@@ -196,6 +197,23 @@ func _ready() -> void:
 	hud.music_button.pressed.connect(_toggle_music)
 	hud.view_button.pressed.connect(toggle_view)
 	hud.quality_button.pressed.connect(_toggle_quality)
+	ControlPrefs.load_saved()
+	hud.controls_button.pressed.connect(func() -> void:
+		hud.refresh_controls(_tilt_state)
+		hud.controls_panel.visible = true)
+	hud.tilt_button.pressed.connect(func() -> void:
+		ControlPrefs.tilt = not ControlPrefs.tilt
+		_apply_controls(true))
+	hud.tilt_level_button.pressed.connect(func() -> void:
+		ControlPrefs.tilt_level = (ControlPrefs.tilt_level + 1) % ControlPrefs.TILT_LOCK_DEG.size()
+		_apply_controls(true))
+	hud.auto_gas_button.pressed.connect(func() -> void:
+		ControlPrefs.auto_gas = not ControlPrefs.auto_gas
+		_apply_controls(true))
+	hud.layout_button.pressed.connect(func() -> void:
+		ControlPrefs.mirrored = not ControlPrefs.mirrored
+		_apply_controls(true))
+	_apply_controls(false)
 	hud.set_quality_label(quality_low)
 	hud.show_help = not SaveService.option("help_done", false)
 	hud.set_view_label(camera.hood)
@@ -597,6 +615,31 @@ func _on_frame(frame: VehicleInputFrame) -> void:
 		car.set_input(frame)
 
 
+## Push ControlPrefs into the input layer, the touch layout and the browser's motion sensor.
+func _apply_controls(save: bool) -> void:
+	if save:
+		ControlPrefs.save()
+	input_adapter.auto_gas = ControlPrefs.auto_gas
+	touch_controls.mirrored = ControlPrefs.mirrored
+	web.tilt_enable(ControlPrefs.tilt)
+	if not ControlPrefs.tilt:
+		_tilt_state = "off"
+		input_adapter.tilt_steer = 0.0
+	hud.refresh_controls(_tilt_state)
+
+
+## Each frame: the phone's roll angle becomes steering (lightly smoothed; the sensor is noisy).
+func _update_tilt(delta: float) -> void:
+	if not ControlPrefs.tilt:
+		return
+	var rep := ControlPrefs.parse_report(web.tilt_report())
+	if rep["state"] != _tilt_state:
+		_tilt_state = rep["state"]
+		hud.refresh_controls(_tilt_state)
+	var want := ControlPrefs.tilt_steer(float(rep["deg"]), ControlPrefs.tilt_level) if _tilt_state == "on" and not get_tree().paused else 0.0
+	input_adapter.tilt_steer = lerpf(input_adapter.tilt_steer, want, 1.0 - exp(-22.0 * delta))
+
+
 ## Put the car back on the centreline where it is, stopped, pointing down the road (+ time penalty).
 func recover_car() -> void:
 	if track_path == null or director == null:
@@ -683,6 +726,7 @@ func _on_finished(final_ms: int) -> void:
 
 func _process(delta: float) -> void:
 	touch_controls.suppressed = get_tree().paused or hud.results_panel.visible or hud.rotate_panel.visible
+	_update_tilt(delta)
 	var stats := perf.stats()
 	_update_run(delta)
 	_auto_quality(stats)
@@ -727,6 +771,8 @@ func _process(delta: float) -> void:
 			"run": {"time_s": snappedf((director.final_ms() / 1000.0) if director != null else 0.0, 0.001), "finished": finished, "progress": snappedf(_progress, 0.0001)},
 			"race": race,
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
+			"controls": {"tilt": ControlPrefs.tilt, "tilt_state": _tilt_state, "tilt_level": ControlPrefs.tilt_level, "tilt_steer": snappedf(input_adapter.tilt_steer, 0.001),
+				"auto_gas": ControlPrefs.auto_gas, "mirrored": ControlPrefs.mirrored, "panel": hud.controls_panel.visible},
 			"versus": {"on": rival != null, "level": GameConfig.versus, "rival": rival_def.get("id", ""), "gap_m": snappedf(rival_gap_m(), 0.1) if rival != null else 0.0,
 				"rival_kmh": snappedf(rival.state.speed() * 3.6, 0.1) if rival != null else 0.0, "rival_finish_s": rival_finish_s,
 				"rival_wall_hits": rival.telemetry.wall_hits if rival != null else 0, "rival_resets": rival.telemetry.resets if rival != null else 0,
@@ -835,6 +881,8 @@ func set_paused(p: bool) -> void:
 	car.set_input(input_adapter.current)
 	get_tree().paused = p
 	hud.pause_panel.visible = p
+	if not p:
+		hud.controls_panel.visible = false
 	touch_controls.queue_redraw()
 
 

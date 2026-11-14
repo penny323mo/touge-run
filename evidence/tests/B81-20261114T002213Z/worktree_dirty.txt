@@ -1,0 +1,22 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/core/web_bridge.gd
+ M game/scripts/input/input_adapter.gd
+ M game/scripts/input/touch_controls.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M tests/integration/run_scene_tests.gd
+ M web/touge_shell.js
+?? evidence/tests/B81-20261114T002213Z/
+?? evidence/web/LOCAL81-controls-1280x590.png
+?? evidence/web/LOCAL81-controls-668x902.png
+?? evidence/web/LOCAL81-controls-844x390.png
+?? evidence/web/LOCAL81-controls-951x640.png
+?? evidence/web/LOCAL81-pause-1280x590.png
+?? evidence/web/LOCAL81-pause-668x902.png
+?? evidence/web/LOCAL81-pause-844x390.png
+?? evidence/web/LOCAL81-pause-951x640.png
+?? game/scripts/input/control_prefs.gd
+?? game/scripts/input/control_prefs.gd.uid
+?? tests/unit/test_control_prefs.gd
+?? tests/unit/test_control_prefs.gd.uid

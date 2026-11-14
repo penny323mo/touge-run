@@ -16,6 +16,14 @@ var restart_button: Button
 var music_button: Button
 var view_button: Button
 var quality_button: Button
+var controls_button: Button
+var controls_panel: ColorRect      ## steering / pedal options, opened from the pause menu
+var tilt_button: Button
+var tilt_level_button: Button
+var auto_gas_button: Button
+var layout_button: Button
+var controls_back_button: Button
+var controls_status: Label
 var best_ms: int = 0
 var new_record: bool = false
 var title_text: String = ""
@@ -99,9 +107,16 @@ func _ready() -> void:
 	pause_panel.add_child(view_button)
 	_place(view_button, Control.PRESET_CENTER, Rect2(-106, 190, 213, 64))
 	quality_button = Button.new()
-	quality_button.add_theme_font_size_override("font_size", 22)
 	pause_panel.add_child(quality_button)
-	_place(quality_button, Control.PRESET_CENTER, Rect2(117, 190, 213, 64))
+	controls_button = Button.new()
+	controls_button.text = Loc.t("CONTROLS")
+	pause_panel.add_child(controls_button)
+	var opts: Array[Button] = [music_button, view_button, quality_button, controls_button]
+	for i in opts.size():          # four across: 660 wide like the two rows above
+		opts[i].add_theme_font_size_override("font_size", 18)
+		opts[i].clip_text = true
+		_place(opts[i], Control.PRESET_CENTER, Rect2(-330 + i * 167, 190, 159, 64))
+	_build_controls_panel()
 	set_quality_label(false)
 	set_view_label(false)
 	set_music_label(true)
@@ -476,6 +491,47 @@ func _overlay(text: String) -> ColorRect:
 	_place(l, Control.PRESET_CENTER, Rect2(-420, -110, 840, 80))
 	add_child(p)
 	return p
+
+
+func _build_controls_panel() -> void:
+	controls_panel = _overlay(Loc.t("CONTROLS"))
+	controls_panel.color = Color(0.03, 0.03, 0.04, 1.0)      # opaque: the pause menu underneath must not show through
+	(controls_panel.get_child(0) as Label).offset_top = -210
+	(controls_panel.get_child(0) as Label).offset_bottom = -130
+	tilt_button = Button.new()
+	tilt_level_button = Button.new()
+	auto_gas_button = Button.new()
+	layout_button = Button.new()
+	var grid: Array[Button] = [tilt_button, tilt_level_button, auto_gas_button, layout_button]
+	for i in grid.size():
+		grid[i].add_theme_font_size_override("font_size", 22)
+		grid[i].clip_text = true
+		controls_panel.add_child(grid[i])
+		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (i % 2) * 340, -110 + (i / 2) * 84, 320, 72))
+	controls_status = Label.new()
+	controls_status.add_theme_font_size_override("font_size", 18)
+	controls_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	controls_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	controls_status.modulate = Color(1.0, 0.86, 0.5)
+	controls_panel.add_child(controls_status)
+	_place(controls_status, Control.PRESET_CENTER, Rect2(-330, 62, 660, 56))
+	controls_back_button = Button.new()
+	controls_back_button.text = Loc.t("BACK")
+	controls_back_button.add_theme_font_size_override("font_size", 30)
+	controls_panel.add_child(controls_back_button)
+	_place(controls_back_button, Control.PRESET_CENTER, Rect2(-160, 128, 320, 80))
+	controls_back_button.pressed.connect(func() -> void: controls_panel.visible = false)
+	refresh_controls("")
+
+
+## Labels of the controls panel from ControlPrefs; `tilt_state` is the shell's sensor state.
+func refresh_controls(tilt_state: String) -> void:
+	tilt_button.text = Loc.t("STEERING: TILT" if ControlPrefs.tilt else "STEERING: STICK")
+	tilt_level_button.text = Loc.t("TILT SENSITIVITY: %s" % ControlPrefs.TILT_NAMES[ControlPrefs.tilt_level])
+	tilt_level_button.disabled = not ControlPrefs.tilt
+	auto_gas_button.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
+	layout_button.text = Loc.t("PEDALS: LEFT" if ControlPrefs.mirrored else "PEDALS: RIGHT")
+	controls_status.text = Loc.t(ControlPrefs.status_text(tilt_state))
 
 
 ## Anchor to `preset` and set offsets relative to that anchor.

@@ -20,6 +20,10 @@ const ACTIONS: Dictionary = {
 
 var touch: TouchState = TouchState.new()
 var current: VehicleInputFrame = VehicleInputFrame.new()
+## Steering from the phone's roll (-1..+1), fed by Main each frame; 0 when tilt steering is off.
+var tilt_steer: float = 0.0
+## Accelerator held for the player; BRAKE lifts it (ControlPrefs.auto_gas).
+var auto_gas: bool = false
 var _frame_id: int = 0
 var _reset_latched: bool = false
 
@@ -70,9 +74,11 @@ func _physics_process(_delta: float) -> void:
 func sample() -> VehicleInputFrame:
 	var f := VehicleInputFrame.new()
 	var kb_steer := Input.get_action_strength("tr_right") - Input.get_action_strength("tr_left")
-	f.steer = kb_steer + touch.steer_value()
+	f.steer = kb_steer + touch.steer_value() + tilt_steer
 	f.throttle = maxf(Input.get_action_strength("tr_throttle"), 1.0 if touch.is_down(TouchState.Ctl.GAS) else 0.0)
 	f.brake = maxf(Input.get_action_strength("tr_brake"), 1.0 if touch.is_down(TouchState.Ctl.BRAKE) else 0.0)
+	if auto_gas:
+		f.throttle = 0.0 if f.brake > 0.0 else 1.0
 	f.drift = Input.is_action_pressed("tr_drift") or touch.is_down(TouchState.Ctl.DRIFT)
 	f.reset = _reset_latched
 	_reset_latched = false
@@ -87,4 +93,5 @@ func release_all() -> void:
 		Input.action_release(action)
 	touch.clear_all()
 	_reset_latched = false
+	tilt_steer = 0.0
 	current = VehicleInputFrame.new()
