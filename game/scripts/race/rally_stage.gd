@@ -180,7 +180,7 @@ func _scenery(node: Node3D, cp: TrackPath, index: int) -> void:
 				if lat < 8.5:
 					bush.append(Transform3D(yaw.scaled(Vector3.ONE * rng.randf_range(0.75, 1.05)), p))
 					(cols["bush"] as Array[Color]).append(tint)
-				elif rng.randf() < 0.55:
+				elif lat > 15.0 and rng.randf() < 0.6:        # big crowns stay back: they must not hang over the road
 					big.append(Transform3D(yaw.scaled(Vector3.ONE * rng.randf_range(0.42, 0.72)), p))
 					(cols["big"] as Array[Color]).append(tint)
 				else:

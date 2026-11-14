@@ -274,12 +274,12 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 	match nm:
 		"White", "Orange", "LightBlue":
 			m.albedo_color = paint_color
-			m.metallic = 0.18
-			m.roughness = 0.46
-			m.metallic_specular = 0.45
+			m.metallic = 0.3
+			m.roughness = 0.36
+			m.metallic_specular = 0.5
 			m.clearcoat_enabled = true
-			m.clearcoat = 0.42
-			m.clearcoat_roughness = 0.2
+			m.clearcoat = 0.6
+			m.clearcoat_roughness = 0.12
 		"DarkOrange":                       # lower body / second tone
 			m.albedo_color = paint_color.darkened(0.45)
 			m.metallic = 0.15
@@ -294,10 +294,11 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.clearcoat = 0.25
 			m.clearcoat_roughness = 0.3
 		"Windows":
-			m.albedo_color = Color(0.03, 0.036, 0.045)
-			m.metallic = 0.45
-			m.roughness = 0.14
-			m.metallic_specular = 0.5
+			# Glass reads as glass when it mirrors the sky: near-black body, strong sharp reflection.
+			m.albedo_color = Color(0.09, 0.11, 0.14)
+			m.metallic = 0.92
+			m.roughness = 0.05
+			m.metallic_specular = 0.7
 		"Grey":
 			m.albedo_color = Color(0.42, 0.43, 0.45)
 			m.metallic = 0.7

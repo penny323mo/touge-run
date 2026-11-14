@@ -416,7 +416,10 @@ func _layout() -> void:
 		for b: Button in _track_buttons:
 			b.add_theme_font_size_override("font_size", en_size)
 	for i in _car_buttons.size():
-		_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
+		if _tall_car_page():
+			_place(_car_buttons[i], Rect2(28, top + i * 74, vp.x - 56, 64))      # upright: the list takes the full width
+		else:
+			_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
 	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(2, 104.0, 22.0), 22.0)
@@ -481,9 +484,15 @@ func _track_rect(i: int) -> Rect2:
 	return Rect2(28.0 + (i % cols) * (w + 8.0), _top() + (i / cols) * _track_pitch(), w, _track_pitch() - 10.0)
 
 
+func _tall_car_page() -> bool:
+	return page == Page.CAR and ScreenFit.is_tall_canvas(size)
+
+
 ## Y where the two lists start. On a tall canvas (opened foldable held upright) the showroom takes
 ## the band above them instead of the middle column.
 func _top() -> float:
+	if _tall_car_page():
+		return 118.0 + clampf(size.y - 118.0 - 5.0 * 74.0 - 150.0 - 130.0, 200.0, 620.0)     # more room for the car
 	if ScreenFit.is_tall_canvas(size):
 		return 118.0 + clampf(size.y - 118.0 - 6.0 * 84.0 - 180.0 - 120.0, 200.0, 460.0)
 	return 118.0
@@ -628,7 +637,7 @@ func _draw() -> void:
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	if page != Page.CAR and page != Page.COURSE:
 		return
-	_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
+	_text(Loc.t("CAR"), Vector2(28.0 if _tall_car_page() else vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 	if page == Page.COURSE:
 		_text(Loc.t("COURSE"), Vector2(28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 		_draw_course_card(col_w)
@@ -636,6 +645,10 @@ func _draw() -> void:
 	# car card: under the list on the car page; on the course page the list is gone, so name + figures only
 	var cx := vp.x - col_w - 28
 	var cy := _top() + _cars.size() * 84 + 14
+	if _tall_car_page():
+		cx = 28.0
+		col_w = vp.x - 56.0
+		cy = _top() + _cars.size() * 74 + 14
 	if page == Page.COURSE:
 		_text(String(_cars[_car_i]["name"]), Vector2(cx, _top() + 26.0), 26, Color.WHITE)
 		cy = _top() + 52.0

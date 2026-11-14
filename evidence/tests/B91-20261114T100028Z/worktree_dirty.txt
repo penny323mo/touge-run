@@ -1,0 +1,12 @@
+ M docs/STATUS.md
+ M game/scripts/physics/car_visual_builder.gd
+ M game/scripts/race/rally_stage.gd
+ M game/scripts/ui/menu.gd
+?? evidence/tests/B91-20261114T100028Z/
+?? evidence/web/LOCAL91-car-1280x590.png
+?? evidence/web/LOCAL91-car-668x902.png
+?? evidence/web/LOCAL91-car-844x390.png
+?? evidence/web/LOCAL91-car-951x640.png
+?? evidence/web/LOCAL91-rally.png
+?? evidence/web/LOCAL91-trk01.png
+?? evidence/web/LOCAL91-trk04.png
