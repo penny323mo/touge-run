@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+a2524302  files 12  failures 0  index cache-control: no-cache
+playwright prod a2524302: controls panel at 1280x590 / 844x390 / 951x640 / 668x902 (PROD64-controls-*.png): five options inside the panel, no pedals option; console errors 0. (Build 9ecdded5 had the steering-assist row off to the right - fixed in a2524302.)
