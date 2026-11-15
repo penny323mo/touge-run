@@ -1,0 +1,10 @@
+ M game/scripts/ui/hud.gd
+?? evidence/tests/B98-20261115T113939Z/
+?? evidence/web/LOCAL98-before-0.png
+?? evidence/web/LOCAL98-before-1.png
+?? evidence/web/LOCAL98-before-2.png
+?? evidence/web/LOCAL98-before-3.png
+?? evidence/web/LOCAL98-hud-1280x590.png
+?? evidence/web/LOCAL98-hud-668x902.png
+?? evidence/web/LOCAL98-hud-844x390.png
+?? evidence/web/LOCAL98-hud-951x640.png

@@ -488,8 +488,9 @@ func _draw_results(vp: Vector2) -> void:
 
 func _draw_timer(pos: Vector2, k: float) -> void:
 	var w := 300.0 * k
-	_plate(Rect2(pos, Vector2(w, 34 * k)), Color(0.75, 0.08, 0.08, 0.9))
-	_text(Loc.t("FINISH" if _finished else "TIME"), pos + Vector2(12 * k, 26 * k), int(24 * k), Color.WHITE)
+	_plate(Rect2(pos + Vector2(0, 34 * k), Vector2(w, 71 * k)), Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.55), false)      # behind the digits and the bar
+	_plate(Rect2(pos, Vector2(w, 34 * k)), Color(UiStyle.ACCENT.r, UiStyle.ACCENT.g, UiStyle.ACCENT.b, 0.94))
+	_text(Loc.t("FINISH" if _finished else "TIME"), pos + Vector2(12 * k, 25 * k), int(22 * k), Color.WHITE)
 	var total_ms := int(_time_s * 1000.0)
 	var txt := "%d'%02d\"%03d" % [total_ms / 60000, (total_ms / 1000) % 60, total_ms % 1000]
 	_text(txt, pos + Vector2(4 * k, 84 * k), int(50 * k), Color(1.0, 0.92, 0.3) if _finished else Color.WHITE)
@@ -498,7 +499,7 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 	# distance bar
 	var bar := Rect2(pos + Vector2(0, 96 * k), Vector2(w, 9 * k))
 	draw_rect(bar, Color(0, 0, 0, 0.55))
-	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(_progress, 0.0, 1.0), bar.size.y)), Color(1.0, 0.75, 0.1))
+	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(_progress, 0.0, 1.0), bar.size.y)), UiStyle.AMBER)
 	var best_col := Color(0.4, 1.0, 0.5) if new_record else Color(1, 1, 1, 0.9)
 	_text(Loc.t("NEW RECORD  " if new_record else "BEST  ") + SaveService.format_ms(best_ms), pos + Vector2(0, 128 * k), int(20 * k), best_col)
 	if drift != null and drift.total > 0:
@@ -506,8 +507,9 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 
 
 func _draw_minimap(r: Rect2) -> void:
-	draw_rect(r, Color(0.05, 0.12, 0.08, 0.6))
-	draw_rect(r, Color(1, 1, 1, 0.5), false, 2.0)
+	draw_rect(r, Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.66))
+	draw_rect(r, Color(1, 1, 1, 0.22), false, 1.5)
+	draw_rect(Rect2(r.position, Vector2(r.size.x, 3.0)), UiStyle.AMBER)
 	if not is_nan(rally_left_s):
 		var box := r.grow(-8)
 		if _route_pts.size() >= 2:
@@ -541,7 +543,7 @@ func _draw_minimap(r: Rect2) -> void:
 func _draw_tacho(c: Vector2, radius: float) -> void:
 	var a0 := deg_to_rad(140.0)      # 0 rpm
 	var a1 := deg_to_rad(400.0)      # 9000 rpm
-	draw_circle(c, radius, Color(0.03, 0.03, 0.05, 0.72))
+	draw_circle(c, radius, Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.74))
 	draw_arc(c, radius, 0, TAU, 64, Color(1, 1, 1, 0.55), 3.0, true)
 	var red0 := lerpf(a0, a1, GearDisplay.SHIFT_RPM / GearDisplay.MAX_RPM)
 	draw_arc(c, radius * 0.9, red0, a1, 24, Color(0.9, 0.1, 0.1), radius * 0.09, true)
@@ -559,7 +561,7 @@ func _draw_tacho(c: Vector2, radius: float) -> void:
 	var gs := int(radius * 0.38)
 	_text(_gear_text, c + Vector2(-radius * 0.12, -radius * 0.2), gs, Color(1.0, 0.85, 0.2))
 	var box := Rect2(c + Vector2(-radius * 0.18, radius * 0.3), Vector2(radius * 1.12, radius * 0.42))
-	_plate(box, Color(0.9, 0.35, 0.05, 0.92))
+	_plate(box, Color(UiStyle.ACCENT.r, UiStyle.ACCENT.g, UiStyle.ACCENT.b, 0.94))
 	var sp := "%d" % roundi(_speed_kmh)
 	var fs := int(radius * 0.36)
 	var w := _font.get_string_size(sp, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
@@ -567,9 +569,14 @@ func _draw_tacho(c: Vector2, radius: float) -> void:
 	_text("km/h", box.position + Vector2(box.size.x * 0.66, box.size.y * 0.8), int(radius * 0.15), Color.WHITE)
 
 
-func _plate(r: Rect2, col: Color) -> void:
-	draw_rect(r, col)
-	draw_rect(r, Color(1, 1, 1, 0.7), false, 2.0)
+## Slanted plate (the front end's look) with the amber under-edge.
+func _plate(r: Rect2, col: Color, edge: bool = true) -> void:
+	var d := UiStyle.SLANT * r.size.y * 0.5
+	draw_colored_polygon(PackedVector2Array([Vector2(r.position.x + d, r.position.y), Vector2(r.end.x + d, r.position.y),
+		Vector2(r.end.x - d, r.end.y), Vector2(r.position.x - d, r.end.y)]), col)
+	if edge:
+		var e := maxf(3.0, r.size.y * 0.08)
+		draw_rect(Rect2(r.position.x - d, r.end.y - e, r.size.x, e), UiStyle.AMBER)
 
 
 func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:

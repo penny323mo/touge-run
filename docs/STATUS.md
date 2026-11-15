@@ -407,6 +407,12 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：全套通過（evidence/tests/B97-*）；四個尺寸 `evidence/web/LOCAL97-{pause,controls,result}-*.png`。
 - 未驗證：真 iPhone／iPhone Duo；觸控畫面右上角嘅暫停／重置掣未改樣。
 
+**B98（2026-11-15）賽中 HUD 跟新風格**
+- 計時牌：紅色斜板標籤 + 琥珀底邊，數字後面加半透明深色斜底（淺色天空下易讀啲）；進度條琥珀色。時速牌由橙色方框改為紅色斜板。小地圖同轉速錶底色改 INK，小地圖頂邊琥珀。位置尺寸冇改。
+- 查證：夜晚賽道（TRK-07）車流嘅尾燈本身已經清楚可見（`LOCAL98-before-0.png`），之前話「夜晚好難見到」係我估錯，所以冇加車燈。
+- 測試：全套通過（evidence/tests/B98-*）；四個尺寸 `evidence/web/LOCAL98-hud-*.png`。
+- 未驗證：真 iPhone／iPhone Duo；觸控版面（HUD 縮到 0.8 倍）只可以喺真機睇。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
