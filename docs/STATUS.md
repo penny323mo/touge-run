@@ -392,6 +392,15 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：T1 120/120、T2 全綠（`evidence/tests/B95-20261115T044129Z`）；四個尺寸 `evidence/web/LOCAL95-course-*.png`。
 - 未驗證：真 iPhone／iPhone Duo；獎牌分數仍未有真人數據校準。
 
+**B96（2026-11-15）Menu 視覺重做（Penny：「Menu 仲係好低 Lv」）**
+- 背景：黑底 + 轉盤改為真實 3D 場景——用無限拉力賽嘅賽道生成器鋪一段黃昏山路（`BACKDROP_THEME "sunset"`、seed 77），揀咗嘅車斜泊喺路中，鏡頭喺兩邊護欄之間慢慢左右擺。所有頁面都以呢個場景做底（直屏揀車／揀賽道頁就係上面一條橫幅）。
+- 標題頁：遊戲名改成左邊一塊紅色直書招牌（山／道／疾／走 一字一行），底下琥珀色邊。
+- 按鈕：全部改成向右傾嘅斜板（`StyleBoxFlat.skew`），深色半透明底，hover 琥珀邊；開始掣紅底琥珀底邊。頂欄左邊係斜切紅色名牌，頁名放大。
+- 揀車／揀賽道頁兩邊加深色漸變底，車留喺中間清晰位置。
+- 顏色：紅 `ACCENT`、琥珀 `AMBER`（路中線色）、`INK`（黃昏柏油）。
+- 測試：全套通過（見 evidence/tests/B96-*）；四個尺寸六頁截圖 `evidence/web/LOCAL96-*.png`。
+- 未驗證：真 iPhone／iPhone Duo；menu 而家要畫一段真賽道，手機載入時間同幀率未知（桌面正常）。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

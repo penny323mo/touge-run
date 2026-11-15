@@ -1,0 +1,27 @@
+ M docs/STATUS.md
+ M game/scripts/ui/menu.gd
+?? evidence/tests/B96-20261115T045235Z/
+?? evidence/web/LOCAL96-1title-1280x590.png
+?? evidence/web/LOCAL96-1title-668x902.png
+?? evidence/web/LOCAL96-1title-844x390.png
+?? evidence/web/LOCAL96-1title-951x640.png
+?? evidence/web/LOCAL96-2main-1280x590.png
+?? evidence/web/LOCAL96-2main-668x902.png
+?? evidence/web/LOCAL96-2main-844x390.png
+?? evidence/web/LOCAL96-2main-951x640.png
+?? evidence/web/LOCAL96-3mode-1280x590.png
+?? evidence/web/LOCAL96-3mode-668x902.png
+?? evidence/web/LOCAL96-3mode-844x390.png
+?? evidence/web/LOCAL96-3mode-951x640.png
+?? evidence/web/LOCAL96-4car-1280x590.png
+?? evidence/web/LOCAL96-4car-668x902.png
+?? evidence/web/LOCAL96-4car-844x390.png
+?? evidence/web/LOCAL96-4car-951x640.png
+?? evidence/web/LOCAL96-5course-1280x590.png
+?? evidence/web/LOCAL96-5course-668x902.png
+?? evidence/web/LOCAL96-5course-844x390.png
+?? evidence/web/LOCAL96-5course-951x640.png
+?? evidence/web/LOCAL96-6settings-1280x590.png
+?? evidence/web/LOCAL96-6settings-668x902.png
+?? evidence/web/LOCAL96-6settings-844x390.png
+?? evidence/web/LOCAL96-6settings-951x640.png

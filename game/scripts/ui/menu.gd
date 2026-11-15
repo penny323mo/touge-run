@@ -6,6 +6,13 @@ extends Control
 
 const GAME_SCENE := "res://game/scenes/boot/main.tscn"
 const ACCENT := Color(0.86, 0.12, 0.1)
+const AMBER := Color(0.95, 0.64, 0.07)       ## the road's centre line: the menu's second colour
+const INK := Color(0.045, 0.055, 0.075)      ## asphalt at dusk: panels and scrims
+const SLANT := 0.14                          ## every plate leans like a racing number board
+const BACKDROP_THEME := "sunset"
+const BACKDROP_SEED := 77
+const BACKDROP_S := 250.0                    ## metres along the backdrop road where the car is parked
+const PARK_YAW := 0.62                       ## parked across the lane, nose towards the camera side
 
 enum Page { TITLE, MAIN, MODE, CAR, COURSE, SETTINGS }
 ## Mode page entries, in GameConfig.set_mode_index order: [name, one-line description].
@@ -48,6 +55,9 @@ var _random_button: Button
 var _clear_armed_ms: int = 0
 var _badges: Control
 var _cam: Camera3D
+var _spot: Vector3 = Vector3.ZERO
+var _spot_fwd: Vector3 = Vector3.FORWARD
+var _swing: float = 0.0
 
 
 func _ready() -> void:
@@ -101,6 +111,7 @@ func _build_showroom() -> void:
 	holder.name = "Showroom"
 	holder.stretch = true
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.show_behind_parent = true          # the menu's own drawing (scrims, bars, cards) goes over the scene
 	add_child(holder)
 	_vp = SubViewport.new()
 	_vp.own_world_3d = true
@@ -108,72 +119,82 @@ func _build_showroom() -> void:
 	_vp.msaa_3d = Viewport.MSAA_2X
 	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	holder.add_child(_vp)
+	# The backdrop is a real stretch of mountain road at dusk (the endless-rally generator lays it),
+	# with the selected car parked across it.
+	var theme := TrackTheme.get_theme(BACKDROP_THEME)
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.035, 0.038, 0.045)
+	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
 	var sm := PanoramaSkyMaterial.new()
-	sm.panorama = TrackBuilder.ph("sky_day.jpg")
+	sm.panorama = TrackBuilder.ph(theme["sky"])
+	sm.energy_multiplier = float(theme["sky_energy"])
 	sky.sky_material = sm
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.55
+	env.ambient_light_energy = float(theme["ambient_energy"])
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_white = 6.0
+	env.fog_enabled = true
+	env.fog_light_color = theme["fog_color"]
+	env.fog_density = float(theme["fog_density"]) * 2.2
+	env.fog_sky_affect = 0.0
+	env.fog_sun_scatter = 0.22
 	var we := WorldEnvironment.new()
 	we.environment = env
 	_vp.add_child(we)
+	var phone := OS.has_feature("web_ios") or OS.has_feature("web_android") or DisplayServer.is_touchscreen_available()
 	var key := DirectionalLight3D.new()
-	key.rotation_degrees = Vector3(-42, -50, 0)
-	key.light_energy = 1.5
+	key.rotation_degrees = theme["sun_euler"]
+	key.light_energy = float(theme["sun_energy"])
+	key.light_color = theme["sun_color"]
+	key.shadow_enabled = not phone
+	key.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	key.directional_shadow_max_distance = 60.0
+	key.shadow_bias = 0.06
+	key.shadow_normal_bias = 1.5
+	key.shadow_blur = 1.2
 	_vp.add_child(key)
-	# Cool rim light from behind-left so the roofline and shoulders separate from the dark backdrop.
+	# Cool rim light so the roofline separates from the trees.
 	var rim := DirectionalLight3D.new()
 	rim.rotation_degrees = Vector3(-18, 150, 0)
-	rim.light_energy = 1.1
+	rim.light_energy = 0.5
 	rim.light_color = Color(0.62, 0.78, 1.0)
 	_vp.add_child(rim)
-	# Accent ring on the turntable edge.
-	var ring := MeshInstance3D.new()
-	var torus := TorusMesh.new()
-	torus.inner_radius = 4.06
-	torus.outer_radius = 4.14
-	torus.rings = 64
-	torus.ring_segments = 6
-	ring.mesh = torus
-	var rm := StandardMaterial3D.new()
-	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	rm.albedo_color = ACCENT
-	ring.material_override = rm
-	ring.position.y = 0.01
-	_vp.add_child(ring)
-	var floor_mesh := MeshInstance3D.new()
-	var disc := CylinderMesh.new()
-	disc.top_radius = 4.2
-	disc.bottom_radius = 4.2
-	disc.height = 0.06
-	disc.radial_segments = 48
-	floor_mesh.mesh = disc
-	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color(0.045, 0.047, 0.052)
-	fm.roughness = 0.9
-	fm.metallic = 0.0
-	floor_mesh.material_override = fm
-	floor_mesh.position.y = -0.03
-	_vp.add_child(floor_mesh)
 	_turntable = Node3D.new()
 	_vp.add_child(_turntable)
+	var stage := RallyStage.new()
+	stage.name = "Backdrop"
+	_vp.add_child(stage)
+	stage.setup(theme, BACKDROP_SEED)
+	var path := stage.path
+	var i := 0
+	while i < path.count() - 4 and path.distance_at(i) < BACKDROP_S:
+		i += 1
+	_spot = path.positions[i]
+	_spot_fwd = (path.positions[i + 3] - path.positions[i]).normalized()
+	var road := Basis.looking_at(_spot_fwd, Vector3.UP)
+	_turntable.transform = Transform3D(road.rotated(road.y, PARK_YAW), _spot + road.y * 0.02)
 	var cam := Camera3D.new()
 	_cam = cam
 	cam.fov = 38.0
-	cam.position = Vector3(0.0, 1.45, 6.7)
 	_vp.add_child(cam)
-	cam.look_at(Vector3(0, 0.55, 0), Vector3.UP)
+	_aim_camera()
+
+
+## The camera swings slowly from side to side in front of the car, staying between the guard rails.
+func _aim_camera() -> void:
+	if _cam == null:
+		return
+	var a := sin(_swing) * 0.5
+	var right := _spot_fwd.cross(Vector3.UP).normalized()
+	_cam.global_position = _spot + (_spot_fwd * cos(a) + right * sin(a)) * 6.9 + Vector3.UP * 1.35
+	_cam.look_at(_spot + Vector3.UP * 0.6, Vector3.UP)
 
 
 func _process(delta: float) -> void:
-	if _turntable != null:
-		_turntable.rotation.y += delta * 0.45
+	_swing += delta * 0.22
+	_aim_camera()
 	if page == Page.TITLE and _badges != null:
 		_badges.queue_redraw()                  # blinking prompt
 
@@ -186,13 +207,15 @@ func _button(text: String, size: int) -> Button:
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_size_override("font_size", size)
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(1, 1, 1, 0.06)
+	normal.bg_color = Color(0.1, 0.115, 0.15, 0.84)
+	normal.skew = Vector2(SLANT, 0.0)
 	normal.content_margin_left = 18
 	normal.set_border_width_all(0)
 	normal.border_width_left = 4
 	normal.border_color = Color(1, 1, 1, 0.18)
 	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color(1, 1, 1, 0.12)
+	hover.bg_color = Color(0.17, 0.19, 0.24, 0.92)
+	hover.border_color = AMBER
 	var pressed := normal.duplicate() as StyleBoxFlat
 	pressed.bg_color = Color(ACCENT.r, ACCENT.g, ACCENT.b, 0.85)
 	pressed.border_color = Color.WHITE
@@ -255,7 +278,9 @@ func _build_ui() -> void:
 	_start.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var st := StyleBoxFlat.new()
 	st.bg_color = ACCENT
-	st.set_corner_radius_all(4)
+	st.skew = Vector2(SLANT, 0.0)
+	st.border_width_bottom = 5
+	st.border_color = AMBER
 	_start.add_theme_stylebox_override("normal", st)
 	var sth := st.duplicate() as StyleBoxFlat
 	sth.bg_color = ACCENT.lightened(0.15)
@@ -285,7 +310,7 @@ func set_page(p: int) -> void:
 	_start.text = Loc.t("START" if page == Page.COURSE or GameConfig.rally else "NEXT")
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
-		show.visible = page == Page.TITLE or page == Page.CAR or page == Page.COURSE
+		show.visible = true
 	_refresh_settings()
 	_layout()
 
@@ -446,15 +471,13 @@ func _layout() -> void:
 		rsb.content_margin_right = 6.0
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
-		if page == Page.TITLE:
-			_place(show, Rect2(0, 0, vp.x, vp.y))                   # the car fills the title screen
-		elif ScreenFit.is_tall_canvas(vp):
-			_place(show, Rect2(0, 70, vp.x, _top() - 118.0))      # stacked: car on top, lists underneath
-		elif page == Page.CAR:
-			_place(show, Rect2(28, 70, vp.x - col_w - 96, vp.y - 190))   # no course list on this page: the car takes its room
+		if _scene_fills():
+			_place(show, Rect2(0, 0, vp.x, vp.y))                   # the road scene is the backdrop of the page
 		else:
-			_place(show, Rect2(col_w + 40, 70, vp.x - 2.0 * col_w - 80, vp.y - 190))
+			_place(show, Rect2(0, 70, vp.x, _top() - 118.0))      # stacked: car on top, lists underneath
 		if _cam != null:
+			# car list on the right: the car moves left; upright title: clear of the signboard
+			_cam.h_offset = 1.0 if page == Page.CAR and _scene_fills() else (-0.9 if page == Page.TITLE and ScreenFit.is_tall_canvas(vp) else 0.0)
 			var sr := show.size
 			_cam.fov = ScreenFit.fov_for_aspect(38.0, sr.x / maxf(sr.y, 1.0))
 	queue_redraw()
@@ -483,6 +506,18 @@ func _track_rect(i: int) -> Rect2:
 	var cols := _track_cols()
 	var w := (col_w - 8.0 * (cols - 1)) / cols
 	return Rect2(28.0 + (i % cols) * (w + 8.0), _top() + (i / cols) * _track_pitch(), w, _track_pitch() - 10.0)
+
+
+## The 3D scene covers the whole page, except on an upright canvas while choosing a car or a course
+## (there the lists need the lower half, so the scene takes a band on top).
+func _scene_fills() -> bool:
+	return not (ScreenFit.is_tall_canvas(size) and (page == Page.CAR or page == Page.COURSE))
+
+
+## Rectangle that fades from `c0` (left / top) to `c1` (right / bottom).
+func _fade(r: Rect2, c0: Color, c1: Color, vertical: bool = false) -> void:
+	var cols := PackedColorArray([c0, c0 if vertical else c1, c1, c1 if vertical else c0])
+	draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), cols)
 
 
 func _tall_car_page() -> bool:
@@ -634,17 +669,35 @@ func _unhandled_input(event: InputEvent) -> void:
 # ---------- drawing ----------
 func _draw() -> void:
 	var vp := size
-	draw_rect(Rect2(Vector2.ZERO, vp), Color(0.035, 0.038, 0.045))
+	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
+	var clear := Color(INK.r, INK.g, INK.b, 0.0)
+	if not _scene_fills():                    # upright car / course page: the scene is a band, the rest is solid
+		var band_end := 70.0 + _top() - 118.0
+		draw_rect(Rect2(0, 0, vp.x, 70.0), INK)
+		draw_rect(Rect2(0, band_end, vp.x, vp.y - band_end), INK)
+		_fade(Rect2(0, band_end - 70.0, vp.x, 70.0), clear, INK, true)
 	if page == Page.TITLE:
-		return                                  # the title is drawn over the showroom (_draw_badges)
-	draw_rect(Rect2(0, 0, vp.x, 64), Color(0, 0, 0, 0.55))
-	draw_rect(Rect2(0, 64, vp.x, 3), ACCENT)
-	_text("TOUGE RUN", Vector2(28, 46), 36, Color.WHITE)
+		_fade(Rect2(0, vp.y - 220.0, vp.x, 220.0), clear, Color(INK.r, INK.g, INK.b, 0.8), true)
+		return                                  # the title itself is drawn on top (_draw_badges)
+	if _scene_fills():
+		var side := Color(INK.r, INK.g, INK.b, 0.84)
+		if page == Page.CAR or page == Page.COURSE:      # the car stays in the clear; the lists sit on dark sides
+			if page == Page.COURSE:
+				draw_rect(Rect2(0, 0, col_w + 40.0, vp.y), side)
+				_fade(Rect2(col_w + 40.0, 0, 90.0, vp.y), side, clear)
+			draw_rect(Rect2(vp.x - col_w - 40.0, 0, col_w + 40.0, vp.y), side)
+			_fade(Rect2(vp.x - col_w - 130.0, 0, 90.0, vp.y), clear, side)
+		else:
+			draw_rect(Rect2(Vector2.ZERO, vp), Color(INK.r, INK.g, INK.b, 0.66))
+	_fade(Rect2(0, 0, vp.x, 96.0), Color(0, 0, 0, 0.75), Color(0, 0, 0, 0.0), true)
+	# game name on a red board leaning the same way as the buttons; the page name beside it
+	draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(262, 0), Vector2(244, 64), Vector2(0, 64)]), ACCENT)
+	draw_colored_polygon(PackedVector2Array([Vector2(262, 0), Vector2(270, 0), Vector2(252, 64), Vector2(244, 64)]), AMBER)
+	_text("TOUGE RUN", Vector2(24, 45), 34, Color.WHITE)
 	var sub := Loc.t(PAGE_TITLES[page])
 	if page == Page.CAR or page == Page.COURSE:
-		sub += "  ·  " + Loc.t(MODES[GameConfig.mode_index()][0])
-	_text(sub, Vector2(270, 44), fit_font_size(_font, sub, vp.x - 270.0 - (400.0 if page == Page.COURSE else 200.0), 18, 11), Color(1, 1, 1, 0.55))
-	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
+		sub += "  /  " + Loc.t(MODES[GameConfig.mode_index()][0])
+	_text(sub, Vector2(288, 44), fit_font_size(_font, sub, vp.x - 288.0 - (400.0 if page == Page.COURSE else 200.0), 24, 11), Color(1, 1, 1, 0.92))
 	if page != Page.CAR and page != Page.COURSE:
 		return
 	_text(Loc.t("CAR"), Vector2(28.0 if _tall_car_page() else vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
@@ -729,10 +782,18 @@ func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
 func _draw_badges() -> void:
 	if page == Page.TITLE:
 		var c := size * 0.5
-		for def: Array in [[Loc.NAME_GAME_ZH, 96, size.y * 0.24, Color.WHITE], ["TOUGE RUN", 40, size.y * 0.24 + 58.0, Color(1, 1, 1, 0.8)]]:
-			var w := _font.get_string_size(String(def[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(def[1])).x
-			_badges.draw_string(_font, Vector2(c.x - w * 0.5, float(def[2])), String(def[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(def[1]), def[3])
-		_badges.draw_rect(Rect2(c.x - 130.0, size.y * 0.24 + 76.0, 260.0, 4.0), ACCENT)
+		# The name hangs down the left edge like a roadside signboard, one character under the other.
+		var fs := int(clampf(size.y * 0.165, 72.0, 124.0))
+		var board := Rect2(clampf(size.x * 0.045, 28.0, 64.0), 0.0, fs + 48.0, 34.0 + 4.0 * fs * 1.06 + 62.0)
+		_badges.draw_rect(board, ACCENT)
+		_badges.draw_rect(Rect2(board.position.x, board.end.y, board.size.x, 8.0), AMBER)
+		for k in Loc.NAME_GAME_ZH.length():
+			var ch := Loc.NAME_GAME_ZH.substr(k, 1)
+			var cw := _font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			_badges.draw_string(_font, Vector2(board.get_center().x - cw * 0.5, 34.0 + (k + 0.86) * fs * 1.06), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+		var en_fs := fit_font_size(_font, "TOUGE RUN", board.size.x - 20.0, 26, 12)
+		var en_w := _font.get_string_size("TOUGE RUN", HORIZONTAL_ALIGNMENT_LEFT, -1, en_fs).x
+		_badges.draw_string(_font, Vector2(board.get_center().x - en_w * 0.5, board.end.y - 22.0), "TOUGE RUN", HORIZONTAL_ALIGNMENT_LEFT, -1, en_fs, Color(1, 1, 1, 0.92))
 		var tap := Loc.t("TAP TO START")
 		var tw := _font.get_string_size(tap, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x
 		var blink := 0.55 + 0.45 * sin(Time.get_ticks_msec() / 1000.0 * 3.0)
