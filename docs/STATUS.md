@@ -413,6 +413,13 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：全套通過（evidence/tests/B98-*）；四個尺寸 `evidence/web/LOCAL98-hud-*.png`。
 - 未驗證：真 iPhone／iPhone Duo；觸控版面（HUD 縮到 0.8 倍）只可以喺真機睇。
 
+**B99（2026-11-15）車漆同玻璃（Penny：「架車咁膠既」）**
+- 新 `car_coat.gdshader`：車漆同玻璃加第二層（`next_pass`，加色混合）清漆反射——按 Fresnel 反射場景嘅天空貼圖，正面淡、斜角強，地平線以下壓暗。`CarVisualBuilder.env_sky / env_energy` 由場景（main / menu）喺起車前設定；夜晚天空能量低，反射自然近乎冇。
+- GT 車漆底色加深（`darkened(0.12)`）、metallic 0.4 / roughness 0.32；玻璃底色近黑，反射交畀清漆層。低模車（coupe / sedan / muscle）嘅車漆同玻璃用同一層。
+- Menu 背景由黃昏改為晴天（`BACKDROP_THEME "mountain"`）：黃昏天空近白，反射出嚟成架車灰粉色；太陽改由鏡頭一側照過去，向住玩家嗰面有光。
+- 測試：全套通過（evidence/tests/B99-*）；截圖 `evidence/web/LOCAL99-*.png`（menu 六頁四尺寸、賽道日間、夜晚）。
+- 未驗證：真 iPhone／iPhone Duo；車身多畫一次嘅手機幀率影響未知。低模車（TOFU HATCH 等）造型本身係方塊低模，今次冇改模型。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

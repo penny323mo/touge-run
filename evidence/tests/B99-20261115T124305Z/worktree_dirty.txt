@@ -1,0 +1,36 @@
+ M game/scripts/core/main.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M game/scripts/ui/menu.gd
+?? evidence/tests/B99-20261115T124305Z/
+?? evidence/web/LOCAL99-1title-1280x590.png
+?? evidence/web/LOCAL99-1title-668x902.png
+?? evidence/web/LOCAL99-1title-844x390.png
+?? evidence/web/LOCAL99-1title-951x640.png
+?? evidence/web/LOCAL99-2main-1280x590.png
+?? evidence/web/LOCAL99-2main-668x902.png
+?? evidence/web/LOCAL99-2main-844x390.png
+?? evidence/web/LOCAL99-2main-951x640.png
+?? evidence/web/LOCAL99-3mode-1280x590.png
+?? evidence/web/LOCAL99-3mode-668x902.png
+?? evidence/web/LOCAL99-3mode-844x390.png
+?? evidence/web/LOCAL99-3mode-951x640.png
+?? evidence/web/LOCAL99-4car-1280x590.png
+?? evidence/web/LOCAL99-4car-668x902.png
+?? evidence/web/LOCAL99-4car-844x390.png
+?? evidence/web/LOCAL99-4car-951x640.png
+?? evidence/web/LOCAL99-5course-1280x590.png
+?? evidence/web/LOCAL99-5course-668x902.png
+?? evidence/web/LOCAL99-5course-844x390.png
+?? evidence/web/LOCAL99-5course-951x640.png
+?? evidence/web/LOCAL99-6settings-1280x590.png
+?? evidence/web/LOCAL99-6settings-668x902.png
+?? evidence/web/LOCAL99-6settings-844x390.png
+?? evidence/web/LOCAL99-6settings-951x640.png
+?? evidence/web/LOCAL99-car-menu.png
+?? evidence/web/LOCAL99-car-race.png
+?? evidence/web/LOCAL99-car2.png
+?? evidence/web/LOCAL99-car5.png
+?? evidence/web/LOCAL99-night.png
+?? evidence/web/LOCAL99-title.png
+?? game/assets/shaders/car_coat.gdshader
+?? game/assets/shaders/car_coat.gdshader.uid

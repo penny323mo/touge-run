@@ -9,7 +9,7 @@ const ACCENT := Color(0.86, 0.12, 0.1)
 const AMBER := Color(0.95, 0.64, 0.07)       ## the road's centre line: the menu's second colour
 const INK := Color(0.045, 0.055, 0.075)      ## asphalt at dusk: panels and scrims
 const SLANT := 0.14                          ## every plate leans like a racing number board
-const BACKDROP_THEME := "sunset"
+const BACKDROP_THEME := "mountain"            ## clear day: blue sky and clouds for the paint and glass to mirror
 const BACKDROP_SEED := 77
 const BACKDROP_S := 250.0                    ## metres along the backdrop road where the car is parked
 const PARK_YAW := 0.62                       ## parked across the lane, nose towards the camera side
@@ -119,7 +119,7 @@ func _build_showroom() -> void:
 	_vp.msaa_3d = Viewport.MSAA_2X
 	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	holder.add_child(_vp)
-	# The backdrop is a real stretch of mountain road at dusk (the endless-rally generator lays it),
+	# The backdrop is a real stretch of mountain road (the endless-rally generator lays it),
 	# with the selected car parked across it.
 	var theme := TrackTheme.get_theme(BACKDROP_THEME)
 	var env := Environment.new()
@@ -128,16 +128,18 @@ func _build_showroom() -> void:
 	var sm := PanoramaSkyMaterial.new()
 	sm.panorama = TrackBuilder.ph(theme["sky"])
 	sm.energy_multiplier = float(theme["sky_energy"])
+	CarVisualBuilder.env_sky = sm.panorama
+	CarVisualBuilder.env_energy = float(theme["sky_energy"])
 	sky.sky_material = sm
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = float(theme["ambient_energy"])
+	env.ambient_light_energy = float(theme["ambient_energy"]) * 0.8      # a little less fill than in the race: more shape on the parked car
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_white = 6.0
 	env.fog_enabled = true
 	env.fog_light_color = theme["fog_color"]
-	env.fog_density = float(theme["fog_density"]) * 2.2
+	env.fog_density = float(theme["fog_density"]) * 1.5
 	env.fog_sky_affect = 0.0
 	env.fog_sun_scatter = 0.22
 	var we := WorldEnvironment.new()
@@ -175,6 +177,8 @@ func _build_showroom() -> void:
 	_spot_fwd = (path.positions[i + 3] - path.positions[i]).normalized()
 	var road := Basis.looking_at(_spot_fwd, Vector3.UP)
 	_turntable.transform = Transform3D(road.rotated(road.y, PARK_YAW), _spot + road.y * 0.02)
+	# Sun from the camera's side of the road, so the paint facing the player is lit and the shadow falls behind the car.
+	key.look_at_from_position(_spot + _spot_fwd * 8.0 + _spot_fwd.cross(Vector3.UP).normalized() * 6.0 + Vector3.UP * 7.5, _spot, Vector3.UP)
 	var cam := Camera3D.new()
 	_cam = cam
 	cam.fov = 38.0

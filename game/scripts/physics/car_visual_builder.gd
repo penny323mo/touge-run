@@ -38,6 +38,25 @@ static func build(car: CharacterBody3D, spec: CarSpec, look: Dictionary = {}) ->
 	build_visual(car, spec, look)
 
 
+## Sky the cars' clear coat mirrors (set by the scene before it builds its cars; null = no coat pass).
+static var env_sky: Texture2D = null
+static var env_energy: float = 1.0
+
+
+## Clear-coat pass for a paint / glass material (see car_coat.gdshader), or null without a sky.
+static func coat(strength: float, f0: float, blur: float) -> ShaderMaterial:
+	if env_sky == null:
+		return null
+	var m := ShaderMaterial.new()
+	m.shader = load("res://game/assets/shaders/car_coat.gdshader")
+	m.set_shader_parameter("sky", env_sky)
+	m.set_shader_parameter("energy", env_energy)
+	m.set_shader_parameter("strength", strength)
+	m.set_shader_parameter("f0", f0)
+	m.set_shader_parameter("blur", blur)
+	return m
+
+
 ## Visual only (no collision): used by the car itself and by the menu showroom.
 ## look = {"body": "concept" | "retro", "paint": Color}
 static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -> void:
@@ -280,6 +299,7 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.clearcoat_enabled = true
 			m.clearcoat = 0.6
 			m.clearcoat_roughness = 0.12
+			m.next_pass = coat(1.2, 0.035, 1.0)
 		"DarkOrange":                       # lower body / second tone
 			m.albedo_color = paint_color.darkened(0.45)
 			m.metallic = 0.15
@@ -295,10 +315,11 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.clearcoat_roughness = 0.3
 		"Windows":
 			# Glass reads as glass when it mirrors the sky: near-black body, strong sharp reflection.
-			m.albedo_color = Color(0.09, 0.11, 0.14)
-			m.metallic = 0.92
-			m.roughness = 0.05
-			m.metallic_specular = 0.7
+			m.albedo_color = Color(0.03, 0.036, 0.045)
+			m.metallic = 0.3
+			m.roughness = 0.08
+			m.metallic_specular = 0.6
+			m.next_pass = coat(1.0, 0.08, 0.0)
 		"Grey":
 			m.albedo_color = Color(0.42, 0.43, 0.45)
 			m.metallic = 0.7
@@ -390,23 +411,27 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				m.ao_enabled = false
 				# Solid paint with a modest clearcoat. The earlier near-mirror setting (metallic 0.62,
 				# full clearcoat) made the car look oily and detached from the matte, hazy scenery.
-				m.metallic = 0.18
-				m.roughness = 0.46
-				m.metallic_specular = 0.45
+				m.albedo_color = paint_color.darkened(0.12)      # the coat adds light on top: a deeper base keeps the colour rich
+				m.metallic = 0.4
+				m.roughness = 0.32
+				m.metallic_specular = 0.5
 				m.clearcoat_enabled = true
 				m.clearcoat = 0.42
 				m.clearcoat_roughness = 0.2
+				m.next_pass = coat(1.3, 0.035, 1.0)
 			elif nm.begins_with("Paint 2"):
 				m.albedo_color = Color(0.06, 0.062, 0.068)
 				m.metallic = 0.15
 				m.roughness = 0.55
+				m.next_pass = coat(0.45, 0.04, 3.0)
 			elif nm == "Glass":
 				# KHR_materials_transmission is not available here: dark reflective glass instead.
-				m.albedo_color = Color(0.03, 0.036, 0.045)
-				m.metallic = 0.45
-				m.roughness = 0.14
+				m.albedo_color = Color(0.02, 0.024, 0.03)
+				m.metallic = 0.2
+				m.roughness = 0.12
 				m.metallic_specular = 0.5
 				m.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+				m.next_pass = coat(1.0, 0.08, 0.0)
 			elif nm == "Brakelight":
 				m.albedo_color = Color(0.5, 0.02, 0.02)
 				m.emission_enabled = true
