@@ -729,6 +729,8 @@ func _draw() -> void:
 		draw_rect(Rect2(cx + 76, y, (col_w - 76) * float(stats[label]), 12), Color.WHITE)
 		row += 1
 	var hint := Loc.t("Enter = next   Esc = back   arrows = choose")
+	if DisplayServer.is_touchscreen_available():
+		hint = ""                             # a phone has no keys to press
 	_text(hint, Vector2(vp.x * 0.5 - _font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x * 0.5, vp.y - 14), 14, Color(1, 1, 1, 0.4))
 
 

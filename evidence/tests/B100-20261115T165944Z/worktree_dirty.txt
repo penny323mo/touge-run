@@ -1,0 +1,23 @@
+ M docs/STATUS.md
+ M game/scripts/physics/car_visual_builder.gd
+ M game/scripts/ui/menu.gd
+?? evidence/tests/B100-20261115T165944Z/
+?? evidence/web/LOCAL100-coupe.png
+?? evidence/web/LOCAL100-muscle.png
+?? evidence/web/LOCAL100-phone-car.png
+?? evidence/web/LOCAL100-phone-controls.png
+?? evidence/web/LOCAL100-phone-course.png
+?? evidence/web/LOCAL100-phone-main.png
+?? evidence/web/LOCAL100-phone-mode.png
+?? evidence/web/LOCAL100-phone-pause.png
+?? evidence/web/LOCAL100-phone-race.png
+?? evidence/web/LOCAL100-phone-result.png
+?? evidence/web/LOCAL100-phone-settings.png
+?? evidence/web/LOCAL100-sedan.png
+?? evidence/web/LOCAL100-touch-before.png
+?? evidence/web/LOCAL100-touch-drift-390x844.png
+?? evidence/web/LOCAL100-touch-drift-844x390.png
+?? evidence/web/LOCAL100-touch-main-390x844.png
+?? evidence/web/LOCAL100-touch-main-844x390.png
+?? evidence/web/LOCAL100-touch-title-390x844.png
+?? evidence/web/LOCAL100-touch-title-844x390.png

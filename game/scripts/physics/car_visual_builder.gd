@@ -292,14 +292,14 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 	var nm := src.resource_name
 	match nm:
 		"White", "Orange", "LightBlue":
-			m.albedo_color = paint_color
-			m.metallic = 0.3
-			m.roughness = 0.36
+			m.albedo_color = paint_color.darkened(0.22)      # the coat adds light on top (silver read as white without this)
+			m.metallic = 0.45
+			m.roughness = 0.34
 			m.metallic_specular = 0.5
 			m.clearcoat_enabled = true
 			m.clearcoat = 0.6
 			m.clearcoat_roughness = 0.12
-			m.next_pass = coat(1.2, 0.035, 1.0)
+			m.next_pass = coat(0.9, 0.03, 1.0)
 		"DarkOrange":                       # lower body / second tone
 			m.albedo_color = paint_color.darkened(0.45)
 			m.metallic = 0.15

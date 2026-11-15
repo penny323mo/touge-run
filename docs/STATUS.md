@@ -420,6 +420,13 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：全套通過（evidence/tests/B99-*）；截圖 `evidence/web/LOCAL99-*.png`（menu 六頁四尺寸、賽道日間、夜晚）。
 - 未驗證：真 iPhone／iPhone Duo；車身多畫一次嘅手機幀率影響未知。低模車（TOFU HATCH 等）造型本身係方塊低模，今次冇改模型。
 
+**B100（2026-11-16）手機版面補驗 + 低模車車漆**
+- 新驗證方法：Playwright 開 `hasTouch + isMobile` 嘅 context（844×390、390×844），遊戲會用觸控版面。補驗咗 menu 六頁、賽中 HUD、甩尾挑戰 HUD、暫停、操控設定、結果卡：全部啱位，冇遮擋（`evidence/web/LOCAL100-phone-*.png`、`LOCAL100-touch-*.png`）。呢個仍然唔係真 iPhone（冇 Safari、冇真 GPU）。
+- 補驗搵到一樣：觸控裝置嘅 menu 底部仲顯示鍵盤提示（Enter / Esc / 方向鍵），已改為觸控裝置唔顯示。
+- 低模車（coupe / sedan / muscle）車漆底色加深、metallic 0.45，銀色唔再曬到變白。
+- 搵過 CC0 高質車模（兩輪搜尋），冇搵到可靠來源；低模車造型未改。
+- 測試：全套通過（evidence/tests/B100-*）。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
