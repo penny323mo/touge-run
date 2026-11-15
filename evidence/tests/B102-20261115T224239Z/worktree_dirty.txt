@@ -1,0 +1,11 @@
+ M game/assets/models/cars/coupe.scn
+ M game/scripts/physics/car_visual_builder.gd
+ M tools/blender/build_coupe.py
+?? evidence/tests/B102-20261115T224239Z/
+?? evidence/web/LOCAL102-coupe-0.png
+?? evidence/web/LOCAL102-coupe-1.png
+?? evidence/web/LOCAL102-coupe-2.png
+?? evidence/web/LOCAL102-coupe-3.png
+?? evidence/web/LOCAL102-coupe-race.png
+?? evidence/web/LOCAL102-tofu-race.png
+?? evidence/web/LOCAL102-traffic.png

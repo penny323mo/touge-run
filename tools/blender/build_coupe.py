@@ -16,7 +16,7 @@ OUT = sys.argv[sys.argv.index("--") + 1]
 HALF_W, AXLE, WHEEL_R = 0.885, 1.34, 0.30
 NOSE, TAIL = -2.16, 2.16
 # centreline height of the upper surface along the car
-TOP = [(-2.16, 0.50), (-2.10, 0.585), (-1.95, 0.64), (-1.6, 0.70), (-1.0, 0.775), (-0.78, 0.80), (-0.40, 1.03), (-0.06, 1.215),
+TOP = [(-2.16, 0.47), (-2.10, 0.545), (-1.95, 0.605), (-1.6, 0.675), (-1.0, 0.775), (-0.78, 0.80), (-0.40, 1.03), (-0.06, 1.215),
        (0.40, 1.225), (0.80, 1.16), (1.15, 1.07), (1.50, 0.955), (1.75, 0.925), (2.0, 0.915), (2.10, 0.905), (2.16, 0.84)]
 # half width as a fraction of HALF_W: narrow nose, front wings, waist, wide rear hips, tucked tail
 WIDTH = [(-2.16, 0.80), (-2.0, 0.90), (-1.6, 0.965), (-1.36, 0.975), (-0.9, 0.95), (-0.3, 0.945), (0.6, 0.975), (1.2, 1.0),
@@ -42,8 +42,10 @@ def half(z):
     w = HALF_W * keys(WIDTH, z)
     top = keys(TOP, z)
     end = abs(z) > 2.0
-    yb = 0.25 if not end else 0.31
-    hip = 0.47 if not end else 0.5
+    yb = 0.25 if not end else 0.30
+    # side heights follow the top line, so the low nose and tail do not fold the section over itself
+    hip = min(0.47, yb + (top - yb) * 0.45)
+    shoulder = min(0.66, top - 0.13)
     if CABIN[0] - 1e-6 <= z <= CABIN[1] + 1e-6:
         belt = min(0.835 + 0.07 * (z - CABIN[0]) / (CABIN[1] - CABIN[0]), top - 0.03)
         wr = w * 0.74                                        # tumblehome: the glasshouse leans in
@@ -51,7 +53,7 @@ def half(z):
     else:
         # raised front wings either side of a slightly lower bonnet / deck
         up = [(w * 0.96, top - 0.10), (w * 0.93, top - 0.045), (w * 0.86, top - 0.008), (w * 0.74, top + 0.004), (w * 0.38, top - 0.014), (0.0, top - 0.02)]
-    pts = [(0.0, yb), (w * 0.84, yb), (w * 0.965, yb + 0.07), (w, hip), (w * 0.99, 0.66)] + up
+    pts = [(0.0, yb), (w * 0.84, yb), (w * 0.965, yb + 0.07), (w, hip), (w * 0.99, shoulder)] + up
     return [Vector((x, -z, y)) for x, y in pts]
 
 
@@ -100,25 +102,39 @@ for i in range(len(STATIONS) - 1):
             m = "Windows"
         if lo == 0:
             m = "Black"                                     # underside
+        if z0 >= -2.10 - 1e-6 and z1 <= -1.70 + 1e-6 and (lo == 5 or (lo == 4 and z1 <= -1.95 + 1e-6)):
+            m = "Headlights"                                # swept lamps along the top of the front wings
+        if z0 >= 2.00 - 1e-6 and lo in (4, 5):
+            m = "TailRed"                                   # tail lamps wrapping round the rear corners
         f.material_index = ORDER.index(m)
 # Close each end with two inset rings and a small cap: one big n-gon cap subdivides into a star of
 # ripples across the whole nose / tail panel.
-def close_end(r, outward, flip):
+def close_end(r, outward, flip, intake):
     c = sum((v.co for v in r), Vector()) / len(r)
     prev = r
-    for scale, push in ((0.72, 0.012), (0.4, 0.02)):
+    for band, (scale, push) in enumerate(((0.72, 0.012), (0.4, 0.02))):
         inner = [bm.verts.new(c + (v.co - c) * scale + Vector((0.0, outward * push, 0.0))) for v in r]
         for k in range(len(r)):
             k2 = (k + 1) % len(r)
             q = [prev[k], prev[k2], inner[k2], inner[k]]
             f = bm.faces.new(list(reversed(q)) if flip else q)
-            f.material_index = ORDER.index("White")
+            lo = min(half_index(k), half_index(k2))
+            m = "White"
+            if intake and lo <= 1:
+                m = "Black"                                 # the lower middle of the nose is the air intake
+            if intake and band == 0 and lo in (4, 5):
+                m = "Headlights"                            # the lamps wrap from the wing tops round onto the nose
+            if not intake and band == 0 and lo in (4, 5):
+                m = "TailRed"
+            f.material_index = ORDER.index(m)
         prev = inner
-    bm.faces.new(list(reversed(prev)) if flip else prev)
+    cap = bm.faces.new(list(reversed(prev)) if flip else prev)
+    if intake:
+        cap.material_index = ORDER.index("Black")
 
 
-close_end(rings[0], 1.0, True)
-close_end(rings[-1], -1.0, False)
+close_end(rings[0], 1.0, True, True)
+close_end(rings[-1], -1.0, False, False)
 bm.normal_update()
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
 # a modern body: soft everywhere, with a few lines kept: sill, shoulder, nose / tail outline
@@ -143,6 +159,10 @@ for i in (6, 17):                                           # foot of the screen
         e = bm.edges.get((rings[i][k], rings[i][(k + 1) % N]))
         if e is not None and half_index(k) >= 6:
             e[crease] = 0.4
+# every colour change is a real seam (lamp, glass, intake): keep those lines crisp through the subdivision
+for e in bm.edges:
+    if len(e.link_faces) == 2 and e.link_faces[0].material_index != e.link_faces[1].material_index:
+        e[crease] = max(e[crease], 0.9)
 me = bpy.data.meshes.new("Body")
 bm.to_mesh(me)
 bm.free()
@@ -193,13 +213,8 @@ def block(name, m, centre_model, size_model, bevel=0.012, yaw=0.0):
 
 
 parts = []
-parts.append(block("Intake", "Black", (0, 0.40, -2.13), (0.92, 0.13, 0.08), 0.03))
-parts.append(block("Splitter", "Black", (0, 0.31, -2.07), (1.30, 0.03, 0.12), 0.01))
-parts.append(block("TailBar", "Black", (0, 0.785, 2.135), (1.30, 0.075, 0.05), 0.015))
-parts.append(block("Plate", "Grey", (0, 0.52, 2.165), (0.36, 0.11, 0.01), 0.0))
+parts.append(block("Plate", "Grey", (0, 0.52, 2.17), (0.36, 0.11, 0.01), 0.0))
 for s in (1.0, -1.0):
-    parts.append(block("Lamp", "Headlights", (s * 0.57, 0.575, -2.03), (0.32, 0.045, 0.14), 0.018, yaw=s * 0.2))
-    parts.append(block("Tail", "TailRed", (s * 0.56, 0.785, 2.15), (0.42, 0.055, 0.05), 0.012))
     parts.append(block("Mirror", "White", (s * (HALF_W * 0.93 + 0.05), 0.875, -0.6), (0.12, 0.065, 0.07), 0.025))
     parts.append(block("MirrorArm", "Black", (s * (HALF_W * 0.93 - 0.01), 0.85, -0.6), (0.08, 0.02, 0.03), 0.005))
     parts.append(block("Handle", "Black", (s * (HALF_W * 0.968), 0.80, 0.22), (0.012, 0.018, 0.12), 0.004))

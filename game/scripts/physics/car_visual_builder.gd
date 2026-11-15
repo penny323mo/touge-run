@@ -168,13 +168,14 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 			mi.name = "Shell"
 			body.add_child(mi)
 			# Smooth, dense bodies catch their own sun shadow as a diamond pattern (shadow acne). The
-			# shell casts no shadow itself; a copy shrunk a few centimetres inside it does, so the shadow
+			# shell casts no shadow itself; a copy shrunk several centimetres inside it does, so the shadow
 			# it throws onto the paint always lies below the surface. The road still gets the car's shadow.
 			var proxy := MeshInstance3D.new()
 			proxy.name = "ShadowProxy"
 			proxy.mesh = mi.mesh
 			var c := mi.mesh.get_aabb().get_center()
-			proxy.transform = mi.transform * Transform3D(Basis.from_scale(Vector3(0.97, 0.95, 0.985)), c - Vector3(0.97, 0.95, 0.985) * c)
+			var k := Vector3(0.93, 0.86, 0.97)        # roof / deck end up ~6 cm inside: more than a shadow-map texel on phones too
+			proxy.transform = mi.transform * Transform3D(Basis.from_scale(k), c - k * c)
 			proxy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 			body.add_child(proxy)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -295,6 +296,7 @@ static func _dress_prepared(body: Node3D, shell: MeshInstance3D, body_id: String
 		"sedan":
 			parts.append(_box(Vector3(w * 0.52, 0.03, 0.12), Vector3(x0, deck + 0.005, rear_z - 0.14), body_mat))
 	for p: MeshInstance3D in parts:
+		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # a thin wing's shadow aliases into a ripple across the deck
 		body.add_child(p)
 
 
