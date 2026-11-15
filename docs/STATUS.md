@@ -427,6 +427,14 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 搵過 CC0 高質車模（兩輪搜尋），冇搵到可靠來源；低模車造型未改。
 - 測試：全套通過（evidence/tests/B100-*）。
 
+**B101（2026-11-16）白車重造 + VS 電腦選單（Penny：「白色個架好玩具材質、起角既」「對電腦三個難度做咩要分開三格」）**
+- SPORT COUPE 車身換成自己用 Blender 建模（`tools/blender/build_coupe.py` → `coupe_body.glb`，`tools/build_coupe.gd` 打包）：截面放樣 + 細分曲面，低身長車頭、前翼子板隆起、闊車尾、車窗內傾；兩端用兩圈內縮環收口（單一大 n-gon 細分會起星形波紋）。約 1.8 萬三角。車輪沿用原 CC0 Quaternius 車輪。
+- 試過直接細分 / 放鬆原本嘅低模（`tools/blender/smooth_body.py`）：原模三角形分佈唔均，細分後表面起波紋，放棄；腳本保留作紀錄。
+- 光滑車身喺日光下出現菱形陰影瑕疵（shadow acne，關陰影即消失可證）：車殼本身唔投影，改由縮細幾厘米嘅影子替身投影（所有 prepared 車都用），路面陰影照有。
+- 選單：模式頁「VS 電腦」由三格合併為一格，揀咗之後入新嘅「選擇難度」頁（簡單／普通／困難，各有一句說明）；返回由選車頁返難度頁再返模式頁。模式頁由 9 格變 7 格。
+- 測試：全套通過（evidence/tests/B101-*，menu 測試加咗難度頁流程）；四尺寸 + 觸控模擬截圖 `evidence/web/LOCAL101-*.png`。
+- 未驗證：真 iPhone／iPhone Duo；新車身三角數多咗，手機幀率影響未知。STREET SEDAN、V8 MUSCLE 仍然係原本低模。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

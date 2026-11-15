@@ -167,6 +167,17 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 		if mi.name == "Body":
 			mi.name = "Shell"
 			body.add_child(mi)
+			# Smooth, dense bodies catch their own sun shadow as a diamond pattern (shadow acne). The
+			# shell casts no shadow itself; a copy shrunk a few centimetres inside it does, so the shadow
+			# it throws onto the paint always lies below the surface. The road still gets the car's shadow.
+			var proxy := MeshInstance3D.new()
+			proxy.name = "ShadowProxy"
+			proxy.mesh = mi.mesh
+			var c := mi.mesh.get_aabb().get_center()
+			proxy.transform = mi.transform * Transform3D(Basis.from_scale(Vector3(0.97, 0.95, 0.985)), c - Vector3(0.97, 0.95, 0.985) * c)
+			proxy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			body.add_child(proxy)
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			continue
 		var pivot := Node3D.new()
 		pivot.name = mi.name

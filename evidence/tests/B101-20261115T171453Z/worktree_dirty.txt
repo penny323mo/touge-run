@@ -1,0 +1,27 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/assets/models/cars/coupe.scn
+ M game/scripts/physics/car_visual_builder.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_menu.gd
+?? evidence/tests/B101-20261115T171453Z/
+?? evidence/web/LOCAL101-coupe-menu-0.png
+?? evidence/web/LOCAL101-coupe-menu-1.png
+?? evidence/web/LOCAL101-coupe-menu-2.png
+?? evidence/web/LOCAL101-coupe-menu.png
+?? evidence/web/LOCAL101-coupe-new-a.png
+?? evidence/web/LOCAL101-coupe-new-b.png
+?? evidence/web/LOCAL101-coupe-race-low.png
+?? evidence/web/LOCAL101-coupe-race.png
+?? evidence/web/LOCAL101-coupe-shadow.png
+?? evidence/web/LOCAL101-coupe.png
+?? evidence/web/LOCAL101-coupe2.png
+?? evidence/web/LOCAL101-level.png
+?? evidence/web/LOCAL101-mode.png
+?? evidence/web/LOCAL101-sedan-shadow.png
+?? evidence/web/LOCAL101-tofu-shadow.png
+?? game/assets/models/cars/quaternius_coupe_wheels.scn
+?? tools/blender/build_coupe.py
+?? tools/blender/smooth_body.py
+?? tools/build_coupe.gd
+?? tools/build_coupe.gd.uid

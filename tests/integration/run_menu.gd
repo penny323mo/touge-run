@@ -59,12 +59,26 @@ func _run() -> void:
 	_check(int(menu.get("page")) == P.MAIN, "BACK from settings -> main menu")
 	# mode
 	(mains[0] as Button).pressed.emit()
-	_check(int(menu.get("page")) == P.MODE and _vis(modes) == 9 and modes.size() == MenuScript.MODES.size(), "mode page lists all 9 modes")
+	_check(int(menu.get("page")) == P.MODE and _vis(modes) == 7 and modes.size() == MenuScript.MODE_MENU.size(), "mode page lists the 7 kinds of game (racing the computer is one entry)")
 	for i in modes.size():
 		var b := modes[i] as Button
 		_check(b.position.x >= 0.0 and b.position.x + b.size.x <= menu.size.x + 0.5 and b.position.y + b.size.y <= menu.size.y + 0.5, "mode %d is on screen" % i)
-		_check(Loc.ZH.has(MenuScript.MODES[i][0]) and Loc.ZH.has(MenuScript.MODES[i][1]), "mode %d has translated name and description" % i)
-	(modes[5] as Button).pressed.emit()
+		var entry: Array = MenuScript._mode_entry(MenuScript.MODE_MENU[i])
+		_check(Loc.ZH.has(entry[0]) and Loc.ZH.has(entry[1]), "mode %d has translated name and description" % i)
+	# racing the computer: one entry, then the level
+	var levels: Array = menu.get("_level_buttons")
+	(modes[1] as Button).pressed.emit()
+	_check(int(menu.get("page")) == P.LEVEL and _vis(levels) == 3 and _vis(modes) == 0 and Loc.ZH.has("SELECT DIFFICULTY"), "VS CPU -> difficulty page with three levels")
+	for i in levels.size():
+		var lb := levels[i] as Button
+		_check(lb.position.x >= 0.0 and lb.position.x + lb.size.x <= menu.size.x + 0.5 and lb.position.y + lb.size.y <= menu.size.y + 0.5 and Loc.ZH.has(MenuScript.LEVEL_NOTES[i]), "level %d is on screen and described" % i)
+	(levels[2] as Button).pressed.emit()
+	_check(int(menu.get("page")) == P.CAR and GameConfig.versus == 3 and not GameConfig.chase and SaveService.number("versus", 0) == 3, "picking HARD sets it and goes to the car page")
+	menu.call("go_back")
+	_check(int(menu.get("page")) == P.LEVEL, "BACK from the car page -> difficulty page (versus)")
+	menu.call("go_back")
+	_check(int(menu.get("page")) == P.MODE, "BACK again -> mode page")
+	(modes[3] as Button).pressed.emit()
 	_check(int(menu.get("page")) == P.CAR and GameConfig.chase and not GameConfig.chase_lead and SaveService.number("versus", 0) == 5, "picking a mode sets it and goes to the car page")
 	_check(_vis(cars) == cars.size() and _vis(tracks) == 0 and start.visible and start.text == Loc.t("NEXT"), "car page: car list + NEXT, no course list")
 	(cars[1] as Button).pressed.emit()
@@ -74,7 +88,7 @@ func _run() -> void:
 	menu.call("go_back")
 	menu.call("go_back")
 	_check(int(menu.get("page")) == P.MODE, "BACK twice from the course page -> mode page")
-	(modes[7] as Button).pressed.emit()
+	(modes[5] as Button).pressed.emit()
 	_check(GameConfig.rally and start.text == Loc.t("START"), "rally: the car page starts the run directly (no course to choose)")
 	menu.call("go_back")
 	menu.call("go_back")

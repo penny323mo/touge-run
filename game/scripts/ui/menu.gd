@@ -14,7 +14,7 @@ const BACKDROP_SEED := 77
 const BACKDROP_S := 250.0                    ## metres along the backdrop road where the car is parked
 const PARK_YAW := 0.62                       ## parked across the lane, nose towards the camera side
 
-enum Page { TITLE, MAIN, MODE, CAR, COURSE, SETTINGS }
+enum Page { TITLE, MAIN, MODE, CAR, COURSE, SETTINGS, LEVEL }
 ## Mode page entries, in GameConfig.set_mode_index order: [name, one-line description].
 const MODES: Array = [
 	["TIME ATTACK", "Alone against the clock"],
@@ -27,12 +27,18 @@ const MODES: Array = [
 	["ENDLESS RALLY", "Random road, no finish: go as far as you can"],
 	["DRIFT ATTACK", "Score by sliding: reach the medal points before time runs out"],
 ]
-const PAGE_TITLES: Array = ["", "MAIN MENU", "SELECT MODE", "SELECT CAR", "SELECT COURSE", "SETTINGS"]
+## What the mode page lists: one entry per kind of game, as a GameConfig mode index. Racing the
+## computer is ONE entry (index 1); its three levels are chosen on the next page.
+const MODE_MENU: Array[int] = [0, 1, 4, 5, 6, 7, 8]
+const VS_ENTRY := ["VS CPU", "Side by side start, first to the flag"]
+const LEVEL_NOTES: Array[String] = ["Slower rival: learn the course", "An even fight", "Fast rival: only a clean run wins"]
+const PAGE_TITLES: Array = ["", "MAIN MENU", "SELECT MODE", "SELECT CAR", "SELECT COURSE", "SETTINGS", "SELECT DIFFICULTY"]
 
 var page: int = Page.TITLE
 var _back: Button
 var _main_buttons: Array[Button] = []
 var _mode_buttons: Array[Button] = []
+var _level_buttons: Array[Button] = []
 var _set_buttons: Array[Button] = []
 var _music: AudioStreamPlayer
 var _font: Font
@@ -254,10 +260,14 @@ func _build_ui() -> void:
 		mb.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		mb.pressed.connect(set_page.bind(int(def[1])))
 		_main_buttons.append(mb)
-	for i in MODES.size():
-		var b := _button(Loc.t(MODES[i][0]), 24)
-		b.pressed.connect(_pick_mode.bind(i))
+	for mi: int in MODE_MENU:
+		var b := _button(Loc.t(_mode_entry(mi)[0]), 24)
+		b.pressed.connect(_pick_mode.bind(mi))
 		_mode_buttons.append(b)
+	for i in Rival.LEVELS.size():
+		var lb := _button(Loc.t(String(Rival.LEVELS[i]["name"])), 30)
+		lb.pressed.connect(_pick_level.bind(i + 1))
+		_level_buttons.append(lb)
 	# Settings: the same choices as the in-race pause menu, reachable before driving.
 	_lang_button = _button("", 22)
 	_lang_button.pressed.connect(func() -> void:
@@ -295,7 +305,7 @@ func _build_ui() -> void:
 
 ## Show one page: only its own controls are visible.
 func set_page(p: int) -> void:
-	page = clampi(p, Page.TITLE, Page.SETTINGS)
+	page = clampi(p, Page.TITLE, Page.LEVEL)
 	GameConfig.menu_page = page
 	for b: Button in _track_buttons:
 		b.visible = page == Page.COURSE
@@ -307,6 +317,8 @@ func set_page(p: int) -> void:
 		b.visible = page == Page.MAIN
 	for b: Button in _mode_buttons:
 		b.visible = page == Page.MODE
+	for b: Button in _level_buttons:
+		b.visible = page == Page.LEVEL
 	for b: Button in _set_buttons:
 		b.visible = page == Page.SETTINGS
 	_back.visible = page != Page.TITLE
@@ -325,10 +337,27 @@ func go_back() -> void:
 			set_page(Page.TITLE)
 		Page.MODE, Page.SETTINGS:
 			set_page(Page.MAIN)
-		Page.CAR:
+		Page.LEVEL:
 			set_page(Page.MODE)
+		Page.CAR:
+			set_page(Page.LEVEL if _plain_versus() else Page.MODE)
 		Page.COURSE:
 			set_page(Page.CAR)
+
+
+## Racing the computer side by side (not a chase battle, which has no level to choose).
+static func _plain_versus() -> bool:
+	return GameConfig.versus > 0 and not GameConfig.chase
+
+
+## [name, description] of a mode-page entry.
+## Which mode-page entry the current mode belongs to.
+static func _mode_entry_index() -> int:
+	return MODE_MENU.find(1 if _plain_versus() else GameConfig.mode_index())
+
+
+static func _mode_entry(mode_i: int) -> Array:
+	return VS_ENTRY if mode_i == 1 else MODES[mode_i]
 
 
 ## The page's main action (START / NEXT button, Enter).
@@ -339,6 +368,8 @@ func advance() -> void:
 		Page.MAIN:
 			set_page(Page.MODE)
 		Page.MODE:
+			set_page(Page.LEVEL if _plain_versus() else Page.CAR)
+		Page.LEVEL:
 			set_page(Page.CAR)
 		Page.CAR:
 			if GameConfig.rally:
@@ -350,7 +381,19 @@ func advance() -> void:
 
 
 func _pick_mode(i: int) -> void:
+	if i == 1:                                # racing the computer: the level comes next
+		if not _plain_versus():
+			GameConfig.set_mode_index(1)
+		SaveService.set_number("versus", GameConfig.mode_index())
+		set_page(Page.LEVEL)
+		return
 	GameConfig.set_mode_index(i)
+	SaveService.set_number("versus", GameConfig.mode_index())
+	set_page(Page.CAR)
+
+
+func _pick_level(level: int) -> void:
+	GameConfig.set_mode_index(level)
 	SaveService.set_number("versus", GameConfig.mode_index())
 	set_page(Page.CAR)
 
@@ -453,12 +496,18 @@ func _layout() -> void:
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
 	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(2, 104.0, 22.0), 22.0)
-	_grid(_mode_buttons, 2, Vector2(410.0, 96.0), _grid_top(5, 96.0))
+	_grid(_mode_buttons, 2, Vector2(410.0, 96.0), _grid_top(4, 96.0))
+	_grid(_level_buttons, 1, Vector2(440.0, 104.0), _grid_top(3, 104.0, 22.0), 22.0)
+	for i in _level_buttons.size():
+		for sn: String in ["normal", "hover"]:
+			var lsb := _level_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat
+			lsb.border_color = ACCENT if i + 1 == GameConfig.versus else Color(1, 1, 1, 0.18)
+			lsb.content_margin_bottom = 30.0
 	_grid(_set_buttons, 2, Vector2(410.0, 70.0), _grid_top(5, 70.0))
 	for i in _mode_buttons.size():
 		for sn: String in ["normal", "hover"]:           # the current mode is lit; the description sits under the name
 			var msb := _mode_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat
-			msb.border_color = ACCENT if i == GameConfig.mode_index() else Color(1, 1, 1, 0.18)
+			msb.border_color = ACCENT if i == _mode_entry_index() else Color(1, 1, 1, 0.18)
 			msb.content_margin_bottom = 30.0
 		_mode_buttons[i].add_theme_font_size_override("font_size", fit_font_size(_font, _mode_buttons[i].text, _mode_buttons[i].size.x - 36.0, 26, 14))
 	for b: Button in _set_buttons:
@@ -665,7 +714,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif page == Page.CAR and (key == KEY_LEFT or key == KEY_RIGHT or key == KEY_UP or key == KEY_DOWN):
 			_select_car(posmod(_car_i + (1 if key == KEY_RIGHT or key == KEY_DOWN else -1), _cars.size()))
 		elif page == Page.MODE and (key == KEY_UP or key == KEY_DOWN):
-			GameConfig.set_mode_index(posmod(GameConfig.mode_index() + (1 if key == KEY_DOWN else -1), MODES.size()))
+			GameConfig.set_mode_index(MODE_MENU[posmod(_mode_entry_index() + (1 if key == KEY_DOWN else -1), MODE_MENU.size())])
+			SaveService.set_number("versus", GameConfig.mode_index())
+			_layout()
+		elif page == Page.LEVEL and (key == KEY_UP or key == KEY_DOWN):
+			GameConfig.set_mode_index(1 + posmod(GameConfig.versus - 1 + (1 if key == KEY_DOWN else -1), Rival.LEVELS.size()))
 			SaveService.set_number("versus", GameConfig.mode_index())
 			_layout()
 
@@ -808,8 +861,14 @@ func _draw_badges() -> void:
 	if page == Page.MODE:
 		for i in _mode_buttons.size():
 			var mr := Rect2(_mode_buttons[i].position, _mode_buttons[i].size)
-			var d := Loc.t(MODES[i][1])
+			var d := Loc.t(_mode_entry(MODE_MENU[i])[1])
 			_badges.draw_string(_font, Vector2(mr.position.x + 18.0, mr.end.y - 16.0), d, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_font_size(_font, d, mr.size.x - 30.0, 18, 12), Color(1, 1, 1, 0.7))
+		return
+	if page == Page.LEVEL:
+		for i in _level_buttons.size():
+			var lr := Rect2(_level_buttons[i].position, _level_buttons[i].size)
+			var ld := Loc.t(LEVEL_NOTES[i])
+			_badges.draw_string(_font, Vector2(lr.position.x + 18.0, lr.end.y - 16.0), ld, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_font_size(_font, ld, lr.size.x - 30.0, 18, 12), Color(1, 1, 1, 0.7))
 		return
 	if page != Page.COURSE:
 		return
