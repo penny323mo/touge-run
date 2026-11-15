@@ -66,6 +66,7 @@ var stage: RallyStage                           ## endless rally: the road is la
 var rally: RallyRules
 var drift_run: bool = false                     ## drift attack: points against a time limit
 var _drift_timed_out: bool = false
+var _drift_rank: int = 0                        ## drift attack: medal the banked score has reached so far
 var _run_counts: bool = true                    ## false for dev starts (?s=): nothing is saved
 var _next_gate: int = 0
 var _route_timer: float = 0.0
@@ -808,6 +809,7 @@ func restart_run() -> void:
 	_split_text = ""
 	drift_score.reset()
 	_drift_timed_out = false
+	_drift_rank = 0
 	ghost_rec.clear()
 	_ghost_index = -1
 	_wall_hit_pending = false
@@ -986,6 +988,12 @@ func _update_run(delta: float) -> void:
 			var left := DriftRules.limit_s(_pace_ms()) - director.elapsed
 			hud.drift_left_s = maxf(left, 0.0)
 			hud.drift_goal = DriftRules.goal(drift_score.total + int(drift_score.chain), _pace_ms())
+			var rank_now := DriftRules.rank_for(drift_score.total, _pace_ms())
+			if rank_now > _drift_rank:            # the banked score just reached a medal: say so
+				_drift_rank = rank_now
+				_split_text = Loc.t("%s REACHED") % Loc.t(Medals.NAMES[rank_now])
+				_split_timer = 2.5
+				_play(_beep)
 			if left <= 0.0:
 				_drift_timed_out = true
 				director.abort()

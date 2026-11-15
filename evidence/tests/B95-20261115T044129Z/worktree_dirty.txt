@@ -1,0 +1,7 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_drift.gd
+ M tests/unit/test_drift_rules.gd
+?? evidence/tests/B95-20261115T044129Z/

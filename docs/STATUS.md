@@ -386,6 +386,12 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：T1 120/120（新增 `test_drift_rules.gd` 4 個）；新 T2 `run_drift.gd`（守規矩跑一圈 83.9 秒到終點、唔留圈速；停車到時限結束、已有分數照攞金牌同存檔）。四個尺寸截圖 `evidence/web/LOCAL94-*.png`。證據 `evidence/tests/B94b-20261114T120451Z`。
 - 未驗證：獎牌分數係按公式估，未有真人甩尾數據校準（自動駕駛唔識甩尾，一圈得 100 分左右）；真 iPhone／iPhone Duo。
 
+**B95（2026-11-15）甩尾挑戰收尾**
+- 跑緊嘅時候，已入袋分數一到獎牌線就彈「銅牌／銀牌／金牌達成！」加提示音。
+- 選賽道頁喺甩尾挑戰模式下：賽道資料顯示甩尾最佳分同下個獎牌分數；賽道列表嘅獎牌圓點改為顯示甩尾挑戰獎牌（`Menu.course_medal()`），唔再顯示計時賽圈速。
+- 測試：T1 120/120、T2 全綠（`evidence/tests/B95-20261115T044129Z`）；四個尺寸 `evidence/web/LOCAL95-course-*.png`。
+- 未驗證：真 iPhone／iPhone Duo；獎牌分數仍未有真人數據校準。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

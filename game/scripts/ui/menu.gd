@@ -575,6 +575,13 @@ func _select_car(i: int) -> void:
 		_badges.queue_redraw()
 
 
+## Medal shown beside a course in the list: the lap medal, or the drift attack medal in that mode.
+static func course_medal(run_key: String, car_id: String) -> int:
+	if GameConfig.drift:
+		return DriftRules.rank_for(SaveService.best_drift(GameConfig.mode_key(run_key), car_id), Medals.pace_ms(run_key))
+	return Medals.rank_for(SaveService.best_ms(run_key, car_id), Medals.pace_ms(run_key))
+
+
 static func mode_label(versus: int, traffic: bool = false, chase: bool = false, lead: bool = false) -> String:
 	if GameConfig.drift and versus == 0 and not traffic and not chase:
 		return Loc.t("MODE:  DRIFT")
@@ -686,6 +693,18 @@ func _draw_course_card(col_w: float) -> void:
 	_text(Loc.t("%d corners") % _corners, Vector2(tx, ty + 56), 18, Color(1, 1, 1, 0.75))
 	var blurb := Loc.t(String(_tracks[_track_i]["blurb"]))
 	_text(blurb, Vector2(tx, ty + 84), fit_font_size(_font, blurb, 28.0 + col_w - tx, 15, 10), Color(1, 1, 1, 0.6))
+	if GameConfig.drift:                      # drift attack: the course's record is a score, with its own medals
+		var dkey := GameConfig.mode_key(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse))
+		var dbest := SaveService.best_drift(dkey, _cars[_car_i]["id"])
+		var dpace := Medals.pace_ms(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse))
+		var dmedal := DriftRules.rank_for(dbest, dpace)
+		_text(Loc.t("BEST"), Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
+		_text(Loc.t("%d pts") % dbest if dbest > 0 else "-", Vector2(tx, ty + 132), 22, Color(1.0, 0.86, 0.3))
+		if dmedal > 0:
+			draw_circle(Vector2(tx + 118, ty + 124), 8.0, Medals.COLORS[dmedal])
+		if dmedal < Medals.Rank.GOLD and dpace > 0:
+			_text("%s %s" % [Loc.t(Medals.NAMES[dmedal + 1]), Loc.t("%d pts") % DriftRules.target(dmedal + 1, dpace)], Vector2(tx, ty + 152), 13, Medals.COLORS[dmedal + 1])
+		return
 	var best := SaveService.best_ms(TrackCatalog.run_key(_tracks[_track_i], GameConfig.reverse), _cars[_car_i]["id"])
 	_text(Loc.t("BEST"), Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
 	_text(SaveService.format_ms(best), Vector2(tx, ty + 132), 22, Color(1.0, 0.86, 0.3))
@@ -734,7 +753,7 @@ func _draw_badges() -> void:
 		var r := _track_rect(i)
 		for k in 2:
 			var key := TrackCatalog.run_key(_tracks[i], k == 1)
-			var rank := Medals.rank_for(SaveService.best_ms(key, _cars[_car_i]["id"]), Medals.pace_ms(key))
+			var rank := course_medal(key, String(_cars[_car_i]["id"]))
 			var c := Vector2(r.end.x - 42.0 + k * 22.0, r.get_center().y)
 			if rank > 0:
 				_badges.draw_circle(c, 8.0, Medals.COLORS[rank])

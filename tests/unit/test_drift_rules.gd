@@ -32,9 +32,17 @@ func test_drift_attack_is_a_mode_with_its_own_records() -> void:
 	check(GameConfig.drift and not GameConfig.rally and GameConfig.versus == 0 and not GameConfig.traffic and not GameConfig.chase and GameConfig.mode_index() == 8, "8 = drift attack, nothing else on")
 	check(GameConfig.mode_key("TRK-01") == "TRK-01-DRF", "own records key")
 	check(preload("res://game/scripts/ui/menu.gd").mode_label(0) == Loc.t("MODE:  DRIFT"), "the mode button names it")
+	var menu := preload("res://game/scripts/ui/menu.gd")
+	var pace := Medals.pace_ms("TRK-01")
+	SaveService.wipe()
+	SaveService.submit_drift("TRK-01-DRF", "gt", DriftRules.target(Medals.Rank.SILVER, pace))
+	check(menu.course_medal("TRK-01", "gt") == Medals.Rank.SILVER, "course list shows the drift attack medal in this mode")
+	GameConfig.set_mode_index(0)
+	check(menu.course_medal("TRK-01", "gt") == Medals.Rank.NONE, "and the lap medal (none yet) in time attack")
+	SaveService.wipe()
 	GameConfig.set_mode_index(7)
 	check(GameConfig.rally and not GameConfig.drift, "7 is still the rally")
 	GameConfig.set_mode_index(0)
 	check(not GameConfig.drift and GameConfig.mode_key("TRK-01") == "TRK-01", "back to time attack")
-	for k: String in ["DRIFT ATTACK", "MODE:  DRIFT", "%d / %d     TIME  %.1f", "%d pts", "NEW BEST SCORE", "BEST  %d pts", "best chain %d"]:
+	for k: String in ["%s REACHED", "DRIFT ATTACK", "MODE:  DRIFT", "%d / %d     TIME  %.1f", "%d pts", "NEW BEST SCORE", "BEST  %d pts", "best chain %d"]:
 		check(Loc.ZH.has(k), "translated: " + k)

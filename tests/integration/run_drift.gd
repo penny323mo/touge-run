@@ -79,6 +79,7 @@ func _run() -> void:
 	await process_frame
 	res = hud.results.get("drift_run", {})
 	_check(dir.phase == RaceDirector.Phase.FINISHED and absf(dir.elapsed - limit) < 0.2 and bool(res.get("timed_out", false)), "parked: the run ends when the limit is up (%.1f s)" % dir.elapsed)
+	_check(int(main.get("_drift_rank")) == Medals.Rank.GOLD and String(main.get("_split_text")) == Loc.t("%s REACHED") % Loc.t("GOLD"), "reaching a medal is announced while driving")
 	_check(int(res.get("points", 0)) == gold + 40 and int(res.get("medal", 0)) == Medals.Rank.GOLD and bool(res.get("new_best", false)), "the banked points still count: gold, new best (%s)" % str(res))
 	_check(SaveService.best_drift("TRK-01-DRF", "gt") == gold + 40 and SaveService.best_drift("TRK-01", "gt") == 0 and SaveService.best_ms("TRK-01", "gt") == 0, "best score saved under the mode's own key only")
 	hud.queue_redraw()
