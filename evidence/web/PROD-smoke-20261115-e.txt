@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+e52da05c  files 12  failures 0  index cache-control: no-cache
+first deploy attempt returned 'Error: Not authorized' (transient; vercel whoami fine), retry succeeded. playwright prod check e52da05c: title / car page / TRK-01 race with the coated paint and glass (PROD75-*.png), median 120 fps desktop, console errors 0
