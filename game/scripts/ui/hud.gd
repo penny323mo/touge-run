@@ -172,6 +172,11 @@ func _ready() -> void:
 	results_panel.add_child(results_menu_button)
 	_place(results_menu_button, Control.PRESET_CENTER, Rect2(108, 120, 198, 84))
 	rotate_panel = _overlay(Loc.t("Rotate your phone to landscape"))
+	# Same plates as the front end; each panel's main action is the red one.
+	for panel: Control in [pause_panel, controls_panel, results_panel]:
+		for c: Node in panel.get_children():
+			if c is Button:
+				UiStyle.plate(c as Button, c == resume_button or c == retry_button or c == controls_back_button)
 	get_viewport().size_changed.connect(queue_redraw)
 
 
@@ -379,8 +384,9 @@ func _draw_results(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.55))
 	var c := vp * 0.5
 	var card := Rect2(c + Vector2(-340, -250), Vector2(680, 480))
-	draw_rect(card, Color(0.04, 0.045, 0.055, 0.94))
-	draw_rect(Rect2(card.position, Vector2(card.size.x, 6)), Color(0.86, 0.12, 0.1))
+	draw_rect(card, Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.94))
+	draw_rect(Rect2(card.position, Vector2(card.size.x, 8)), UiStyle.ACCENT)
+	draw_rect(Rect2(card.position + Vector2(0, 8), Vector2(card.size.x, 3)), UiStyle.AMBER)
 	if results.has("drift_run"):
 		var dr: Dictionary = results["drift_run"]
 		var medal := int(dr["medal"])
@@ -573,22 +579,32 @@ func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
 
 func _overlay(text: String) -> ColorRect:
 	var p := ColorRect.new()
-	p.color = Color(0, 0, 0, 0.6)
+	p.color = Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.74)
 	p.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	p.visible = false
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", 44)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	p.add_child(l)
 	_place(l, Control.PRESET_CENTER, Rect2(-420, -110, 840, 80))
+	# a short title sits on a dark board with the amber edge (red is kept for the panel's main action)
+	if ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x < 300.0:
+		var board := StyleBoxFlat.new()
+		board.bg_color = Color(0.1, 0.115, 0.15, 0.96)
+		board.skew = Vector2(UiStyle.SLANT, 0.0)
+		board.border_width_bottom = 5
+		board.border_color = UiStyle.AMBER
+		l.add_theme_stylebox_override("normal", board)
+		_place(l, Control.PRESET_CENTER, Rect2(-170, -116, 340, 76))
 	add_child(p)
 	return p
 
 
 func _build_controls_panel() -> void:
 	controls_panel = _overlay(Loc.t("CONTROLS"))
-	controls_panel.color = Color(0.03, 0.03, 0.04, 1.0)      # opaque: the pause menu underneath must not show through
+	controls_panel.color = UiStyle.INK      # opaque: the pause menu underneath must not show through
 	(controls_panel.get_child(0) as Label).offset_top = -300
 	(controls_panel.get_child(0) as Label).offset_bottom = -230
 	easy_button = Button.new()

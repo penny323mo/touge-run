@@ -401,6 +401,12 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：全套通過（見 evidence/tests/B96-*）；四個尺寸六頁截圖 `evidence/web/LOCAL96-*.png`。
 - 未驗證：真 iPhone／iPhone Duo；menu 而家要畫一段真賽道，手機載入時間同幀率未知（桌面正常）。
 
+**B97（2026-11-15）賽中面板跟新 menu 風格**
+- 新增 `UiStyle`（紅／琥珀／INK／斜度同 `plate()`）；暫停、操控設定、結果卡嘅按鈕全部改成斜板，每個面板嘅主要動作（繼續／再嚟一次／返回）係紅色。
+- 面板標題放喺深色斜板上（琥珀底邊）；遮罩同結果卡底色改為 INK，結果卡頂邊紅 + 琥珀。位置尺寸冇改。
+- 測試：全套通過（evidence/tests/B97-*）；四個尺寸 `evidence/web/LOCAL97-{pause,controls,result}-*.png`。
+- 未驗證：真 iPhone／iPhone Duo；觸控畫面右上角嘅暫停／重置掣未改樣。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

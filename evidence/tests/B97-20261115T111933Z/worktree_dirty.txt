@@ -1,0 +1,16 @@
+ M game/scripts/ui/hud.gd
+?? evidence/tests/B97-20261115T111933Z/
+?? evidence/web/LOCAL97-controls-1280x590.png
+?? evidence/web/LOCAL97-controls-668x902.png
+?? evidence/web/LOCAL97-controls-844x390.png
+?? evidence/web/LOCAL97-controls-951x640.png
+?? evidence/web/LOCAL97-pause-1280x590.png
+?? evidence/web/LOCAL97-pause-668x902.png
+?? evidence/web/LOCAL97-pause-844x390.png
+?? evidence/web/LOCAL97-pause-951x640.png
+?? evidence/web/LOCAL97-result-1280x590.png
+?? evidence/web/LOCAL97-result-668x902.png
+?? evidence/web/LOCAL97-result-844x390.png
+?? evidence/web/LOCAL97-result-951x640.png
+?? game/scripts/ui/ui_style.gd
+?? game/scripts/ui/ui_style.gd.uid
