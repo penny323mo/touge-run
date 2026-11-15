@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+c7755aba  files 12  failures 0  index cache-control: no-cache
+playwright prod check c7755aba: title / mode / car / course pages with the road backdrop (PROD72-*.png), start -> race loads, median 120 fps desktop, console errors 0
