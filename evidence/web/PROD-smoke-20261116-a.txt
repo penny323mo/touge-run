@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+f6547b30  files 12  failures 0  index cache-control: no-cache
+playwright prod check f6547b30 (touch emulation 844x390): TRK-01 coupe auto run, touch layout shown (PROD76-phone-race.png), median 120 fps on the desktop GPU, console errors 0
