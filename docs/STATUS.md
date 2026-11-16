@@ -452,6 +452,12 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：全套通過（evidence/tests/B104-*）。選車頁四尺寸 + 兩個觸控模擬 `evidence/web/LOCAL104-car-*.png`；新車 `LOCAL103-*`、`LOCAL104-race-*`。
 - 未驗證：真 iPhone／iPhone Duo；新車 6–10 萬三角，手機幀率未知；TRACK RACER 嘅 Tripo 使用條款未確認；新車操控數值係我定嘅，未有人試過手感。
 
+**B105（2026-11-16）車色（Penny：「上返色，然後加入每架車可設定幾種唔同顏色」）**
+- 每架車 5 隻色（`CarCatalog.PAINTS`，第一隻係預設）；選車頁數值下面加一行色板，撳即換色，揀咗嘅色按車存檔（`paint_<id>`）。對手同車流用預設色。
+- 預設色調鮮咗；淺色車漆亮度上限由 0.5 放寬到 0.6。TRACK RACER 係貼圖車身，顏色係乘落貼圖度。
+- 測試：T1 121/121、T2 全綠（evidence/tests/B105-*）；色板四尺寸 + 觸控模擬 `evidence/web/LOCAL105-paint-*.png`。
+- 未驗證：真 iPhone／iPhone Duo。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
