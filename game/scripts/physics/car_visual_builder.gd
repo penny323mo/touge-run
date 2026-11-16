@@ -232,6 +232,7 @@ static func _two_tone(visual: Node3D, top: Color, bottom: Color, split: float) -
 	var ab := shell.get_aabb()
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://game/assets/shaders/two_tone.gdshader")
+	top = paint_base(top, 0.1) * 0.8                # same cap as the other paints: a pure white shell burns out and loses its shape
 	sm.set_shader_parameter("top", Vector3(top.r, top.g, top.b))
 	sm.set_shader_parameter("bottom", Vector3(bottom.r, bottom.g, bottom.b))
 	sm.set_shader_parameter("split", ab.position.y + ab.size.y * split)
@@ -401,11 +402,14 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.albedo_color = Color(0.7, 0.33, 0.04)
 			m.roughness = 0.25
 			m.metallic_specular = 0.6
-		"Headlights":
-			m.albedo_color = Color(0.9, 0.9, 0.85)
+		"Headlights":                       # a lens, not a white block: glassy, faintly lit by day
+			m.albedo_color = Color(0.6, 0.62, 0.64)
+			m.metallic = 0.7
+			m.roughness = 0.12
 			m.emission_enabled = true
 			m.emission = Color(1.0, 0.96, 0.86)
-			m.emission_energy_multiplier = 0.7
+			m.emission_energy_multiplier = 0.22
+			m.next_pass = coat(0.8, 0.08, 0.0)
 		"TailLights", "BrakeLight":
 			m.albedo_color = Color(0.5, 0.02, 0.02)
 			m.emission_enabled = true

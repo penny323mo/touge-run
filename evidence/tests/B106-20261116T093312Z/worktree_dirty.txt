@@ -1,0 +1,21 @@
+ M game/assets/models/cars/hyper.scn
+ M game/assets/models/cars/pod.scn
+ M game/assets/models/cars/racer.scn
+ M game/scripts/physics/car_visual_builder.gd
+?? evidence/tests/B106-20261116T093312Z/
+?? evidence/web/LOCAL106-after-coupe.png
+?? evidence/web/LOCAL106-after-gt.png
+?? evidence/web/LOCAL106-after-hyper.png
+?? evidence/web/LOCAL106-after-muscle.png
+?? evidence/web/LOCAL106-after-pod.png
+?? evidence/web/LOCAL106-after-racer.png
+?? evidence/web/LOCAL106-after-sedan.png
+?? evidence/web/LOCAL106-after-tofu.png
+?? evidence/web/LOCAL106-review-coupe.png
+?? evidence/web/LOCAL106-review-gt.png
+?? evidence/web/LOCAL106-review-hyper.png
+?? evidence/web/LOCAL106-review-muscle.png
+?? evidence/web/LOCAL106-review-pod.png
+?? evidence/web/LOCAL106-review-racer.png
+?? evidence/web/LOCAL106-review-sedan.png
+?? evidence/web/LOCAL106-review-tofu.png

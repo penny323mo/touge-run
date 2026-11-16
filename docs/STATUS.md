@@ -458,6 +458,12 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：T1 121/121、T2 全綠（evidence/tests/B105-*）；色板四尺寸 + 觸控模擬 `evidence/web/LOCAL105-paint-*.png`。
 - 未驗證：真 iPhone／iPhone Duo。
 
+**B106（2026-11-16）車身檢視（Penny：「有啲仲係好似積木咁樣，好唔真實」）**
+- 八架車逐架影近鏡（`evidence/web/LOCAL106-review-*.png` 改前、`LOCAL106-after-*.png` 改後）。
+- 改咗：HYPER GT 車身 4.6 萬 → 11 萬三角、AERO POD 4.6 萬 → 9 萬（減面太狠令車頭起摺）；TOFU HATCH 白色壓低亮度（之前曬成一片白、冇形）；車燈材質由發光白方塊改為有反射嘅燈罩。
+- **冇解決**：V8 MUSCLE、STREET SEDAN 係 3–6 千三角嘅低模，稜角係模型本身，改材質救唔到；TOFU HATCH 係自己建模嘅方正造型，細節少。TRACK RACER 車頭蓋凹凸係 AI 模型本身。
+- 測試：全套通過（evidence/tests/B106-*）。未驗證：真 iPhone／iPhone Duo；面數加咗，手機幀率未知。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。
