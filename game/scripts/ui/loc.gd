@@ -10,6 +10,19 @@ const NAME_ZH := "中文"
 ## Game title on the title screen (kept here so the font subset includes it).
 const NAME_GAME_ZH := "山道疾走"
 
+## Roadside advertising in the city: invented brands only (no real company, product or slogan).
+## [brand, line underneath, board colour, text colour]
+const AD_BOARDS: Array = [
+	["山道汽水", "TOUGE SODA  ·  冰凍先好飲", Color(0.05, 0.35, 0.75), Color(1, 1, 1)],
+	["疾走輪胎", "SHISSOU TYRES  ·  抓地靠我", Color(0.08, 0.08, 0.09), Color(1.0, 0.82, 0.1)],
+	["夜霧咖啡", "NIGHT MIST COFFEE  ·  24 小時", Color(0.3, 0.16, 0.08), Color(1.0, 0.93, 0.8)],
+	["峠茶餐廳", "PASS CAFE  ·  菠蘿包出爐", Color(0.78, 0.1, 0.08), Color(1, 1, 1)],
+	["極速快遞", "KYOKUSOKU EXPRESS  ·  即日送達", Color(0.95, 0.6, 0.05), Color(0.08, 0.08, 0.09)],
+	["豆腐日日鮮", "FRESH TOFU DAILY  ·  山水製造", Color(0.92, 0.92, 0.88), Color(0.1, 0.3, 0.2)],
+	["霧谷電台", "FM 86.3  ·  深夜山道頻道", Color(0.35, 0.08, 0.45), Color(1.0, 0.9, 1.0)],
+	["髮夾彎機油", "HAIRPIN OIL  ·  引擎至愛", Color(0.05, 0.3, 0.2), Color(1.0, 0.85, 0.2)],
+]
+
 const ZH := {
 	# menu
 	"TIME ATTACK": "計時賽",

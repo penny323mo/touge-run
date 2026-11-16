@@ -27,4 +27,8 @@
 
 冇使用任何《頭文字D》素材。
 
+| **城市大廈外牆貼圖**（`game/assets/textures/acg/facade00{2,3,6}_color.jpg`、`facade00{2,3}_emission.jpg`） | ambientCG "Facade 002 / 003 / 006"（ambientcg.com/get?file=Facade00N_1K-JPG.zip，Agent 2026-11-16 直接下載） | **CC0 1.0**（ambientCG 全站資產以 CC0 發佈，見 ambientcg.com 授權說明；Agent 冇逐個資產頁人手核對） | 否（原圖直接用） | 玻璃幕牆大廈外牆相片貼圖連夜間窗燈圖 |
+| **城市路邊雜物**（`game/assets/models/props/{hydrant,trash_can}.glb`） | Poly Haven "Fire Hydrant"、"Metal Trash Can"（經 api.polyhaven.com/files/ 下載 1k glTF） | **CC0** | 係（`tools/blender/prep_prop.py`：揀部件、減面、剔走貼圖；遊戲內用純色材質） | 冇品牌標誌 |
+| **城市廣告牌** | 自製：`Loc.AD_BOARDS` 八個**虛構**品牌（山道汽水、疾走輪胎、夜霧咖啡、峠茶餐廳、極速快遞、豆腐日日鮮、霧谷電台、髮夾彎機油），`TrackBuilder._street_furniture` 生成 | 自製 | — | 冇用任何真實公司、產品或標語 |
+
 Poly Haven 授權頁：https://polyhaven.com/license（CC0：可商用、毋須署名）。授權以該頁為準；Agent 於 2026-11-11 經 API 下載，**冇另外人手核對每個資產頁嘅授權標示**。

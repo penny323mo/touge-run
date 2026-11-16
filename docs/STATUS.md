@@ -472,6 +472,15 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：全套通過（evidence/tests/B107-*）；截圖 `evidence/web/LOCAL107-*.png`。
 - 未驗證：真 iPhone／iPhone Duo；而家 6 架車係 10 萬三角左右，手機幀率同下載量（.pck 變大）影響未知；新車手感未有人試。
 
+**B108（2026-11-16）城市景（Penny：「改善吓啲城市景…搵免費資源套用」）**
+- 大廈：玻璃幕牆類大廈（包括遠景天際線）改用 ambientCG 真實外牆相片貼圖（Facade 002 / 003 / 006，CC0），連夜間窗燈圖；`facade.gdshader` 新增 `tower_*` uniform。
+- 街舖：拎走像素方塊「假字」招牌同格仔貨架，改為淨色燈箱同柔和店內光。
+- 路邊：Poly Haven 消防栓、金屬垃圾桶（CC0，減面後各約 1 千三角，MultiMesh），行人路上隨機擺放。
+- 廣告牌：每隔約 170–260 m 一塊立柱燈箱廣告，八個虛構品牌（`Loc.AD_BOARDS`），中文大字 + 英文細字。
+- 冇做到：Poly Haven 長椅係散件套裝，未砌；雜物嘅掃描貼圖 Godot 讀唔到 Blender 輸出嘅 JPEG，改用純色。舖面本身仍然係 shader 畫出嚟嘅盒，冇真實舖面模型。
+- 測試：全套通過（evidence/tests/B108-*）；`evidence/web/LOCAL108-city-before-*.png` 對 `LOCAL108-city-after-*.png`。
+- 未驗證：真 iPhone／iPhone Duo；多咗 5 張 1K 貼圖同約 30 個 Label3D，手機影響未知。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

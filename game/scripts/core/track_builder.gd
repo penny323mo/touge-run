@@ -40,12 +40,123 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_rails(track, path, theme)
 	_collision(track, path)
 	_lamps(track, path, theme)
+	if bool((theme["bake"] as Dictionary).get("buildings", false)):
+		_street_furniture(track, path)
 	_chevrons(track, path, float(theme.get("chevron_radius", 40.0)))
 	_gantry(track, path, 30.0, Color(0.9, 0.15, 0.1))
 	_gantry(track, path, path.length - 40.0, Color(0.95, 0.95, 0.95))
 	_baked(track, TrackCatalog.file_key(def), theme)
 	if float(theme.get("sea", 0.0)) > 0.0:
 		_sea(track, path, float(theme["sea"]))
+
+
+## City streets: hydrants and bins on the pavement (Poly Haven scans, CC0, reduced by
+## tools/blender/prep_prop.py) and advertising boards for invented brands (Loc.AD_BOARDS).
+const PROPS_DIR := "res://game/assets/models/props/"
+const PAVEMENT_Y := 0.0          ## pavement height above the road centreline in the city
+
+static func _street_furniture(track: Node3D, path: TrackPath) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9091
+	for def: Array in [["hydrant", 62.0, 6.1, 1.0, Color(0.6, 0.07, 0.05), 0.5, 0.0], ["trash_can", 41.0, 7.4, 1.0, Color(0.42, 0.44, 0.46), 0.42, 0.7]]:
+		if not ResourceLoader.exists(PROPS_DIR + String(def[0]) + ".glb"):
+			continue
+		var scene := (load(PROPS_DIR + String(def[0]) + ".glb") as PackedScene).instantiate()
+		var src := scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+		var xf: Array[Transform3D] = []
+		var s := 40.0 + rng.randf() * 30.0
+		while s < path.length - 30.0:
+			var i := clampi(int(s / TrackPath.DS), 0, path.count() - 1)
+			var side := -1.0 if rng.randf() < 0.5 else 1.0
+			var p := path.positions[i] + path.right(i) * side * (float(def[2]) + rng.randf_range(-0.3, 0.3))
+			xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * float(def[3])), p + Vector3(0, PAVEMENT_Y, 0)))
+			s += float(def[1]) * rng.randf_range(0.7, 1.4)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = src.mesh
+		mm.instance_count = xf.size()
+		for k in xf.size():
+			mm.set_instance_transform(k, xf[k])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.name = String(def[0]).capitalize().replace(" ", "")
+		mmi.multimesh = mm
+		# plain paint: Godot cannot read the JPEG Blender embeds in the GLB, and at this size the scan's texture adds little
+		var pmat := StandardMaterial3D.new()
+		pmat.albedo_color = def[4]
+		pmat.roughness = float(def[5])
+		pmat.metallic = float(def[6])
+		mmi.material_override = pmat
+		track.add_child(mmi)
+		scene.free()
+	# advertising boards on poles behind the pavement, facing the oncoming driver
+	var font: Font = load("res://game/assets/fonts/ui_tc.ttf")
+	var pole_mat := StandardMaterial3D.new()
+	pole_mat.albedo_color = Color(0.16, 0.17, 0.19)
+	pole_mat.metallic = 0.6
+	pole_mat.roughness = 0.5
+	var boards := Node3D.new()
+	boards.name = "AdBoards"
+	track.add_child(boards)
+	var bs := 150.0
+	var n := 0
+	while bs < path.length - 60.0:
+		var i := clampi(int(bs / TrackPath.DS), 0, path.count() - 1)
+		var ad: Array = Loc.AD_BOARDS[n % Loc.AD_BOARDS.size()]
+		var side := -1.0 if n % 2 == 0 else 1.0
+		var holder := Node3D.new()
+		# -Z of the holder points back up the road, so the board's face meets the driver
+		holder.transform = Transform3D(Basis.looking_at(-path.forward(i) + path.right(i) * side * -0.25, Vector3.UP), path.positions[i] + path.right(i) * side * 8.1 + Vector3(0, PAVEMENT_Y, 0))
+		boards.add_child(holder)
+		var w := 7.2
+		var h := 3.3
+		var top := 9.2
+		var pole := MeshInstance3D.new()
+		var pm := CylinderMesh.new()
+		pm.top_radius = 0.16
+		pm.bottom_radius = 0.2
+		pm.height = top - h * 0.5
+		pm.radial_segments = 8
+		pole.mesh = pm
+		pole.material_override = pole_mat
+		pole.position = Vector3(0, pm.height * 0.5, 0.2)
+		holder.add_child(pole)
+		var frame := MeshInstance3D.new()
+		var fb := BoxMesh.new()
+		fb.size = Vector3(w + 0.3, h + 0.3, 0.3)
+		frame.mesh = fb
+		frame.material_override = pole_mat
+		frame.position = Vector3(0, top, 0.16)
+		holder.add_child(frame)
+		var face := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(w, h)
+		face.mesh = qm
+		var fmat := StandardMaterial3D.new()
+		fmat.albedo_color = ad[2]
+		fmat.emission_enabled = true          # a lit poster box: readable at dusk, glows a little at night
+		fmat.emission = ad[2]
+		fmat.emission_energy_multiplier = 0.55
+		fmat.roughness = 0.5
+		face.material_override = fmat
+		face.position = Vector3(0, top, 0.0)
+		face.rotation.y = PI                  # QuadMesh faces +Z; the driver is on the -Z side
+		holder.add_child(face)
+		for line: Array in [[ad[0], 190, 0.42], [ad[1], 56, -0.95]]:
+			var l := Label3D.new()
+			l.text = String(line[0])
+			l.font = font
+			l.font_size = int(line[1])
+			l.pixel_size = 0.0085
+			l.modulate = ad[3]
+			l.outline_size = 0
+			l.shaded = false
+			l.double_sided = false
+			l.position = Vector3(0, top + float(line[2]), -0.03)
+			l.rotation.y = PI
+			l.width = w / l.pixel_size * 0.94
+			holder.add_child(l)
+		bs += rng.randf_range(170.0, 260.0)
+		n += 1
 
 
 static func spawn_transform(path: TrackPath, s: float = 22.0) -> Transform3D:
@@ -419,6 +530,14 @@ static func _baked(track: Node3D, key: String, theme: Dictionary) -> void:
 		fm.set_shader_parameter("wall_a", ph("concrete_tile_facade_diffuse_1k.jpg"))
 		fm.set_shader_parameter("wall_b", ph("rectangular_facade_tiles_02_diffuse_1k.jpg"))
 		fm.set_shader_parameter("wall_c", ph("brick_wall_006_diffuse_1k.jpg"))
+		var acg := TEX_DIR + "acg/"
+		if ResourceLoader.exists(acg + "facade002_color.jpg"):
+			fm.set_shader_parameter("tower_a", load(acg + "facade002_color.jpg"))
+			fm.set_shader_parameter("tower_a_em", load(acg + "facade002_emission.jpg"))
+			fm.set_shader_parameter("tower_b", load(acg + "facade003_color.jpg"))
+			fm.set_shader_parameter("tower_b_em", load(acg + "facade003_emission.jpg"))
+			fm.set_shader_parameter("tower_c", load(acg + "facade006_color.jpg"))
+			fm.set_shader_parameter("photo", 1.0)
 		var bm := MultiMeshInstance3D.new()
 		bm.name = "Buildings"
 		bm.multimesh = (load(dir + "buildings.res") as TreeField).to_multimesh(box)

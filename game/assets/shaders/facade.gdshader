@@ -5,6 +5,14 @@ shader_type spatial;
 uniform sampler2D wall_a : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // concrete tiles
 uniform sampler2D wall_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // facade tiles
 uniform sampler2D wall_c : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // brick
+// Photographed curtain-wall facades (ambientCG, CC0) for the towers: real mullions, spandrels and
+// lit offices instead of the drawn grid. One tile = 8 storeys.
+uniform sampler2D tower_a : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tower_a_em : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D tower_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tower_b_em : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D tower_c : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float photo = 0.0;          // 1 when the tower textures are set
 uniform float lit_ratio = 0.36;
 varying vec3 wp;
 varying vec3 wn;
@@ -76,8 +84,8 @@ void fragment() {
 	float mx = min(px.x, 2.0 - px.x);                                   // mirrored columns: looks like letterforms
 	float bit = step(0.42, hash(vec2(ci * 5.0 + mx, px.y) + sh * 53.0));
 	bit = max(bit, step(px.x, 0.5) * step(0.3, hash(vec2(ci, sh * 7.0))));   // most glyphs get a full stem
-	float glyph = in_glyph * bit * step(0.12, hash(vec2(ci, sh * 29.0))) * sign_band;
-	float sign_dark = step(0.5, fract(sh * 21.7));                       // dark board with neon letters, or lit box with dark letters
+	float glyph = 0.0 * in_glyph * bit;      // the blocky pseudo-lettering read as a retro game: plain light boxes now, real lettering is on the ad boards
+	float sign_dark = 0.0 * sh;                       // dark board with neon letters, or lit box with dark letters
 	float sign_edge = sign_band * (1.0 - step(0.03, sg.x) * step(sg.x, 0.97) * step(0.1, sg.y) * step(sg.y, 0.9));
 
 	float glass = max(win, pane * (1.0 - door_frame)) * (1.0 - roof);
@@ -92,8 +100,16 @@ void fragment() {
 	alb = mix(alb, mix(sign_col * 0.5, vec3(0.03), sign_dark), sign_band);
 	alb = mix(alb, vec3(0.75), sign_edge * (1.0 - sign_dark));
 	alb = mix(alb, vec3(0.1, 0.1, 0.105), roof);
+	// towers: the photographed facade above street level
+	float tower = glass_tower * photo * (1.0 - street) * (1.0 - roof);
+	vec2 tuv = vec2(along, hy - ground_h) / 27.0 + COLOR.rb * 7.0;
+	float pick = fract(COLOR.r * 3.7 + COLOR.b * 1.3);
+	vec3 tcol = pick < 0.4 ? texture(tower_a, tuv).rgb : (pick < 0.75 ? texture(tower_b, tuv).rgb : texture(tower_c, tuv).rgb);
+	vec3 tem = pick < 0.4 ? texture(tower_a_em, tuv).rgb : (pick < 0.75 ? texture(tower_b_em, tuv).rgb : vec3(0.0));
+	alb = mix(alb, tcol * (0.75 + 0.35 * COLOR.b), tower);
 	ALBEDO = alb;
 	glass *= 1.0 - max(mullion, awning);
+	glass = mix(glass, 0.85, tower);
 	ROUGHNESS = mix(0.88, 0.07, glass);
 	METALLIC = glass * 0.82;
 	SPECULAR = 0.5;
@@ -104,13 +120,14 @@ void fragment() {
 	// blinds / curtains drawn part of the way down in some lit rooms
 	em *= 1.0 - 0.7 * step(0.6, fract(h * 23.0)) * step(mix(lo.y, hi.y, 0.35 + 0.5 * fract(h * 41.0)), f.y);
 	// shop interior: ceiling light strip, shelf rows with stock, darker floor
-	float shelf = 0.62 + 0.38 * step(0.35, fract(sf.y * 7.0));
-	float stock = 0.8 + 0.2 * hash(floor(vec2(sf.x * 14.0, sf.y * 7.0)) + sh * 11.0);
+	float shelf = 0.8 + 0.2 * smoothstep(0.3, 0.4, fract(sf.y * 5.0));
+	float stock = 0.92 + 0.08 * sin(sf.x * 40.0 + sh * 20.0);      // soft variation, not pixel blocks
 	float ceiling = smoothstep(0.6, 0.7, sf.y) * 0.6;
 	float shop_grad = mix(0.4, 1.0, smoothstep(0.1, 0.6, sf.y)) * shelf * stock + ceiling;
 	vec3 shop_tone = mix(vec3(1.0, 0.82, 0.58), vec3(0.8, 0.9, 1.0), step(0.7, fract(sh * 4.3)));
 	em += pane * (1.0 - max(door_frame, mullion)) * shop_lit * shop_tone * 0.5 * shop_grad;
 	vec3 neon = sign_col * sign_col * 1.6 + 0.08;
 	em += sign_band * sign_on * mix(sign_col * 0.55 * (1.0 - glyph), neon * glyph * 1.5, sign_dark);
+	em = mix(em, tem * vec3(1.0, 0.86, 0.66) * 1.3, tower);
 	EMISSION = em * (1.0 - roof);
 }

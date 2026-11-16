@@ -1,0 +1,20 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/assets/shaders/facade.gdshader
+ M game/scripts/core/track_builder.gd
+ M game/scripts/ui/loc.gd
+?? evidence/tests/B108-20261116T140155Z/
+?? evidence/web/LOCAL108-city-a-150.png
+?? evidence/web/LOCAL108-city-a-900.png
+?? evidence/web/LOCAL108-city-b-150.png
+?? evidence/web/LOCAL108-city-b-330.png
+?? evidence/web/LOCAL108-city-b-60.png
+?? evidence/web/LOCAL108-city-b-900.png
+?? evidence/web/LOCAL108-city-before-150.png
+?? evidence/web/LOCAL108-city-before-900.png
+?? evidence/web/LOCAL108-city-board.png
+?? evidence/web/LOCAL108-city-c-110.png
+?? evidence/web/LOCAL108-city-c-330.png
+?? evidence/web/LOCAL108-city-c-60.png
+?? game/assets/models/props/
+?? game/assets/textures/acg/
+?? tools/blender/prep_prop.py
