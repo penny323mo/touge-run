@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+d73ccb95  files 12  failures 0  index cache-control: no-cache
+playwright prod check d73ccb95: HYPER GT auto run on TRK-01 (PROD80-hyper.png); fps / console as returned by the check
