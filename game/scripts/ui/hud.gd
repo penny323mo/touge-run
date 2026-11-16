@@ -52,6 +52,7 @@ var rally_left_s: float = NAN     ## endless rally: seconds on the clock; NAN in
 var rally_km: float = 0.0
 var drift_left_s: float = NAN     ## drift attack: seconds left; NAN in every other mode
 var drift_goal: int = 0           ## drift attack: points for the next medal
+var lap_text: String = ""         ## circuits: "LAP 2 / 3"
 var _route_pts: PackedVector2Array = PackedVector2Array()   ## rally minimap: the road around the car, heading up
 var chase_lead: bool = false      ## lead battle: the player is the one being hunted
 var chase_gap_m: float = NAN      ## chase battle: metres to the rival (+ = it is in front); NAN otherwise
@@ -502,8 +503,12 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(_progress, 0.0, 1.0), bar.size.y)), UiStyle.AMBER)
 	var best_col := Color(0.4, 1.0, 0.5) if new_record else Color(1, 1, 1, 0.9)
 	_text(Loc.t("NEW RECORD  " if new_record else "BEST  ") + SaveService.format_ms(best_ms), pos + Vector2(0, 128 * k), int(20 * k), best_col)
+	var row := 154.0
+	if lap_text != "":
+		_text(lap_text, pos + Vector2(0, row * k), int(22 * k), Color.WHITE)
+		row += 26.0
 	if drift != null and drift.total > 0:
-		_text(Loc.t("DRIFT  %d") % drift.total, pos + Vector2(0, 154 * k), int(20 * k), Color(1.0, 0.8, 0.15))
+		_text(Loc.t("DRIFT  %d") % drift.total, pos + Vector2(0, row * k), int(20 * k), Color(1.0, 0.8, 0.15))
 
 
 func _draw_minimap(r: Rect2) -> void:

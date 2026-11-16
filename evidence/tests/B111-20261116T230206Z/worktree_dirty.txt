@@ -1,0 +1,33 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/core/track_builder.gd
+ M game/scripts/race/track_catalog.gd
+ M game/scripts/race/track_path.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M tests/unit/test_medals.gd
+ M tests/unit/test_track.gd
+ M tools/bake_ghosts.gd
+?? evidence/tests/B111-20261116T230206Z/
+?? game/assets/models/trk09_bake.json
+?? game/assets/models/trk09_bushes.res
+?? game/assets/models/trk09_terrain.res
+?? game/assets/models/trk09_trees.res
+?? game/assets/models/trk09_trees_b.res
+?? game/assets/models/trk09_tufts.res
+?? game/assets/models/trk10_bake.json
+?? game/assets/models/trk10_buildings.res
+?? game/assets/models/trk10_terrain.res
+?? game/assets/models/trk10_trees_b.res
+?? game/assets/models/trk11_bake.json
+?? game/assets/models/trk11_bushes.res
+?? game/assets/models/trk11_terrain.res
+?? game/assets/models/trk11_trees.res
+?? game/assets/models/trk11_trees_b.res
+?? game/assets/models/trk11_tufts.res
+?? game/resources/ghosts/trk-09-rev.res
+?? game/resources/ghosts/trk-09.res
+?? game/resources/ghosts/trk-10-rev.res
+?? game/resources/ghosts/trk-10.res
+?? game/resources/ghosts/trk-11-rev.res
+?? game/resources/ghosts/trk-11.res

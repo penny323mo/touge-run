@@ -44,6 +44,8 @@ const ZH := {
 	"COLOUR": "顏色", "GREY": "銀灰", "RED": "紅", "YELLOW": "黃", "BLUE": "藍", "WHITE": "白", "BLACK": "黑", "ORANGE": "橙", "GREEN": "綠", "PURPLE": "紫", "TEAL": "湖水藍", "PINK": "粉紅",
 	"Long and slippery: top speed king, slow to turn": "又長又流線：極速之王，轉彎慢",
 	"SAKURA PASS": "櫻花嶺", "Long stage: climbs, tunnels, blossom": "長賽段：上落坡、隧道、櫻花",
+	"GRAND RING": "大環賽車場", "CITY CIRCUIT": "市區賽車場", "HILL CIRCUIT": "山丘賽車場", "LAP %d / %d": "第 %d / %d 圈", "FINAL LAP": "最後一圈",
+	"Circuit, 3 laps: fast sweepers": "賽車場 3 圈：高速大彎", "Circuit, 2 laps: hairpins and a chicane": "賽車場 2 圈：髮夾彎同減速彎", "Circuit, 2 laps: climb, crest, esses": "賽車場 2 圈：上坡、過頂、連續彎",
 	"TIME UP": "時間到", "BEST  %.2f km": "最佳 %.2f 公里", "NEW BEST DISTANCE": "新最遠紀錄", "checkpoints %d     stage %d": "通過檢查站 %d 個     賽段編號 %d", "%.2f km": "%.2f 公里",
 	"TAP TO START": "撳任何位置開始", "START GAME": "開始遊戲", "SETTINGS": "設定", "NEXT": "下一步", "MAIN MENU": "主選單", "SELECT MODE": "選擇模式", "SELECT CAR": "選擇車輛", "SELECT COURSE": "選擇賽道",
 	"VS CPU  EASY": "VS 電腦（易）", "VS CPU  NORMAL": "VS 電腦（中）", "VS CPU  HARD": "VS 電腦（難）", "CHASE BATTLE (CHASER)": "追逐戰（後追）", "CHASE BATTLE (LEADER)": "追逐戰（先行）",

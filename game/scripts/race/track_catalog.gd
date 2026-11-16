@@ -167,6 +167,65 @@ const SAKURA: Array = [
 	["S", 300.0, -0.01],
 ]
 
+## Closed circuits (one lap each; raced over "laps" laps). Original layouts built from the things
+## that make real circuits work: a long pit straight into a heavy-braking first corner, a flowing
+## middle sector of sweepers and esses, a hairpin as the overtaking place, a slow corner onto the
+## straight. Lengths and the two closing straights were solved numerically so the lap joins up.
+const CIRCUIT_RING: Array = [
+	["S", 253.852000, 0.000000],
+	["R", 52.1, 100.0, 0.000000],
+	["S", 160.268000, 0.026000],
+	["L", 84.7, 45.0, 0.000000],
+	["R", 86.0, 85.0, -0.019276],
+	["S", 270.642000, -0.019276],
+	["R", 47.3, 110.0, -0.000000],
+	["S", 224.372000, 0.026000],
+	["L", 53.3, 50.0, 0.026000],
+	["R", 58.7, 70.0, 0.000000],
+	["S", 183.329363, -0.019276],
+	["R", 70.2, 90.0, 0.000000],
+	["S", 83.004132, 0.000000],
+]
+
+const CIRCUIT_STREET: Array = [
+	["S", 301.685000, 0.000000],
+	["R", 32.4, 170.0, 0.000000],
+	["S", 160.118000, 0.000000],
+	["L", 31.0, 160.0, 0.000000],
+	["S", 116.897000, 0.000000],
+	["R", 53.7, 50.0, 0.000000],
+	["R", 47.4, 60.0, 0.000000],
+	["S", 163.515000, 0.000000],
+	["L", 41.8, 70.0, 0.000000],
+	["R", 40.9, 90.0, 0.000000],
+	["S", 208.517000, 0.000000],
+	["R", 36.3, 120.0, 0.000000],
+	["S", 108.240000, 0.000000],
+	["L", 30.8, 45.0, 0.000000],
+	["R", 40.0, 45.0, 0.000000],
+	["S", 395.496183, 0.000000],
+	["R", 55.1, 100.0, 0.000000],
+	["S", 61.837557, 0.000000],
+]
+
+const CIRCUIT_HILL: Array = [
+	["S", 330.556000, 0.000000],
+	["R", 58.0, 90.0, 0.000000],
+	["S", 161.695000, 0.055000],
+	["L", 58.8, 40.0, 0.055000],
+	["R", 51.7, 40.0, 0.055000],
+	["S", 91.910000, 0.055000],
+	["R", 40.8, 130.0, 0.055000],
+	["S", 258.938000, -0.033866],
+	["L", 76.7, 60.0, -0.033866],
+	["R", 71.5, 60.0, -0.033866],
+	["L", 43.3, 50.0, -0.033866],
+	["R", 47.8, 50.0, -0.033866],
+	["S", 193.852463, -0.033866],
+	["R", 43.7, 140.0, 0.000000],
+	["S", 191.721775, 0.000000],
+]
+
 
 static func all() -> Array:
 	return [
@@ -186,6 +245,12 @@ static func all() -> Array:
 			"blurb": "Dark climb, headlights only"},
 		{"id": "TRK-08", "name": "SAKURA PASS", "theme": "sakura", "segments": SAKURA, "start_y": 60.0, "long": true,
 			"tunnels": [[1075.0, 1255.0], [2470.0, 2670.0]], "blurb": "Long stage: climbs, tunnels, blossom"},
+		{"id": "TRK-09", "name": "GRAND RING", "theme": "mountain", "segments": CIRCUIT_RING, "start_y": 40.0, "circuit": true, "laps": 3,
+			"blurb": "Circuit, 3 laps: fast sweepers"},
+		{"id": "TRK-10", "name": "CITY CIRCUIT", "theme": "city", "segments": CIRCUIT_STREET, "start_y": 0.0, "circuit": true, "laps": 2,
+			"blurb": "Circuit, 2 laps: hairpins and a chicane"},
+		{"id": "TRK-11", "name": "HILL CIRCUIT", "theme": "sunset", "segments": CIRCUIT_HILL, "start_y": 40.0, "circuit": true, "laps": 2,
+			"blurb": "Circuit, 2 laps: climb, crest, esses"},
 	]
 
 
@@ -202,6 +267,11 @@ static func in_tunnel(def: Dictionary, s: float, margin: float = 0.0) -> bool:
 		if s >= float(t[0]) - margin and s <= float(t[1]) + margin:
 			return true
 	return false
+
+
+## The road as it is raced: a circuit's lap repeated "laps" times (the scenery is built from one lap).
+static func build_race_path(def: Dictionary, reverse: bool = false) -> TrackPath:
+	return build_path(def, reverse).repeated(int(def.get("laps", 1)))
 
 
 static func build_path(def: Dictionary, reverse: bool = false) -> TrackPath:

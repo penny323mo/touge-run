@@ -38,15 +38,19 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_road(track, path, hw, theme)
 	_shoulders(track, path, hw, theme)
 	_rails(track, path, theme)
-	_collision(track, path)
+	var circuit := bool(def.get("circuit", false))
+	_collision(track, path, not circuit)
 	_lamps(track, path, theme)
 	if bool((theme["bake"] as Dictionary).get("buildings", false)):
 		_street_furniture(track, path)
 	_chevrons(track, path, float(theme.get("chevron_radius", 40.0)))
 	for t: Array in def.get("tunnels", []):
 		_tunnel(track, path, float(t[0]), float(t[1]), theme)
-	_gantry(track, path, 30.0, Color(0.9, 0.15, 0.1))
-	_gantry(track, path, path.length - 40.0, Color(0.95, 0.95, 0.95))
+	if circuit:
+		_gantry(track, path, 4.0, Color(0.95, 0.95, 0.95))      # one start / finish line
+	else:
+		_gantry(track, path, 30.0, Color(0.9, 0.15, 0.1))
+		_gantry(track, path, path.length - 40.0, Color(0.95, 0.95, 0.95))
 	_baked(track, TrackCatalog.file_key(def), theme)
 	if float(theme.get("sea", 0.0)) > 0.0:
 		_sea(track, path, float(theme["sea"]))
@@ -473,6 +477,8 @@ static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme:
 	outer.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var lamps := SurfaceTool.new()
 	lamps.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var floor_st := SurfaceTool.new()
+	floor_st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var prev_in: Array[Vector3] = []
 	var prev_out: Array[Vector3] = []
 	var rings: Array = []
@@ -510,6 +516,18 @@ static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme:
 				if (i - i0) % 6 < 4:                          # dashes: fittings with gaps between
 					for p: Vector3 in [a0, b0, b1, a0, b1, a1]:
 						lamps.add_vertex(p + down)
+			# concrete kerb slab from the road edge to the wall, over the grass verge
+			var hw := TrackCatalog.ROAD_WIDTH * 0.5
+			for side: float in [-1.0, 1.0]:
+				var pc := path.positions[i - 1] + Vector3(0, 0.07, 0)
+				var pr := path.right(i - 1)
+				var a0 := pc + pr * side * (hw + 0.2)
+				var a1 := pc + pr * side * (TUNNEL_HALF_W + 0.1)
+				var b0 := c + Vector3(0, 0.37, 0) + r * side * (hw + 0.2)
+				var b1 := c + Vector3(0, 0.37, 0) + r * side * (TUNNEL_HALF_W + 0.1)
+				for p: Vector3 in ([a0, b0, b1, a0, b1, a1] if side > 0.0 else [a0, b1, b0, a0, a1, b1]):
+					floor_st.set_uv(Vector2(p.x, p.z) * 0.25)
+					floor_st.add_vertex(p)
 		prev_in = cur_in
 		prev_out = cur_out
 		if i == i0 or i == i1:
@@ -550,7 +568,7 @@ static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme:
 	var node := Node3D.new()
 	node.name = "Tunnel"
 	track.add_child(node)
-	for def: Array in [[inner, wall_mat, true], [outer, shell_mat, true], [portal, portal_mat, true], [lamps, lamp_mat, false]]:
+	for def: Array in [[inner, wall_mat, true], [outer, shell_mat, true], [portal, portal_mat, true], [floor_st, portal_mat, true], [lamps, lamp_mat, false]]:
 		var st: SurfaceTool = def[0]
 		if def[2]:
 			st.generate_normals()

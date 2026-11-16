@@ -64,6 +64,8 @@ var rival_driver: PathDriver
 var rival_finish_s: float = -1.0              ## race time at which the rival took the flag; < 0 = still racing
 var stage: RallyStage                           ## endless rally: the road is laid as the player goes; null otherwise
 var rally: RallyRules
+var lap_length: float = 0.0                     ## circuits: metres per lap (0 on point-to-point courses)
+var _lap_shown: int = 1
 var drift_run: bool = false                     ## drift attack: points against a time limit
 var _drift_timed_out: bool = false
 var _drift_rank: int = 0                        ## drift attack: medal the banked score has reached so far
@@ -136,8 +138,10 @@ func _ready() -> void:
 		rally.pace = sqrt(float(theme["grip"]) / float(TrackTheme.get_theme("rally")["grip"]))
 		spawn = TrackBuilder.spawn_transform(track_path)
 	else:
-		track_path = TrackCatalog.build_path(track_def, reverse)
-		TrackBuilder.build(self, track_path, track_def, theme)
+		var lap_path := TrackCatalog.build_path(track_def, reverse)
+		TrackBuilder.build(self, lap_path, track_def, theme)
+		track_path = lap_path.repeated(int(track_def.get("laps", 1)))      # circuits: the same road, lap after lap
+		lap_length = lap_path.length
 		spawn = TrackBuilder.spawn_transform(track_path)
 		var q_vs := web.query_param("vs") if _first_query else ""
 		if q_vs.is_valid_int():
@@ -828,6 +832,7 @@ func restart_run() -> void:
 	drift_score.reset()
 	_drift_timed_out = false
 	_drift_rank = 0
+	_lap_shown = 1
 	ghost_rec.clear()
 	_ghost_index = -1
 	_wall_hit_pending = false
@@ -991,6 +996,15 @@ func _update_run(delta: float) -> void:
 	_progress_index = track_path.nearest_index(car.global_position, _progress_index)
 	var s := track_path.distance_at(_progress_index)
 	_progress = s / track_path.length
+	var laps := int(track_def.get("laps", 1))
+	if laps > 1 and lap_length > 0.0 and stage == null:
+		var lap := clampi(int(s / lap_length) + 1, 1, laps)
+		if lap != _lap_shown and director.phase == RaceDirector.Phase.RUNNING:
+			_lap_shown = lap
+			_split_text = Loc.t("FINAL LAP") if lap == laps else Loc.t("LAP %d / %d") % [lap, laps]
+			_split_timer = 2.5
+			_play(_beep)
+		hud.lap_text = Loc.t("LAP %d / %d") % [lap, laps]
 	if _snowfall != null and track_def.has("tunnels"):
 		_snowfall.emitting = fx_on and not TrackCatalog.in_tunnel(track_def, s, -8.0)      # no petals indoors
 	director.update(delta, s)

@@ -66,9 +66,17 @@ func test_every_track_is_valid() -> void:
 	for def: Dictionary in TrackCatalog.all():
 		var p := TrackCatalog.build_path(def)
 		var min_sep := INF
+		var circuit := bool(def.get("circuit", false))
 		for i in range(0, p.count(), 2):
 			for j in range(i + 40, p.count(), 2):
+				if circuit and i < 45 and j > p.count() - 90 + i:
+					continue                      # a circuit's end meets its start
 				min_sep = minf(min_sep, Vector2(p.positions[i].x - p.positions[j].x, p.positions[i].z - p.positions[j].z).length())
+		if circuit:
+			var last := p.count() - 1
+			check(p.positions[0].distance_to(p.positions[last]) < 0.05 and absf(angle_difference(p.headings[0], p.headings[last])) < 0.002, "%s lap closes on itself (gap %.3f m)" % [def["id"], p.positions[0].distance_to(p.positions[last])])
+			var race := TrackCatalog.build_race_path(def)
+			check(is_equal_approx(race.length, p.length * int(def["laps"])) and race.count() == (p.count() - 1) * int(def["laps"]) + 1, "%s race path = laps x lap" % def["id"])
 		var corners := 0
 		for seg: Array in def["segments"]:
 			if seg[0] != "S":
@@ -81,7 +89,7 @@ func test_every_track_is_valid() -> void:
 		for t: Array in def.get("tunnels", []):
 			check(float(t[0]) > 100.0 and float(t[1]) < p.length - 100.0 and float(t[1]) - float(t[0]) >= 80.0, "%s tunnel lies inside the course" % def["id"])
 		check(min_sep >= 24.0, "%s does not cross itself" % def["id"])
-		check(corners >= 8, "%s has ≥8 corners" % def["id"])
+		check(corners * int(def.get("laps", 1)) >= 8, "%s has ≥8 corners over the race" % def["id"])
 		check(TrackTheme.get_theme(def["theme"]).has("bake"), "%s theme defined" % def["id"])
 
 

@@ -82,6 +82,24 @@ func reversed() -> TrackPath:
 	return p
 
 
+## This path driven `n` times over (a closed circuit: its end is its start). Samples simply repeat,
+## so everything that works along a point-to-point road works lap after lap.
+func repeated(n: int) -> TrackPath:
+	if n <= 1:
+		return self
+	var p := TrackPath.new()
+	p.segments = segments
+	for lap in n:
+		var skip := 0 if lap == 0 else 1                 # each lap's first sample is the previous lap's last
+		for i in range(skip, count()):
+			p.positions.append(positions[i])
+			p.headings.append(headings[i])
+			p.curvature.append(curvature[i])
+			p.segment_index.append(segment_index[i])
+	p.length = length * n
+	return p
+
+
 ## Endless stage: join `next` (built from this path's end point and heading) onto the end.
 ## Append-only, so sample indices already handed out stay valid.
 func append_from(next: TrackPath) -> void:

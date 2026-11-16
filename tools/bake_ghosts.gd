@@ -27,7 +27,7 @@ func _run() -> void:
 	var driver := PathDriver.new(path)
 	driver.index = path.nearest_index(car.global_position)
 	var t := 0.0
-	while t < 240.0 and dir.phase != RaceDirector.Phase.FINISHED:
+	while t < 330.0 and dir.phase != RaceDirector.Phase.FINISHED:
 		main.call("_on_frame", driver.drive(car))
 		await physics_frame
 		await process_frame
