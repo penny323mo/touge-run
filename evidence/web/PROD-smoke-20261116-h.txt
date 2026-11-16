@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+0286ce66  files 12  failures 0  index cache-control: no-cache
+playwright prod check 0286ce66: TRK-04 with photographed tower facades, ad board, street props (PROD82-city-*.png); fps / console as returned by the check
