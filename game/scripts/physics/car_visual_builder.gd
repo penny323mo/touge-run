@@ -41,6 +41,8 @@ static func build(car: CharacterBody3D, spec: CarSpec, look: Dictionary = {}) ->
 ## Sky the cars' clear coat mirrors (set by the scene before it builds its cars; null = no coat pass).
 static var env_sky: Texture2D = null
 static var env_energy: float = 1.0
+static var env_surround: Color = Color(0.12, 0.16, 0.1)      ## what the roadside looks like in a reflection (trees, banks, buildings)
+static var env_ground: Color = Color(0.05, 0.05, 0.055)
 
 
 ## Clear-coat pass for a paint / glass material (see car_coat.gdshader), or null without a sky.
@@ -51,10 +53,35 @@ static func coat(strength: float, f0: float, blur: float) -> ShaderMaterial:
 	m.shader = load("res://game/assets/shaders/car_coat.gdshader")
 	m.set_shader_parameter("sky", env_sky)
 	m.set_shader_parameter("energy", env_energy)
-	m.set_shader_parameter("strength", strength)
+	m.set_shader_parameter("strength", strength * 0.75)
+	m.set_shader_parameter("surround", env_surround)
+	m.set_shader_parameter("ground_col", env_ground)
 	m.set_shader_parameter("f0", f0)
 	m.set_shader_parameter("blur", blur)
 	return m
+
+
+## Paint as it goes on the car: light colours are held back, or they burn out to flat white in the sun
+## and the body loses its shape.
+static func paint_base(c: Color, darken: float) -> Color:
+	var out := c.darkened(darken)
+	var lum := out.get_luminance()
+	return out * (0.5 / lum) if lum > 0.5 else out
+
+
+## Scene colours the cars' reflections use, from the track theme.
+static func set_environment(theme: Dictionary, sky: Texture2D) -> void:
+	env_sky = sky
+	env_energy = float(theme["sky_energy"])
+	var fog: Color = theme["fog_color"]
+	var green: Color = theme["green_tint"]
+	var tone: Color = theme["foliage_tone"]
+	var lit := clampf(float(theme["sun_energy"]) * 0.5 + float(theme["ambient_energy"]) * 0.3, 0.05, 1.0)
+	if bool((theme["bake"] as Dictionary).get("buildings", false)):
+		env_surround = Color(0.2, 0.17, 0.17) * lit
+	else:
+		env_surround = (Color(green.r * tone.r, green.g * tone.g, green.b * tone.b) * 0.3).lerp(fog, 0.25) * lit
+	env_ground = Color(0.07, 0.07, 0.075) * lit
 
 
 ## Visual only (no collision): used by the car itself and by the menu showroom.
@@ -190,7 +217,8 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 		mi.position = Vector3.ZERO
 		spin.add_child(mi)
 		_blur_disc(pivot, float(src.get_meta("wheel_radius", spec.wheel_radius)) * 0.7, 0.12)
-	_dress_prepared(body, body.get_node("Shell") as MeshInstance3D, path.get_file().get_basename(), paint_color)
+	if not src.get_meta("plain", false):
+		_dress_prepared(body, body.get_node("Shell") as MeshInstance3D, path.get_file().get_basename(), paint_color)
 	# The holder outlives its mesh instances: keep the shared override materials referenced until
 	# then, otherwise freeing the scene updates instances that still point at freed materials.
 	car.set_meta("body_materials", mats.values())
@@ -305,7 +333,7 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 	var nm := src.resource_name
 	match nm:
 		"White", "Orange", "LightBlue":
-			m.albedo_color = paint_color.darkened(0.22)      # the coat adds light on top (silver read as white without this)
+			m.albedo_color = paint_base(paint_color, 0.22)
 			m.metallic = 0.45
 			m.roughness = 0.34
 			m.metallic_specular = 0.5
@@ -333,6 +361,19 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.roughness = 0.08
 			m.metallic_specular = 0.6
 			m.next_pass = coat(1.0, 0.08, 0.0)
+		"Rim":                              # keeps the model's own rim colour (dark or bright alloy)
+			m.albedo_color = src.albedo_color.lerp(Color(0.5, 0.5, 0.52), 0.15)
+			m.metallic = 0.8
+			m.roughness = 0.32
+		"Caliper":
+			m.albedo_color = Color(0.62, 0.05, 0.04)
+			m.roughness = 0.45
+		"Photo":                            # body with its own painted texture (colour comes from the texture)
+			m.albedo_texture = src.albedo_texture
+			m.albedo_color = Color(0.66, 0.66, 0.66)      # the texture is a light grey: at full strength it burns out in the sun
+			m.metallic = 0.2
+			m.roughness = 0.45
+			m.next_pass = coat(0.35, 0.03, 1.0)
 		"Grey":
 			m.albedo_color = Color(0.42, 0.43, 0.45)
 			m.metallic = 0.7
@@ -424,7 +465,7 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				m.ao_enabled = false
 				# Solid paint with a modest clearcoat. The earlier near-mirror setting (metallic 0.62,
 				# full clearcoat) made the car look oily and detached from the matte, hazy scenery.
-				m.albedo_color = paint_color.darkened(0.12)      # the coat adds light on top: a deeper base keeps the colour rich
+				m.albedo_color = paint_base(paint_color, 0.12)
 				m.metallic = 0.4
 				m.roughness = 0.32
 				m.metallic_specular = 0.5

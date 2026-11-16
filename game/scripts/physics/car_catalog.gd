@@ -2,7 +2,8 @@ class_name CarCatalog
 extends RefCounted
 ## Selectable cars. Each entry = base tuning (proto_a.tres) + overrides + look.
 ## Every entry has its own body: no recolours sold as separate cars (Penny, 2026-11-11).
-## "concept" = licensed CC BY model; coupe / sedan / muscle = CC0 low-poly bodies (tools/prep_cars.gd).
+## "concept" = licensed CC BY model; sedan / muscle = CC0 low-poly bodies (tools/prep_cars.gd);
+## coupe / hyper / pod / racer = tools/build_concept_car.gd.
 
 const BASE_SPEC := "res://game/resources/cars/proto_a.tres"
 ## Door lettering of the tofu hatch: "Mountain-road tofu shop (private use)". An invented shop.
@@ -12,8 +13,8 @@ static func all() -> Array:
 	return [
 		{"id": "gt", "name": "CONCEPT GT", "tag": "Supercar: fastest, most grip", "body": "concept", "paint": Color(0.5, 0.035, 0.04),
 			"spec": {"max_speed": 53.0, "engine_accel": 9.6, "max_lateral_accel": 13.0, "drift_grip": 2.7, "brake_force": 12.0}},
-		{"id": "coupe", "name": "SPORT COUPE", "tag": "Balanced all-rounder", "body": "coupe", "paint": Color(0.5, 0.52, 0.56),
-			"spec": {"length": 4.2, "width": 1.86, "wheelbase": 2.68, "wheel_radius": 0.30}},
+		{"id": "coupe", "name": "SPORT COUPE", "tag": "Balanced all-rounder", "body": "coupe", "paint": Color(0.74, 0.76, 0.8),
+			"spec": {"length": 4.3, "width": 2.0, "wheelbase": 2.62, "wheel_radius": 0.46}},
 		{"id": "muscle", "name": "V8 MUSCLE", "tag": "Slides early, big angles", "body": "muscle", "paint": Color(0.85, 0.62, 0.05),
 			"spec": {"length": 4.6, "width": 2.02, "wheelbase": 2.72, "wheel_radius": 0.365,
 				"drift_grip": 1.9, "drift_steer_gain": 1.8, "handbrake_effect": 1.8, "max_lateral_accel": 11.0,
@@ -28,6 +29,16 @@ static func all() -> Array:
 			"two_tone": Color(0.03, 0.03, 0.035), "two_tone_split": 0.29, "door_text": TOFU_DOOR_TEXT,
 			"spec": {"length": 4.2, "width": 1.63, "wheelbase": 2.4, "wheel_radius": 0.307, "max_speed": 47.5, "engine_accel": 8.6,
 				"steering_response": 2.9, "max_lateral_accel": 12.6, "drift_grip": 2.0, "drift_steer_gain": 1.7}},
+		# Concept bodies by Unity Fan (public domain / CC0) and a track car supplied by Penny: see licenses/LICENSE_LEDGER.md.
+		{"id": "hyper", "name": "HYPER GT", "tag": "Wide and low: very fast, needs room", "body": "hyper", "paint": Color(0.04, 0.3, 0.2),
+			"spec": {"length": 4.05, "width": 2.0, "wheelbase": 2.55, "wheel_radius": 0.38, "max_speed": 52.0, "engine_accel": 9.4,
+				"max_lateral_accel": 12.6, "drift_grip": 2.5, "brake_force": 11.5}},
+		{"id": "pod", "name": "AERO POD", "tag": "Narrow and nimble", "body": "pod", "paint": Color(0.08, 0.42, 0.5),
+			"spec": {"length": 4.5, "width": 1.63, "wheelbase": 2.66, "wheel_radius": 0.40, "max_speed": 48.5, "engine_accel": 8.8,
+				"steering_response": 2.8, "max_lateral_accel": 12.2, "drift_grip": 2.3}},
+		{"id": "racer", "name": "TRACK RACER", "tag": "Big wing: grips hard, slides late", "body": "racer", "paint": Color(1, 1, 1),
+			"spec": {"length": 4.4, "width": 2.0, "wheelbase": 2.57, "wheel_radius": 0.35, "max_speed": 51.5, "engine_accel": 9.3,
+				"max_lateral_accel": 13.4, "drift_grip": 2.9, "brake_force": 12.5}},
 	]
 
 

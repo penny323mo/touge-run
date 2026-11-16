@@ -357,8 +357,7 @@ func _build_environment() -> void:
 	var mat := PanoramaSkyMaterial.new()
 	mat.panorama = TrackBuilder.ph(theme["sky"])
 	mat.energy_multiplier = float(theme["sky_energy"])
-	CarVisualBuilder.env_sky = mat.panorama                  # the cars' clear coat mirrors this sky
-	CarVisualBuilder.env_energy = float(theme["sky_energy"])
+	CarVisualBuilder.set_environment(theme, mat.panorama)    # the cars' clear coat mirrors this sky and roadside
 	sky.sky_material = mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_256
 	sky.process_mode = Sky.PROCESS_MODE_QUALITY

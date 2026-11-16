@@ -9,7 +9,8 @@ uniform float energy = 1.0;      // sky brightness of the scene (night skies ref
 uniform float strength = 1.0;
 uniform float f0 = 0.06;         // reflection looking straight at the surface
 uniform float contrast = 1.7;
-uniform float ground = 0.1;
+uniform vec3 surround : source_color = vec3(0.12, 0.16, 0.1);
+uniform vec3 ground_col : source_color = vec3(0.05, 0.05, 0.055);
 uniform float blur = 1.0;        // mip level: 0 = mirror sharp (glass), higher = softer (paint)
 
 void fragment() {
@@ -18,11 +19,11 @@ void fragment() {
 	float ndv = clamp(dot(n, v), 0.0, 1.0);
 	vec3 r = reflect(-v, n);
 	vec2 uv = vec2(atan(r.x, -r.z) / TAU + 0.5, acos(clamp(r.y, -1.0, 1.0)) / PI);
-	vec3 env = textureLod(sky, uv, blur).rgb;
-	// Lacquer shows what it mirrors in high contrast: bright sky above a crisp horizon line, dark
-	// ground below. A flat, even reflection only washes the colour out (reads as plastic).
-	env = pow(env, vec3(contrast));
-	env *= mix(ground, 1.0, smoothstep(-0.03, 0.03, r.y));
+	vec3 env = pow(textureLod(sky, uv, blur).rgb, vec3(contrast));
+	// The road runs between trees and banks: only the upward-facing panels see open sky. Towards the
+	// horizon the paint mirrors the roadside (surround), below it the road surface (ground).
+	env = mix(surround, env, smoothstep(0.08, 0.5, r.y));
+	env = mix(ground_col, env, smoothstep(-0.12, 0.02, r.y));
 	float fres = f0 + (1.0 - f0) * pow(1.0 - ndv, 5.0);
 	ALBEDO = env * energy * strength * fres;
 }

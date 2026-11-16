@@ -18,7 +18,7 @@ const SPEED_MAX := 18.5           ## m/s (67 km/h)
 const CORNER_BUDGET := 4.5        ## m/s² they corner at: unhurried
 const SHOW_M := 280.0             ## drawn only this close to the player
 const PASS_CLEAR_M := 5.0         ## the player must be this far ahead for the pass to count
-const BODIES: Array[String] = ["sedan", "coupe", "liftback", "sedan", "muscle"]
+const BODIES: Array[String] = ["sedan", "muscle", "liftback", "sedan", "muscle"]      # the light bodies only: several are on screen at once
 const PAINTS: Array[Color] = [Color(0.82, 0.82, 0.8), Color(0.42, 0.44, 0.47), Color(0.1, 0.24, 0.16), Color(0.62, 0.55, 0.4),
 	Color(0.35, 0.07, 0.07), Color(0.12, 0.13, 0.15), Color(0.2, 0.33, 0.5)]
 

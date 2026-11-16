@@ -442,6 +442,16 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：全套通過（evidence/tests/B102-*）；截圖 `evidence/web/LOCAL102-*.png`。
 - 未驗證：真 iPhone／iPhone Duo；造型係我自己判斷，Penny 未睇過新版。
 
+**B103–B104（2026-11-16）新車四架 + 反光配合環境（Penny：「好核突啊仲係」「全部加入」「D材質/反光同環境唔match」）**
+- 自己用 Blender 砌嘅白車放棄（腳本 `build_coupe.py` 留低作紀錄，.scn 已刪）。SPORT COUPE 換成 Unity Fan 概念車 040；新增 HYPER GT（025）、AERO POD（038）、TRACK RACER（Penny 提供嘅 Tripo 賽車）。車總數 5 → 8。011 個檔下載唔完整（GLB 檔頭寫 13,062,180 bytes，實際 13,039,676），未加入。
+- 管線：`tools/blender/prep_concept_car.py`（按材質同象限分拆四輪、hub 做原點、減面、由原模型轉移法線）、`tools/blender/prep_tripo_car.py`（單一網格：用布林圓柱割走連住車身嘅舊車輪）、`tools/build_concept_car.gd`（打包；TRACK RACER 用 HYPER GT 嘅車輪按前 0.34 / 後 0.355 m 縮放）。
+- TRACK RACER 車轆驗收：原檔四輪同車身係同一塊網格，根本轉唔到（呢個就係之前「車轆有問題」嘅原因）；而家四輪獨立、圓心喺 hub，賽道上自動駕駛跑過，截圖正常。
+- 選車頁：車清單改為兩欄格仔（`_car_rect`、`CAR_PITCH`），右邊欄加闊；直屏同樣兩欄。
+- 反光：`car_coat.gdshader` 由「成個天空」改為上面天空、近地平線係路邊（`surround`，由主題嘅植被色 + 霧色計）、下面路面；整體強度 ×0.75。淺色車漆底色亮度封頂 0.5（`paint_base`），唔再曬成一片白。
+- 車流唔再用 coupe 車身（新車身 9 萬三角，同場幾架太重）。HYPER GT 碰撞闊度定 2.0 m（模型實際 2.1 m），等「中線可以穿過車流」嘅測試成立。
+- 測試：全套通過（evidence/tests/B104-*）。選車頁四尺寸 + 兩個觸控模擬 `evidence/web/LOCAL104-car-*.png`；新車 `LOCAL103-*`、`LOCAL104-race-*`。
+- 未驗證：真 iPhone／iPhone Duo；新車 6–10 萬三角，手機幀率未知；TRACK RACER 嘅 Tripo 使用條款未確認；新車操控數值係我定嘅，未有人試過手感。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

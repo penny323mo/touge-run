@@ -8,6 +8,7 @@ const GAME_SCENE := "res://game/scenes/boot/main.tscn"
 const ACCENT := Color(0.86, 0.12, 0.1)
 const AMBER := Color(0.95, 0.64, 0.07)       ## the road's centre line: the menu's second colour
 const INK := Color(0.045, 0.055, 0.075)      ## asphalt at dusk: panels and scrims
+const CAR_PITCH := 76.0                      ## row pitch of the car grid
 const SLANT := 0.14                          ## every plate leans like a racing number board
 const BACKDROP_THEME := "mountain"            ## clear day: blue sky and clouds for the paint and glass to mirror
 const BACKDROP_SEED := 77
@@ -134,8 +135,7 @@ func _build_showroom() -> void:
 	var sm := PanoramaSkyMaterial.new()
 	sm.panorama = TrackBuilder.ph(theme["sky"])
 	sm.energy_multiplier = float(theme["sky_energy"])
-	CarVisualBuilder.env_sky = sm.panorama
-	CarVisualBuilder.env_energy = float(theme["sky_energy"])
+	CarVisualBuilder.set_environment(theme, sm.panorama)
 	sky.sky_material = sm
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
@@ -489,10 +489,10 @@ func _layout() -> void:
 		for b: Button in _track_buttons:
 			b.add_theme_font_size_override("font_size", en_size)
 	for i in _car_buttons.size():
-		if _tall_car_page():
-			_place(_car_buttons[i], Rect2(28, top + i * 74, vp.x - 56, 64))      # upright: the list takes the full width
-		else:
-			_place(_car_buttons[i], Rect2(vp.x - col_w - 28, top + i * 84, col_w, 74))
+		_car_buttons[i].clip_text = true
+		var cr := _car_rect(i)
+		_place(_car_buttons[i], cr)
+		_car_buttons[i].add_theme_font_size_override("font_size", fit_font_size(_font, _car_buttons[i].text, cr.size.x - 30.0, 24, 13))
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
 	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(2, 104.0, 22.0), 22.0)
@@ -530,7 +530,7 @@ func _layout() -> void:
 			_place(show, Rect2(0, 70, vp.x, _top() - 118.0))      # stacked: car on top, lists underneath
 		if _cam != null:
 			# car list on the right: the car moves left; upright title: clear of the signboard
-			_cam.h_offset = 1.0 if page == Page.CAR and _scene_fills() else (-0.9 if page == Page.TITLE and ScreenFit.is_tall_canvas(vp) else 0.0)
+			_cam.h_offset = 1.5 if page == Page.CAR and _scene_fills() else (-0.9 if page == Page.TITLE and ScreenFit.is_tall_canvas(vp) else 0.0)
 			var sr := show.size
 			_cam.fov = ScreenFit.fov_for_aspect(38.0, sr.x / maxf(sr.y, 1.0))
 	queue_redraw()
@@ -573,6 +573,23 @@ func _fade(r: Rect2, c0: Color, c1: Color, vertical: bool = false) -> void:
 	draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), cols)
 
 
+## Width of the car list panel on the car page (two columns of cars).
+func _car_panel_w() -> float:
+	return size.x - 56.0 if _tall_car_page() else clampf(size.x * 0.36, 400.0, 500.0)
+
+
+func _car_rows() -> int:
+	return (_cars.size() + 1) / 2
+
+
+## Cell of car `i`: two columns, on the right (or across the page on an upright canvas).
+func _car_rect(i: int) -> Rect2:
+	var pw := _car_panel_w()
+	var w := (pw - 10.0) * 0.5
+	var x0 := 28.0 if _tall_car_page() else size.x - pw - 28.0
+	return Rect2(x0 + (i % 2) * (w + 10.0), _top() + (i / 2) * CAR_PITCH, w, CAR_PITCH - 10.0)
+
+
 func _tall_car_page() -> bool:
 	return page == Page.CAR and ScreenFit.is_tall_canvas(size)
 
@@ -581,7 +598,7 @@ func _tall_car_page() -> bool:
 ## the band above them instead of the middle column.
 func _top() -> float:
 	if _tall_car_page():
-		return 118.0 + clampf(size.y - 118.0 - 5.0 * 74.0 - 150.0 - 130.0, 200.0, 620.0)     # more room for the car
+		return 118.0 + clampf(size.y - 118.0 - _car_rows() * CAR_PITCH - 150.0 - 130.0, 200.0, 620.0)     # more room for the car
 	if ScreenFit.is_tall_canvas(size):
 		return 118.0 + clampf(size.y - 118.0 - 6.0 * 84.0 - 180.0 - 120.0, 200.0, 460.0)
 	return 118.0
@@ -742,8 +759,9 @@ func _draw() -> void:
 			if page == Page.COURSE:
 				draw_rect(Rect2(0, 0, col_w + 40.0, vp.y), side)
 				_fade(Rect2(col_w + 40.0, 0, 90.0, vp.y), side, clear)
-			draw_rect(Rect2(vp.x - col_w - 40.0, 0, col_w + 40.0, vp.y), side)
-			_fade(Rect2(vp.x - col_w - 130.0, 0, 90.0, vp.y), clear, side)
+			var rw := _car_panel_w() if page == Page.CAR else col_w
+			draw_rect(Rect2(vp.x - rw - 40.0, 0, rw + 40.0, vp.y), side)
+			_fade(Rect2(vp.x - rw - 130.0, 0, 90.0, vp.y), clear, side)
 		else:
 			draw_rect(Rect2(Vector2.ZERO, vp), Color(INK.r, INK.g, INK.b, 0.66))
 	_fade(Rect2(0, 0, vp.x, 96.0), Color(0, 0, 0, 0.75), Color(0, 0, 0, 0.0), true)
@@ -757,7 +775,7 @@ func _draw() -> void:
 	_text(sub, Vector2(288, 44), fit_font_size(_font, sub, vp.x - 288.0 - (400.0 if page == Page.COURSE else 200.0), 24, 11), Color(1, 1, 1, 0.92))
 	if page != Page.CAR and page != Page.COURSE:
 		return
-	_text(Loc.t("CAR"), Vector2(28.0 if _tall_car_page() else vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
+	_text(Loc.t("CAR"), Vector2(_car_rect(0).position.x if page == Page.CAR else vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 	if page == Page.COURSE:
 		_text(Loc.t("COURSE"), Vector2(28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 		_draw_course_card(col_w)
@@ -765,10 +783,10 @@ func _draw() -> void:
 	# car card: under the list on the car page; on the course page the list is gone, so name + figures only
 	var cx := vp.x - col_w - 28
 	var cy := _top() + _cars.size() * 84 + 14
-	if _tall_car_page():
-		cx = 28.0
-		col_w = vp.x - 56.0
-		cy = _top() + _cars.size() * 74 + 14
+	if page == Page.CAR:
+		col_w = _car_panel_w()
+		cx = _car_rect(0).position.x
+		cy = _top() + _car_rows() * CAR_PITCH + 14
 	if page == Page.COURSE:
 		_text(String(_cars[_car_i]["name"]), Vector2(cx, _top() + 26.0), 26, Color.WHITE)
 		cy = _top() + 52.0

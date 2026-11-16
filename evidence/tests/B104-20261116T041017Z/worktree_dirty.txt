@@ -1,0 +1,39 @@
+ M game/assets/fonts/ui_tc.ttf
+D  game/assets/models/cars/coupe.scn
+ D game/assets/models/cars/quaternius_coupe_wheels.scn
+ M game/assets/shaders/car_coat.gdshader
+ M game/scripts/ai/traffic.gd
+ M game/scripts/core/main.gd
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ D tools/build_coupe.gd
+ D tools/build_coupe.gd.uid
+ M tools/prep_cars.gd
+?? evidence/tests/B103-20261116T040538Z/
+?? evidence/tests/B104-20261116T041017Z/
+?? evidence/web/LOCAL103-menu-coupe.png
+?? evidence/web/LOCAL103-menu-hyper.png
+?? evidence/web/LOCAL103-menu-pod.png
+?? evidence/web/LOCAL103-menu-racer.png
+?? evidence/web/LOCAL103-race-coupe.png
+?? evidence/web/LOCAL103-race-hyper.png
+?? evidence/web/LOCAL103-race-pod.png
+?? evidence/web/LOCAL103-race-racer.png
+?? evidence/web/LOCAL104-menu-coupe.png
+?? evidence/web/LOCAL104-menu-gt.png
+?? evidence/web/LOCAL104-race-coupe.png
+?? evidence/web/LOCAL104-race-gt.png
+?? evidence/web/LOCAL104-race-hyper.png
+?? evidence/web/LOCAL104-race-racer.png
+?? game/assets/models/cars/coupe.scn
+?? game/assets/models/cars/hyper.scn
+?? game/assets/models/cars/pod.scn
+?? game/assets/models/cars/racer.scn
+?? game/assets/models/cars/racer_albedo.jpg
+?? game/assets/models/cars/racer_albedo.jpg.import
+?? tools/blender/prep_concept_car.py
+?? tools/blender/prep_tripo_car.py
+?? tools/build_concept_car.gd
+?? tools/build_concept_car.gd.uid

@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+d3230b58.dirty","built_utc":"2026-11-16T04:04:28Z","commit":"d3230b58ad4dc4604c8eb48c6751f667a1c75b6c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+PASS  chase_trk02
+      · parked player: rival got away after 9.8 s
+      · autopilot (pace-car budget 7.5): passed at 42.9 s, tail 24.4 s, finished 68.72 s, margin 1.47 s
+
+T2-CHASE SUMMARY: 1 PASS / 1 RUN / 0 FAIL

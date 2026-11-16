@@ -9,7 +9,6 @@ const SRC := "../_toolchain/assets_src/cars/"
 const OUT := "res://game/assets/models/cars/"
 ## id -> [source file, target length (m), optional width factor (default NARROW)]
 const CARS: Dictionary = {
-	"coupe": ["quaternius_sports_car_2.glb", 4.2],
 	"sedan": ["quaternius_sports_car.glb", 4.3],
 	"muscle": ["quaternius_sports.glb", 4.6],
 	"hatch": ["quaternius_car_hatch.glb", 4.1, 0.80],      # compact car: the source is short and wide, narrowed more
