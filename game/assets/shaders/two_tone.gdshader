@@ -45,8 +45,8 @@ void fragment() {
 	col = mix(col, vec3(0.28, 0.25, 0.21), dirt);
 	col = mix(col, vec3(0.015), gap * 0.9);
 	ALBEDO = col;
-	METALLIC = 0.12;
-	ROUGHNESS = mix(mix(0.42, 0.3, t), 0.7, max(dirt * 1.6, gap));
+	METALLIC = 0.55 * t;
+	ROUGHNESS = mix(mix(0.42, 0.26, t), 0.7, max(dirt * 1.6, gap));
 	SPECULAR = 0.5;
 	CLEARCOAT = 0.55 * (1.0 - gap);
 	CLEARCOAT_ROUGHNESS = 0.12;
