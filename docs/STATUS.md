@@ -464,6 +464,14 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - **冇解決**：V8 MUSCLE、STREET SEDAN 係 3–6 千三角嘅低模，稜角係模型本身，改材質救唔到；TOFU HATCH 係自己建模嘅方正造型，細節少。TRACK RACER 車頭蓋凹凸係 AI 模型本身。
 - 測試：全套通過（evidence/tests/B106-*）。未驗證：真 iPhone／iPhone Duo；面數加咗，手機幀率未知。
 
+**B107（2026-11-16）換走積木車（Penny：「Track racer 更加好似成架車爛晒花晒咁」+ 提供 033 / 039 / 011）**
+- V8 MUSCLE 車身 → Unity Fan 039；STREET SEDAN → 011；名、id、操控數值照舊（尺寸跟新模型）。
+- TRACK RACER（Tripo AI 車身）由選車清單拎走：表面凹凸同貼圖花斑係模型本身，修唔到。檔案（`racer.scn`、`racer_albedo.jpg`、腳本）留喺 repo。佢個位換成新車 STREAMLINER（033，id `liner`）。
+- 舊低模 sedan / muscle 改名 `traffic_a / traffic_b`，只做車流（遠睇、同場幾架，要輕）。
+- 車總數仍然 8 架，全部每架 5 隻色。
+- 測試：全套通過（evidence/tests/B107-*）；截圖 `evidence/web/LOCAL107-*.png`。
+- 未驗證：真 iPhone／iPhone Duo；而家 6 架車係 10 萬三角左右，手機幀率同下載量（.pck 變大）影響未知；新車手感未有人試。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

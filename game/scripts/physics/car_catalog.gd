@@ -2,8 +2,8 @@ class_name CarCatalog
 extends RefCounted
 ## Selectable cars. Each entry = base tuning (proto_a.tres) + overrides + look.
 ## Every entry has its own body: no recolours sold as separate cars (Penny, 2026-11-11).
-## "concept" = licensed CC BY model; sedan / muscle = CC0 low-poly bodies (tools/prep_cars.gd);
-## coupe / hyper / pod / racer = tools/build_concept_car.gd.
+## "concept" = licensed CC BY model; coupe / muscle / sedan / hyper / pod / liner = Unity Fan concept
+## bodies (tools/build_concept_car.gd); tofu = own Blender body. The old low-poly bodies serve as traffic.
 
 const BASE_SPEC := "res://game/resources/cars/proto_a.tres"
 ## Door lettering of the tofu hatch: "Mountain-road tofu shop (private use)". An invented shop.
@@ -16,11 +16,11 @@ static func all() -> Array:
 		{"id": "coupe", "name": "SPORT COUPE", "tag": "Balanced all-rounder", "body": "coupe", "paint": Color(0.88, 0.89, 0.9),
 			"spec": {"length": 4.3, "width": 2.0, "wheelbase": 2.62, "wheel_radius": 0.46}},
 		{"id": "muscle", "name": "V8 MUSCLE", "tag": "Slides early, big angles", "body": "muscle", "paint": Color(0.9, 0.62, 0.03),
-			"spec": {"length": 4.6, "width": 2.02, "wheelbase": 2.72, "wheel_radius": 0.365,
+			"spec": {"length": 4.5, "width": 1.94, "wheelbase": 2.43, "wheel_radius": 0.42,
 				"drift_grip": 1.9, "drift_steer_gain": 1.8, "handbrake_effect": 1.8, "max_lateral_accel": 11.0,
 				"drift_max_lateral_accel": 24.0, "engine_accel": 9.4, "auto_drift_steer": 0.5, "max_slip_angle_deg": 54.0}},
 		{"id": "sedan", "name": "STREET SEDAN", "tag": "Light and easy", "body": "sedan", "paint": Color(0.06, 0.2, 0.62),
-			"spec": {"length": 4.3, "width": 1.82, "wheelbase": 2.65, "wheel_radius": 0.28, "max_speed": 46.0, "engine_accel": 8.2,
+			"spec": {"length": 4.4, "width": 1.9, "wheelbase": 2.47, "wheel_radius": 0.39, "max_speed": 46.0, "engine_accel": 8.2,
 				"steering_response": 2.6, "max_lateral_accel": 11.5, "drift_grip": 2.3}},
 		# Homage to the downhill-tofu-delivery legend of mountain-pass racing fiction: an original CC0
 		# compact body in a white / black two-tone with an invented shop name. No real marque, model
@@ -29,16 +29,16 @@ static func all() -> Array:
 			"two_tone": Color(0.03, 0.03, 0.035), "two_tone_split": 0.29, "door_text": TOFU_DOOR_TEXT,
 			"spec": {"length": 4.2, "width": 1.63, "wheelbase": 2.4, "wheel_radius": 0.307, "max_speed": 47.5, "engine_accel": 8.6,
 				"steering_response": 2.9, "max_lateral_accel": 12.6, "drift_grip": 2.0, "drift_steer_gain": 1.7}},
-		# Concept bodies by Unity Fan (public domain / CC0) and a track car supplied by Penny: see licenses/LICENSE_LEDGER.md.
+		# Concept bodies by Unity Fan (public domain / CC0) and (TRACK RACER, the AI-generated body supplied by Penny, was withdrawn 2026-11-16: its surface is lumpy and blotchy; files kept): see licenses/LICENSE_LEDGER.md.
 		{"id": "hyper", "name": "HYPER GT", "tag": "Wide and low: very fast, needs room", "body": "hyper", "paint": Color(0.03, 0.42, 0.22),
 			"spec": {"length": 4.05, "width": 2.0, "wheelbase": 2.55, "wheel_radius": 0.38, "max_speed": 52.0, "engine_accel": 9.4,
 				"max_lateral_accel": 12.6, "drift_grip": 2.5, "brake_force": 11.5}},
 		{"id": "pod", "name": "AERO POD", "tag": "Narrow and nimble", "body": "pod", "paint": Color(0.03, 0.46, 0.56),
 			"spec": {"length": 4.5, "width": 1.63, "wheelbase": 2.66, "wheel_radius": 0.40, "max_speed": 48.5, "engine_accel": 8.8,
 				"steering_response": 2.8, "max_lateral_accel": 12.2, "drift_grip": 2.3}},
-		{"id": "racer", "name": "TRACK RACER", "tag": "Big wing: grips hard, slides late", "body": "racer", "paint": Color(0.8, 0.8, 0.8),
-			"spec": {"length": 4.4, "width": 2.0, "wheelbase": 2.57, "wheel_radius": 0.35, "max_speed": 51.5, "engine_accel": 9.3,
-				"max_lateral_accel": 13.4, "drift_grip": 2.9, "brake_force": 12.5}},
+		{"id": "liner", "name": "STREAMLINER", "tag": "Long and slippery: top speed king, slow to turn", "body": "liner", "paint": Color(0.5, 0.52, 0.56),
+			"spec": {"length": 5.0, "width": 1.6, "wheelbase": 3.08, "wheel_radius": 0.29, "max_speed": 54.0, "engine_accel": 8.9,
+				"steering_response": 2.0, "max_lateral_accel": 11.6, "drift_grip": 2.4, "brake_force": 11.0}},
 	]
 
 
@@ -76,7 +76,7 @@ const PAINTS: Dictionary = {
 	"tofu": [["WHITE", Color(0.84, 0.84, 0.81)], ["RED", Color(0.66, 0.05, 0.04)], ["YELLOW", Color(0.9, 0.66, 0.05)], ["BLUE", Color(0.08, 0.24, 0.6)], ["GREY", Color(0.52, 0.54, 0.57)]],
 	"hyper": [["GREEN", Color(0.03, 0.42, 0.22)], ["ORANGE", Color(0.92, 0.36, 0.02)], ["PURPLE", Color(0.32, 0.06, 0.5)], ["GREY", Color(0.55, 0.57, 0.6)], ["BLACK", Color(0.03, 0.03, 0.035)]],
 	"pod": [["TEAL", Color(0.03, 0.46, 0.56)], ["WHITE", Color(0.88, 0.89, 0.9)], ["PINK", Color(0.85, 0.12, 0.4)], ["YELLOW", Color(0.9, 0.66, 0.05)], ["BLACK", Color(0.03, 0.03, 0.035)]],
-	"racer": [["GREY", Color(0.8, 0.8, 0.8)], ["RED", Color(0.85, 0.07, 0.05)], ["BLUE", Color(0.08, 0.28, 0.9)], ["YELLOW", Color(1.0, 0.72, 0.05)], ["GREEN", Color(0.1, 0.6, 0.22)]],
+	"liner": [["GREY", Color(0.5, 0.52, 0.56)], ["RED", Color(0.66, 0.04, 0.04)], ["BLUE", Color(0.04, 0.2, 0.62)], ["YELLOW", Color(0.9, 0.66, 0.05)], ["BLACK", Color(0.03, 0.03, 0.035)]],
 }
 
 

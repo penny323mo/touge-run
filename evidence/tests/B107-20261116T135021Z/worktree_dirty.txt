@@ -1,0 +1,20 @@
+ M game/assets/fonts/ui_tc.ttf
+R  game/assets/models/cars/sedan.scn -> game/assets/models/cars/traffic_a.scn
+R  game/assets/models/cars/muscle.scn -> game/assets/models/cars/traffic_b.scn
+ M game/scripts/ai/traffic.gd
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M game/scripts/ui/loc.gd
+ M tools/blender/prep_concept_car.py
+ M tools/build_concept_car.gd
+ M tools/prep_cars.gd
+?? evidence/tests/B107-20261116T135021Z/
+?? evidence/web/LOCAL107-menu-liner.png
+?? evidence/web/LOCAL107-menu-muscle.png
+?? evidence/web/LOCAL107-menu-sedan.png
+?? evidence/web/LOCAL107-race-liner.png
+?? evidence/web/LOCAL107-race-muscle.png
+?? evidence/web/LOCAL107-race-sedan.png
+?? game/assets/models/cars/liner.scn
+?? game/assets/models/cars/muscle.scn
+?? game/assets/models/cars/sedan.scn

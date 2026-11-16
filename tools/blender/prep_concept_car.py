@@ -12,7 +12,7 @@ from mathutils import Vector, Matrix
 a = sys.argv[sys.argv.index("--") + 1:]
 SRC, DST, LENGTH, BODY_TRIS, WHEEL_TRIS = a[0], a[1], float(a[2]), int(a[3]), int(a[4])
 DROP = [x for x in a[5].split(",") if x]
-WHEEL_KEYS = ["rims", "rubber", "tireProtector", "metal_1", "wheel_cover"] + ([x for x in a[6].split(",") if x] if len(a) > 6 else [])
+WHEEL_KEYS = ["rims", "rubber", "tireProtector", "metal_1.001", "brakeCalipers"] + ([x for x in a[6].split(",") if x] if len(a) > 6 else [])
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=SRC)
@@ -30,7 +30,10 @@ names = [m.name for m in me.materials]
 
 bm = bmesh.new()
 bm.from_mesh(me)
-bmesh.ops.delete(bm, geom=[f for f in bm.faces if names[f.material_index] in DROP], context='FACES')
+ylen = max(v.co.y for v in bm.verts) - min(v.co.y for v in bm.verts)
+# also drop anything parked well below the ground (some files carry a spare copy of parts down there)
+bmesh.ops.delete(bm, geom=[f for f in bm.faces if names[f.material_index] in DROP or f.calc_center_median().z < -0.05 * ylen], context='FACES')
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
 # nose: the headlight material sits at the front
 head = [f.calc_center_median().y for f in bm.faces if "headlight" in names[f.material_index].lower()]
 ys = [v.co.y for v in bm.verts]

@@ -318,11 +318,11 @@ static func _dress_prepared(body: Node3D, shell: MeshInstance3D, body_id: String
 			parts.append(_box(Vector3(w * 0.7, 0.03, 0.26), Vector3(x0, deck + 0.19, rear_z - 0.2), dark))
 			for sx: float in [-1.0, 1.0]:
 				parts.append(_box(Vector3(0.03, 0.12, 0.3), Vector3(x0 + sx * w * 0.35, deck + 0.16, rear_z - 0.2), dark))
-		"muscle":
+		"traffic_b":
 			var lip := _box(Vector3(w * 0.5, 0.03, 0.12), Vector3(x0, deck - 0.01, rear_z - 0.12), dark)
 			lip.rotation.x = deg_to_rad(10.0)
 			parts.append(lip)
-		"sedan":
+		"traffic_a":
 			parts.append(_box(Vector3(w * 0.52, 0.03, 0.12), Vector3(x0, deck + 0.005, rear_z - 0.14), body_mat))
 	for p: MeshInstance3D in parts:
 		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # a thin wing's shadow aliases into a ripple across the deck

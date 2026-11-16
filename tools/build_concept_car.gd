@@ -13,7 +13,14 @@ const OUT := "res://game/assets/models/cars/"
 const MAT: Array = [["body_color", "White"], ["plasticShiny", "Windows"], ["glass", "Windows"], ["headlightCovers", "LampGlass"],
 	["light", "Headlights"], ["Material.002", "Headlights"], ["taillight", "TailRed"], ["Material.001", "TailRed"], ["chrome_StopLight", "TailRed"],
 	["chrome_turnlight", "Amber"], ["chrome", "Grey"], ["metal_1", "Grey"], ["brakeCalipers", "Caliper"], ["rims", "Rim"],
-	["blockers", "Black"], ["plasticBlur", "Black"], ["plasticMatte", "Black"], ["rubber", "Black"], ["tireProtector", "Black"]]
+	["blockers", "Black"], ["plasticBlur", "Black"], ["plasticMatte", "Black"], ["rubber", "Black"], ["tireProtector", "Black"],
+	["headlight_cover", "LampGlass"], ["body", "White"], ["metal_dark", "Black"], ["plastic", "Black"], ["blocker", "Black"], ["Metal_3", "Grey"]]
+## per car: source materials whose role differs from the table above
+const OVERRIDE: Dictionary = {
+	"coupe": {"Material.002": "TailRed"},                       # concept 040: the red light bar across the tail
+	"liner": {"Material.001": "Headlights", "Material.002": "TailRed", "Material.003": "TailRed", "Material.005": "TailRed", "Material.004": "Black", "chrome.001": "Grey"},
+	"muscle": {"Material.001": "TailRed", "chrome_turnlight": "Headlights"},
+}
 
 
 func _initialize() -> void:
@@ -21,8 +28,8 @@ func _initialize() -> void:
 
 
 func _role(src_name: String, id: String) -> String:
-	if id == "coupe" and src_name == "Material.002":
-		return "TailRed"                         # concept 040: the red light bar across the tail
+	if (OVERRIDE.get(id, {}) as Dictionary).has(src_name):
+		return OVERRIDE[id][src_name]
 	for pair: Array in MAT:
 		if src_name.begins_with(String(pair[0])):
 			return pair[1]
