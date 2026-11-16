@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+7b11daf1  files 12  failures 0  index cache-control: no-cache
+playwright prod check 7b11daf1: TRK-08 start, hairpin and tunnel (PROD83-sakura-*.png); fps / console as returned by the check
