@@ -40,6 +40,8 @@ var _back: Button
 var _main_buttons: Array[Button] = []
 var _mode_buttons: Array[Button] = []
 var _level_buttons: Array[Button] = []
+var _paint_buttons: Array[Button] = []      ## colour swatches of the selected car (car page)
+const MAX_PAINTS := 5
 var _set_buttons: Array[Button] = []
 var _music: AudioStreamPlayer
 var _font: Font
@@ -285,6 +287,12 @@ func _build_ui() -> void:
 	_random_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_random_button.pressed.connect(func() -> void:
 		_select_track(GameConfig.random_other_index(_tracks.size(), _track_i, randi())))
+	for i in MAX_PAINTS:
+		var pb := Button.new()
+		pb.focus_mode = Control.FOCUS_NONE
+		pb.pressed.connect(_pick_paint.bind(i))
+		add_child(pb)
+		_paint_buttons.append(pb)
 	_clear_button = _button(Loc.t("CLEAR RECORDS"), 22)
 	_clear_button.pressed.connect(_on_clear_pressed)
 	_set_buttons.append(_clear_button)
@@ -319,6 +327,7 @@ func set_page(p: int) -> void:
 		b.visible = page == Page.MODE
 	for b: Button in _level_buttons:
 		b.visible = page == Page.LEVEL
+	_refresh_paints()
 	for b: Button in _set_buttons:
 		b.visible = page == Page.SETTINGS
 	_back.visible = page != Page.TITLE
@@ -390,6 +399,39 @@ func _pick_mode(i: int) -> void:
 	GameConfig.set_mode_index(i)
 	SaveService.set_number("versus", GameConfig.mode_index())
 	set_page(Page.CAR)
+
+
+func _pick_paint(i: int) -> void:
+	CarCatalog.set_paint_index(String(_cars[_car_i]["id"]), i)
+	_select_car(_car_i)
+
+
+## Swatches for the selected car: one per colour it comes in, the chosen one ringed.
+func _refresh_paints() -> void:
+	var id := String(_cars[_car_i]["id"])
+	var list := CarCatalog.paints(id)
+	var chosen := CarCatalog.paint_index(id)
+	for i in _paint_buttons.size():
+		var b := _paint_buttons[i]
+		b.visible = page == Page.CAR and i < list.size() and list.size() > 1
+		if not b.visible:
+			continue
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = list[i][1]
+		sb.skew = Vector2(SLANT, 0.0)
+		sb.set_border_width_all(4 if i == chosen else 1)
+		sb.border_color = Color.WHITE if i == chosen else Color(1, 1, 1, 0.3)
+		for sn: String in ["normal", "hover", "pressed"]:
+			b.add_theme_stylebox_override(sn, sb)
+		b.tooltip_text = Loc.t(String(list[i][0]))
+		_place(b, _paint_rect(i))
+
+
+## Swatch `i`: a row under the car's figures.
+func _paint_rect(i: int) -> Rect2:
+	var pw := _car_panel_w()
+	var w := minf(72.0, (pw - (MAX_PAINTS - 1) * 10.0) / MAX_PAINTS)
+	return Rect2(_car_rect(0).position.x + i * (w + 10.0), _top() + _car_rows() * CAR_PITCH + 14.0 + 30.0 + 4 * 26.0 + 30.0, w, 46.0)
 
 
 func _pick_level(level: int) -> void:
@@ -598,7 +640,7 @@ func _tall_car_page() -> bool:
 ## the band above them instead of the middle column.
 func _top() -> float:
 	if _tall_car_page():
-		return 118.0 + clampf(size.y - 118.0 - _car_rows() * CAR_PITCH - 150.0 - 130.0, 200.0, 620.0)     # more room for the car
+		return 118.0 + clampf(size.y - 118.0 - _car_rows() * CAR_PITCH - 230.0 - 130.0, 200.0, 620.0)     # more room for the car
 	if ScreenFit.is_tall_canvas(size):
 		return 118.0 + clampf(size.y - 118.0 - 6.0 * 84.0 - 180.0 - 120.0, 200.0, 460.0)
 	return 118.0
@@ -674,7 +716,8 @@ func _select_car(i: int) -> void:
 		c.queue_free()
 	var holder := Node3D.new()
 	_turntable.add_child(holder)
-	CarVisualBuilder.build_visual(holder, CarCatalog.make_spec(_cars[i]), CarCatalog.look(_cars[i]))
+	CarVisualBuilder.build_visual(holder, CarCatalog.make_spec(_cars[i]), CarCatalog.look(_cars[i], CarCatalog.paint_index(String(_cars[i]["id"]))))
+	_refresh_paints()
 	queue_redraw()
 	if _badges != null:
 		_badges.queue_redraw()
@@ -799,6 +842,8 @@ func _draw() -> void:
 		draw_rect(Rect2(cx + 76, y, col_w - 76, 12), Color(1, 1, 1, 0.1))
 		draw_rect(Rect2(cx + 76, y, (col_w - 76) * float(stats[label]), 12), Color.WHITE)
 		row += 1
+	if page == Page.CAR and _paint_buttons[0].visible:
+		_text(Loc.t("COLOUR"), _paint_rect(0).position + Vector2(0, -8), 15, Color(1, 1, 1, 0.6))
 	var hint := Loc.t("Enter = next   Esc = back   arrows = choose")
 	if DisplayServer.is_touchscreen_available():
 		hint = ""                             # a phone has no keys to press

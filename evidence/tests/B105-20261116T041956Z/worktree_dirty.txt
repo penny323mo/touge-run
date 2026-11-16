@@ -1,0 +1,13 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_game_config.gd
+?? evidence/tests/B105-20261116T041956Z/
+?? evidence/web/LOCAL105-paint-1280x590.png
+?? evidence/web/LOCAL105-paint-668x902.png
+?? evidence/web/LOCAL105-paint-844x390-touch.png
+?? evidence/web/LOCAL105-paint-844x390.png
+?? evidence/web/LOCAL105-paint-951x640.png

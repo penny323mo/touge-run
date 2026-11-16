@@ -11,32 +11,32 @@ const TOFU_DOOR_TEXT := "山道豆腐店（自家用）"
 
 static func all() -> Array:
 	return [
-		{"id": "gt", "name": "CONCEPT GT", "tag": "Supercar: fastest, most grip", "body": "concept", "paint": Color(0.5, 0.035, 0.04),
+		{"id": "gt", "name": "CONCEPT GT", "tag": "Supercar: fastest, most grip", "body": "concept", "paint": Color(0.62, 0.03, 0.035),
 			"spec": {"max_speed": 53.0, "engine_accel": 9.6, "max_lateral_accel": 13.0, "drift_grip": 2.7, "brake_force": 12.0}},
-		{"id": "coupe", "name": "SPORT COUPE", "tag": "Balanced all-rounder", "body": "coupe", "paint": Color(0.74, 0.76, 0.8),
+		{"id": "coupe", "name": "SPORT COUPE", "tag": "Balanced all-rounder", "body": "coupe", "paint": Color(0.88, 0.89, 0.9),
 			"spec": {"length": 4.3, "width": 2.0, "wheelbase": 2.62, "wheel_radius": 0.46}},
-		{"id": "muscle", "name": "V8 MUSCLE", "tag": "Slides early, big angles", "body": "muscle", "paint": Color(0.85, 0.62, 0.05),
+		{"id": "muscle", "name": "V8 MUSCLE", "tag": "Slides early, big angles", "body": "muscle", "paint": Color(0.9, 0.62, 0.03),
 			"spec": {"length": 4.6, "width": 2.02, "wheelbase": 2.72, "wheel_radius": 0.365,
 				"drift_grip": 1.9, "drift_steer_gain": 1.8, "handbrake_effect": 1.8, "max_lateral_accel": 11.0,
 				"drift_max_lateral_accel": 24.0, "engine_accel": 9.4, "auto_drift_steer": 0.5, "max_slip_angle_deg": 54.0}},
-		{"id": "sedan", "name": "STREET SEDAN", "tag": "Light and easy", "body": "sedan", "paint": Color(0.1, 0.22, 0.55),
+		{"id": "sedan", "name": "STREET SEDAN", "tag": "Light and easy", "body": "sedan", "paint": Color(0.06, 0.2, 0.62),
 			"spec": {"length": 4.3, "width": 1.82, "wheelbase": 2.65, "wheel_radius": 0.28, "max_speed": 46.0, "engine_accel": 8.2,
 				"steering_response": 2.6, "max_lateral_accel": 11.5, "drift_grip": 2.3}},
 		# Homage to the downhill-tofu-delivery legend of mountain-pass racing fiction: an original CC0
 		# compact body in a white / black two-tone with an invented shop name. No real marque, model
 		# code, character or shop name from any existing work is used (Master Plan: no unlicensed material).
-		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "liftback", "paint": Color(0.8, 0.8, 0.77), "rim": Color(0.07, 0.07, 0.075),
+		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "liftback", "paint": Color(0.84, 0.84, 0.81), "rim": Color(0.07, 0.07, 0.075),
 			"two_tone": Color(0.03, 0.03, 0.035), "two_tone_split": 0.29, "door_text": TOFU_DOOR_TEXT,
 			"spec": {"length": 4.2, "width": 1.63, "wheelbase": 2.4, "wheel_radius": 0.307, "max_speed": 47.5, "engine_accel": 8.6,
 				"steering_response": 2.9, "max_lateral_accel": 12.6, "drift_grip": 2.0, "drift_steer_gain": 1.7}},
 		# Concept bodies by Unity Fan (public domain / CC0) and a track car supplied by Penny: see licenses/LICENSE_LEDGER.md.
-		{"id": "hyper", "name": "HYPER GT", "tag": "Wide and low: very fast, needs room", "body": "hyper", "paint": Color(0.04, 0.3, 0.2),
+		{"id": "hyper", "name": "HYPER GT", "tag": "Wide and low: very fast, needs room", "body": "hyper", "paint": Color(0.03, 0.42, 0.22),
 			"spec": {"length": 4.05, "width": 2.0, "wheelbase": 2.55, "wheel_radius": 0.38, "max_speed": 52.0, "engine_accel": 9.4,
 				"max_lateral_accel": 12.6, "drift_grip": 2.5, "brake_force": 11.5}},
-		{"id": "pod", "name": "AERO POD", "tag": "Narrow and nimble", "body": "pod", "paint": Color(0.08, 0.42, 0.5),
+		{"id": "pod", "name": "AERO POD", "tag": "Narrow and nimble", "body": "pod", "paint": Color(0.03, 0.46, 0.56),
 			"spec": {"length": 4.5, "width": 1.63, "wheelbase": 2.66, "wheel_radius": 0.40, "max_speed": 48.5, "engine_accel": 8.8,
 				"steering_response": 2.8, "max_lateral_accel": 12.2, "drift_grip": 2.3}},
-		{"id": "racer", "name": "TRACK RACER", "tag": "Big wing: grips hard, slides late", "body": "racer", "paint": Color(1, 1, 1),
+		{"id": "racer", "name": "TRACK RACER", "tag": "Big wing: grips hard, slides late", "body": "racer", "paint": Color(0.8, 0.8, 0.8),
 			"spec": {"length": 4.4, "width": 2.0, "wheelbase": 2.57, "wheel_radius": 0.35, "max_speed": 51.5, "engine_accel": 9.3,
 				"max_lateral_accel": 13.4, "drift_grip": 2.9, "brake_force": 12.5}},
 	]
@@ -67,8 +67,35 @@ static func make_spec(def: Dictionary, grip: float = 1.0) -> CarSpec:
 	return s
 
 
-static func look(def: Dictionary) -> Dictionary:
-	var l := {"body": def["body"], "paint": def["paint"]}
+## Colours each car can be ordered in (the first is the default): [name, colour].
+const PAINTS: Dictionary = {
+	"gt": [["RED", Color(0.62, 0.03, 0.035)], ["YELLOW", Color(0.9, 0.62, 0.02)], ["BLUE", Color(0.03, 0.16, 0.6)], ["WHITE", Color(0.86, 0.87, 0.88)], ["BLACK", Color(0.03, 0.03, 0.035)]],
+	"coupe": [["WHITE", Color(0.88, 0.89, 0.9)], ["RED", Color(0.66, 0.04, 0.04)], ["BLUE", Color(0.04, 0.2, 0.62)], ["ORANGE", Color(0.9, 0.34, 0.02)], ["BLACK", Color(0.03, 0.03, 0.035)]],
+	"muscle": [["YELLOW", Color(0.9, 0.62, 0.03)], ["RED", Color(0.62, 0.04, 0.03)], ["GREEN", Color(0.05, 0.36, 0.14)], ["BLACK", Color(0.03, 0.03, 0.035)], ["WHITE", Color(0.86, 0.87, 0.88)]],
+	"sedan": [["BLUE", Color(0.06, 0.2, 0.62)], ["GREY", Color(0.55, 0.57, 0.6)], ["RED", Color(0.6, 0.04, 0.04)], ["GREEN", Color(0.05, 0.34, 0.2)], ["BLACK", Color(0.03, 0.03, 0.035)]],
+	"tofu": [["WHITE", Color(0.84, 0.84, 0.81)], ["RED", Color(0.66, 0.05, 0.04)], ["YELLOW", Color(0.9, 0.66, 0.05)], ["BLUE", Color(0.08, 0.24, 0.6)], ["GREY", Color(0.52, 0.54, 0.57)]],
+	"hyper": [["GREEN", Color(0.03, 0.42, 0.22)], ["ORANGE", Color(0.92, 0.36, 0.02)], ["PURPLE", Color(0.32, 0.06, 0.5)], ["GREY", Color(0.55, 0.57, 0.6)], ["BLACK", Color(0.03, 0.03, 0.035)]],
+	"pod": [["TEAL", Color(0.03, 0.46, 0.56)], ["WHITE", Color(0.88, 0.89, 0.9)], ["PINK", Color(0.85, 0.12, 0.4)], ["YELLOW", Color(0.9, 0.66, 0.05)], ["BLACK", Color(0.03, 0.03, 0.035)]],
+	"racer": [["GREY", Color(0.8, 0.8, 0.8)], ["RED", Color(0.85, 0.07, 0.05)], ["BLUE", Color(0.08, 0.28, 0.9)], ["YELLOW", Color(1.0, 0.72, 0.05)], ["GREEN", Color(0.1, 0.6, 0.22)]],
+}
+
+
+static func paints(id: String) -> Array:
+	return PAINTS.get(id, [["", get_def(id)["paint"]]])
+
+
+## The colour the player has chosen for this car (saved per car).
+static func paint_index(id: String) -> int:
+	return clampi(SaveService.number("paint_" + id, 0), 0, paints(id).size() - 1)
+
+
+static func set_paint_index(id: String, i: int) -> void:
+	SaveService.set_number("paint_" + id, posmod(i, paints(id).size()))
+
+
+## `paint_i` < 0 = the car's default colour (rivals, traffic).
+static func look(def: Dictionary, paint_i: int = -1) -> Dictionary:
+	var l := {"body": def["body"], "paint": def["paint"] if paint_i < 0 else paints(def["id"])[clampi(paint_i, 0, paints(def["id"]).size() - 1)][1]}
 	for k: String in ["two_tone", "two_tone_split", "door_text", "rim"]:
 		if def.has(k):
 			l[k] = def[k]

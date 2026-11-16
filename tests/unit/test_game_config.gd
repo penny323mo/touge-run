@@ -22,3 +22,21 @@ func test_random_course_is_never_the_current_one() -> void:
 		seen[i] = true
 	check(seen.size() == 6, "every other course is reachable")
 	check(GameConfig.random_other_index(1, 0, 5) == 0, "single course stays")
+
+
+func test_every_car_comes_in_several_colours_and_the_choice_is_saved() -> void:
+	SaveService.wipe()
+	for def: Dictionary in CarCatalog.all():
+		var id := String(def["id"])
+		var list := CarCatalog.paints(id)
+		check(list.size() >= 3 and list.size() <= 5, "%s: 3-5 colours (%d)" % [id, list.size()])
+		check((list[0][1] as Color).is_equal_approx(def["paint"]), "%s: the first colour is the default" % id)
+		check(CarCatalog.paint_index(id) == 0 and (CarCatalog.look(def)["paint"] as Color).is_equal_approx(def["paint"]), "%s: default until chosen; rivals keep the default" % id)
+		for p: Array in list:
+			check(Loc.ZH.has(String(p[0])), "%s: colour name translated (%s)" % [id, p[0]])
+	CarCatalog.set_paint_index("coupe", 2)
+	check(CarCatalog.paint_index("coupe") == 2 and CarCatalog.paint_index("gt") == 0, "the choice is kept per car")
+	check((CarCatalog.look(CarCatalog.get_def("coupe"), 2)["paint"] as Color).is_equal_approx(CarCatalog.paints("coupe")[2][1]), "and used for the player's car")
+	CarCatalog.set_paint_index("coupe", 7)
+	check(CarCatalog.paint_index("coupe") == 2, "past the end wraps round")
+	SaveService.wipe()

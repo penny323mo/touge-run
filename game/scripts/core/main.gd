@@ -174,7 +174,7 @@ func _ready() -> void:
 	car = ArcadeCar.new()
 	car.name = "Car"
 	car.spec = CarCatalog.make_spec(car_def, float(theme["grip"]))
-	car.look = CarCatalog.look(car_def)
+	car.look = CarCatalog.look(car_def, CarCatalog.paint_index(String(car_def["id"])))
 	car.assist_path = track_path
 	car.transform = spawn
 	car.process_mode = Node.PROCESS_MODE_PAUSABLE

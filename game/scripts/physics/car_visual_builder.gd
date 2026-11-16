@@ -66,7 +66,7 @@ static func coat(strength: float, f0: float, blur: float) -> ShaderMaterial:
 static func paint_base(c: Color, darken: float) -> Color:
 	var out := c.darkened(darken)
 	var lum := out.get_luminance()
-	return out * (0.5 / lum) if lum > 0.5 else out
+	return out * (0.6 / lum) if lum > 0.6 else out
 
 
 ## Scene colours the cars' reflections use, from the track theme.
@@ -370,7 +370,7 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.roughness = 0.45
 		"Photo":                            # body with its own painted texture (colour comes from the texture)
 			m.albedo_texture = src.albedo_texture
-			m.albedo_color = Color(0.66, 0.66, 0.66)      # the texture is a light grey: at full strength it burns out in the sun
+			m.albedo_color = paint_color * 0.86      # the texture is a light grey body with dark details: the paint tints it
 			m.metallic = 0.2
 			m.roughness = 0.45
 			m.next_pass = coat(0.35, 0.03, 1.0)
