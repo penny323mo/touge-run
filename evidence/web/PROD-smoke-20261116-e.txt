@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+e7b6d77c  files 12  failures 0  index cache-control: no-cache
+playwright prod check e7b6d77c: car page swatches, TRACK RACER in red, CONCEPT GT in blue carried into the race (PROD79-*.png), median 120 fps desktop, console errors 0
