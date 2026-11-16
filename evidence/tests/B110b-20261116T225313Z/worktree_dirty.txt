@@ -1,0 +1,31 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/assets/shaders/foliage.gdshader
+ M game/scripts/core/main.gd
+ M game/scripts/core/track_builder.gd
+ M game/scripts/core/track_theme.gd
+ M game/scripts/race/track_catalog.gd
+ M game/scripts/ui/loc.gd
+ M tests/unit/test_medals.gd
+ M tests/unit/test_track.gd
+ M tools/bake_tracks.gd
+?? evidence/tests/B110-20261116T224833Z/
+?? evidence/tests/B110b-20261116T225313Z/
+?? evidence/web/LOCAL110-course-1280x590.png
+?? evidence/web/LOCAL110-course-668x902.png
+?? evidence/web/LOCAL110-course-844x390-touch.png
+?? evidence/web/LOCAL110-course-844x390.png
+?? evidence/web/LOCAL110-course-951x640.png
+?? evidence/web/LOCAL110-sakura-0.png
+?? evidence/web/LOCAL110-sakura-1090.png
+?? evidence/web/LOCAL110-sakura-1230.png
+?? evidence/web/LOCAL110-sakura-1500.png
+?? evidence/web/LOCAL110-sakura-2380.png
+?? evidence/web/LOCAL110-sakura-980.png
+?? game/assets/models/trk08_bake.json
+?? game/assets/models/trk08_bushes.res
+?? game/assets/models/trk08_terrain.res
+?? game/assets/models/trk08_trees.res
+?? game/assets/models/trk08_trees_b.res
+?? game/assets/models/trk08_tufts.res
+?? game/resources/ghosts/trk-08-rev.res
+?? game/resources/ghosts/trk-08.res

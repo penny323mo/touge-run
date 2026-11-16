@@ -74,7 +74,12 @@ func test_every_track_is_valid() -> void:
 			if seg[0] != "S":
 				corners += 1
 		note("%s %s: %.0f m, %d corners, min separation %.1f m" % [def["id"], def["name"], p.length, corners, min_sep])
-		check(p.length >= 1500.0 and p.length <= 2300.0, "%s length 1.5–2.3 km" % def["id"])
+		if bool(def.get("long", false)):
+			check(p.length >= 3500.0 and p.length <= 4600.0, "%s (long stage) length 3.5–4.6 km" % def["id"])
+		else:
+			check(p.length >= 1500.0 and p.length <= 2300.0, "%s length 1.5–2.3 km" % def["id"])
+		for t: Array in def.get("tunnels", []):
+			check(float(t[0]) > 100.0 and float(t[1]) < p.length - 100.0 and float(t[1]) - float(t[0]) >= 80.0, "%s tunnel lies inside the course" % def["id"])
 		check(min_sep >= 24.0, "%s does not cross itself" % def["id"])
 		check(corners >= 8, "%s has ≥8 corners" % def["id"])
 		check(TrackTheme.get_theme(def["theme"]).has("bake"), "%s theme defined" % def["id"])

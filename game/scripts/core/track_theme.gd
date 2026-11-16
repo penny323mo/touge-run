@@ -78,6 +78,13 @@ static func get_theme(name: String) -> Dictionary:
 				"shadows": false, "ambient_energy": 0.5, "fog_color": Color(0.02, 0.03, 0.05), "fog_density": 0.006,
 				"road_tint": Color(0.9, 0.84, 0.78), "green_tint": Color(0.4, 0.55, 0.42), "foliage_tone": Color(0.42, 0.5, 0.56),
 				"headlight": true, "fill_light": true, "fill_energy": 2.6, "chevron_radius": 75.0, "reflector_scale": 1.8}, true)
+		"sakura":
+			# Spring morning on a mountain road lined with cherry trees in full bloom; petals in the air.
+			t.merge({"sky": "sky_day.jpg", "sun_euler": Vector3(-40, 55, 0), "sun_energy": 1.25, "sun_color": Color(1.0, 0.95, 0.9),
+				"ambient_energy": 1.1, "fog_color": Color(0.9, 0.84, 0.88), "fog_density": 0.0022,
+				"green_tint": Color(0.56, 0.76, 0.4), "foliage_tone": Color(1, 1, 1), "blossom": 1.0, "petals": true, "dry": 0.15,
+				"bake": {"tree_count": 2600, "tree_lat_min": 7.2, "tree_big_ratio": 0.85, "bush_rows": [[5.9, 7.6, 0.4]],
+					"tufts": true, "noise_amp": 1.0, "far_rise": 30.0, "buildings": false}}, true)
 		"city":
 			# Downtown street circuit at dusk: low warm sun, glass reflecting the sky, shop fronts lit.
 			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 1.25, "sun_euler": Vector3(-13, 118, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.68, 0.45),

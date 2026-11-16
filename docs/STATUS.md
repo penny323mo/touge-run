@@ -481,6 +481,15 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：全套通過（evidence/tests/B108-*）；`evidence/web/LOCAL108-city-before-*.png` 對 `LOCAL108-city-after-*.png`。
 - 未驗證：真 iPhone／iPhone Duo；多咗 5 張 1K 貼圖同約 30 個 Label3D，手機影響未知。
 
+**B109–B110（2026-11-17）金屬車漆 + 櫻花長賽段（Penny：車身「一啲反光都冇」；賽道太短太簡單，要上落坡、隧道、短中長、約兩分半；櫻花路段連花瓣）**
+- 車漆：metallic 0.72 / roughness 0.26；`car_coat.gdshader` 反射加強（f0 0.07）並加太陽高光（細而硬嘅 glint + 闊暈），方向同顏色跟賽道主題。TOFU HATCH 雙色 shader 一樣處理。
+- 新賽道 TRK-08 櫻花嶺（`"long": true`）：3,856 m、15 個彎（3 個髮夾）、高度 45–90 m 上落、兩條隧道（180 m、200 m）。Pace 圈 2'21"。
+- 隧道（`TrackBuilder._tunnel`，賽道定義 `"tunnels": [[s0, s1]]`）：混凝土拱頂、兩排燈帶、外面草皮覆蓋嘅殼、洞口環；bake 時隧道範圍唔種樹／草（`_tunnel_at`）。
+- 櫻花：冇搵到合用嘅免費櫻花樹模型（Poly Haven 冇；其他站要登入或者授權唔清），改用現有大樹，`foliage.gdshader` 新增 `blossom`：葉綠位置畫成粉紅。花瓣用落雪粒子改（粉紅、慢、橫飄），入隧道停。
+- 測試：全套通過（evidence/tests/B110b-*）；長賽段嘅長度同 pace 圈測試範圍另設。截圖 `evidence/web/LOCAL109-*`、`LOCAL110-*`。
+- **未做**：其餘七條賽道加長同「短／中／長」選擇；賽道複雜度逐條檢視只做咗數據（全部 1.5–1.9 km、pace 圈約 60–80 秒）。
+- 未驗證：真 iPhone／iPhone Duo；長賽段地形 7 萬三角 + 2,600 棵樹，手機幀率未知；隧道入面車漆仍會出太陽高光（反射層唔識陰影）。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

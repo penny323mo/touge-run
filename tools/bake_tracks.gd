@@ -34,11 +34,20 @@ func _initialize() -> void:
 	quit(0 if ok else 1)
 
 
+var cur_def: Dictionary = {}
+
+
+## Nothing grows where the road runs through a tunnel (the shell would have crowns poking through it).
+func _tunnel_at(i: int, lat: float) -> bool:
+	return lat < 16.0 and TrackCatalog.in_tunnel(cur_def, path.distance_at(i), 14.0)
+
+
 func _bake_one(def: Dictionary) -> bool:
 	var t0 := Time.get_ticks_msec()
 	var key := TrackCatalog.file_key(def)
 	bk = TrackTheme.get_theme(def["theme"])["bake"]
 	path = TrackCatalog.build_path(def)
+	cur_def = def
 	ctrl.clear()
 	ctrl_res.clear()
 	_fit_plane()
@@ -322,6 +331,8 @@ func _trees() -> Array:
 		var t := _terrain(p.x, p.z)
 		if t.y < lat_min - 0.5:
 			continue  # too close to another part of the road
+		if _tunnel_at(i, lat):
+			continue
 		if lat > 30.0 and noise.get_noise_2d(p.x * 2.0 + 500.0, p.z * 2.0) < -0.3:
 			continue  # clearings further out
 		var sp := 0 if rng.randf() < (big_ratio if lat < 22.0 else big_ratio * 0.65) else 1
@@ -347,6 +358,8 @@ func _bushes() -> TreeField:
 				var lat := rng.randf_range(row[0], row[1])
 				var p := path.positions[i] + path.right(i) * side * lat + path.forward(i) * rng.randf_range(-1.0, 1.0)
 				p.y = _verge_y(i, side, lat)
+				if _tunnel_at(i, lat):
+					continue
 				var s := rng.randf_range(0.75, 1.3)
 				xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.2), s)), p))
 				var bt := rng.randf_range(0.8, 1.05)
@@ -367,6 +380,8 @@ func _tufts() -> TreeField:
 				var lat := rng.randf_range(4.75, 6.0)
 				var p := path.positions[i] + path.right(i) * side * lat + path.forward(i) * rng.randf_range(-1.0, 1.0)
 				p.y = _verge_y(i, side, lat)
+				if _tunnel_at(i, lat):
+					continue
 				var s := rng.randf_range(0.7, 1.3)
 				xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s)), p))
 				var t := rng.randf_range(0.85, 1.15)

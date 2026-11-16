@@ -28,7 +28,8 @@ func test_every_course_has_a_pace_lap() -> void:
 		for rev: bool in [false, true]:
 			var key := TrackCatalog.run_key(def, rev)
 			var ms := Medals.pace_ms(key)
-			check(ms > 50000 and ms < 120000, "%s pace lap %d ms" % [key, ms])
+			var cap := 200000 if bool(def.get("long", false)) else 120000      # long stages run about two and a half minutes
+			check(ms > 50000 and ms < cap, "%s pace lap %d ms" % [key, ms])
 
 
 func test_badge_pop_animation() -> void:

@@ -5,6 +5,7 @@ uniform sampler2D tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec3 sun_dir = vec3(0.37, 0.77, 0.53);   // world space, towards the sun
 uniform vec3 tone = vec3(1.0, 1.0, 1.0);
 uniform float frost = 0.0;               // 0..1 snow dusting
+uniform float blossom = 0.0;             // 1 = cherry in bloom: the leaves turn to pale pink blossom, the wood stays
 uniform float wrap_min = 0.42;
 uniform float wrap_gain = 0.78;
 varying vec3 wn;
@@ -25,6 +26,11 @@ void fragment() {
 	float l = dot(normalize(wn), normalize(sun_dir)) * 0.5 + 0.5;
 	float depth = mix(0.72, 1.0, 1.0 - UV.y);          // darker towards the bottom of each card
 	vec3 c = t.rgb * COLOR.rgb * tone;
+	// blossom: wherever the scan is leaf-green, paint pink instead (lighter on the sunlit clusters)
+	float leaf = smoothstep(-0.02, 0.06, t.g - t.r) * blossom;
+	float tl = dot(t.rgb, vec3(0.3, 0.55, 0.15));
+	vec3 pink = mix(vec3(0.86, 0.42, 0.56), vec3(1.0, 0.86, 0.9), smoothstep(0.08, 0.5, tl)) * (0.55 + tl * 1.5);
+	c = mix(c, pink * mix(vec3(1.0), COLOR.rgb, 0.45), leaf);
 	float lum = dot(c, vec3(0.3, 0.55, 0.15));
 	c = mix(c, vec3(0.86, 0.9, 0.96) * clamp(lum * 2.6, 0.35, 1.0), frost * smoothstep(0.1, 0.5, lum + (1.0 - UV.y) * 0.25));
 	ALBEDO = c * (wrap_min + wrap_gain * l) * depth;

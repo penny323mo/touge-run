@@ -43,6 +43,8 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	if bool((theme["bake"] as Dictionary).get("buildings", false)):
 		_street_furniture(track, path)
 	_chevrons(track, path, float(theme.get("chevron_radius", 40.0)))
+	for t: Array in def.get("tunnels", []):
+		_tunnel(track, path, float(t[0]), float(t[1]), theme)
 	_gantry(track, path, 30.0, Color(0.9, 0.15, 0.1))
 	_gantry(track, path, path.length - 40.0, Color(0.95, 0.95, 0.95))
 	_baked(track, TrackCatalog.file_key(def), theme)
@@ -454,6 +456,121 @@ static func _chevrons(track: Node3D, path: TrackPath, max_radius: float = 40.0) 
 		track.add_child(_multimesh("Chevrons", quad, groups[dir], mat))
 
 
+## A tunnel over the road from distance s0 to s1: concrete arch inside with two light strips along
+## the crown, a grassed-over shell outside, a portal ring at each mouth. Casts a shadow, so the road
+## inside is out of the sun. No collision: the guard rails already keep the car off the walls.
+const TUNNEL_HALF_W := 5.45
+const TUNNEL_H := 5.6
+const TUNNEL_SHELL := 1.5
+
+static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme: Dictionary) -> void:
+	var i0 := path.index_at(s0)
+	var i1 := path.index_at(s1)
+	var ring_n := 14
+	var inner := SurfaceTool.new()
+	inner.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var outer := SurfaceTool.new()
+	outer.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var lamps := SurfaceTool.new()
+	lamps.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var prev_in: Array[Vector3] = []
+	var prev_out: Array[Vector3] = []
+	var rings: Array = []
+	for i in range(i0, i1 + 1):
+		var c := path.positions[i] - Vector3(0, 0.3, 0)
+		var r := path.right(i)
+		var cur_in: Array[Vector3] = []
+		var cur_out: Array[Vector3] = []
+		for k in ring_n + 1:
+			var a := PI * float(k) / ring_n                 # 0 = right foot, PI = left foot
+			var wall := Vector2(cos(a), sin(a))
+			cur_in.append(c + r * wall.x * TUNNEL_HALF_W + Vector3.UP * (0.3 + wall.y * TUNNEL_H))
+			cur_out.append(c + r * wall.x * (TUNNEL_HALF_W + TUNNEL_SHELL * 1.6) + Vector3.UP * (wall.y * (TUNNEL_H + TUNNEL_SHELL + 0.3)))
+		if not prev_in.is_empty():
+			var v := float(i - i0) * TrackPath.DS / 4.0
+			for k in ring_n:
+				var u0 := float(k) / ring_n * 4.0
+				var u1 := float(k + 1) / ring_n * 4.0
+				# inside: seen from the road
+				for tri: Array in [[prev_in[k], cur_in[k], cur_in[k + 1], Vector2(u0, v - 0.5), Vector2(u0, v), Vector2(u1, v)], [prev_in[k], cur_in[k + 1], prev_in[k + 1], Vector2(u0, v - 0.5), Vector2(u1, v), Vector2(u1, v - 0.5)]]:
+					for q in 3:
+						inner.set_uv(tri[3 + q])
+						inner.add_vertex(tri[q])
+				for tri: Array in [[prev_out[k], cur_out[k + 1], cur_out[k]], [prev_out[k], prev_out[k + 1], cur_out[k + 1]]]:
+					for q in 3:
+						outer.set_uv(Vector2((tri[q] as Vector3).x, (tri[q] as Vector3).z) * 0.12)
+						outer.add_vertex(tri[q])
+			# two light strips either side of the crown
+			for lk: int in [5, 9]:
+				var a0 := prev_in[lk].lerp(prev_in[lk + 1], 0.3)
+				var a1 := prev_in[lk].lerp(prev_in[lk + 1], 0.7)
+				var b0 := cur_in[lk].lerp(cur_in[lk + 1], 0.3)
+				var b1 := cur_in[lk].lerp(cur_in[lk + 1], 0.7)
+				var down := Vector3(0, -0.04, 0)
+				if (i - i0) % 6 < 4:                          # dashes: fittings with gaps between
+					for p: Vector3 in [a0, b0, b1, a0, b1, a1]:
+						lamps.add_vertex(p + down)
+		prev_in = cur_in
+		prev_out = cur_out
+		if i == i0 or i == i1:
+			rings.append([cur_in, cur_out, i == i0])
+	# portal faces: the ring between the inner arch and the shell at each mouth
+	var portal := SurfaceTool.new()
+	portal.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for ring: Array in rings:
+		var ri: Array[Vector3] = ring[0]
+		var ro: Array[Vector3] = ring[1]
+		for k in ring_n:
+			var quad: Array = [ri[k], ro[k], ro[k + 1], ri[k], ro[k + 1], ri[k + 1]]
+			if not bool(ring[2]):
+				quad = [ri[k], ro[k + 1], ro[k], ri[k], ri[k + 1], ro[k + 1]]
+			for p: Vector3 in quad:
+				portal.add_vertex(p)
+	var wall_mat := StandardMaterial3D.new()
+	wall_mat.albedo_texture = ph("concrete_tile_facade_diffuse_1k.jpg")
+	wall_mat.albedo_color = Color(0.8, 0.8, 0.82)
+	wall_mat.emission_enabled = true          # lit by its own lamps even where the sun and sky do not reach
+	wall_mat.emission = Color(0.2, 0.17, 0.12)
+	wall_mat.roughness = 0.85
+	wall_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var shell_mat := StandardMaterial3D.new()
+	shell_mat.albedo_texture = ph(theme["grass_tex"])
+	var gt: Color = theme["green_tint"]
+	shell_mat.albedo_color = Color(gt.r, gt.g, gt.b) * 1.5
+	shell_mat.roughness = 1.0
+	shell_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var portal_mat := StandardMaterial3D.new()
+	portal_mat.albedo_color = Color(0.62, 0.62, 0.6)
+	portal_mat.roughness = 0.9
+	portal_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var lamp_mat := StandardMaterial3D.new()
+	lamp_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lamp_mat.albedo_color = Color(1.0, 0.86, 0.6)
+	lamp_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var node := Node3D.new()
+	node.name = "Tunnel"
+	track.add_child(node)
+	for def: Array in [[inner, wall_mat, true], [outer, shell_mat, true], [portal, portal_mat, true], [lamps, lamp_mat, false]]:
+		var st: SurfaceTool = def[0]
+		if def[2]:
+			st.generate_normals()
+		var mi := MeshInstance3D.new()
+		mi.mesh = st.commit()
+		mi.material_override = def[1]
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED if def[2] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.add_child(mi)
+	# warm fill inside so the car is not a silhouette (three lamps cover the length)
+	for f: float in [0.2, 0.5, 0.8]:
+		var l := OmniLight3D.new()
+		var li := path.index_at(lerpf(s0, s1, f))
+		l.position = path.positions[li] + Vector3(0, 4.2, 0)
+		l.omni_range = (s1 - s0) * 0.26
+		l.light_energy = 4.0
+		l.light_color = Color(1.0, 0.86, 0.62)
+		l.shadow_enabled = false
+		node.add_child(l)
+
+
 static func _gantry(track: Node3D, path: TrackPath, s: float, banner: Color) -> void:
 	var t := path.transform_at(s)
 	var g := Node3D.new()
@@ -512,6 +629,7 @@ static func _baked(track: Node3D, key: String, theme: Dictionary) -> void:
 	else:
 		push_warning("terrain not baked for %s: run tools/bake_tracks.gd" % key)
 	var big := _cutout(ph("imp_jacaranda_tree.png"), 0.74, 0.38, theme)
+	big.set_shader_parameter("blossom", float(theme.get("blossom", 0.0)))
 	var small := _cutout(ph("imp_island_tree_02.png"), 0.74, 0.38, theme)
 	var tuft := _cutout(tex("tuft"), 0.34, 0.42, theme)
 	for def: Array in [["trees", "Trees", big, true], ["trees_b", "TreesB", small, true], ["bushes", "Bushes", small, false], ["tufts", "Tufts", tuft, false]]:

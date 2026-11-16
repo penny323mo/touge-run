@@ -130,6 +130,43 @@ const CITY: Array = [
 	["S", 180.0, 0.0],
 ]
 
+## Long stage (about two and a half minutes): climbs to a pass through two hairpins, a tunnel under
+## the crest, a fast descent with an S-bend and a third hairpin, a second tunnel, then rolling hills
+## to the line. Lined with cherry trees in bloom the whole way.
+const SAKURA: Array = [
+	["S", 200.0, 0.0],
+	["R", 90.0, 40.0, 0.02],
+	["S", 140.0, 0.04],
+	["L", 60.0, 70.0, 0.04],
+	["S", 100.0, 0.03],
+	["R", 45.0, 80.0, 0.02],
+	["S", 90.0, 0.03],
+	["L", 30.0, 150.0, 0.03],     # hairpin
+	["S", 160.0, 0.05],
+	["R", 28.0, 160.0, 0.04],     # hairpin
+	["S", 240.0, 0.0],            # crest: tunnel
+	["L", 120.0, 50.0, -0.02],
+	["S", 180.0, -0.05],
+	["R", 70.0, 60.0, -0.05],     # S-bend
+	["L", 70.0, 60.0, -0.04],
+	["S", 120.0, -0.03],
+	["L", 40.0, 110.0, -0.04],
+	["S", 150.0, -0.05],
+	["R", 26.0, 170.0, -0.05],    # hairpin
+	["S", 200.0, -0.03],
+	["L", 80.0, 70.0, -0.02],
+	["S", 260.0, 0.0],            # tunnel
+	["R", 100.0, 45.0, 0.02],
+	["S", 150.0, 0.04],
+	["L", 50.0, 90.0, 0.03],
+	["R", 50.0, 90.0, 0.02],
+	["S", 180.0, 0.0],
+	["L", 35.0, 120.0, -0.03],
+	["S", 140.0, -0.04],
+	["R", 60.0, 75.0, -0.03],
+	["S", 300.0, -0.01],
+]
+
 
 static func all() -> Array:
 	return [
@@ -147,6 +184,8 @@ static func all() -> Array:
 			"blurb": "Fast sweepers above the sea"},
 		{"id": "TRK-07", "name": "MIDNIGHT PASS", "theme": "night", "segments": NIGHT, "start_y": 30.0,
 			"blurb": "Dark climb, headlights only"},
+		{"id": "TRK-08", "name": "SAKURA PASS", "theme": "sakura", "segments": SAKURA, "start_y": 60.0, "long": true,
+			"tunnels": [[1075.0, 1255.0], [2470.0, 2670.0]], "blurb": "Long stage: climbs, tunnels, blossom"},
 	]
 
 
@@ -155,6 +194,14 @@ static func get_def(id: String) -> Dictionary:
 		if d["id"] == id:
 			return d
 	return all()[0]
+
+
+## True when distance `s` along the course is inside one of its tunnels (with `margin` m either side).
+static func in_tunnel(def: Dictionary, s: float, margin: float = 0.0) -> bool:
+	for t: Array in def.get("tunnels", []):
+		if s >= float(t[0]) - margin and s <= float(t[1]) + margin:
+			return true
+	return false
 
 
 static func build_path(def: Dictionary, reverse: bool = false) -> TrackPath:

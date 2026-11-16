@@ -202,6 +202,23 @@ func _ready() -> void:
 	speed_fx = SpeedFx.new()
 	speed_fx.name = "SpeedFx"
 	camera.add_child(speed_fx)
+	if bool(theme.get("petals", false)):
+		# cherry petals: the snowfall emitter, slower, pink and drifting sideways
+		_snowfall = _make_snowfall()
+		_snowfall.name = "Petals"
+		_snowfall.amount = 110
+		_snowfall.lifetime = 3.2
+		_snowfall.preprocess = 3.2
+		_snowfall.direction = Vector3(0.6, -1.0, 0.3)
+		_snowfall.spread = 35.0
+		_snowfall.initial_velocity_min = 1.0
+		_snowfall.initial_velocity_max = 2.2
+		_snowfall.emission_box_extents = Vector3(9.0, 3.0, 9.0)
+		_snowfall.position = Vector3(0, 3.5, -10.0)
+		_snowfall.scale_amount_min = 1.3
+		_snowfall.scale_amount_max = 2.4
+		(_snowfall.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.74, 0.84, 0.95)
+		camera.add_child(_snowfall)
 	if float(theme["frost"]) > 0.0:
 		_snowfall = _make_snowfall()
 		if is_phone:
@@ -974,6 +991,8 @@ func _update_run(delta: float) -> void:
 	_progress_index = track_path.nearest_index(car.global_position, _progress_index)
 	var s := track_path.distance_at(_progress_index)
 	_progress = s / track_path.length
+	if _snowfall != null and track_def.has("tunnels"):
+		_snowfall.emitting = fx_on and not TrackCatalog.in_tunnel(track_def, s, -8.0)      # no petals indoors
 	director.update(delta, s)
 	var running := director.phase == RaceDirector.Phase.RUNNING
 	if stage != null:
