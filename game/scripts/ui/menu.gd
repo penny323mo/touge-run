@@ -51,7 +51,8 @@ var _track_i: int = 0
 var _car_i: int = 0
 var _track_buttons: Array[Button] = []
 var _car_buttons: Array[Button] = []
-var _map_pts: PackedVector2Array = PackedVector2Array()
+var _map_pts: PackedVector2Array = PackedVector2Array()      ## the road raced (map units 0..1)
+var _map_all: PackedVector2Array = PackedVector2Array()      ## the whole road of the course, long version included (drawn faint)
 var _track_len: float = 0.0
 var _corners: int = 0
 var _turntable: Node3D
@@ -718,16 +719,28 @@ func _select_track(i: int) -> void:
 	for seg: Array in _course(i)["segments"]:
 		if seg[0] != "S":
 			_corners += 1
+	# The map is fitted to the whole road (the long version where there is one), drawn faint; the part
+	# that will be raced is drawn over it, so short and long can be told apart at a glance.
+	var whole := TrackCatalog.build_path(TrackCatalog.get_def(TrackCatalog.variant(_tracks[i]["id"], true)))
+	var raced_n := TrackCatalog.build_path(_course(i)).count()          # forward samples of the raced road
 	var mn := Vector2(INF, INF)
 	var mx := -mn
-	for p in path.positions:
+	for p in whole.positions:
 		mn = mn.min(Vector2(p.x, p.z))
 		mx = mx.max(Vector2(p.x, p.z))
 	var span := maxf(mx.x - mn.x, mx.y - mn.y)
 	var off := (Vector2(span, span) - (mx - mn)) * 0.5
+	_map_all.clear()
 	_map_pts.clear()
-	for k in range(0, path.count(), 3):
-		_map_pts.append((Vector2(path.positions[k].x, path.positions[k].z) - mn + off) / span)
+	for k in whole.count():
+		if k % 3 != 0 and k != raced_n - 1 and k != whole.count() - 1:
+			continue
+		var q := (Vector2(whole.positions[k].x, whole.positions[k].z) - mn + off) / span
+		_map_all.append(q)
+		if k < raced_n:
+			_map_pts.append(q)
+	if GameConfig.reverse:
+		_map_pts.reverse()                  # start dot at the far end
 	queue_redraw()
 
 
@@ -884,6 +897,12 @@ func _draw_course_card(col_w: float) -> void:
 		var inner := map.grow(-12)
 		for p in _map_pts:
 			pts.append(inner.position + p * inner.size)
+		if TrackLong.EXT.has(_tracks[_track_i]["id"]):          # course with two lengths: highlight what is raced
+			var all_pts := PackedVector2Array()
+			for p in _map_all:
+				all_pts.append(inner.position + p * inner.size)
+			draw_polyline(all_pts, Color(1, 1, 1, 0.22), 3.0, true)       # the rest of the long road
+			draw_polyline(pts, AMBER, 6.0, true)                          # glow under the raced part
 		draw_polyline(pts, Color.WHITE, 3.0, true)
 		draw_circle(pts[0], 5.0, Color(0.3, 0.9, 0.4))
 		draw_circle(pts[pts.size() - 1], 5.0, ACCENT)
