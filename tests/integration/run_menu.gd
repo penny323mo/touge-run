@@ -47,7 +47,7 @@ func _run() -> void:
 	_check(int(menu.get("page")) == P.MAIN and _vis(mains) == 2 and _vis(tracks) + _vis(cars) + _vis(modes) + _vis(sets) == 0, "main menu: START GAME and SETTINGS only")
 	# settings
 	(mains[1] as Button).pressed.emit()
-	_check(int(menu.get("page")) == P.SETTINGS and _vis(sets) == sets.size() and sets.size() == 10 and _vis(mains) == 0, "settings page (%d options)" % sets.size())
+	_check(int(menu.get("page")) == P.SETTINGS and _vis(sets) == sets.size() and sets.size() == 12 and _vis(mains) == 0, "settings page (%d options)" % sets.size())
 	for b: Button in sets:
 		var r := Rect2(b.position, b.size)
 		_check(r.position.x >= 0.0 and r.end.x <= menu.size.x + 0.5 and r.end.y <= menu.size.y + 0.5 and b.text != "", "setting '%s' is on screen" % b.text)

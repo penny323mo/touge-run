@@ -106,3 +106,32 @@ func test_auto_brake_overrides_the_accelerator_only_when_needed() -> void:
 	f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.0, 0.0, 1.0), 0.4)
 	check(f.brake == 1.0, "the player's own harder braking wins")
 	check(ControlPrefs.AUTO_BRAKE_BUDGET < CarCatalog.make_spec(CarCatalog.get_def("tofu")).max_lateral_accel, "plans inside every car's grip")
+
+
+func test_every_assist_switches_off_and_has_a_strength() -> void:
+	var base := CarCatalog.make_spec(CarCatalog.get_def("gt"))
+	var spec := base.duplicate() as CarSpec
+	var keep := [ControlPrefs.steer_level, ControlPrefs.drift_assist, ControlPrefs.steer_sense]
+	ControlPrefs.steer_level = 0
+	ControlPrefs.apply_to_spec(spec, base)
+	check(spec.assist_strength == 0.0 and spec.drift_corner_brake == 0.0, "steering assist OFF: no road following, no corner braking")
+	ControlPrefs.steer_level = 1
+	ControlPrefs.apply_to_spec(spec, base)
+	var weak := spec.assist_strength
+	ControlPrefs.steer_level = 2
+	ControlPrefs.apply_to_spec(spec, base)
+	check(weak > 0.0 and spec.assist_strength > weak and spec.drift_corner_brake > 0.0, "WEAK < STRONG")
+	ControlPrefs.drift_assist = false
+	ControlPrefs.apply_to_spec(spec, base)
+	check(not spec.auto_drift, "drift assist OFF: steering hard does not start a slide by itself")
+	ControlPrefs.drift_assist = true
+	var locks: Array[float] = []
+	for s in 3:
+		ControlPrefs.steer_sense = s
+		ControlPrefs.apply_to_spec(spec, base)
+		locks.append(spec.steering_limit_high_speed)
+	check(locks[0] < locks[1] and locks[1] < locks[2], "sensitivity LOW < MID < HIGH lock at speed (%s)" % str(locks))
+	check(ControlPrefs.SENSE_CURVE[0] > ControlPrefs.SENSE_CURVE[2], "HIGH sensitivity: a straighter stick curve")
+	ControlPrefs.steer_level = keep[0]
+	ControlPrefs.drift_assist = keep[1]
+	ControlPrefs.steer_sense = keep[2]

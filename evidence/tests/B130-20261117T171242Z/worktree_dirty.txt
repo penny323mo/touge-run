@@ -1,0 +1,32 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/input/control_prefs.gd
+ M game/scripts/input/touch_controls.gd
+ M game/scripts/physics/arcade_car.gd
+ M game/scripts/physics/car_spec.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_menu.gd
+ M tests/integration/run_scene_tests.gd
+ M tests/unit/test_control_prefs.gd
+?? evidence/tests/B130-20261117T165858Z/
+?? evidence/tests/B130-20261117T170416Z/
+?? evidence/tests/B130-20261117T171242Z/
+?? evidence/web/LOCAL130-main-1280.png
+?? evidence/web/LOCAL130-main-668.png
+?? evidence/web/LOCAL130-main-844.png
+?? evidence/web/LOCAL130-pause-1280.png
+?? evidence/web/LOCAL130-pause-668.png
+?? evidence/web/LOCAL130-pause-844.png
+?? evidence/web/LOCAL130-pause-951.png
+?? evidence/web/LOCAL130-settings-1280.png
+?? evidence/web/LOCAL130-settings-844.png
+?? evidence/web/LOCAL130b-controls-1280.png
+?? evidence/web/LOCAL130b-controls-668.png
+?? evidence/web/LOCAL130b-controls-844.png
+?? evidence/web/LOCAL130b-controls-951.png
+?? evidence/web/LOCAL130b-pause-1280.png
+?? evidence/web/LOCAL130b-pause-668.png
+?? evidence/web/LOCAL130b-pause-844.png
+?? evidence/web/LOCAL130b-pause-951.png

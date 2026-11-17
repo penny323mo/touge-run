@@ -102,7 +102,7 @@ func stick_value_for(offset_x: float) -> float:
 	var mag := absf(v)
 	if mag < STICK_DEADZONE:
 		return 0.0
-	return signf(v) * pow((mag - STICK_DEADZONE) / (1.0 - STICK_DEADZONE), STICK_CURVE)
+	return signf(v) * pow((mag - STICK_DEADZONE) / (1.0 - STICK_DEADZONE), ControlPrefs.SENSE_CURVE[ControlPrefs.steer_sense])
 
 
 func _move_stick(index: int, p: Vector2) -> void:

@@ -54,9 +54,7 @@ var best_drift: int = 0
 var _ghost_index: int = -1
 var ghost_is_pace: bool = false
 var _brake_plan: PathDriver                   ## speed plan behind the automatic brake (ControlPrefs.auto_brake)
-var _base_assist: float = -1.0                ## the car's own road-following share, before steering assist
-var _base_auto_drift: float = -1.0            ## the car's own auto-drift steering threshold, before steering assist
-var _base_corner_brake: float = -1.0          ## the car's own corner-entry speed shedding, before steering assist
+var _base_spec: CarSpec                       ## the car as built, before the player's assist settings          ## the car's own corner-entry speed shedding, before steering assist
 var _tilt_state: String = "off"               ## motion-sensor state reported by the web shell
 const TRAFFIC_PACE_FACTOR := 1.06            ## medal targets in traffic mode: the pace lap + 6 %
 var traffic: Traffic                          ## traffic mode: ordinary cars on the course
@@ -194,7 +192,9 @@ func _ready() -> void:
 			ControlPrefs.load_saved()
 			ControlPrefs.auto_gas = false          # the same driving help for both players: normal
 			ControlPrefs.auto_brake = false        # (not saved: the player's own choice is back after the race)
-			ControlPrefs.steer_assist = false
+			ControlPrefs.steer_level = 1          # WEAK steering assist, drift assist on, MID sensitivity: the same for both
+			ControlPrefs.drift_assist = true
+			ControlPrefs.steer_sense = 1
 			GameConfig.chase = false
 			GameConfig.drift = false
 			drift_run = false
@@ -210,6 +210,7 @@ func _ready() -> void:
 	car = ArcadeCar.new()
 	car.name = "Car"
 	car.spec = CarCatalog.make_spec(car_def, float(theme["grip"]))
+	_base_spec = car.spec.duplicate() as CarSpec
 	car.look = CarCatalog.look(car_def, CarCatalog.paint_index(String(car_def["id"])))
 	car.assist_path = track_path
 	car.transform = spawn
@@ -357,13 +358,19 @@ func _ready() -> void:
 		ControlPrefs.auto_brake = not ControlPrefs.auto_brake
 		_apply_controls(true))
 	hud.steer_assist_button.pressed.connect(func() -> void:
-		ControlPrefs.steer_assist = not ControlPrefs.steer_assist
+		ControlPrefs.steer_level = (ControlPrefs.steer_level + 1) % 3
+		_apply_controls(true))
+	hud.drift_assist_button.pressed.connect(func() -> void:
+		ControlPrefs.drift_assist = not ControlPrefs.drift_assist
+		_apply_controls(true))
+	hud.steer_sense_button.pressed.connect(func() -> void:
+		ControlPrefs.steer_sense = (ControlPrefs.steer_sense + 1) % 3
 		_apply_controls(true))
 	hud.easy_button.pressed.connect(func() -> void:
 		ControlPrefs.set_easy(not ControlPrefs.easy())
 		_apply_controls(true))
 	if net != null:                            # online: the driving help is fixed for both players
-		for b: Button in [hud.auto_gas_button, hud.auto_brake_button, hud.steer_assist_button, hud.easy_button]:
+		for b: Button in [hud.auto_gas_button, hud.auto_brake_button, hud.steer_assist_button, hud.easy_button, hud.drift_assist_button, hud.steer_sense_button]:
 			b.disabled = true
 	_apply_controls(false)
 	hud.set_quality_label(quality_low)
@@ -938,15 +945,7 @@ func _apply_controls(save: bool) -> void:
 	if save:
 		ControlPrefs.save()
 	input_adapter.auto_gas = ControlPrefs.auto_gas
-	if _base_assist < 0.0:
-		_base_assist = car.spec.assist_strength
-	car.spec.assist_strength = maxf(_base_assist, ControlPrefs.STEER_ASSIST_STRENGTH) if ControlPrefs.steer_assist else _base_assist
-	if _base_corner_brake < 0.0:
-		_base_corner_brake = car.spec.drift_corner_brake
-	car.spec.drift_corner_brake = maxf(_base_corner_brake, ControlPrefs.STEER_ASSIST_CORNER_BRAKE) if ControlPrefs.steer_assist else _base_corner_brake
-	if _base_auto_drift < 0.0:
-		_base_auto_drift = car.spec.auto_drift_steer
-	car.spec.auto_drift_steer = minf(_base_auto_drift, ControlPrefs.STEER_ASSIST_AUTO_DRIFT) if ControlPrefs.steer_assist else _base_auto_drift
+	ControlPrefs.apply_to_spec(car.spec, _base_spec)
 	if ControlPrefs.auto_brake and track_path != null and _brake_plan == null:
 		_brake_plan = PathDriver.new(track_path)
 		_brake_plan.lat_accel_budget = ControlPrefs.AUTO_BRAKE_BUDGET * float(theme["grip"])

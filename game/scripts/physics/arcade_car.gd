@@ -222,7 +222,7 @@ func _handle_walls(v: Vector3, dt: float) -> Vector3:
 		v -= n * into  # remove the into-wall component (no bounce)
 		if impact > 0.5:
 			var spd := maxf(v.length() + impact, 1.0)
-			v *= clampf(1.0 - spec.wall_friction * impact / spd, 0.45, 1.0)
+			v *= clampf(1.0 - spec.wall_friction * impact / spd, 0.3, 1.0)
 			state.yaw_rate *= spec.wall_yaw_damping
 			if not _touching_wall:
 				telemetry.wall_hits += 1  # count contact episodes, not frames

@@ -19,8 +19,30 @@ static var tilt: bool = false
 static var tilt_level: int = 1
 static var auto_gas: bool = false
 static var auto_brake: bool = false
-static var steer_assist: bool = false
+## Steering assist level (Penny 2026-11-18: every assist must switch OFF and have a strength):
+## 0 OFF  = none: no road following, no nose return, no corner braking, no anti-over-rotation
+## 1 WEAK = a light road following (CarSpec.assist_strength)
+## 2 STRONG = strong road following, corner-entry speed shedding, anti-over-rotation, easier slides
+static var steer_level: int = 1
+## Drift assist: pushing the steering hard (or a brake tap while steering) starts a slide by itself.
+## OFF: only the handbrake (or a car really sliding) starts one.
+static var drift_assist: bool = true
+## Steering sensitivity 0 LOW / 1 MID / 2 HIGH: stick curve, how fast the wheels turn, and how much
+## lock is left at speed. (Above ~25 km/h the tyres' grip is what limits the turn, at every setting.)
+static var steer_sense: int = 1
+const LEVEL_NAMES: Array[String] = ["OFF", "WEAK", "STRONG"]
+const SENSE_NAMES: Array[String] = ["LOW", "MID", "HIGH"]
+const SENSE_CURVE: Array[float] = [1.6, 1.35, 1.0]          ## stick response exponent (> 1 = finer near the centre)
+const SENSE_RESPONSE: Array[float] = [0.8, 1.0, 1.5]        ## x CarSpec.steering_response
+const SENSE_HIGH_LOCK: Array[float] = [0.8, 1.0, 1.7]       ## x CarSpec.steering_limit_high_speed
 static var _loaded: bool = false
+
+## STEER ASSIST: STRONG (kept for the easy-mode switch and older code paths).
+static var steer_assist: bool:
+	get:
+		return steer_level == 2
+	set(v):
+		steer_level = 2 if v else mini(steer_level, 1)
 
 
 static func load_saved(force: bool = false) -> void:
@@ -31,7 +53,10 @@ static func load_saved(force: bool = false) -> void:
 	tilt_level = clampi(SaveService.number("tilt_level", 1), 0, TILT_LOCK_DEG.size() - 1)
 	auto_gas = SaveService.option("auto_gas", false)
 	auto_brake = SaveService.option("auto_brake", false)
-	steer_assist = SaveService.option("steer_assist", false)
+	var strong_before := SaveService.option("steer_assist", false)        # saves from before the levels
+	steer_level = clampi(SaveService.number("steer_level", 2 if strong_before else 1), 0, 2)
+	drift_assist = SaveService.option("drift_assist", true)
+	steer_sense = clampi(SaveService.number("steer_sense", 1), 0, 2)
 
 
 static func save() -> void:
@@ -40,6 +65,9 @@ static func save() -> void:
 	SaveService.set_option("auto_gas", auto_gas)
 	SaveService.set_option("auto_brake", auto_brake)
 	SaveService.set_option("steer_assist", steer_assist)
+	SaveService.set_number("steer_level", steer_level)
+	SaveService.set_option("drift_assist", drift_assist)
+	SaveService.set_number("steer_sense", steer_sense)
 
 
 ## Cornering budget (m/s², before the surface's grip factor) the automatic brake plans with: a safe
@@ -51,6 +79,26 @@ const STEER_ASSIST_STRENGTH := 0.8
 const STEER_ASSIST_CORNER_BRAKE := 14.0
 ## Steering past which a hard turn at speed starts a slide by itself, with steering assist on (normal: CarSpec.auto_drift_steer).
 const STEER_ASSIST_AUTO_DRIFT := 0.62
+
+
+## The player's assist settings on a car spec, from the car as built (`base`).
+static func apply_to_spec(spec: CarSpec, base: CarSpec) -> void:
+	match steer_level:
+		0:
+			spec.assist_strength = 0.0
+			spec.drift_corner_brake = 0.0
+			spec.auto_drift_steer = base.auto_drift_steer
+		1:
+			spec.assist_strength = base.assist_strength
+			spec.drift_corner_brake = base.drift_corner_brake
+			spec.auto_drift_steer = base.auto_drift_steer
+		_:
+			spec.assist_strength = maxf(base.assist_strength, STEER_ASSIST_STRENGTH)
+			spec.drift_corner_brake = maxf(base.drift_corner_brake, STEER_ASSIST_CORNER_BRAKE)
+			spec.auto_drift_steer = minf(base.auto_drift_steer, STEER_ASSIST_AUTO_DRIFT)
+	spec.auto_drift = drift_assist and base.auto_drift
+	spec.steering_response = base.steering_response * SENSE_RESPONSE[steer_sense]
+	spec.steering_limit_high_speed = minf(base.steering_limit_high_speed * SENSE_HIGH_LOCK[steer_sense], base.steering_limit)
 
 
 static func easy() -> bool:

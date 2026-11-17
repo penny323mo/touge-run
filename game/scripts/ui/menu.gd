@@ -289,7 +289,7 @@ func _build_ui() -> void:
 		Loc.lang = "en" if Loc.lang != "en" else "zh"
 		get_tree().reload_current_scene())
 	_set_buttons.append(_lang_button)
-	for key: String in ["music", "quality", "easy", "auto_gas", "auto_brake", "steer_assist", "tilt", "tilt_level"]:
+	for key: String in ["music", "quality", "easy", "auto_gas", "auto_brake", "steer_assist", "drift_assist", "steer_sense", "tilt", "tilt_level"]:
 		var sb := _button("", 22)
 		sb.pressed.connect(_toggle_setting.bind(key))
 		sb.set_meta("key", key)
@@ -813,7 +813,11 @@ func _toggle_setting(key: String) -> void:
 		"auto_brake":
 			ControlPrefs.auto_brake = not ControlPrefs.auto_brake
 		"steer_assist":
-			ControlPrefs.steer_assist = not ControlPrefs.steer_assist
+			ControlPrefs.steer_level = (ControlPrefs.steer_level + 1) % 3
+		"drift_assist":
+			ControlPrefs.drift_assist = not ControlPrefs.drift_assist
+		"steer_sense":
+			ControlPrefs.steer_sense = (ControlPrefs.steer_sense + 1) % 3
 		"tilt":
 			ControlPrefs.tilt = not ControlPrefs.tilt
 		"tilt_level":
@@ -837,7 +841,11 @@ func _refresh_settings() -> void:
 			"auto_brake":
 				b.text = Loc.t("AUTO BRAKE: ON" if ControlPrefs.auto_brake else "AUTO BRAKE: OFF")
 			"steer_assist":
-				b.text = Loc.t("STEER ASSIST: STRONG" if ControlPrefs.steer_assist else "STEER ASSIST: NORMAL")
+				b.text = Loc.t("STEER ASSIST: %s" % ControlPrefs.LEVEL_NAMES[ControlPrefs.steer_level])
+			"drift_assist":
+				b.text = Loc.t("DRIFT ASSIST: ON" if ControlPrefs.drift_assist else "DRIFT ASSIST: OFF")
+			"steer_sense":
+				b.text = Loc.t("STEERING SENSITIVITY: %s" % ControlPrefs.SENSE_NAMES[ControlPrefs.steer_sense])
 			"tilt":
 				b.text = Loc.t("STEERING: TILT" if ControlPrefs.tilt else "STEERING: STICK")
 			"tilt_level":
@@ -926,7 +934,9 @@ func _layout() -> void:
 			var lsb := _level_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat
 			lsb.border_color = ACCENT if i + 1 == GameConfig.versus else Color(1, 1, 1, 0.18)
 			lsb.content_margin_bottom = 30.0
-	_grid(_set_buttons, 2, Vector2(410.0, 70.0), _grid_top(5, 70.0))
+	var set_rows := int(ceil(_set_buttons.size() / 2.0))
+	var set_h := clampf((size.y - 92.0 - 16.0 - 14.0 * (set_rows - 1)) / set_rows, 48.0, 70.0)
+	_grid(_set_buttons, 2, Vector2(410.0, set_h), _grid_top(set_rows, set_h))
 	for i in _mode_buttons.size():
 		for sn: String in ["normal", "hover"]:           # the current mode is lit; the description sits under the name
 			var msb := _mode_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat

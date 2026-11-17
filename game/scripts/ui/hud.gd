@@ -5,7 +5,7 @@ extends Control
 ## the top so they never sit under the thumbs — Master Plan §10.3).
 ## ASCII-only text for now: no CJK font is bundled yet (R-011, M3).
 
-const CREDITS := "Cars: \"Car Concept\" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0; \"Toyota AE86\" by IvOfficial, CC BY 3.0 (both modified); Unity Fan, Quaternius (CC0).\nSounds: engine loop by qubodup, tyre squeal by audible-edge (both CC BY 3.0, edited); engine loop by domasx2 (CC0).  Textures, sky, trees: Poly Haven, ambientCG (CC0).  Engine: Godot (MIT).  Font: Noto Sans TC (OFL)."
+const CREDITS := "Cars: \"Car Concept\" Eric Chadwick (c) 2024 Darmstadt Graphics Group, CC BY 4.0; \"Toyota AE86\" IvOfficial, CC BY 3.0 (both modified); Unity Fan, Quaternius (CC0).  Sounds: qubodup, audible-edge, CC BY 3.0 (edited); domasx2 (CC0).  Poly Haven, ambientCG (CC0).  Godot (MIT).  Noto Sans TC (OFL).  Full list: CREDITS.txt"
 
 var touch_layout: bool = false: set = _set_touch_layout
 var pause_panel: ColorRect
@@ -23,6 +23,8 @@ var tilt_level_button: Button
 var auto_gas_button: Button
 var auto_brake_button: Button
 var steer_assist_button: Button
+var drift_assist_button: Button
+var steer_sense_button: Button
 var easy_button: Button
 var controls_back_button: Button
 var controls_status: Label
@@ -135,7 +137,7 @@ func _ready() -> void:
 	set_music_label(true)
 	var credits := Label.new()
 	credits.text = CREDITS
-	credits.add_theme_font_size_override("font_size", 15)
+	credits.add_theme_font_size_override("font_size", 13)
 	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	credits.modulate = Color(1, 1, 1, 0.8)
 	pause_panel.add_child(credits)
@@ -679,26 +681,28 @@ func _build_controls_panel() -> void:
 	auto_gas_button = Button.new()
 	auto_brake_button = Button.new()
 	steer_assist_button = Button.new()
-	var grid: Array[Button] = [auto_gas_button, auto_brake_button, steer_assist_button, tilt_button, tilt_level_button]
+	drift_assist_button = Button.new()
+	steer_sense_button = Button.new()
+	# rows: auto gas | auto brake, steering assist | drift assist, steering sensitivity | steering (stick/tilt),
+	# tilt sensitivity
+	var grid: Array[Button] = [auto_gas_button, auto_brake_button, steer_assist_button, drift_assist_button, steer_sense_button, tilt_button, tilt_level_button]
 	for i in grid.size():
 		grid[i].add_theme_font_size_override("font_size", 22)
 		grid[i].clip_text = true
 		controls_panel.add_child(grid[i])
-		# rows: auto gas | auto brake, steering assist (full width), steering | tilt sensitivity
-		var cell := i if i < 3 else i + 1
-		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (cell % 2) * 340, -136 + (cell / 2) * 78, 660 if i == 2 else 320, 68))
+		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (i % 2) * 340, -140 + (i / 2) * 64, 320, 56))
 	controls_status = Label.new()
 	controls_status.add_theme_font_size_override("font_size", 18)
 	controls_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	controls_status.modulate = Color(1.0, 0.86, 0.5)
 	controls_panel.add_child(controls_status)
-	_place(controls_status, Control.PRESET_CENTER, Rect2(-330, 100, 660, 52))
+	_place(controls_status, Control.PRESET_CENTER, Rect2(-330, 120, 660, 44))
 	controls_back_button = Button.new()
 	controls_back_button.text = Loc.t("BACK")
 	controls_back_button.add_theme_font_size_override("font_size", 30)
 	controls_panel.add_child(controls_back_button)
-	_place(controls_back_button, Control.PRESET_CENTER, Rect2(-160, 160, 320, 76))
+	_place(controls_back_button, Control.PRESET_CENTER, Rect2(-160, 168, 320, 68))
 	controls_back_button.pressed.connect(func() -> void: controls_panel.visible = false)
 	refresh_controls("")
 
@@ -711,7 +715,9 @@ func refresh_controls(tilt_state: String) -> void:
 	tilt_level_button.disabled = not ControlPrefs.tilt
 	auto_gas_button.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
 	auto_brake_button.text = Loc.t("AUTO BRAKE: ON" if ControlPrefs.auto_brake else "AUTO BRAKE: OFF")
-	steer_assist_button.text = Loc.t("STEER ASSIST: STRONG" if ControlPrefs.steer_assist else "STEER ASSIST: NORMAL")
+	steer_assist_button.text = Loc.t("STEER ASSIST: %s" % ControlPrefs.LEVEL_NAMES[ControlPrefs.steer_level])
+	drift_assist_button.text = Loc.t("DRIFT ASSIST: ON" if ControlPrefs.drift_assist else "DRIFT ASSIST: OFF")
+	steer_sense_button.text = Loc.t("STEERING SENSITIVITY: %s" % ControlPrefs.SENSE_NAMES[ControlPrefs.steer_sense])
 	controls_status.text = Loc.t(ControlPrefs.status_text(tilt_state))
 
 

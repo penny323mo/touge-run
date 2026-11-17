@@ -1,0 +1,11 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/input/control_prefs.gd
+ M game/scripts/input/touch_controls.gd
+ M game/scripts/physics/arcade_car.gd
+ M game/scripts/physics/car_spec.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_control_prefs.gd
+?? evidence/tests/B130-20261117T165858Z/
