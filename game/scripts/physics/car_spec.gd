@@ -12,6 +12,8 @@ extends Resource
 @export var width: float = 1.75                    ## m
 @export var wheelbase: float = 2.45                ## m
 @export var wheel_radius: float = 0.32             ## m
+@export var eye_height: float = 1.1                 ## m above the ground: bonnet camera height (just over this body's bonnet)
+@export var eye_back: float = 0.7                   ## m behind the nose: bonnet camera position
 
 @export_group("Longitudinal")
 @export var max_speed: float = 50.0                ## m/s (180 km/h)

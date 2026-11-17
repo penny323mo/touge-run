@@ -537,6 +537,13 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 新增每車 `"gloss"`（`CarVisualBuilder.paint_gloss`）：1 = 金屬漆；TOFU HATCH 設 0.25（metallic 約 0.26、roughness 0.44、清漆反射層強度同清漆減到四分一）。低面數大平面用金屬漆會成塊反白。其他車不變。
 - 測試：全套通過（evidence/tests/B118-*）；截圖 `evidence/web/LOCAL118-*`。
 
+**B119（2026-11-17）車頭視角升到駕駛者眼睛高度**
+- Penny：「車頭視角離地面太低啦，欠缺真實」。舊鏡頭喺車頭前面、離地 0.66 m（大約保險槓高度）。
+- 而家鏡頭喺車頭蓋上面（車頭向後 0.7 m；房車 1.0 m、V8 1.1 m），每架車有自己嘅高度（`CarSpec.eye_height`，1.05–1.32 m）。高度用新工具 `tools/car_profile.gd` 量度各車身車頭蓋最高點再加 0.22 m，所以唔會穿入車身，畫面底部見到車頭蓋。
+- 新增開發用網址參數 `?view=hood|chase`（唔儲存）。T1 新增測試：鏡頭高 1.0–1.45 m，位置喺車身長度範圍內。
+- 測試：全套通過（evidence/tests/B119-*）；截圖 `evidence/web/LOCAL119*`（1280×590、951×640、844×390、668×902 觸控模擬）。
+- 未驗證：真 iPhone／iPhone Duo。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

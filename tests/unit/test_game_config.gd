@@ -57,3 +57,11 @@ func test_long_versions_of_the_point_to_point_courses() -> void:
 	check(GameConfig.next_track_id("TRK-01L") == "TRK-02L" and GameConfig.next_track_id("TRK-07L") == "TRK-08", "next course keeps to long versions where they exist")
 	for k: String in ["LENGTH:  SHORT", "LENGTH:  LONG", "LENGTH:  FIXED", " (LONG)"]:
 		check(Loc.ZH.has(k), "translated: " + k)
+
+
+func test_bonnet_camera_sits_at_eye_height_over_the_bonnet() -> void:
+	for def: Dictionary in CarCatalog.all():
+		var spec := CarCatalog.make_spec(def)
+		var o := ChaseCamera.hood_offset(spec)
+		check(o.y >= 1.0 and o.y <= 1.45, "%s: camera %.2f m above the road (driver's eye, not bumper)" % [def["id"], o.y])
+		check(o.z < 0.0 and -o.z < spec.length * 0.5, "%s: camera over the bonnet, inside the car's length" % def["id"])

@@ -12,15 +12,15 @@ const TOFU_DOOR_TEXT := "山道とうふ店（自家用）"
 static func all() -> Array:
 	return [
 		{"id": "gt", "name": "CONCEPT GT", "tag": "Supercar: fastest, most grip", "body": "concept", "paint": Color(0.62, 0.03, 0.035),
-			"spec": {"max_speed": 53.0, "engine_accel": 9.6, "max_lateral_accel": 13.0, "drift_grip": 2.7, "brake_force": 12.0}},
+			"spec": {"eye_height": 1.07, "max_speed": 53.0, "engine_accel": 9.6, "max_lateral_accel": 13.0, "drift_grip": 2.7, "brake_force": 12.0}},
 		{"id": "coupe", "name": "SPORT COUPE", "tag": "Balanced all-rounder", "body": "coupe", "paint": Color(0.88, 0.89, 0.9),
-			"spec": {"length": 4.3, "width": 2.0, "wheelbase": 2.62, "wheel_radius": 0.46}},
+			"spec": {"eye_height": 1.32, "length": 4.3, "width": 2.0, "wheelbase": 2.62, "wheel_radius": 0.46}},
 		{"id": "muscle", "name": "V8 MUSCLE", "tag": "Slides early, big angles", "body": "muscle", "paint": Color(0.9, 0.62, 0.03),
-			"spec": {"length": 4.5, "width": 1.94, "wheelbase": 2.43, "wheel_radius": 0.42,
+			"spec": {"eye_height": 1.28, "eye_back": 1.1, "length": 4.5, "width": 1.94, "wheelbase": 2.43, "wheel_radius": 0.42,
 				"drift_grip": 1.9, "drift_steer_gain": 1.8, "handbrake_effect": 1.8, "max_lateral_accel": 11.0,
 				"drift_max_lateral_accel": 24.0, "engine_accel": 9.4, "auto_drift_steer": 0.5, "max_slip_angle_deg": 54.0}},
 		{"id": "sedan", "name": "STREET SEDAN", "tag": "Light and easy", "body": "sedan", "paint": Color(0.06, 0.2, 0.62),
-			"spec": {"length": 4.4, "width": 1.9, "wheelbase": 2.47, "wheel_radius": 0.39, "max_speed": 46.0, "engine_accel": 8.2,
+			"spec": {"eye_height": 1.28, "eye_back": 1.0, "length": 4.4, "width": 1.9, "wheelbase": 2.47, "wheel_radius": 0.39, "max_speed": 46.0, "engine_accel": 8.2,
 				"steering_response": 2.6, "max_lateral_accel": 11.5, "drift_grip": 2.3}},
 		# Homage to the downhill-tofu-delivery legend of mountain-pass racing fiction: a low-poly 80s
 		# liftback (model by IvOfficial, CC-BY 3.0, supplied by Penny; maker lettering removed) in white
@@ -28,17 +28,17 @@ static func all() -> Array:
 		# shop name from any existing work is used (Master Plan: no unlicensed material).
 		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "tofu", "paint": Color(0.84, 0.84, 0.81),
 			"gloss": 0.25, "door_text": TOFU_DOOR_TEXT, "door_text_place": {"x": 0.816, "y": 0.757, "z": -0.29, "tilt": 17.0, "char": 0.066},
-			"spec": {"length": 4.2, "width": 1.68, "wheelbase": 2.37, "wheel_radius": 0.297, "max_speed": 47.5, "engine_accel": 8.6,
+			"spec": {"eye_height": 1.09, "length": 4.2, "width": 1.68, "wheelbase": 2.37, "wheel_radius": 0.297, "max_speed": 47.5, "engine_accel": 8.6,
 				"steering_response": 2.9, "max_lateral_accel": 12.6, "drift_grip": 2.0, "drift_steer_gain": 1.7}},
 		# Concept bodies by Unity Fan (public domain / CC0) and (TRACK RACER, the AI-generated body supplied by Penny, was withdrawn 2026-11-16: its surface is lumpy and blotchy; files kept): see licenses/LICENSE_LEDGER.md.
 		{"id": "hyper", "name": "HYPER GT", "tag": "Wide and low: very fast, needs room", "body": "hyper", "paint": Color(0.03, 0.42, 0.22),
-			"spec": {"length": 4.05, "width": 2.0, "wheelbase": 2.55, "wheel_radius": 0.38, "max_speed": 52.0, "engine_accel": 9.4,
+			"spec": {"eye_height": 1.05, "length": 4.05, "width": 2.0, "wheelbase": 2.55, "wheel_radius": 0.38, "max_speed": 52.0, "engine_accel": 9.4,
 				"max_lateral_accel": 12.6, "drift_grip": 2.5, "brake_force": 11.5}},
 		{"id": "pod", "name": "AERO POD", "tag": "Narrow and nimble", "body": "pod", "paint": Color(0.03, 0.46, 0.56),
-			"spec": {"length": 4.5, "width": 1.63, "wheelbase": 2.66, "wheel_radius": 0.40, "max_speed": 48.5, "engine_accel": 8.8,
+			"spec": {"eye_height": 1.32, "length": 4.5, "width": 1.63, "wheelbase": 2.66, "wheel_radius": 0.40, "max_speed": 48.5, "engine_accel": 8.8,
 				"steering_response": 2.8, "max_lateral_accel": 12.2, "drift_grip": 2.3}},
 		{"id": "liner", "name": "STREAMLINER", "tag": "Long and slippery: top speed king, slow to turn", "body": "liner", "paint": Color(0.5, 0.52, 0.56),
-			"spec": {"length": 5.0, "width": 1.6, "wheelbase": 3.08, "wheel_radius": 0.29, "max_speed": 54.0, "engine_accel": 8.9,
+			"spec": {"eye_height": 1.05, "length": 5.0, "width": 1.6, "wheelbase": 3.08, "wheel_radius": 0.29, "max_speed": 54.0, "engine_accel": 8.9,
 				"steering_response": 2.0, "max_lateral_accel": 11.6, "drift_grip": 2.4, "brake_force": 11.0}},
 	]
 

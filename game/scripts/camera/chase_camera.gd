@@ -75,11 +75,11 @@ func _physics_process(dt: float) -> void:
 	_tall = ScreenFit.tall_bias(vp.x / maxf(vp.y, 1.0))
 
 
-## Where the front camera sits, in the car's local frame (front is -Z): just ahead of the nose, at
-## headlight height. Anywhere further back is inside one of the bodies (they differ in bonnet height),
-## and the camera would look through back faces.
+## Where the bonnet camera sits, in the car's local frame (front is -Z): over the bonnet, 0.7 m behind
+## the nose, at about a driver's eye height (eye_height per car, measured with tools/car_profile.gd so it
+## clears each body's bonnet). The bonnet stays in the bottom of the picture like a real bonnet cam.
 static func hood_offset(spec: CarSpec) -> Vector3:
-	return Vector3(0.0, 0.66, -(spec.length * 0.5 + 0.08))
+	return Vector3(0.0, spec.eye_height, -(spec.length * 0.5 - spec.eye_back))
 
 
 func _hood_view(dt: float) -> void:

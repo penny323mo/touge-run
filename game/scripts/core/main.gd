@@ -238,6 +238,8 @@ func _ready() -> void:
 	input_adapter.pause_requested.connect(toggle_pause)
 	input_adapter.view_requested.connect(toggle_view)
 	camera.hood = SaveService.option("hood_view", false)
+	if web.query_param("view") != "":   # dev / screenshots: ?view=hood|chase (not saved)
+		camera.hood = web.query_param("view") == "hood"
 
 	perf = PerformanceMonitor.new()
 	add_child(perf)
