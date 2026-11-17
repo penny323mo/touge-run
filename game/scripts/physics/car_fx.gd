@@ -16,7 +16,8 @@ var _pop: AudioStreamPlayer
 var _skid: AudioStreamPlayer
 var _wind: AudioStreamPlayer
 var _impact: AudioStreamPlayer
-var _smoke: Array[CPUParticles3D] = []    ## rear left, rear right, front left, front right
+var _smoke: Array[CPUParticles3D] = []    ## trail left in the air: rear left, rear right, front left, front right
+var _puff: Array[CPUParticles3D] = []     ## dense smoke right at each tyre (moves with the car), same order
 var _snow: Array[CPUParticles3D] = []     ## snow lumps thrown by each wheel (snow courses)
 var _throttle_was: float = 0.0
 var _pops_left: int = 0
@@ -60,14 +61,21 @@ func _ready() -> void:
 	var hx := car.spec.width * 0.5 - 0.15
 	for front: bool in [false, true]:
 		for sx: float in [-1.0, 1.0]:
-			var pos := Vector3(sx * hx, 0.15, car.spec.wheelbase * 0.5 * (-1.0 if front else 1.0))
+			var pos := Vector3(sx * hx, 0.12, car.spec.wheelbase * 0.5 * (-1.0 if front else 1.0))
 			var p := _make_smoke()
 			if front:
-				p.amount = 30                  # the fronts scrub less than the driven rears
-				p.scale_amount_max = 1.1
+				p.amount = 18                  # the fronts scrub far less than the driven rears
+				p.scale_amount_max = 0.8
 			p.position = pos
 			add_child(p)
 			_smoke.append(p)
+			var pf := _make_tyre_puff()
+			pf.direction = Vector3(sx * 0.7, 0.55, 1.0).normalized()   # rolls out of the tyre's outer side
+			if front:
+				pf.amount = 12
+			pf.position = pos + Vector3(sx * 0.12, 0.0, 0.0)
+			add_child(pf)
+			_puff.append(pf)
 			if loose_surface:
 				var s := _make_snow_lumps()
 				s.position = pos + Vector3(0, -0.05, 0)
@@ -105,36 +113,47 @@ func _player(name: String, autoplay: bool) -> AudioStreamPlayer:
 func _make_smoke() -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	p.emitting = false
-	# Drift smoke hangs in the air where the tyre made it and billows out, so it is left behind as a
-	# cloud the car drives out of (it used to be a faint puff at the wheel nobody noticed).
+	# Real drift smoke: thick and tight where the tyre meets the road, then left behind, swelling and
+	# thinning as it hangs in the air. Starts small (a tyre-sized puff), not a cloud around the car.
 	p.amount = 64
-	p.lifetime = 1.9
+	p.lifetime = 1.3
 	p.local_coords = false
-	p.direction = Vector3(0, 0.45, 1.0)
-	p.spread = 40.0
-	p.initial_velocity_min = 0.8
-	p.initial_velocity_max = 2.6
-	p.gravity = Vector3(0, 0.55, 0)
-	p.damping_min = 1.2
-	p.damping_max = 2.4
-	p.scale_amount_min = 0.8
-	p.scale_amount_max = 1.5
+	p.direction = Vector3(0, 0.3, 1.0)
+	p.spread = 22.0
+	p.initial_velocity_min = 0.6
+	p.initial_velocity_max = 1.8
+	p.gravity = Vector3(0, 0.45, 0)
+	p.damping_min = 1.0
+	p.damping_max = 2.0
+	p.scale_amount_min = 0.85
+	p.scale_amount_max = 1.15
 	var grow := Curve.new()
-	grow.add_point(Vector2(0, 0.45))
-	grow.add_point(Vector2(0.35, 1.6))
-	grow.add_point(Vector2(1, 3.2))
+	grow.add_point(Vector2(0, 0.22))
+	grow.add_point(Vector2(0.25, 0.7))
+	grow.add_point(Vector2(1, 1.9))
 	p.scale_amount_curve = grow
 	var fade := Gradient.new()
-	fade.set_color(0, Color(1, 1, 1, 0.75))
-	fade.add_point(0.4, Color(1, 1, 1, 0.5))
-	fade.set_color(fade.get_point_count() - 1, Color(1, 1, 1, 0.0))
+	fade.offsets = PackedFloat32Array([0.0, 0.3, 1.0])
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.38), Color(1, 1, 1, 0.0)])
 	p.color_ramp = fade
 	var quad := QuadMesh.new()
-	quad.size = Vector2(1.9, 1.9)
+	quad.size = Vector2(1.6, 1.6)
 	p.mesh = quad
+	p.material_override = _smoke_material()
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return p
+
+
+var _smoke_mat: ShaderMaterial
+
+## Soft round puff (radial gradient), shared by the trail and the tyre puffs.
+func _smoke_material() -> ShaderMaterial:
+	if _smoke_mat != null:
+		return _smoke_mat
 	var g := Gradient.new()
-	g.set_color(0, Color(1, 1, 1, 1))
-	g.set_color(1, Color(1, 1, 1, 0))
+	# soft falloff all the way to the rim: many overlapping puffs read as one smoke, not as discs
+	g.offsets = PackedFloat32Array([0.0, 0.35, 0.7, 1.0])
+	g.colors = PackedColorArray([Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.55), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0)])
 	var tex := GradientTexture2D.new()
 	tex.gradient = g
 	tex.fill = GradientTexture2D.FILL_RADIAL
@@ -142,15 +161,13 @@ func _make_smoke() -> CPUParticles3D:
 	tex.fill_to = Vector2(1.0, 0.5)
 	tex.width = 64
 	tex.height = 64
-	var m := ShaderMaterial.new()
-	m.shader = load("res://game/assets/shaders/smoke.gdshader")
-	m.set_shader_parameter("tex", tex)
-	m.set_shader_parameter("max_alpha", 0.62 if not loose_surface else 0.38)    # powder: thinner, or a slide is a whiteout
-	if loose_surface:
-		m.set_shader_parameter("tint", Color(0.97, 0.98, 1.0))     # powder snow, not rubber smoke
-	p.material_override = m
-	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return p
+	_smoke_mat = ShaderMaterial.new()
+	_smoke_mat.shader = load("res://game/assets/shaders/smoke.gdshader")
+	_smoke_mat.set_shader_parameter("tex", tex)
+	_smoke_mat.set_shader_parameter("max_alpha", 0.7 if not loose_surface else 0.38)    # powder: thinner, or a slide is a whiteout
+	# rubber smoke is a slightly warm grey-white, not pure white; powder snow is blue-white
+	_smoke_mat.set_shader_parameter("tint", Color(0.97, 0.98, 1.0) if loose_surface else Color(0.88, 0.88, 0.87))
+	return _smoke_mat
 
 
 func _process(delta: float) -> void:
@@ -189,18 +206,21 @@ func _process(delta: float) -> void:
 	var front := t.on_ground and sliding and kmh > 35.0 and absf(t.slip_angle_deg) > 12.0
 	# Smoke leaves the tyre with most of the car's speed and is slowed by the air: the cloud trails the
 	# car through the corner and stays in view instead of being dropped behind the camera at once.
+	# The trail keeps a little of the car's speed (the tyre throws it along) and the air stops it within
+	# a second, so it streams out behind the slide rather than hanging where it was born.
 	var v_local := car.global_transform.basis.inverse() * car.velocity
 	var spd := v_local.length()
 	var carry := v_local / maxf(spd, 0.1) if spd > 1.0 else Vector3(0, 0, 1)
 	for i in _smoke.size():
 		var p := _smoke[i]
 		p.emitting = rear if i < 2 else front
+		_puff[i].emitting = p.emitting and (sliding or _launch_t > 0.0) and not loose_surface
 		if p.emitting:
-			p.direction = (carry * 0.85 + Vector3(0, 0.22, 0.0)).normalized()
-			p.initial_velocity_min = spd * 0.55
-			p.initial_velocity_max = spd * 0.8 + 1.5
-			p.damping_min = spd * 0.45 + 1.0
-			p.damping_max = spd * 0.6 + 2.0
+			p.direction = (carry * 0.6 + Vector3(0, 0.2, 0.0)).normalized()
+			p.initial_velocity_min = spd * 0.2
+			p.initial_velocity_max = spd * 0.32 + 1.0
+			p.damping_min = spd * 0.3 + 1.0
+			p.damping_max = spd * 0.4 + 2.0
 	for i in _snow.size():
 		var hard := sliding or inp.brake > 0.5
 		_snow[i].emitting = t.on_ground and kmh > 20.0 and (i < 2 or hard)
@@ -288,6 +308,38 @@ func _overrun_pops(throttle: float, delta: float) -> void:
 			_pop.play()
 
 
+## Dense smoke at the tyre itself, riding with the car: the slide reads at the wheel even when the
+## trail has already been left behind.
+func _make_tyre_puff() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.name = "TyrePuff"
+	p.emitting = false
+	p.amount = 40
+	p.lifetime = 0.45
+	p.local_coords = true
+	p.direction = Vector3(0, 0.5, 1.0)
+	p.spread = 35.0
+	p.initial_velocity_min = 1.2
+	p.initial_velocity_max = 2.6
+	p.gravity = Vector3(0, 0.4, 0)
+	p.scale_amount_min = 0.7
+	p.scale_amount_max = 1.1
+	var grow := Curve.new()
+	grow.add_point(Vector2(0, 0.45))
+	grow.add_point(Vector2(1, 1.25))
+	p.scale_amount_curve = grow
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 0.85))
+	fade.set_color(1, Color(1, 1, 1, 0.0))
+	p.color_ramp = fade
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.75, 0.75)
+	p.mesh = quad
+	p.material_override = _smoke_material()
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return p
+
+
 ## Snow lumps thrown up and back by a wheel: small white chunks that fall back under gravity.
 func _make_snow_lumps() -> CPUParticles3D:
 	var p := CPUParticles3D.new()
@@ -306,9 +358,8 @@ func _make_snow_lumps() -> CPUParticles3D:
 	p.scale_amount_min = 0.4
 	p.scale_amount_max = 1.3
 	var fade := Gradient.new()
-	fade.set_color(0, Color(1, 1, 1, 1))
-	fade.add_point(0.7, Color(1, 1, 1, 1))
-	fade.set_color(fade.get_point_count() - 1, Color(1, 1, 1, 0))
+	fade.offsets = PackedFloat32Array([0.0, 0.7, 1.0])
+	fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
 	p.color_ramp = fade
 	var ball := SphereMesh.new()                # small round clods, not cubes
 	ball.radius = 0.045
