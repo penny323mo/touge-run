@@ -48,11 +48,20 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_chevrons(track, path, float(theme.get("chevron_radius", 40.0)))
 	for t: Array in def.get("tunnels", []):
 		_tunnel(track, path, float(t[0]), float(t[1]), theme)
+	# Where the race director puts the line and the sector splits (RaceDirector.start: finish 40 m
+	# before the end of the raced road, two splits between the grid and the finish).
+	var laps := int(def.get("laps", 1))
+	var race_len := path.length * laps
+	var start_s := 22.0
+	var finish_s := race_len - FINISH_BEFORE_END_M
 	if circuit:
-		_gantry(track, path, 4.0, Color(0.95, 0.95, 0.95))      # one start / finish line
+		_gantry(track, path, fposmod(finish_s, path.length), "finish", "START / FINISH  起終點")
 	else:
-		_gantry(track, path, 30.0, Color(0.9, 0.15, 0.1))
-		_gantry(track, path, path.length - 40.0, Color(0.95, 0.95, 0.95))
+		_gantry(track, path, 30.0, "start", "START  起點")
+		_gantry(track, path, finish_s, "finish", "FINISH  終點")
+	for k in range(1, 3):
+		var cs := start_s + (finish_s - start_s) * k / 3.0
+		_gantry(track, path, fposmod(cs, path.length), "checkpoint", "CHECKPOINT  檢查站")
 	_baked(track, TrackCatalog.file_key(def), theme)
 	if float(theme.get("sea", 0.0)) > 0.0:
 		_sea(track, path, float(theme["sea"]))
@@ -642,29 +651,100 @@ static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme:
 		node.add_child(l)
 
 
-static func _gantry(track: Node3D, path: TrackPath, s: float, banner: Color) -> void:
+const FINISH_BEFORE_END_M := 40.0       ## RaceDirector.start puts the finish this far before the end of the road
+
+## Arch over the road. kind: "start" (red), "checkpoint" (blue, slimmer, no chequers) or "finish"
+## (chequered, taller, flags either side and a chequered line painted across the road).
+static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, label: String) -> void:
 	var t := path.transform_at(s)
 	var g := Node3D.new()
-	g.name = "Gantry"
-	g.transform = t
+	g.name = "Gantry_" + kind
+	# a proper right-handed frame (-Z = driving direction): transform_at's basis is mirrored, which
+	# would print the lettering back to front
+	g.transform = Transform3D(Basis.looking_at(path.forward(path.index_at(s)), Vector3.UP), t.origin)
+	var finish := kind == "finish"
+	var cp := kind == "checkpoint"
 	var dark := StandardMaterial3D.new()
 	dark.albedo_color = Color(0.16, 0.17, 0.2)
-	var ban := ShaderMaterial.new()
-	ban.shader = load("res://game/assets/shaders/checker.gdshader")
-	ban.set_shader_parameter("stripe", Vector3(banner.r, banner.g, banner.b))
+	var h := 7.0 if finish else (5.2 if cp else 6.0)
+	var band_h := 1.5 if finish else (0.75 if cp else 0.95)
+	var colour := Color(0.9, 0.15, 0.1) if kind == "start" else (Color(0.1, 0.42, 0.9) if cp else Color(0.95, 0.95, 0.95))
 	for x: float in [-4.9, 4.9]:
-		g.add_child(_box(Vector3(0.3, 6.0, 0.3), Vector3(x, 3.0, 0), dark))
-	for face_z: float in [-0.13, 0.13]:            # one quad per side so the chequers read from both directions
+		g.add_child(_box(Vector3(0.35 if finish else 0.3, h, 0.35 if finish else 0.3), Vector3(x, h * 0.5, 0), dark))
+	var ban: Material
+	if cp:
+		var bm := StandardMaterial3D.new()
+		bm.albedo_color = colour
+		bm.emission_enabled = true
+		bm.emission = colour * 0.5
+		bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		ban = bm
+	else:
+		var sm := ShaderMaterial.new()
+		sm.shader = load("res://game/assets/shaders/checker.gdshader")
+		sm.set_shader_parameter("stripe", Vector3(colour.r, colour.g, colour.b))
+		ban = sm
+	var by := h - band_h * 0.5 - 0.1
+	for face_z: float in [-0.13, 0.13]:            # one quad per side so the banner reads from both directions
 		var q := MeshInstance3D.new()
 		var qm := QuadMesh.new()
-		qm.size = Vector2(10.1, 0.95)
+		qm.size = Vector2(10.1, band_h)
 		q.mesh = qm
 		q.material_override = ban
-		q.position = Vector3(0, 5.6, face_z)
+		q.position = Vector3(0, by, face_z)
 		g.add_child(q)
-	g.add_child(_box(Vector3(10.1, 0.9, 0.22), Vector3(0, 5.6, 0), dark))
-	g.add_child(_box(Vector3(10.1, 0.12, 0.3), Vector3(0, 6.1, 0), dark))
+	g.add_child(_box(Vector3(10.1, band_h - 0.05, 0.22), Vector3(0, by, 0), dark))
+	g.add_child(_box(Vector3(10.1, 0.12, 0.3), Vector3(0, h + 0.05, 0), dark))
+	# name plate above the banner, readable from the approach
+	var plate_h := 0.9 if finish else 0.7
+	var plate_col := Color(0.04, 0.04, 0.05) if finish else colour.darkened(0.25)
+	g.add_child(_box(Vector3(6.4 if finish else 5.4, plate_h, 0.2), Vector3(0, h + 0.1 + plate_h * 0.5, 0), _flat(plate_col)))
+	for side: float in [-1.0, 1.0]:
+		var l := Label3D.new()
+		l.text = label
+		l.font = load("res://game/assets/fonts/ui_tc.ttf")
+		l.font_size = 96
+		l.pixel_size = 0.0062 if finish else 0.005
+		l.modulate = Color(1.0, 0.86, 0.2) if finish else Color.WHITE
+		l.outline_size = 0
+		l.shaded = false
+		l.double_sided = false
+		l.position = Vector3(0, h + 0.1 + plate_h * 0.5, side * 0.12)
+		l.rotation.y = 0.0 if side > 0.0 else PI       # +Z face meets the approaching driver; -Z face is seen in the mirror / reverse
+		g.add_child(l)
+	if finish:
+		# chequered line across the road and a chequered flag board on each side
+		var line := MeshInstance3D.new()
+		var lm := QuadMesh.new()
+		lm.size = Vector2(TrackCatalog.ROAD_WIDTH, 1.6)
+		line.mesh = lm
+		var lmat := ShaderMaterial.new()
+		lmat.shader = load("res://game/assets/shaders/checker.gdshader")
+		lmat.set_shader_parameter("stripe_h", 0.0)
+		lmat.set_shader_parameter("cells", Vector2(14.0, 3.0))
+		line.material_override = lmat
+		var fmat := lmat.duplicate() as ShaderMaterial
+		fmat.set_shader_parameter("cells", Vector2(7.0, 5.0))
+		line.rotation.x = -PI * 0.5
+		line.position = Vector3(0, 0.03, 0)
+		g.add_child(line)
+		for x: float in [-6.4, 6.4]:
+			g.add_child(_box(Vector3(0.12, 3.2, 0.12), Vector3(x, 1.6, 0), dark))
+			for face_z: float in [-0.04, 0.04]:
+				var f := MeshInstance3D.new()
+				var fq := QuadMesh.new()
+				fq.size = Vector2(1.4, 1.0)
+				f.mesh = fq
+				f.material_override = fmat
+				f.position = Vector3(x + signf(x) * 0.75, 2.6, face_z)
+				g.add_child(f)
 	track.add_child(g)
+
+
+static func _flat(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = c
+	return m
 
 
 static func _box(size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:

@@ -518,6 +518,12 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 檢視咗但今輪冇改：山路類路邊得護欄、反光點同彎位箭咀，偏單調；路面全部同一款柏油（雪地、市區、拉力有分別）。
 - 測試：全套通過（evidence/tests/B114-*）；截圖 `evidence/web/LOCAL114-*`。
 
+**B115（2026-11-17）起點、檢查站、終點分開標識（Penny：「終點位置加返個清晰嘅標識，同其他 checkpoint 唔同」）**
+- `TrackBuilder._gantry(track, path, s, kind, label)`：start = 紅邊格仔龍門「START 起點」；checkpoint = 藍色細龍門「CHECKPOINT 檢查站」（之前檢查點冇任何標識）；finish = 較高格仔龍門、黑底黃字「FINISH 終點」名牌、路面黑白格仔線、兩邊格仔旗板。
+- 龍門位置跟 RaceDirector 嘅真實位置（終點 = 路尾前 40 m，兩個檢查點平均分佈）。賽車場之前龍門喺 s=4，但真正終點喺佢前 44 m，已修正；賽車場龍門寫「START / FINISH 起終點」。拉力賽檢查站亦用新藍色款。
+- 修咗一個舊 bug：`transform_at` 嘅座標係鏡像，字會反轉；龍門改用 `Basis.looking_at`。
+- 測試：全套通過（evidence/tests/B115-*）；截圖 `evidence/web/LOCAL115-*`。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

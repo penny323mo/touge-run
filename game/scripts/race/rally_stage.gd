@@ -94,9 +94,9 @@ func _add_chunk() -> void:
 	road.material_override = _mats["road"]
 	_scenery(node, cp, chunks_built)
 	if first:
-		TrackBuilder._gantry(node, cp, 30.0, Color(0.9, 0.15, 0.1))
+		TrackBuilder._gantry(node, cp, 30.0, "start", "START  起點")
 	else:
-		TrackBuilder._gantry(node, cp, 1.0, Color(0.95, 0.75, 0.1))      # checkpoint
+		TrackBuilder._gantry(node, cp, 1.0, "checkpoint", "CHECKPOINT  檢查站")
 		gates.append(path.count() - 1)
 		gate_sections.append(float(chunks[chunks.size() - 1]["s1"]) - float(chunks[chunks.size() - 1]["s0"]) if not chunks.is_empty() else _last_len)
 	_last_len = cp.length

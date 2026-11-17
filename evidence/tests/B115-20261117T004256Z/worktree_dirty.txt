@@ -1,0 +1,10 @@
+ M game/assets/shaders/checker.gdshader
+ M game/scripts/core/track_builder.gd
+ M game/scripts/race/rally_stage.gd
+?? evidence/tests/B115-20261117T004256Z/
+?? evidence/web/LOCAL115-TRK-01-checkpoint.png
+?? evidence/web/LOCAL115-TRK-01-finish-near.png
+?? evidence/web/LOCAL115-TRK-01-finish.png
+?? evidence/web/LOCAL115-TRK-01-start.png
+?? evidence/web/LOCAL115-TRK-09-circuit-line.png
+?? evidence/web/LOCAL115-TRK-09-circuit.png
