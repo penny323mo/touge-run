@@ -15,7 +15,7 @@ const BACKDROP_SEED := 77
 const BACKDROP_S := 250.0                    ## metres along the backdrop road where the car is parked
 const PARK_YAW := 0.62                       ## parked across the lane, nose towards the camera side
 
-enum Page { TITLE, MAIN, MODE, CAR, COURSE, SETTINGS, LEVEL }
+enum Page { TITLE, MAIN, MODE, CAR, COURSE, SETTINGS, LEVEL, LOBBY }
 ## Mode page entries, in GameConfig.set_mode_index order: [name, one-line description].
 const MODES: Array = [
 	["TIME ATTACK", "Alone against the clock"],
@@ -27,13 +27,15 @@ const MODES: Array = [
 	["CHASE BATTLE (LEADER)", "Rival hunts you: stay in front"],
 	["ENDLESS RALLY", "Random road, no finish: go as far as you can"],
 	["DRIFT ATTACK", "Score by sliding: reach the medal points before time runs out"],
+	["ONLINE BATTLE", "Two players in one room: first in is PLAYER 1"],
 ]
+const ONLINE_ENTRY := 9                     ## mode-page entry of the two-player room (not a GameConfig mode index)
 ## What the mode page lists: one entry per kind of game, as a GameConfig mode index. Racing the
 ## computer is ONE entry (index 1); its three levels are chosen on the next page.
-const MODE_MENU: Array[int] = [0, 1, 4, 5, 6, 7, 8]
+const MODE_MENU: Array[int] = [0, 1, 4, 5, 6, 7, 8, 9]
 const VS_ENTRY := ["VS CPU", "Side by side start, first to the flag"]
 const LEVEL_NOTES: Array[String] = ["Slower rival: learn the course", "An even fight", "Fast rival: only a clean run wins"]
-const PAGE_TITLES: Array = ["", "MAIN MENU", "SELECT MODE", "SELECT CAR", "SELECT COURSE", "SETTINGS", "SELECT DIFFICULTY"]
+const PAGE_TITLES: Array = ["", "MAIN MENU", "SELECT MODE", "SELECT CAR", "SELECT COURSE", "SETTINGS", "SELECT DIFFICULTY", "ONLINE ROOM"]
 
 var page: int = Page.TITLE
 var _back: Button
@@ -43,6 +45,10 @@ var _level_buttons: Array[Button] = []
 var _paint_buttons: Array[Button] = []      ## colour swatches of the selected car (car page)
 const MAX_PAINTS := 5
 var _set_buttons: Array[Button] = []
+var _lobby_buttons: Array[Button] = []     ## NEW ROOM, JOIN WITH CODE
+var _key_buttons: Array[Button] = []       ## room-code keypad: 1..9, delete, 0, join
+var _typed: String = ""                    ## room code being typed
+var _keypad: bool = false
 var _music: AudioStreamPlayer
 var _font: Font
 var _tracks: Array = []
@@ -210,6 +216,8 @@ func _aim_camera() -> void:
 func _process(delta: float) -> void:
 	_swing += delta * 0.22
 	_aim_camera()
+	if page == Page.LOBBY:
+		_lobby_tick()
 	if page == Page.TITLE and _badges != null:
 		_badges.queue_redraw()                  # blinking prompt
 
@@ -317,11 +325,18 @@ func _build_ui() -> void:
 	_start.add_theme_stylebox_override("hover", sth)
 	_start.add_theme_stylebox_override("pressed", sth)
 	_start.pressed.connect(advance)
+	_build_lobby()
 
 
 ## Show one page: only its own controls are visible.
 func set_page(p: int) -> void:
-	page = clampi(p, Page.TITLE, Page.LEVEL)
+	page = clampi(p, Page.TITLE, Page.LOBBY)
+	if page != Page.LOBBY and page != Page.TITLE:
+		var link := NetLink.get_link(get_tree())
+		if link != null and link.is_open():
+			link.close()                      # left the room page: leave the room
+	if page == Page.LOBBY and not GameConfig.online:
+		page = Page.MODE
 	GameConfig.menu_page = page
 	for b: Button in _track_buttons:
 		b.visible = page == Page.COURSE
@@ -336,12 +351,15 @@ func set_page(p: int) -> void:
 		b.visible = page == Page.MODE
 	for b: Button in _level_buttons:
 		b.visible = page == Page.LEVEL
+	_refresh_lobby()
 	_refresh_paints()
 	for b: Button in _set_buttons:
 		b.visible = page == Page.SETTINGS
 	_back.visible = page != Page.TITLE
 	_start.visible = page == Page.CAR or page == Page.COURSE
 	_start.text = Loc.t("START" if page == Page.COURSE or GameConfig.rally else "NEXT")
+	if page == Page.COURSE and GameConfig.online:
+		_start.text = Loc.t("NEXT")
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
 		show.visible = true
@@ -361,6 +379,13 @@ func go_back() -> void:
 			set_page(Page.LEVEL if _plain_versus() else Page.MODE)
 		Page.COURSE:
 			set_page(Page.CAR)
+		Page.LOBBY:
+			if _keypad and not _in_room():
+				_keypad = false
+				_refresh_lobby()
+				_layout()
+			else:
+				set_page(Page.COURSE)
 
 
 ## Racing the computer side by side (not a chase battle, which has no level to choose).
@@ -371,11 +396,192 @@ static func _plain_versus() -> bool:
 ## [name, description] of a mode-page entry.
 ## Which mode-page entry the current mode belongs to.
 static func _mode_entry_index() -> int:
+	if GameConfig.online:
+		return MODE_MENU.find(ONLINE_ENTRY)
 	return MODE_MENU.find(1 if _plain_versus() else GameConfig.mode_index())
 
 
 static func _mode_entry(mode_i: int) -> Array:
 	return VS_ENTRY if mode_i == 1 else MODES[mode_i]
+
+
+# ---------- online room ----------
+func _lobby_line(y: float, text: String, fs: int, col: Color) -> void:
+	var w := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	_badges.draw_string(_font, Vector2(size.x * 0.5 - w * 0.5, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+
+
+func _draw_lobby() -> void:
+	var c := size.x * 0.5
+	var panel := Rect2(c - minf(300.0, size.x * 0.5 - 20.0), 84.0, minf(600.0, size.x - 40.0), 0.0)
+	if not _in_room():
+		if _keypad:
+			panel.size.y = 70.0
+			_badges.draw_rect(panel, Color(INK.r, INK.g, INK.b, 0.85))
+			var shown := _typed + "_".repeat(4 - _typed.length())
+			_lobby_line(panel.position.y + 50.0, Loc.t("ROOM CODE") + "  " + " ".join(shown.split("")), 34, Color.WHITE)
+		else:
+			panel.size.y = 60.0
+			_badges.draw_rect(panel, Color(INK.r, INK.g, INK.b, 0.85))
+			_lobby_line(panel.position.y + 38.0, Loc.t("Make a room and tell the other player its code"), fit_font_size(_font, Loc.t("Make a room and tell the other player its code"), panel.size.x - 30.0, 22, 12), Color(1, 1, 1, 0.85))
+		return
+	var link := NetLink.get_link(get_tree())
+	var room := link.room
+	panel.size.y = minf(size.y - 84.0 - 120.0, 330.0)
+	_badges.draw_rect(panel, Color(INK.r, INK.g, INK.b, 0.88))
+	_badges.draw_rect(Rect2(panel.position, Vector2(panel.size.x, 4.0)), ACCENT)
+	var y := panel.position.y + 50.0
+	_lobby_line(y, Loc.t("ROOM CODE") + "  " + link.code, 40, AMBER)
+	y += 54.0
+	var st := link.status()
+	if st.begins_with("error"):
+		_lobby_line(y, Loc.t("Cannot reach the room server"), 22, Color(1.0, 0.5, 0.45))
+		return
+	if room.seat == NetRoom.Seat.NONE or st.begins_with("connecting"):
+		_lobby_line(y, Loc.t("Entering the room..."), 24, Color.WHITE)
+		return
+	if room.seat == NetRoom.Seat.FULL:
+		_lobby_line(y, Loc.t("This room already has two players"), 24, Color(1.0, 0.5, 0.45))
+		return
+	var td := TrackCatalog.get_def(String(room.peer.get("track", "")) if room.seat == NetRoom.Seat.TWO and room.has_peer() else GameConfig.track_id)
+	for s: int in [1, 2]:
+		var mine := s == room.seat
+		var who := Loc.t("PLAYER %d" % s)
+		var what := ""
+		if mine:
+			what = "%s  (%s)" % [Loc.t("YOU"), CarCatalog.get_def(GameConfig.car_id)["name"]]
+		elif room.has_peer():
+			what = String(CarCatalog.get_def(String(room.peer.get("car", "gt")))["name"])
+		else:
+			what = Loc.t("waiting...")
+		var line := "%s:  %s" % [who, what]
+		_lobby_line(y, line, fit_font_size(_font, line, panel.size.x - 30.0, 26, 12), Color.WHITE if mine or room.has_peer() else Color(1, 1, 1, 0.5))
+		y += 40.0
+	var course := Loc.t(String(td.get("name", ""))) + (Loc.t(" (LONG)") if td.has("base") else "")
+	_lobby_line(y + 4.0, Loc.t("COURSE") + ":  " + course + "  " + Loc.t("(PLAYER 1 chooses)"), 18, Color(1, 1, 1, 0.7))
+	y += 40.0
+	var note := ""
+	if not room.has_peer():
+		note = Loc.t("Tell the other player the room code")
+	elif room.seat == NetRoom.Seat.ONE:
+		note = Loc.t("Both here: press START RACE")
+	else:
+		note = Loc.t("Waiting for PLAYER 1 to start")
+	_lobby_line(y, note, fit_font_size(_font, note, panel.size.x - 30.0, 22, 12), AMBER if room.has_peer() else Color(1, 1, 1, 0.8))
+	if st.ends_with(":local"):
+		_lobby_line(panel.end.y - 12.0, Loc.t("(test mode: only tabs of this browser can meet)"), 14, Color(1, 1, 1, 0.45))
+func _build_lobby() -> void:
+	for def: Array in [["NEW ROOM", true], ["JOIN WITH CODE", false]]:
+		var b := _button(Loc.t(def[0]), 30)
+		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if def[1]:
+			b.pressed.connect(func() -> void: _enter_room(NetLink.new_code()))
+		else:
+			b.pressed.connect(func() -> void:
+				_keypad = true
+				_typed = ""
+				_refresh_lobby()
+				_layout())
+		_lobby_buttons.append(b)
+	for k: String in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "DEL", "0", "JOIN"]:
+		var kb := _button(Loc.t(k) if k.length() > 1 else k, 30)
+		kb.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		kb.pressed.connect(_key_pressed.bind(k))
+		_key_buttons.append(kb)
+
+
+func _key_pressed(k: String) -> void:
+	if k == "DEL":
+		_typed = _typed.left(maxi(_typed.length() - 1, 0))
+	elif k == "JOIN":
+		if _typed.length() == 4:
+			_enter_room(_typed)
+	elif _typed.length() < 4:
+		_typed += k
+	queue_redraw()
+	if _badges != null:
+		_badges.queue_redraw()
+
+
+func _in_room() -> bool:
+	var link := NetLink.get_link(get_tree())
+	return link != null and link.is_open()
+
+
+func _enter_room(code: String) -> void:
+	var link := NetLink.ensure(get_tree())
+	link.open(code)
+	_keypad = false
+	_sync_room()
+	_refresh_lobby()
+	_layout()
+
+
+## What this player brings to the room: the car, and (PLAYER 1) the course.
+func _sync_room() -> void:
+	var link := NetLink.get_link(get_tree())
+	if link == null:
+		return
+	link.room.car = GameConfig.car_id
+	link.room.paint = CarCatalog.paint_index(GameConfig.car_id)
+	link.room.track = GameConfig.track_id
+	link.room.dir = "rev" if GameConfig.reverse else ""
+	link.room.long = GameConfig.long_course
+
+
+func _refresh_lobby() -> void:
+	var in_room := _in_room()
+	for b: Button in _lobby_buttons:
+		b.visible = page == Page.LOBBY and not in_room and not _keypad
+	for b: Button in _key_buttons:
+		b.visible = page == Page.LOBBY and not in_room and _keypad
+	if page == Page.LOBBY:
+		var link := NetLink.get_link(get_tree())
+		var p1_ready := in_room and link.room.seat == NetRoom.Seat.ONE and link.room.has_peer()
+		_start.visible = p1_ready
+		_start.text = Loc.t("START RACE")
+
+
+## PLAYER 1, both in the room: race on PLAYER 1's course. PLAYER 2 follows on the "start" message.
+func _online_start() -> void:
+	var link := NetLink.get_link(get_tree())
+	if link == null or link.room.seat != NetRoom.Seat.ONE or not link.room.has_peer():
+		return
+	GameConfig.online_nonce = randi_range(1, 1 << 30)
+	link.room.send({"t": "start", "track": GameConfig.track_id, "dir": "rev" if GameConfig.reverse else "", "long": GameConfig.long_course, "n": GameConfig.online_nonce})
+	_go_race()
+
+
+func _go_race() -> void:
+	GameConfig.menu_page = Page.LOBBY
+	GameConfig.start_pressed_ms = Time.get_ticks_msec()
+	var td := TrackCatalog.get_def(GameConfig.track_id)
+	LoadingOverlay.open(get_tree(), "%s  ·  %s" % [Loc.t(String(td.get("name", ""))), Loc.t("ONLINE BATTLE")])
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().change_scene_to_file(GAME_SCENE)
+
+
+## Room page, every frame: seats, and PLAYER 2 follows PLAYER 1 into the race.
+func _lobby_tick() -> void:
+	var link := NetLink.get_link(get_tree())
+	if link == null or not link.is_open():
+		return
+	_sync_room()
+	for e: Dictionary in link.take_events():
+		if e["t"] == "start" and link.room.seat == NetRoom.Seat.TWO:
+			GameConfig.track_id = String(e.get("track", GameConfig.track_id))
+			GameConfig.reverse = String(e.get("dir", "")) == "rev"
+			GameConfig.long_course = bool(e.get("long", false))
+			GameConfig.online_nonce = int(e.get("n", 0))
+			_go_race()
+			return
+	var was := _start.visible
+	_refresh_lobby()
+	if was != _start.visible:
+		_layout()
+	if _badges != null:
+		_badges.queue_redraw()
 
 
 ## The page's main action (START / NEXT button, Enter).
@@ -395,10 +601,20 @@ func advance() -> void:
 			else:
 				set_page(Page.COURSE)
 		Page.COURSE:
-			_on_start()
+			if GameConfig.online:
+				set_page(Page.LOBBY)
+			else:
+				_on_start()
+		Page.LOBBY:
+			_online_start()
 
 
 func _pick_mode(i: int) -> void:
+	GameConfig.online = i == ONLINE_ENTRY
+	if GameConfig.online:                     # a straight race against the other player
+		GameConfig.set_mode_index(0)
+		set_page(Page.CAR)
+		return
 	if i == 1:                                # racing the computer: the level comes next
 		if not _plain_versus():
 			GameConfig.set_mode_index(1)
@@ -547,7 +763,12 @@ func _layout() -> void:
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
 	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(2, 104.0, 22.0), 22.0)
-	_grid(_mode_buttons, 2, Vector2(410.0, 96.0), _grid_top(4, 96.0))
+	var mode_rows := int(ceil(_mode_buttons.size() / 2.0))
+	var mode_h := clampf((size.y - 92.0 - 16.0 - 14.0 * (mode_rows - 1)) / mode_rows, 64.0, 96.0)
+	_grid(_mode_buttons, 2, Vector2(410.0, mode_h), _grid_top(mode_rows, mode_h))
+	_grid(_lobby_buttons, 1, Vector2(440.0, 96.0), _grid_top(2, 96.0, 22.0), 22.0)
+	var key_h := clampf((size.y - 92.0 - 120.0 - 10.0 * 3.0) / 4.0, 48.0, 72.0)
+	_grid(_key_buttons, 3, Vector2(150.0, key_h), maxf(92.0 + 96.0, size.y - 24.0 - 4.0 * key_h - 30.0), 10.0)
 	_grid(_level_buttons, 1, Vector2(440.0, 104.0), _grid_top(3, 104.0, 22.0), 22.0)
 	for i in _level_buttons.size():
 		for sn: String in ["normal", "hover"]:
@@ -981,6 +1202,9 @@ func _draw_badges() -> void:
 			var lr := Rect2(_level_buttons[i].position, _level_buttons[i].size)
 			var ld := Loc.t(LEVEL_NOTES[i])
 			_badges.draw_string(_font, Vector2(lr.position.x + 18.0, lr.end.y - 16.0), ld, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_font_size(_font, ld, lr.size.x - 30.0, 18, 12), Color(1, 1, 1, 0.7))
+		return
+	if page == Page.LOBBY:
+		_draw_lobby()
 		return
 	if page != Page.COURSE:
 		return

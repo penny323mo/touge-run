@@ -1,0 +1,105 @@
+extends TestCase
+## Two-player room rules over a simulated message bus (no browser, no network).
+
+
+## Delivers every room's outbox to all the others, then steps them.
+func _run(rooms: Array, seconds: float, dt: float = 0.1) -> void:
+	var t := 0.0
+	while t < seconds:
+		var mail: Array = []
+		for r: NetRoom in rooms:
+			mail.append(r.outbox.duplicate())
+			r.outbox.clear()
+		for i in rooms.size():
+			var inbox: Array = []
+			for j in rooms.size():
+				if j != i:
+					inbox.append_array(mail[j])
+			(rooms[i] as NetRoom).step(dt, inbox)
+		t += dt
+
+
+func test_first_in_is_player_one_and_the_next_is_player_two() -> void:
+	var a := NetRoom.new("aaaa0001")
+	var b := NetRoom.new("bbbb0002")
+	a.join()
+	_run([a], 2.0)
+	check(a.seat == NetRoom.Seat.ONE, "alone in the room: player 1 (got %d)" % a.seat)
+	b.join()
+	_run([a, b], 3.0)
+	check(b.seat == NetRoom.Seat.TWO, "second in: player 2 (got %d)" % b.seat)
+	check(a.has_peer() and b.has_peer(), "both see each other")
+	check(a.peer_seat() == 2 and b.peer_seat() == 1, "each knows the other's seat")
+
+
+func test_role_does_not_depend_on_ids_when_arriving_one_after_the_other() -> void:
+	var a := NetRoom.new("ffff0009")       # high id, but first in
+	var b := NetRoom.new("0000aaaa")
+	a.join()
+	_run([a], 2.0)
+	b.join()
+	_run([a, b], 3.0)
+	check(a.seat == NetRoom.Seat.ONE and b.seat == NetRoom.Seat.TWO, "first in keeps seat 1 (a %d, b %d)" % [a.seat, b.seat])
+
+
+func test_simultaneous_arrival_settles_on_one_and_two() -> void:
+	var a := NetRoom.new("bbbb0002")
+	var b := NetRoom.new("aaaa0001")
+	a.join()
+	b.join()
+	_run([a, b], 4.0)
+	var seats := [a.seat, b.seat]
+	seats.sort()
+	check(seats == [1, 2], "one player 1 and one player 2 (got %s)" % str(seats))
+
+
+func test_third_visitor_finds_the_room_full_and_does_not_disturb_it() -> void:
+	var a := NetRoom.new("aaaa0001")
+	var b := NetRoom.new("bbbb0002")
+	var c := NetRoom.new("cccc0003")
+	a.join()
+	_run([a], 2.0)
+	b.join()
+	_run([a, b], 3.0)
+	c.join()
+	_run([a, b, c], 3.0)
+	check(c.seat == NetRoom.Seat.FULL, "third visitor: room full (got %d)" % c.seat)
+	check(a.seat == 1 and b.seat == 2 and a.peer["id"] == b.id and b.peer["id"] == a.id, "the two players keep their seats and each other")
+
+
+func test_leaving_frees_the_seat_and_is_reported() -> void:
+	var a := NetRoom.new("aaaa0001")
+	var b := NetRoom.new("bbbb0002")
+	a.join()
+	_run([a], 2.0)
+	b.join()
+	_run([a, b], 3.0)
+	a.events.clear()
+	_run([a], NetRoom.LOST_S + 0.5)       # b stops talking
+	check(not a.has_peer(), "silent player dropped after %.0f s" % NetRoom.LOST_S)
+	var left := false
+	for e: Dictionary in a.events:
+		left = left or e["t"] == "left"
+	check(left, "the game is told the other player left")
+	var c := NetRoom.new("cccc0003")
+	c.join()
+	_run([a, c], 3.0)
+	check(a.seat == 1 and c.seat == 2, "a newcomer takes the free seat 2 (got %d)" % c.seat)
+
+
+func test_race_messages_reach_the_other_player() -> void:
+	var a := NetRoom.new("aaaa0001")
+	var b := NetRoom.new("bbbb0002")
+	a.track = "TRK-08"
+	a.join()
+	_run([a], 2.0)
+	b.join()
+	_run([a, b], 3.0)
+	check(b.peer.get("track", "") == "TRK-08", "player 2 sees player 1's course")
+	b.events.clear()
+	a.send({"t": "start", "track": "TRK-08", "dir": "", "long": false, "n": 7})
+	_run([a, b], 0.3)
+	var got := {}
+	for e: Dictionary in b.events:
+		got = e if e["t"] == "start" else got
+	check(int(got.get("n", 0)) == 7 and got.get("track", "") == "TRK-08", "start reaches player 2: %s" % str(got))

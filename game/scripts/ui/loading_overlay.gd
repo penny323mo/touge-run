@@ -65,6 +65,19 @@ func _build(subtitle: String) -> void:
 		box.add_child(sub)
 
 
+var _sub: Label
+
+
+func set_subtitle(text: String) -> void:
+	if _sub == null:
+		_sub = Label.new()
+		_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_sub.add_theme_font_size_override("font_size", 18)
+		_sub.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
+		_label.get_parent().add_child(_sub)
+	_sub.text = text
+
+
 func _process(delta: float) -> void:
 	_dots = fmod(_dots + delta * 2.5, 4.0)
 	if _label != null:

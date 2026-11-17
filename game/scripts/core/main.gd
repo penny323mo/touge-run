@@ -175,12 +175,23 @@ func _ready() -> void:
 			GameConfig.chase = false
 		GameConfig.chase_lead = GameConfig.chase_lead and GameConfig.chase
 		versus = GameConfig.versus > 0
+		net = NetLink.get_link(get_tree()) if GameConfig.online else null
+		if net != null and not net.is_open():
+			net = null
+		if net != null:
+			versus = true
+			GameConfig.traffic = false
+			GameConfig.chase = false
+			GameConfig.drift = false
+			drift_run = false
 		if versus and GameConfig.chase:
 			chase = Chase.new()
 			chase.lead = GameConfig.chase_lead
 			chase.reset()                                                   # the rival starts down the road; the player keeps the usual spot
 		elif versus:
-			spawn = track_path.transform_at(22.0, -Rival.GRID_LATERAL, 0.05)      # grid: player left, rival right
+			# grid: player left, rival right (online: PLAYER 1 left, PLAYER 2 right)
+			var side := 1.0 if net != null and net.room.seat == NetRoom.Seat.TWO else -1.0
+			spawn = track_path.transform_at(22.0, side * Rival.GRID_LATERAL, 0.05)
 
 	car = ArcadeCar.new()
 	car.name = "Car"
@@ -389,6 +400,10 @@ func _ready() -> void:
 ## on a phone. The race clock is held (tree paused) meanwhile.
 func _warm_up() -> void:
 	if DisplayServer.get_name() == "headless" or track_path == null:
+		if net != null:
+			get_tree().paused = true
+			await _net_wait_for_go()
+			get_tree().paused = false
 		LoadingOverlay.close(get_tree())
 		return
 	LoadingOverlay.open(get_tree())
@@ -441,8 +456,10 @@ func _warm_up() -> void:
 			p.emitting = false
 			p.restart()
 			p.emitting = false
-	get_tree().paused = was_paused
 	print("[timing] warm-up %d ms" % (Time.get_ticks_msec() - t0))
+	if net != null:
+		await _net_wait_for_go()
+	get_tree().paused = was_paused
 	LoadingOverlay.close(get_tree())
 
 
@@ -517,12 +534,16 @@ func _add_rival() -> void:
 		if tracks[i]["id"] == track_def.get("id", ""):
 			track_i = i
 	rival_def = Rival.pick_def(car_def, track_i + (1 if reverse else 0))
+	var paint := -1
+	if net != null:                    # the other player's own car and colour
+		rival_def = CarCatalog.get_def(String(net.room.peer.get("car", "gt")))
+		paint = int(net.room.peer.get("paint", 0))
 	rival = ArcadeCar.new()
 	rival.name = "Rival"
 	rival.spec = CarCatalog.make_spec(rival_def, float(theme["grip"]))
-	rival.look = CarCatalog.look(rival_def)
+	rival.look = CarCatalog.look(rival_def, paint)
 	rival.assist_path = track_path
-	rival.transform = track_path.transform_at(22.0, Rival.GRID_LATERAL, 0.05)
+	rival.transform = track_path.transform_at(22.0, Rival.GRID_LATERAL * (-1.0 if net != null and net.room.seat == NetRoom.Seat.TWO else 1.0), 0.05)
 	if chase != null:
 		rival.transform = track_path.transform_at(track_path.distance_at(track_path.nearest_index(car.global_position)) + (-Chase.LEAD_HEAD_M if chase.lead else Chase.HEAD_M), 0.0, 0.05)
 	rival.collision_layer = 2
@@ -530,6 +551,10 @@ func _add_rival() -> void:
 	car.collision_layer = 4           # ...and the player leaves layer 1, or the rival would hit it like a wall
 	rival.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(rival)
+	if net != null:
+		rival.set_physics_process(false)     # placed from the other player's reports, not simulated here
+		_net_pos = rival.global_position
+		_net_basis = rival.global_basis
 	_rival_spawn = rival.global_transform
 	rival_driver = PathDriver.new(track_path)
 	rival_driver.index = track_path.nearest_index(rival.global_position)
@@ -550,6 +575,9 @@ func _physics_process(dt: float) -> void:
 	if traffic != null:
 		traffic.step(dt, car, track_path.distance_at(_progress_index), director.phase != RaceDirector.Phase.COUNTDOWN)
 	if rival == null:
+		return
+	if net != null:
+		_net_step(dt)
 		return
 	if rival_finish_s >= 0.0:
 		_slow_after_flag(rival, dt)
@@ -583,7 +611,8 @@ func _physics_process(dt: float) -> void:
 		frame.throttle = 0.0
 		frame.brake = 1.0 if rival.state.v_fwd > 0.6 else 0.0
 	rival.set_input(frame)
-	_car_contact(dt)
+	if net == null:
+		_car_contact(dt)
 
 
 ## Endless rally: the director keeps the clock and the countdown, but there is no finish line and no
@@ -914,6 +943,10 @@ func recover_car() -> void:
 
 
 func restart_run() -> void:
+	if net != null:                       # online: RETRY goes back to the room, where PLAYER 1 starts again
+		GameConfig.menu_page = 7
+		go_to_menu()
+		return
 	set_paused(false)
 	if director == null:
 		car.reset_to_spawn()
@@ -977,6 +1010,10 @@ func _pace_ms() -> int:
 
 
 func _on_finished(final_ms: int) -> void:
+	if net != null and not _net_finish_sent:
+		_net_finish_sent = true
+		for k in 3:
+			net.room.send({"t": "fin", "n": GameConfig.online_nonce, "ms": final_ms})
 	if hud.show_help:
 		hud.show_help = false                 # finished once: the player knows the controls
 		SaveService.set_option("help_done", true)
@@ -1292,6 +1329,100 @@ func _on_layout_changed() -> void:
 
 
 var _t_ready: int = 0
+
+# ---------- online race (two players, NetLink) ----------
+var net: NetLink                       ## set when racing the other player of an online room
+var _net_pos: Vector3
+var _net_basis: Basis
+var _net_vel: Vector3 = Vector3.ZERO
+var _net_age: float = 0.0              ## seconds since the last state report
+var _net_send_t: float = 0.0
+var _net_left: bool = false
+var _net_finish_sent: bool = false
+const NET_SEND_S := 0.1
+
+
+## Behind the loading card: tell the other player this course is ready; PLAYER 1 says GO once both are.
+## Gives up after NET_WAIT_S (the other player never arrived): back to the room page.
+const NET_WAIT_S := 25.0
+
+func _net_wait_for_go() -> void:
+	LoadingOverlay.open(get_tree()).set_subtitle(Loc.t("Waiting for the other player..."))
+	var n := GameConfig.online_nonce
+	var peer_loaded := false
+	var gone := false
+	var t := 0.0
+	var tick := 0.0
+	while t < NET_WAIT_S and not gone:
+		await get_tree().process_frame
+		var dt := get_process_delta_time()
+		t += dt
+		tick -= dt
+		if tick <= 0.0:
+			tick = 0.5
+			net.room.send({"t": "ld", "n": n})
+			if net.room.seat == NetRoom.Seat.ONE and not peer_loaded:
+				net.room.send({"t": "start", "track": GameConfig.track_id, "dir": "rev" if GameConfig.reverse else "", "long": GameConfig.long_course, "n": n})
+		for e: Dictionary in net.take_events():
+			if int(e.get("n", -1)) != n and e["t"] != "left":
+				continue
+			match String(e["t"]):
+				"ld":
+					peer_loaded = true
+				"go":
+					if net.room.seat == NetRoom.Seat.TWO:
+						return
+				"left":
+					gone = true
+		if peer_loaded and net.room.seat == NetRoom.Seat.ONE:
+			for k in 3:
+				net.room.send({"t": "go", "n": n})
+			return
+	# the other player never got here, or left: back to the room page
+	GameConfig.menu_page = 7
+	go_to_menu()
+
+
+## Place the other player's car from its reports, send ours, and pick up its finish.
+func _net_step(dt: float) -> void:
+	var n := GameConfig.online_nonce
+	for e: Dictionary in net.take_events():
+		match String(e["t"]):
+			"st":
+				if int(e.get("n", -1)) != n:
+					continue
+				var p: Array = e.get("p", [0, 0, 0])
+				var q: Array = e.get("q", [0, 0, 0, 1])
+				var v: Array = e.get("v", [0, 0, 0])
+				_net_pos = Vector3(p[0], p[1], p[2])
+				_net_basis = Basis(Quaternion(q[0], q[1], q[2], q[3]).normalized())
+				_net_vel = Vector3(v[0], v[1], v[2])
+				_net_age = 0.0
+			"fin":
+				if int(e.get("n", -1)) == n and rival_finish_s < 0.0:
+					rival_finish_s = float(e.get("ms", 0)) / 1000.0
+			"left":
+				_net_left = true
+				_split_text = Loc.t("The other player has left")
+				_split_timer = 3.0
+	_net_age += dt
+	var target := _net_pos + _net_vel * minf(_net_age, 0.35)        # predict a little past the last report
+	var k := 1.0 - exp(-14.0 * dt)
+	rival.global_position = rival.global_position.lerp(target, k)
+	rival.global_basis = rival.global_basis.slerp(_net_basis, k).orthonormalized()
+	rival.visual_root.global_basis = rival.global_basis
+	rival.velocity = _net_vel
+	rival.state.v_fwd = _net_vel.length()
+	rival_driver.index = track_path.nearest_index(rival.global_position, rival_driver.index)
+	_net_send_t -= dt
+	if _net_send_t <= 0.0 and director.phase != RaceDirector.Phase.COUNTDOWN:
+		_net_send_t = NET_SEND_S
+		var cp := car.global_position
+		var cq := car.visual_root.global_basis.get_rotation_quaternion()
+		var cv := car.velocity
+		net.room.send({"t": "st", "n": n, "p": [snappedf(cp.x, 0.01), snappedf(cp.y, 0.01), snappedf(cp.z, 0.01)],
+			"q": [snappedf(cq.x, 0.001), snappedf(cq.y, 0.001), snappedf(cq.z, 0.001), snappedf(cq.w, 0.001)],
+			"v": [snappedf(cv.x, 0.01), snappedf(cv.y, 0.01), snappedf(cv.z, 0.01)]})
 var _frames_seen: int = 0
 
 ## Console timing log: scene load (START -> first frames) and any frame that stalls (> 150 ms) during

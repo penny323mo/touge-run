@@ -1,0 +1,24 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/ui/loading_overlay.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tools/test.sh
+ M web/touge_shell.js
+?? evidence/tests/B121-20261117T134659Z/
+?? evidence/web/LOCAL121-lobby0.png
+?? evidence/web/LOCAL121-lobby1.png
+?? evidence/web/LOCAL121-mode.png
+?? evidence/web/LOCAL121-p1-race.png
+?? evidence/web/LOCAL121-p1-race2.png
+?? evidence/web/LOCAL121-p1-room.png
+?? evidence/web/LOCAL121-p2-keypad.png
+?? evidence/web/LOCAL121-p2-race.png
+?? evidence/web/LOCAL121-p2-race2.png
+?? evidence/web/LOCAL121-p2-room.png
+?? game/scripts/net/
+?? tests/integration/run_online.gd
+?? tests/integration/run_online.gd.uid
+?? tests/unit/test_net_room.gd
+?? tests/unit/test_net_room.gd.uid

@@ -73,4 +73,63 @@
       return tilt.state + ',' + tilt.ax + ',' + tilt.ay + ',' + (window.innerWidth >= window.innerHeight ? 1 : 0);
     }
   };
+
+  // Online rooms (two players): a dumb message pipe; the room rules live in the game (NetRoom).
+  // Transport: Supabase Realtime broadcast when TOUGE_NET is configured (cross-device), otherwise a
+  // BroadcastChannel (tabs of the same browser: local testing). Messages are short JSON strings.
+  var TOUGE_NET = { url: '', key: '' };      // filled in when the Supabase project exists
+  var SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  var net = { inbox: [], bye: '', state: 'closed', bc: null, ch: null, client: null, room: '' };
+  function netPush(m) { if (typeof m === 'string' && m.length < 2000 && net.inbox.length < 500) { net.inbox.push(m); } }
+  function loadSupabase(done) {
+    if (window.supabase && window.supabase.createClient) { done(); return; }
+    var sc = document.createElement('script');
+    sc.src = SUPABASE_JS; sc.async = true;
+    sc.onload = done;
+    sc.onerror = function () { net.state = 'error'; };
+    document.head.appendChild(sc);
+  }
+  window.__tougeNet = {
+    open: function (room) {
+      this.close();
+      net.room = String(room).replace(/[^0-9A-Za-z]/g, '').slice(0, 12);
+      net.inbox = [];
+      if (TOUGE_NET.url && TOUGE_NET.key) {
+        net.state = 'connecting';
+        loadSupabase(function () {
+          if (!window.supabase) { net.state = 'error'; return; }
+          if (!net.client) { net.client = window.supabase.createClient(TOUGE_NET.url, TOUGE_NET.key, { auth: { persistSession: false } }); }
+          net.ch = net.client.channel('touge-room-' + net.room, { config: { broadcast: { self: false, ack: false } } });
+          net.ch.on('broadcast', { event: 'm' }, function (e) { if (e && e.payload) { netPush(e.payload.d); } });
+          net.ch.subscribe(function (st) {
+            if (st === 'SUBSCRIBED') { net.state = 'open'; }
+            else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { net.state = 'error'; }
+            else if (st === 'CLOSED') { net.state = 'closed'; }
+          });
+        });
+      } else if (typeof BroadcastChannel !== 'undefined') {
+        net.bc = new BroadcastChannel('touge-room-' + net.room);
+        net.bc.onmessage = function (e) { netPush(e.data); };
+        net.state = 'open';
+      } else {
+        net.state = 'error';
+      }
+    },
+    send: function (msg) {
+      if (net.state !== 'open') { return; }
+      if (net.bc) { net.bc.postMessage(msg); }
+      else if (net.ch) { net.ch.send({ type: 'broadcast', event: 'm', payload: { d: msg } }); }
+    },
+    setBye: function (msg) { net.bye = msg; },
+    drain: function () { var a = net.inbox; net.inbox = []; return JSON.stringify(a); },
+    status: function () { return net.state + (TOUGE_NET.url ? '' : ':local'); },
+    close: function () {
+      if (net.bc) { net.bc.close(); net.bc = null; }
+      if (net.ch && net.client) { net.client.removeChannel(net.ch); net.ch = null; }
+      net.state = 'closed';
+    }
+  };
+  window.addEventListener('pagehide', function () {
+    if (net.state === 'open' && net.bye) { window.__tougeNet.send(net.bye); }
+  });
 })();

@@ -21,6 +21,8 @@ static var chase: bool = false       ## chase battle: the rival (CHASE_LEVEL) st
 const LEAD_LEVEL := 2       ## NORMAL pace when it is the rival doing the hunting
 const CHASE_LEVEL := 1      ## EASY pace: with a 50 m head start, NORMAL beat even a gold-medal lap
 static var query_applied: bool = false
+static var online: bool = false        ## two players in an online room (NetLink); the other car is the other player
+static var online_nonce: int = 0       ## the race PLAYER 1 started (ignores stale messages from an earlier race)
 static var menu_page: int = 0          ## front-end page to show when the menu scene loads (0 = title, shown once per page load)
 static var versus_restored: bool = false   ## the saved versus level is read once per page load (menu)
 
