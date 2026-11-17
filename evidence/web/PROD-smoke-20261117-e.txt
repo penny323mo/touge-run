@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+81ef52a8  files 12  failures 0  index cache-control: no-cache
+playwright prod check 81ef52a8: TRK-11 kerbs (PROD86-TRK-11.png); fps / console as returned by the check
