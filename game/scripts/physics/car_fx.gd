@@ -164,7 +164,21 @@ func _smoke_material() -> ShaderMaterial:
 	_smoke_mat = ShaderMaterial.new()
 	_smoke_mat.shader = load("res://game/assets/shaders/smoke.gdshader")
 	_smoke_mat.set_shader_parameter("tex", tex)
-	_smoke_mat.set_shader_parameter("max_alpha", 0.7 if not loose_surface else 0.38)    # powder: thinner, or a slide is a whiteout
+	var nz := FastNoiseLite.new()
+	nz.noise_type = FastNoiseLite.TYPE_CELLULAR       # round cells: billows, not streaks
+	nz.cellular_return_type = FastNoiseLite.RETURN_DISTANCE2_SUB
+	nz.frequency = 0.045
+	nz.fractal_type = FastNoiseLite.FRACTAL_FBM
+	nz.fractal_octaves = 3
+	var nt := NoiseTexture2D.new()
+	nt.noise = nz
+	nt.width = 128
+	nt.height = 128
+	nt.seamless = true
+	nt.normalize = true
+	_smoke_mat.set_shader_parameter("billow", nt)
+	_smoke_mat.set_shader_parameter("shade", 0.18 if loose_surface else 0.38)
+	_smoke_mat.set_shader_parameter("max_alpha", 0.85 if not loose_surface else 0.45)    # powder: thinner, or a slide is a whiteout
 	# rubber smoke is a slightly warm grey-white, not pure white; powder snow is blue-white
 	_smoke_mat.set_shader_parameter("tint", Color(0.97, 0.98, 1.0) if loose_surface else Color(0.88, 0.88, 0.87))
 	return _smoke_mat
