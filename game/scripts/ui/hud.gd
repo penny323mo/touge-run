@@ -5,7 +5,7 @@ extends Control
 ## the top so they never sit under the thumbs — Master Plan §10.3).
 ## ASCII-only text for now: no CJK font is bundled yet (R-011, M3).
 
-const CREDITS := "Cars: \"Car Concept\" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0; \"Toyota AE86\" by IvOfficial, CC BY 3.0 (both modified); Unity Fan, Quaternius (CC0).\nTextures, sky, trees: Poly Haven, ambientCG (CC0).  Engine: Godot (MIT).  Font: Noto Sans TC (OFL)."
+const CREDITS := "Cars: \"Car Concept\" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0; \"Toyota AE86\" by IvOfficial, CC BY 3.0 (both modified); Unity Fan, Quaternius (CC0).\nSounds: engine loop by qubodup, tyre squeal by audible-edge (both CC BY 3.0, edited); engine loop by domasx2 (CC0).  Textures, sky, trees: Poly Haven, ambientCG (CC0).  Engine: Godot (MIT).  Font: Noto Sans TC (OFL)."
 
 var touch_layout: bool = false: set = _set_touch_layout
 var pause_panel: ColorRect

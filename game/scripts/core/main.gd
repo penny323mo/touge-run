@@ -1165,6 +1165,7 @@ func _process(delta: float) -> void:
 			"touch": {"fingers": input_adapter.touch.finger_count(), "desc": input_adapter.touch.debug_string()},
 			"paused": get_tree().paused,
 			"track": track_def.get("id", ""), "reverse": reverse, "car": car_def.get("id", ""), "best_ms": best_ms,
+			"tyre_fx": car_fx.debug_state() if car_fx != null else {},
 			"quality": {"shadows": shadows_on, "fx": fx_on, "render_scale": get_viewport().scaling_3d_scale, "msaa": get_viewport().msaa_3d, "glow": world_env.glow_enabled},
 			"run": {"time_s": snappedf((director.final_ms() / 1000.0) if director != null else 0.0, 0.001), "finished": finished, "progress": snappedf(_progress, 0.0001)},
 			"race": race,

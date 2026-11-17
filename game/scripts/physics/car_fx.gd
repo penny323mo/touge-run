@@ -1,16 +1,30 @@
 class_name CarFx
 extends Node3D
-## Feel layer for the car: synthesized engine / tyre / wind / impact audio and rear-tyre smoke.
+## Feel layer for the car: engine / tyre / wind / impact audio, tyre smoke and snow spray.
+## Engine: two recorded loops crossfaded by revs (idle-ish and mid-range, pitched from their measured
+## firing frequency) plus the synthesized note for the top end; overrun pops when the throttle is
+## snapped shut at high revs. Tyres: a recorded squeal on tarmac, the synthesized scrub on snow.
 ## Reads the car's state only; never affects handling. Add as a child of the ArcadeCar.
 
 const AUDIO := "res://game/assets/audio/"
 
 var car: ArcadeCar
-var _engine: AudioStreamPlayer
+var _engine: AudioStreamPlayer          ## synthesized note: the top end
+var _eng_low: AudioStreamPlayer         ## recorded loop around ENG_LOW_RPM
+var _eng_mid: AudioStreamPlayer         ## recorded loop around ENG_MID_RPM
+var _pop: AudioStreamPlayer
 var _skid: AudioStreamPlayer
 var _wind: AudioStreamPlayer
 var _impact: AudioStreamPlayer
-var _smoke: Array[CPUParticles3D] = []
+var _smoke: Array[CPUParticles3D] = []    ## rear left, rear right, front left, front right
+var _snow: Array[CPUParticles3D] = []     ## snow lumps thrown by each wheel (snow courses)
+var _throttle_was: float = 0.0
+var _pops_left: int = 0
+var _pop_t: float = 0.0
+## Engine speed each recording was made at (firing frequency x 30 for a four-cylinder; measured by
+## tools/audio/prep_recordings.py: 43.4 Hz and 87.2 Hz).
+const ENG_LOW_RPM := 1302.0
+const ENG_MID_RPM := 2616.0
 var _sparks: CPUParticles3D
 var _rpm: float = 900.0
 var _skid_level: float = 0.0
@@ -33,18 +47,32 @@ const MARK_TINT_LOOSE := Color(0.32, 0.36, 0.42, 0.5)      ## on snow: packed, g
 func _ready() -> void:
 	car = get_parent() as ArcadeCar
 	_engine = _player("engine", true)
-	_skid = _player("skid", true)
+	_eng_low = _player("engine_low", true)
+	_eng_mid = _player("engine_mid", true)
+	_pop = _player("pop", false)
+	# tarmac: the recorded squeal; snow: the synthesized scrub (a squeal on snow sounds wrong)
+	_skid = _player("skid" if loose_surface else "skid_rec", true)
 	_wind = _player("wind", true)
 	_impact = _player("impact", false)
 	car.wall_hit.connect(_on_wall_hit)
 	_sparks = _make_sparks()
 	add_child(_sparks)
 	var hx := car.spec.width * 0.5 - 0.15
-	for sx: float in [-1.0, 1.0]:
-		var p := _make_smoke()
-		p.position = Vector3(sx * hx, 0.15, car.spec.wheelbase * 0.5)
-		add_child(p)
-		_smoke.append(p)
+	for front: bool in [false, true]:
+		for sx: float in [-1.0, 1.0]:
+			var pos := Vector3(sx * hx, 0.15, car.spec.wheelbase * 0.5 * (-1.0 if front else 1.0))
+			var p := _make_smoke()
+			if front:
+				p.amount = 30                  # the fronts scrub less than the driven rears
+				p.scale_amount_max = 1.1
+			p.position = pos
+			add_child(p)
+			_smoke.append(p)
+			if loose_surface:
+				var s := _make_snow_lumps()
+				s.position = pos + Vector3(0, -0.05, 0)
+				add_child(s)
+				_snow.append(s)
 	_marks_mesh = ImmediateMesh.new()
 	_marks = MeshInstance3D.new()
 	_marks.name = "SkidMarks"
@@ -77,28 +105,32 @@ func _player(name: String, autoplay: bool) -> AudioStreamPlayer:
 func _make_smoke() -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	p.emitting = false
-	p.amount = 26
-	p.lifetime = 0.75
+	# Drift smoke hangs in the air where the tyre made it and billows out, so it is left behind as a
+	# cloud the car drives out of (it used to be a faint puff at the wheel nobody noticed).
+	p.amount = 64
+	p.lifetime = 1.9
 	p.local_coords = false
-	p.direction = Vector3(0, 0.35, 1.0)
-	p.spread = 28.0
-	p.initial_velocity_min = 1.2
-	p.initial_velocity_max = 3.2
-	p.gravity = Vector3(0, 0.9, 0)
-	p.damping_min = 1.0
-	p.damping_max = 2.0
-	p.scale_amount_min = 0.7
-	p.scale_amount_max = 1.3
+	p.direction = Vector3(0, 0.45, 1.0)
+	p.spread = 40.0
+	p.initial_velocity_min = 0.8
+	p.initial_velocity_max = 2.6
+	p.gravity = Vector3(0, 0.55, 0)
+	p.damping_min = 1.2
+	p.damping_max = 2.4
+	p.scale_amount_min = 0.8
+	p.scale_amount_max = 1.5
 	var grow := Curve.new()
-	grow.add_point(Vector2(0, 0.35))
-	grow.add_point(Vector2(1, 1.6))
+	grow.add_point(Vector2(0, 0.45))
+	grow.add_point(Vector2(0.35, 1.6))
+	grow.add_point(Vector2(1, 3.2))
 	p.scale_amount_curve = grow
 	var fade := Gradient.new()
-	fade.set_color(0, Color(1, 1, 1, 0.34))
-	fade.set_color(1, Color(1, 1, 1, 0.0))
+	fade.set_color(0, Color(1, 1, 1, 0.75))
+	fade.add_point(0.4, Color(1, 1, 1, 0.5))
+	fade.set_color(fade.get_point_count() - 1, Color(1, 1, 1, 0.0))
 	p.color_ramp = fade
 	var quad := QuadMesh.new()
-	quad.size = Vector2(1.5, 1.5)
+	quad.size = Vector2(1.9, 1.9)
 	p.mesh = quad
 	var g := Gradient.new()
 	g.set_color(0, Color(1, 1, 1, 1))
@@ -113,6 +145,9 @@ func _make_smoke() -> CPUParticles3D:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://game/assets/shaders/smoke.gdshader")
 	m.set_shader_parameter("tex", tex)
+	m.set_shader_parameter("max_alpha", 0.62 if not loose_surface else 0.38)    # powder: thinner, or a slide is a whiteout
+	if loose_surface:
+		m.set_shader_parameter("tint", Color(0.97, 0.98, 1.0))     # powder snow, not rubber smoke
 	p.material_override = m
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return p
@@ -127,8 +162,16 @@ func _process(delta: float) -> void:
 	var reverse := t.forward_speed_mps < -0.5
 	# Engine: pitch follows the displayed revs (so gear changes are audible), louder on throttle.
 	_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(kmh, reverse) + inp.throttle * 350.0, free_rev_rpm(rev_throttle)), 1.0 - exp(-10.0 * delta))
+	var load := maxf(inp.throttle, rev_throttle)
+	var mix := engine_mix(_rpm, load)
+	var k := 1.0 - exp(-8.0 * delta)
+	_eng_low.pitch_scale = clampf(_rpm / ENG_LOW_RPM, 0.5, 2.4)
+	_eng_mid.pitch_scale = clampf(_rpm / ENG_MID_RPM, 0.45, 3.2)
 	_engine.pitch_scale = clampf(_rpm / 2400.0, 0.4, 3.6)
-	_engine.volume_db = lerpf(_engine.volume_db, lerpf(-15.0, -6.0, maxf(inp.throttle, rev_throttle)), 1.0 - exp(-8.0 * delta))
+	_eng_low.volume_db = lerpf(_eng_low.volume_db, linear_to_db(maxf(mix.x, 0.0001)), k)
+	_eng_mid.volume_db = lerpf(_eng_mid.volume_db, linear_to_db(maxf(mix.y, 0.0001)), k)
+	_engine.volume_db = lerpf(_engine.volume_db, linear_to_db(maxf(mix.z, 0.0001)), k)
+	_overrun_pops(inp.throttle, delta)
 	# Tyres: squeal with slip angle, harder with speed; also under heavy braking.
 	var sliding := t.drift_state == "DRIFTING" or t.drift_state == "INITIATING"
 	var slip := clampf((absf(t.slip_angle_deg) - 5.0) / 22.0, 0.0, 1.0)
@@ -141,9 +184,26 @@ func _process(delta: float) -> void:
 	_wind.volume_db = linear_to_db(maxf(pow(clampf(kmh / 190.0, 0.0, 1.0), 1.6) * 0.5, 0.0001))
 	_wind.pitch_scale = 0.8 + 0.5 * clampf(kmh / 190.0, 0.0, 1.0)
 	_launch_t = maxf(0.0, _launch_t - delta)
-	var smoking := t.on_ground and ((sliding and kmh > 35.0) or (loose_surface and kmh > 25.0) or (wet_surface and kmh > spray_from_kmh()) or _launch_t > 0.0)
-	for p in _smoke:
-		p.emitting = smoking
+	var rear := t.on_ground and ((sliding and kmh > 35.0) or (loose_surface and kmh > 25.0) or (wet_surface and kmh > spray_from_kmh()) or _launch_t > 0.0)
+	# the fronts only in a real slide (all four tyres sideways), or kicking up snow
+	var front := t.on_ground and sliding and kmh > 35.0 and absf(t.slip_angle_deg) > 12.0
+	# Smoke leaves the tyre with most of the car's speed and is slowed by the air: the cloud trails the
+	# car through the corner and stays in view instead of being dropped behind the camera at once.
+	var v_local := car.global_transform.basis.inverse() * car.velocity
+	var spd := v_local.length()
+	var carry := v_local / maxf(spd, 0.1) if spd > 1.0 else Vector3(0, 0, 1)
+	for i in _smoke.size():
+		var p := _smoke[i]
+		p.emitting = rear if i < 2 else front
+		if p.emitting:
+			p.direction = (carry * 0.85 + Vector3(0, 0.22, 0.0)).normalized()
+			p.initial_velocity_min = spd * 0.55
+			p.initial_velocity_max = spd * 0.8 + 1.5
+			p.damping_min = spd * 0.45 + 1.0
+			p.damping_max = spd * 0.6 + 2.0
+	for i in _snow.size():
+		var hard := sliding or inp.brake > 0.5
+		_snow[i].emitting = t.on_ground and kmh > 20.0 and (i < 2 or hard)
 	_lay_marks(mark_strength(_skid_level, kmh, t.on_ground, sliding))
 
 
@@ -190,6 +250,80 @@ func clear_marks() -> void:
 		tr.clear()
 	if _marks_mesh != null:
 		_marks_mesh.clear_surfaces()
+
+
+## For browser checks (window.__tougeRun.tyre_fx): what the tyre effects are doing.
+func debug_state() -> Dictionary:
+	var sm: Array = []
+	for p in _smoke:
+		sm.append([p.emitting, snappedf(p.initial_velocity_max, 0.1)])
+	return {"smoke": sm, "skid": snappedf(_skid_level, 0.01), "snow": _snow.size()}
+
+
+## Linear gains (low recording, mid recording, synthesized top) for engine speed and load 0..1.
+## Low below ~1500 rpm, mid through the range, the synth added from 4500 rpm for the hard top end;
+## off the throttle the whole note drops (engine braking is quieter than pulling).
+static func engine_mix(rpm_v: float, load: float) -> Vector3:
+	var to_mid := smoothstep(1500.0, 2400.0, rpm_v)
+	var top := smoothstep(4500.0, 7500.0, rpm_v)
+	var level := lerpf(0.32, 0.62, clampf(load, 0.0, 1.0))
+	return Vector3((1.0 - to_mid) * level, to_mid * level * (1.0 - 0.35 * top), top * level * 0.55)
+
+
+## Throttle snapped shut at high revs: a short run of exhaust pops (the touge crackle on lift-off).
+func _overrun_pops(throttle: float, delta: float) -> void:
+	if _throttle_was > 0.7 and throttle < 0.15 and _rpm > 4200.0 and _pop.stream != null:
+		_pops_left = randi_range(2, 4)
+		_pop_t = randf_range(0.03, 0.09)
+	_throttle_was = throttle
+	if _pops_left <= 0:
+		return
+	_pop_t -= delta
+	if _pop_t <= 0.0:
+		_pops_left -= 1
+		_pop_t = randf_range(0.06, 0.16)
+		if DisplayServer.get_name() != "headless":
+			_pop.pitch_scale = randf_range(0.8, 1.25)
+			_pop.volume_db = linear_to_db(randf_range(0.25, 0.45))
+			_pop.play()
+
+
+## Snow lumps thrown up and back by a wheel: small white chunks that fall back under gravity.
+func _make_snow_lumps() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.name = "SnowLumps"
+	p.emitting = false
+	p.amount = 90
+	p.lifetime = 0.7
+	p.local_coords = false
+	p.direction = Vector3(0, 0.75, 1.0)
+	p.spread = 32.0
+	p.initial_velocity_min = 1.8
+	p.initial_velocity_max = 4.2
+	p.gravity = Vector3(0, -9.0, 0)
+	p.angular_velocity_min = -360.0
+	p.angular_velocity_max = 360.0
+	p.scale_amount_min = 0.4
+	p.scale_amount_max = 1.3
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 1))
+	fade.add_point(0.7, Color(1, 1, 1, 1))
+	fade.set_color(fade.get_point_count() - 1, Color(1, 1, 1, 0))
+	p.color_ramp = fade
+	var ball := SphereMesh.new()                # small round clods, not cubes
+	ball.radius = 0.045
+	ball.height = 0.075
+	ball.radial_segments = 6
+	ball.rings = 3
+	p.mesh = ball
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.9, 0.93, 0.98)
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED   # snow white in any light (lit, they caught the low sun as orange flecks)
+	m.vertex_color_use_as_albedo = true      # the colour ramp fades the lumps out at the end
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	p.material_override = m
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return p
 
 
 ## Tyre noise level (linear) for a slide intensity 0..1: stays under the engine (0.5 on throttle).

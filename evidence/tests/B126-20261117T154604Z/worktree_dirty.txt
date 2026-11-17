@@ -1,0 +1,65 @@
+ M game/scripts/ai/rival_sound.gd
+ M game/scripts/core/main.gd
+ M game/scripts/physics/car_fx.gd
+ M game/scripts/ui/hud.gd
+ M licenses/LICENSE_LEDGER.md
+ M tests/unit/test_skid_trail.gd
+ M tools/bake_audio.gd
+ M web/CREDITS.txt
+?? evidence/tests/B126-20261117T153117Z/
+?? evidence/tests/B126-20261117T154107Z/
+?? evidence/tests/B126-20261117T154604Z/
+?? evidence/web/LOCAL126-chase-0.png
+?? evidence/web/LOCAL126-chase-1.png
+?? evidence/web/LOCAL126-chase-2.png
+?? evidence/web/LOCAL126-chase-3.png
+?? evidence/web/LOCAL126-drift-0.png
+?? evidence/web/LOCAL126-drift-1.png
+?? evidence/web/LOCAL126-drift-2.png
+?? evidence/web/LOCAL126-drift-3.png
+?? evidence/web/LOCAL126-drift-4.png
+?? evidence/web/LOCAL126-drift-5.png
+?? evidence/web/LOCAL126-pause-1280.png
+?? evidence/web/LOCAL126-pause-668.png
+?? evidence/web/LOCAL126-pause-844.png
+?? evidence/web/LOCAL126-snow-0.png
+?? evidence/web/LOCAL126-snow-1.png
+?? evidence/web/LOCAL126b-snow-0.png
+?? evidence/web/LOCAL126b-snow-1.png
+?? evidence/web/LOCAL126b-snow-2.png
+?? evidence/web/LOCAL126b-snow-3.png
+?? evidence/web/LOCAL126b-tarmac-0.png
+?? evidence/web/LOCAL126b-tarmac-1.png
+?? evidence/web/LOCAL126b-tarmac-2.png
+?? evidence/web/LOCAL126b-tarmac-3.png
+?? evidence/web/LOCAL126c-tarmac-0.png
+?? evidence/web/LOCAL126c-tarmac-1.png
+?? evidence/web/LOCAL126c-tarmac-2.png
+?? evidence/web/LOCAL126c-tarmac-3.png
+?? evidence/web/LOCAL126d-snow-0.png
+?? evidence/web/LOCAL126d-snow-1.png
+?? evidence/web/LOCAL126d-snow-2.png
+?? evidence/web/LOCAL126d-snow-3.png
+?? evidence/web/LOCAL126d-tarmac-0.png
+?? evidence/web/LOCAL126d-tarmac-1.png
+?? evidence/web/LOCAL126d-tarmac-2.png
+?? evidence/web/LOCAL126d-tarmac-3.png
+?? evidence/web/LOCAL126e-snow-0.png
+?? evidence/web/LOCAL126e-snow-1.png
+?? evidence/web/LOCAL126e-snow-2.png
+?? evidence/web/LOCAL126e-snow-3.png
+?? evidence/web/LOCAL126e-snow-straight.png
+?? evidence/web/LOCAL126f-snow-0.png
+?? evidence/web/LOCAL126f-snow-1.png
+?? evidence/web/LOCAL126f-snow-2.png
+?? evidence/web/LOCAL126f-snow-3.png
+?? evidence/web/PROD125-snow-0.png
+?? evidence/web/PROD125-snow-1.png
+?? evidence/web/PROD125-snow-2.png
+?? game/assets/audio/engine_low.res
+?? game/assets/audio/engine_mid.res
+?? game/assets/audio/pop.res
+?? game/assets/audio/skid_rec.res
+?? tools/audio/
+?? tools/import_recordings.gd
+?? tools/import_recordings.gd.uid

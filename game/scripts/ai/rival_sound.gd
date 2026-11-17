@@ -4,7 +4,7 @@ extends Node
 ## shifted a little by closing speed. One looping player with hand-rolled distance falloff (cheaper
 ## and more predictable on phones than a 3D audio voice).
 
-const AUDIO := "res://game/assets/audio/engine.res"
+const AUDIO := "res://game/assets/audio/engine_mid.res"   ## recorded loop (CarFx.ENG_MID_RPM)
 const FULL_M := 4.0       ## at / inside this distance the note is at full level
 const SILENT_M := 70.0    ## beyond this the rival cannot be heard
 const PEAK_DB := -10.0    ## full level, on throttle: under the player's own engine (-6 dB)
@@ -55,7 +55,7 @@ static func volume_db_for(distance_m: float, throttle: float) -> float:
 ## Playback pitch from the rival's revs, raised while closing and lowered while pulling apart.
 static func pitch_for(rpm: float, closing_mps: float) -> float:
 	var doppler := clampf(1.0 + closing_mps / 340.0, 0.9, 1.1)
-	return clampf(rpm / 2400.0 * TONE * doppler, 0.4, 3.8)
+	return clampf(rpm / CarFx.ENG_MID_RPM * TONE * doppler, 0.4, 3.8)
 
 
 func _exit_tree() -> void:

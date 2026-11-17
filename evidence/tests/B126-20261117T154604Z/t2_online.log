@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+69d09452.dirty","built_utc":"2026-11-17T15:45:22Z","commit":"69d09452e00f6a534507c67ff90009b0a5fa89d2","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 83 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 86 ms after _ready start, - ms after START, this frame 16 ms
+PASS  online_battle
+      · rival 0.00 m from its report; 21 own reports in 2 s; fwd check 1.00
+
+T2-ONLINE SUMMARY: 1 PASS / 1 RUN / 0 FAIL

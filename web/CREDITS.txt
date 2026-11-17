@@ -20,3 +20,8 @@ Sound effects and music: synthesized for this game (no recordings or samples).
 "Toyota AE86" by IvOfficial - https://poly.pizza/m/ZEFWmOPSgh - CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 Modified: reoriented and rescaled, maker lettering removed, body repainted, door lettering added.
 Concept cars 011 / 025 / 033 / 038 / 039 / 040 by Unity Fan (public domain, CC0). Facade textures: ambientCG (CC0).
+
+Sounds (OpenGameArt; edited: mono, 22.05 kHz, crossfaded into seamless loops by tools/audio/prep_recordings.py):
+"Car Engine Loop 96kHz, 4s" by qubodup - https://opengameart.org/content/car-engine-loop-96khz-4s - CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+"Car tire squeal skid loop" by audible-edge (Tom Haigh), submitted by qubodup - https://opengameart.org/content/car-tire-squeal-skid-loop - CC BY 3.0.
+"racing car engine sound loops" by domasx2 - https://opengameart.org/content/racing-car-engine-sound-loops - CC0.

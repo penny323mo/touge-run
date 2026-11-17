@@ -19,7 +19,23 @@ func _initialize() -> void:
 	_save("music", _music(), true)
 	rng.seed = 4711
 	_save("skid", _skid(3.0), true)
+	rng.seed = 5150
+	_save("pop", _pop(0.14), false)
 	quit()
+
+
+## Exhaust pop on overrun: a sharp crack of noise over a short low thump, both dying away fast.
+func _pop(secs: float) -> PackedFloat32Array:
+	var n := int(secs * RATE)
+	var noise := _bandpass(_noise(n), 1400.0, 0.8)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for i in n:
+		var t := float(i) / RATE
+		var crack := noise[i] * 3.0 * exp(-t * 55.0)
+		var thump := sin(TAU * 70.0 * t) * exp(-t * 30.0)
+		out[i] = tanh((crack + thump) * 1.4)
+	return out
 
 
 func _save(name: String, samples: PackedFloat32Array, loop: bool) -> void:
