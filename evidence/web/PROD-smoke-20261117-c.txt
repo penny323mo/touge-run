@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+dd6c6b27  files 12  failures 0  index cache-control: no-cache
+playwright prod check dd6c6b27: TRK-01L tunnel and TRK-05L extension (PROD85-*.png); fps / console as returned by the check
