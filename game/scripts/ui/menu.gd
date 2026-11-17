@@ -782,6 +782,12 @@ static func mode_label(versus: int, traffic: bool = false, chase: bool = false, 
 func _on_start() -> void:
 	GameConfig.rally_seed = 0             # a fresh stage every time the rally is started from the menu
 	GameConfig.menu_page = Page.MAIN      # coming back from the race lands on the main menu
+	GameConfig.start_pressed_ms = Time.get_ticks_msec()
+	# Show the loading card first: the course build below blocks for seconds on a phone.
+	var td := TrackCatalog.get_def(GameConfig.track_id)
+	LoadingOverlay.open(get_tree(), "%s  ·  %s" % [Loc.t(String(td.get("name", ""))), String(CarCatalog.get_def(GameConfig.car_id)["name"])])
+	await get_tree().process_frame
+	await get_tree().process_frame
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 

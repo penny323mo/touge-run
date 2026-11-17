@@ -12,6 +12,14 @@ static var _tex_cache: Dictionary = {}
 
 
 ## Imported (VRAM-compressed) CC0 texture from game/assets/textures/ph/.
+static var _def: Dictionary = {}      ## course being built (tunnel spans for the roadside dressing)
+
+
+## No lamp posts or chevron boards inside a tunnel (they poked through its walls).
+static func _in_tunnel(path: TrackPath, i: int) -> bool:
+	return TrackCatalog.in_tunnel(_def, path.distance_at(i), 6.0)
+
+
 static func ph(file: String) -> Texture2D:
 	return load(TEX_DIR + "ph/" + file) as Texture2D
 
@@ -34,6 +42,7 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	var track := Node3D.new()
 	track.name = "Track"
 	root.add_child(track)
+	_def = def
 	var hw := TrackCatalog.ROAD_WIDTH * 0.5
 	_road(track, path, hw, theme)
 	_shoulders(track, path, hw, theme)
@@ -437,6 +446,9 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	var k := 0
 	var i := 10
 	while i < path.count() - 5:
+		if _in_tunnel(path, i):
+			i += int(theme["lamp_step"])
+			continue
 		var side := -1.0 if k % 2 == 0 else 1.0
 		var r := path.right(i)
 		var base := path.positions[i] + r * 5.0 * side
@@ -506,7 +518,7 @@ static func _chevrons(track: Node3D, path: TrackPath, max_radius: float = 40.0) 
 	var last := -100
 	for i in path.count():
 		var k := path.curvature[i]
-		if absf(k) < 1.0 / max_radius or i - last < 4:
+		if absf(k) < 1.0 / max_radius or i - last < 4 or _in_tunnel(path, i):
 			continue
 		last = i
 		var turn_left := k > 0.0
@@ -528,6 +540,8 @@ static func _chevrons(track: Node3D, path: TrackPath, max_radius: float = 40.0) 
 const TUNNEL_HALF_W := 5.45
 const TUNNEL_H := 5.6
 const TUNNEL_SHELL := 1.5
+const TUNNEL_COVER := 15.0      ## hill over the tunnel, metres above the road (tools/bake_tracks.gd shapes it)
+const HEADWALL_HALF_W := 13.0   ## portal face: covers the hill's cut either side of the mouth
 
 static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme: Dictionary) -> void:
 	var i0 := path.index_at(s0)
@@ -613,16 +627,23 @@ static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme:
 	wall_mat.emission = Color(0.2, 0.17, 0.12)
 	wall_mat.roughness = 0.85
 	wall_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# the tube is buried in the hill; what shows at the mouths is concrete
 	var shell_mat := StandardMaterial3D.new()
-	shell_mat.albedo_texture = ph(theme["grass_tex"])
-	var gt: Color = theme["green_tint"]
-	shell_mat.albedo_color = Color(gt.r, gt.g, gt.b) * 1.5
-	shell_mat.roughness = 1.0
+	shell_mat.albedo_texture = ph("concrete_pavement_diffuse_1k.jpg")
+	shell_mat.albedo_color = Color(0.72, 0.71, 0.68)
+	shell_mat.roughness = 0.95
 	shell_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var portal_mat := StandardMaterial3D.new()
 	portal_mat.albedo_color = Color(0.62, 0.62, 0.6)
 	portal_mat.roughness = 0.9
 	portal_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var head_mat := StandardMaterial3D.new()
+	head_mat.albedo_texture = ph("concrete_pavement_diffuse_1k.jpg")
+	head_mat.uv1_triplanar = true
+	head_mat.uv1_scale = Vector3(0.18, 0.18, 0.18)
+	head_mat.albedo_color = Color(0.78, 0.77, 0.74)
+	head_mat.roughness = 0.92
+	head_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var lamp_mat := StandardMaterial3D.new()
 	lamp_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	lamp_mat.albedo_color = Color(1.0, 0.86, 0.6)
@@ -630,6 +651,8 @@ static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme:
 	var node := Node3D.new()
 	node.name = "Tunnel"
 	track.add_child(node)
+	for i: int in [i0, i1]:
+		node.add_child(_headwall(path, i, head_mat))
 	for def: Array in [[inner, wall_mat, true], [outer, shell_mat, true], [portal, portal_mat, true], [floor_st, portal_mat, true], [lamps, lamp_mat, false]]:
 		var st: SurfaceTool = def[0]
 		if def[2]:
@@ -649,6 +672,47 @@ static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme:
 		l.light_color = Color(1.0, 0.86, 0.62)
 		l.shadow_enabled = false
 		node.add_child(l)
+
+
+## Portal face set into the hillside at sample i: a concrete wall from the tube's outer arch out to
+## HEADWALL_HALF_W and up to the hilltop, with a coping along the top.
+static func _headwall(path: TrackPath, i: int, mat: Material) -> Node3D:
+	var ring_n := 14
+	var ow := TUNNEL_HALF_W + TUNNEL_SHELL * 1.6
+	var oh := TUNNEL_H + TUNNEL_SHELL + 0.3
+	var top := TUNNEL_COVER + 0.6
+	var poly := PackedVector2Array()
+	for k in ring_n + 1:                                    # outer arch, right foot -> left foot
+		var a := PI * float(k) / ring_n
+		poly.append(Vector2(cos(a) * ow, sin(a) * oh - 0.3))
+	for q: Vector2 in [Vector2(-ow, -1.0), Vector2(-HEADWALL_HALF_W, -1.0), Vector2(-HEADWALL_HALF_W, top),
+			Vector2(HEADWALL_HALF_W, top), Vector2(HEADWALL_HALF_W, -1.0), Vector2(ow, -1.0)]:
+		poly.append(q)
+	var idx := Geometry2D.triangulate_polygon(poly)
+	var c := path.positions[i]
+	var r := path.right(i)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in idx:
+		var q := poly[j]
+		st.add_vertex(c + r * q.x + Vector3.UP * q.y)
+	st.generate_normals()
+	var face := MeshInstance3D.new()
+	face.name = "Headwall"
+	face.mesh = st.commit()
+	face.material_override = mat
+	var holder := Node3D.new()
+	holder.add_child(face)
+	# coping: a slab along the top edge, square to the road
+	var cap := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(HEADWALL_HALF_W * 2.0 + 0.6, 0.55, 1.4)
+	cap.mesh = box
+	cap.material_override = mat
+	var f := path.forward(i)
+	cap.transform = Transform3D(Basis(r, Vector3.UP, -Vector3(f.x, 0.0, f.z).normalized()), c + Vector3.UP * (top - 0.1))
+	holder.add_child(cap)
+	return holder
 
 
 const FINISH_BEFORE_END_M := 40.0       ## RaceDirector.start puts the finish this far before the end of the road

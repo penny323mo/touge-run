@@ -18,7 +18,7 @@ static func all() -> Array:
 		{"id": "muscle", "name": "V8 MUSCLE", "tag": "Slides early, big angles", "body": "muscle", "paint": Color(0.9, 0.62, 0.03),
 			"spec": {"eye_height": 1.28, "eye_back": 1.1, "length": 4.5, "width": 1.94, "wheelbase": 2.43, "wheel_radius": 0.42,
 				"drift_grip": 1.9, "drift_steer_gain": 1.8, "handbrake_effect": 1.8, "max_lateral_accel": 11.0,
-				"drift_max_lateral_accel": 24.0, "engine_accel": 9.4, "auto_drift_steer": 0.5, "max_slip_angle_deg": 54.0}},
+				"drift_max_lateral_accel": 24.0, "engine_accel": 9.4, "auto_drift_steer": 0.68, "max_slip_angle_deg": 54.0}},
 		{"id": "sedan", "name": "STREET SEDAN", "tag": "Light and easy", "body": "sedan", "paint": Color(0.06, 0.2, 0.62),
 			"spec": {"eye_height": 1.28, "eye_back": 1.0, "length": 4.4, "width": 1.9, "wheelbase": 2.47, "wheel_radius": 0.39, "max_speed": 46.0, "engine_accel": 8.2,
 				"steering_response": 2.6, "max_lateral_accel": 11.5, "drift_grip": 2.3}},

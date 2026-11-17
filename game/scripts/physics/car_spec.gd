@@ -57,7 +57,7 @@ extends Resource
 @export var recovery_time: float = 0.3            ## s grip blend drift -> normal
 
 @export var auto_drift: bool = true                 ## pushing the steering hard at speed slides the car (no button needed)
-@export var auto_drift_steer: float = 0.62          ## |steer| beyond which auto-drift starts
+@export var auto_drift_steer: float = 0.8           ## |steer| beyond which auto-drift starts (near full lock: a deliberate act)
 @export var brake_drift_steer: float = 0.3          ## |steer| needed for a brake-tap drift entry
 @export var release_steer: float = 0.12             ## |steer| below which a drift ends by itself
 
@@ -65,8 +65,8 @@ extends Resource
 @export var drift_boost_min_slide: float = 0.9      ## s of DRIFTING needed to earn a boost
 @export var drift_boost_max_time: float = 1.5       ## s cap on one boost
 @export_group("Assist")
-@export var drift_corner_brake: float = 14.0        ## m/s² the corner-entry assist may shed (0 = off)
-@export var assist_strength: float = 0.4            ## 0..1 share of the road's curvature the car follows by itself
+@export var drift_corner_brake: float = 5.0         ## m/s² the corner-entry assist may shed (0 = off); STEER ASSIST: STRONG raises it
+@export var assist_strength: float = 0.15           ## 0..1 share of the road's curvature the car follows by itself; STEER ASSIST: STRONG raises it
 
 @export_group("Collision")
 @export var wall_friction: float = 0.18            ## speed loss factor per (impact speed / speed)

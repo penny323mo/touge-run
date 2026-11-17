@@ -54,6 +54,8 @@ var _ghost_index: int = -1
 var ghost_is_pace: bool = false
 var _brake_plan: PathDriver                   ## speed plan behind the automatic brake (ControlPrefs.auto_brake)
 var _base_assist: float = -1.0                ## the car's own road-following share, before steering assist
+var _base_auto_drift: float = -1.0            ## the car's own auto-drift steering threshold, before steering assist
+var _base_corner_brake: float = -1.0          ## the car's own corner-entry speed shedding, before steering assist
 var _tilt_state: String = "off"               ## motion-sensor state reported by the web shell
 const TRAFFIC_PACE_FACTOR := 1.06            ## medal targets in traffic mode: the pace lap + 6 %
 var traffic: Traffic                          ## traffic mode: ordinary cars on the course
@@ -81,6 +83,7 @@ var _rival_stuck: float = 0.0
 
 
 func _ready() -> void:
+	_t_ready = Time.get_ticks_msec()
 	# Main keeps running while paused (publishes state, handles UI); gameplay nodes are PAUSABLE.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	build = BuildInfo.load_info()
@@ -141,6 +144,8 @@ func _ready() -> void:
 		spawn = TrackBuilder.spawn_transform(track_path)
 	else:
 		var lap_path := TrackCatalog.build_path(track_def, reverse)
+		if reverse:
+			track_def = TrackCatalog.reversed_def(track_def, lap_path.length)   # tunnels measured along the reversed road
 		TrackBuilder.build(self, lap_path, track_def, theme)
 		track_path = lap_path.repeated(int(track_def.get("laps", 1)))      # circuits: the same road, lap after lap
 		lap_length = lap_path.length
@@ -261,6 +266,8 @@ func _ready() -> void:
 	# Dev aid: ?quality=low applies every step of the quality ladder at once (what the slowest device ends up with).
 	if web.query_param("quality") == "low" or SaveService.option("quality_low", false):
 		set_quality_low(true)
+	elif not _quality_locked:
+		_apply_saved_quality()
 	# Dev aid: ?s=<metres> starts at that distance along the track (not a gameplay feature).
 	var s_param := web.query_param("s") if _first_query else ""   # like the other URL selections: first load only
 	if track_path != null and s_param.is_valid_float():
@@ -373,6 +380,70 @@ func _ready() -> void:
 		director.start(track_path.length, s0, _run_counts)
 		_rally_open_road()
 	_on_layout_changed()
+	_warm_up()
+
+
+## Behind the loading card, draw the whole course once and every effect the race can show (tunnel
+## lamps on the car, tyre smoke, sparks, petals...). WebGL compiles a shader the first time something
+## is drawn with it; done here instead of on the road, where it froze the picture for a second or two
+## on a phone. The race clock is held (tree paused) meanwhile.
+func _warm_up() -> void:
+	if DisplayServer.get_name() == "headless" or track_path == null:
+		LoadingOverlay.close(get_tree())
+		return
+	LoadingOverlay.open(get_tree())
+	var t0 := Time.get_ticks_msec()
+	var was_paused := get_tree().paused
+	get_tree().paused = true
+	var cam_xf := camera.global_transform
+	var cam_far := camera.far
+	var cam_fov := camera.fov
+	# whole course in view
+	var mn := Vector3(INF, INF, INF)
+	var mx := -mn
+	for i in range(0, track_path.count(), 8):
+		mn = mn.min(track_path.positions[i])
+		mx = mx.max(track_path.positions[i])
+	var mid := (mn + mx) * 0.5
+	var span := maxf(mx.x - mn.x, mx.z - mn.z) + 200.0
+	camera.far = span * 3.0
+	camera.fov = 75.0
+	camera.global_position = mid + Vector3(0.0, span * 0.8, span * 0.45)
+	camera.look_at(mid, Vector3.UP)
+	# a lamp on the car (tunnel / street lights) and every particle emitter running
+	var lamp := OmniLight3D.new()
+	lamp.omni_range = 9.0
+	lamp.light_energy = 2.0
+	car.add_child(lamp)
+	lamp.position = Vector3(0, 2.5, 0)
+	var emitters: Array[Node] = find_children("*", "CPUParticles3D", true, false)
+	var modes: Array[int] = []
+	var was_on: Array[bool] = []
+	for e: Node in emitters:
+		modes.append(e.process_mode)
+		was_on.append((e as CPUParticles3D).emitting)
+		e.process_mode = Node.PROCESS_MODE_ALWAYS
+		(e as CPUParticles3D).emitting = true
+	for k in 2:
+		await get_tree().process_frame
+	camera.global_transform = cam_xf
+	camera.far = cam_far
+	camera.fov = cam_fov
+	for k in 3:
+		await get_tree().process_frame
+	lamp.queue_free()
+	for j in emitters.size():
+		var p := emitters[j] as CPUParticles3D
+		if not is_instance_valid(p):
+			continue
+		p.process_mode = modes[j] as Node.ProcessMode
+		if not was_on[j]:
+			p.emitting = false
+			p.restart()
+			p.emitting = false
+	get_tree().paused = was_paused
+	print("[timing] warm-up %d ms" % (Time.get_ticks_msec() - t0))
+	LoadingOverlay.close(get_tree())
 
 
 func _build_environment() -> void:
@@ -623,6 +694,20 @@ func _auto_quality(stats: Dictionary) -> void:
 	var step := QualityLadder.next_step(fps, {"shadows": shadows_on,
 		"msaa_glow": get_viewport().msaa_3d != Viewport.MSAA_DISABLED or world_env.glow_enabled,
 		"fx": fx_on, "scale": get_viewport().scaling_3d_scale > 0.8})
+	if step == "":
+		_quality_locked = true
+		return
+	_drop_quality(step)
+	# Remembered (this device, every later race): each step re-compiles shaders or re-allocates
+	# buffers, a 1-2 s freeze on a phone, so it must not happen again mid-race in every run.
+	SaveService.set_number(AUTO_QUALITY_KEY, QualityLadder.STEPS.find(step) + 1)
+	perf.reset()
+	print("[TougeRun] quality: %s off (median fps %.0f)" % [step, fps])
+
+
+const AUTO_QUALITY_KEY := "auto_quality_steps"   ## how many ladder steps this device needed (saved)
+
+func _drop_quality(step: String) -> void:
 	match step:
 		"shadows":
 			set_shadows(false)
@@ -633,11 +718,15 @@ func _auto_quality(stats: Dictionary) -> void:
 			set_fx(false)
 		"scale":
 			get_viewport().scaling_3d_scale = 0.75
-		_:
-			_quality_locked = true
-			return
-	perf.reset()
-	print("[TougeRun] quality: %s off (median fps %.0f)" % [step, fps])
+
+
+## Before the first frame: the ladder steps this device needed in earlier races.
+func _apply_saved_quality() -> void:
+	var n := clampi(SaveService.number(AUTO_QUALITY_KEY, 0), 0, QualityLadder.STEPS.size())
+	for k in n:
+		_drop_quality(QualityLadder.STEPS[k])
+	if n > 0:
+		print("[TougeRun] quality: %d saved step(s) applied at load" % n)
 
 
 ## Player choice in the pause menu. Low = every step of the ladder at once, and it stays there;
@@ -658,6 +747,8 @@ func set_quality_low(low: bool) -> void:
 
 func _toggle_quality() -> void:
 	set_quality_low(not quality_low)
+	if not quality_low:
+		SaveService.set_number(AUTO_QUALITY_KEY, 0)     # AUTO again: start from full quality
 	SaveService.set_option("quality_low", quality_low)
 
 
@@ -780,6 +871,12 @@ func _apply_controls(save: bool) -> void:
 	if _base_assist < 0.0:
 		_base_assist = car.spec.assist_strength
 	car.spec.assist_strength = maxf(_base_assist, ControlPrefs.STEER_ASSIST_STRENGTH) if ControlPrefs.steer_assist else _base_assist
+	if _base_corner_brake < 0.0:
+		_base_corner_brake = car.spec.drift_corner_brake
+	car.spec.drift_corner_brake = maxf(_base_corner_brake, ControlPrefs.STEER_ASSIST_CORNER_BRAKE) if ControlPrefs.steer_assist else _base_corner_brake
+	if _base_auto_drift < 0.0:
+		_base_auto_drift = car.spec.auto_drift_steer
+	car.spec.auto_drift_steer = minf(_base_auto_drift, ControlPrefs.STEER_ASSIST_AUTO_DRIFT) if ControlPrefs.steer_assist else _base_auto_drift
 	if ControlPrefs.auto_brake and track_path != null and _brake_plan == null:
 		_brake_plan = PathDriver.new(track_path)
 		_brake_plan.lat_accel_budget = ControlPrefs.AUTO_BRAKE_BUDGET * float(theme["grip"])
@@ -938,6 +1035,7 @@ func _on_finished(final_ms: int) -> void:
 
 
 func _process(delta: float) -> void:
+	_log_timing(delta)
 	touch_controls.suppressed = get_tree().paused or hud.results_panel.visible or hud.rotate_panel.visible
 	_update_tilt(delta)
 	var stats := perf.stats()
@@ -1191,3 +1289,20 @@ func _on_layout_changed() -> void:
 		float(css.get("right", 0)) * k, float(css.get("bottom", 0)) * k)
 	hud.safe_left = float(css.get("left", 0)) * k
 	hud.safe_right = float(css.get("right", 0)) * k
+
+
+var _t_ready: int = 0
+var _frames_seen: int = 0
+
+## Console timing log: scene load (START -> first frames) and any frame that stalls (> 150 ms) during
+## play, with where on the road it happened. Read from the browser console when hunting hitches.
+func _log_timing(delta: float) -> void:
+	_frames_seen += 1
+	if _frames_seen == 1 or _frames_seen == 5:
+		var since := GameConfig.start_pressed_ms
+		print("[timing] frame %d: %d ms after _ready start, %s ms after START, this frame %d ms" % [_frames_seen,
+			Time.get_ticks_msec() - _t_ready, str(Time.get_ticks_msec() - since) if since > 0 else "-", int(delta * 1000.0)])
+	elif delta > 0.15 and car != null and track_path != null:
+		var at := track_path.distance_at(track_path.nearest_index(car.global_position))
+		print("[hitch] %d ms at s=%.0f m, %.0f km/h, drift=%s" % [int(delta * 1000.0), at, car.telemetry.speed_kmh, car.telemetry.drift_state])
+

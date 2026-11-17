@@ -1,5 +1,5 @@
 {
-  "bake_ms": 3332,
+  "bake_ms": 3747,
   "counts": {
     "bushes": 3299,
     "trees": 710,
@@ -9,6 +9,6 @@
   "grid_m": 8.0,
   "radius_m": 200.0,
   "segments_hash": "7a6509fd1fa4c9709e45071ac1429818774ef65a1f385b82694de445840c3db9",
-  "terrain_tris": 68204,
+  "terrain_tris": 70660,
   "track": "TRK-01L"
 }

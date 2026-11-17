@@ -121,9 +121,12 @@ func _track(def: Dictionary, rev: bool) -> void:
 		notes.append("wedge test: after 5 s progress %.0f m, speed %.0f km/h" % [gained, car.telemetry.speed_kmh])
 		if gained < 20.0 or car.telemetry.speed_kmh < 25.0: fails.append("stays pinned on the rail (progress %.0f m, %.0f km/h)" % [gained, car.telemetry.speed_kmh])
 
-	# Beginner run: throttle pinned, no braking, full-stick steering. The car must still get round
-	# (drifts scrub the speed) without being pinned on a wall. This is the "not too hard" criterion.
+	# Beginner run: throttle pinned, no braking, full-stick steering, with STEER ASSIST: STRONG (the
+	# setting offered to beginners; the default assist is deliberately lighter since 2026-11-17, Penny:
+	# "assists too strong, default too easy"). The car must still get round without being pinned on a wall.
 	if not rev:
+		ControlPrefs.steer_assist = true
+		main.call("_apply_controls", false)
 		main.call("restart_run")              # as the player does (RETRY): back on the grid with the race re-armed
 		for i in 30:
 			car.set_input(VehicleInputFrame.new())
@@ -149,28 +152,41 @@ func _track(def: Dictionary, rev: bool) -> void:
 		notes.append("beginner flat-out run: finished=%s time=%.1f s, wall hits %d, drifting %.0f%% of the time" % [done, tn, nh, drift_frames / (tn * 60.0) * 100.0])
 		if not done: fails.append("beginner flat-out run got stuck at s=%.0f" % nov.progress())
 		if nh > 6: fails.append("beginner flat-out run hit walls %d times (limit 6)" % nh)
+		ControlPrefs.steer_assist = false
+		main.call("_apply_controls", false)
 
-	# Keyboard-style hairpin: throttle pinned, steering either centred or held at FULL lock.
+	# Keyboard-style hairpin: throttle pinned, steering either centred or held at FULL lock, never braking.
+	# Run with the default assist (since 2026-11-17 deliberately light: not braking costs wall hits) and
+	# with STEER ASSIST: STRONG (must still get round cleanly).
 	if def["id"] == "TRK-01" and not rev:
-		car.reset_to_spawn(path.transform_at(560.0, 0.0, 0.05))
-		var h0 := car.telemetry.wall_hits
-		var kd := PathDriver.new(path)
-		var saw_drift := false
-		var min_kmh := 999.0
-		for k in 60 * 12:
-			kd.index = path.nearest_index(car.global_position, kd.index)
-			var sdist := kd.progress()
-			car.set_input(VehicleInputFrame.make(1.0 if sdist > 657.0 and sdist < 706.0 else 0.0, 1.0, 0.0))
-			await physics_frame
-			if sdist > 657.0 and sdist < 712.0:
-				saw_drift = saw_drift or car.telemetry.drift_state == "DRIFTING"
-				min_kmh = minf(min_kmh, car.telemetry.speed_kmh)
-			if sdist > 740.0: break
-		var hh := car.telemetry.wall_hits - h0
-		notes.append("full-lock hairpin (digital steer, no brake): wall hits %d, drifted=%s, min speed %.0f km/h, reached s=%.0f" % [hh, saw_drift, min_kmh, kd.progress()])
-		if kd.progress() <= 740.0: fails.append("full-lock hairpin: did not get through (s=%.0f)" % kd.progress())
-		if hh > 2: fails.append("full-lock hairpin hit walls %d times (limit 2)" % hh)
-		if not saw_drift: fails.append("full-lock hairpin did not drift")
+		var hits_by_mode := {}
+		for strong: bool in [false, true]:
+			ControlPrefs.steer_assist = strong
+			main.call("_apply_controls", false)
+			car.reset_to_spawn(path.transform_at(560.0, 0.0, 0.05))
+			var h0 := car.telemetry.wall_hits
+			var kd := PathDriver.new(path)
+			var saw_drift := false
+			var min_kmh := 999.0
+			for k in 60 * 12:
+				kd.index = path.nearest_index(car.global_position, kd.index)
+				var sdist := kd.progress()
+				car.set_input(VehicleInputFrame.make(1.0 if sdist > 657.0 and sdist < 706.0 else 0.0, 1.0, 0.0))
+				await physics_frame
+				if sdist > 657.0 and sdist < 712.0:
+					saw_drift = saw_drift or car.telemetry.drift_state == "DRIFTING"
+					min_kmh = minf(min_kmh, car.telemetry.speed_kmh)
+				if sdist > 740.0: break
+			var hh := car.telemetry.wall_hits - h0
+			var mode := "strong assist" if strong else "default assist"
+			hits_by_mode[strong] = hh
+			notes.append("full-lock hairpin, %s (digital steer, no brake): wall hits %d, drifted=%s, min speed %.0f km/h, reached s=%.0f" % [mode, hh, saw_drift, min_kmh, kd.progress()])
+			if kd.progress() <= 740.0: fails.append("full-lock hairpin, %s: did not get through (s=%.0f)" % [mode, kd.progress()])
+			if strong and hh > 2: fails.append("full-lock hairpin, strong assist, hit walls %d times (limit 2)" % hh)
+			if strong and not saw_drift: fails.append("full-lock hairpin, strong assist, did not drift")
+		ControlPrefs.steer_assist = false
+		main.call("_apply_controls", false)
+		if hits_by_mode[false] < hits_by_mode[true]: fails.append("default assist should not be more forgiving than the strong one")
 
 	var ok := fails.is_empty()
 	if not ok: failed += 1

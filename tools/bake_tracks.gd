@@ -10,6 +10,7 @@ const GRID := 8.0
 const RADIUS := 200.0
 const VERGE_IN := 4.7
 const VERGE_OUT := 12.0
+const CORRIDOR_OUT := 34.0     ## near tunnels a finer road-following strip carries the hill out to here
 const OUT := "res://game/assets/models/"
 
 var path: TrackPath
@@ -38,6 +39,40 @@ func _initialize() -> void:
 
 
 var cur_def: Dictionary = {}
+var _last_i: int = 0          ## centreline sample nearest the point of the last _terrain() call
+
+
+## Tunnels run under a hill (Penny 2026-11-17: "a tube in the middle of nowhere is not real"):
+## metres past the nearest portal for centreline sample i (0 inside a tunnel, INF without tunnels).
+func _tunnel_e(i: int) -> float:
+	var s := path.distance_at(i)
+	var e := INF
+	for t: Array in cur_def.get("tunnels", []):
+		e = minf(e, maxf(0.0, maxf(float(t[0]) - s, s - float(t[1]))))
+	return e
+
+
+## Hill above the road level at sample i, d metres to the side: a full dome over the tunnel, and past
+## each portal the same hill either side of an open cutting, dying away over 55 m.
+func _cover(i: int, d: float) -> float:
+	var e := _tunnel_e(i)
+	if e > 60.0:
+		return 0.0
+	var dome := TrackBuilder.TUNNEL_COVER * (1.0 - smoothstep(16.0, 85.0, d))
+	if e <= 0.0:
+		return dome
+	return dome * (1.0 - smoothstep(0.0, 55.0, e)) * smoothstep(7.0, 15.0 + e * 0.15, d)
+
+
+## Ground height at p, lat metres beside centreline sample i, with that sample's own hill (the
+## nearest-sample lookup in _terrain can pick a sample past the portal and drop the hill to the road).
+func _hill_y(i: int, p: Vector3, lat: float) -> float:
+	return maxf(_terrain(p.x, p.z).x, path.positions[i].y + _cover(i, absf(lat)))
+
+
+## 1 near a tunnel (its corridor strip is laid over the ground grid), 0 from 60 m past the portals.
+func _corridor(i: int) -> float:
+	return 1.0 - smoothstep(42.0, 58.0, _tunnel_e(i))
 
 
 ## Nothing grows where the road runs through a tunnel (the shell would have crowns poking through it).
@@ -142,6 +177,10 @@ func _terrain(x: float, z: float) -> Vector2:
 		var r := path.right(mini(imin * 3, path.count() - 1))
 		var side := (x - ctrl[imin].x) * r.x + (z - ctrl[imin].z) * r.z
 		h += (-drop if side > 0.0 else drop * 0.6) * smoothstep(9.0, 75.0, d)
+	_last_i = mini(imin * 3, path.count() - 1)
+	var cover := _cover(_last_i, d)
+	if cover > 0.0:
+		h = maxf(h, path.positions[_last_i].y + cover)
 	return Vector2(h, d)
 
 
@@ -172,6 +211,12 @@ func _terrain_grid(st: SurfaceTool) -> int:
 			var h := t.x
 			# Under the verge strip the coarse grid is pushed down so it never pokes through the road.
 			h -= 1.6 * (1.0 - smoothstep(VERGE_OUT - 1.5, VERGE_OUT + 4.0, t.y))
+			var pf := _corridor(_last_i)
+			if pf > 0.0:
+				# under the tunnel corridor strips: kept below them, and well under the road at the portals
+				h -= 3.0 * pf * (1.0 - smoothstep(CORRIDOR_OUT - 10.0, CORRIDOR_OUT - 1.0, t.y))
+				if t.y < 17.0 and _tunnel_e(_last_i) < 12.0:   # shell foot (7.9 m) + one grid cell
+					h = minf(h, path.positions[_last_i].y - 2.0)
 			hs[iz * nx + ix] = h
 			ds[iz * nx + ix] = t.y
 	var tris := 0
@@ -215,6 +260,9 @@ func _verge(st: SurfaceTool) -> int:
 				var blend := f * f * (3.0 - 2.0 * f)
 				var target := t.x - (0.35 if k == rings.size() - 1 else 0.0)
 				p.y = lerpf(c.y - 0.06, target, blend)
+				if _tunnel_e(i) <= 0.0:
+					# in the tunnel: flat under the kerb slab up to the shell, then straight up to the hill
+					p.y = c.y - 0.06 if lat <= 7.0 else _hill_y(i, p, lat) - (0.35 if k == rings.size() - 1 else 0.0)
 				row.append(p)
 			if not prev.is_empty():
 				for k in rings.size() - 1:
@@ -230,6 +278,67 @@ func _verge(st: SurfaceTool) -> int:
 						st.add_vertex(v)
 					tris += 2
 			prev = row
+	return tris + _tunnel_hill(st)
+
+
+## Near tunnels: the hill from the verge out to CORRIDOR_OUT on a road-following strip (the coarse
+## grid could not make a clean portal), and the hilltop over the tunnel itself.
+func _tunnel_hill(st: SurfaceTool) -> int:
+	if (cur_def.get("tunnels", []) as Array).is_empty():
+		return 0
+	var tris := 0
+	var rings := [VERGE_OUT, 17.0, 23.0, CORRIDOR_OUT]
+	var green := _colour(0.0, 0.0, 0.0, 99.0)
+	for side: float in [-1.0, 1.0]:
+		var prev: Array = []
+		for i in path.count():
+			var pf := _corridor(i)
+			if pf <= 0.0:
+				prev = []
+				continue
+			var c := path.positions[i]
+			var r := path.right(i) * side
+			var row: Array = []
+			for k in rings.size():
+				var p := c + r * float(rings[k])
+				var tuck := 0.35 if (k == 0 or k == rings.size() - 1) else 0.35 * (1.0 - pf)
+				p.y = _hill_y(i, p, float(rings[k])) - tuck
+				row.append(p)
+			if not prev.is_empty():
+				for k in rings.size() - 1:
+					var a: Vector3 = prev[k]
+					var b: Vector3 = prev[k + 1]
+					var c2: Vector3 = row[k]
+					var d: Vector3 = row[k + 1]
+					var slope := absf(b.y - a.y) / (float(rings[k + 1]) - float(rings[k]))
+					var col := _colour(a.x, a.z, slope, 99.0)
+					var quad: Array = [a, c2, b, b, c2, d] if side > 0.0 else [a, b, c2, b, d, c2]
+					for v: Vector3 in quad:
+						st.set_color(col)
+						st.add_vertex(v)
+					tris += 2
+			prev = row
+	# hilltop over the tube, joining the verge's 9.5 m ring on both sides
+	var top := [-9.5, -5.0, 0.0, 5.0, 9.5]
+	var prev_t: Array = []
+	for i in path.count():
+		if _tunnel_e(i) > 0.0:
+			prev_t = []
+			continue
+		var c := path.positions[i]
+		var r := path.right(i)
+		var row: Array = []
+		for lat: float in top:
+			var p := c + r * lat
+			p.y = _hill_y(i, p, lat)
+			row.append(p)
+		if not prev_t.is_empty():
+			for k in top.size() - 1:
+				for v: Vector3 in [prev_t[k], row[k], prev_t[k + 1], prev_t[k + 1], row[k], row[k + 1]]:
+					st.set_color(green)
+					st.add_vertex(v)
+				tris += 2
+		prev_t = row
 	return tris
 
 

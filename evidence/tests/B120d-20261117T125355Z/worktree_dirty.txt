@@ -1,0 +1,52 @@
+ M game/assets/models/trk01l_bake.json
+ M game/assets/models/trk01l_bushes.res
+ M game/assets/models/trk01l_terrain.res
+ M game/assets/models/trk01l_trees.res
+ M game/assets/models/trk01l_trees_b.res
+ M game/assets/models/trk02l_bake.json
+ M game/assets/models/trk02l_bushes.res
+ M game/assets/models/trk02l_terrain.res
+ M game/assets/models/trk02l_trees.res
+ M game/assets/models/trk02l_trees_b.res
+ M game/assets/models/trk03l_bake.json
+ M game/assets/models/trk03l_bushes.res
+ M game/assets/models/trk03l_terrain.res
+ M game/assets/models/trk03l_trees.res
+ M game/assets/models/trk03l_trees_b.res
+ M game/assets/models/trk05l_bake.json
+ M game/assets/models/trk05l_bushes.res
+ M game/assets/models/trk05l_terrain.res
+ M game/assets/models/trk05l_trees.res
+ M game/assets/models/trk05l_trees_b.res
+ M game/assets/models/trk07l_bake.json
+ M game/assets/models/trk07l_bushes.res
+ M game/assets/models/trk07l_terrain.res
+ M game/assets/models/trk07l_trees.res
+ M game/assets/models/trk07l_trees_b.res
+ M game/assets/models/trk08_bake.json
+ M game/assets/models/trk08_bushes.res
+ M game/assets/models/trk08_terrain.res
+ M game/assets/models/trk08_trees.res
+ M game/assets/models/trk08_trees_b.res
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/core/track_builder.gd
+ M game/scripts/input/control_prefs.gd
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_spec.gd
+ M game/scripts/race/track_catalog.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_track_tests.gd
+ M tests/unit/test_track.gd
+ M tools/bake_tracks.gd
+?? evidence/tests/B120a-20261117T122830Z/
+?? evidence/tests/B120b-20261117T123307Z/
+?? evidence/tests/B120c-20261117T123742Z/
+?? evidence/tests/B120d-20261117T125355Z/
+?? evidence/web/LOCAL120-tunnel-approach.png
+?? evidence/web/LOCAL120-tunnel-exit.png
+?? evidence/web/LOCAL120-tunnel-inside.png
+?? evidence/web/LOCAL120-tunnel-orbit.png
+?? game/scripts/ui/loading_overlay.gd
+?? game/scripts/ui/loading_overlay.gd.uid

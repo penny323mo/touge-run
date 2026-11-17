@@ -47,6 +47,10 @@ static func save() -> void:
 const AUTO_BRAKE_BUDGET := 8.5
 ## Share of the road's curvature the car follows by itself with steering assist on (normal: CarSpec.assist_strength).
 const STEER_ASSIST_STRENGTH := 0.8
+## Corner-entry speed shedding (m/s²) with steering assist on (normal: CarSpec.drift_corner_brake).
+const STEER_ASSIST_CORNER_BRAKE := 14.0
+## Steering past which a hard turn at speed starts a slide by itself, with steering assist on (normal: CarSpec.auto_drift_steer).
+const STEER_ASSIST_AUTO_DRIFT := 0.62
 
 
 static func easy() -> bool:

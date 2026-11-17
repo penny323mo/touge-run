@@ -297,6 +297,17 @@ static func build_race_path(def: Dictionary, reverse: bool = false) -> TrackPath
 	return build_path(def, reverse).repeated(int(def.get("laps", 1)))
 
 
+## The course driven finish -> start: tunnel spans re-measured from the other end (they were left in
+## forward distances, so in reverse the tunnel was built away from its hill until 2026-11-17).
+static func reversed_def(def: Dictionary, length: float) -> Dictionary:
+	var d := def.duplicate()
+	var t: Array = []
+	for span: Array in def.get("tunnels", []):
+		t.append([length - float(span[1]), length - float(span[0])])
+	d["tunnels"] = t
+	return d
+
+
 static func build_path(def: Dictionary, reverse: bool = false) -> TrackPath:
 	var p := TrackPath.from_segments(def["segments"], Vector3(0, float(def["start_y"]), 0), 0.0)
 	return p.reversed() if reverse else p

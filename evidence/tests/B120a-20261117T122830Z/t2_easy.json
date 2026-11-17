@@ -1,0 +1,17 @@
+{
+  "failures": [],
+  "notes": [
+    "TRK-01: finished in 78.3 s, top 155 km/h, auto-brake 2581 ticks, wall hits 0",
+    "TRK-02: finished in 64.7 s, top 153 km/h, auto-brake 2007 ticks, wall hits 0",
+    "TRK-03: finished in 72.7 s, top 140 km/h, auto-brake 2236 ticks, wall hits 0",
+    "TRK-04: finished in 74.0 s, top 163 km/h, auto-brake 2135 ticks, wall hits 0",
+    "TRK-05: finished in 74.2 s, top 155 km/h, auto-brake 2413 ticks, wall hits 0",
+    "TRK-06: finished in 59.8 s, top 169 km/h, auto-brake 1548 ticks, wall hits 0",
+    "TRK-07: finished in 61.8 s, top 160 km/h, auto-brake 1854 ticks, wall hits 0",
+    "TRK-08: finished in 134.5 s, top 177 km/h, auto-brake 3997 ticks, wall hits 0",
+    "TRK-09: finished in 174.6 s, top 171 km/h, auto-brake 5192 ticks, wall hits 0",
+    "TRK-10: finished in 156.3 s, top 175 km/h, auto-brake 4835 ticks, wall hits 0",
+    "TRK-11: finished in 124.7 s, top 180 km/h, auto-brake 3637 ticks, wall hits 0"
+  ],
+  "pass": true
+}

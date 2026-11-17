@@ -108,6 +108,7 @@ const ZH := {
 	"TILT SENSITIVITY: LOW": "傾側靈敏度：低", "TILT SENSITIVITY: MID": "傾側靈敏度：中", "TILT SENSITIVITY: HIGH": "傾側靈敏度：高",
 	"AUTO GAS: ON": "自動油門：開", "AUTO GAS: OFF": "自動油門：關",
 	"AUTO BRAKE: ON": "自動煞車：開", "AUTO BRAKE: OFF": "自動煞車：關",
+	"LOADING": "載入中",
 	"STEER ASSIST: STRONG": "轉向輔助：強", "STEER ASSIST: NORMAL": "轉向輔助：普通",
 	"EASY MODE: ON": "簡易模式：開（自動油門＋煞車＋轉向輔助）", "EASY MODE: OFF": "簡易模式：關",
 	

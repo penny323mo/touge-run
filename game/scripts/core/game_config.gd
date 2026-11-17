@@ -3,6 +3,7 @@ extends RefCounted
 ## Current selection, shared between the menu scene and the game scene.
 
 static var track_id: String = "TRK-01"
+static var start_pressed_ms: int = 0   ## when START was pressed (load-time log)
 static var car_id: String = "gt"
 static var reverse: bool = false   ## drive the selected track finish -> start
 static var versus: int = 0         ## 0 = time attack alone; 1..3 = race a computer-driven car (easy / normal / hard)

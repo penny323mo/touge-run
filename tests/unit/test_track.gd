@@ -115,3 +115,18 @@ func test_reversed_path_mirrors_the_forward_one() -> void:
 		check(r.right(n - 1 - mid).dot(f.right(mid)) < -0.99, "%s right-hand side flipped" % def["id"])
 		check(is_equal_approx(r.curvature[n - 1 - mid], -f.curvature[mid]), "%s lefts become rights" % def["id"])
 	check(TrackCatalog.run_key(TrackCatalog.all()[0], true) != TrackCatalog.run_key(TrackCatalog.all()[0], false), "direction has its own best-time key")
+
+
+func test_reversed_course_keeps_its_tunnels_under_their_hills() -> void:
+	for def: Dictionary in TrackCatalog.every():
+		if (def.get("tunnels", []) as Array).is_empty():
+			continue
+		var fwd := TrackCatalog.build_path(def)
+		var rev := TrackCatalog.build_path(def, true)
+		var rdef := TrackCatalog.reversed_def(def, rev.length)
+		for k in (def["tunnels"] as Array).size():
+			var a: Array = def["tunnels"][k]
+			var b: Array = rdef["tunnels"][k]
+			var p_fwd := fwd.positions[fwd.index_at(float(a[0]))]
+			var p_rev := rev.positions[rev.index_at(float(b[1]))]
+			check(p_fwd.distance_to(p_rev) < 3.0, "%s tunnel %d: reverse mouth %.1f m from the forward one" % [def["id"], k, p_fwd.distance_to(p_rev)])
