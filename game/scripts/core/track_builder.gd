@@ -39,6 +39,8 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_shoulders(track, path, hw, theme)
 	_rails(track, path, theme)
 	var circuit := bool(def.get("circuit", false))
+	if circuit:
+		_kerbs(track, path, hw)
 	_collision(track, path, not circuit)
 	_lamps(track, path, theme)
 	if bool((theme["bake"] as Dictionary).get("buildings", false)):
@@ -165,6 +167,56 @@ static func _street_furniture(track: Node3D, path: TrackPath) -> void:
 		n += 1
 
 
+## Race-circuit kerbs: red and white blocks along the edge of the road through every bend (both
+## sides, inside apex and outside exit alike), slightly raised, 1 m blocks.
+static func _kerbs(track: Node3D, path: TrackPath, hw: float) -> void:
+	var n := path.count()
+	var near := PackedByteArray()
+	near.resize(n)
+	for i in n:
+		if absf(path.curvature[i]) > 1.0 / 160.0:
+			for k in range(maxi(0, i - 6), mini(n, i + 7)):
+				near[k] = 1
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var red := Color(0.72, 0.06, 0.05)
+	var white := Color(0.88, 0.88, 0.86)
+	var blocks := 0
+	for i in n - 1:
+		if near[i] == 0 or near[i + 1] == 0:
+			continue
+		for half in 2:                                  # two 1 m blocks per 2 m sample
+			var t0 := half * 0.5
+			var t1 := t0 + 0.5
+			var c0 := path.positions[i].lerp(path.positions[i + 1], t0)
+			var c1 := path.positions[i].lerp(path.positions[i + 1], t1)
+			var r0 := path.right(i)
+			var r1 := path.right(mini(i + 1, n - 1))
+			var col := red if (i * 2 + half) % 2 == 0 else white
+			for side: float in [-1.0, 1.0]:
+				var inner0 := c0 + r0 * side * (hw - 0.35) + Vector3.UP * 0.025
+				var outer0 := c0 + r0 * side * (hw + 0.65) + Vector3.UP * 0.035
+				var inner1 := c1 + r1 * side * (hw - 0.35) + Vector3.UP * 0.025
+				var outer1 := c1 + r1 * side * (hw + 0.65) + Vector3.UP * 0.035
+				var quad: Array = [inner0, outer0, outer1, inner0, outer1, inner1] if side < 0.0 else [inner0, outer1, outer0, inner0, inner1, outer1]
+				for p: Vector3 in quad:
+					st.set_color(col)
+					st.set_normal(Vector3.UP)
+					st.add_vertex(p)
+				blocks += 1
+	if blocks == 0:
+		return
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.roughness = 0.55
+	var mi := MeshInstance3D.new()
+	mi.name = "Kerbs"
+	mi.mesh = st.commit()
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	track.add_child(mi)
+
+
 static func spawn_transform(path: TrackPath, s: float = 22.0) -> Transform3D:
 	return path.transform_at(s, 0.0, 0.05)
 
@@ -205,6 +257,7 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary) 
 	mat.set_shader_parameter("rough_scale", theme["rough_scale"])
 	mat.set_shader_parameter("puddles", float(theme.get("puddles", 0.0)))
 	mat.set_shader_parameter("paint", float(theme.get("paint", 1.0)))
+	mat.set_shader_parameter("centre_line", float(theme.get("centre_line", 1.0)))
 	mat.set_shader_parameter("normal_tex", ph("asphalt_02_nor_gl_1k.jpg"))
 	mat.set_shader_parameter("rough_tex", ph("asphalt_02_rough_1k.jpg"))
 	mat.set_shader_parameter("dapple", tex("dapple"))

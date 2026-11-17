@@ -123,6 +123,8 @@ func _ready() -> void:
 	is_phone = OS.has_feature("web_ios") or OS.has_feature("web_android") or DisplayServer.is_touchscreen_available()
 	get_viewport().msaa_3d = Viewport.MSAA_2X if is_phone else Viewport.MSAA_4X
 	theme = TrackTheme.get_theme(track_def["theme"] if world_kind != "proving" else "mountain")
+	if bool(track_def.get("circuit", false)):
+		theme["centre_line"] = 0.0          # a race track has no centre line: white edges and kerbs only
 	_build_environment()
 	var spawn := Transform3D(Basis.IDENTITY, TestGroundBuilder.SPAWN)
 	if world_kind == "proving":

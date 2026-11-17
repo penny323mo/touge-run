@@ -12,6 +12,7 @@ uniform vec3 albedo_tint = vec3(1.0);
 uniform vec3 centre_color = vec3(0.86, 0.5, 0.08);
 uniform float rough_scale = 1.0;         // < 1 = damp, glossy road (city)
 uniform float centre_dash = 0.0;        // 1 = dashed centre line (city), 0 = solid
+uniform float centre_line = 1.0;        // 0 = no centre line (race circuit)
 uniform float paint = 1.0;              // 0 = unmarked road (gravel rally stage)
 uniform float puddles = 0.0;            // 0..1 share of the surface holding standing water (wet city street)
 varying vec3 wp;
@@ -36,7 +37,7 @@ void fragment() {
 	float wear = 0.55 + 1.1 * tex.g;                                  // paint wears where the stone shows
 	float edge = (1.0 - smoothstep(0.06, 0.1, abs(abs(x) - (half_width - 0.28)))) * clamp(wear, 0.0, 1.0);
 	float dash = mix(1.0, step(fract(UV.y / 9.0), 0.4), centre_dash);
-	float centre = (1.0 - smoothstep(0.065, 0.105, abs(x))) * clamp(wear, 0.0, 1.0) * dash * paint;
+	float centre = (1.0 - smoothstep(0.065, 0.105, abs(x))) * clamp(wear, 0.0, 1.0) * dash * paint * centre_line;
 	edge *= paint;
 	col = mix(col, vec3(0.8, 0.8, 0.76), edge * 0.9);
 	col = mix(col, centre_color, centre * 0.9);

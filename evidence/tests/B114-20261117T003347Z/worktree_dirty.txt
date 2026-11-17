@@ -1,0 +1,7 @@
+ M game/assets/shaders/road.gdshader
+ M game/scripts/core/main.gd
+ M game/scripts/core/track_builder.gd
+?? evidence/tests/B114-20261117T003347Z/
+?? evidence/web/LOCAL114-TRK-09.png
+?? evidence/web/LOCAL114-TRK-10.png
+?? evidence/web/LOCAL114-TRK-11.png
