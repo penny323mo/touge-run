@@ -37,6 +37,9 @@ var peer: Dictionary = {}       ## the other player: {id, seat, car, paint, trac
 var outbox: Array[String] = []
 var events: Array[Dictionary] = []   ## for the game: {"t": "start"|"go"|"st"|"fin"|"left", ...}
 var clock: float = 0.0
+var latency: float = 0.1             ## one-way message delay to the other player, s (half the measured round trip)
+var _ping_t: float = 0.0
+const PING_S := 2.0
 var _joined_at: float = 0.0
 var _hello_t: float = 0.0
 var _seen_seats: Dictionary = {}     ## seat -> id heard while listening
@@ -92,6 +95,9 @@ func step(dt: float, inbox: Array) -> void:
 		events.append({"t": "left"})
 	if seat != Seat.FULL and clock - _hello_t >= HELLO_S:
 		_send_hello()
+	if has_peer() and clock - _ping_t >= PING_S:
+		_ping_t = clock
+		send({"t": "pg", "c": snappedf(clock, 0.001)})
 
 
 func send(m: Dictionary) -> void:
@@ -148,6 +154,12 @@ func _receive(m: Dictionary) -> void:
 			peer[k] = m.get(k, peer.get(k))
 		if peer.get("seat", 0) == seat and seat != Seat.NONE and from > id:
 			peer["seat"] = 3 - seat              # they will move seats on hearing us
+	elif t == "pg":
+		send({"t": "po", "c": m.get("c", 0.0), "to": from})
+	elif t == "po":
+		if String(m.get("to", "")) == id:
+			var rtt := clampf(clock - float(m.get("c", clock)), 0.0, 2.0)
+			latency = lerpf(latency, rtt * 0.5, 0.3)
 	elif t in ["start", "ld", "go", "st", "fin"]:
 		var e := m.duplicate()
 		events.append(e)

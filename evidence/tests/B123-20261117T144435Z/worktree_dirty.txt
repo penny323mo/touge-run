@@ -1,0 +1,26 @@
+ M docs/DECISIONS.md
+ M docs/STATUS.md
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/net/net_room.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M tests/integration/run_online.gd
+ M tests/unit/test_net_room.gd
+ M web/touge_shell.js
+?? evidence/tests/B123-20261117T143428Z/
+?? evidence/tests/B123-20261117T144435Z/
+?? evidence/web/LOCAL123-lat-p1-0.png
+?? evidence/web/LOCAL123-lat-p1-1.png
+?? evidence/web/LOCAL123-lat-p1-2.png
+?? evidence/web/LOCAL123-lat-p2-0.png
+?? evidence/web/LOCAL123-lat-p2-1.png
+?? evidence/web/LOCAL123-lat-p2-2.png
+?? evidence/web/LOCAL123-result-p1.png
+?? evidence/web/LOCAL123-result-p2.png
+?? evidence/web/LOCAL123-result2-p1.png
+?? evidence/web/LOCAL123-result2-p2.png
+?? evidence/web/LOCAL123-sb-p1-race.png
+?? evidence/web/LOCAL123-sb-p1-room.png
+?? evidence/web/LOCAL123-sb-p2-list.png
+?? evidence/web/LOCAL123-sb-p2-race.png

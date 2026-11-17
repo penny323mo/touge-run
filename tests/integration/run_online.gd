@@ -117,6 +117,18 @@ func _run() -> void:
 	await _wait(0.3)
 	_check(is_equal_approx(float(main.get("rival_finish_s")), 61.234), "PLAYER 2's finish time is taken as reported (%.3f)" % float(main.get("rival_finish_s")))
 
+	# result card: decided by both finish times, never by a guess while PLAYER 2's time is on its way
+	var hud: Hud = main.get("hud")
+	var keep := float(main.get("rival_finish_s"))
+	main.set("rival_finish_s", -1.0)
+	hud.results = {"final_ms": 61300, "versus": {"win": true, "gap_s": 0.5, "rival": "x"}}
+	main.call("_net_result")
+	_check(bool(hud.results["versus"].get("pending", false)), "own finish first: the card waits for PLAYER 2's time")
+	main.set("rival_finish_s", keep)
+	main.call("_net_result")
+	var vs: Dictionary = hud.results["versus"]
+	_check(not vs.get("pending", false) and not vs["win"] and absf(float(vs["gap_s"]) - 0.066) < 0.001, "61.300 vs 61.234: PLAYER 1 loses by 0.066 s (%s)" % str(vs))
+	hud.results = {}
 	other.leave()
 	await _wait(0.4)
 	_check(String(main.get("_split_text")) == Loc.t("The other player has left"), "PLAYER 1 is told the other player left ('%s')" % String(main.get("_split_text")))

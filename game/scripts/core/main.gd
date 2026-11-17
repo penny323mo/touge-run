@@ -374,7 +374,9 @@ func _ready() -> void:
 	hud.results_menu_button.pressed.connect(go_to_menu)
 	hud.next_button.pressed.connect(next_course)
 	hud.title_text = "%s%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (LONG)") if track_def.has("base") else "", Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
-	if rival != null:
+	if rival != null and net != null:
+		hud.title_text += "  /  " + Loc.t("ONLINE BATTLE") + "  " + Loc.t("PLAYER %d" % net.room.seat)
+	elif rival != null:
 		hud.title_text += "  /  %s " % (Loc.t("LEAD" if chase.lead else "CHASE") if chase != null else "VS") + String(rival_def["name"])
 	if drift_run:
 		hud.title_text += "  /  " + Loc.t("DRIFT ATTACK")
@@ -1094,6 +1096,8 @@ func _on_finished(final_ms: int) -> void:
 		var left := director.finish_s - rival_driver.progress()
 		var gap := Rival.result_gap(director.elapsed, rival_finish_s, left, rival.state.speed())
 		hud.results["versus"] = {"win": gap > 0.0, "gap_s": absf(gap), "rival": rival_def["name"], "level": GameConfig.versus}
+		if net != null:
+			_net_result()
 		if chase != null:
 			var vs: Dictionary = hud.results["versus"]
 			vs["chase"] = true
@@ -1302,6 +1306,10 @@ func _ghost_gap() -> float:
 
 ## Results screen: same car and direction on the next course in the list.
 func next_course() -> void:
+	if net != null:                       # online: the course is PLAYER 1's choice in the room
+		GameConfig.menu_page = 7
+		go_to_menu()
+		return
 	GameConfig.rally_seed = 0             # rally: "next" = another random stage
 	GameConfig.track_id = GameConfig.next_track_id(track_def.get("id", GameConfig.track_id))
 	get_tree().paused = false
@@ -1416,10 +1424,35 @@ func _net_wait_for_go() -> void:
 		if peer_loaded and net.room.seat == NetRoom.Seat.ONE:
 			for k in 3:
 				net.room.send({"t": "go", "n": n})
+			# GO reaches PLAYER 2 one message delay later: start our countdown then too
+			await get_tree().create_timer(clampf(net.room.latency, 0.0, 0.5), true, false, true).timeout
 			return
 	# the other player never got here, or left: back to the room page
 	GameConfig.menu_page = 7
 	go_to_menu()
+
+
+## Online result card: decided by the two finish times as each player's own race clock measured them
+## (both clocks start at the same GO). Until the other player's time arrives the card says so; the
+## clocks are not compared with a guess.
+func _net_result() -> void:
+	if not hud.results.has("versus"):
+		return
+	var vs: Dictionary = hud.results["versus"]
+	vs["rival"] = Loc.t("PLAYER %d" % (3 - net.room.seat))
+	var mine := float(hud.results.get("final_ms", 0)) / 1000.0
+	if rival_finish_s >= 0.0:
+		vs.erase("pending")
+		vs["win"] = mine <= rival_finish_s
+		vs["gap_s"] = absf(rival_finish_s - mine)
+	elif _net_left:
+		vs.erase("pending")
+		vs["win"] = true
+		vs["gap_s"] = 0.0
+		vs["left"] = true
+	else:
+		vs["pending"] = true
+	hud.queue_redraw()
 
 
 ## Place the other player's car from its reports, send ours, and pick up its finish.
@@ -1440,12 +1473,18 @@ func _net_step(dt: float) -> void:
 			"fin":
 				if int(e.get("n", -1)) == n and rival_finish_s < 0.0:
 					rival_finish_s = float(e.get("ms", 0)) / 1000.0
+					if director.phase == RaceDirector.Phase.FINISHED:
+						_net_result()
 			"left":
 				_net_left = true
 				_split_text = Loc.t("The other player has left")
 				_split_timer = 3.0
+				if director.phase == RaceDirector.Phase.FINISHED:
+					_net_result()
 	_net_age += dt
-	var target := _net_pos + _net_vel * minf(_net_age, 0.35)        # predict a little past the last report
+	# where the other car is NOW: its last report moved on by the time since it arrived plus the
+	# time it took to get here (half the measured round trip)
+	var target := _net_pos + _net_vel * minf(_net_age + net.room.latency, 0.6)
 	var k := 1.0 - exp(-14.0 * dt)
 	rival.global_position = rival.global_position.lerp(target, k)
 	rival.global_basis = rival.global_basis.slerp(_net_basis, k).orthonormalized()

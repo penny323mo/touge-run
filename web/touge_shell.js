@@ -78,7 +78,10 @@
   // Several named channels at once (the room page listens to every room slot). Transport: Supabase
   // Realtime broadcast when TOUGE_NET is configured (cross-device), otherwise a BroadcastChannel
   // (tabs of the same browser: local testing). Messages are short JSON strings.
-  var TOUGE_NET = { url: '', key: '' };      // filled in when the Supabase project exists
+  // Supabase Realtime (broadcast only: no tables, no accounts). The publishable key is public by design.
+  // Project shared with Penny's other Supabase project (free plan: two projects); channels are "touge-*".
+  var TOUGE_NET = { url: 'https://djbhipofzbonxfqriovi.supabase.co', key: 'sb_publishable_DX7aNwHHI7tb6RUiWWe0qg_qPzuLcld' };
+  if (/[?&]net=local\b/.test(location.search)) { TOUGE_NET = { url: '', key: '' }; }   // dev: same-browser tabs only
   var SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   var chans = {};            // name -> { inbox, state, bc, ch, bye }
   var client = null;

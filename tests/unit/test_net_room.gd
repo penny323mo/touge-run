@@ -135,3 +135,13 @@ func test_settings_change_is_announced_at_once() -> void:
 	b.announce()
 	_run([a, b], 0.2)
 	check(bool(a.peer.get("ready", false)), "PLAYER 1 sees PLAYER 2 READY")
+
+
+func test_round_trip_gives_the_message_delay() -> void:
+	var a := NetRoom.new("aaaa0001")
+	var b := NetRoom.new("bbbb0002")
+	a.join()
+	_run([a], 2.0)
+	b.join()
+	_run([a, b], 12.0)      # the bus delivers on the next step (dt 0.1): round trip ~0.1-0.2 s
+	check(a.latency > 0.03 and a.latency < 0.15, "one-way delay measured from the round trip (%.3f s)" % a.latency)

@@ -420,6 +420,8 @@ func _draw_results(vp: Vector2) -> void:
 	var vs: Dictionary = results.get("versus", {})
 	if vs.is_empty():
 		_centred(Loc.t("FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
+	elif vs.get("pending", false):
+		_centred(Loc.t("FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
 	else:
 		_centred(Loc.t("YOU WIN" if vs["win"] else "YOU LOSE"), Vector2(c.x, card.position.y + 62), 44, Color(0.4, 1.0, 0.5) if vs["win"] else Color(1.0, 0.5, 0.42))
 	_centred(title_text, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
@@ -447,6 +449,10 @@ func _draw_results(vp: Vector2) -> void:
 	var pace: int = results.get("pace_ms", 0)
 	if not vs.is_empty():
 		var vtxt := Loc.t("beat %s by %.2f s" if vs["win"] else "%s was %.2f s ahead") % [String(vs["rival"]), float(vs["gap_s"])]
+		if vs.get("pending", false):
+			vtxt = Loc.t("Waiting for %s to finish...") % String(vs["rival"])
+		elif vs.get("left", false):
+			vtxt = Loc.t("%s left the race") % String(vs["rival"])
 		if vs.get("escaped", false):
 			vtxt = Loc.t("%s got away") % String(vs["rival"])
 		if vs.get("chase", false):

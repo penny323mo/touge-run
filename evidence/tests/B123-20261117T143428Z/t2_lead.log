@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+71fd5c0e.dirty","built_utc":"2026-11-17T14:33:13Z","commit":"71fd5c0eb923b4ec2d0e3aa277d730bdb6b55b76","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 80 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 86 ms after _ready start, - ms after START, this frame 16 ms
+PASS  lead_trk02
+      · quick lap (budget 8.0; pace-car 7.5 won by 0.34 s with the rival on the tail 60 s): finished 66.92 s, margin 1.86 s, rival on the tail 4.0 s, passed 0 times
+
+T2-LEAD SUMMARY: 1 PASS / 1 RUN / 0 FAIL
