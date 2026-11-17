@@ -1,1 +1,2 @@
-smoke https://touge-run-five.vercel.app  build 0.1.0-m0+9fb9ebc3  files 12  failures 0  index cache-control: no-cache
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+c6519ddb  files 12  failures 0  index cache-control: no-cache
+playwright prod check c6519ddb: TOFU HATCH (AE86 model) on the car page with door lettering, and in a TRK-01 run (PROD88-*.png), median 120 fps desktop, console errors 0
