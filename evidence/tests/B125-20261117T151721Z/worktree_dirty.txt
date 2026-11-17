@@ -1,0 +1,19 @@
+ M docs/STATUS.md
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+?? evidence/tests/B125-20261117T150953Z/
+?? evidence/tests/B125-20261117T151721Z/
+?? evidence/web/LOCAL124-close-p1-banner.png
+?? evidence/web/LOCAL124-close-p1-card.png
+?? evidence/web/LOCAL124-close-p2-card.png
+?? evidence/web/LOCAL124-finish-668.png
+?? evidence/web/LOCAL124-finish-844.png
+?? evidence/web/LOCAL124-ph-banner.png
+?? evidence/web/LOCAL124-ph-card.png
+?? evidence/web/LOCAL124-ph-room.png
+?? game/scripts/net/net_result.gd
+?? game/scripts/net/net_result.gd.uid
+?? tests/unit/test_net_result.gd
+?? tests/unit/test_net_result.gd.uid

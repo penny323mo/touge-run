@@ -61,6 +61,9 @@ var _font: Font
 var _speed_kmh: float = 0.0
 var _rpm: float = 900.0
 var _results_at_ms: int = 0
+## Seconds of the chequered "FINISH" banner before the result card (online battle: covers the moment the
+## other player's finish may still be on its way, so the card opens with the result). 0 = card at once.
+var finish_banner_s: float = 0.0
 var _boost: bool = false
 var show_help: bool = false       ## first-run how-to-drive card under the countdown
 var free_rev_rpm: float = 0.0     ## engine speed while revving on the start line (0 = not revving)
@@ -187,6 +190,12 @@ func _set_results(v: Dictionary) -> void:
 	if results_panel != null:
 		results_panel.visible = not v.is_empty()
 	queue_redraw()
+	if finish_banner_s > 0.0 and not v.is_empty() and is_inside_tree():
+		results_panel.visible = false            # buttons come with the card
+		get_tree().create_timer(finish_banner_s, true, false, true).timeout.connect(func() -> void:
+			if not results.is_empty():
+				results_panel.visible = true
+			queue_redraw())
 
 
 func _set_touch_layout(v: bool) -> void:
@@ -299,7 +308,37 @@ func _draw() -> void:
 	if show_help and countdown > 0 and results.is_empty() and not pause_panel.visible:
 		_draw_help(vp)
 	if not results.is_empty():
-		_draw_results(vp)
+		if banner_showing():
+			_draw_finish_banner(vp)
+		else:
+			_draw_results(vp)
+
+
+func banner_showing() -> bool:
+	return finish_banner_s > 0.0 and not results.is_empty() and (Time.get_ticks_msec() - _results_at_ms) / 1000.0 < finish_banner_s
+
+
+## The moment of crossing the line: chequered band, FINISH, the time.
+func _draw_finish_banner(vp: Vector2) -> void:
+	var t := (Time.get_ticks_msec() - _results_at_ms) / 1000.0
+	var grow := clampf(t / 0.18, 0.0, 1.0)
+	var c := vp * 0.5
+	var h := 150.0 * grow
+	var band := Rect2(0, c.y - h * 0.5 - 40.0, vp.x, h)
+	draw_rect(band, Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.88))
+	var sq := 18.0
+	for row in 2:
+		var y := band.position.y + (0.0 if row == 0 else band.size.y - sq)
+		var x := -fmod(t * 160.0, sq * 2.0)
+		var k := row
+		while x < vp.x:
+			if k % 2 == 0:
+				draw_rect(Rect2(x, y, sq, sq), Color.WHITE)
+			x += sq
+			k += 1
+	if grow >= 1.0:
+		_centred(Loc.t("FINISH!"), Vector2(c.x, c.y - 40.0 - 4.0), 60, Color.WHITE)
+		_centred(SaveService.format_ms(int(results.get("final_ms", 0))), Vector2(c.x, c.y - 40.0 + 46.0), 34, Color(1.0, 0.92, 0.3))
 
 
 ## On a narrow touch canvas (opened foldable held upright) the dial and the two round buttons take the
@@ -422,6 +461,8 @@ func _draw_results(vp: Vector2) -> void:
 		_centred(Loc.t("FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
 	elif vs.get("pending", false):
 		_centred(Loc.t("FINISH"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
+	elif vs.get("draw", false):
+		_centred(Loc.t("DRAW"), Vector2(c.x, card.position.y + 62), 44, UiStyle.AMBER)
 	else:
 		_centred(Loc.t("YOU WIN" if vs["win"] else "YOU LOSE"), Vector2(c.x, card.position.y + 62), 44, Color(0.4, 1.0, 0.5) if vs["win"] else Color(1.0, 0.5, 0.42))
 	_centred(title_text, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
@@ -453,6 +494,8 @@ func _draw_results(vp: Vector2) -> void:
 			vtxt = Loc.t("Waiting for %s to finish...") % String(vs["rival"])
 		elif vs.get("left", false):
 			vtxt = Loc.t("%s left the race") % String(vs["rival"])
+		elif vs.get("draw", false):
+			vtxt = Loc.t("Same time as %s to the millisecond") % String(vs["rival"])
 		elif vs.get("ahead", false):
 			vtxt = Loc.t("First across the line: %s is still racing") % String(vs["rival"])
 		if vs.get("escaped", false):

@@ -40,6 +40,7 @@ var _split_text: String = ""
 var _record_splits: Array = []
 var _first_query: bool = false
 var _auto: PathDriver
+var _auto_hold: float = 0.0
 var _split_timer: float = 0.0
 var _progress: float = 0.0
 var _progress_index: int = -1
@@ -306,6 +307,7 @@ func _ready() -> void:
 		_quality_locked = true
 	if web.query_param("auto") == "1" and track_path != null:
 		_auto = PathDriver.new(track_path)
+		_auto_hold = maxf(web.query_param("autohold").to_float(), 0.0)
 	# Dev aid: ?quality=low applies every step of the quality ladder at once (what the slowest device ends up with).
 	if web.query_param("quality") == "low" or SaveService.option("quality_low", false):
 		set_quality_low(true)
@@ -911,6 +913,8 @@ func _play(p: AudioStreamPlayer) -> void:
 func _on_frame(frame: VehicleInputFrame) -> void:
 	if _auto != null and director != null and not frame.reset:
 		frame = _auto.drive(car)               # dev aid ?auto=1: the test autopilot drives (browser end-to-end checks)
+		if director.elapsed < _auto_hold:      # ?autohold=0.5: the autopilot leaves the line late (finish-gap tests)
+			frame = VehicleInputFrame.new()
 	elif ControlPrefs.auto_brake and _brake_plan != null and director != null and not director.input_locked():
 		_brake_plan.index = _progress_index
 		frame = ControlPrefs.with_auto_brake(frame, _brake_plan.drive(car).brake)
@@ -1075,6 +1079,9 @@ func _on_finished(final_ms: int) -> void:
 			ghost_play = ghost_rec
 			ghost_rec = GhostRun.new()
 			ghost_is_pace = false
+	if net != null:
+		hud.finish_banner_s = NET_BANNER_S
+		_play(_go)
 	hud.results = {"time_ms": director.time_ms(), "penalty_ms": director.penalty_ms, "final_ms": final_ms,
 		"best_ms": best_ms, "prev_best_ms": prev, "new_record": new_record, "valid": director.valid,
 		"splits": Array(director.splits_ms), "drift": drift_score.total, "drift_best_chain": drift_score.best_chain,
@@ -1112,6 +1119,8 @@ func _on_finished(final_ms: int) -> void:
 
 func _process(delta: float) -> void:
 	_log_timing(delta)
+	if hud != null and hud.banner_showing():
+		hud.queue_redraw()                     # the banner's chequers roll
 	touch_controls.suppressed = get_tree().paused or hud.results_panel.visible or hud.rotate_panel.visible
 	_update_tilt(delta)
 	var stats := perf.stats()
@@ -1388,6 +1397,7 @@ var _net_finish_sent: bool = false
 var _net_grace_armed: bool = false     ## own finish: short wait for a finish message already in flight
 var _net_grace_over: bool = false
 const NET_SEND_S := 0.1
+const NET_BANNER_S := 1.2              ## "FINISH!" banner before the online result card
 
 
 ## Behind the loading card: tell the other player this course is ready; PLAYER 1 says GO once both are.
@@ -1445,8 +1455,10 @@ func _net_result() -> void:
 	var mine := float(hud.results.get("final_ms", 0)) / 1000.0
 	if rival_finish_s >= 0.0:
 		vs.erase("pending")
-		vs["win"] = mine <= rival_finish_s
-		vs["gap_s"] = absf(rival_finish_s - mine)
+		var r := NetResult.shown(mine, rival_finish_s, 99.0, net.room.latency)
+		vs["win"] = r["state"] != "lose"
+		vs["draw"] = r["state"] == "draw"
+		vs["gap_s"] = float(r["gap"])
 	elif _net_left:
 		vs.erase("pending")
 		vs["win"] = true
@@ -1463,7 +1475,7 @@ func _net_result() -> void:
 		vs["pending"] = true
 		if not _net_grace_armed:
 			_net_grace_armed = true
-			get_tree().create_timer(clampf(net.room.latency * 2.0 + 0.25, 0.25, 0.9), true, false, true).timeout.connect(func() -> void:
+			get_tree().create_timer(NetResult.grace(net.room.latency), true, false, true).timeout.connect(func() -> void:
 				_net_grace_over = true
 				_net_result())
 	if vs.has("ahead") and rival_finish_s >= 0.0:

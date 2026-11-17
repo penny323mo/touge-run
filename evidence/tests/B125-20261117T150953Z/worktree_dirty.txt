@@ -1,0 +1,12 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+?? evidence/tests/B125-20261117T150953Z/
+?? evidence/web/LOCAL124-close-p1-banner.png
+?? evidence/web/LOCAL124-close-p1-card.png
+?? evidence/web/LOCAL124-close-p2-card.png
+?? game/scripts/net/net_result.gd
+?? game/scripts/net/net_result.gd.uid
+?? tests/unit/test_net_result.gd
+?? tests/unit/test_net_result.gd.uid
