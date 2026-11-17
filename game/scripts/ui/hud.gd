@@ -453,6 +453,8 @@ func _draw_results(vp: Vector2) -> void:
 			vtxt = Loc.t("Waiting for %s to finish...") % String(vs["rival"])
 		elif vs.get("left", false):
 			vtxt = Loc.t("%s left the race") % String(vs["rival"])
+		elif vs.get("ahead", false):
+			vtxt = Loc.t("First across the line: %s is still racing") % String(vs["rival"])
 		if vs.get("escaped", false):
 			vtxt = Loc.t("%s got away") % String(vs["rival"])
 		if vs.get("chase", false):

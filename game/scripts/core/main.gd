@@ -1385,6 +1385,8 @@ var _net_age: float = 0.0              ## seconds since the last state report
 var _net_send_t: float = 0.0
 var _net_left: bool = false
 var _net_finish_sent: bool = false
+var _net_grace_armed: bool = false     ## own finish: short wait for a finish message already in flight
+var _net_grace_over: bool = false
 const NET_SEND_S := 0.1
 
 
@@ -1450,8 +1452,22 @@ func _net_result() -> void:
 		vs["win"] = true
 		vs["gap_s"] = 0.0
 		vs["left"] = true
+	elif _net_grace_over:
+		# first across the line: the result is known now. The gap follows when the other player finishes.
+		vs.erase("pending")
+		vs["win"] = true
+		vs["gap_s"] = 0.0
+		vs["ahead"] = true
 	else:
+		# a moment (one message delay, < 1 s) in case the other player's finish is already on its way
 		vs["pending"] = true
+		if not _net_grace_armed:
+			_net_grace_armed = true
+			get_tree().create_timer(clampf(net.room.latency * 2.0 + 0.25, 0.25, 0.9), true, false, true).timeout.connect(func() -> void:
+				_net_grace_over = true
+				_net_result())
+	if vs.has("ahead") and rival_finish_s >= 0.0:
+		vs.erase("ahead")
 	hud.queue_redraw()
 
 

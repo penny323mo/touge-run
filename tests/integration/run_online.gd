@@ -123,7 +123,10 @@ func _run() -> void:
 	main.set("rival_finish_s", -1.0)
 	hud.results = {"final_ms": 61300, "versus": {"win": true, "gap_s": 0.5, "rival": "x"}}
 	main.call("_net_result")
-	_check(bool(hud.results["versus"].get("pending", false)), "own finish first: the card waits for PLAYER 2's time")
+	_check(bool(hud.results["versus"].get("pending", false)), "own finish first: a moment's wait for a finish already on its way")
+	await _wait(1.0)
+	var first: Dictionary = hud.results["versus"]
+	_check(not first.get("pending", false) and first["win"] and first.get("ahead", false), "...then, within a second, YOU WIN while PLAYER 2 is still racing (%s)" % str(first))
 	main.set("rival_finish_s", keep)
 	main.call("_net_result")
 	var vs: Dictionary = hud.results["versus"]

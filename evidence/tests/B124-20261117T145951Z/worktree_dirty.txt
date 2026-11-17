@@ -1,0 +1,7 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M tests/integration/run_online.gd
+?? evidence/tests/B124-20261117T145951Z/
+?? evidence/web/LOCAL124-first-p1.png

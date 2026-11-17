@@ -125,7 +125,7 @@ const ZH := {
 	"PLAYER 1": "玩家一", "PLAYER 2": "玩家二", "YOU": "你", "waiting...": "等緊加入…", "(PLAYER 1 chooses)": "（玩家一揀）",
 	"Tell the other player the room code": "將房號話畀對手知", "Both here: press START RACE": "齊人！撳「開始對戰」",
 	"Waiting for PLAYER 1 to start": "等玩家一開始", "(test mode: only tabs of this browser can meet)": "（測試模式：只限同一個瀏覽器嘅分頁）",
-	"Waiting for the other player...": "等緊對手…", "Waiting for %s to finish...": "等緊%s衝線…", "%s left the race": "%s離開咗比賽", "The other player has left": "對手已離開",
+	"Waiting for the other player...": "等緊對手…", "Waiting for %s to finish...": "等緊%s衝線…", "%s left the race": "%s離開咗比賽", "First across the line: %s is still racing": "第一個衝線！%s仲未到", "The other player has left": "對手已離開",
 	"STEER ASSIST: STRONG": "轉向輔助：強", "STEER ASSIST: NORMAL": "轉向輔助：普通",
 	"EASY MODE: ON": "簡易模式：開（自動油門＋煞車＋轉向輔助）", "EASY MODE: OFF": "簡易模式：關",
 	
