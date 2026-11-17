@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+e2f6bccf  files 12  failures 0  index cache-control: no-cache
+prod e2f6bccf: course map highlight change only (menu); smoke above
