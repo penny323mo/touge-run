@@ -256,7 +256,6 @@ func _ready() -> void:
 		_quality_locked = true
 	if web.query_param("auto") == "1" and track_path != null:
 		_auto = PathDriver.new(track_path)
-		_auto.index = track_path.nearest_index(car.global_position)
 	# Dev aid: ?quality=low applies every step of the quality ladder at once (what the slowest device ends up with).
 	if web.query_param("quality") == "low" or SaveService.option("quality_low", false):
 		set_quality_low(true)
@@ -265,6 +264,8 @@ func _ready() -> void:
 	if track_path != null and s_param.is_valid_float():
 		car.reset_to_spawn(TrackBuilder.spawn_transform(track_path, clampf(s_param.to_float(), 0.0, track_path.length - 5.0)))
 		camera.snap_to_target()
+	if _auto != null:
+		_auto.index = track_path.nearest_index(car.global_position)      # after the dev start has moved the car
 	web.layout_changed.connect(_on_layout_changed)
 	get_tree().root.size_changed.connect(_on_layout_changed)   # desktop windows and fold / unfold
 	ScreenFit.apply(get_tree())
@@ -529,7 +530,15 @@ func _slow_after_flag(c: ArcadeCar, dt: float) -> void:
 			c.nudge(-c.velocity.normalized() * minf(9.0 * dt, v))     # time up: roll to a stop wherever it is
 		return
 	# Only in the run-off itself: a car put back somewhere else on the course is left alone.
-	if v > 0.3 and track_path.distance_at(track_path.nearest_index(c.global_position)) >= director.finish_s - 5.0:
+	var at := track_path.distance_at(track_path.nearest_index(c.global_position))
+	var in_runoff := at >= director.finish_s - 5.0
+	if lap_length > 0.0 and int(track_def.get("laps", 1)) > 1:
+		# Circuit: every lap lies on the same road, so a whole-path search answers with lap 1. The
+		# run-off is the stretch of the LAP from the line onwards, carrying on round onto the grid straight.
+		var d := fposmod(at, lap_length)
+		var line := fposmod(director.finish_s, lap_length)
+		in_runoff = fposmod(d - (line - 5.0), lap_length) <= 200.0
+	if v > 0.3 and in_runoff:
 		c.nudge(-c.velocity.normalized() * minf(14.0 * dt, v))
 
 

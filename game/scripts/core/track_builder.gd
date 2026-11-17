@@ -728,15 +728,16 @@ static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, labe
 		line.rotation.x = -PI * 0.5
 		line.position = Vector3(0, 0.03, 0)
 		g.add_child(line)
-		for x: float in [-6.4, 6.4]:
-			g.add_child(_box(Vector3(0.12, 3.2, 0.12), Vector3(x, 1.6, 0), dark))
+		# flags fly from masts on the arch's two top corners, clear of the roadside bushes
+		for x: float in [-4.9, 4.9]:
+			g.add_child(_box(Vector3(0.12, 3.4, 0.12), Vector3(x, h + 1.7, 0), dark))
 			for face_z: float in [-0.04, 0.04]:
 				var f := MeshInstance3D.new()
 				var fq := QuadMesh.new()
-				fq.size = Vector2(1.4, 1.0)
+				fq.size = Vector2(2.2, 1.5)
 				f.mesh = fq
 				f.material_override = fmat
-				f.position = Vector3(x + signf(x) * 0.75, 2.6, face_z)
+				f.position = Vector3(x + signf(x) * 1.16, h + 2.6, face_z)
 				g.add_child(f)
 	track.add_child(g)
 

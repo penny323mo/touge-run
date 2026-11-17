@@ -82,6 +82,14 @@ func _track(def: Dictionary, rev: bool) -> void:
 	notes.append("finished=%s time=%.1f s, avg %.0f km/h, top %.0f km/h, max lateral dev %.2f m, wall hits %d, airborne frames %d, max below road %.2f m, grip %.2f" % [
 		finished, t, (finish_s - path.distance_at(i0)) / t * 3.6, top, max_dev, car.telemetry.wall_hits, air, max_below, float(theme["grip"])])
 	if not finished: fails.append("did not reach finish (s=%.0f / %.0f)" % [driver.progress(), finish_s])
+	if finished and bool(def.get("circuit", false)):
+		# past the flag the game brings the car to rest by itself; on a circuit the lap carries on round
+		# with no wall at the end, so nothing else would stop it
+		for k in 420:
+			car.set_input(VehicleInputFrame.new())
+			await physics_frame
+		notes.append("7 s after the flag: %.1f km/h" % car.telemetry.speed_kmh)
+		if car.state.speed() > 1.5: fails.append("circuit: car still rolling at %.0f km/h 7 s after the flag" % car.telemetry.speed_kmh)
 	if t < 50.0 or t > 240.0: fails.append("run time %.1f s outside 50..240 s" % t)
 	if max_below > 1.5: fails.append("fell through road")
 	if car.telemetry.resets > 0: fails.append("fell out of world (auto reset)")
