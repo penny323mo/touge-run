@@ -1,0 +1,78 @@
+{
+  "build_id": "0.1.0-m0+f92c099b",
+  "commit": "f92c099b5410c217222ecb5e5b63cc12d496fb61",
+  "dirty_tracked_files": 0,
+  "built_utc": "2026-11-17T15:50:45Z",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "export_mode": "release",
+  "preset": "Web (single-thread, Compatibility/WebGL2)",
+  "build_sha256": "10fcb9becc415f05e778cfd1431cfdb1bd17e73caf356d650c2b694bb3433d4a",
+  "total_bytes": 103825869,
+  "files": [
+    {
+      "path": "CREDITS.txt",
+      "sha256": "1ed6d71548238b0b1ed54f2b188a9e5609202bdd71094ed5ffaae7169f5d2a9c",
+      "bytes": 2110
+    },
+    {
+      "path": "g_f92c099b_155045.apple-touch-icon.png",
+      "sha256": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+      "bytes": 11944
+    },
+    {
+      "path": "g_f92c099b_155045.audio.position.worklet.js",
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+      "bytes": 2973
+    },
+    {
+      "path": "g_f92c099b_155045.audio.worklet.js",
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "bytes": 7298
+    },
+    {
+      "path": "g_f92c099b_155045.icon.png",
+      "sha256": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+      "bytes": 5700
+    },
+    {
+      "path": "g_f92c099b_155045.js",
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+      "bytes": 279815
+    },
+    {
+      "path": "g_f92c099b_155045.pck",
+      "sha256": "89b2bb625a34143711a127c60ca59ffb913e753b0f5d4d1774f38ff1c5ab2a82",
+      "bytes": 63963764
+    },
+    {
+      "path": "g_f92c099b_155045.png",
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+      "bytes": 21443
+    },
+    {
+      "path": "g_f92c099b_155045.wasm",
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+      "bytes": 39514754
+    },
+    {
+      "path": "index.html",
+      "sha256": "6e99b29413679871b219780b85665d0339fb52f2b8ab2a91641a4dbc1e92855f",
+      "bytes": 5610
+    },
+    {
+      "path": "touge_shell.css",
+      "sha256": "761ead3783a8396c569cd2d68a3a702e2ad483693ff576d6237f93f79ada302e",
+      "bytes": 1394
+    },
+    {
+      "path": "touge_shell.js",
+      "sha256": "f062f07a4d00ce48a286d54c462c5bc2df1fc55b27071628a352f4d30b3210cc",
+      "bytes": 8121
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "8e278d386a85bfca552a30c2c2eabd0c8ed910cefa0c305e2a4a313a7c11591f",
+      "bytes": 943
+    }
+  ]
+}
