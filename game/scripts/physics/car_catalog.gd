@@ -7,7 +7,7 @@ extends RefCounted
 
 const BASE_SPEC := "res://game/resources/cars/proto_a.tres"
 ## Door lettering of the tofu hatch: "Mountain-road tofu shop (private use)". An invented shop.
-const TOFU_DOOR_TEXT := "山道豆腐店（自家用）"
+const TOFU_DOOR_TEXT := "山道とうふ店（自家用）"
 
 static func all() -> Array:
 	return [
@@ -22,12 +22,13 @@ static func all() -> Array:
 		{"id": "sedan", "name": "STREET SEDAN", "tag": "Light and easy", "body": "sedan", "paint": Color(0.06, 0.2, 0.62),
 			"spec": {"length": 4.4, "width": 1.9, "wheelbase": 2.47, "wheel_radius": 0.39, "max_speed": 46.0, "engine_accel": 8.2,
 				"steering_response": 2.6, "max_lateral_accel": 11.5, "drift_grip": 2.3}},
-		# Homage to the downhill-tofu-delivery legend of mountain-pass racing fiction: an original CC0
-		# compact body in a white / black two-tone with an invented shop name. No real marque, model
-		# code, character or shop name from any existing work is used (Master Plan: no unlicensed material).
-		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "liftback", "paint": Color(0.84, 0.84, 0.81), "rim": Color(0.07, 0.07, 0.075),
-			"two_tone": Color(0.03, 0.03, 0.035), "two_tone_split": 0.29, "door_text": TOFU_DOOR_TEXT,
-			"spec": {"length": 4.2, "width": 1.63, "wheelbase": 2.4, "wheel_radius": 0.307, "max_speed": 47.5, "engine_accel": 8.6,
+		# Homage to the downhill-tofu-delivery legend of mountain-pass racing fiction: a low-poly 80s
+		# liftback (model by IvOfficial, CC-BY 3.0, supplied by Penny; maker lettering removed) in white
+		# over black, with door lettering in the same form but an INVENTED shop name. No character or
+		# shop name from any existing work is used (Master Plan: no unlicensed material).
+		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "tofu", "paint": Color(0.84, 0.84, 0.81),
+			"door_text": TOFU_DOOR_TEXT, "door_text_place": {"x": 0.816, "y": 0.757, "z": -0.29, "tilt": 17.0, "char": 0.066},
+			"spec": {"length": 4.2, "width": 1.68, "wheelbase": 2.37, "wheel_radius": 0.297, "max_speed": 47.5, "engine_accel": 8.6,
 				"steering_response": 2.9, "max_lateral_accel": 12.6, "drift_grip": 2.0, "drift_steer_gain": 1.7}},
 		# Concept bodies by Unity Fan (public domain / CC0) and (TRACK RACER, the AI-generated body supplied by Penny, was withdrawn 2026-11-16: its surface is lumpy and blotchy; files kept): see licenses/LICENSE_LEDGER.md.
 		{"id": "hyper", "name": "HYPER GT", "tag": "Wide and low: very fast, needs room", "body": "hyper", "paint": Color(0.03, 0.42, 0.22),
@@ -96,7 +97,7 @@ static func set_paint_index(id: String, i: int) -> void:
 ## `paint_i` < 0 = the car's default colour (rivals, traffic).
 static func look(def: Dictionary, paint_i: int = -1) -> Dictionary:
 	var l := {"body": def["body"], "paint": def["paint"] if paint_i < 0 else paints(def["id"])[clampi(paint_i, 0, paints(def["id"]).size() - 1)][1]}
-	for k: String in ["two_tone", "two_tone_split", "door_text", "rim"]:
+	for k: String in ["two_tone", "two_tone_split", "door_text", "door_text_place", "rim"]:
 		if def.has(k):
 			l[k] = def[k]
 	return l

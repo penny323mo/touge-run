@@ -5,7 +5,8 @@ extends SceneTree
 ##   CAR_SRC=unityfan/coupe40.glb CAR_ID=coupe godot --headless --path . --script tools/build_concept_car.gd
 ## Optional: CAR_WHEELS=<id> takes the wheels of an already packed car instead (scaled to
 ## CAR_WHEEL_R="front,rear" radii at CAR_HUBS="x,front_z,rear_z"), CAR_TEXTURE=<res path> keeps the
-## body's UVs and uses that texture (material "Photo").
+## UVs of the surfaces whose material is "Textured" and gives them that texture, as role "Photo" or
+## CAR_TEXTURE_ROLE ("Atlas" = palette-coloured low-poly parts).
 
 const SRC := "../_toolchain/assets_src/cars/"
 const OUT := "res://game/assets/models/cars/"
@@ -55,7 +56,8 @@ func _bake(mi: MeshInstance3D, xf: Transform3D, id: String, keep_uv: bool, mats:
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out)
 		var src := mi.mesh.surface_get_material(s) as BaseMaterial3D
 		var textured := keep_uv and src.resource_name == "Textured"
-		var role := "Photo" if textured else _role(src.resource_name, id)
+		var tex_role := OS.get_environment("CAR_TEXTURE_ROLE") if OS.get_environment("CAR_TEXTURE_ROLE") != "" else "Photo"
+		var role := tex_role if textured else _role(src.resource_name, id)
 		if not mats.has(role):
 			var m := StandardMaterial3D.new()
 			m.resource_name = role
@@ -97,7 +99,7 @@ func _run() -> void:
 		# wheels keep their hub as origin: bake rotation / scale only, then place the node on the hub
 		var xf := src_mi.global_transform
 		var hub := Vector3.ZERO if is_body else xf.origin
-		mi.mesh = _bake(src_mi, xf if is_body else Transform3D(xf.basis, Vector3.ZERO), id, is_body and OS.get_environment("CAR_TEXTURE") != "", mats)
+		mi.mesh = _bake(src_mi, xf if is_body else Transform3D(xf.basis, Vector3.ZERO), id, OS.get_environment("CAR_TEXTURE") != "", mats)
 		mi.position = hub
 		scene_root.add_child(mi)
 		mi.owner = scene_root

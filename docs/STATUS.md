@@ -524,6 +524,15 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 修咗一個舊 bug：`transform_at` 嘅座標係鏡像，字會反轉；龍門改用 `Basis.looking_at`。
 - 測試：全套通過（evidence/tests/B115-*）；截圖 `evidence/web/LOCAL115-*`。
 
+**B116–B117（2026-11-17）終點旗、賽車場衝線後停車、豆腐車換 AE86 模型**
+- 終點格仔旗由護欄外（被灌木遮住）改為插喺龍門兩個頂角上面。
+- Bug：賽車場（多圈）衝線後架車唔會自動減速。`_slow_after_flag` 用成條比賽路徑搵最近點，多圈時永遠答第一圈，所以判斷「未到終點區」。改為按一圈內嘅位置判斷（終點線起計 200 m）。T2-track 新增「賽車場衝線 7 秒後要停低」（修正前 26–114 km/h，修正後 0）。
+- T2-track 嘅新手全油門步驟改用 `restart_run`（同玩家撳「再嚟一次」一樣），唔再喺比賽已完結嘅狀態下直接搬車。
+- TOFU HATCH 車身換成 Penny 提供嘅 "Toyota AE86" by IvOfficial（poly.pizza，CC-BY 3.0，已署名）。`tools/blender/prep_palette_car.py`：剔走車頭車尾車廠字樣，白色車身拆成可換色材質（5 隻色照用），其餘用原本調色盤貼圖。舊自建車身（liftback）只留畀車流用。
+- 車門字樣：「山道とうふ店（自家用）」，喺車門白色位、跟車門傾斜 17°。**冇用《頭文字D》原文「藤原とうふ店」**（Master Plan 規定；遊戲係公開發佈）。
+- 測試：全套通過（evidence/tests/B117-*）；截圖 `evidence/web/LOCAL116-*`、`LOCAL117-*`。
+- 未驗證：真 iPhone／iPhone Duo。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

@@ -124,7 +124,7 @@ func _track(def: Dictionary, rev: bool) -> void:
 	# Beginner run: throttle pinned, no braking, full-stick steering. The car must still get round
 	# (drifts scrub the speed) without being pinned on a wall. This is the "not too hard" criterion.
 	if not rev:
-		car.reset_to_spawn()
+		main.call("restart_run")              # as the player does (RETRY): back on the grid with the race re-armed
 		for i in 30:
 			car.set_input(VehicleInputFrame.new())
 			await physics_frame

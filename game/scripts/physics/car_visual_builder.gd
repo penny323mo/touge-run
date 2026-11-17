@@ -108,7 +108,7 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 		if look.has("two_tone"):
 			_two_tone(visual, paint, look["two_tone"], float(look.get("two_tone_split", 0.5)))
 		if String(look.get("door_text", "")) != "":
-			_door_text(visual, spec, String(look["door_text"]))
+			_door_text(visual, spec, String(look["door_text"]), look.get("door_text_place", {}))
 	else:
 		_build_procedural(holder, visual, spec, paint)
 	_contact_shadow(visual, spec)
@@ -273,21 +273,24 @@ static func _paint_rims(visual: Node3D, colour: Color) -> void:
 
 
 ## Lettering on both doors (the delivery-car look). Sits a hair outside the widest point of the body.
-static func _door_text(visual: Node3D, spec: CarSpec, text: String) -> void:
+## `place` (optional): {"x": door surface from the centreline, "y", "z": centre of the lettering,
+## "tilt": degrees the door leans in, "char": character height in metres}.
+static func _door_text(visual: Node3D, spec: CarSpec, text: String, place: Dictionary = {}) -> void:
 	var body := visual.get_node("Body") as Node3D
+	var char_h := float(place.get("char", 0.08))
 	for sx: float in [-1.0, 1.0]:
 		var l := Label3D.new()
 		l.name = "DoorText"
 		l.text = text
 		l.font = load("res://game/assets/fonts/ui_tc.ttf")
-		l.font_size = 64
-		l.pixel_size = 0.00125
+		l.font_size = 128                      # drawn large and scaled down: stays sharp on the showroom close-up
+		l.pixel_size = char_h / 128.0
 		l.modulate = Color(0.04, 0.04, 0.045)
 		l.outline_size = 0
 		l.shaded = false
 		l.double_sided = false
-		l.position = Vector3(sx * (spec.width * 0.5 + 0.004), 0.66, -0.2)
-		l.rotation.y = sx * PI * 0.5
+		l.position = Vector3(sx * (float(place.get("x", spec.width * 0.5)) + 0.005), float(place.get("y", 0.66)), float(place.get("z", -0.2)))
+		l.rotation = Vector3(-deg_to_rad(float(place.get("tilt", 0.0))), sx * PI * 0.5, 0.0)
 		body.add_child(l)
 
 

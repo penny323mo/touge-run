@@ -1,0 +1,25 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M tests/integration/run_track_tests.gd
+ M tools/build_concept_car.gd
+?? evidence/tests/B117-20261117T073927Z/
+?? evidence/web/LOCAL117-door-0.png
+?? evidence/web/LOCAL117-door-1.png
+?? evidence/web/LOCAL117-door-2.png
+?? evidence/web/LOCAL117-door-3.png
+?? evidence/web/LOCAL117-door-4.png
+?? evidence/web/LOCAL117-door-5.png
+?? evidence/web/LOCAL117-door-6.png
+?? evidence/web/LOCAL117-door-7.png
+?? evidence/web/LOCAL117-tofu-menu-0.png
+?? evidence/web/LOCAL117-tofu-menu-1.png
+?? evidence/web/LOCAL117-tofu-menu-2.png
+?? evidence/web/LOCAL117-tofu-menu-3.png
+?? evidence/web/LOCAL117-tofu-menu-4.png
+?? evidence/web/LOCAL117-tofu-menu-5.png
+?? evidence/web/LOCAL117-tofu-race.png
+?? game/assets/models/cars/tofu.scn
+?? game/assets/models/cars/tofu_palette.png
+?? game/assets/models/cars/tofu_palette.png.import
+?? tools/blender/prep_palette_car.py
