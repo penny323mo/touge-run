@@ -1,0 +1,2 @@
+smoke https://touge-run-five.vercel.app  build 0.1.0-m0+80ec216c  files 12  failures 0  index cache-control: no-cache
+first deploy attempt BLOCKED by Vercel (commit author not a project member, git metadata attached since the GitHub remote was added); tools/deploy_vercel.sh now deploys from a copy outside the work tree; retry READY. playwright prod check 80ec216c: finish and checkpoint arches (PROD87-*.png); fps / console as returned by the check

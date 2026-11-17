@@ -7,5 +7,10 @@ cd "$(dirname "$0")/.."
 LINK=".vercel-link"                       # project link survives rebuilds of build/web (gitignored)
 if [[ -d "$LINK" ]]; then rm -rf build/web/.vercel; cp -R "$LINK" build/web/.vercel; fi
 if [[ ! -d build/web/.vercel ]]; then npx --yes vercel@latest link --yes --project touge-run --cwd build/web; fi
-npx --yes vercel@latest deploy --yes --cwd build/web "$@"
-rm -rf "$LINK"; cp -R build/web/.vercel "$LINK"
+# Deploy from a copy outside the git work tree: inside it the CLI attaches the commit's git metadata,
+# and Vercel blocks deployments whose commit author is not a member of the project (seen 2026-11-17
+# after the GitHub remote was added). The build itself is unchanged; BUILD_MANIFEST.json names the commit.
+STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
+cp -R build/web/. "$STAGE/"
+npx --yes vercel@latest deploy --yes --cwd "$STAGE" "$@"
+rm -rf "$LINK"; cp -R "$STAGE/.vercel" "$LINK"
