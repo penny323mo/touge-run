@@ -315,7 +315,7 @@ func _ready() -> void:
 	hud.retry_button.pressed.connect(restart_run)
 	hud.results_menu_button.pressed.connect(go_to_menu)
 	hud.next_button.pressed.connect(next_course)
-	hud.title_text = "%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
+	hud.title_text = "%s%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (LONG)") if track_def.has("base") else "", Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
 	if rival != null:
 		hud.title_text += "  /  %s " % (Loc.t("LEAD" if chase.lead else "CHASE") if chase != null else "VS") + String(rival_def["name"])
 	if drift_run:

@@ -53,7 +53,7 @@ func test_grade_is_smooth_and_drivable() -> void:
 
 
 func test_bake_matches_centreline_for_every_track() -> void:
-	for def: Dictionary in TrackCatalog.all():
+	for def: Dictionary in TrackCatalog.every():
 		var key := TrackCatalog.file_key(def)
 		var info: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://game/assets/models/%s_bake.json" % key))
 		check(info is Dictionary, "%s bake info present" % key)
@@ -63,7 +63,7 @@ func test_bake_matches_centreline_for_every_track() -> void:
 
 
 func test_every_track_is_valid() -> void:
-	for def: Dictionary in TrackCatalog.all():
+	for def: Dictionary in TrackCatalog.every():
 		var p := TrackCatalog.build_path(def)
 		var min_sep := INF
 		var circuit := bool(def.get("circuit", false))
@@ -104,7 +104,7 @@ func test_car_catalog_specs_are_sane() -> void:
 
 
 func test_reversed_path_mirrors_the_forward_one() -> void:
-	for def: Dictionary in TrackCatalog.all():
+	for def: Dictionary in TrackCatalog.every():
 		var f := TrackCatalog.build_path(def)
 		var r := TrackCatalog.build_path(def, true)
 		var n := f.count()

@@ -29,7 +29,10 @@ func _initialize() -> void:
 	noise2.frequency = 0.05
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	var ok := true
-	for def: Dictionary in TrackCatalog.all():
+	var only := OS.get_environment("BAKE_ONLY")           # e.g. BAKE_ONLY=trk01l: just that course
+	for def: Dictionary in TrackCatalog.every():
+		if only != "" and TrackCatalog.file_key(def) != only:
+			continue
 		ok = _bake_one(def) and ok
 	quit(0 if ok else 1)
 
@@ -48,6 +51,9 @@ func _bake_one(def: Dictionary) -> bool:
 	bk = TrackTheme.get_theme(def["theme"])["bake"]
 	path = TrackCatalog.build_path(def)
 	cur_def = def
+	if def.has("base"):                       # long version: as densely wooded as the short one
+		bk = (bk as Dictionary).duplicate()
+		bk["tree_count"] = int(float(bk["tree_count"]) * path.length / TrackCatalog.build_path(TrackCatalog.get_def(def["base"])).length)
 	ctrl.clear()
 	ctrl_res.clear()
 	_fit_plane()

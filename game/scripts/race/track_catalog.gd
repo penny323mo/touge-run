@@ -254,8 +254,31 @@ static func all() -> Array:
 	]
 
 
+## Every course that can be raced: the listed ones plus the LONG version of each course that has one
+## (id + "L": the same road carried on by TrackLong.EXT; own records, own baked scenery).
+static var _every: Array = []
+
+static func every() -> Array:
+	if _every.is_empty():
+		_every = all()
+		for d: Dictionary in all():
+			if TrackLong.EXT.has(d["id"]):
+				var ext: Dictionary = TrackLong.EXT[d["id"]]
+				var segs: Array = (d["segments"] as Array).duplicate()
+				segs.append_array(ext["ext"])
+				_every.append({"id": String(d["id"]) + "L", "name": d["name"], "theme": d["theme"], "segments": segs, "start_y": d["start_y"],
+					"long": true, "base": d["id"], "tunnels": ext["tunnels"], "blurb": d["blurb"]})
+	return _every
+
+
+## The LONG (or, from a long one, the short) version of course `id`; `id` itself when there is none.
+static func variant(id: String, long_course: bool) -> String:
+	var base := String(get_def(id).get("base", id))
+	return base + "L" if long_course and TrackLong.EXT.has(base) else base
+
+
 static func get_def(id: String) -> Dictionary:
-	for d: Dictionary in all():
+	for d: Dictionary in every():
 		if d["id"] == id:
 			return d
 	return all()[0]

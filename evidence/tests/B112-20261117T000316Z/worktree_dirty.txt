@@ -1,0 +1,70 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/race/ghost_run.gd
+ M game/scripts/race/track_catalog.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_game_config.gd
+ M tests/unit/test_medals.gd
+ M tests/unit/test_track.gd
+ M tools/bake_tracks.gd
+ M tools/track_stats.gd
+?? evidence/tests/B112-20261117T000316Z/
+?? game/assets/models/trk01l_bake.json
+?? game/assets/models/trk01l_bushes.res
+?? game/assets/models/trk01l_terrain.res
+?? game/assets/models/trk01l_trees.res
+?? game/assets/models/trk01l_trees_b.res
+?? game/assets/models/trk01l_tufts.res
+?? game/assets/models/trk02l_bake.json
+?? game/assets/models/trk02l_bushes.res
+?? game/assets/models/trk02l_terrain.res
+?? game/assets/models/trk02l_trees.res
+?? game/assets/models/trk02l_trees_b.res
+?? game/assets/models/trk02l_tufts.res
+?? game/assets/models/trk03l_bake.json
+?? game/assets/models/trk03l_bushes.res
+?? game/assets/models/trk03l_terrain.res
+?? game/assets/models/trk03l_trees.res
+?? game/assets/models/trk03l_trees_b.res
+?? game/assets/models/trk04l_bake.json
+?? game/assets/models/trk04l_buildings.res
+?? game/assets/models/trk04l_terrain.res
+?? game/assets/models/trk04l_trees_b.res
+?? game/assets/models/trk05l_bake.json
+?? game/assets/models/trk05l_bushes.res
+?? game/assets/models/trk05l_terrain.res
+?? game/assets/models/trk05l_trees.res
+?? game/assets/models/trk05l_trees_b.res
+?? game/assets/models/trk05l_tufts.res
+?? game/assets/models/trk06l_bake.json
+?? game/assets/models/trk06l_bushes.res
+?? game/assets/models/trk06l_terrain.res
+?? game/assets/models/trk06l_trees.res
+?? game/assets/models/trk06l_trees_b.res
+?? game/assets/models/trk06l_tufts.res
+?? game/assets/models/trk07l_bake.json
+?? game/assets/models/trk07l_bushes.res
+?? game/assets/models/trk07l_terrain.res
+?? game/assets/models/trk07l_trees.res
+?? game/assets/models/trk07l_trees_b.res
+?? game/assets/models/trk07l_tufts.res
+?? game/resources/ghosts/trk-01l-rev.res
+?? game/resources/ghosts/trk-01l.res
+?? game/resources/ghosts/trk-02l-rev.res
+?? game/resources/ghosts/trk-02l.res
+?? game/resources/ghosts/trk-03l-rev.res
+?? game/resources/ghosts/trk-03l.res
+?? game/resources/ghosts/trk-04l-rev.res
+?? game/resources/ghosts/trk-04l.res
+?? game/resources/ghosts/trk-05l-rev.res
+?? game/resources/ghosts/trk-05l.res
+?? game/resources/ghosts/trk-06l-rev.res
+?? game/resources/ghosts/trk-06l.res
+?? game/resources/ghosts/trk-07l-rev.res
+?? game/resources/ghosts/trk-07l.res
+?? game/scripts/race/track_long.gd
+?? game/scripts/race/track_long.gd.uid
+?? tools/gen_long_courses.gd
+?? tools/gen_long_courses.gd.uid

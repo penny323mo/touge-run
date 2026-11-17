@@ -1,0 +1,14 @@
+{
+  "bake_ms": 4142,
+  "counts": {
+    "bushes": 3704,
+    "trees": 1173,
+    "trees_b": 1826,
+    "tufts": 6211
+  },
+  "grid_m": 8.0,
+  "radius_m": 200.0,
+  "segments_hash": "7ec5f2457b82f98ff96e7ea0fd929a5546e4acf0eb4bda3a61c4fefa2a289cde",
+  "terrain_tris": 66686,
+  "track": "TRK-05L"
+}

@@ -12,6 +12,7 @@ static var versus: int = 0         ## 0 = time attack alone; 1..3 = race a compu
 ## the URL's course.
 static var traffic: bool = false     ## time attack through ordinary traffic (own records; not combined with versus)
 static var rally: bool = false       ## endless rally stage (random road, checkpoint clock); the selected course is not used
+static var long_course: bool = false ## menu: the LONG version of the selected course, where it has one
 static var drift: bool = false       ## drift attack: the course is scored on drift points against a time limit (own records)
 static var rally_seed: int = 0        ## 0 = pick a new stage at the next start
 static var chase_lead: bool = false  ## chase battle the other way round: the player starts in front, the rival hunts
@@ -26,9 +27,12 @@ static var versus_restored: bool = false   ## the saved versus level is read onc
 ## The course after `current` in the catalog, wrapping at the end.
 static func next_track_id(current: String) -> String:
 	var all := TrackCatalog.all()
+	var cur := TrackCatalog.get_def(current)
+	var base := String(cur.get("base", current))
 	for i in all.size():
-		if all[i]["id"] == current:
-			return all[(i + 1) % all.size()]["id"]
+		if all[i]["id"] == base:
+			# stay on the long versions when the player is driving one
+			return TrackCatalog.variant(all[(i + 1) % all.size()]["id"], cur.has("base"))
 	return all[0]["id"]
 
 

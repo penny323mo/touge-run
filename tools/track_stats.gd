@@ -1,7 +1,7 @@
 extends SceneTree
 ## Prints stats + ASCII map for every track: godot --headless --path . --script tools/track_stats.gd
 func _initialize() -> void:
-	for def: Dictionary in TrackCatalog.all():
+	for def: Dictionary in TrackCatalog.every():
 		var p := TrackCatalog.build_path(def)
 		var n := p.count()
 		var mn := Vector3(INF, INF, INF)

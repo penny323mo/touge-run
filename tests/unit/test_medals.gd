@@ -24,7 +24,7 @@ func test_next_rank_ladder() -> void:
 
 
 func test_every_course_has_a_pace_lap() -> void:
-	for def: Dictionary in TrackCatalog.all():
+	for def: Dictionary in TrackCatalog.every():
 		for rev: bool in [false, true]:
 			var key := TrackCatalog.run_key(def, rev)
 			var ms := Medals.pace_ms(key)

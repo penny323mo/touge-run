@@ -1,0 +1,12 @@
+{
+  "bake_ms": 2660,
+  "counts": {
+    "buildings": 872,
+    "trees_b": 294
+  },
+  "grid_m": 8.0,
+  "radius_m": 200.0,
+  "segments_hash": "2e2408f3ca85e6d7e749c1eebf2b991199740ce3476865b4549b68c2d4078533",
+  "terrain_tris": 67980,
+  "track": "TRK-04L"
+}

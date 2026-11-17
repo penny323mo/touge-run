@@ -40,3 +40,20 @@ func test_every_car_comes_in_several_colours_and_the_choice_is_saved() -> void:
 	CarCatalog.set_paint_index("coupe", 7)
 	check(CarCatalog.paint_index("coupe") == 2, "past the end wraps round")
 	SaveService.wipe()
+
+
+func test_long_versions_of_the_point_to_point_courses() -> void:
+	var listed := TrackCatalog.all().size()
+	check(TrackCatalog.every().size() == listed + TrackLong.EXT.size() and TrackLong.EXT.size() == 7, "seven courses have a LONG version (%d)" % TrackLong.EXT.size())
+	var long_def := TrackCatalog.get_def("TRK-02L")
+	var short_def := TrackCatalog.get_def("TRK-02")
+	check(long_def["id"] == "TRK-02L" and long_def["base"] == "TRK-02" and bool(long_def["long"]), "TRK-02L is the long version of TRK-02")
+	var lp := TrackCatalog.build_path(long_def)
+	var sp := TrackCatalog.build_path(short_def)
+	check(lp.length > sp.length * 1.8 and lp.positions[40].is_equal_approx(sp.positions[40]), "same road, carried on to about twice the distance (%.0f m vs %.0f m)" % [lp.length, sp.length])
+	check(TrackCatalog.run_key(long_def, false) != TrackCatalog.run_key(short_def, false) and TrackCatalog.file_key(long_def) == "trk02l", "own records and own baked scenery")
+	check(TrackCatalog.variant("TRK-02", true) == "TRK-02L" and TrackCatalog.variant("TRK-02L", false) == "TRK-02", "switching length")
+	check(TrackCatalog.variant("TRK-09", true) == "TRK-09" and TrackCatalog.variant("TRK-08", true) == "TRK-08", "circuits and the sakura stage have one length")
+	check(GameConfig.next_track_id("TRK-01L") == "TRK-02L" and GameConfig.next_track_id("TRK-07L") == "TRK-08", "next course keeps to long versions where they exist")
+	for k: String in ["LENGTH:  SHORT", "LENGTH:  LONG", "LENGTH:  FIXED", " (LONG)"]:
+		check(Loc.ZH.has(k), "translated: " + k)
