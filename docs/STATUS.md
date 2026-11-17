@@ -533,6 +533,10 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 測試：全套通過（evidence/tests/B117-*）；截圖 `evidence/web/LOCAL116-*`、`LOCAL117-*`。
 - 未驗證：真 iPhone／iPhone Duo。
 
+**B118（2026-11-17）AE86 反光調低（Penny：「Ae86 個反光太勁，唔合格」）**
+- 新增每車 `"gloss"`（`CarVisualBuilder.paint_gloss`）：1 = 金屬漆；TOFU HATCH 設 0.25（metallic 約 0.26、roughness 0.44、清漆反射層強度同清漆減到四分一）。低面數大平面用金屬漆會成塊反白。其他車不變。
+- 測試：全套通過（evidence/tests/B118-*）；截圖 `evidence/web/LOCAL118-*`。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

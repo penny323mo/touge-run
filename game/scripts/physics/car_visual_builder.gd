@@ -43,6 +43,7 @@ static var env_sky: Texture2D = null
 static var env_energy: float = 1.0
 static var env_surround: Color = Color(0.12, 0.16, 0.1)      ## what the roadside looks like in a reflection (trees, banks, buildings)
 static var env_ground: Color = Color(0.05, 0.05, 0.055)
+static var paint_gloss: float = 1.0      ## per car (look "gloss"): 1 = metallic lacquer, lower = plainer solid paint for flat low-poly panels
 static var env_sun_dir: Vector3 = Vector3(0.37, 0.77, 0.53)
 static var env_sun_col: Color = Color(1.0, 0.95, 0.86)
 
@@ -98,6 +99,7 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 	visual.name = "Visual"
 	holder.add_child(visual)
 	var paint: Color = look.get("paint", PAINT_COLOR)
+	paint_gloss = float(look.get("gloss", 1.0))
 	var body_id: String = look.get("body", "concept")
 	if body_id == "concept" and ResourceLoader.exists(MODEL_PATH):
 		_build_model(holder, visual, spec, paint)
@@ -346,13 +348,13 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 	match nm:
 		"White", "Orange", "LightBlue":
 			m.albedo_color = paint_base(paint_color, 0.22)
-			m.metallic = 0.72                   # metallic paint: the colour itself mirrors the surroundings
-			m.roughness = 0.26
+			m.metallic = lerpf(0.1, 0.72, paint_gloss)      # metallic paint: the colour itself mirrors the surroundings
+			m.roughness = lerpf(0.5, 0.26, paint_gloss)
 			m.metallic_specular = 0.5
 			m.clearcoat_enabled = true
-			m.clearcoat = 0.6
+			m.clearcoat = 0.6 * paint_gloss
 			m.clearcoat_roughness = 0.12
-			m.next_pass = coat(1.5, 0.07, 0.6)
+			m.next_pass = coat(1.5 * paint_gloss, 0.07, lerpf(2.5, 0.6, paint_gloss))
 		"DarkOrange":                       # lower body / second tone
 			m.albedo_color = paint_color.darkened(0.45)
 			m.metallic = 0.15
