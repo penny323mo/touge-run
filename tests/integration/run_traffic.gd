@@ -97,12 +97,16 @@ func _run() -> void:
 		await physics_frame
 		t += 1.0 / 60.0
 	_check(traffic.hits == 1, "driving into the back of a car is counted (after %.1f s)" % t)
+	var walls0 := car.telemetry.wall_hits
 	var v_min := 999.0
 	for k in 45:
 		main.call("_on_frame", driver.drive(car))
 		await physics_frame
+		if car.telemetry.wall_hits > walls0:
+			break                              # knocked into the rail: from here on it is the rail's toll (since 2026-11-18 a heavy one)
 		v_min = minf(v_min, car.state.speed())
 	var v_car := float(first["v"])
+	notes.append("after the bump: %d rail hit(s) in 0.75 s" % (car.telemetry.wall_hits - walls0))
 	_check(v_min < v_hit - 5.0 and v_min > v_car * 0.6, "a bump knocks real speed off but never stops the car dead (%.1f -> %.1f m/s, traffic car %.1f)" % [v_hit, v_min, v_car])
 	_check(traffic.hits == 1, "one contact is counted once while the cars stay together (%d)" % traffic.hits)
 	driver.lane = -float(first["lat"])

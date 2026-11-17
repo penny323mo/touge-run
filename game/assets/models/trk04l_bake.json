@@ -1,7 +1,7 @@
 {
-  "bake_ms": 2660,
+  "bake_ms": 3586,
   "counts": {
-    "buildings": 872,
+    "buildings": 545,
     "trees_b": 294
   },
   "grid_m": 8.0,

@@ -1,0 +1,26 @@
+ M game/assets/models/trk04_bake.json
+ M game/assets/models/trk04_buildings.res
+ M game/assets/models/trk04l_bake.json
+ M game/assets/models/trk04l_buildings.res
+ M game/assets/models/trk10_bake.json
+ M game/assets/models/trk10_buildings.res
+ M game/scripts/physics/arcade_car.gd
+ M game/scripts/physics/car_fx.gd
+ M game/scripts/physics/car_spec.gd
+ M tests/integration/run_track_tests.gd
+ M tests/integration/run_traffic.gd
+ M tests/unit/test_skid_trail.gd
+ M tools/bake_tracks.gd
+?? evidence/tests/B129-20261117T163331Z/
+?? evidence/tests/B129a-20261117T162108Z/
+?? evidence/web/PROD-city-trk04-1100.png
+?? evidence/web/PROD-city-trk04-200.png
+?? evidence/web/PROD-city-trk04-600.png
+?? evidence/web/PROD-city-trk04L-1100.png
+?? evidence/web/PROD-city-trk04L-200.png
+?? evidence/web/PROD-city-trk04L-600.png
+?? evidence/web/PROD-city-trk10-1100.png
+?? evidence/web/PROD-city-trk10-200.png
+?? evidence/web/PROD-city-trk10-600.png
+?? tests/unit/test_scenery_clearance.gd
+?? tests/unit/test_scenery_clearance.gd.uid

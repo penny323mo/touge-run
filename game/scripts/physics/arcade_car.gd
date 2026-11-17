@@ -31,6 +31,7 @@ var _wheels_all: Array[Node3D] = []
 var _wheel_spin: float = 0.0
 var _body_mesh: Node3D
 var _touching_wall: bool = false
+var _rail_t: float = 0.0                 ## s since the last rail contact (bouncing along a rail still grinds)
 var _vel: Vector3 = Vector3.ZERO
 var _was_on_floor: bool = false
 
@@ -143,8 +144,8 @@ func _assist_yaw() -> float:
 ## more than the road needs, tightening to exactly the road's rate as the car nears the inside edge.
 func _inside_yaw_limit() -> Vector2:
 	var lim := Vector2(-INF, INF)
-	if assist_path == null or spec.assist_strength <= 0.0 or _assist_idx < 0 or state.v_fwd < 5.0:
-		return lim
+	if assist_path == null or spec.assist_strength < 0.3 or _assist_idx < 0 or state.v_fwd < 5.0:
+		return lim                              # normal assist: the player can over-rotate and hit the inside rail
 	var ahead := mini(_assist_idx + 3, assist_path.count() - 1)
 	var k := assist_path.curvature[_assist_idx]
 	if absf(assist_path.curvature[ahead]) > absf(k):
@@ -194,6 +195,7 @@ func _corner_scrub(dt: float, v_before: float) -> void:
 
 func _handle_walls(v: Vector3, dt: float) -> Vector3:
 	var touching := false
+	var pressing := false
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i)
 		var n := c.get_normal()
@@ -216,16 +218,20 @@ func _handle_walls(v: Vector3, dt: float) -> Vector3:
 			touching = true
 			continue
 		var impact := -into
+		pressing = pressing or impact > 0.3
 		v -= n * into  # remove the into-wall component (no bounce)
 		if impact > 0.5:
 			var spd := maxf(v.length() + impact, 1.0)
-			v *= clampf(1.0 - spec.wall_friction * impact / spd, 0.72, 1.0)
+			v *= clampf(1.0 - spec.wall_friction * impact / spd, 0.45, 1.0)
 			state.yaw_rate *= spec.wall_yaw_damping
 			if not _touching_wall:
 				telemetry.wall_hits += 1  # count contact episodes, not frames
 				state.boost_time = 0.0
 				wall_hit.emit(impact)
 		touching = true
+	_rail_t = 0.0 if touching else _rail_t + dt
+	if pressing or _rail_t < 0.25:
+		v *= exp(-spec.wall_scrape * dt)        # leaning on / bouncing along the rail: speed bleeds away
 	_touching_wall = touching
 	return v
 

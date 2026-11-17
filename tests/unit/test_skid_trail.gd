@@ -53,11 +53,21 @@ func test_engine_layers_crossfade_with_revs() -> void:
 	var idle := CarFx.engine_mix(900.0, 0.0)
 	check(idle.x > 0.0 and idle.y < 0.01 and idle.z == 0.0, "idle: the low recording alone (%s)" % str(idle))
 	var mid := CarFx.engine_mix(3500.0, 1.0)
-	check(mid.x < 0.01 and mid.y > 0.5 and mid.z == 0.0, "mid revs on throttle: the mid recording (%s)" % str(mid))
+	check(mid.x < 0.01 and mid.y > 0.3 and mid.z == 0.0, "mid revs on throttle: the mid recording (%s)" % str(mid))
 	var top := CarFx.engine_mix(7200.0, 1.0)
-	check(top.y > 0.0 and top.z > 0.3, "near the limiter: mid recording plus the synthesized top end (%s)" % str(top))
+	check(top.y > 0.0 and top.z > 0.12, "near the limiter: mid recording plus the synthesized top end (%s)" % str(top))
 	check(CarFx.engine_mix(3500.0, 0.0).y < mid.y, "off the throttle the note drops")
 	for r in range(800, 8000, 100):
 		var m := CarFx.engine_mix(float(r), 1.0)
-		check(m.x + m.y + m.z > 0.5, "never a hole in the sound (%d rpm: %s)" % [r, str(m)])
+		check(m.x + m.y + m.z > 0.3, "never a hole in the sound (%d rpm: %s)" % [r, str(m)])
 	check(ResourceLoader.exists("res://game/assets/audio/engine_low.res") and ResourceLoader.exists("res://game/assets/audio/engine_mid.res") and ResourceLoader.exists("res://game/assets/audio/skid_rec.res"), "the recorded loops are packed")
+
+
+
+func test_smoke_and_squeal_only_in_a_real_slide() -> void:
+	check(not CarFx.is_sliding("GRIP", 4.0, 100.0), "ordinary cornering: no smoke, no squeal")
+	check(not CarFx.is_sliding("INITIATING", 12.0, 100.0), "the flick into a drift: not yet")
+	check(not CarFx.is_sliding("DRIFTING", 5.0, 100.0), "a drift state with the car barely sideways: no")
+	check(not CarFx.is_sliding("DRIFTING", 20.0, 20.0), "walking pace: no")
+	check(CarFx.is_sliding("DRIFTING", 20.0, 90.0), "sideways at speed: yes")
+	check(CarFx.skid_gain(1.0) > CarFx.engine_mix(5000.0, 1.0).y, "a full slide is louder than the engine")

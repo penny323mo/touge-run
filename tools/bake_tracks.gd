@@ -520,8 +520,10 @@ func _buildings() -> TreeField:
 			var podium := rng.randf_range(9.0, 21.0)
 			var lat := 9.2 + depth * 0.5
 			var c := path.positions[i] + path.right(i) * side * lat
-			if _terrain(c.x, c.z).y >= lat - 1.0:   # not sitting on another part of the track
-				var yaw := path.headings[i]
+			var yaw := path.headings[i]
+			# every corner and edge of the footprint clear of every road (centre-only let corners
+			# poke into the road on the inside of bends)
+			if _footprint_clear(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(depth, 1.0, w)), c), BUILDING_CLEAR_M):
 				var by := path.positions[i].y - 0.6
 				var col := Color(rng.randf(), rng.randf(), rng.randf())
 				xf.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(depth, podium, w)), Vector3(c.x, by + podium * 0.5, c.z)))
@@ -560,6 +562,18 @@ func _buildings() -> TreeField:
 		cols.append(Color(rng.randf(), rng.randf(), rng.randf()))
 		placed += 1
 	return _field(null, xf, cols)
+
+
+const BUILDING_CLEAR_M := 8.6   ## no building nearer the centreline (road 3.5 + barrier + pavement)
+
+func _footprint_clear(xf: Transform3D, clear: float) -> bool:
+	for sx: float in [-0.5, -0.25, 0.0, 0.25, 0.5]:
+		for sz: float in [-0.5, -0.25, 0.0, 0.25, 0.5]:
+			var p := xf * Vector3(sx, 0.0, sz)
+			var q := path.positions[path.nearest_index(p)]
+			if Vector2(p.x - q.x, p.z - q.z).length() < clear:
+				return false
+	return true
 
 
 ## Street trees in the pavement strip between barrier and buildings (uses the small-tree impostor).

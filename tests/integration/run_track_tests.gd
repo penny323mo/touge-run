@@ -119,7 +119,9 @@ func _track(def: Dictionary, rev: bool) -> void:
 			await physics_frame
 		var gained := (path.nearest_index(car.global_position, i_start) - i_start) * TrackPath.DS
 		notes.append("wedge test: after 5 s progress %.0f m, speed %.0f km/h" % [gained, car.telemetry.speed_kmh])
-		if gained < 20.0 or car.telemetry.speed_kmh < 25.0: fails.append("stays pinned on the rail (progress %.0f m, %.0f km/h)" % [gained, car.telemetry.speed_kmh])
+		# rails cost real speed since 2026-11-18 (Penny: riding the rail to the finish must not pay): the
+		# point here is only that the car gets off the rail and on its way
+		if gained < 20.0 or car.telemetry.speed_kmh < 10.0: fails.append("stays pinned on the rail (progress %.0f m, %.0f km/h)" % [gained, car.telemetry.speed_kmh])
 
 	# Beginner run: throttle pinned, no braking, full-stick steering, with STEER ASSIST: STRONG (the
 	# setting offered to beginners; the default assist is deliberately lighter since 2026-11-17, Penny:
@@ -155,6 +157,20 @@ func _track(def: Dictionary, rev: bool) -> void:
 		ControlPrefs.steer_assist = false
 		main.call("_apply_controls", false)
 
+	# Riding the rail must not pay (Penny 2026-11-18): flat out, steering held into the outside rail.
+	if def["id"] == "TRK-01" and not rev:
+		for side: float in [-1.0, 1.0]:
+			var xf0 := path.transform_at(150.0, side * 3.7, 0.05)
+			car.reset_to_spawn(xf0)
+			car.nudge(-xf0.basis.z * 30.0)
+			var h0 := car.telemetry.wall_hits
+			for k in 60 * 3:
+				car.set_input(VehicleInputFrame.make(side, 1.0, 0.0))
+				await physics_frame
+			var kmh := car.telemetry.speed_kmh
+			notes.append("rail riding (%s rail, flat out, 3 s): %.0f km/h, %d hit(s)" % ["right" if side > 0.0 else "left", kmh, car.telemetry.wall_hits - h0])
+			if kmh > 60.0: fails.append("leaning on the rail flat out still runs at %.0f km/h after 3 s (limit 60)" % kmh)
+
 	# Keyboard-style hairpin: throttle pinned, steering either centred or held at FULL lock, never braking.
 	# Run with the default assist (since 2026-11-17 deliberately light: not braking costs wall hits) and
 	# with STEER ASSIST: STRONG (must still get round cleanly).
@@ -181,7 +197,9 @@ func _track(def: Dictionary, rev: bool) -> void:
 			var mode := "strong assist" if strong else "default assist"
 			hits_by_mode[strong] = hh
 			notes.append("full-lock hairpin, %s (digital steer, no brake): wall hits %d, drifted=%s, min speed %.0f km/h, reached s=%.0f" % [mode, hh, saw_drift, min_kmh, kd.progress()])
-			if kd.progress() <= 740.0: fails.append("full-lock hairpin, %s: did not get through (s=%.0f)" % [mode, kd.progress()])
+			# default assist: never braking into a hairpin at full lock ends on the rail (realistic, Penny
+			# 2026-11-18); getting off it again is the wedge test. The strong assist must still get round.
+			if strong and kd.progress() <= 740.0: fails.append("full-lock hairpin, %s: did not get through (s=%.0f)" % [mode, kd.progress()])
 			if strong and hh > 2: fails.append("full-lock hairpin, strong assist, hit walls %d times (limit 2)" % hh)
 			if strong and not saw_drift: fails.append("full-lock hairpin, strong assist, did not drift")
 		ControlPrefs.steer_assist = false

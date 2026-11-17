@@ -1,0 +1,10 @@
+{
+  "failures": [
+    "a bump knocks real speed off but never stops the car dead (28.1 -> 4.0 m/s, traffic car 13.3)"
+  ],
+  "notes": [
+    "TRK-02 traffic, lane-changing driver: 7 cars, 7 clean passes, 0 contacts, 64.0 s",
+    "rear-end bump: 28.1 m/s -> 4.0 m/s (traffic car at 13.3)"
+  ],
+  "pass": false
+}
