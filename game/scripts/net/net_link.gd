@@ -1,16 +1,21 @@
 class_name NetLink
 extends Node
-## The online room connection, kept on the tree root so it survives the menu -> race scene change.
-## Moves NetRoom's messages through the web shell (window.__tougeNet: Supabase Realtime, or a
-## BroadcastChannel between tabs of one browser). Off the web (headless tests) it uses an in-process
-## bus, so two NetLinks in one test talk to each other.
+## The online connection, kept on the tree root so it survives the menu -> race scene change.
+## Room list: listens to the NetSlots.SLOTS room channels ("room1".."room3") and keeps NetSlots up to
+## date. In a room: one NetRoom on that slot's channel. Messages go through the web shell
+## (window.__tougeNet: Supabase Realtime, or a BroadcastChannel between tabs of one browser). Off the
+## web (headless tests) an in-process bus stands in, so two NetLinks in one test talk to each other.
 
 const NODE_NAME := "NetLink"
 
 var room: NetRoom
-var code: String = ""
+var slots := NetSlots.new()
+var slot: int = -1                    ## room slot this player is in (0-based), -1 = none
+var code: String = ""                 ## channel of that room ("" = not in a room)
+var watching: bool = false
 var _web: bool = false
-static var _bus: Dictionary = {}      ## code -> Array of [sender NetLink, message] (off-web only)
+var _read: Dictionary = {}            ## off-web bus: channel -> messages already read
+static var _bus: Dictionary = {}      ## channel -> Array of [sender instance id, message] (off-web only)
 
 
 static func get_link(tree: SceneTree) -> NetLink:
@@ -27,9 +32,8 @@ static func ensure(tree: SceneTree) -> NetLink:
 	return l
 
 
-## Random 4-digit room code.
-static func new_code() -> String:
-	return "%04d" % randi_range(1000, 9999)
+static func channel(i: int) -> String:
+	return "room%d" % (i + 1)
 
 
 func _ready() -> void:
@@ -37,27 +41,43 @@ func _ready() -> void:
 	room = NetRoom.new()
 
 
-func open(room_code: String) -> void:
-	close()
-	code = room_code
-	_read = (_bus.get(code, []) as Array).size()
+## Room list page: listen to every room.
+func watch(on: bool) -> void:
+	if on == watching:
+		return
+	watching = on
+	for i in NetSlots.SLOTS:
+		if i == slot:
+			continue
+		if on:
+			_open(channel(i))
+		else:
+			_close(channel(i))
+
+
+func join(i: int) -> void:
+	leave()
+	slot = i
+	code = channel(i)
 	room = NetRoom.new(room.id if room != null else "")
 	room.car = GameConfig.car_id
 	room.paint = CarCatalog.paint_index(GameConfig.car_id)
+	if not watching:
+		_open(code)
 	if _web:
-		JavaScriptBridge.eval("window.__tougeNet && window.__tougeNet.open(%s)" % JSON.stringify(code), true)
-		JavaScriptBridge.eval("window.__tougeNet && window.__tougeNet.setBye(%s)" % JSON.stringify(room.bye_message()), true)
+		JavaScriptBridge.eval("window.__tougeNet && window.__tougeNet.setBye(%s, %s)" % [JSON.stringify(code), JSON.stringify(room.bye_message())], true)
 	room.join()
 
 
-func close() -> void:
+func leave() -> void:
 	if code == "":
 		return
 	room.outbox.clear()
-	_post(room.bye_message())
-	if _web:
-		JavaScriptBridge.eval("window.__tougeNet && window.__tougeNet.close()", true)
+	_post(code, room.bye_message())
+	if not watching:
+		_close(code)
 	code = ""
+	slot = -1
 
 
 func is_open() -> bool:
@@ -66,46 +86,62 @@ func is_open() -> bool:
 
 ## "open", "connecting", "error", "closed" (+ ":local" when only same-browser tabs can meet).
 func status() -> String:
+	var ch := code if code != "" else channel(0)
 	if not _web:
-		return "open:local" if is_open() else "closed"
-	return str(JavaScriptBridge.eval("window.__tougeNet ? window.__tougeNet.status() : 'error'", true))
+		return "open:local"
+	return str(JavaScriptBridge.eval("window.__tougeNet ? window.__tougeNet.status(%s) : 'error'" % JSON.stringify(ch), true))
 
 
 func _process(delta: float) -> void:
-	if not is_open():
-		return
-	room.step(delta, _drain())
-	for m: String in room.outbox:
-		_post(m)
-	room.outbox.clear()
+	slots.step(delta)
+	for i in NetSlots.SLOTS:
+		var ch := channel(i)
+		if not (watching or ch == code):
+			continue
+		var msgs := _drain(ch)
+		for m: Variant in msgs:
+			slots.heard(i, m)
+		if ch == code:
+			room.step(delta, msgs)
+	if code != "":
+		# what we say is also what the room list shows for our own room
+		for m: String in room.outbox:
+			_post(code, m)
+			slots.heard(slot, m)
+		room.outbox.clear()
 
 
-func _post(m: String) -> void:
+func _open(ch: String) -> void:
+	_read[ch] = (_bus.get(ch, []) as Array).size()
 	if _web:
-		JavaScriptBridge.eval("window.__tougeNet && window.__tougeNet.send(%s)" % JSON.stringify(m), true)
+		JavaScriptBridge.eval("window.__tougeNet && window.__tougeNet.open(%s)" % JSON.stringify(ch), true)
+
+
+func _close(ch: String) -> void:
+	if _web:
+		JavaScriptBridge.eval("window.__tougeNet && window.__tougeNet.close(%s)" % JSON.stringify(ch), true)
+
+
+func _post(ch: String, m: String) -> void:
+	if _web:
+		JavaScriptBridge.eval("window.__tougeNet && window.__tougeNet.send(%s, %s)" % [JSON.stringify(ch), JSON.stringify(m)], true)
 	else:
-		if not _bus.has(code):
-			_bus[code] = []
-		(_bus[code] as Array).append([get_instance_id(), m])
+		if not _bus.has(ch):
+			_bus[ch] = []
+		(_bus[ch] as Array).append([get_instance_id(), m])
 
 
-func _drain() -> Array:
+func _drain(ch: String) -> Array:
 	if _web:
-		var s := str(JavaScriptBridge.eval("window.__tougeNet ? window.__tougeNet.drain() : '[]'", true))
+		var s := str(JavaScriptBridge.eval("window.__tougeNet ? window.__tougeNet.drain(%s) : '[]'" % JSON.stringify(ch), true))
 		var a: Variant = JSON.parse_string(s)
 		return a if a is Array else []
-	return _fresh(_bus.get(code, []))
-
-
-var _read: int = 0                    ## off-web bus: messages of this room already read
-
-
-func _fresh(q: Array) -> Array:
+	var q: Array = _bus.get(ch, [])
 	var out: Array = []
-	for i in range(mini(_read, q.size()), q.size()):
-		if int(q[i][0]) != get_instance_id():
-			out.append(q[i][1])
-	_read = q.size()
+	for k in range(mini(int(_read.get(ch, 0)), q.size()), q.size()):
+		if int(q[k][0]) != get_instance_id():
+			out.append(q[k][1])
+	_read[ch] = q.size()
 	return out
 
 

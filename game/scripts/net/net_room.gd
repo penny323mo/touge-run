@@ -8,7 +8,8 @@ extends RefCounted
 ## No clocks are compared, so phones with wrong time settings cannot swap the roles.
 ##
 ## Messages (JSON): {"t": "h", id, seat, car, paint, track, dir, long}  hello, every HELLO_S
-##                  {"t": "start", id, track, dir, long, n}  PLAYER 1 starts the race (n = race nonce)
+##                  (hello also carries time, weather, ready, race)
+##                  {"t": "start", id, track, dir, long, time, weather, n}  PLAYER 1 starts the race (n = race nonce)
 ##                  {"t": "ld", id, n}  this player's course is built and warmed up
 ##                  {"t": "go", id, n}  PLAYER 1: both loaded, countdown now
 ##                  {"t": "st", id, n, p: [x, y, z], h, v, s}  car state (~10 Hz)
@@ -28,6 +29,10 @@ var paint: int = 0
 var track: String = ""          ## PLAYER 1's choice is the race's course
 var dir: String = ""
 var long: bool = false
+var time_of_day: String = ""    ## PLAYER 1's shared settings: "" (course default) / day / dusk / night
+var weather: String = ""        ## "" (clear) / rain
+var ready: bool = false         ## PLAYER 2 has pressed READY (PLAYER 1 is ready by starting)
+var racing: bool = false        ## shown to the room list: this room is in a race
 var peer: Dictionary = {}       ## the other player: {id, seat, car, paint, track, dir, long, last}
 var outbox: Array[String] = []
 var events: Array[Dictionary] = []   ## for the game: {"t": "start"|"go"|"st"|"fin"|"left", ...}
@@ -100,7 +105,14 @@ func bye_message() -> String:
 
 func _send_hello() -> void:
 	_hello_t = clock
-	send({"t": "h", "seat": seat, "car": car, "paint": paint, "track": track, "dir": dir, "long": long})
+	send({"t": "h", "seat": seat, "car": car, "paint": paint, "track": track, "dir": dir, "long": long,
+		"time": time_of_day, "weather": weather, "ready": ready, "race": racing})
+
+
+## Say something changed now instead of at the next hello (settings, READY).
+func announce() -> void:
+	if seat != Seat.NONE and seat != Seat.FULL:
+		_send_hello()
 
 
 func _receive(m: Dictionary) -> void:
@@ -132,7 +144,7 @@ func _receive(m: Dictionary) -> void:
 		peer = {"id": from}
 	peer["last"] = clock
 	if t == "h":
-		for k: String in ["seat", "car", "paint", "track", "dir", "long"]:
+		for k: String in ["seat", "car", "paint", "track", "dir", "long", "time", "weather", "ready", "race"]:
 			peer[k] = m.get(k, peer.get(k))
 		if peer.get("seat", 0) == seat and seat != Seat.NONE and from > id:
 			peer["seat"] = 3 - seat              # they will move seats on hearing us

@@ -45,10 +45,6 @@ var _level_buttons: Array[Button] = []
 var _paint_buttons: Array[Button] = []      ## colour swatches of the selected car (car page)
 const MAX_PAINTS := 5
 var _set_buttons: Array[Button] = []
-var _lobby_buttons: Array[Button] = []     ## NEW ROOM, JOIN WITH CODE
-var _key_buttons: Array[Button] = []       ## room-code keypad: 1..9, delete, 0, join
-var _typed: String = ""                    ## room code being typed
-var _keypad: bool = false
 var _music: AudioStreamPlayer
 var _font: Font
 var _tracks: Array = []
@@ -216,7 +212,7 @@ func _aim_camera() -> void:
 func _process(delta: float) -> void:
 	_swing += delta * 0.22
 	_aim_camera()
-	if page == Page.LOBBY:
+	if GameConfig.online:
 		_lobby_tick()
 	if page == Page.TITLE and _badges != null:
 		_badges.queue_redraw()                  # blinking prompt
@@ -331,12 +327,15 @@ func _build_ui() -> void:
 ## Show one page: only its own controls are visible.
 func set_page(p: int) -> void:
 	page = clampi(p, Page.TITLE, Page.LOBBY)
-	if page != Page.LOBBY and page != Page.TITLE:
-		var link := NetLink.get_link(get_tree())
-		if link != null and link.is_open():
-			link.close()                      # left the room page: leave the room
 	if page == Page.LOBBY and not GameConfig.online:
 		page = Page.MODE
+	var link := NetLink.ensure(get_tree()) if GameConfig.online and page == Page.LOBBY else NetLink.get_link(get_tree())
+	if link != null:
+		# the room list listens to every room; in a room, the car and course pages keep the seat
+		var keep := GameConfig.online and (page == Page.LOBBY or (link.is_open() and (page == Page.CAR or page == Page.COURSE)))
+		if not keep:
+			link.leave()
+		link.watch(GameConfig.online and page == Page.LOBBY and not link.is_open())
 	GameConfig.menu_page = page
 	for b: Button in _track_buttons:
 		b.visible = page == Page.COURSE
@@ -351,15 +350,15 @@ func set_page(p: int) -> void:
 		b.visible = page == Page.MODE
 	for b: Button in _level_buttons:
 		b.visible = page == Page.LEVEL
-	_refresh_lobby()
 	_refresh_paints()
 	for b: Button in _set_buttons:
 		b.visible = page == Page.SETTINGS
 	_back.visible = page != Page.TITLE
 	_start.visible = page == Page.CAR or page == Page.COURSE
 	_start.text = Loc.t("START" if page == Page.COURSE or GameConfig.rally else "NEXT")
-	if page == Page.COURSE and GameConfig.online:
-		_start.text = Loc.t("NEXT")
+	if (page == Page.COURSE or page == Page.CAR) and GameConfig.online:
+		_start.text = Loc.t("DONE")
+	_refresh_lobby()
 	var show := get_node_or_null("Showroom") as Control
 	if show != null:
 		show.visible = true
@@ -376,16 +375,21 @@ func go_back() -> void:
 		Page.LEVEL:
 			set_page(Page.MODE)
 		Page.CAR:
-			set_page(Page.LEVEL if _plain_versus() else Page.MODE)
+			if GameConfig.online and _in_room():
+				set_page(Page.LOBBY)
+			else:
+				set_page(Page.LEVEL if _plain_versus() else Page.MODE)
 		Page.COURSE:
-			set_page(Page.CAR)
+			set_page(Page.LOBBY if GameConfig.online and _in_room() else Page.CAR)
 		Page.LOBBY:
-			if _keypad and not _in_room():
-				_keypad = false
+			var link := NetLink.get_link(get_tree())
+			if link != null and link.is_open():
+				link.leave()                  # out of the room, back to the room list
+				link.watch(true)
 				_refresh_lobby()
 				_layout()
 			else:
-				set_page(Page.COURSE)
+				set_page(Page.MODE)
 
 
 ## Racing the computer side by side (not a chase battle, which has no level to choose).
@@ -406,101 +410,73 @@ static func _mode_entry(mode_i: int) -> Array:
 
 
 # ---------- online room ----------
-func _lobby_line(y: float, text: String, fs: int, col: Color) -> void:
-	var w := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	_badges.draw_string(_font, Vector2(size.x * 0.5 - w * 0.5, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+## Room list (not in a room): one button per room slot. In a room: car / course / time / weather /
+## READY buttons around a panel that shows both players, the course and the shared settings.
+var _slot_buttons: Array[Button] = []
+var _room_car: Button
+var _room_course: Button
+var _ready_button: Button
+var _time_button: Button              ## also on the course page for every mode
+var _weather_button: Button
+var _peer_sig: String = ""            ## PLAYER 1's settings as last seen by PLAYER 2 (a change clears READY)
 
 
-func _draw_lobby() -> void:
-	var c := size.x * 0.5
-	var panel := Rect2(c - minf(300.0, size.x * 0.5 - 20.0), 84.0, minf(600.0, size.x - 40.0), 0.0)
-	if not _in_room():
-		if _keypad:
-			panel.size.y = 70.0
-			_badges.draw_rect(panel, Color(INK.r, INK.g, INK.b, 0.85))
-			var shown := _typed + "_".repeat(4 - _typed.length())
-			_lobby_line(panel.position.y + 50.0, Loc.t("ROOM CODE") + "  " + " ".join(shown.split("")), 34, Color.WHITE)
-		else:
-			panel.size.y = 60.0
-			_badges.draw_rect(panel, Color(INK.r, INK.g, INK.b, 0.85))
-			_lobby_line(panel.position.y + 38.0, Loc.t("Make a room and tell the other player its code"), fit_font_size(_font, Loc.t("Make a room and tell the other player its code"), panel.size.x - 30.0, 22, 12), Color(1, 1, 1, 0.85))
-		return
-	var link := NetLink.get_link(get_tree())
-	var room := link.room
-	panel.size.y = minf(size.y - 84.0 - 120.0, 330.0)
-	_badges.draw_rect(panel, Color(INK.r, INK.g, INK.b, 0.88))
-	_badges.draw_rect(Rect2(panel.position, Vector2(panel.size.x, 4.0)), ACCENT)
-	var y := panel.position.y + 50.0
-	_lobby_line(y, Loc.t("ROOM CODE") + "  " + link.code, 40, AMBER)
-	y += 54.0
-	var st := link.status()
-	if st.begins_with("error"):
-		_lobby_line(y, Loc.t("Cannot reach the room server"), 22, Color(1.0, 0.5, 0.45))
-		return
-	if room.seat == NetRoom.Seat.NONE or st.begins_with("connecting"):
-		_lobby_line(y, Loc.t("Entering the room..."), 24, Color.WHITE)
-		return
-	if room.seat == NetRoom.Seat.FULL:
-		_lobby_line(y, Loc.t("This room already has two players"), 24, Color(1.0, 0.5, 0.45))
-		return
-	var td := TrackCatalog.get_def(String(room.peer.get("track", "")) if room.seat == NetRoom.Seat.TWO and room.has_peer() else GameConfig.track_id)
-	for s: int in [1, 2]:
-		var mine := s == room.seat
-		var who := Loc.t("PLAYER %d" % s)
-		var what := ""
-		if mine:
-			what = "%s  (%s)" % [Loc.t("YOU"), CarCatalog.get_def(GameConfig.car_id)["name"]]
-		elif room.has_peer():
-			what = String(CarCatalog.get_def(String(room.peer.get("car", "gt")))["name"])
-		else:
-			what = Loc.t("waiting...")
-		var line := "%s:  %s" % [who, what]
-		_lobby_line(y, line, fit_font_size(_font, line, panel.size.x - 30.0, 26, 12), Color.WHITE if mine or room.has_peer() else Color(1, 1, 1, 0.5))
-		y += 40.0
-	var course := Loc.t(String(td.get("name", ""))) + (Loc.t(" (LONG)") if td.has("base") else "")
-	_lobby_line(y + 4.0, Loc.t("COURSE") + ":  " + course + "  " + Loc.t("(PLAYER 1 chooses)"), 18, Color(1, 1, 1, 0.7))
-	y += 40.0
-	var note := ""
-	if not room.has_peer():
-		note = Loc.t("Tell the other player the room code")
-	elif room.seat == NetRoom.Seat.ONE:
-		note = Loc.t("Both here: press START RACE")
-	else:
-		note = Loc.t("Waiting for PLAYER 1 to start")
-	_lobby_line(y, note, fit_font_size(_font, note, panel.size.x - 30.0, 22, 12), AMBER if room.has_peer() else Color(1, 1, 1, 0.8))
-	if st.ends_with(":local"):
-		_lobby_line(panel.end.y - 12.0, Loc.t("(test mode: only tabs of this browser can meet)"), 14, Color(1, 1, 1, 0.45))
 func _build_lobby() -> void:
-	for def: Array in [["NEW ROOM", true], ["JOIN WITH CODE", false]]:
-		var b := _button(Loc.t(def[0]), 30)
-		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		if def[1]:
-			b.pressed.connect(func() -> void: _enter_room(NetLink.new_code()))
-		else:
-			b.pressed.connect(func() -> void:
-				_keypad = true
-				_typed = ""
-				_refresh_lobby()
-				_layout())
-		_lobby_buttons.append(b)
-	for k: String in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "DEL", "0", "JOIN"]:
-		var kb := _button(Loc.t(k) if k.length() > 1 else k, 30)
-		kb.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		kb.pressed.connect(_key_pressed.bind(k))
-		_key_buttons.append(kb)
+	for i in NetSlots.SLOTS:
+		var b := _button("", 26)
+		b.pressed.connect(_enter_room.bind(i))
+		_slot_buttons.append(b)
+	_room_car = _button(Loc.t("CHANGE CAR"), 22)
+	_room_car.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_room_car.pressed.connect(func() -> void: set_page(Page.CAR))
+	_room_course = _button(Loc.t("CHOOSE COURSE"), 22)
+	_room_course.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_room_course.pressed.connect(func() -> void: set_page(Page.COURSE))
+	_ready_button = _button("", 26)
+	_ready_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ready_button.pressed.connect(func() -> void:
+		var link := NetLink.get_link(get_tree())
+		if link != null and link.is_open():
+			link.room.ready = not link.room.ready
+			link.room.announce()
+			_refresh_lobby())
+	_time_button = _button("", 18)
+	_time_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_time_button.pressed.connect(func() -> void:
+		var k := TrackTheme.TIMES.find(GameConfig.time_of_day)
+		GameConfig.time_of_day = TrackTheme.TIMES[(k + 1) % TrackTheme.TIMES.size()]
+		SaveService.set_number("time_of_day", TrackTheme.TIMES.find(GameConfig.time_of_day))
+		_refresh_conditions())
+	_weather_button = _button("", 18)
+	_weather_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_weather_button.pressed.connect(func() -> void:
+		var k := TrackTheme.WEATHERS.find(GameConfig.weather)
+		GameConfig.weather = TrackTheme.WEATHERS[(k + 1) % TrackTheme.WEATHERS.size()]
+		SaveService.set_number("weather", TrackTheme.WEATHERS.find(GameConfig.weather))
+		_refresh_conditions())
+	GameConfig.time_of_day = TrackTheme.TIMES[clampi(SaveService.number("time_of_day", 0), 0, TrackTheme.TIMES.size() - 1)]
+	GameConfig.weather = TrackTheme.WEATHERS[clampi(SaveService.number("weather", 0), 0, TrackTheme.WEATHERS.size() - 1)]
+	_refresh_conditions()
 
 
-func _key_pressed(k: String) -> void:
-	if k == "DEL":
-		_typed = _typed.left(maxi(_typed.length() - 1, 0))
-	elif k == "JOIN":
-		if _typed.length() == 4:
-			_enter_room(_typed)
-	elif _typed.length() < 4:
-		_typed += k
-	queue_redraw()
-	if _badges != null:
-		_badges.queue_redraw()
+static func time_label(t: String) -> String:
+	return Loc.t({"": "TIME: COURSE DEFAULT", "day": "TIME: DAY", "dusk": "TIME: DUSK", "night": "TIME: NIGHT"}[t])
+
+
+static func weather_label(w: String) -> String:
+	return Loc.t({"": "WEATHER: CLEAR", "rain": "WEATHER: RAIN"}[w])
+
+
+func _refresh_conditions() -> void:
+	if _time_button == null:
+		return
+	_time_button.text = time_label(GameConfig.time_of_day)
+	var snow := float(TrackTheme.get_theme(String(TrackCatalog.get_def(GameConfig.track_id)["theme"]))["frost"]) > 0.0
+	_weather_button.text = Loc.t("WEATHER: SNOW") if snow else weather_label(GameConfig.weather)
+	_weather_button.disabled = snow
+	for b: Button in [_time_button, _weather_button]:
+		b.add_theme_font_size_override("font_size", fit_font_size(_font, b.text, 196.0 - 36.0, 18, 11))
+	_sync_room()
 
 
 func _in_room() -> bool:
@@ -508,51 +484,105 @@ func _in_room() -> bool:
 	return link != null and link.is_open()
 
 
-func _enter_room(code: String) -> void:
+func _is_host() -> bool:
+	var link := NetLink.get_link(get_tree())
+	return link != null and link.is_open() and link.room.seat == NetRoom.Seat.ONE
+
+
+func _enter_room(i: int) -> void:
 	var link := NetLink.ensure(get_tree())
-	link.open(code)
-	_keypad = false
+	if link.slots.state(i) in [NetSlots.State.FULL, NetSlots.State.RACING]:
+		return
+	link.join(i)
 	_sync_room()
 	_refresh_lobby()
 	_layout()
 
 
-## What this player brings to the room: the car, and (PLAYER 1) the course.
+## What this player brings to the room: the car, and (PLAYER 1) the course and the shared settings.
 func _sync_room() -> void:
 	var link := NetLink.get_link(get_tree())
-	if link == null:
+	if link == null or not link.is_open():
 		return
-	link.room.car = GameConfig.car_id
-	link.room.paint = CarCatalog.paint_index(GameConfig.car_id)
-	link.room.track = GameConfig.track_id
-	link.room.dir = "rev" if GameConfig.reverse else ""
-	link.room.long = GameConfig.long_course
+	var r := link.room
+	var before := [r.car, r.paint, r.track, r.dir, r.long, r.time_of_day, r.weather]
+	r.car = GameConfig.car_id
+	r.paint = CarCatalog.paint_index(GameConfig.car_id)
+	if r.seat != NetRoom.Seat.TWO:
+		r.track = GameConfig.track_id
+		r.dir = "rev" if GameConfig.reverse else ""
+		r.long = GameConfig.long_course
+		r.time_of_day = GameConfig.time_of_day
+		r.weather = GameConfig.weather
+	if before != [r.car, r.paint, r.track, r.dir, r.long, r.time_of_day, r.weather]:
+		r.announce()
 
 
 func _refresh_lobby() -> void:
 	var in_room := _in_room()
-	for b: Button in _lobby_buttons:
-		b.visible = page == Page.LOBBY and not in_room and not _keypad
-	for b: Button in _key_buttons:
-		b.visible = page == Page.LOBBY and not in_room and _keypad
-	if page == Page.LOBBY:
-		var link := NetLink.get_link(get_tree())
-		var p1_ready := in_room and link.room.seat == NetRoom.Seat.ONE and link.room.has_peer()
-		_start.visible = p1_ready
+	var host := _is_host()
+	var link := NetLink.get_link(get_tree())
+	var lobby := page == Page.LOBBY
+	for i in _slot_buttons.size():
+		var b := _slot_buttons[i]
+		b.visible = lobby and not in_room
+		if link != null and b.visible:
+			var st := link.slots.state(i)
+			var name := Loc.t("ROOM %d") % (i + 1)
+			var what := ""
+			match st:
+				NetSlots.State.EMPTY:
+					what = Loc.t("Empty: tap to open it")
+				NetSlots.State.WAITING:
+					var td := TrackCatalog.get_def(link.slots.track(i))
+					what = Loc.t("1 / 2  waiting: tap to join") + "  ·  " + Loc.t(String(td.get("name", "")))
+				NetSlots.State.FULL:
+					what = Loc.t("Full")
+				NetSlots.State.RACING:
+					what = Loc.t("Racing")
+			b.text = "%s   %s" % [name, what]
+			b.disabled = st in [NetSlots.State.FULL, NetSlots.State.RACING]
+			b.add_theme_font_size_override("font_size", fit_font_size(_font, b.text, b.size.x - 40.0 if b.size.x > 100.0 else 400.0, 26, 13))
+	var seated := in_room and link.room.seat in [NetRoom.Seat.ONE, NetRoom.Seat.TWO]
+	_room_car.visible = lobby and seated
+	_room_course.visible = lobby and seated and host
+	_ready_button.visible = lobby and seated and not host
+	if seated and not host:
+		_ready_button.text = Loc.t("CANCEL READY") if link.room.ready else Loc.t("READY")
+	_time_button.visible = page == Page.COURSE and not GameConfig.rally or (lobby and seated and host)
+	_weather_button.visible = _time_button.visible
+	if lobby:
+		_start.visible = seated and host
 		_start.text = Loc.t("START RACE")
+		_start.disabled = not (seated and host and link.room.has_peer() and bool(link.room.peer.get("ready", false)))
+		_start.modulate.a = 0.45 if _start.disabled else 1.0
+	else:
+		_start.disabled = false
+		_start.modulate.a = 1.0
 
 
-## PLAYER 1, both in the room: race on PLAYER 1's course. PLAYER 2 follows on the "start" message.
+## PLAYER 1, PLAYER 2 ready: race on PLAYER 1's course and settings. PLAYER 2 follows on "start".
 func _online_start() -> void:
 	var link := NetLink.get_link(get_tree())
-	if link == null or link.room.seat != NetRoom.Seat.ONE or not link.room.has_peer():
+	if link == null or not _is_host() or not link.room.has_peer() or not bool(link.room.peer.get("ready", false)):
 		return
 	GameConfig.online_nonce = randi_range(1, 1 << 30)
-	link.room.send({"t": "start", "track": GameConfig.track_id, "dir": "rev" if GameConfig.reverse else "", "long": GameConfig.long_course, "n": GameConfig.online_nonce})
+	link.room.send(_start_message(GameConfig.online_nonce))
 	_go_race()
 
 
+static func _start_message(n: int) -> Dictionary:
+	return {"t": "start", "track": GameConfig.track_id, "dir": "rev" if GameConfig.reverse else "", "long": GameConfig.long_course,
+		"time": GameConfig.time_of_day, "weather": GameConfig.weather, "n": n}
+
+
 func _go_race() -> void:
+	var link := NetLink.get_link(get_tree())
+	if link != null:
+		link.watch(false)
+		link.room.racing = true
+		link.room.ready = false
+		link.room.announce()
 	GameConfig.menu_page = Page.LOBBY
 	GameConfig.start_pressed_ms = Time.get_ticks_msec()
 	var td := TrackCatalog.get_def(GameConfig.track_id)
@@ -562,27 +592,127 @@ func _go_race() -> void:
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 
-## Room page, every frame: seats, and PLAYER 2 follows PLAYER 1 into the race.
+## Every frame while online: room list, settings, READY, and PLAYER 2 following PLAYER 1 into the race.
 func _lobby_tick() -> void:
 	var link := NetLink.get_link(get_tree())
-	if link == null or not link.is_open():
+	if link == null:
 		return
-	_sync_room()
-	for e: Dictionary in link.take_events():
-		if e["t"] == "start" and link.room.seat == NetRoom.Seat.TWO:
-			GameConfig.track_id = String(e.get("track", GameConfig.track_id))
-			GameConfig.reverse = String(e.get("dir", "")) == "rev"
-			GameConfig.long_course = bool(e.get("long", false))
-			GameConfig.online_nonce = int(e.get("n", 0))
-			_go_race()
-			return
-	var was := _start.visible
-	_refresh_lobby()
-	if was != _start.visible:
-		_layout()
-	if _badges != null:
-		_badges.queue_redraw()
+	if link.is_open():
+		link.room.racing = false
+		_sync_room()
+		var r := link.room
+		if r.seat == NetRoom.Seat.TWO and r.has_peer():
+			# PLAYER 1 changed the course or a setting: READY has to be given again
+			var sig := str([r.peer.get("track"), r.peer.get("dir"), r.peer.get("long"), r.peer.get("time"), r.peer.get("weather")])
+			if _peer_sig != "" and sig != _peer_sig and r.ready:
+				r.ready = false
+				r.announce()
+			_peer_sig = sig
+		for e: Dictionary in link.take_events():
+			if e["t"] == "start" and r.seat == NetRoom.Seat.TWO:
+				GameConfig.track_id = String(e.get("track", GameConfig.track_id))
+				GameConfig.reverse = String(e.get("dir", "")) == "rev"
+				GameConfig.long_course = bool(e.get("long", false))
+				GameConfig.time_of_day = String(e.get("time", ""))
+				GameConfig.weather = String(e.get("weather", ""))
+				GameConfig.online_nonce = int(e.get("n", 0))
+				_go_race()
+				return
+	if page == Page.LOBBY:
+		var shown := [_room_car.visible, _room_course.visible, _ready_button.visible, _time_button.visible, _start.visible, _slot_buttons[0].visible]
+		_refresh_lobby()
+		if shown != [_room_car.visible, _room_course.visible, _ready_button.visible, _time_button.visible, _start.visible, _slot_buttons[0].visible]:
+			_layout()
+		if _badges != null:
+			_badges.queue_redraw()
 
+
+func _lobby_text(pos: Vector2, text: String, fs: int, col: Color, width: float) -> void:
+	_badges.draw_string(_font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_font_size(_font, text, width, fs, 11), col)
+
+
+func _room_panel() -> Rect2:
+	var w := minf(620.0, size.x - 56.0 - 236.0)
+	return Rect2(28.0, 84.0, w, minf(size.y - 84.0 - 120.0, 400.0))
+
+
+func _draw_lobby() -> void:
+	var link := NetLink.get_link(get_tree())
+	if not _in_room():
+		var hint := Loc.t("Pick a room. The first one in is PLAYER 1 and chooses the course.")
+		var hw := _font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+		_badges.draw_string(_font, Vector2(size.x * 0.5 - minf(hw, size.x - 40.0) * 0.5, 104.0), hint, HORIZONTAL_ALIGNMENT_LEFT, size.x - 40.0, fit_font_size(_font, hint, size.x - 40.0, 20, 11), Color(1, 1, 1, 0.85))
+		if link != null and link.status().ends_with(":local"):
+			_badges.draw_string(_font, Vector2(28.0, size.y - 20.0), Loc.t("(test mode: only tabs of this browser can meet)"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 1, 1, 0.45))
+		return
+	var r := link.room
+	var panel := _room_panel()
+	var inner := panel.size.x - 36.0
+	_badges.draw_rect(panel, Color(INK.r, INK.g, INK.b, 0.9))
+	_badges.draw_rect(Rect2(panel.position, Vector2(panel.size.x, 4.0)), ACCENT)
+	var x := panel.position.x + 18.0
+	var y := panel.position.y + 40.0
+	_lobby_text(Vector2(x, y), Loc.t("ROOM %d") % (link.slot + 1), 30, AMBER, inner)
+	var st := link.status()
+	y += 40.0
+	if st.begins_with("error"):
+		_lobby_text(Vector2(x, y), Loc.t("Cannot reach the room server"), 22, Color(1.0, 0.5, 0.45), inner)
+		return
+	if r.seat == NetRoom.Seat.NONE or st.begins_with("connecting"):
+		_lobby_text(Vector2(x, y), Loc.t("Entering the room..."), 22, Color.WHITE, inner)
+		return
+	if r.seat == NetRoom.Seat.FULL:
+		_lobby_text(Vector2(x, y), Loc.t("This room already has two players"), 22, Color(1.0, 0.5, 0.45), inner)
+		return
+	# player cards
+	var card_w := (inner - 12.0) * 0.5
+	for s: int in [1, 2]:
+		var cr := Rect2(x + (s - 1) * (card_w + 12.0), y - 8.0, card_w, 78.0)
+		var mine := s == r.seat
+		var present := mine or r.has_peer()
+		_badges.draw_rect(cr, Color(1, 1, 1, 0.07 if present else 0.03))
+		_badges.draw_rect(Rect2(cr.position, Vector2(4.0, cr.size.y)), ACCENT if s == 1 else AMBER)
+		var who := Loc.t("PLAYER %d" % s) + (Loc.t("  (HOST)") if s == 1 else "") + (Loc.t("  · YOU") if mine else "")
+		_lobby_text(cr.position + Vector2(14.0, 26.0), who, 20, Color.WHITE, card_w - 20.0)
+		var car_id := GameConfig.car_id if mine else String(r.peer.get("car", ""))
+		var line2 := String(CarCatalog.get_def(car_id)["name"]) if present else Loc.t("waiting...")
+		_lobby_text(cr.position + Vector2(14.0, 50.0), line2, 17, Color(1, 1, 1, 0.8 if present else 0.45), card_w - 20.0)
+		if present:
+			var rdy := s == 1 or (bool(r.ready) if mine else bool(r.peer.get("ready", false)))
+			var tag := Loc.t("READY") if rdy else Loc.t("NOT READY")
+			_lobby_text(cr.position + Vector2(14.0, 70.0), tag, 14, Color(0.45, 0.9, 0.5) if rdy else Color(1, 1, 1, 0.5), card_w - 20.0)
+	y += 96.0
+	# course and shared settings: PLAYER 1's choice, the same for both
+	var src := {"track": GameConfig.track_id, "dir": "rev" if GameConfig.reverse else "", "time": GameConfig.time_of_day, "weather": GameConfig.weather}
+	if r.seat == NetRoom.Seat.TWO:
+		src = {"track": String(r.peer.get("track", "")), "dir": String(r.peer.get("dir", "")), "time": String(r.peer.get("time", "")), "weather": String(r.peer.get("weather", ""))}
+	var td := TrackCatalog.get_def(src["track"]) if src["track"] != "" else {}
+	var course := (Loc.t(String(td.get("name", ""))) + (Loc.t(" (LONG)") if td.has("base") else "")) if not td.is_empty() else "-"
+	var pth: TrackPath = TrackCatalog.build_path(td, src["dir"] == "rev") if not td.is_empty() else null
+	_lobby_text(Vector2(x, y), Loc.t("COURSE") + ":  " + course, 22, Color.WHITE, inner)
+	y += 26.0
+	if pth != null:
+		var info := "%.2f km  ·  %s" % [pth.length / 1000.0, Loc.t("REVERSE") if src["dir"] == "rev" else Loc.t("FORWARD")]
+		_lobby_text(Vector2(x, y), info, 16, Color(1, 1, 1, 0.7), inner)
+	y += 30.0
+	var snow := not td.is_empty() and float(TrackTheme.get_theme(String(td["theme"]))["frost"]) > 0.0
+	var rows: Array = [[time_label(String(src["time"])), true], [Loc.t("WEATHER: SNOW") if snow else weather_label(String(src["weather"])), true],
+		[Loc.t("ASSISTS: NORMAL (same for both)"), false], [Loc.t("AUTO GAS / AUTO BRAKE: OFF (same for both)"), false]]
+	for row: Array in rows:
+		_lobby_text(Vector2(x, y), "·  " + String(row[0]), 17, Color(1, 1, 1, 0.85) if row[1] else Color(1, 1, 1, 0.6), inner)
+		y += 24.0
+	y += 6.0
+	var note := ""
+	if not r.has_peer():
+		note = Loc.t("Waiting for PLAYER 2 to join")
+	elif r.seat == NetRoom.Seat.ONE:
+		note = Loc.t("Both ready: press START RACE") if bool(r.peer.get("ready", false)) else Loc.t("Waiting for PLAYER 2 to get ready")
+	else:
+		note = Loc.t("Ready: waiting for PLAYER 1 to start") if r.ready else Loc.t("Press READY when you are set")
+	if y < panel.end.y - 8.0:
+		_lobby_text(Vector2(x, y), note, 19, AMBER, inner)
+	if st.ends_with(":local"):
+		_badges.draw_string(_font, Vector2(28.0, size.y - 20.0), Loc.t("(test mode: only tabs of this browser can meet)"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 1, 1, 0.45))
 
 ## The page's main action (START / NEXT button, Enter).
 func advance() -> void:
@@ -596,7 +726,9 @@ func advance() -> void:
 		Page.LEVEL:
 			set_page(Page.CAR)
 		Page.CAR:
-			if GameConfig.rally:
+			if GameConfig.online:
+				set_page(Page.LOBBY)          # back to the room
+			elif GameConfig.rally:
 				_on_start()                   # the rally lays its own road: nothing to choose
 			else:
 				set_page(Page.COURSE)
@@ -611,9 +743,9 @@ func advance() -> void:
 
 func _pick_mode(i: int) -> void:
 	GameConfig.online = i == ONLINE_ENTRY
-	if GameConfig.online:                     # a straight race against the other player
+	if GameConfig.online:                     # a straight race against the other player: the room list first
 		GameConfig.set_mode_index(0)
-		set_page(Page.CAR)
+		set_page(Page.LOBBY)
 		return
 	if i == 1:                                # racing the computer: the level comes next
 		if not _plain_versus():
@@ -766,9 +898,28 @@ func _layout() -> void:
 	var mode_rows := int(ceil(_mode_buttons.size() / 2.0))
 	var mode_h := clampf((size.y - 92.0 - 16.0 - 14.0 * (mode_rows - 1)) / mode_rows, 64.0, 96.0)
 	_grid(_mode_buttons, 2, Vector2(410.0, mode_h), _grid_top(mode_rows, mode_h))
-	_grid(_lobby_buttons, 1, Vector2(440.0, 96.0), _grid_top(2, 96.0, 22.0), 22.0)
-	var key_h := clampf((size.y - 92.0 - 120.0 - 10.0 * 3.0) / 4.0, 48.0, 72.0)
-	_grid(_key_buttons, 3, Vector2(150.0, key_h), maxf(92.0 + 96.0, size.y - 24.0 - 4.0 * key_h - 30.0), 10.0)
+	var slot_h := clampf((size.y - 130.0 - 30.0 - 14.0 * 2.0) / 3.0, 60.0, 96.0)
+	_grid(_slot_buttons, 1, Vector2(620.0, slot_h), maxf(124.0, _grid_top(3, slot_h)))
+	_refresh_lobby()
+	# room page: a button column right of the room panel
+	var rp := _room_panel()
+	var bx := rp.end.x + 16.0
+	var bw := minf(260.0, vp.x - 28.0 - bx)
+	var by := rp.position.y
+	for b: Button in [_room_car, _room_course, _ready_button]:
+		_place(b, Rect2(bx, by, bw, 60.0))
+		b.add_theme_font_size_override("font_size", fit_font_size(_font, b.text, bw - 30.0, 24, 12))
+		if b.visible:
+			by += 70.0
+	if page == Page.LOBBY:
+		for b: Button in [_time_button, _weather_button]:
+			_place(b, Rect2(bx, by, bw, 50.0))
+			by += 58.0
+	else:
+		# course page: under the direction / length buttons, right side
+		var ty := 252.0 if _scene_fills() else 122.0     # under the car's stats on the right
+		_place(_time_button, Rect2(vp.x - 28 - 196, ty, 196, 46))
+		_place(_weather_button, Rect2(vp.x - 28 - 196, ty + 52.0, 196, 46))
 	_grid(_level_buttons, 1, Vector2(440.0, 104.0), _grid_top(3, 104.0, 22.0), 22.0)
 	for i in _level_buttons.size():
 		for sn: String in ["normal", "hover"]:
@@ -932,6 +1083,7 @@ func _select_track(i: int) -> void:
 		_len_button.disabled = false
 		_len_button.modulate.a = 1.0 if has_long else 0.45
 		_len_button.add_theme_font_size_override("font_size", fit_font_size(_font, _len_button.text, 196.0 - 36.0, 18, 11))
+	_refresh_conditions()
 	if _dir_button != null:
 		_dir_button.text = Loc.t("DIRECTION:  REVERSE" if GameConfig.reverse else "DIRECTION:  FORWARD")
 		_dir_button.add_theme_font_size_override("font_size", fit_font_size(_font, _dir_button.text, 196.0 - 36.0, 18, 11))
@@ -1078,7 +1230,7 @@ func _draw() -> void:
 	_text("TOUGE RUN", Vector2(24, 45), 34, Color.WHITE)
 	var sub := Loc.t(PAGE_TITLES[page])
 	if page == Page.CAR or page == Page.COURSE:
-		sub += "  /  " + Loc.t(MODES[GameConfig.mode_index()][0])
+		sub += "  /  " + Loc.t("ONLINE BATTLE" if GameConfig.online else MODES[GameConfig.mode_index()][0])
 	_text(sub, Vector2(288, 44), fit_font_size(_font, sub, vp.x - 288.0 - (400.0 if page == Page.COURSE else 200.0), 24, 11), Color(1, 1, 1, 0.92))
 	if page != Page.CAR and page != Page.COURSE:
 		return

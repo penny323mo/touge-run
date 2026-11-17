@@ -103,3 +103,35 @@ func test_race_messages_reach_the_other_player() -> void:
 	for e: Dictionary in b.events:
 		got = e if e["t"] == "start" else got
 	check(int(got.get("n", 0)) == 7 and got.get("track", "") == "TRK-08", "start reaches player 2: %s" % str(got))
+
+
+func test_room_list_shows_empty_waiting_full_and_racing() -> void:
+	var s := NetSlots.new()
+	check(s.state(0) == NetSlots.State.EMPTY, "nobody heard: empty")
+	s.heard(0, JSON.stringify({"t": "h", "id": "a", "seat": 1, "track": "TRK-08"}))
+	check(s.state(0) == NetSlots.State.WAITING and s.track(0) == "TRK-08", "PLAYER 1 alone: waiting, with its course")
+	s.heard(0, JSON.stringify({"t": "h", "id": "b", "seat": 2}))
+	check(s.state(0) == NetSlots.State.FULL, "both seats: full")
+	s.heard(0, JSON.stringify({"t": "h", "id": "a", "seat": 1, "race": true}))
+	check(s.state(0) == NetSlots.State.RACING, "racing")
+	check(s.state(1) == NetSlots.State.EMPTY and s.state(2) == NetSlots.State.EMPTY, "the other rooms are independent")
+	s.step(NetSlots.LOST_S + 0.1)
+	check(s.state(0) == NetSlots.State.EMPTY, "everyone silent: empty again")
+
+
+func test_settings_change_is_announced_at_once() -> void:
+	var a := NetRoom.new("aaaa0001")
+	var b := NetRoom.new("bbbb0002")
+	a.join()
+	_run([a], 2.0)
+	b.join()
+	_run([a, b], 3.0)
+	a.time_of_day = "night"
+	a.weather = "rain"
+	a.announce()
+	_run([a, b], 0.2)
+	check(b.peer.get("time", "") == "night" and b.peer.get("weather", "") == "rain", "PLAYER 2 sees PLAYER 1's settings within a moment")
+	b.ready = true
+	b.announce()
+	_run([a, b], 0.2)
+	check(bool(a.peer.get("ready", false)), "PLAYER 1 sees PLAYER 2 READY")

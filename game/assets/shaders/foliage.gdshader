@@ -30,7 +30,7 @@ void fragment() {
 	float leaf = smoothstep(-0.02, 0.06, t.g - t.r) * blossom;
 	float tl = dot(t.rgb, vec3(0.3, 0.55, 0.15));
 	vec3 pink = mix(vec3(0.86, 0.42, 0.56), vec3(1.0, 0.86, 0.9), smoothstep(0.08, 0.5, tl)) * (0.55 + tl * 1.5);
-	c = mix(c, pink * mix(vec3(1.0), COLOR.rgb, 0.45), leaf);
+	c = mix(c, pink * mix(vec3(1.0), COLOR.rgb, 0.45) * tone, leaf);     // tone: the light of the hour (dark at night)
 	float lum = dot(c, vec3(0.3, 0.55, 0.15));
 	c = mix(c, vec3(0.86, 0.9, 0.96) * clamp(lum * 2.6, 0.35, 1.0), frost * smoothstep(0.1, 0.5, lum + (1.0 - UV.y) * 0.25));
 	ALBEDO = c * (wrap_min + wrap_gain * l) * depth;

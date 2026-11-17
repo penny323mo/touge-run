@@ -109,6 +109,10 @@ func _ready() -> void:
 		GameConfig.rally = web.query_param("rally") == "1"
 		if web.query_param("seed").is_valid_int():
 			GameConfig.rally_seed = web.query_param("seed").to_int()
+	if _first_query and web.query_param("time") != "":       # deep link / screenshots: ?time=day|dusk|night
+		GameConfig.time_of_day = web.query_param("time") if web.query_param("time") in TrackTheme.TIMES else ""
+	if _first_query and web.query_param("weather") != "":    # ?weather=rain|clear
+		GameConfig.weather = "rain" if web.query_param("weather") == "rain" else ""
 	track_def = TrackCatalog.get_def(GameConfig.track_id)
 	if GameConfig.rally and world_kind != "proving":
 		track_def = RallyStage.DEF
@@ -125,7 +129,12 @@ func _ready() -> void:
 	# Edge anti-aliasing: 4x on desktop, 2x on phones (tile GPUs resolve MSAA cheaply).
 	is_phone = OS.has_feature("web_ios") or OS.has_feature("web_android") or DisplayServer.is_touchscreen_available()
 	get_viewport().msaa_3d = Viewport.MSAA_2X if is_phone else Viewport.MSAA_4X
-	theme = TrackTheme.get_theme(track_def["theme"] if world_kind != "proving" else "mountain")
+	if world_kind == "proving":
+		theme = TrackTheme.get_theme("mountain")
+	elif GameConfig.rally:
+		theme = TrackTheme.get_theme(track_def["theme"])          # each rally stage brings its own light
+	else:
+		theme = TrackTheme.with_conditions(track_def["theme"], GameConfig.time_of_day, GameConfig.weather)
 	if bool(track_def.get("circuit", false)):
 		theme["centre_line"] = 0.0          # a race track has no centre line: white edges and kerbs only
 	_build_environment()
@@ -181,6 +190,10 @@ func _ready() -> void:
 		if net != null:
 			versus = true
 			GameConfig.traffic = false
+			ControlPrefs.load_saved()
+			ControlPrefs.auto_gas = false          # the same driving help for both players: normal
+			ControlPrefs.auto_brake = false        # (not saved: the player's own choice is back after the race)
+			ControlPrefs.steer_assist = false
 			GameConfig.chase = false
 			GameConfig.drift = false
 			drift_run = false
@@ -241,6 +254,25 @@ func _ready() -> void:
 		_snowfall.scale_amount_max = 2.4
 		(_snowfall.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.74, 0.84, 0.95)
 		camera.add_child(_snowfall)
+	if bool(theme.get("rain", false)):
+		var rain := _make_snowfall()
+		rain.name = "Rain"
+		rain.amount = 260 if is_phone else 420
+		rain.lifetime = 0.55
+		rain.preprocess = 0.55
+		rain.direction = Vector3(0.05, -1.0, 0.25)
+		rain.spread = 4.0
+		rain.initial_velocity_min = 17.0
+		rain.initial_velocity_max = 21.0
+		rain.particle_flag_align_y = true
+		var streak := QuadMesh.new()
+		streak.size = Vector2(0.026, 0.6)
+		rain.mesh = streak
+		rain.scale_amount_min = 0.8
+		rain.scale_amount_max = 1.2
+		(rain.material_override as StandardMaterial3D).albedo_color = Color(0.82, 0.87, 0.95, 0.62)
+		(rain.material_override as StandardMaterial3D).billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED   # streaks along their fall
+		camera.add_child(rain)
 	if float(theme["frost"]) > 0.0:
 		_snowfall = _make_snowfall()
 		if is_phone:
@@ -328,6 +360,9 @@ func _ready() -> void:
 	hud.easy_button.pressed.connect(func() -> void:
 		ControlPrefs.set_easy(not ControlPrefs.easy())
 		_apply_controls(true))
+	if net != null:                            # online: the driving help is fixed for both players
+		for b: Button in [hud.auto_gas_button, hud.auto_brake_button, hud.steer_assist_button, hud.easy_button]:
+			b.disabled = true
 	_apply_controls(false)
 	hud.set_quality_label(quality_low)
 	hud.show_help = not SaveService.option("help_done", false)
@@ -1275,6 +1310,9 @@ func next_course() -> void:
 
 func go_to_menu() -> void:
 	get_tree().paused = false
+	if net != null:
+		ControlPrefs.load_saved(true)          # the player's own driving help again
+		net.room.racing = false
 	get_tree().change_scene_to_file("res://game/scenes/menus/menu.tscn")
 
 
@@ -1362,7 +1400,8 @@ func _net_wait_for_go() -> void:
 			tick = 0.5
 			net.room.send({"t": "ld", "n": n})
 			if net.room.seat == NetRoom.Seat.ONE and not peer_loaded:
-				net.room.send({"t": "start", "track": GameConfig.track_id, "dir": "rev" if GameConfig.reverse else "", "long": GameConfig.long_course, "n": n})
+				net.room.send({"t": "start", "track": GameConfig.track_id, "dir": "rev" if GameConfig.reverse else "", "long": GameConfig.long_course,
+					"time": GameConfig.time_of_day, "weather": GameConfig.weather, "n": n})
 		for e: Dictionary in net.take_events():
 			if int(e.get("n", -1)) != n and e["t"] != "left":
 				continue

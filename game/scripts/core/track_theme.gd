@@ -95,3 +95,64 @@ static func get_theme(name: String) -> Dictionary:
 				"bake": {"tree_count": 0, "tree_lat_min": 9.0, "tree_big_ratio": 0.0, "bush_rows": [], "tufts": false,
 					"noise_amp": 0.0, "far_rise": 0.0, "buildings": true}}, true)
 	return t
+
+
+## Time of day and weather are the player's choice, not the course's (Penny 2026-11-17). The course
+## keeps its scenery (trees, ground, snow, sea, city); the light comes from a preset.
+const TIMES: Array[String] = ["", "day", "dusk", "night"]       ## "" = the course's own look
+const WEATHERS: Array[String] = ["", "rain"]                   ## "" = clear
+const LIGHT_KEYS: Array[String] = ["sky", "sky_energy", "sun_euler", "sun_energy", "sun_color", "shadows", "ambient_energy",
+	"fog_color", "fog_density", "headlight", "fill_light", "fill_energy", "chevron_radius", "reflector_scale"]
+## Theme each time preset borrows its light from, and the time each course theme is authored at.
+const LIGHT_PRESET := {"day": "mountain", "dusk": "sunset", "night": "night"}
+const NATIVE_TIME := {"sunset": "dusk", "night": "night", "city": "dusk", "rally_dusk": "dusk", "rally_night": "night"}
+## Scenery colours are authored under their own light; these move them to another light (x mountain day).
+const TINT := {"day": [Color(1, 1, 1), Color(1, 1, 1), Color(1, 1, 1)],
+	"dusk": [Color(1.0, 0.86, 0.66), Color(1.24, 0.89, 0.83), Color(1.02, 0.94, 0.88)],
+	"night": [Color(0.42, 0.5, 0.56), Color(0.8, 0.74, 1.17), Color(0.85, 0.87, 0.95)]}
+
+
+static func native_time(theme_name: String) -> String:
+	return String(NATIVE_TIME.get(theme_name, "day"))
+
+
+## The theme as the player asked for it: time "" / day / dusk / night, weather "" / rain.
+static func with_conditions(theme_name: String, time: String, weather: String) -> Dictionary:
+	var t := get_theme(theme_name)
+	var native := native_time(theme_name)
+	if time != "" and time != native and LIGHT_PRESET.has(time):
+		var light := get_theme(LIGHT_PRESET[time])
+		for k: String in LIGHT_KEYS:
+			if light.has(k):
+				t[k] = light[k]
+			elif t.has(k) and k in ["fill_light", "headlight"]:
+				t[k] = false
+		# scenery colours: back to daylight values, then into the new light
+		var from: Array = TINT[native]
+		var to: Array = TINT[time]
+		for j in 3:
+			var key: String = ["foliage_tone", "green_tint", "road_tint"][j]
+			var c: Color = t[key]
+			var f: Color = from[j]
+			var g: Color = to[j]
+			t[key] = Color(c.r / f.r * g.r, c.g / f.g * g.g, c.b / f.b * g.b)
+		if time == "night" and bool((t["bake"] as Dictionary).get("buildings", false)):
+			t["lamps_lit"] = true
+		if time != "night" and theme_name == "city":
+			t["headlight"] = false
+	if weather == "rain" and float(t["frost"]) <= 0.0:
+		var night := String(time if time != "" else native) == "night"
+		if not night:
+			t["sky"] = "sky_overcast.jpg"
+			t["sky_energy"] = 0.8
+			t["fog_color"] = Color(0.6, 0.63, 0.66)
+		t["sun_energy"] = float(t["sun_energy"]) * 0.4
+		t["fog_density"] = maxf(float(t["fog_density"]) * 1.8, 0.004)
+		t["puddles"] = maxf(float(t.get("puddles", 0.0)), 0.6)
+		t["rough_scale"] = minf(float(t["rough_scale"]), 0.5)
+		t["road_tint"] = (t["road_tint"] as Color) * 0.82
+		t["grip"] = float(t["grip"]) * 0.86
+		t["rain"] = true
+		t["headlight"] = true
+	return t
+

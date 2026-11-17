@@ -38,10 +38,10 @@ func _run() -> void:
 	other.name = "OtherPlayer"
 	other.process_mode = Node.PROCESS_MODE_ALWAYS
 	root.add_child(other)
-	me.open("4321")
+	me.join(0)
 	await _wait(2.2)
 	_check(me.room.seat == NetRoom.Seat.ONE, "first in the room: PLAYER 1 (got %d)" % me.room.seat)
-	other.open("4321")
+	other.join(0)
 	other.room.car = "pod"
 	other.room.paint = 2
 	await _wait(2.5)
@@ -53,6 +53,9 @@ func _run() -> void:
 
 	GameConfig.online = true
 	GameConfig.online_nonce = 42
+	SaveService.set_option("steer_assist", true)     # this player's own choice is STRONG...
+	SaveService.set_option("auto_brake", true)
+	ControlPrefs.load_saved(true)
 	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
 	root.add_child(main)
 	await physics_frame
@@ -61,6 +64,9 @@ func _run() -> void:
 	var path: TrackPath = main.get("track_path")
 	var dir: RaceDirector = main.get("director")
 	_check(rival != null and (main.get("rival_def") as Dictionary).get("id", "") == "pod", "the other car is PLAYER 2's own (pod)")
+	_check(not ControlPrefs.steer_assist and not ControlPrefs.auto_brake and not ControlPrefs.auto_gas, "...but online both race with the normal driving help")
+	_check(is_equal_approx(car.spec.assist_strength, CarCatalog.make_spec(CarCatalog.get_def("gt")).assist_strength), "the car carries the normal assist (%.2f)" % car.spec.assist_strength)
+	_check(SaveService.option("steer_assist", false), "the player's own setting is kept for later")
 	if rival == null:
 		_finish(main)
 		return
@@ -111,7 +117,7 @@ func _run() -> void:
 	await _wait(0.3)
 	_check(is_equal_approx(float(main.get("rival_finish_s")), 61.234), "PLAYER 2's finish time is taken as reported (%.3f)" % float(main.get("rival_finish_s")))
 
-	other.close()
+	other.leave()
 	await _wait(0.4)
 	_check(String(main.get("_split_text")) == Loc.t("The other player has left"), "PLAYER 1 is told the other player left ('%s')" % String(main.get("_split_text")))
 	_finish(main)

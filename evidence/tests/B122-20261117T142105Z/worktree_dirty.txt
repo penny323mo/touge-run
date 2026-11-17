@@ -1,0 +1,41 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/assets/shaders/foliage.gdshader
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/core/track_theme.gd
+ M game/scripts/net/net_link.gd
+ M game/scripts/net/net_room.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_online.gd
+ M tests/unit/test_net_room.gd
+ M tests/unit/test_track.gd
+ M web/touge_shell.js
+?? evidence/tests/B122-20261117T142105Z/
+?? evidence/web/LOCAL122-cond-trk01-night.png
+?? evidence/web/LOCAL122-cond-trk02-rain.png
+?? evidence/web/LOCAL122-cond-trk04-day.png
+?? evidence/web/LOCAL122-cond-trk07-day.png
+?? evidence/web/LOCAL122-cond-trk08-night.png
+?? evidence/web/LOCAL122-p1-course.png
+?? evidence/web/LOCAL122-p1-race.png
+?? evidence/web/LOCAL122-p1-ready.png
+?? evidence/web/LOCAL122-p1-room.png
+?? evidence/web/LOCAL122-p2-list.png
+?? evidence/web/LOCAL122-p2-race.png
+?? evidence/web/LOCAL122-p2-room.png
+?? evidence/web/LOCAL122-p2-unready.png
+?? evidence/web/LOCAL122-roomlist.png
+?? evidence/web/LOCAL122-t-list-668.png
+?? evidence/web/LOCAL122-t-list-844.png
+?? evidence/web/LOCAL122-t-main-668.png
+?? evidence/web/LOCAL122-t-main-844.png
+?? evidence/web/LOCAL122-t-main-951.png
+?? evidence/web/LOCAL122-t-room-668.png
+?? evidence/web/LOCAL122-t-room-844.png
+?? evidence/web/LOCAL122-touch-main-668x902.png
+?? evidence/web/LOCAL122-touch-main-844x390.png
+?? evidence/web/LOCAL122-touch-main-951x640.png
+?? evidence/web/LOCAL122-touch-mode-844.png
+?? game/scripts/net/net_slots.gd
+?? game/scripts/net/net_slots.gd.uid

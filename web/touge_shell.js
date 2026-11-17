@@ -75,61 +75,87 @@
   };
 
   // Online rooms (two players): a dumb message pipe; the room rules live in the game (NetRoom).
-  // Transport: Supabase Realtime broadcast when TOUGE_NET is configured (cross-device), otherwise a
-  // BroadcastChannel (tabs of the same browser: local testing). Messages are short JSON strings.
+  // Several named channels at once (the room page listens to every room slot). Transport: Supabase
+  // Realtime broadcast when TOUGE_NET is configured (cross-device), otherwise a BroadcastChannel
+  // (tabs of the same browser: local testing). Messages are short JSON strings.
   var TOUGE_NET = { url: '', key: '' };      // filled in when the Supabase project exists
   var SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
-  var net = { inbox: [], bye: '', state: 'closed', bc: null, ch: null, client: null, room: '' };
-  function netPush(m) { if (typeof m === 'string' && m.length < 2000 && net.inbox.length < 500) { net.inbox.push(m); } }
-  function loadSupabase(done) {
-    if (window.supabase && window.supabase.createClient) { done(); return; }
+  var chans = {};            // name -> { inbox, state, bc, ch, bye }
+  var client = null;
+  var sbState = 'idle';      // idle | loading | ready | error
+  var sbWaiting = [];
+  function clean(name) { return String(name).replace(/[^0-9A-Za-z_-]/g, '').slice(0, 24); }
+  function push(c, m) { if (typeof m === 'string' && m.length < 2000 && c.inbox.length < 500) { c.inbox.push(m); } }
+  function withSupabase(done) {
+    if (sbState === 'ready') { done(); return; }
+    sbWaiting.push(done);
+    if (sbState === 'loading') { return; }
+    sbState = 'loading';
     var sc = document.createElement('script');
     sc.src = SUPABASE_JS; sc.async = true;
-    sc.onload = done;
-    sc.onerror = function () { net.state = 'error'; };
+    sc.onload = function () {
+      if (!window.supabase || !window.supabase.createClient) { sbState = 'error'; return; }
+      client = window.supabase.createClient(TOUGE_NET.url, TOUGE_NET.key, { auth: { persistSession: false } });
+      sbState = 'ready';
+      var w = sbWaiting; sbWaiting = [];
+      w.forEach(function (f) { f(); });
+    };
+    sc.onerror = function () { sbState = 'error'; };
     document.head.appendChild(sc);
   }
+  function closeChan(c) {
+    if (c.bc) { c.bc.close(); c.bc = null; }
+    if (c.ch && client) { client.removeChannel(c.ch); c.ch = null; }
+    c.state = 'closed';
+  }
   window.__tougeNet = {
-    open: function (room) {
-      this.close();
-      net.room = String(room).replace(/[^0-9A-Za-z]/g, '').slice(0, 12);
-      net.inbox = [];
+    open: function (name) {
+      name = clean(name);
+      if (chans[name]) { closeChan(chans[name]); }
+      var c = { inbox: [], state: 'closed', bc: null, ch: null, bye: '' };
+      chans[name] = c;
       if (TOUGE_NET.url && TOUGE_NET.key) {
-        net.state = 'connecting';
-        loadSupabase(function () {
-          if (!window.supabase) { net.state = 'error'; return; }
-          if (!net.client) { net.client = window.supabase.createClient(TOUGE_NET.url, TOUGE_NET.key, { auth: { persistSession: false } }); }
-          net.ch = net.client.channel('touge-room-' + net.room, { config: { broadcast: { self: false, ack: false } } });
-          net.ch.on('broadcast', { event: 'm' }, function (e) { if (e && e.payload) { netPush(e.payload.d); } });
-          net.ch.subscribe(function (st) {
-            if (st === 'SUBSCRIBED') { net.state = 'open'; }
-            else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { net.state = 'error'; }
-            else if (st === 'CLOSED') { net.state = 'closed'; }
+        c.state = 'connecting';
+        withSupabase(function () {
+          if (chans[name] !== c) { return; }
+          c.ch = client.channel('touge-' + name, { config: { broadcast: { self: false, ack: false } } });
+          c.ch.on('broadcast', { event: 'm' }, function (e) { if (e && e.payload) { push(c, e.payload.d); } });
+          c.ch.subscribe(function (st) {
+            if (st === 'SUBSCRIBED') { c.state = 'open'; }
+            else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { c.state = 'error'; }
           });
         });
+        setTimeout(function () { if (sbState === 'error' || sbState === 'loading') { c.state = 'error'; } }, 12000);
       } else if (typeof BroadcastChannel !== 'undefined') {
-        net.bc = new BroadcastChannel('touge-room-' + net.room);
-        net.bc.onmessage = function (e) { netPush(e.data); };
-        net.state = 'open';
+        c.bc = new BroadcastChannel('touge-' + name);
+        c.bc.onmessage = function (e) { push(c, e.data); };
+        c.state = 'open';
       } else {
-        net.state = 'error';
+        c.state = 'error';
       }
     },
-    send: function (msg) {
-      if (net.state !== 'open') { return; }
-      if (net.bc) { net.bc.postMessage(msg); }
-      else if (net.ch) { net.ch.send({ type: 'broadcast', event: 'm', payload: { d: msg } }); }
+    send: function (name, msg) {
+      var c = chans[clean(name)];
+      if (!c || c.state !== 'open') { return; }
+      if (c.bc) { c.bc.postMessage(msg); }
+      else if (c.ch) { c.ch.send({ type: 'broadcast', event: 'm', payload: { d: msg } }); }
     },
-    setBye: function (msg) { net.bye = msg; },
-    drain: function () { var a = net.inbox; net.inbox = []; return JSON.stringify(a); },
-    status: function () { return net.state + (TOUGE_NET.url ? '' : ':local'); },
-    close: function () {
-      if (net.bc) { net.bc.close(); net.bc = null; }
-      if (net.ch && net.client) { net.client.removeChannel(net.ch); net.ch = null; }
-      net.state = 'closed';
+    setBye: function (name, msg) { var c = chans[clean(name)]; if (c) { c.bye = msg; } },
+    drain: function (name) {
+      var c = chans[clean(name)];
+      if (!c) { return '[]'; }
+      var a = c.inbox; c.inbox = []; return JSON.stringify(a);
+    },
+    status: function (name) {
+      var c = chans[clean(name)];
+      return (c ? c.state : 'closed') + (TOUGE_NET.url ? '' : ':local');
+    },
+    close: function (name) {
+      var c = chans[clean(name)];
+      if (c) { closeChan(c); delete chans[clean(name)]; }
     }
   };
   window.addEventListener('pagehide', function () {
-    if (net.state === 'open' && net.bye) { window.__tougeNet.send(net.bye); }
+    Object.keys(chans).forEach(function (k) { var c = chans[k]; if (c.state === 'open' && c.bye) { window.__tougeNet.send(k, c.bye); } });
   });
 })();

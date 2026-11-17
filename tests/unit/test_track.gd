@@ -130,3 +130,17 @@ func test_reversed_course_keeps_its_tunnels_under_their_hills() -> void:
 			var p_fwd := fwd.positions[fwd.index_at(float(a[0]))]
 			var p_rev := rev.positions[rev.index_at(float(b[1]))]
 			check(p_fwd.distance_to(p_rev) < 3.0, "%s tunnel %d: reverse mouth %.1f m from the forward one" % [def["id"], k, p_fwd.distance_to(p_rev)])
+
+
+func test_time_of_day_and_weather_are_choices_not_part_of_the_course() -> void:
+	var night_pass := TrackTheme.with_conditions("night", "day", "")
+	check(not bool(night_pass["headlight"]) and night_pass["sky"] == "sky_day.jpg", "the night course can be driven by day")
+	var day_pass := TrackTheme.with_conditions("mountain", "night", "")
+	check(bool(day_pass["headlight"]) and float(day_pass["sun_energy"]) < 0.3, "a day course can be driven at night, headlights on")
+	var own := TrackTheme.with_conditions("sunset", "", "")
+	check(own == TrackTheme.get_theme("sunset"), "course default: the authored look, untouched")
+	var wet := TrackTheme.with_conditions("mountain", "", "rain")
+	check(bool(wet.get("rain", false)) and float(wet["grip"]) < 1.0 and float(wet["puddles"]) > 0.0, "rain: wet road, less grip")
+	var snow := TrackTheme.with_conditions("snow", "", "rain")
+	check(not snow.has("rain"), "no rain on the snow course: it snows there")
+	check(TrackTheme.with_conditions("snow", "day", "")["grass_tex"] == "snow_02_diffuse_1k.jpg", "the scenery stays the course's own")
