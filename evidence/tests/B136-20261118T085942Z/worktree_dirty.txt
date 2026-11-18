@@ -1,0 +1,11 @@
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_visual_builder.gd
+?? evidence/tests/B136-20261118T085942Z/
+?? evidence/web/LOCAL137-a.png
+?? evidence/web/LOCAL137-noshadow.png
+?? evidence/web/LOCAL137b-a.png
+?? evidence/web/LOCAL137b-noshadow.png
+?? evidence/web/LOCAL137c-phone.png
+?? evidence/web/LOCAL137c-phonelow.png
+?? evidence/web/LOCAL137c-q.png
+?? evidence/web/LOCAL137c-side.png
