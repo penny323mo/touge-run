@@ -56,7 +56,7 @@ var ghost_is_pace: bool = false
 var _brake_plan: PathDriver                   ## speed plan behind the automatic brake (ControlPrefs.auto_brake)
 var _base_spec: CarSpec                       ## the car as built, before the player's assist settings          ## the car's own corner-entry speed shedding, before steering assist
 var _tilt_state: String = "off"               ## motion-sensor state reported by the web shell
-const TRAFFIC_PACE_FACTOR := 1.06            ## medal targets in traffic mode: the pace lap + 6 %
+const TRAFFIC_PACE_FACTOR := GameConfig.TRAFFIC_PACE_FACTOR
 var traffic: Traffic                          ## traffic mode: ordinary cars on the course
 var versus: bool = false                      ## racing a computer-driven car (Rival)
 var rival: ArcadeCar
@@ -434,7 +434,9 @@ func _ready() -> void:
 		# Dev starts (?s=) skip the countdown and never count for records.
 		var s0 := track_path.distance_at(_progress_index)
 		_run_counts = s0 < 60.0
-		director.start(track_path.length, s0, _run_counts)
+		director.start(track_path.length, s0, _run_counts)      # (3rd argument: countdown, skipped for dev starts)
+		_run_counts = _run_counts and _auto == null      # the test autopilot (?auto=1) never sets records
+		director.valid = director.valid and _run_counts
 		_rally_open_road()
 	_on_layout_changed()
 	_warm_up()
@@ -925,6 +927,8 @@ func _on_frame(frame: VehicleInputFrame) -> void:
 	elif ControlPrefs.auto_brake and _brake_plan != null and director != null and not director.input_locked():
 		_brake_plan.index = _progress_index
 		frame = ControlPrefs.with_auto_brake(frame, _brake_plan.drive(car).brake)
+	if _menu_open:
+		frame = VehicleInputFrame.new()          # online pause menu over a running race: hands off
 	if frame.reset:
 		frame.reset = false
 		recover_car()
@@ -1019,8 +1023,9 @@ func restart_run() -> void:
 	ghost_rec.clear()
 	_ghost_index = -1
 	_wall_hit_pending = false
-	_run_counts = true
+	_run_counts = _auto == null
 	director.start(track_path.length, track_path.distance_at(_progress_index), true)
+	director.valid = director.valid and _run_counts
 	_rally_open_road()
 
 
@@ -1028,6 +1033,7 @@ func _on_countdown_tick(number: int) -> void:
 	_play(_go if number == 0 else _beep)
 	if number == 0:
 		car_fx.launch()
+		_net_go_ms = Time.get_ticks_msec()
 
 
 func _on_checkpoint(index: int, time_ms: int) -> void:
@@ -1050,6 +1056,10 @@ func _pace_ms() -> int:
 
 
 func _on_finished(final_ms: int) -> void:
+	if net != null and _net_go_ms > 0:
+		# Online the result is the wall-clock time from the shared GO to the line (plus reset penalties):
+		# a phone that went to the background, or a paused tab, does not stop its own race clock.
+		final_ms = maxi(final_ms, Time.get_ticks_msec() - _net_go_ms + director.penalty_ms)
 	if net != null and not _net_finish_sent:
 		_net_finish_sent = true
 		for k in 3:
@@ -1120,7 +1130,7 @@ func _process(delta: float) -> void:
 	_log_timing(delta)
 	if hud != null and hud.banner_showing():
 		hud.queue_redraw()                     # the banner's chequers roll
-	touch_controls.suppressed = get_tree().paused or hud.results_panel.visible or hud.rotate_panel.visible
+	touch_controls.suppressed = get_tree().paused or _menu_open or hud.results_panel.visible or hud.rotate_panel.visible
 	_update_tilt(delta)
 	var stats := perf.stats()
 	_update_run(delta)
@@ -1162,7 +1172,7 @@ func _process(delta: float) -> void:
 			"telemetry": car.telemetry.to_dict(),
 			"input": input_adapter.current.to_dict(),
 			"touch": {"fingers": input_adapter.touch.finger_count(), "desc": input_adapter.touch.debug_string()},
-			"paused": get_tree().paused,
+			"paused": get_tree().paused or _menu_open,
 			"track": track_def.get("id", ""), "reverse": reverse, "car": car_def.get("id", ""), "best_ms": best_ms,
 			"tyre_fx": car_fx.debug_state() if car_fx != null else {},
 			"quality": {"shadows": shadows_on, "fx": fx_on, "render_scale": get_viewport().scaling_3d_scale, "msaa": get_viewport().msaa_3d, "glow": world_env.glow_enabled},
@@ -1333,14 +1343,19 @@ func go_to_menu() -> void:
 	get_tree().change_scene_to_file("res://game/scenes/menus/menu.tscn")
 
 
+var _menu_open: bool = false
+
 func toggle_pause() -> void:
-	set_paused(not get_tree().paused)
+	set_paused(not _menu_open)
 
 
 func set_paused(p: bool) -> void:
 	input_adapter.release_all()
 	car.set_input(input_adapter.current)
-	get_tree().paused = p
+	# Online the race cannot stop for one player: the menu opens over a running race (the car coasts
+	# with no input) and the clock keeps going.
+	get_tree().paused = p and net == null
+	_menu_open = p
 	hud.pause_panel.visible = p
 	if not p:
 		hud.controls_panel.visible = false
@@ -1367,7 +1382,7 @@ func _on_layout_changed() -> void:
 		return
 	var portrait := web.is_portrait() if web.enabled else false
 	hud.rotate_panel.visible = portrait
-	if portrait and not get_tree().paused:
+	if portrait and not get_tree().paused and not _menu_open:
 		set_paused(true)  # never keep driving behind the rotate overlay (AC-011)
 	var css := web.safe_area_css()
 	if css.is_empty():
@@ -1394,6 +1409,7 @@ var _net_age: float = 0.0              ## seconds since the last state report
 var _net_send_t: float = 0.0
 var _net_left: bool = false
 var _net_finish_sent: bool = false
+var _net_go_ms: int = 0                ## wall clock (ms) at this player's GO: online times run from here
 var _net_grace_armed: bool = false     ## own finish: short wait for a finish message already in flight
 var _net_grace_over: bool = false
 const NET_SEND_S := 0.1

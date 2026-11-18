@@ -113,6 +113,16 @@ func _run() -> void:
 	_check((-rival.global_basis.z).dot(fwd) > 0.95, "...and pointing the way it reported")
 	_check(float(main.call("rival_gap_m")) > 50.0, "the HUD gap uses the other car's place on the road (%.0f m)" % float(main.call("rival_gap_m")))
 
+	# The race clock does not stop for one player (review 2026-11-18): the pause menu (and a phone going
+	# to the background, which opens it) leaves the race running.
+	var t_before := dir.elapsed
+	main.call("set_paused", true)
+	await _wait(1.0)
+	_check(not paused and dir.elapsed > t_before + 0.8, "online pause menu: the race clock runs on (%.2f -> %.2f s)" % [t_before, dir.elapsed])
+	main.call("_on_interrupted", "visibility_hidden")
+	await _wait(0.5)
+	_check(not paused and car.input_frame.throttle == 0.0, "going to the background: inputs released, race not stopped")
+	main.call("set_paused", false)
 	other.room.send({"t": "fin", "n": 42, "ms": 61234})
 	await _wait(0.3)
 	_check(is_equal_approx(float(main.get("rival_finish_s")), 61.234), "PLAYER 2's finish time is taken as reported (%.3f)" % float(main.get("rival_finish_s")))

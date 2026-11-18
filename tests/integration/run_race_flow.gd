@@ -154,6 +154,15 @@ func _run() -> void:
 		_check(hud.split_delta_ms > 500, "slower than the record at checkpoint 1 after a parked start (%s)" % SaveService.format_delta(hud.split_delta_ms))
 		notes.append("second attempt, checkpoint 1: %s vs record" % SaveService.format_delta(hud.split_delta_ms))
 	notes.append("drift score of the autopilot run: %d" % int(hud.results.get("drift", 0)) if false else "ghost samples: %d" % (ghost.count() if ghost != null else 0))
+	# 7. the browser test autopilot (?auto=1) never writes records (review 2026-11-18)
+	main.set("_auto", PathDriver.new(path))
+	main.call("restart_run")
+	await physics_frame
+	_check(not dir.valid, "an autopilot run is a practice run: nothing is saved")
+	main.set("_auto", null)
+	main.call("restart_run")
+	await physics_frame
+	_check(dir.valid, "...and the player's next run counts again")
 	SaveService.wipe()
 	GhostRun.wipe("TRK-02", "gt")
 

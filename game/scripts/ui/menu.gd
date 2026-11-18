@@ -924,10 +924,14 @@ func _layout() -> void:
 			_place(b, Rect2(bx, by, bw, 50.0))
 			by += 58.0
 	else:
-		# course page: under the direction / length buttons, right side
-		var ty := 252.0 if _scene_fills() else 122.0     # under the car's stats on the right
-		_place(_time_button, Rect2(vp.x - 28 - 196, ty, 196, 46))
-		_place(_weather_button, Rect2(vp.x - 28 - 196, ty + 52.0, 196, 46))
+		# course page: bottom right, beside START (clear of the car's stat bars at every width; at
+		# 1000x580 they used to cover the grip and drift bars)
+		if _scene_fills():
+			_place(_time_button, Rect2(vp.x - 28 - 196, vp.y - 108, 196, 38))
+			_place(_weather_button, Rect2(vp.x - 28 - 196, vp.y - 64, 196, 38))
+		else:
+			_place(_time_button, Rect2(vp.x - 28 - 196, 122.0, 196, 46))
+			_place(_weather_button, Rect2(vp.x - 28 - 196, 174.0, 196, 46))
 	_grid(_level_buttons, 1, Vector2(440.0, 104.0), _grid_top(3, 104.0, 22.0), 22.0)
 	for i in _level_buttons.size():
 		for sn: String in ["normal", "hover"]:
@@ -1143,11 +1147,13 @@ func _select_car(i: int) -> void:
 		_badges.queue_redraw()
 
 
-## Medal shown beside a course in the list: the lap medal, or the drift attack medal in that mode.
+## Medal shown beside a course in the list: the one the race would show in the selected mode (the
+## same records key and targets: drift points in drift attack, the traffic records in traffic).
 static func course_medal(run_key: String, car_id: String) -> int:
+	var key := GameConfig.mode_key(run_key)
 	if GameConfig.drift:
-		return DriftRules.rank_for(SaveService.best_drift(GameConfig.mode_key(run_key), car_id), Medals.pace_ms(run_key))
-	return Medals.rank_for(SaveService.best_ms(run_key, car_id), Medals.pace_ms(run_key))
+		return DriftRules.rank_for(SaveService.best_drift(key, car_id), Medals.pace_ms(run_key))
+	return Medals.rank_for(SaveService.best_ms(key, car_id), GameConfig.pace_ms(run_key))
 
 
 static func mode_label(versus: int, traffic: bool = false, chase: bool = false, lead: bool = false) -> String:

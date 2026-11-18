@@ -1,0 +1,14 @@
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_online.gd
+ M tests/integration/run_race_flow.gd
+ M tests/unit/test_drift_rules.gd
+?? evidence/tests/B131-20261118T062029Z/
+?? evidence/web/LOCAL131-course-1000.png
+?? evidence/web/LOCAL131-course-1280.png
+?? evidence/web/LOCAL131b-course-1000.png
+?? evidence/web/LOCAL131b-course-1280.png
+?? evidence/web/LOCAL131b-course-668.png
+?? evidence/web/LOCAL131b-course-844.png
+?? evidence/web/LOCAL131b-course-951.png

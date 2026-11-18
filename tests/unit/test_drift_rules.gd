@@ -46,3 +46,20 @@ func test_drift_attack_is_a_mode_with_its_own_records() -> void:
 	check(not GameConfig.drift and GameConfig.mode_key("TRK-01") == "TRK-01", "back to time attack")
 	for k: String in ["%s REACHED", "DRIFT ATTACK", "MODE:  DRIFT", "%d / %d     TIME  %.1f", "%d pts", "NEW BEST SCORE", "BEST  %d pts", "best chain %d"]:
 		check(Loc.ZH.has(k), "translated: " + k)
+
+
+func test_traffic_course_list_reads_the_traffic_records() -> void:
+	# Review 2026-11-18: a time-attack gold showed as gold in the traffic course list, while the race
+	# itself had no best time there.
+	var menu := preload("res://game/scripts/ui/menu.gd")
+	var pace := Medals.pace_ms("TRK-02")
+	SaveService.wipe()
+	SaveService.submit("TRK-02", "gt", int(pace * 0.9))        # a time-attack gold
+	GameConfig.set_mode_index(Rival.LEVELS.size() + 1)         # traffic
+	check(GameConfig.traffic, "traffic mode selected")
+	check(menu.course_medal("TRK-02", "gt") == Medals.Rank.NONE, "traffic list: no medal from the time-attack record")
+	SaveService.submit("TRK-02-TRF", "gt", int(pace * GameConfig.TRAFFIC_PACE_FACTOR * 0.99))
+	check(menu.course_medal("TRK-02", "gt") == Medals.rank_for(int(pace * GameConfig.TRAFFIC_PACE_FACTOR * 0.99), GameConfig.pace_ms("TRK-02")), "traffic list: the traffic record against the traffic targets")
+	GameConfig.set_mode_index(0)
+	check(menu.course_medal("TRK-02", "gt") == Medals.rank_for(int(pace * 0.9), pace), "time attack list: its own record")
+	SaveService.wipe()
