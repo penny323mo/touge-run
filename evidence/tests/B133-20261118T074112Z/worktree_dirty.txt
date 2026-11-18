@@ -1,0 +1,14 @@
+ M game/scripts/core/track_builder.gd
+ M tests/unit/test_scenery_clearance.gd
+?? evidence/tests/B133-20261118T074112Z/
+?? evidence/web/LOCAL133-trk01.png
+?? evidence/web/LOCAL133-trk03.png
+?? evidence/web/LOCAL133-trk05.png
+?? evidence/web/LOCAL133-trk07.png
+?? evidence/web/LOCAL133b-trk01.png
+?? evidence/web/LOCAL133b-trk03.png
+?? evidence/web/LOCAL133b-trk05.png
+?? evidence/web/LOCAL133c-trk01.png
+?? evidence/web/LOCAL133c-trk03.png
+?? evidence/web/LOCAL133c-trk05.png
+?? evidence/web/LOCAL133c-trk07night.png

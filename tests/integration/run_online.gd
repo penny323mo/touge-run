@@ -134,11 +134,12 @@ func _run() -> void:
 	hud.results = {"final_ms": 61300, "versus": {"win": true, "gap_s": 0.5, "rival": "x"}}
 	main.call("_net_result")
 	_check(bool(hud.results["versus"].get("pending", false)), "own finish first: wait until it is certain")
-	main.set("_net_fin_ms", Time.get_ticks_msec() - 500)
+	# this player crossed the line at tick 1 ms (headless runs are fast: the process may be < 0.5 s old)
+	main.set("_net_fin_ms", 1)
 	other.room.send({"t": "st", "n": 42, "p": [target.origin.x, target.origin.y, target.origin.z], "q": [q.x, q.y, q.z, q.w], "v": [0, 0, 0]})
 	await _wait(0.4)
 	var first: Dictionary = hud.results["versus"]
-	_check(not first.get("pending", false) and first["win"] and first.get("ahead", false), "PLAYER 2 seen short of the line after the finish: YOU WIN (%s)" % str(first))
+	_check(not first.get("pending", false) and first["win"] and first.get("ahead", false), "PLAYER 2 seen short of the line after the finish: YOU WIN (%s, behind_after %s, latency %s, phase %s)" % [str(first), str(main.get("_net_behind_after")), str((main.get("net") as NetLink).room.latency), str(dir.phase)])
 	main.set("rival_finish_s", keep)
 	main.call("_net_result")
 	var vs: Dictionary = hud.results["versus"]

@@ -64,3 +64,9 @@ func test_no_tree_or_bush_grows_on_any_road() -> void:
 				if Vector2(p.x - q.x, p.z - q.z).length() < 4.4 and absf(p.y - q.y) < 6.0:
 					bad.append("%s %s %d at s=%.0f" % [def["id"], kind, i, path.distance_at(k)])
 	check(bad.is_empty(), "%d of %d plants on the road: %s" % [bad.size(), counted, str(bad.slice(0, 8))])
+
+
+func test_tight_corners_get_brake_boards() -> void:
+	for id: String in ["TRK-01", "TRK-03", "TRK-05"]:
+		var n := TrackBuilder.brake_corners(TrackCatalog.build_path(TrackCatalog.get_def(id))).size()
+		check(n >= 2, "%s: brake boards before several corners (%d)" % [id, n])

@@ -55,6 +55,9 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	if bool((theme["bake"] as Dictionary).get("buildings", false)):
 		_street_furniture(track, path)
 	_chevrons(track, path, float(theme.get("chevron_radius", 40.0)))
+	_brake_boards(track, path)
+	if float(theme["frost"]) > 0.0:
+		_snow_poles(track, path)
 	for t: Array in def.get("tunnels", []):
 		_tunnel(track, path, float(t[0]), float(t[1]), theme)
 	# Where the race director puts the line and the sector splits (RaceDirector.start: finish 40 m
@@ -532,6 +535,104 @@ static func _chevrons(track: Node3D, path: TrackPath, max_radius: float = 40.0) 
 		mat.shader = load("res://game/assets/shaders/chevron.gdshader")
 		mat.set_shader_parameter("dir", dir)
 		track.add_child(_multimesh("Chevrons", quad, groups[dir], mat))
+
+
+## Where the tight corners start, in the direction of travel: Vector2i(index, metres of gentler road
+## before it). Only corners after at least 55 m of gentler road (a hairpin right after another one is
+## braked for out of the previous corner, not from a board).
+const BRAKE_RADIUS := 50.0
+const BRAKE_BOARDS_M: Array[int] = [150, 100, 50]
+
+static func brake_corners(path: TrackPath) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var calm := 0.0
+	for i in path.count():
+		if absf(path.curvature[i]) >= 1.0 / BRAKE_RADIUS:
+			if calm >= 55.0 and path.distance_at(i) > 80.0:
+				out.append(Vector2i(i, int(calm)))
+			calm = 0.0
+		else:
+			calm += TrackPath.DS
+	return out
+
+
+## Countdown boards before every tight corner (150 / 100 / 50 m), on the side of the coming corner's
+## outside, facing the driver: the second run, the player knows where to brake (review 2026-11-18).
+static func _brake_boards(track: Node3D, path: TrackPath) -> void:
+	var node := Node3D.new()
+	node.name = "BrakeBoards"
+	track.add_child(node)
+	var board := BoxMesh.new()
+	board.size = Vector3(1.3, 0.9, 0.06)
+	var post := BoxMesh.new()
+	post.size = Vector3(0.1, 1.4, 0.1)
+	var white := _flat(Color(0.94, 0.94, 0.92))
+	white.emission_enabled = true                   # retro-reflective: still reads at night
+	white.emission = Color(0.25, 0.25, 0.24)
+	var grey := _flat(Color(0.3, 0.31, 0.33))
+	var boards: Array[Transform3D] = []
+	var posts: Array[Transform3D] = []
+	for bc: Vector2i in brake_corners(path):
+		var ci := bc.x
+		var outer := -1.0 if path.curvature[ci] > 0.0 else 1.0
+		for m: int in BRAKE_BOARDS_M:
+			if m > bc.y or path.distance_at(ci) - float(m) < 40.0:
+				continue                              # only on the straight before this corner
+			var i := path.index_at(path.distance_at(ci) - float(m))
+			if i <= 0 or _in_tunnel(path, i):
+				continue
+			var base := path.positions[i] + path.right(i) * (RAIL_OFFSET + 0.55) * outer
+			var basis := Basis(Vector3.UP, path.headings[i])     # faces the oncoming driver
+			posts.append(Transform3D(basis, base + Vector3.UP * 0.7))
+			boards.append(Transform3D(basis, base + Vector3.UP * 1.75))
+			var l := Label3D.new()
+			l.text = str(m)
+			l.font_size = 64
+			l.pixel_size = 0.0095
+			l.modulate = Color(0.75, 0.05, 0.05)
+			l.outline_size = 0
+			l.double_sided = false
+			l.shaded = false
+			l.no_depth_test = false
+			l.transform = Transform3D(basis, base + Vector3.UP * 1.75 + basis.z * 0.035)
+			node.add_child(l)
+	if not boards.is_empty():
+		node.add_child(_multimesh("Boards", board, boards, white))
+		node.add_child(_multimesh("Posts", post, posts, grey))
+
+
+## Snow courses: tall delineator poles along both edges (red and white bands, as on real snow roads,
+## so the edge can be seen when it is under snow).
+static func _snow_poles(track: Node3D, path: TrackPath) -> void:
+	var pole := CylinderMesh.new()
+	pole.top_radius = 0.035
+	pole.bottom_radius = 0.035
+	pole.height = 2.4
+	pole.radial_segments = 6
+	var mat := StandardMaterial3D.new()
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.2, 0.2, 0.4, 0.4, 0.6, 0.6, 0.8, 0.8, 1.0])
+	var r := Color(0.85, 0.1, 0.08)
+	var w := Color(0.95, 0.95, 0.95)
+	g.colors = PackedColorArray([w, w, r, r, w, w, r, r, w, w])
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.fill_from = Vector2(0, 1)
+	tex.fill_to = Vector2(0, 0)
+	tex.width = 4
+	tex.height = 64
+	mat.albedo_texture = tex
+	mat.emission_enabled = true
+	mat.emission_texture = tex
+	mat.emission_energy_multiplier = 0.25
+	var xf: Array[Transform3D] = []
+	var i := 6
+	while i < path.count() - 2:
+		if not _in_tunnel(path, i):
+			for side: float in [-1.0, 1.0]:
+				xf.append(Transform3D(Basis.IDENTITY, path.positions[i] + path.right(i) * side * (RAIL_OFFSET + 0.35) + Vector3.UP * 1.2))
+		i += 12                                       # every 24 m
+	track.add_child(_multimesh("SnowPoles", pole, xf, mat))
 
 
 ## A tunnel over the road from distance s0 to s1: concrete arch inside with two light strips along
