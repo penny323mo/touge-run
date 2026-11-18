@@ -309,19 +309,21 @@ static func _tail_lamps(car: Node3D, visual: Node3D, place: Dictionary) -> void:
 	var w := x1 - x0
 	for sx: float in [-1.0, 1.0]:
 		var cx := sx * (x0 + w * 0.5)
-		node.add_child(_box(Vector3(w + 0.03, h + 0.03, 0.02), Vector3(cx, y, z + 0.004), bezel))
+		# z = the rear face where it is flat (measured: 2.04 m from x 0.4 to 0.7, curving forward past
+		# 0.72): bezel set into it, lenses only ~1.5 cm proud
+		node.add_child(_box(Vector3(w + 0.02, h + 0.02, 0.016), Vector3(cx, y, z + 0.002), bezel))
 		# sections from the outside in: red 55 %, amber 25 %, clear 20 %
 		var edges := [1.0, 0.45, 0.2, 0.0]
 		var mats: Array[Material] = [red, amber, clear]
 		for k in 3:
 			var a := x0 + w * float(edges[k + 1])
 			var b := x0 + w * float(edges[k])
-			var sec := _box(Vector3(b - a - 0.012, h - 0.012, 0.02), Vector3(sx * (a + b) * 0.5, y, z + 0.016), mats[k])
+			var sec := _box(Vector3(b - a - 0.012, h - 0.012, 0.012), Vector3(sx * (a + b) * 0.5, y, z + 0.008), mats[k])
 			sec.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			node.add_child(sec)
 		for r in 2:                                  # horizontal ribs across the lens
 			var ry := y - h * 0.5 + h * (r + 1) / 3.0
-			var rb := _box(Vector3(w - 0.02, 0.008, 0.006), Vector3(cx, ry, z + 0.028), rib)
+			var rb := _box(Vector3(w - 0.02, 0.008, 0.004), Vector3(cx, ry, z + 0.015), rib)
 			rb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			node.add_child(rb)
 	car.set_meta("tail_material", red)

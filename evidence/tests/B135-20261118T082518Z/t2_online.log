@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 129 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 131 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] interrupted: visibility_hidden
+PASS  online_battle
+      · rival 0.00 m from its report; 21 own reports in 2 s; fwd check 1.00
+
+T2-ONLINE SUMMARY: 1 PASS / 1 RUN / 0 FAIL

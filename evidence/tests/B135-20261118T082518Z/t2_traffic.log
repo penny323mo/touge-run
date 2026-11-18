@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 97 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 103 ms after _ready start, - ms after START, this frame 16 ms
+PASS  traffic_trk02
+      · TRK-02 traffic, lane-changing driver: 7 cars, 7 clean passes, 0 contacts, 64.0 s
+      · after the bump: 1 rail hit(s) in 0.75 s
+      · rear-end bump: 28.1 m/s -> 15.9 m/s (traffic car at 14.0)
+
+T2-TRAFFIC SUMMARY: 1 PASS / 1 RUN / 0 FAIL

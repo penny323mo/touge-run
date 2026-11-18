@@ -28,7 +28,7 @@ static func all() -> Array:
 		# shop name from any existing work is used (Master Plan: no unlicensed material).
 		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "tofu", "paint": Color(0.84, 0.84, 0.81),
 			"gloss": 0.25, "door_text": TOFU_DOOR_TEXT, "door_text_place": {"x": 0.816, "y": 0.757, "z": -0.29, "tilt": 17.0, "char": 0.066},
-			"tail_lamps": {"z": 2.062, "y": 0.70, "x0": 0.24, "x1": 0.74, "h": 0.15},
+			"tail_lamps": {"z": 2.036, "y": 0.70, "x0": 0.22, "x1": 0.69, "h": 0.15},
 			"spec": {"eye_height": 1.09, "length": 4.2, "width": 1.68, "wheelbase": 2.37, "wheel_radius": 0.297, "max_speed": 47.5, "engine_accel": 8.6,
 				"steering_response": 2.9, "max_lateral_accel": 12.6, "drift_grip": 2.0, "drift_steer_gain": 1.7}},
 		# Concept bodies by Unity Fan (public domain / CC0) and (TRACK RACER, the AI-generated body supplied by Penny, was withdrawn 2026-11-16: its surface is lumpy and blotchy; files kept): see licenses/LICENSE_LEDGER.md.

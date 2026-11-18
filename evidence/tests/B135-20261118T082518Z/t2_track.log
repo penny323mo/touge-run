@@ -1,0 +1,181 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 111 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 117 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-01 MOUNTAIN PASS FORWARD end_to_end
+      · finished=true time=82.6 s, avg 80 km/h, top 151 km/h, max lateral dev 0.97 m, wall hits 0, airborne frames 0, max below road 0.12 m, grip 1.00
+      · rail test: wall hits 28, worst lateral 3.23 m (rail at 4.35)
+      · wedge test: after 5 s progress 32 m, speed 11 km/h
+      · beginner flat-out run: finished=true time=66.0 s, wall hits 0, drifting 9% of the time
+      · rail riding (left rail, flat out, 3 s): 9 km/h, 28 hit(s)
+      · rail riding (right rail, flat out, 3 s): 10 km/h, 23 hit(s)
+      · full-lock hairpin, default assist (digital steer, no brake): wall hits 34, drifted=true, min speed 1 km/h, reached s=676
+      · full-lock hairpin, strong assist (digital steer, no brake): wall hits 0, drifted=true, min speed 55 km/h, reached s=741
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 59 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 61 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-01 MOUNTAIN PASS REVERSE end_to_end
+      · finished=true time=84.1 s, avg 79 km/h, top 149 km/h, max lateral dev 0.98 m, wall hits 0, airborne frames 0, max below road 0.05 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 83 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 84 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-02 FOREST RUN FORWARD end_to_end
+      · finished=true time=68.2 s, avg 83 km/h, top 151 km/h, max lateral dev 1.10 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 1.00
+      · beginner flat-out run: finished=true time=53.9 s, wall hits 0, drifting 9% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 75 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 76 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-02 FOREST RUN REVERSE end_to_end
+      · finished=true time=68.4 s, avg 83 km/h, top 151 km/h, max lateral dev 1.09 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 86 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 87 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-03 SNOW RIDGE FORWARD end_to_end
+      · finished=true time=78.3 s, avg 81 km/h, top 139 km/h, max lateral dev 0.68 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 0.72
+      · beginner flat-out run: finished=true time=61.8 s, wall hits 1, drifting 13% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 67 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 68 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-03 SNOW RIDGE REVERSE end_to_end
+      · finished=true time=78.0 s, avg 81 km/h, top 151 km/h, max lateral dev 0.68 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 0.72
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[shops] trk04: 290 units
+[timing] frame 1: 402 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 403 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-04 DOWNTOWN DUSK FORWARD end_to_end
+      · finished=true time=77.1 s, avg 89 km/h, top 152 km/h, max lateral dev 1.18 m, wall hits 0, airborne frames 0, max below road 0.00 m, grip 1.00
+      · beginner flat-out run: finished=true time=63.5 s, wall hits 1, drifting 11% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[shops] trk04: 284 units
+[timing] frame 1: 266 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 267 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-04 DOWNTOWN DUSK REVERSE end_to_end
+      · finished=true time=77.0 s, avg 89 km/h, top 151 km/h, max lateral dev 1.18 m, wall hits 0, airborne frames 0, max below road 0.00 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 68 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 69 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-05 SUNSET HAIRPINS FORWARD end_to_end
+      · finished=true time=78.4 s, avg 80 km/h, top 152 km/h, max lateral dev 1.01 m, wall hits 0, airborne frames 0, max below road 0.07 m, grip 1.00
+      · beginner flat-out run: finished=true time=62.1 s, wall hits 0, drifting 18% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 62 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 63 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-05 SUNSET HAIRPINS REVERSE end_to_end
+      · finished=true time=79.4 s, avg 79 km/h, top 138 km/h, max lateral dev 1.01 m, wall hits 0, airborne frames 0, max below road 0.03 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 86 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 87 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-06 COAST HIGHWAY FORWARD end_to_end
+      · finished=true time=62.9 s, avg 111 km/h, top 152 km/h, max lateral dev 0.64 m, wall hits 0, airborne frames 0, max below road 0.03 m, grip 1.00
+      · beginner flat-out run: finished=true time=49.9 s, wall hits 0, drifting 4% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 63 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 64 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-06 COAST HIGHWAY REVERSE end_to_end
+      · finished=true time=62.9 s, avg 111 km/h, top 152 km/h, max lateral dev 0.65 m, wall hits 0, airborne frames 0, max below road 0.03 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 115 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 116 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-07 MIDNIGHT PASS FORWARD end_to_end
+      · finished=true time=65.1 s, avg 84 km/h, top 152 km/h, max lateral dev 1.02 m, wall hits 0, airborne frames 0, max below road 0.06 m, grip 1.00
+      · beginner flat-out run: finished=true time=51.9 s, wall hits 0, drifting 11% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 58 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 60 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-07 MIDNIGHT PASS REVERSE end_to_end
+      · finished=true time=65.1 s, avg 84 km/h, top 152 km/h, max lateral dev 1.02 m, wall hits 0, airborne frames 0, max below road 0.07 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 121 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 122 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-08 SAKURA PASS FORWARD end_to_end
+      · finished=true time=141.7 s, avg 96 km/h, top 153 km/h, max lateral dev 0.95 m, wall hits 0, airborne frames 0, max below road 0.08 m, grip 1.00
+      · beginner flat-out run: finished=true time=112.5 s, wall hits 0, drifting 10% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 95 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 97 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-08 SAKURA PASS REVERSE end_to_end
+      · finished=true time=141.9 s, avg 96 km/h, top 152 km/h, max lateral dev 0.95 m, wall hits 0, airborne frames 0, max below road 0.08 m, grip 1.00
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 70 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 72 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-09 GRAND RING FORWARD end_to_end
+      · finished=true time=183.7 s, avg 103 km/h, top 152 km/h, max lateral dev 0.75 m, wall hits 0, airborne frames 0, max below road 0.03 m, grip 1.00
+      · 7 s after the flag: 0.0 km/h
+      · beginner flat-out run: finished=true time=145.2 s, wall hits 0, drifting 8% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 66 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 67 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-09 GRAND RING REVERSE end_to_end
+      · finished=true time=183.0 s, avg 104 km/h, top 152 km/h, max lateral dev 0.77 m, wall hits 0, airborne frames 0, max below road 0.04 m, grip 1.00
+      · 7 s after the flag: 0.0 km/h
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[shops] trk10: 218 units
+[timing] frame 1: 369 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 370 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-10 CITY CIRCUIT FORWARD end_to_end
+      · finished=true time=165.0 s, avg 92 km/h, top 152 km/h, max lateral dev 0.90 m, wall hits 0, airborne frames 0, max below road 0.00 m, grip 1.00
+      · 7 s after the flag: 0.0 km/h
+      · beginner flat-out run: finished=true time=132.6 s, wall hits 0, drifting 10% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[shops] trk10: 218 units
+[timing] frame 1: 321 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 322 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-10 CITY CIRCUIT REVERSE end_to_end
+      · finished=true time=164.2 s, avg 92 km/h, top 152 km/h, max lateral dev 0.89 m, wall hits 0, airborne frames 0, max below road 0.00 m, grip 1.00
+      · 7 s after the flag: 0.0 km/h
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 70 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 71 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-11 HILL CIRCUIT FORWARD end_to_end
+      · finished=true time=131.5 s, avg 99 km/h, top 153 km/h, max lateral dev 0.91 m, wall hits 0, airborne frames 0, max below road 0.06 m, grip 1.00
+      · 7 s after the flag: 0.0 km/h
+      · beginner flat-out run: finished=true time=105.7 s, wall hits 0, drifting 7% of the time
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 62 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 63 ms after _ready start, - ms after START, this frame 16 ms
+PASS  TRK-11 HILL CIRCUIT REVERSE end_to_end
+      · finished=true time=131.5 s, avg 99 km/h, top 152 km/h, max lateral dev 0.91 m, wall hits 0, airborne frames 0, max below road 0.09 m, grip 1.00
+      · 7 s after the flag: 0.0 km/h
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 82 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 83 ms after _ready start, - ms after START, this frame 16 ms
+PASS  car coupe TRK-01 lap
+      · finished=true time=83.1 s, top 149 km/h, wall hits 0
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 50 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 51 ms after _ready start, - ms after START, this frame 16 ms
+PASS  car muscle TRK-01 lap
+      · finished=true time=82.7 s, top 151 km/h, wall hits 0
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 45 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 47 ms after _ready start, - ms after START, this frame 16 ms
+PASS  car sedan TRK-01 lap
+      · finished=true time=84.1 s, top 142 km/h, wall hits 0
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 50 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 52 ms after _ready start, - ms after START, this frame 16 ms
+PASS  car tofu TRK-01 lap
+      · finished=true time=83.6 s, top 145 km/h, wall hits 0
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 111 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 112 ms after _ready start, - ms after START, this frame 16 ms
+PASS  car coupe TRK-05 lap
+      · finished=true time=78.9 s, top 149 km/h, wall hits 0
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 70 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 70 ms after _ready start, - ms after START, this frame 16 ms
+PASS  car muscle TRK-06 lap
+      · finished=true time=63.0 s, top 151 km/h, wall hits 0
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 38 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 39 ms after _ready start, - ms after START, this frame 16 ms
+PASS  car sedan TRK-06 lap
+      · finished=true time=64.2 s, top 151 km/h, wall hits 0
+[TougeRun] boot {"build_id":"0.1.0-m0+05fc47dc.dirty","built_utc":"2026-11-18T08:24:31Z","commit":"05fc47dcfaca9657d982e75f905b924b93d32d1c","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 92 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 94 ms after _ready start, - ms after START, this frame 16 ms
+PASS  car tofu TRK-05 lap
+      · finished=true time=79.3 s, top 145 km/h, wall hits 0
+
+T2-TRACK SUMMARY: 30 PASS / 30 RUN / 0 FAIL
