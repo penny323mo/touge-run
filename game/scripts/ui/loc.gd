@@ -109,6 +109,7 @@ const ZH := {
 	"AUTO GAS: ON": "自動油門：開", "AUTO GAS: OFF": "自動油門：關",
 	"AUTO BRAKE: ON": "自動煞車：開", "AUTO BRAKE: OFF": "自動煞車：關",
 	"LOADING": "載入中",
+	"Downloading course data  %d%%": "下載賽道資料  %d%%",
 	"STEER ASSIST: OFF": "轉向輔助：關", "STEER ASSIST: WEAK": "轉向輔助：弱", "DRIFT ASSIST: ON": "甩尾輔助：開", "DRIFT ASSIST: OFF": "甩尾輔助：關",
 	"STEERING SENSITIVITY: LOW": "方向靈敏度：低", "STEERING SENSITIVITY: MID": "方向靈敏度：中", "STEERING SENSITIVITY: HIGH": "方向靈敏度：高",
 	"ONLINE BATTLE": "網上對戰", "Two players in one room: first in is PLAYER 1": "兩人同一間房，先入嘅係玩家一",
@@ -127,7 +128,7 @@ const ZH := {
 	"PLAYER 1": "玩家一", "PLAYER 2": "玩家二", "YOU": "你", "waiting...": "等緊加入…", "(PLAYER 1 chooses)": "（玩家一揀）",
 	"Tell the other player the room code": "將房號話畀對手知", "Both here: press START RACE": "齊人！撳「開始對戰」",
 	"Waiting for PLAYER 1 to start": "等玩家一開始", "(test mode: only tabs of this browser can meet)": "（測試模式：只限同一個瀏覽器嘅分頁）",
-	"Waiting for the other player...": "等緊對手…", "Waiting for %s to finish...": "等緊%s衝線…", "%s left the race": "%s離開咗比賽", "First across the line: %s is still racing": "第一個衝線！%s仲未到", "FINISH!": "衝線！", "DRAW": "平手", "Same time as %s to the millisecond": "同%s時間一樣（精確到千分一秒）", "The other player has left": "對手已離開",
+	"Waiting for the other player...": "等緊對手…", "Waiting for %s to finish...": "確認緊%s位置…", "%s left the race": "%s離開咗比賽", "First across the line: %s is still racing": "第一個衝線！%s仲未到", "FINISH!": "衝線！", "DRAW": "平手", "Same time as %s to the millisecond": "同%s時間一樣（精確到千分一秒）", "The other player has left": "對手已離開",
 	"STEER ASSIST: STRONG": "轉向輔助：強", "STEER ASSIST: NORMAL": "轉向輔助：普通",
 	"EASY MODE: ON": "簡易模式：開（自動油門＋煞車＋轉向輔助）", "EASY MODE: OFF": "簡易模式：關",
 	

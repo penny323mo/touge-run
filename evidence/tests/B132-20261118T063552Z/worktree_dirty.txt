@@ -1,0 +1,27 @@
+ M export_presets.cfg
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/net/net_result.gd
+ M game/scripts/net/net_room.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_online.gd
+ M tests/unit/test_net_result.gd
+ M tests/unit/test_net_room.gd
+ M tools/build_web.sh
+ M web/vercel.json
+?? evidence/tests/B132-20261118T063552Z/
+?? evidence/web/LOCAL132-carpage.png
+?? evidence/web/LOCAL132-hyper-0.png
+?? evidence/web/LOCAL132-hyper-1.png
+?? evidence/web/LOCAL132-loading.png
+?? evidence/web/LOCAL132-race.png
+?? evidence/web/LOCAL132b-hyper.png
+?? evidence/web/LOCAL132b-race.png
+?? evidence/web/LOCAL132c-deeplink.png
+?? evidence/web/LOCAL132c-hyper.png
+?? evidence/web/LOCAL132c-race.png
+?? evidence/web/LOCAL132d-deeplink.png
+?? game/scripts/core/content_packs.gd
+?? game/scripts/core/content_packs.gd.uid
+?? tools/split_pck.py

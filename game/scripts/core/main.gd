@@ -1056,6 +1056,8 @@ func _pace_ms() -> int:
 
 
 func _on_finished(final_ms: int) -> void:
+	if net != null:
+		_net_fin_ms = Time.get_ticks_msec()
 	if net != null and _net_go_ms > 0:
 		# Online the result is the wall-clock time from the shared GO to the line (plus reset penalties):
 		# a phone that went to the background, or a paused tab, does not stop its own race clock.
@@ -1109,8 +1111,11 @@ func _on_finished(final_ms: int) -> void:
 	if traffic != null:
 		hud.results["traffic"] = {"overtakes": traffic.overtakes, "hits": traffic.hits, "total": traffic.total()}
 	if rival != null:
+		# the player's time includes reset penalties (the same rule as online, review 2026-11-18)
 		var left := director.finish_s - rival_driver.progress()
-		var gap := Rival.result_gap(director.elapsed, rival_finish_s, left, rival.state.speed())
+		var mine_s := float(final_ms) / 1000.0
+		var gap := Rival.result_gap(mine_s, rival_finish_s, left, rival.state.speed()) if rival_finish_s >= 0.0 \
+			else director.elapsed + Rival.result_gap(0.0, -1.0, left, rival.state.speed()) - mine_s
 		hud.results["versus"] = {"win": gap > 0.0, "gap_s": absf(gap), "rival": rival_def["name"], "level": GameConfig.versus}
 		if net != null:
 			_net_result()
@@ -1332,7 +1337,7 @@ func next_course() -> void:
 	GameConfig.rally_seed = 0             # rally: "next" = another random stage
 	GameConfig.track_id = GameConfig.next_track_id(track_def.get("id", GameConfig.track_id))
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	ContentPacks.go_to_race(get_tree(), scene_file_path, Loc.t(String(TrackCatalog.get_def(GameConfig.track_id).get("name", ""))))
 
 
 func go_to_menu() -> void:
@@ -1410,8 +1415,8 @@ var _net_send_t: float = 0.0
 var _net_left: bool = false
 var _net_finish_sent: bool = false
 var _net_go_ms: int = 0                ## wall clock (ms) at this player's GO: online times run from here
-var _net_grace_armed: bool = false     ## own finish: short wait for a finish message already in flight
-var _net_grace_over: bool = false
+var _net_fin_ms: int = 0               ## wall clock at this player's finish
+var _net_behind_after: float = -INF    ## s after that finish of the latest report showing the other car short of the line
 const NET_SEND_S := 0.1
 const NET_BANNER_S := 1.2              ## "FINISH!" banner before the online result card
 
@@ -1471,7 +1476,7 @@ func _net_result() -> void:
 	var mine := float(hud.results.get("final_ms", 0)) / 1000.0
 	if rival_finish_s >= 0.0:
 		vs.erase("pending")
-		var r := NetResult.shown(mine, rival_finish_s, 99.0, net.room.latency)
+		var r := NetResult.shown(mine, rival_finish_s)
 		vs["win"] = r["state"] != "lose"
 		vs["draw"] = r["state"] == "draw"
 		vs["gap_s"] = float(r["gap"])
@@ -1480,20 +1485,14 @@ func _net_result() -> void:
 		vs["win"] = true
 		vs["gap_s"] = 0.0
 		vs["left"] = true
-	elif _net_grace_over:
-		# first across the line: the result is known now. The gap follows when the other player finishes.
+	elif NetResult.shown(mine, -1.0, _net_behind_after)["state"] == "win":
+		# certain: the other car was seen short of the line after this player crossed it
 		vs.erase("pending")
 		vs["win"] = true
 		vs["gap_s"] = 0.0
 		vs["ahead"] = true
 	else:
-		# a moment (one message delay, < 1 s) in case the other player's finish is already on its way
-		vs["pending"] = true
-		if not _net_grace_armed:
-			_net_grace_armed = true
-			get_tree().create_timer(NetResult.grace(net.room.latency), true, false, true).timeout.connect(func() -> void:
-				_net_grace_over = true
-				_net_result())
+		vs["pending"] = true                   # the card says "checking..." until it is certain
 	if vs.has("ahead") and rival_finish_s >= 0.0:
 		vs.erase("ahead")
 	hud.queue_redraw()
@@ -1514,6 +1513,13 @@ func _net_step(dt: float) -> void:
 				_net_basis = Basis(Quaternion(q[0], q[1], q[2], q[3]).normalized())
 				_net_vel = Vector3(v[0], v[1], v[2])
 				_net_age = 0.0
+				# a report sent after this player crossed the line, with the other car still short of it
+				if _net_fin_ms > 0 and rival_finish_s < 0.0:
+					var sent_ms := Time.get_ticks_msec() - int(net.room.latency * 1000.0)
+					var at := track_path.distance_at(track_path.nearest_index(_net_pos, rival_driver.index))
+					if at < director.finish_s - 0.5 and sent_ms > _net_fin_ms:
+						_net_behind_after = maxf(_net_behind_after, (sent_ms - _net_fin_ms) / 1000.0)
+						_net_result()
 			"fin":
 				if int(e.get("n", -1)) == n and rival_finish_s < 0.0:
 					rival_finish_s = float(e.get("ms", 0)) / 1000.0

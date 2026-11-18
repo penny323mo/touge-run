@@ -145,3 +145,21 @@ func test_round_trip_gives_the_message_delay() -> void:
 	b.join()
 	_run([a, b], 12.0)      # the bus delivers on the next step (dt 0.1): round trip ~0.1-0.2 s
 	check(a.latency > 0.03 and a.latency < 0.15, "one-way delay measured from the round trip (%.3f s)" % a.latency)
+
+
+func test_ready_is_for_the_settings_it_was_given_to() -> void:
+	var a := NetRoom.new("aaaa0001")
+	var b := NetRoom.new("bbbb0002")
+	a.track = "TRK-01"
+	a.weather = ""
+	a.join()
+	_run([a], 2.0)
+	b.join()
+	_run([a, b], 3.0)
+	b.ready = true
+	b.ready_sig = b.offered_sig()
+	b.announce()
+	_run([a, b], 0.3)
+	check(a.peer_ready_for_current(), "READY for clear weather")
+	a.weather = "rain"                       # the host changes a setting; PLAYER 2 has not seen it yet
+	check(not a.peer_ready_for_current(), "the old READY does not count for rain, even before PLAYER 2 hears of it")

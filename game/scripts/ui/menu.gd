@@ -82,7 +82,11 @@ func _ready() -> void:
 	add_child(web)
 	Loc.lang = Loc.resolve(web.query_param("lang"), SaveService.option("lang_en", false))
 	if not GameConfig.query_applied and (web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != ""):
-		get_tree().change_scene_to_file.call_deferred(GAME_SCENE)
+		# deep link: fetch that course / car first (the race reads the same query)
+		var q_track := web.query_param("track")
+		var tid := q_track if q_track != "" else GameConfig.track_id
+		var cid := web.query_param("car") if web.query_param("car") != "" else GameConfig.car_id
+		_deep_link.call_deferred(tid, web.query_param("dir") == "rev", cid)
 		return
 	if not GameConfig.versus_restored:
 		GameConfig.versus_restored = true
@@ -438,6 +442,7 @@ func _build_lobby() -> void:
 		var link := NetLink.get_link(get_tree())
 		if link != null and link.is_open():
 			link.room.ready = not link.room.ready
+			link.room.ready_sig = link.room.offered_sig() if link.room.ready else ""
 			link.room.announce()
 			_refresh_lobby())
 	_time_button = _button("", 18)
@@ -554,7 +559,7 @@ func _refresh_lobby() -> void:
 	if lobby:
 		_start.visible = seated and host
 		_start.text = Loc.t("START RACE")
-		_start.disabled = not (seated and host and link.room.has_peer() and bool(link.room.peer.get("ready", false)))
+		_start.disabled = not (seated and host and link.room.peer_ready_for_current())
 		_start.modulate.a = 0.45 if _start.disabled else 1.0
 	else:
 		_start.disabled = false
@@ -564,7 +569,7 @@ func _refresh_lobby() -> void:
 ## PLAYER 1, PLAYER 2 ready: race on PLAYER 1's course and settings. PLAYER 2 follows on "start".
 func _online_start() -> void:
 	var link := NetLink.get_link(get_tree())
-	if link == null or not _is_host() or not link.room.has_peer() or not bool(link.room.peer.get("ready", false)):
+	if link == null or not _is_host() or not link.room.peer_ready_for_current():
 		return
 	GameConfig.online_nonce = randi_range(1, 1 << 30)
 	link.room.send(_start_message(GameConfig.online_nonce))
@@ -586,10 +591,7 @@ func _go_race() -> void:
 	GameConfig.menu_page = Page.LOBBY
 	GameConfig.start_pressed_ms = Time.get_ticks_msec()
 	var td := TrackCatalog.get_def(GameConfig.track_id)
-	LoadingOverlay.open(get_tree(), "%s  ·  %s" % [Loc.t(String(td.get("name", ""))), Loc.t("ONLINE BATTLE")])
-	await get_tree().process_frame
-	await get_tree().process_frame
-	get_tree().change_scene_to_file(GAME_SCENE)
+	ContentPacks.go_to_race(get_tree(), GAME_SCENE, "%s  ·  %s" % [Loc.t(String(td.get("name", ""))), Loc.t("ONLINE BATTLE")])
 
 
 ## Every frame while online: room list, settings, READY, and PLAYER 2 following PLAYER 1 into the race.
@@ -604,12 +606,15 @@ func _lobby_tick() -> void:
 		if r.seat == NetRoom.Seat.TWO and r.has_peer():
 			# PLAYER 1 changed the course or a setting: READY has to be given again
 			var sig := str([r.peer.get("track"), r.peer.get("dir"), r.peer.get("long"), r.peer.get("time"), r.peer.get("weather")])
-			if _peer_sig != "" and sig != _peer_sig and r.ready:
+			if r.ready and r.ready_sig != r.offered_sig():
 				r.ready = false
+				r.ready_sig = ""
 				r.announce()
 			_peer_sig = sig
 		for e: Dictionary in link.take_events():
-			if e["t"] == "start" and r.seat == NetRoom.Seat.TWO:
+			# PLAYER 2 only follows a start for the settings it said READY to
+			var start_sig := NetRoom.settings_sig(String(e.get("track", "")), String(e.get("dir", "")), bool(e.get("long", false)), String(e.get("time", "")), String(e.get("weather", "")))
+			if e["t"] == "start" and r.seat == NetRoom.Seat.TWO and r.ready and start_sig == r.ready_sig:
 				GameConfig.track_id = String(e.get("track", GameConfig.track_id))
 				GameConfig.reverse = String(e.get("dir", "")) == "rev"
 				GameConfig.long_course = bool(e.get("long", false))
@@ -678,7 +683,7 @@ func _draw_lobby() -> void:
 		var line2 := String(CarCatalog.get_def(car_id)["name"]) if present else Loc.t("waiting...")
 		_lobby_text(cr.position + Vector2(14.0, 50.0), line2, 17, Color(1, 1, 1, 0.8 if present else 0.45), card_w - 20.0)
 		if present:
-			var rdy := s == 1 or (bool(r.ready) if mine else bool(r.peer.get("ready", false)))
+			var rdy := s == 1 or (bool(r.ready) if mine else (r.peer_ready_for_current() if r.seat == NetRoom.Seat.ONE else bool(r.peer.get("ready", false))))
 			var tag := Loc.t("READY") if rdy else Loc.t("NOT READY")
 			_lobby_text(cr.position + Vector2(14.0, 70.0), tag, 14, Color(0.45, 0.9, 0.5) if rdy else Color(1, 1, 1, 0.5), card_w - 20.0)
 	y += 96.0
@@ -706,7 +711,7 @@ func _draw_lobby() -> void:
 	if not r.has_peer():
 		note = Loc.t("Waiting for PLAYER 2 to join")
 	elif r.seat == NetRoom.Seat.ONE:
-		note = Loc.t("Both ready: press START RACE") if bool(r.peer.get("ready", false)) else Loc.t("Waiting for PLAYER 2 to get ready")
+		note = Loc.t("Both ready: press START RACE") if r.peer_ready_for_current() else Loc.t("Waiting for PLAYER 2 to get ready")
 	else:
 		note = Loc.t("Ready: waiting for PLAYER 1 to start") if r.ready else Loc.t("Press READY when you are set")
 	if y < panel.end.y - 8.0:
@@ -1141,6 +1146,9 @@ func _select_car(i: int) -> void:
 	var holder := Node3D.new()
 	_turntable.add_child(holder)
 	CarVisualBuilder.build_visual(holder, CarCatalog.make_spec(_cars[i]), CarCatalog.look(_cars[i], CarCatalog.paint_index(String(_cars[i]["id"]))))
+	var need := ContentPacks.for_car(String(_cars[i]["id"]))
+	if not need.is_empty():
+		_fetch_car(i, need)                     # the simple body stands in until the model has arrived
 	_refresh_paints()
 	queue_redraw()
 	if _badges != null:
@@ -1168,16 +1176,27 @@ static func mode_label(versus: int, traffic: bool = false, chase: bool = false, 
 	return Loc.t("MODE:  TIME ATTACK" if versus <= 0 else "MODE:  VS CPU  %s" % Rival.level(versus)["name"])
 
 
+func _fetch_car(i: int, need: Array[String]) -> void:
+	if await ContentPacks.ensure(get_tree(), need) and _car_i == i and is_inside_tree():
+		_select_car(i)
+
+
+func _deep_link(track_id: String, rev: bool, car_id: String) -> void:
+	var need := ContentPacks.for_race(track_id, rev, car_id)
+	if not need.is_empty():
+		var o := LoadingOverlay.open(get_tree(), "")
+		await ContentPacks.ensure(get_tree(), need, func(f: float) -> void:
+			o.set_subtitle(Loc.t("Downloading course data  %d%%") % int(f * 100.0)))
+	get_tree().change_scene_to_file(GAME_SCENE)
+
+
 func _on_start() -> void:
 	GameConfig.rally_seed = 0             # a fresh stage every time the rally is started from the menu
 	GameConfig.menu_page = Page.MAIN      # coming back from the race lands on the main menu
 	GameConfig.start_pressed_ms = Time.get_ticks_msec()
 	# Show the loading card first: the course build below blocks for seconds on a phone.
 	var td := TrackCatalog.get_def(GameConfig.track_id)
-	LoadingOverlay.open(get_tree(), "%s  ·  %s" % [Loc.t(String(td.get("name", ""))), String(CarCatalog.get_def(GameConfig.car_id)["name"])])
-	await get_tree().process_frame
-	await get_tree().process_frame
-	get_tree().change_scene_to_file(GAME_SCENE)
+	ContentPacks.go_to_race(get_tree(), GAME_SCENE, "%s  ·  %s" % [Loc.t(String(td.get("name", ""))), String(CarCatalog.get_def(GameConfig.car_id)["name"])])
 
 
 func _input(event: InputEvent) -> void:

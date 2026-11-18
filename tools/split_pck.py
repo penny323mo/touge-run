@@ -1,0 +1,86 @@
+"""Splits the exported Web .pck into a base pack (loaded at start) and content packs fetched on demand
+(game/scripts/core/content_packs.gd): one per course bake and one per prepared car body.
+
+  python3 tools/split_pck.py <base.pck> <out_dir> <keep_course_key> [<keep_course_key> ...]
+
+Godot 4.7 pack format 4 (read from an exported file): 112-byte header (magic, format, engine version,
+flags=2 relative file base, file_base u64, directory offset u64, reserved), 16-byte aligned file data,
+directory at the end: count, then per file: path length (padded to 4), path, offset u64 (from file
+base), size u64, md5[16], flags u32. Entries are copied byte for byte; nothing is re-encoded.
+Writes <out_dir>/<name>.pck for every content pack and <out_dir>/packs.json ({name: bytes}); the base
+pack is rewritten in place without those files.
+"""
+import json, os, re, struct, sys
+
+HEADER = 112
+COURSE = re.compile(r'^game/assets/models/(trk\d\dl?)_[a-z_]+\.(res|json)$')
+CAR = re.compile(r'^game/assets/models/cars/([a-z0-9]+)\.scn$')
+CAR_IN_BASE = {'traffic_a', 'traffic_b', 'liftback', 'hatch'}   # traffic bodies: several on screen, small
+
+
+def read(path):
+    d = open(path, 'rb').read()
+    assert d[:4] == b'GDPC', 'not a Godot pack'
+    fmt, = struct.unpack('<I', d[4:8])
+    assert fmt == 4, 'pack format %d not handled' % fmt
+    flags, = struct.unpack('<I', d[20:24])
+    base, diro = struct.unpack('<QQ', d[24:40])
+    assert flags & 2 and base == HEADER, 'unexpected header'
+    off = diro
+    n, = struct.unpack('<I', d[off:off + 4]); off += 4
+    entries = []
+    for _ in range(n):
+        L, = struct.unpack('<I', d[off:off + 4]); off += 4
+        raw_path = d[off:off + L]; off += L
+        o, s = struct.unpack('<QQ', d[off:off + 16]); md5 = d[off + 16:off + 32]; off += 32
+        fl, = struct.unpack('<I', d[off:off + 4]); off += 4
+        entries.append({'path': raw_path.rstrip(b'\0').decode(), 'raw_path': raw_path, 'data': d[base + o:base + o + s], 'md5': md5, 'flags': fl})
+    return d[:HEADER], entries
+
+
+def write(path, header, entries):
+    data = bytearray()
+    placed = []
+    for e in entries:
+        while len(data) % 16:
+            data += b'\0'
+        placed.append((e, len(data)))
+        data += e['data']
+    while (HEADER + len(data)) % 16:
+        data += b'\0'
+    diro = HEADER + len(data)
+    dirb = bytearray(struct.pack('<I', len(entries)))
+    for e, o in placed:
+        dirb += struct.pack('<I', len(e['raw_path'])) + e['raw_path'] + struct.pack('<QQ', o, len(e['data'])) + e['md5'] + struct.pack('<I', e['flags'])
+    h = bytearray(header)
+    h[32:40] = struct.pack('<Q', diro)
+    with open(path, 'wb') as f:
+        f.write(h); f.write(data); f.write(dirb)
+    return os.path.getsize(path)
+
+
+def main():
+    src, out, keep = sys.argv[1], sys.argv[2], set(sys.argv[3:])
+    header, entries = read(src)
+    groups, base = {}, []
+    for e in entries:
+        m = COURSE.match(e['path'])
+        c = CAR.match(e['path'])
+        if m and m.group(1) not in keep:
+            groups.setdefault('course_' + m.group(1), []).append(e)
+        elif c and c.group(1) not in CAR_IN_BASE:
+            groups.setdefault('car_' + c.group(1), []).append(e)
+        else:
+            base.append(e)
+    os.makedirs(out, exist_ok=True)
+    sizes = {}
+    for name, es in sorted(groups.items()):
+        sizes[name] = write(os.path.join(out, name + '.pck'), header, es)
+    before = os.path.getsize(src)
+    after = write(src, header, base)
+    json.dump(sizes, open(os.path.join(out, 'packs.json'), 'w'), indent=1, sort_keys=True)
+    print('base pack %.1f MB -> %.1f MB; %d content packs, %.1f MB' % (before / 1e6, after / 1e6, len(sizes), sum(sizes.values()) / 1e6))
+
+
+if __name__ == '__main__':
+    main()

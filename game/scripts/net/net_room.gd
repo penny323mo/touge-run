@@ -32,6 +32,7 @@ var long: bool = false
 var time_of_day: String = ""    ## PLAYER 1's shared settings: "" (course default) / day / dusk / night
 var weather: String = ""        ## "" (clear) / rain
 var ready: bool = false         ## PLAYER 2 has pressed READY (PLAYER 1 is ready by starting)
+var ready_sig: String = ""      ## the course and settings PLAYER 2 said READY to (review 2026-11-18)
 var racing: bool = false        ## shown to the room list: this room is in a race
 var peer: Dictionary = {}       ## the other player: {id, seat, car, paint, track, dir, long, last}
 var outbox: Array[String] = []
@@ -112,7 +113,24 @@ func bye_message() -> String:
 func _send_hello() -> void:
 	_hello_t = clock
 	send({"t": "h", "seat": seat, "car": car, "paint": paint, "track": track, "dir": dir, "long": long,
-		"time": time_of_day, "weather": weather, "ready": ready, "race": racing})
+		"time": time_of_day, "weather": weather, "ready": ready, "ready_sig": ready_sig if ready else "", "race": racing})
+
+
+## The race settings PLAYER 1 offers, as one comparable string.
+static func settings_sig(track_v: String, dir_v: String, long_v: bool, time_v: String, weather_v: String) -> String:
+	return "%s|%s|%s|%s|%s" % [track_v, dir_v, long_v, time_v, weather_v]
+
+
+## The settings this player is offering (PLAYER 1) or was offered by PLAYER 1 (PLAYER 2).
+func offered_sig() -> String:
+	if seat == Seat.TWO:
+		return settings_sig(String(peer.get("track", "")), String(peer.get("dir", "")), bool(peer.get("long", false)), String(peer.get("time", "")), String(peer.get("weather", "")))
+	return settings_sig(track, dir, long, time_of_day, weather)
+
+
+## PLAYER 1: the other player said READY to exactly what is offered now.
+func peer_ready_for_current() -> bool:
+	return has_peer() and bool(peer.get("ready", false)) and String(peer.get("ready_sig", "")) == offered_sig()
 
 
 ## Say something changed now instead of at the next hello (settings, READY).
@@ -150,7 +168,7 @@ func _receive(m: Dictionary) -> void:
 		peer = {"id": from}
 	peer["last"] = clock
 	if t == "h":
-		for k: String in ["seat", "car", "paint", "track", "dir", "long", "time", "weather", "ready", "race"]:
+		for k: String in ["seat", "car", "paint", "track", "dir", "long", "time", "weather", "ready", "ready_sig", "race"]:
 			peer[k] = m.get(k, peer.get(k))
 		if peer.get("seat", 0) == seat and seat != Seat.NONE and from > id:
 			peer["seat"] = 3 - seat              # they will move seats on hearing us

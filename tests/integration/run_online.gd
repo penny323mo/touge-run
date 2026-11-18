@@ -133,10 +133,12 @@ func _run() -> void:
 	main.set("rival_finish_s", -1.0)
 	hud.results = {"final_ms": 61300, "versus": {"win": true, "gap_s": 0.5, "rival": "x"}}
 	main.call("_net_result")
-	_check(bool(hud.results["versus"].get("pending", false)), "own finish first: a moment's wait for a finish already on its way")
-	await _wait(1.0)
+	_check(bool(hud.results["versus"].get("pending", false)), "own finish first: wait until it is certain")
+	main.set("_net_fin_ms", Time.get_ticks_msec() - 500)
+	other.room.send({"t": "st", "n": 42, "p": [target.origin.x, target.origin.y, target.origin.z], "q": [q.x, q.y, q.z, q.w], "v": [0, 0, 0]})
+	await _wait(0.4)
 	var first: Dictionary = hud.results["versus"]
-	_check(not first.get("pending", false) and first["win"] and first.get("ahead", false), "...then, within a second, YOU WIN while PLAYER 2 is still racing (%s)" % str(first))
+	_check(not first.get("pending", false) and first["win"] and first.get("ahead", false), "PLAYER 2 seen short of the line after the finish: YOU WIN (%s)" % str(first))
 	main.set("rival_finish_s", keep)
 	main.call("_net_result")
 	var vs: Dictionary = hud.results["versus"]
