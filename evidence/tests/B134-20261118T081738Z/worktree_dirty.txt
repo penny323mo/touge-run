@@ -1,0 +1,35 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/track_builder.gd
+ M game/scripts/physics/car_catalog.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M tools/subset_font.sh
+?? evidence/tests/B134-20261118T081738Z/
+?? evidence/web/LOCAL134-tofu-chase.png
+?? evidence/web/LOCAL134-tofu-close.png
+?? evidence/web/LOCAL134-tofu-dusk.png
+?? evidence/web/LOCAL134b-tofu-brake.png
+?? evidence/web/LOCAL134b-tofu-chase.png
+?? evidence/web/LOCAL134b-tofu-night.png
+?? evidence/web/LOCAL134c-gt.png
+?? evidence/web/LOCAL134c-tofu.png
+?? evidence/web/LOCAL134d-tofu.png
+?? evidence/web/LOCAL135-city-a.png
+?? evidence/web/LOCAL135-city-b.png
+?? evidence/web/LOCAL135-city-c.png
+?? evidence/web/LOCAL135-city-night.png
+?? evidence/web/LOCAL135b-city-hood.png
+?? evidence/web/LOCAL135b-city-side.png
+?? evidence/web/LOCAL135b-city-side2.png
+?? evidence/web/LOCAL135c-city.png
+?? evidence/web/LOCAL135d-city-chase.png
+?? evidence/web/LOCAL135d-city-far.png
+?? evidence/web/LOCAL135d-city-side.png
+?? evidence/web/LOCAL135e-c.png
+?? evidence/web/LOCAL135e-l.png
+?? evidence/web/LOCAL135e-r.png
+?? evidence/web/LOCAL135f-c.png
+?? evidence/web/LOCAL135f-l.png
+?? evidence/web/LOCAL135f-night.png
+?? evidence/web/LOCAL135g-c.png
+?? evidence/web/LOCAL135g-l.png
+?? evidence/web/LOCAL135g-night.png

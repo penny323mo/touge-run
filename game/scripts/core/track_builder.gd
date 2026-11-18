@@ -54,6 +54,7 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_lamps(track, path, theme)
 	if bool((theme["bake"] as Dictionary).get("buildings", false)):
 		_street_furniture(track, path)
+		_shopfronts(track, path, TrackCatalog.file_key(def))
 	_chevrons(track, path, float(theme.get("chevron_radius", 40.0)))
 	_brake_boards(track, path)
 	if float(theme["frost"]) > 0.0:
@@ -186,6 +187,156 @@ static func _street_furniture(track: Node3D, path: TrackPath) -> void:
 			holder.add_child(l)
 		bs += rng.randf_range(170.0, 260.0)
 		n += 1
+
+
+## Shop names on the street-level signs (invented: no real brand).
+const SHOP_NAMES: Array[String] = ["山道拉麵", "峠珈琲", "夜行書店", "白線洗衣", "八六車房", "月光茶室", "鐵橋燒鳥",
+	"坂上藥房", "雲海麵包", "轉角士多", "急彎眼鏡", "霧谷花店", "銀杏文具", "晴雨傘舖", "星空唱片", "老街五金"]
+const SHOP_W := 5.2               ## one shop unit along the street
+const FRONT_LAT := 9.2            ## building fronts stand this far from the centreline (tools/bake_tracks.gd)
+
+## Street-level shop units along the building fronts (review 2026-11-18: ground floors were flat
+## colour bands). Four reusable layouts, each a recessed dark doorway, a lit shop window, a coloured
+## awning over the pavement and a sign with an invented name. Only where a building front is there.
+static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
+	var file := "res://game/assets/models/%s_buildings.res" % key
+	if not ResourceLoader.exists(file):
+		print("[shops] no buildings for ", key)
+		return
+	var tf := load(file) as TreeField
+	var boxes: Array[Transform3D] = []
+	var t := tf.transforms
+	for k in tf.instance_count():
+		var o := k * 12
+		var xf := Transform3D(Basis(Vector3(t[o], t[o + 1], t[o + 2]), Vector3(t[o + 3], t[o + 4], t[o + 5]), Vector3(t[o + 6], t[o + 7], t[o + 8])), Vector3(t[o + 9], t[o + 10], t[o + 11]))
+		if xf.basis.get_scale().y < 30.0:          # podiums (street blocks), not towers or the skyline
+			boxes.append(xf.affine_inverse())
+	var parts := {"door": [], "frame": [], "window": [], "awning": [], "sign": []}
+	var cols := {"awning": [], "sign": []}
+	var palette: Array[Color] = [Color(0.72, 0.12, 0.1), Color(0.1, 0.38, 0.3), Color(0.12, 0.22, 0.5), Color(0.82, 0.58, 0.12), Color(0.3, 0.3, 0.32), Color(0.55, 0.2, 0.45)]
+	var labels := Node3D.new()
+	labels.name = "ShopSigns"
+	track.add_child(labels)
+	var font: Font = load("res://game/assets/fonts/ui_tc.ttf")
+	var n := 0
+	for side: float in [-1.0, 1.0]:
+		var s := 30.0
+		while s < path.length - 30.0:
+			var i := path.index_at(s)
+			var r := path.right(i) * side
+			var fwd := path.forward(i)
+			fwd.y = 0.0
+			fwd = fwd.normalized()
+			# the actual wall line here: march outward until the probe enters a building (the boxes are
+			# not always square to the road), then check the whole unit width stands against it
+			var front := -1.0
+			var lat := 8.0
+			while lat < 16.0 and front < 0.0:
+				if _in_any(boxes, path.positions[i] + r * lat + Vector3.UP * 2.0):
+					front = lat
+				lat += 0.15
+			var ok := front > 0.0
+			var base := path.positions[i] + r * (front - 0.05) + Vector3(0, PAVEMENT_Y, 0)
+			if ok:
+				for f: float in [-0.45, 0.45]:
+					ok = ok and _in_any(boxes, base + fwd * f * SHOP_W + r * 0.4 + Vector3.UP * 2.0) \
+						and not _in_any(boxes, base + fwd * f * SHOP_W - r * 0.9 + Vector3.UP * 2.0)
+			if ok:
+				# unit frame: x along the street, y up, z toward the road
+				var zt := -r                                    # toward the road
+				var b := Basis(Vector3.UP.cross(zt), Vector3.UP, zt)   # right-handed (x = y × z): no mirrored text
+				var u := Transform3D(b, base)
+				var layout := n % 4
+				var door_x: float = [-1.6, 1.6, 0.0, -1.9][layout]
+				var win_x: float = [0.9, -0.9, 0.0, 0.8][layout]
+				var win_w: float = [2.6, 2.6, 3.8, 2.9][layout]
+				if layout == 2:
+					door_x = 0.0
+				parts["door"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(1.3, 2.3, 0.08)), Vector3(door_x, 1.15, 0.04)))
+				parts["frame"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(SHOP_W - 0.2, 0.25, 0.22)), Vector3(0, 2.7, 0.11)))
+				if win_w > 0.0:
+					var wx := win_x if layout != 2 else 0.0
+					if layout == 2:
+						# wide window either side of a centre door
+						for wsx: float in [-1.0, 1.0]:
+							parts["window"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(1.6, 1.7, 0.06)), Vector3(wsx * 1.6, 1.35, 0.05)))
+					else:
+						parts["window"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(win_w, 1.7, 0.06)), Vector3(wx, 1.35, 0.05)))
+				var col := palette[(n * 7 + int(side + 1.0)) % palette.size()]
+				# awning: a sloped slab over the pavement
+				# scale first, then tilt (Basis.scaled scales along the already-tilted axes' world frame)
+				var aw := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(18.0)) * Basis.from_scale(Vector3(SHOP_W - 0.4, 0.08, 1.4)), Vector3(0, 2.95, 0.7))
+				parts["awning"].append(u * aw)
+				cols["awning"].append(col)
+				parts["sign"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(SHOP_W - 0.6, 0.85, 0.14)), Vector3(0, 3.95, 0.08)))
+				cols["sign"].append(col.darkened(0.55))
+				var l := Label3D.new()
+				l.text = SHOP_NAMES[n % SHOP_NAMES.size()]
+				l.font = font
+				l.font_size = 96
+				l.pixel_size = 0.0065
+				l.modulate = Color(1.0, 0.95, 0.85)
+				l.outline_size = 0
+				l.shaded = false
+				l.double_sided = false
+				l.visibility_range_end = 80.0
+				l.transform = u * Transform3D(Basis.IDENTITY, Vector3(0, 3.95, 0.16))
+				labels.add_child(l)
+				n += 1
+			s += SHOP_W + 0.6
+	print("[shops] %s: %d units" % [key, n])
+	var box := BoxMesh.new()
+	box.size = Vector3.ONE
+	var mats := {
+		"door": _flat(Color(0.05, 0.05, 0.06)),
+		"frame": _flat(Color(0.22, 0.22, 0.24)),
+		"window": _shop_glass(),
+	}
+	for k: String in ["door", "frame", "window"]:
+		if not (parts[k] as Array).is_empty():
+			track.add_child(_multimesh("Shop" + k.capitalize(), box, Array(parts[k], TYPE_TRANSFORM3D, "", null), mats[k]))
+	for k: String in ["awning", "sign"]:
+		if (parts[k] as Array).is_empty():
+			continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.mesh = box
+		mm.instance_count = (parts[k] as Array).size()
+		for j in mm.instance_count:
+			mm.set_instance_transform(j, parts[k][j])
+			mm.set_instance_color(j, cols[k][j])
+		var mi := MultiMeshInstance3D.new()
+		mi.name = "Shop" + k.capitalize()
+		mi.multimesh = mm
+		var m := StandardMaterial3D.new()
+		m.vertex_color_use_as_albedo = true
+		m.roughness = 0.7
+		if k == "sign":
+			m.emission_enabled = true               # lit sign boxes
+			m.emission = Color(0.25, 0.22, 0.18)
+		mi.material_override = m
+		track.add_child(mi)
+
+
+static func _in_any(inv_boxes: Array[Transform3D], p: Vector3) -> bool:
+	for inv: Transform3D in inv_boxes:
+		var lp := inv * p
+		if absf(lp.x) < 0.5 and absf(lp.y) < 0.5 and absf(lp.z) < 0.5:
+			return true
+	return false
+
+
+## Shop window: warm light from inside, a little reflective.
+static func _shop_glass() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.2, 0.18, 0.15)
+	m.roughness = 0.1
+	m.metallic = 0.3
+	m.emission_enabled = true
+	m.emission = Color(1.0, 0.82, 0.55)
+	m.emission_energy_multiplier = 0.55
+	return m
 
 
 ## Race-circuit kerbs: red and white blocks along the edge of the road through every bend (both

@@ -111,6 +111,8 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 			_two_tone(visual, paint, look["two_tone"], float(look.get("two_tone_split", 0.5)))
 		if String(look.get("door_text", "")) != "":
 			_door_text(visual, spec, String(look["door_text"]), look.get("door_text_place", {}))
+		if look.has("tail_lamps"):
+			_tail_lamps(holder, visual, look["tail_lamps"])
 	else:
 		_build_procedural(holder, visual, spec, paint)
 	_contact_shadow(visual, spec)
@@ -277,6 +279,55 @@ static func _paint_rims(visual: Node3D, colour: Color) -> void:
 ## Lettering on both doors (the delivery-car look). Sits a hair outside the widest point of the body.
 ## `place` (optional): {"x": door surface from the centreline, "y", "z": centre of the lettering,
 ## "tilt": degrees the door leans in, "char": character height in metres}.
+## Layered tail lamps over a body whose lamps are only painted on its texture: per side a dark bezel,
+## then lens sections (outer red, amber, clear reverse) standing slightly proud of it, each with
+## horizontal ribs. place: {"z": rear face, "y": centre height, "x0": inner edge, "x1": outer edge,
+## "h": height}. The red lenses become the car's brake lights.
+static func _tail_lamps(car: Node3D, visual: Node3D, place: Dictionary) -> void:
+	var z := float(place["z"])
+	var y := float(place["y"])
+	var x0 := float(place["x0"])
+	var x1 := float(place["x1"])
+	var h := float(place["h"])
+	var bezel := _mat(Color(0.05, 0.05, 0.055), 0.4, 0.3)
+	var red := StandardMaterial3D.new()
+	red.albedo_color = Color(0.42, 0.02, 0.02)
+	red.roughness = 0.18
+	red.metallic_specular = 0.7
+	red.emission_enabled = true
+	red.emission = Color(1.0, 0.06, 0.04)
+	red.emission_energy_multiplier = 0.35
+	var amber := _mat(Color(0.75, 0.34, 0.04), 0.2, 0.0)
+	amber.emission_enabled = true
+	amber.emission = Color(1.0, 0.45, 0.05)
+	amber.emission_energy_multiplier = 0.08
+	var clear := _mat(Color(0.82, 0.84, 0.86), 0.1, 0.4)
+	var rib := _mat(Color(0.12, 0.02, 0.02), 0.5, 0.0)
+	var node := Node3D.new()
+	node.name = "TailLamps"
+	visual.add_child(node)
+	var w := x1 - x0
+	for sx: float in [-1.0, 1.0]:
+		var cx := sx * (x0 + w * 0.5)
+		node.add_child(_box(Vector3(w + 0.03, h + 0.03, 0.02), Vector3(cx, y, z + 0.004), bezel))
+		# sections from the outside in: red 55 %, amber 25 %, clear 20 %
+		var edges := [1.0, 0.45, 0.2, 0.0]
+		var mats: Array[Material] = [red, amber, clear]
+		for k in 3:
+			var a := x0 + w * float(edges[k + 1])
+			var b := x0 + w * float(edges[k])
+			var sec := _box(Vector3(b - a - 0.012, h - 0.012, 0.02), Vector3(sx * (a + b) * 0.5, y, z + 0.016), mats[k])
+			sec.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			node.add_child(sec)
+		for r in 2:                                  # horizontal ribs across the lens
+			var ry := y - h * 0.5 + h * (r + 1) / 3.0
+			var rb := _box(Vector3(w - 0.02, 0.008, 0.006), Vector3(cx, ry, z + 0.028), rib)
+			rb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			node.add_child(rb)
+	car.set_meta("tail_material", red)
+	car.set_meta("tail_rest", 0.35)
+
+
 static func _door_text(visual: Node3D, spec: CarSpec, text: String, place: Dictionary = {}) -> void:
 	var body := visual.get_node("Body") as Node3D
 	var char_h := float(place.get("char", 0.08))
@@ -370,11 +421,14 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.clearcoat_roughness = 0.3
 		"Windows":
 			# Glass reads as glass when it mirrors the sky: near-black body, strong sharp reflection.
-			m.albedo_color = Color(0.03, 0.036, 0.045)
-			m.metallic = 0.3
-			m.roughness = 0.08
-			m.metallic_specular = 0.6
-			m.next_pass = coat(1.0, 0.08, 0.0)
+			# Glass reads as glass when it mirrors the sky; on flat low-poly glass (low paint gloss) a
+			# sharp full-strength mirror turned the rear window into one bright slab (review 2026-11-18):
+			# there it is weaker and softer, and the dark cabin shows through.
+			m.albedo_color = Color(0.025, 0.028, 0.032)
+			m.metallic = lerpf(0.0, 0.3, paint_gloss)
+			m.roughness = lerpf(0.4, 0.08, paint_gloss)
+			m.metallic_specular = lerpf(0.35, 0.6, paint_gloss)
+			m.next_pass = coat(lerpf(0.12, 1.0, paint_gloss * paint_gloss), 0.03, lerpf(3.0, 0.0, paint_gloss))
 		"Rim":                              # keeps the model's own rim colour (dark or bright alloy)
 			m.albedo_color = src.albedo_color.lerp(Color(0.5, 0.5, 0.52), 0.15)
 			m.metallic = 0.8
