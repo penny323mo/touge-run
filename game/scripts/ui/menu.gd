@@ -818,7 +818,7 @@ func _toggle_setting(key: String) -> void:
 		"auto_brake":
 			ControlPrefs.auto_brake = not ControlPrefs.auto_brake
 		"steer_assist":
-			ControlPrefs.steer_level = (ControlPrefs.steer_level + 1) % 3
+			ControlPrefs.steer_level = (ControlPrefs.steer_level + 1) % ControlPrefs.STEER_LEVELS
 		"drift_assist":
 			ControlPrefs.drift_assist = not ControlPrefs.drift_assist
 		"steer_sense":

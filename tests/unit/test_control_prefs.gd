@@ -120,7 +120,12 @@ func test_every_assist_switches_off_and_has_a_strength() -> void:
 	var weak := spec.assist_strength
 	ControlPrefs.steer_level = 2
 	ControlPrefs.apply_to_spec(spec, base)
-	check(weak > 0.0 and spec.assist_strength > weak and spec.drift_corner_brake > 0.0, "WEAK < STRONG")
+	var mid := spec.assist_strength
+	var mid_brake := spec.drift_corner_brake
+	ControlPrefs.steer_level = 3
+	ControlPrefs.apply_to_spec(spec, base)
+	check(weak > 0.0 and mid > weak and spec.assist_strength > mid, "WEAK < MID < STRONG road following (%.2f %.2f %.2f)" % [weak, mid, spec.assist_strength])
+	check(mid_brake > 0.0 and spec.drift_corner_brake > mid_brake, "MID sheds a little corner speed, STRONG more")
 	ControlPrefs.drift_assist = false
 	ControlPrefs.apply_to_spec(spec, base)
 	check(not spec.auto_drift, "drift assist OFF: steering hard does not start a slide by itself")

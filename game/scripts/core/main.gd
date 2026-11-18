@@ -358,7 +358,7 @@ func _ready() -> void:
 		ControlPrefs.auto_brake = not ControlPrefs.auto_brake
 		_apply_controls(true))
 	hud.steer_assist_button.pressed.connect(func() -> void:
-		ControlPrefs.steer_level = (ControlPrefs.steer_level + 1) % 3
+		ControlPrefs.steer_level = (ControlPrefs.steer_level + 1) % ControlPrefs.STEER_LEVELS
 		_apply_controls(true))
 	hud.drift_assist_button.pressed.connect(func() -> void:
 		ControlPrefs.drift_assist = not ControlPrefs.drift_assist

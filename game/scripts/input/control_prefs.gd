@@ -22,7 +22,8 @@ static var auto_brake: bool = false
 ## Steering assist level (Penny 2026-11-18: every assist must switch OFF and have a strength):
 ## 0 OFF  = none: no road following, no nose return, no corner braking, no anti-over-rotation
 ## 1 WEAK = a light road following (CarSpec.assist_strength)
-## 2 STRONG = strong road following, corner-entry speed shedding, anti-over-rotation, easier slides
+## 2 MID    = between the two (Penny 2026-11-18: WEAK and STRONG were too far apart)
+## 3 STRONG = strong road following, corner-entry speed shedding, anti-over-rotation, easier slides
 static var steer_level: int = 1
 ## Drift assist: pushing the steering hard (or a brake tap while steering) starts a slide by itself.
 ## OFF: only the handbrake (or a car really sliding) starts one.
@@ -30,7 +31,12 @@ static var drift_assist: bool = true
 ## Steering sensitivity 0 LOW / 1 MID / 2 HIGH: stick curve, how fast the wheels turn, and how much
 ## lock is left at speed. (Above ~25 km/h the tyres' grip is what limits the turn, at every setting.)
 static var steer_sense: int = 1
-const LEVEL_NAMES: Array[String] = ["OFF", "WEAK", "STRONG"]
+const LEVEL_NAMES: Array[String] = ["OFF", "WEAK", "MID", "STRONG"]
+const STEER_LEVELS := 4
+## MID: road following share, corner-entry shedding (m/s²), auto-drift steering threshold
+const MID_ASSIST_STRENGTH := 0.35
+const MID_CORNER_BRAKE := 6.0
+const MID_AUTO_DRIFT := 0.7
 const SENSE_NAMES: Array[String] = ["LOW", "MID", "HIGH"]
 const SENSE_CURVE: Array[float] = [1.6, 1.35, 1.0]          ## stick response exponent (> 1 = finer near the centre)
 const SENSE_RESPONSE: Array[float] = [0.8, 1.0, 1.5]        ## x CarSpec.steering_response
@@ -40,9 +46,9 @@ static var _loaded: bool = false
 ## STEER ASSIST: STRONG (kept for the easy-mode switch and older code paths).
 static var steer_assist: bool:
 	get:
-		return steer_level == 2
+		return steer_level == 3
 	set(v):
-		steer_level = 2 if v else mini(steer_level, 1)
+		steer_level = 3 if v else mini(steer_level, 2)
 
 
 static func load_saved(force: bool = false) -> void:
@@ -54,7 +60,9 @@ static func load_saved(force: bool = false) -> void:
 	auto_gas = SaveService.option("auto_gas", false)
 	auto_brake = SaveService.option("auto_brake", false)
 	var strong_before := SaveService.option("steer_assist", false)        # saves from before the levels
-	steer_level = clampi(SaveService.number("steer_level", 2 if strong_before else 1), 0, 2)
+	# "steer_level" held 0..2 (OFF/WEAK/STRONG) before MID came in; "steer_lv" is 0..3
+	var old := SaveService.number("steer_level", 2 if strong_before else 1)
+	steer_level = clampi(SaveService.number("steer_lv", 3 if old >= 2 else old), 0, STEER_LEVELS - 1)
 	drift_assist = SaveService.option("drift_assist", true)
 	steer_sense = clampi(SaveService.number("steer_sense", 1), 0, 2)
 
@@ -65,7 +73,7 @@ static func save() -> void:
 	SaveService.set_option("auto_gas", auto_gas)
 	SaveService.set_option("auto_brake", auto_brake)
 	SaveService.set_option("steer_assist", steer_assist)
-	SaveService.set_number("steer_level", steer_level)
+	SaveService.set_number("steer_lv", steer_level)
 	SaveService.set_option("drift_assist", drift_assist)
 	SaveService.set_number("steer_sense", steer_sense)
 
@@ -92,6 +100,10 @@ static func apply_to_spec(spec: CarSpec, base: CarSpec) -> void:
 			spec.assist_strength = base.assist_strength
 			spec.drift_corner_brake = base.drift_corner_brake
 			spec.auto_drift_steer = base.auto_drift_steer
+		2:
+			spec.assist_strength = maxf(base.assist_strength, MID_ASSIST_STRENGTH)
+			spec.drift_corner_brake = maxf(base.drift_corner_brake, MID_CORNER_BRAKE)
+			spec.auto_drift_steer = minf(base.auto_drift_steer, MID_AUTO_DRIFT)
 		_:
 			spec.assist_strength = maxf(base.assist_strength, STEER_ASSIST_STRENGTH)
 			spec.drift_corner_brake = maxf(base.drift_corner_brake, STEER_ASSIST_CORNER_BRAKE)

@@ -1,0 +1,7 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/input/control_prefs.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/unit/test_control_prefs.gd
+?? evidence/tests/B137-20261118T090621Z/

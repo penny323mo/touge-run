@@ -110,7 +110,7 @@ const ZH := {
 	"AUTO BRAKE: ON": "自動煞車：開", "AUTO BRAKE: OFF": "自動煞車：關",
 	"LOADING": "載入中",
 	"Downloading course data  %d%%": "下載賽道資料  %d%%",
-	"STEER ASSIST: OFF": "轉向輔助：關", "STEER ASSIST: WEAK": "轉向輔助：弱", "DRIFT ASSIST: ON": "甩尾輔助：開", "DRIFT ASSIST: OFF": "甩尾輔助：關",
+	"STEER ASSIST: OFF": "轉向輔助：關", "STEER ASSIST: WEAK": "轉向輔助：弱", "STEER ASSIST: MID": "轉向輔助：中", "DRIFT ASSIST: ON": "甩尾輔助：開", "DRIFT ASSIST: OFF": "甩尾輔助：關",
 	"STEERING SENSITIVITY: LOW": "方向靈敏度：低", "STEERING SENSITIVITY: MID": "方向靈敏度：中", "STEERING SENSITIVITY: HIGH": "方向靈敏度：高",
 	"ONLINE BATTLE": "網上對戰", "Two players in one room: first in is PLAYER 1": "兩人同一間房，先入嘅係玩家一",
 	"ONLINE ROOM": "網上房間", "ROOM %d": "房間 %d", "Empty: tap to open it": "空房：撳入去開房", "1 / 2  waiting: tap to join": "1 / 2 等緊人：撳入去加入",
