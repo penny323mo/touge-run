@@ -1,0 +1,11 @@
+{
+  "failures": [
+    "changing lane gets past the traffic cleanly (6 of 7, 2 contacts)"
+  ],
+  "notes": [
+    "TRK-02 traffic, lane-changing driver: 7 cars, 6 clean passes, 2 contacts, 64.0 s",
+    "after the bump: 0 rail hit(s) in 0.75 s",
+    "rear-end bump: 28.2 m/s -> 11.6 m/s (traffic car at 15.5)"
+  ],
+  "pass": false
+}

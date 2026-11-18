@@ -234,7 +234,7 @@ func _t_controls(ctx: Dictionary) -> void:
 	hud.tilt_button.pressed.emit()
 	hud.auto_gas_button.pressed.emit()
 	_check(ctx, is_equal_approx((tc._btn[TouchState.Ctl.GAS]["c"] as Vector2).x, gas0.x), "no control option moves the pedals")
-	var base: float = car.spec.assist_strength
+	var base: float = CarCatalog.make_spec(CarCatalog.get_def(GameConfig.car_id), float((main.get("theme") as Dictionary)["grip"])).assist_strength   # the car's own (WEAK)
 	hud.easy_button.pressed.emit()
 	_check(ctx, ControlPrefs.easy() and adapter.auto_gas and car.spec.assist_strength >= ControlPrefs.STEER_ASSIST_STRENGTH, "EASY MODE switches the three assists on")
 	hud.steer_assist_button.pressed.emit()

@@ -24,7 +24,7 @@ static var auto_brake: bool = false
 ## 1 WEAK = a light road following (CarSpec.assist_strength)
 ## 2 MID    = between the two (Penny 2026-11-18: WEAK and STRONG were too far apart)
 ## 3 STRONG = strong road following, corner-entry speed shedding, anti-over-rotation, easier slides
-static var steer_level: int = 1
+static var steer_level: int = 2          ## default MID (Penny 2026-11-18)
 ## Drift assist: pushing the steering hard (or a brake tap while steering) starts a slide by itself.
 ## OFF: only the handbrake (or a car really sliding) starts one.
 static var drift_assist: bool = true
@@ -61,8 +61,9 @@ static func load_saved(force: bool = false) -> void:
 	auto_brake = SaveService.option("auto_brake", false)
 	var strong_before := SaveService.option("steer_assist", false)        # saves from before the levels
 	# "steer_level" held 0..2 (OFF/WEAK/STRONG) before MID came in; "steer_lv" is 0..3
-	var old := SaveService.number("steer_level", 2 if strong_before else 1)
-	steer_level = clampi(SaveService.number("steer_lv", 3 if old >= 2 else old), 0, STEER_LEVELS - 1)
+	var old := SaveService.number("steer_level", -1)
+	var from_old := 3 if (old >= 2 or strong_before) else (old if old >= 0 else 2)    # nothing saved: MID
+	steer_level = clampi(SaveService.number("steer_lv", from_old), 0, STEER_LEVELS - 1)
 	drift_assist = SaveService.option("drift_assist", true)
 	steer_sense = clampi(SaveService.number("steer_sense", 1), 0, 2)
 

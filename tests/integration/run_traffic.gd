@@ -26,6 +26,8 @@ func _run() -> void:
 	GameConfig.reverse = false
 	GameConfig.set_mode_index(4)
 	GameConfig.query_applied = true
+	ControlPrefs.load_saved()
+	ControlPrefs.steer_level = 1          # the lane-changing test driver is tuned without road following
 	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
 	root.add_child(main)
 	await physics_frame

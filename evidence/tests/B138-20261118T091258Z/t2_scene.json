@@ -1,0 +1,78 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "failed": 1,
+  "results": [
+    {
+      "failures": [],
+      "notes": [
+        "pos (0.0, 0.002326, 40.0) on_ground true"
+      ],
+      "pass": true,
+      "test": "boot_settles_on_ground"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "after 5 s: 133.0 km/h, moved 103.1 m, airborne frames 0, x drift 0.000"
+      ],
+      "pass": true,
+      "test": "straight_line_acceleration"
+    },
+    {
+      "failures": [],
+      "notes": [],
+      "pass": true,
+      "test": "reset_returns_to_spawn"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "impact ≈61 km/h, min x -6.55, max y 0.01, hits 19, speed after 3.7 km/h",
+        "reversed 10.0 m away from wall"
+      ],
+      "pass": true,
+      "test": "wall_collision_no_tunnel_no_launch_not_stuck"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "z end 155.4, max y 3.87 (plateau 3.68), min y -0.02, airborne frames 0, speed 159 km/h"
+      ],
+      "pass": true,
+      "test": "hill_up_and_down_stays_on_road"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "states [\"INITIATING\", \"DRIFTING\", \"RECOVERY\", \"GRIP\"], max slip 17.3°, final GRIP, 132 km/h",
+        "exit boost: seen=true, 118 -> 144 km/h in the next second"
+      ],
+      "pass": true,
+      "test": "drift_in_engine_physics"
+    },
+    {
+      "failures": [],
+      "notes": [
+        "max axle deviation while rolling straight for 3 s: 0.020 deg",
+        "front-left axle while steering: 17.2 deg (shown steer 17.2 deg)"
+      ],
+      "pass": true,
+      "test": "wheels_are_straight_and_do_not_wobble"
+    },
+    {
+      "failures": [],
+      "notes": [],
+      "pass": true,
+      "test": "pause_and_interrupt_release_input"
+    },
+    {
+      "failures": [
+        "OFF -> WEAK: the car's own light setting (1, 0.060 vs 0.350)"
+      ],
+      "notes": [],
+      "pass": false,
+      "test": "controls_panel_options"
+    }
+  ],
+  "total": 9
+}

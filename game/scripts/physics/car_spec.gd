@@ -69,8 +69,8 @@ extends Resource
 @export var assist_strength: float = 0.06           ## 0..1 share of the road's curvature the car follows by itself; STEER ASSIST: STRONG raises it
 
 @export_group("Collision")
-@export var wall_friction: float = 0.9             ## speed loss factor per (impact speed / speed)
-@export var wall_scrape: float = 1.5               ## 1/s speed decay while grinding along a wall (rail riding costs dearly)
+@export var wall_friction: float = 0.72            ## speed loss factor per (impact speed / speed)
+@export var wall_scrape: float = 1.2               ## 1/s speed decay while grinding along a wall (rail riding costs dearly)
 @export var wall_yaw_damping: float = 0.5          ## yaw-rate multiplier on wall hit
 @export var wall_align_rate: float = 2.4           ## rad/s the nose is deflected along a wall it is pressed into
 

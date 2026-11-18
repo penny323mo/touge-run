@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+7f5b15ef","built_utc":"2026-11-18T09:10:53Z","commit":"7f5b15ef8ab43f96d3f7092c2318da39e44375ae","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 87 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 93 ms after _ready start, - ms after START, this frame 16 ms
+PASS  chase_trk02
+      · parked player: rival got away after 9.8 s
+      · autopilot (pace-car budget 7.5): passed at 40.3 s, tail 22.2 s, finished 68.45 s, margin 1.74 s
+
+T2-CHASE SUMMARY: 1 PASS / 1 RUN / 0 FAIL
