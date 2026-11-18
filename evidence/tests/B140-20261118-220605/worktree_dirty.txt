@@ -1,0 +1,11 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/main.gd
+ M game/scripts/core/track_builder.gd
+ M game/scripts/input/control_prefs.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M tests/integration/run_online.gd
+ M tests/integration/run_versus.gd
+ M tests/unit/test_scenery_clearance.gd
+?? evidence/tests/B140-20261118-220605/

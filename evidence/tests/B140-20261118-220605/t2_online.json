@@ -1,0 +1,9 @@
+{
+  "failures": [
+    "...and the single-player help is untouched (steer_lv -1, auto_brake true)"
+  ],
+  "notes": [
+    "rival 0.00 m from its report; 21 own reports in 2 s; fwd check 1.00"
+  ],
+  "pass": false
+}
