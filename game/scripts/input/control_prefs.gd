@@ -35,7 +35,8 @@ const LEVEL_NAMES: Array[String] = ["OFF", "WEAK", "MID", "STRONG"]
 const STEER_LEVELS := 4
 ## MID: road following share, corner-entry shedding (m/s²), auto-drift steering threshold
 const MID_ASSIST_STRENGTH := 0.35
-const MID_CORNER_BRAKE := 6.0
+const MID_CORNER_BRAKE := 4.0
+const WEAK_CORNER_BRAKE := 2.0          ## corner-entry shedding (m/s²) per level: WEAK 2, MID 4, STRONG 10 (Penny 2026-11-18)
 const MID_AUTO_DRIFT := 0.7
 const SENSE_NAMES: Array[String] = ["LOW", "MID", "HIGH"]
 const SENSE_CURVE: Array[float] = [1.6, 1.35, 1.0]          ## stick response exponent (> 1 = finer near the centre)
@@ -85,7 +86,7 @@ const AUTO_BRAKE_BUDGET := 8.5
 ## Share of the road's curvature the car follows by itself with steering assist on (normal: CarSpec.assist_strength).
 const STEER_ASSIST_STRENGTH := 0.8
 ## Corner-entry speed shedding (m/s²) with steering assist on (normal: CarSpec.drift_corner_brake).
-const STEER_ASSIST_CORNER_BRAKE := 14.0
+const STEER_ASSIST_CORNER_BRAKE := 10.0
 ## Steering past which a hard turn at speed starts a slide by itself, with steering assist on (normal: CarSpec.auto_drift_steer).
 const STEER_ASSIST_AUTO_DRIFT := 0.62
 
@@ -99,7 +100,7 @@ static func apply_to_spec(spec: CarSpec, base: CarSpec) -> void:
 			spec.auto_drift_steer = base.auto_drift_steer
 		1:
 			spec.assist_strength = base.assist_strength
-			spec.drift_corner_brake = base.drift_corner_brake
+			spec.drift_corner_brake = maxf(base.drift_corner_brake, WEAK_CORNER_BRAKE)
 			spec.auto_drift_steer = base.auto_drift_steer
 		2:
 			spec.assist_strength = maxf(base.assist_strength, MID_ASSIST_STRENGTH)
