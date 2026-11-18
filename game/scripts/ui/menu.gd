@@ -846,7 +846,7 @@ func _refresh_settings() -> void:
 			"auto_brake":
 				b.text = Loc.t("AUTO BRAKE: ON" if ControlPrefs.auto_brake else "AUTO BRAKE: OFF")
 			"steer_assist":
-				b.text = Loc.t("STEER ASSIST: %s" % ControlPrefs.LEVEL_NAMES[ControlPrefs.steer_level])
+				b.text = Loc.t(ControlPrefs.steer_label())
 			"drift_assist":
 				b.text = Loc.t("DRIFT ASSIST: ON" if ControlPrefs.drift_assist else "DRIFT ASSIST: OFF")
 			"steer_sense":

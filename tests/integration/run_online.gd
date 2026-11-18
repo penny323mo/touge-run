@@ -67,6 +67,14 @@ func _run() -> void:
 	_check(not ControlPrefs.steer_assist and not ControlPrefs.auto_brake and not ControlPrefs.auto_gas, "...but online both race with the normal driving help")
 	_check(is_equal_approx(car.spec.assist_strength, CarCatalog.make_spec(CarCatalog.get_def("gt")).assist_strength), "the car carries the normal assist (%.2f)" % car.spec.assist_strength)
 	_check(SaveService.option("steer_assist", false), "the player's own setting is kept for later")
+	# changing phone tilt online saves only tilt (review 2026-11-18, B139: it wrote WEAK / OFF over STRONG / ON)
+	var tilt_before := ControlPrefs.tilt
+	(main.get("hud") as Hud).tilt_button.pressed.emit()
+	(main.get("hud") as Hud).tilt_level_button.pressed.emit()
+	_check(SaveService.option("tilt", false) != tilt_before, "the tilt change is saved")
+	_check(SaveService.option("steer_assist", false) and SaveService.option("auto_brake", false) and SaveService.number("steer_lv", 3) == 3,
+		"...and the single-player help is untouched (steer_lv %d, auto_brake %s)" % [SaveService.number("steer_lv", -1), str(SaveService.option("auto_brake", false))])
+	(main.get("hud") as Hud).tilt_button.pressed.emit()
 	if rival == null:
 		_finish(main)
 		return
@@ -134,6 +142,12 @@ func _run() -> void:
 	hud.results = {"final_ms": 61300, "versus": {"win": true, "gap_s": 0.5, "rival": "x"}}
 	main.call("_net_result")
 	_check(bool(hud.results["versus"].get("pending", false)), "own finish first: wait until it is certain")
+	# with reset penalties this player's time runs out 3 s after the car crossed the line: the other car
+	# short of the line before then may still beat it (review 2026-11-18, B139: WIN, then LOSE)
+	main.set("_net_fin_ms", Time.get_ticks_msec() + 3000)
+	other.room.send({"t": "st", "n": 42, "p": [target.origin.x, target.origin.y, target.origin.z], "q": [q.x, q.y, q.z, q.w], "v": [0, 0, 0]})
+	await _wait(0.4)
+	_check(bool(hud.results["versus"].get("pending", false)), "other car short of the line before this player's penalised time ran out: still waiting (%s)" % str(hud.results["versus"]))
 	# this player crossed the line at tick 1 ms (headless runs are fast: the process may be < 0.5 s old)
 	main.set("_net_fin_ms", 1)
 	other.room.send({"t": "st", "n": 42, "p": [target.origin.x, target.origin.y, target.origin.z], "q": [q.x, q.y, q.z, q.w], "v": [0, 0, 0]})

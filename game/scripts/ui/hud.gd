@@ -715,7 +715,12 @@ func refresh_controls(tilt_state: String) -> void:
 	tilt_level_button.disabled = not ControlPrefs.tilt
 	auto_gas_button.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
 	auto_brake_button.text = Loc.t("AUTO BRAKE: ON" if ControlPrefs.auto_brake else "AUTO BRAKE: OFF")
-	steer_assist_button.text = Loc.t("STEER ASSIST: %s" % ControlPrefs.LEVEL_NAMES[ControlPrefs.steer_level])
+	steer_assist_button.text = Loc.t(ControlPrefs.steer_label())
+	for b: Button in [steer_assist_button, auto_brake_button]:
+		var fs := 22
+		while fs > 12 and _font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 320.0 - 28.0:
+			fs -= 1
+		b.add_theme_font_size_override("font_size", fs)
 	drift_assist_button.text = Loc.t("DRIFT ASSIST: ON" if ControlPrefs.drift_assist else "DRIFT ASSIST: OFF")
 	steer_sense_button.text = Loc.t("STEERING SENSITIVITY: %s" % ControlPrefs.SENSE_NAMES[ControlPrefs.steer_sense])
 	controls_status.text = Loc.t(ControlPrefs.status_text(tilt_state))

@@ -201,7 +201,6 @@ const FRONT_LAT := 9.2            ## building fronts stand this far from the cen
 static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 	var file := "res://game/assets/models/%s_buildings.res" % key
 	if not ResourceLoader.exists(file):
-		print("[shops] no buildings for ", key)
 		return
 	var tf := load(file) as TreeField
 	var boxes: Array[Transform3D] = []
@@ -284,7 +283,6 @@ static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 				labels.add_child(l)
 				n += 1
 			s += SHOP_W + 0.6
-	print("[shops] %s: %d units" % [key, n])
 	var box := BoxMesh.new()
 	box.size = Vector3.ONE
 	var mats := {
@@ -707,6 +705,15 @@ static func brake_corners(path: TrackPath) -> Array[Vector2i]:
 	return out
 
 
+## The side (+1 right, -1 left of the direction of travel) of a corner's OUTSIDE, from where the road
+## goes over the next ~20 m. (Review 2026-11-18, B139: the curvature's sign put all ten boards on the
+## Sunset Hairpins' inside.)
+static func brake_board_side(path: TrackPath, ci: int) -> float:
+	var ahead := mini(ci + int(20.0 / TrackPath.DS), path.count() - 1)
+	var goes := (path.positions[ahead] - path.positions[ci]).dot(path.right(ci))
+	return -1.0 if goes > 0.0 else 1.0
+
+
 ## Countdown boards before every tight corner (150 / 100 / 50 m), on the side of the coming corner's
 ## outside, facing the driver: the second run, the player knows where to brake (review 2026-11-18).
 static func _brake_boards(track: Node3D, path: TrackPath) -> void:
@@ -725,7 +732,7 @@ static func _brake_boards(track: Node3D, path: TrackPath) -> void:
 	var posts: Array[Transform3D] = []
 	for bc: Vector2i in brake_corners(path):
 		var ci := bc.x
-		var outer := -1.0 if path.curvature[ci] > 0.0 else 1.0
+		var outer := brake_board_side(path, ci)
 		for m: int in BRAKE_BOARDS_M:
 			if m > bc.y or path.distance_at(ci) - float(m) < 40.0:
 				continue                              # only on the straight before this corner

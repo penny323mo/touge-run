@@ -80,6 +80,13 @@ static func save() -> void:
 	SaveService.set_number("steer_sense", steer_sense)
 
 
+## Only the phone-tilt options (online, review 2026-11-18 B139: the driving help is fixed for the race
+## there, so saving everything would write the race's fixed help over the player's own choice).
+static func save_tilt() -> void:
+	SaveService.set_option("tilt", tilt)
+	SaveService.set_number("tilt_level", tilt_level)
+
+
 ## Cornering budget (m/s², before the surface's grip factor) the automatic brake plans with: a safe
 ## grip line, slower than a good driver but never into the rail.
 const AUTO_BRAKE_BUDGET := 8.5
@@ -113,6 +120,14 @@ static func apply_to_spec(spec: CarSpec, base: CarSpec) -> void:
 	spec.auto_drift = drift_assist and base.auto_drift
 	spec.steering_response = base.steering_response * SENSE_RESPONSE[steer_sense]
 	spec.steering_limit_high_speed = minf(base.steering_limit_high_speed * SENSE_HIGH_LOCK[steer_sense], base.steering_limit)
+
+
+## Steering assist button text (Loc key). Every level above OFF also slows the car before tight
+## corners, with AUTO BRAKE off too (review 2026-11-18, B139): the label says so.
+static func steer_label() -> String:
+	if steer_level == 0:
+		return "STEER ASSIST: OFF"
+	return "STEER ASSIST: %s + corner slowing" % LEVEL_NAMES[steer_level]
 
 
 static func easy() -> bool:

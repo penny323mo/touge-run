@@ -63,6 +63,7 @@ var rival: ArcadeCar
 var rival_def: Dictionary = {}
 var rival_driver: PathDriver
 var rival_finish_s: float = -1.0              ## race time at which the rival took the flag; < 0 = still racing
+var _after_flag_s: float = 0.0                ## race time run on after the player's flag (the director's clock stops there)
 var stage: RallyStage                           ## endless rally: the road is laid as the player goes; null otherwise
 var rally: RallyRules
 var lap_length: float = 0.0                     ## circuits: metres per lap (0 on point-to-point courses)
@@ -629,6 +630,9 @@ func _physics_process(dt: float) -> void:
 		return
 	if rival_finish_s >= 0.0:
 		_slow_after_flag(rival, dt)
+	if director.phase == RaceDirector.Phase.FINISHED:
+		_after_flag_s += dt
+		_vs_result()
 	var racing := director.phase != RaceDirector.Phase.COUNTDOWN and rival_finish_s < 0.0
 	var frame := VehicleInputFrame.new()
 	if racing:
@@ -647,7 +651,8 @@ func _physics_process(dt: float) -> void:
 			_rival_stuck = 0.0
 			rival.reset_to_spawn(TrackBuilder.spawn_transform(track_path, rival_driver.progress()))
 		if rival_driver.progress() >= director.finish_s:
-			rival_finish_s = director.elapsed
+			rival_finish_s = director.elapsed + _after_flag_s
+			_vs_result()
 		if chase != null and director.phase == RaceDirector.Phase.RUNNING:
 			chase.step(dt, gap)
 			if chase.escaped and not chase.lead:
@@ -947,7 +952,10 @@ func _on_frame(frame: VehicleInputFrame) -> void:
 ## Push ControlPrefs into the input layer, the touch layout and the browser's motion sensor.
 func _apply_controls(save: bool) -> void:
 	if save:
-		ControlPrefs.save()
+		if net != null:
+			ControlPrefs.save_tilt()           # online: only tilt can change; keep the player's own help
+		else:
+			ControlPrefs.save()
 	input_adapter.auto_gas = ControlPrefs.auto_gas
 	ControlPrefs.apply_to_spec(car.spec, _base_spec)
 	if ControlPrefs.auto_brake and track_path != null and _brake_plan == null:
@@ -1004,6 +1012,7 @@ func restart_run() -> void:
 		rival_driver.index = track_path.nearest_index(rival.global_position)
 		rival_driver.lane = 0.0
 		rival_finish_s = -1.0
+		_after_flag_s = 0.0
 		_rival_stuck = 0.0
 		if chase != null:
 			chase.reset()
@@ -1062,6 +1071,10 @@ func _on_finished(final_ms: int) -> void:
 		# Online the result is the wall-clock time from the shared GO to the line (plus reset penalties):
 		# a phone that went to the background, or a paused tab, does not stop its own race clock.
 		final_ms = maxi(final_ms, Time.get_ticks_msec() - _net_go_ms + director.penalty_ms)
+		# "the other car is still short of the line" only proves a win once this player's whole time,
+		# reset penalties included, has run out (review 2026-11-18, B139: 62.000 with penalties showed
+		# WIN, then LOSE to a 61.700 that crossed the line after this car)
+		_net_fin_ms = _net_go_ms + final_ms
 	if net != null and not _net_finish_sent:
 		_net_finish_sent = true
 		for k in 3:
@@ -1111,12 +1124,16 @@ func _on_finished(final_ms: int) -> void:
 	if traffic != null:
 		hud.results["traffic"] = {"overtakes": traffic.overtakes, "hits": traffic.hits, "total": traffic.total()}
 	if rival != null:
-		# the player's time includes reset penalties (the same rule as online, review 2026-11-18)
-		var left := director.finish_s - rival_driver.progress()
-		var mine_s := float(final_ms) / 1000.0
-		var gap := Rival.result_gap(mine_s, rival_finish_s, left, rival.state.speed()) if rival_finish_s >= 0.0 \
-			else director.elapsed + Rival.result_gap(0.0, -1.0, left, rival.state.speed()) - mine_s
-		hud.results["versus"] = {"win": gap > 0.0, "gap_s": absf(gap), "rival": rival_def["name"], "level": GameConfig.versus}
+		hud.results["versus"] = {"win": false, "gap_s": 0.0, "rival": rival_def["name"], "level": GameConfig.versus}
+		if chase != null:
+			# chase battles end on the gap between the cars, not a race to the line
+			var left := director.finish_s - rival_driver.progress()
+			var gap := Rival.result_gap(float(final_ms) / 1000.0, rival_finish_s, left, rival.state.speed()) if rival_finish_s >= 0.0 \
+				else director.elapsed + Rival.result_gap(0.0, -1.0, left, rival.state.speed()) - float(final_ms) / 1000.0
+			hud.results["versus"]["win"] = gap > 0.0
+			hud.results["versus"]["gap_s"] = absf(gap)
+		elif net == null:
+			_vs_result()
 		if net != null:
 			_net_result()
 		if chase != null:
@@ -1415,7 +1432,7 @@ var _net_send_t: float = 0.0
 var _net_left: bool = false
 var _net_finish_sent: bool = false
 var _net_go_ms: int = 0                ## wall clock (ms) at this player's GO: online times run from here
-var _net_fin_ms: int = 0               ## wall clock at this player's finish
+var _net_fin_ms: int = 0               ## wall clock at which this player's time (penalties included) ran out
 var _net_behind_after: float = -INF    ## s after that finish of the latest report showing the other car short of the line
 const NET_SEND_S := 0.1
 const NET_BANNER_S := 1.2              ## "FINISH!" banner before the online result card
@@ -1463,6 +1480,39 @@ func _net_wait_for_go() -> void:
 	# the other player never got here, or left: back to the room page
 	GameConfig.menu_page = 7
 	go_to_menu()
+
+
+## VS computer result card (review 2026-11-18, B139): the player's time includes reset penalties, so
+## the computer car can still beat it after the player has crossed the line. The card shows a result
+## only once it is certain: the computer car's own time, or the race clock running past the player's
+## time with the computer car still short of the line. Until then it says "waiting".
+func _vs_result() -> void:
+	if net != null or chase != null or not hud.results.has("versus"):
+		return
+	var vs: Dictionary = hud.results["versus"]
+	var mine := float(hud.results.get("final_ms", 0)) / 1000.0
+	if rival_finish_s >= 0.0:
+		if not vs.get("pending", false) and not vs.get("ahead", false) and vs.has("decided"):
+			return
+		var r := NetResult.shown(mine, rival_finish_s)
+		vs.erase("pending")
+		vs.erase("ahead")
+		vs["decided"] = true
+		vs["win"] = r["state"] != "lose"
+		vs["draw"] = r["state"] == "draw"
+		vs["gap_s"] = float(r["gap"])
+	elif director.elapsed + _after_flag_s > mine:
+		if vs.get("ahead", false):
+			return
+		vs.erase("pending")
+		vs["win"] = true
+		vs["gap_s"] = 0.0
+		vs["ahead"] = true                     # "first across the line: still racing" until its time is in
+	else:
+		if vs.get("pending", false):
+			return
+		vs["pending"] = true
+	hud.queue_redraw()
 
 
 ## Online result card: decided by the two finish times as each player's own race clock measured them

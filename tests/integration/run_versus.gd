@@ -120,7 +120,33 @@ func _run() -> void:
 	var vs: Dictionary = hud.results.get("versus", {})
 	_check(not vs.is_empty(), "result card carries the versus outcome")
 	if not vs.is_empty():
-		_check(bool(vs["win"]) and float(vs["gap_s"]) > 0.0, "a quick lap beats the EASY rival (%s)" % str(vs))
+		_check(bool(vs["win"]) and bool(vs.get("ahead", false)) and not vs.get("pending", false), "first across the line, race clock past the player's time: WIN while the rival is still racing (%s)" % str(vs))
+		var w := 0.0
+		while float(main.get("rival_finish_s")) < 0.0 and w < 60.0:
+			feed.call(VehicleInputFrame.make(0, 0, 0))
+			await physics_frame
+			await process_frame
+			w += 1.0 / 60.0
+		vs = hud.results.get("versus", {})
+		_check(bool(vs["win"]) and float(vs["gap_s"]) > 0.0 and not vs.get("ahead", false), "a quick lap beats the EASY rival, by its real time once it finishes (%s)" % str(vs))
+		var rf_s := float(main.get("rival_finish_s"))
+		_check(absf(rf_s - (dir.elapsed + float(main.get("_after_flag_s")))) < 0.2 and rf_s > dir.elapsed, "the rival's time runs on past the player's flag (%.2f s, player %.2f s)" % [rf_s, dir.elapsed])
+		# reset penalties (review 2026-11-18, B139): 62.000 with penalties vs the rival's 61.700 is a loss,
+		# and before the rival is in, a penalised time still running out is not a win yet
+		var keep_res: Dictionary = hud.results.duplicate(true)
+		hud.results["final_ms"] = int(rf_s * 1000.0) + 300
+		hud.results["versus"] = {"win": false, "gap_s": 0.0, "rival": rdef["name"], "level": 1}
+		main.call("_vs_result")
+		var pv: Dictionary = hud.results["versus"]
+		_check(not pv["win"] and absf(float(pv["gap_s"]) - 0.3) < 0.002, "penalised 0.3 s slower than the rival: LOSE by 0.30 (%s)" % str(pv))
+		main.set("rival_finish_s", -1.0)
+		hud.results["final_ms"] = int((dir.elapsed + float(main.get("_after_flag_s"))) * 1000.0) + 3000
+		hud.results["versus"] = {"win": false, "gap_s": 0.0, "rival": rdef["name"], "level": 1}
+		main.call("_vs_result")
+		_check(bool(hud.results["versus"].get("pending", false)), "penalised time not yet run out, rival not in: waiting (%s)" % str(hud.results["versus"]))
+		main.set("rival_finish_s", rf_s)
+		hud.results = keep_res
+		vs = keep_res["versus"]
 		_check(String(vs["rival"]) == String(rdef["name"]) and int(vs["level"]) == 1, "result names the rival and the level")
 		notes.append("player (autopilot, budget 9.0) vs EASY: %s by %.2f s" % ["won" if vs["win"] else "lost", float(vs["gap_s"])])
 	hud.queue_redraw()

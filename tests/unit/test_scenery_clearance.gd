@@ -70,3 +70,38 @@ func test_tight_corners_get_brake_boards() -> void:
 	for id: String in ["TRK-01", "TRK-03", "TRK-05"]:
 		var n := TrackBuilder.brake_corners(TrackCatalog.build_path(TrackCatalog.get_def(id))).size()
 		check(n >= 2, "%s: brake boards before several corners (%d)" % [id, n])
+
+
+## Review 2026-11-18 (B139): every board stood on the corner's inside. The outside is the side away from
+## the bend's centre (the circle through three points of the corner), checked on every course, with
+## left and right corners both present.
+func test_brake_boards_stand_on_the_outside() -> void:
+	var lefts := 0
+	var rights := 0
+	var bad: Array = []
+	for def: Dictionary in TrackCatalog.all():
+		var path := TrackCatalog.build_path(def)
+		var step := int(8.0 / TrackPath.DS)
+		for bc: Vector2i in TrackBuilder.brake_corners(path):
+			var ci := bc.x
+			if ci + 2 * step >= path.count():
+				continue
+			var a := Vector2(path.positions[ci].x, path.positions[ci].z)
+			var b := Vector2(path.positions[ci + step].x, path.positions[ci + step].z)
+			var c := Vector2(path.positions[ci + 2 * step].x, path.positions[ci + 2 * step].z)
+			# circumcentre of a, b, c
+			var d := 2.0 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y))
+			if absf(d) < 1e-6:
+				continue
+			var ux := (a.length_squared() * (b.y - c.y) + b.length_squared() * (c.y - a.y) + c.length_squared() * (a.y - b.y)) / d
+			var uy := (a.length_squared() * (c.x - b.x) + b.length_squared() * (a.x - c.x) + c.length_squared() * (b.x - a.x)) / d
+			var to_centre := Vector3(ux, 0.0, uy) - Vector3(a.x, 0.0, a.y)
+			var side := TrackBuilder.brake_board_side(path, ci)
+			if to_centre.dot(path.right(ci)) > 0.0:
+				rights += 1                      # the centre is on the right: a right-hander
+			else:
+				lefts += 1
+			if to_centre.dot(path.right(ci) * side) >= 0.0:
+				bad.append("%s s=%.0f" % [def["id"], path.distance_at(ci)])
+	check(bad.is_empty(), "boards on the inside: %s" % str(bad))
+	check(lefts >= 2 and rights >= 2, "both left (%d) and right (%d) corners checked" % [lefts, rights])
