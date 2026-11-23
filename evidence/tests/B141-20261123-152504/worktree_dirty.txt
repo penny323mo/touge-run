@@ -1,0 +1,5 @@
+ M game/assets/fonts/ui_tc.ttf
+ M game/scripts/core/content_packs.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+?? evidence/tests/B141-20261123-152504/

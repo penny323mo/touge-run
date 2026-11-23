@@ -130,6 +130,7 @@ const ZH := {
 	"Waiting for PLAYER 1 to start": "等玩家一開始", "(test mode: only tabs of this browser can meet)": "（測試模式：只限同一個瀏覽器嘅分頁）",
 	"Waiting for the other player...": "等緊對手…", "Waiting for %s to finish...": "確認緊%s位置…", "%s left the race": "%s離開咗比賽", "First across the line: %s is still racing": "第一個衝線！%s仲未到", "FINISH!": "衝線！", "DRAW": "平手", "Same time as %s to the millisecond": "同%s時間一樣（精確到千分一秒）", "The other player has left": "對手已離開",
 	"STEER ASSIST: STRONG": "轉向輔助：強", "STEER ASSIST: NORMAL": "轉向輔助：普通",
+	"Loading car  %d%%": "載入車款中  %d%%", "Loading car...": "載入車款中…",
 	"STEER ASSIST: WEAK + corner slowing": "轉向輔助：弱（含入彎減速）", "STEER ASSIST: MID + corner slowing": "轉向輔助：中（含入彎減速）",
 	"STEER ASSIST: STRONG + corner slowing": "轉向輔助：強（含入彎減速）",
 	"EASY MODE: ON": "簡易模式：開（自動油門＋煞車＋轉向輔助）", "EASY MODE: OFF": "簡易模式：關",

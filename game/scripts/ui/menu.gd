@@ -1143,12 +1143,18 @@ func _select_car(i: int) -> void:
 		_car_buttons[k].disabled = k == i
 	for c in _turntable.get_children():
 		c.queue_free()
-	var holder := Node3D.new()
-	_turntable.add_child(holder)
-	CarVisualBuilder.build_visual(holder, CarCatalog.make_spec(_cars[i]), CarCatalog.look(_cars[i], CarCatalog.paint_index(String(_cars[i]["id"]))))
 	var need := ContentPacks.for_car(String(_cars[i]["id"]))
-	if not need.is_empty():
-		_fetch_car(i, need)                     # the simple body stands in until the model has arrived
+	if need.is_empty() or _car_failed.has(i):
+		var holder := Node3D.new()
+		_turntable.add_child(holder)
+		CarVisualBuilder.build_visual(holder, CarCatalog.make_spec(_cars[i]), CarCatalog.look(_cars[i], CarCatalog.paint_index(String(_cars[i]["id"]))))
+		_car_dl = -1.0
+		_prefetch_beside(i)
+	else:
+		# Penny 2026-11-23: the simple stand-in body looked like a lumpy toy for seconds. The turntable
+		# stays empty with a loading line until the model has arrived.
+		_car_dl = 0.0
+		_fetch_car(i, need)
 	_refresh_paints()
 	queue_redraw()
 	if _badges != null:
@@ -1176,9 +1182,29 @@ static func mode_label(versus: int, traffic: bool = false, chase: bool = false, 
 	return Loc.t("MODE:  TIME ATTACK" if versus <= 0 else "MODE:  VS CPU  %s" % Rival.level(versus)["name"])
 
 
+var _car_dl: float = -1.0              ## showroom: download share of the selected car's model (< 0: none)
+var _car_failed: Dictionary = {}       ## car indexes whose model could not be fetched (drawn simple)
+
+
 func _fetch_car(i: int, need: Array[String]) -> void:
-	if await ContentPacks.ensure(get_tree(), need) and _car_i == i and is_inside_tree():
+	var ok := await ContentPacks.ensure(get_tree(), need, func(f: float) -> void:
+		if _car_i == i and is_inside_tree():
+			_car_dl = f
+			_badges.queue_redraw())
+	if not ok:
+		_car_failed[i] = true
+	if _car_i == i and is_inside_tree():
 		_select_car(i)
+
+
+## Fetch the models of the cars either side of `i` quietly, so stepping through the showroom finds
+## them already here.
+func _prefetch_beside(i: int) -> void:
+	for d: int in [1, -1]:
+		var j := posmod(i + d, _cars.size())
+		var need := ContentPacks.for_car(String(_cars[j]["id"]))
+		if not need.is_empty():
+			ContentPacks.ensure(get_tree(), need)
 
 
 func _deep_link(track_id: String, rev: bool, car_id: String) -> void:
@@ -1359,6 +1385,11 @@ func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
 ## Records at a glance: two dots per course (forward, reverse) for the selected car, filled in the
 ## medal colour that car has earned there, hollow when it has none yet.
 func _draw_badges() -> void:
+	if page == Page.CAR and _car_dl >= 0.0 and _cam != null and _turntable != null:
+		var at := _cam.unproject_position(_turntable.global_position + Vector3.UP * 0.7)
+		var lt := Loc.t("Loading car  %d%%") % int(_car_dl * 100.0) if _car_dl > 0.0 else Loc.t("Loading car...")
+		var lw := _font.get_string_size(lt, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+		_badges.draw_string(_font, Vector2(at.x - lw * 0.5, at.y), lt, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(1, 1, 1, 0.85))
 	if page == Page.TITLE:
 		var c := size * 0.5
 		# The name hangs down the left edge like a roadside signboard, one character under the other.

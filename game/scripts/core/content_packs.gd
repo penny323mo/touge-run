@@ -50,58 +50,95 @@ static func _add(out: Array[String], name: String, probe: String) -> void:
 
 ## Fetch and mount `names`. `progress` gets 0..1 while downloading. Returns false if any failed (the
 ## game then falls back: a course without its bake, a car drawn with the simple procedural body).
+## Safe to call again for a pack that is still on its way (the showroom fetches the cars beside the
+## selected one in the background): the second call waits for the first.
 static func ensure(tree: SceneTree, names: Array[String], progress: Callable = Callable()) -> bool:
 	if names.is_empty():
 		return true
 	DirAccess.make_dir_recursive_absolute(LOCAL)
 	await tree.process_frame                 # never add the request node while a scene is still entering
+	await _load_sizes(tree)
 	var ok := true
 	for k in names.size():
 		var name := names[k]
-		var http := HTTPRequest.new()
-		http.use_threads = false
-		http.body_size_limit = 64 * 1024 * 1024
-		tree.root.add_child(http)
-		var err := http.request(_base_url() + DIR + name + ".pck")
-		if err != OK:
-			http.queue_free()
-			ok = false
-			continue
-		var done := [false, 0, 0, PackedByteArray()]
-		http.request_completed.connect(func(result: int, code: int, _h: PackedStringArray, body: PackedByteArray) -> void:
-			done[0] = true
-			done[1] = result
-			done[2] = code
-			done[3] = body)
-		while not done[0]:
-			if progress.is_valid():
-				var total := maxi(http.get_body_size(), 1)
-				progress.call((float(k) + clampf(float(http.get_downloaded_bytes()) / total, 0.0, 1.0)) / names.size())
+		while _loading.has(name):
 			await tree.process_frame
-		var res: Array = [done[1], done[2]]
-		http.queue_free()
-		if int(res[0]) != HTTPRequest.RESULT_SUCCESS or int(res[1]) != 200:
-			push_warning("content pack %s: download failed (%s / %s)" % [name, res[0], res[1]])
-			ok = false
+		if _mounted.has(name):
 			continue
-		# written by hand (HTTPRequest.download_file does not write on the web build)
-		var file := LOCAL + name + ".pck"
-		var fa := FileAccess.open(file, FileAccess.WRITE)
-		if fa == null:
-			push_warning("content pack %s: cannot write %s (%s)" % [name, file, error_string(FileAccess.get_open_error())])
-			ok = false
-			continue
-		fa.store_buffer(done[3])
-		fa.close()
-		print("[packs] %s: %d bytes" % [name, (done[3] as PackedByteArray).size()])      # (browser checks read this line)
-		if ProjectSettings.load_resource_pack(file):
-			_mounted[name] = true
-		else:
-			push_warning("content pack %s: could not be mounted" % name)
-			ok = false
+		_loading[name] = true
+		var got: bool = await _fetch_one(tree, name, func(f: float) -> void:
+			if progress.is_valid():
+				progress.call((float(k) + f) / names.size()))
+		_loading.erase(name)
+		ok = ok and got
 	if progress.is_valid():
 		progress.call(1.0)
 	return ok
+
+
+static var _loading: Dictionary = {}
+static var _sizes: Dictionary = {}       ## packs.json (tools/split_pck.py): {name: bytes}
+static var _sizes_asked: bool = false
+
+
+static func _load_sizes(tree: SceneTree) -> void:
+	if _sizes_asked:
+		return
+	_sizes_asked = true
+	var http := HTTPRequest.new()
+	http.use_threads = false
+	tree.root.add_child(http)
+	if http.request(_base_url() + DIR + "packs.json") != OK:
+		http.queue_free()
+		return
+	var res: Array = await http.request_completed
+	http.queue_free()
+	if int(res[0]) == HTTPRequest.RESULT_SUCCESS and int(res[1]) == 200:
+		var d: Variant = JSON.parse_string((res[3] as PackedByteArray).get_string_from_utf8())
+		if d is Dictionary:
+			_sizes = d
+
+
+static func _fetch_one(tree: SceneTree, name: String, progress: Callable) -> bool:
+	var http := HTTPRequest.new()
+	http.use_threads = false
+	http.body_size_limit = 64 * 1024 * 1024
+	tree.root.add_child(http)
+	var err := http.request(_base_url() + DIR + name + ".pck")
+	if err != OK:
+		http.queue_free()
+		return false
+	var done := [false, 0, 0, PackedByteArray()]
+	http.request_completed.connect(func(result: int, code: int, _h: PackedStringArray, body: PackedByteArray) -> void:
+		done[0] = true
+		done[1] = result
+		done[2] = code
+		done[3] = body)
+	while not done[0]:
+		# the response has no length when the host compresses it: the sizes come from packs.json
+		var total := http.get_body_size()
+		if total <= 0:
+			total = int(_sizes.get(name, 0))
+		progress.call(clampf(float(http.get_downloaded_bytes()) / total, 0.0, 0.99) if total > 0 else 0.0)
+		await tree.process_frame
+	http.queue_free()
+	if int(done[1]) != HTTPRequest.RESULT_SUCCESS or int(done[2]) != 200:
+		push_warning("content pack %s: download failed (%s / %s)" % [name, done[1], done[2]])
+		return false
+	# written by hand (HTTPRequest.download_file does not write on the web build)
+	var file := LOCAL + name + ".pck"
+	var fa := FileAccess.open(file, FileAccess.WRITE)
+	if fa == null:
+		push_warning("content pack %s: cannot write %s (%s)" % [name, file, error_string(FileAccess.get_open_error())])
+		return false
+	fa.store_buffer(done[3])
+	fa.close()
+	print("[packs] %s: %d bytes" % [name, (done[3] as PackedByteArray).size()])      # (browser checks read this line)
+	if not ProjectSettings.load_resource_pack(file):
+		push_warning("content pack %s: could not be mounted" % name)
+		return false
+	_mounted[name] = true
+	return true
 
 
 ## The car the race will put beside the player: the computer rival (as main._add_rival picks it) or
