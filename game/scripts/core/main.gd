@@ -1075,6 +1075,12 @@ func _on_finished(final_ms: int) -> void:
 		# reset penalties included, has run out (review 2026-11-18, B139: 62.000 with penalties showed
 		# WIN, then LOSE to a 61.700 that crossed the line after this car)
 		_net_fin_ms = _net_go_ms + final_ms
+	if net == null and stage == null:
+		# the results card offers NEXT COURSE: fetch its scenery while the player reads the card
+		var nid := GameConfig.next_track_id(track_def.get("id", GameConfig.track_id))
+		var ahead := ContentPacks.for_race(nid, GameConfig.reverse, GameConfig.car_id)
+		if not ahead.is_empty():
+			ContentPacks.ensure(get_tree(), ahead)
 	if net != null and not _net_finish_sent:
 		_net_finish_sent = true
 		for k in 3:

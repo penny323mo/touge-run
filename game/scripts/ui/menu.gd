@@ -1106,7 +1106,8 @@ func _course(i: int) -> Dictionary:
 func _prefetch_course() -> void:
 	if page != Page.COURSE:
 		return
-	var need := ContentPacks.for_race(GameConfig.track_id, GameConfig.reverse, GameConfig.car_id)
+	# (and the computer car's body in a VS race: it depends on the course)
+	var need := ContentPacks.for_race(GameConfig.track_id, GameConfig.reverse, GameConfig.car_id, ContentPacks.other_car_id())
 	if not need.is_empty():
 		ContentPacks.ensure(get_tree(), need)
 
