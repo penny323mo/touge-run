@@ -90,14 +90,19 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_font = ThemeDB.fallback_font
 	debug_label = Label.new()
-	debug_label.add_theme_font_size_override("font_size", 14)
-	debug_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
-	debug_label.add_theme_constant_override("outline_size", 4)
-	debug_label.modulate = Color(1, 1, 1, 0.75)
+	# ?debug=1 on a phone (2026-11-24: 14 px at 75% was unreadable on a landscape phone): large, on a
+	# dark band at the top centre, frame rate first
+	debug_label.add_theme_font_size_override("font_size", 22)
+	debug_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	debug_label.add_theme_constant_override("outline_size", 6)
+	var dbg_bg := StyleBoxFlat.new()
+	dbg_bg.bg_color = Color(0, 0, 0, 0.6)
+	dbg_bg.set_content_margin_all(6)
+	debug_label.add_theme_stylebox_override("normal", dbg_bg)
 	debug_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	debug_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(debug_label)
-	_place(debug_label, Control.PRESET_CENTER_BOTTOM, Rect2(-330, -24, 660, 20))
+	_place(debug_label, Control.PRESET_CENTER_TOP, Rect2(-280, 150, 560, 40))
 
 	pause_panel = _overlay(Loc.t("PAUSED"))
 	resume_button = Button.new()
@@ -242,7 +247,7 @@ func set_route_window(path: TrackPath, index: int) -> void:
 		_route_pts.append(Vector2(0.5 + right / 400.0, 0.82 - fwd / 400.0))
 
 
-func show_state(t: CarTelemetry, perf: Dictionary, touch_dbg: String, run_time: float, finished: bool, progress: float, build_text: String) -> void:
+func show_state(t: CarTelemetry, perf: Dictionary, _touch_dbg: String, run_time: float, finished: bool, progress: float, build_text: String) -> void:
 	_speed_kmh = t.speed_kmh
 	var reverse := t.forward_speed_mps < -0.5
 	_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(t.speed_kmh, reverse), free_rev_rpm), 0.25)
@@ -254,8 +259,8 @@ func show_state(t: CarTelemetry, perf: Dictionary, touch_dbg: String, run_time: 
 	_progress = progress
 	if has_meta("map_min"):
 		_car_map = (Vector2(t.position.x, t.position.z) - (get_meta("map_min") as Vector2)) / float(get_meta("map_span"))
-	debug_label.text = "%s  |  FPS %s  p95 %s ms  |  %s  slip %+.0f  |  touch: %s" % [
-		build_text, str(perf.get("median_fps", "-")), str(perf.get("p95_frame_ms", "-")), t.drift_state, t.slip_angle_deg, touch_dbg]
+	if debug_label.visible:
+		debug_label.text = "FPS %s   p95 %s ms   draws %s   %s" % [str(perf.get("median_fps", "-")), str(perf.get("p95_frame_ms", "-")), str(perf.get("draw_calls", "-")), build_text]
 	queue_redraw()
 
 
