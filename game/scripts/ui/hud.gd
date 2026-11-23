@@ -76,6 +76,8 @@ var _finished: bool = false
 var _progress: float = 0.0       # 0..1 along the track
 var _track_len: float = 0.0
 var _map_pts: PackedVector2Array = PackedVector2Array()  # normalised 0..1
+var _map_px: PackedVector2Array = PackedVector2Array()   # _map_pts placed in _map_rect
+var _map_rect: Rect2 = Rect2()
 var _map_aspect: float = 1.0
 var _car_map: Vector2 = Vector2.ZERO
 var safe_left: float = 0.0
@@ -217,6 +219,7 @@ func set_track(path: TrackPath) -> void:
 	var span := maxf(mx.x - mn.x, mx.y - mn.y)
 	_map_aspect = (mx.x - mn.x) / maxf(mx.y - mn.y, 1.0)
 	_map_pts.clear()
+	_map_px.clear()
 	for i in range(0, path.count(), 3):
 		var p := path.positions[i]
 		_map_pts.append((Vector2(p.x, p.z) - mn) / span)
@@ -583,9 +586,12 @@ func _draw_minimap(r: Rect2) -> void:
 	if _map_pts.size() < 2:
 		return
 	var inner := r.grow(-14)
-	var pts := PackedVector2Array()
-	for p in _map_pts:
-		pts.append(inner.position + p * inner.size.x)
+	if inner != _map_rect or _map_px.size() != _map_pts.size():
+		_map_rect = inner                       # the course outline in pixels: rebuilt only when the map moves
+		_map_px = PackedVector2Array()
+		for p in _map_pts:
+			_map_px.append(inner.position + p * inner.size.x)
+	var pts := _map_px
 	draw_polyline(pts, Color(0, 0, 0, 0.8), 7.0, true)
 	draw_polyline(pts, Color(0.95, 0.95, 0.95), 3.5, true)
 	draw_circle(pts[0], 4.0, Color(0.3, 0.9, 0.4))

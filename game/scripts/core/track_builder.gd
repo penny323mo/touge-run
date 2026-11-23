@@ -435,6 +435,8 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary) 
 	mat.set_shader_parameter("dapple", tex("dapple"))
 	track.set_meta("road_material", mat)
 	mi.material_override = mat
+	# lies on the ground: its shadow is never seen, and it is the longest mesh in the shadow pass
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	track.add_child(mi)
 
 
@@ -452,6 +454,7 @@ static func _shoulders(track: Node3D, path: TrackPath, hw: float, theme: Diction
 		var b := SHOULDER_OUT * side
 		mi.mesh = _ribbon(path, minf(a, b), maxf(a, b), -0.01, -0.01, false)
 		mi.material_override = mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(mi)
 
 
@@ -515,7 +518,9 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	var refl_mat := StandardMaterial3D.new()
 	refl_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	refl_mat.albedo_color = Color(1.0, 0.55, 0.12)
-	track.add_child(_multimesh("Reflectors", refl, refl_xf, refl_mat))
+	var rm := _multimesh("Reflectors", refl, refl_xf, refl_mat)
+	rm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	track.add_child(rm)
 
 
 ## Flat sea a fixed drop below the lowest point of the road (coast themes).
@@ -673,7 +678,9 @@ static func _chevrons(track: Node3D, path: TrackPath, max_radius: float = 40.0) 
 		var mat := ShaderMaterial.new()
 		mat.shader = load("res://game/assets/shaders/chevron.gdshader")
 		mat.set_shader_parameter("dir", dir)
-		track.add_child(_multimesh("Chevrons", quad, groups[dir], mat))
+		var cm := _multimesh("Chevrons", quad, groups[dir], mat)
+		cm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF     # a flat board on the rail
+		track.add_child(cm)
 
 
 ## Chevron board transforms, keyed by the arrow direction the shader draws (+1 / -1).

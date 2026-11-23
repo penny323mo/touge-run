@@ -1,0 +1,3 @@
+ M game/scripts/core/track_builder.gd
+ M game/scripts/ui/hud.gd
+?? evidence/tests/B144b-20261123-232654/
