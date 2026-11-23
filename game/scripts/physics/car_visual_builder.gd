@@ -120,6 +120,13 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 	else:
 		_build_procedural(holder, visual, spec, paint)
 	_contact_shadow(visual, spec)
+	# The wheels throw no sun shadow (2026-11-24): with the sun overhead the body's shadow covers
+	# theirs, the contact shadow darkens the road under them, and each wheel's 4-6 surfaces were drawn
+	# into both shadow splits (~40 draw calls a car).
+	var wheels_node := visual.get_node_or_null("Wheels")
+	if wheels_node != null:
+		for n: Node in wheels_node.find_children("*", "GeometryInstance3D", true, false):
+			(n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Licensed model: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0
@@ -223,7 +230,7 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 				(n as MeshInstance3D).visible = false     # (kept in the tree: nothing below them is drawn now)
 	# Shadows (2026-11-24: the car was ~60% of a frame's triangles, most of it in the two shadow
 	# splits): the body throws its shadow from a coarse copy, set a few cm inside the paint so it never
-	# shades the body itself; rims, calipers and discs sit inside the tyres and throw none.
+	# shades the body itself (the wheels throw none: build_visual).
 	if merged != null and ResourceLoader.exists(CONCEPT_SHADOW):
 		merged.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var proxy := MeshInstance3D.new()
@@ -234,10 +241,6 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 		proxy.transform = merged.transform * Transform3D(Basis.from_scale(shrink), pc - shrink * pc)
 		proxy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		model.add_child(proxy)
-	for n: Node in wheels.find_children("*", "MeshInstance3D", true, false):
-		var wn := String(n.name)
-		if wn.contains("Rim") or wn.contains("Brake"):
-			(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Low-poly CC0 bodies converted by tools/prep_cars.gd (already oriented, scaled and split into
