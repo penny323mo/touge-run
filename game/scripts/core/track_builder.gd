@@ -938,7 +938,10 @@ static func _landmarks(track: Node3D, path: TrackPath) -> void:
 	track.add_child(node)
 	for name: String in parts:
 		var pt: Array = parts[name]
-		node.add_child(_multimesh(name, pt[0], pt[2], pt[1]))
+		var lm_mm := _multimesh(name, pt[0], pt[2], pt[1])
+		if name in ["VendPanel", "LanternLight", "MirrorFace"]:
+			lm_mm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # set into a bigger part: no shadow of its own
+		node.add_child(lm_mm)
 
 
 ## Snow courses: tall delineator poles along both edges (red and white bands, as on real snow roads,

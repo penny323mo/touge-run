@@ -45,8 +45,10 @@ void fragment() {
 	col = mix(col, vec3(0.28, 0.25, 0.21), dirt);
 	col = mix(col, vec3(0.015), gap * 0.9);
 	ALBEDO = col;
-	METALLIC = 0.55 * t;
-	ROUGHNESS = mix(mix(0.42, 0.26, t), 0.7, max(dirt * 1.6, gap));
+	// coloured base under clear lacquer: a light flake only (Penny 2026-11-24: at 0.55 the lit white
+	// panels mirrored the grey surroundings and the car turned grey)
+	METALLIC = 0.2 * t;
+	ROUGHNESS = mix(mix(0.45, 0.32, t), 0.7, max(dirt * 1.6, gap));
 	SPECULAR = 0.5;
 	CLEARCOAT = 0.55 * (1.0 - gap);
 	CLEARCOAT_ROUGHNESS = 0.12;

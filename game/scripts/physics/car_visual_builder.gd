@@ -49,6 +49,10 @@ static var env_sun_col: Color = Color(1.0, 0.95, 0.86)
 
 
 ## Clear-coat pass for a paint / glass material (see car_coat.gdshader), or null without a sky.
+## Metallic share of the body paint: a light flake. The colour stays diffuse; the lacquer reflects.
+const PAINT_METALLIC := 0.25
+
+
 static func coat(strength: float, f0: float, blur: float) -> ShaderMaterial:
 	if env_sky == null:
 		return null
@@ -437,13 +441,15 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 	match nm:
 		"White", "Orange", "LightBlue":
 			m.albedo_color = paint_base(paint_color, 0.22)
-			m.metallic = lerpf(0.1, 0.72, paint_gloss)      # metallic paint: the colour itself mirrors the surroundings
-			m.roughness = lerpf(0.5, 0.26, paint_gloss)
+			# coloured base under clear lacquer (see the CONCEPT GT's paint: a high metallic turned lit
+			# panels grey, Penny 2026-11-24)
+			m.metallic = lerpf(0.05, PAINT_METALLIC, paint_gloss)
+			m.roughness = lerpf(0.5, 0.32, paint_gloss)
 			m.metallic_specular = 0.5
 			m.clearcoat_enabled = true
 			m.clearcoat = 0.6 * paint_gloss
 			m.clearcoat_roughness = 0.12
-			m.next_pass = coat(1.5 * paint_gloss, 0.07, lerpf(2.5, 0.6, paint_gloss))
+			m.next_pass = coat(1.0 * paint_gloss, 0.05, lerpf(2.5, 0.6, paint_gloss))
 		"DarkOrange":                       # lower body / second tone
 			m.albedo_color = paint_color.darkened(0.45)
 			m.metallic = 0.15
@@ -574,14 +580,19 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				m.ao_enabled = false
 				# Solid paint with a modest clearcoat. The earlier near-mirror setting (metallic 0.62,
 				# full clearcoat) made the car look oily and detached from the matte, hazy scenery.
+				# Penny 2026-11-24: "light on the car turns it grey". At metallic 0.72 only ~30% of the
+				# colour was diffuse; the rest mirrored the grey haze, fog and tree shade, so a lit panel
+				# went grey. Real car paint is a coloured base under a clear lacquer: mostly diffuse
+				# colour with a light metallic flake, and the lacquer (clearcoat + the coat pass) does
+				# the reflecting, uncoloured, on top.
 				m.albedo_color = paint_base(paint_color, 0.12)
-				m.metallic = 0.72
-				m.roughness = 0.26
+				m.metallic = PAINT_METALLIC
+				m.roughness = 0.32
 				m.metallic_specular = 0.5
 				m.clearcoat_enabled = true
-				m.clearcoat = 0.42
-				m.clearcoat_roughness = 0.2
-				m.next_pass = coat(1.6, 0.07, 0.6)
+				m.clearcoat = 0.5
+				m.clearcoat_roughness = 0.12
+				m.next_pass = coat(1.0, 0.05, 0.6)
 			elif nm.begins_with("Paint 2"):
 				m.albedo_color = Color(0.06, 0.062, 0.068)
 				m.metallic = 0.15
