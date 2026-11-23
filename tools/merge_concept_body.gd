@@ -9,6 +9,7 @@ extends SceneTree
 const SRC := "res://game/assets/models/car_concept.glb"
 const OUT := "res://game/assets/models/car_concept_body.res"
 const WHEELS: Array[String] = ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]
+const LEAN := "res://game/assets/models/car_concept_lean.scn"
 
 
 func _initialize() -> void:
@@ -43,7 +44,56 @@ func _initialize() -> void:
 	var err := ResourceSaver.save(mesh, OUT, ResourceSaver.FLAG_COMPRESS)
 	print("merged %d parts into %d surfaces, %d triangles -> %s (%s)" % [parts, order.size(), tris, OUT, error_string(err)])
 	model.free()
-	quit(0 if err == OK else 1)
+	var lean_err := _lean()
+	quit(0 if err == OK and lean_err == OK else 1)
+
+
+## The model the game ships (2026-11-24): the wheels only. The body parts (now in OUT), the hidden
+## cabin, engine and wipers were still uploaded to the GPU and held in memory on every phone; the
+## source .glb is left out of the export. A part that carries a wheel below it keeps its node with no
+## mesh. Meshes are copied so the scene holds them itself (no reference into the .glb).
+func _lean() -> Error:
+	var model := (load(SRC) as PackedScene).instantiate() as Node3D
+	var dropped := 0
+	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
+		if not is_instance_valid(n):
+			continue
+		var mi := n as MeshInstance3D
+		var wheel_inside := false
+		for w: String in WHEELS:
+			var wn := model.find_child(w, true, false)
+			wheel_inside = wheel_inside or (wn != null and mi.is_ancestor_of(wn))
+		if CarVisualBuilder.concept_body_part(mi, model) or (CarVisualBuilder._concept_hidden(String(mi.name)) and _outside_wheels(mi, model)):
+			dropped += 1
+			if wheel_inside:
+				mi.mesh = null
+			else:
+				mi.get_parent().remove_child(mi)
+				mi.free()
+	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.mesh != null:
+			mi.mesh = mi.mesh.duplicate(true)
+		for c: Node in [mi]:
+			c.owner = model
+	for n: Node in model.find_children("*", "", true, false):
+		n.owner = model
+	var ps := PackedScene.new()
+	var e := ps.pack(model)
+	if e == OK:
+		e = ResourceSaver.save(ps, LEAN, ResourceSaver.FLAG_COMPRESS)
+	print("lean model: %d parts dropped -> %s (%s)" % [dropped, LEAN, error_string(e)])
+	model.free()
+	return e
+
+
+func _outside_wheels(mi: Node, model: Node) -> bool:
+	var cur: Node = mi
+	while cur != null and cur != model:
+		if String(cur.name) in WHEELS:
+			return false
+		cur = cur.get_parent()
+	return true
 
 
 func _relative(n: Node3D, root: Node3D) -> Transform3D:

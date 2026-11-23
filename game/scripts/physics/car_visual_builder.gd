@@ -105,7 +105,7 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 	var paint: Color = look.get("paint", PAINT_COLOR)
 	paint_gloss = float(look.get("gloss", 1.0))
 	var body_id: String = look.get("body", "concept")
-	if body_id == "concept" and ResourceLoader.exists(MODEL_PATH):
+	if body_id == "concept" and (ResourceLoader.exists(MODEL_PATH) or ResourceLoader.exists(CONCEPT_LEAN)):
 		_build_model(holder, visual, spec, paint)
 	elif ResourceLoader.exists(CARS_DIR + body_id + ".scn"):
 		_build_prepared(holder, visual, spec, paint, CARS_DIR + body_id + ".scn")
@@ -126,6 +126,7 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 ## (Khronos glTF Sample Assets). Modified here: rescaled, logos/plate texture removed, interior hidden,
 ## materials re-authored for this renderer. See licenses/LICENSE_LEDGER.md.
 const CONCEPT_BODY := "res://game/assets/models/car_concept_body.res"
+const CONCEPT_LEAN := "res://game/assets/models/car_concept_lean.scn"
 const CONCEPT_WHEELS: Array[String] = ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]
 
 
@@ -149,7 +150,10 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 	var body := Node3D.new()
 	body.name = "Body"
 	visual.add_child(body)
-	var model := (load(MODEL_PATH) as PackedScene).instantiate() as Node3D
+	# the shipped wheels-only model with the pre-merged body (tools/merge_concept_body.gd); the source
+	# .glb in the editor and tests when those are missing
+	var lean := ResourceLoader.exists(CONCEPT_LEAN) and ResourceLoader.exists(CONCEPT_BODY)
+	var model := (load(CONCEPT_LEAN if lean else MODEL_PATH) as PackedScene).instantiate() as Node3D
 	model.name = "Model"
 	body.add_child(model)
 
@@ -568,6 +572,8 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 	var seen: Dictionary = {}
 	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
+		if mi.mesh == null:
+			continue                          # (the lean model: a part that only carries a wheel)
 		for sidx in mi.mesh.get_surface_count():
 			var m := mi.mesh.surface_get_material(sidx) as BaseMaterial3D
 			if m == null or seen.has(m):
