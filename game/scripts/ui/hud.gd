@@ -109,12 +109,12 @@ func _ready() -> void:
 	restart_button.text = Loc.t("RESTART")
 	restart_button.add_theme_font_size_override("font_size", 30)
 	pause_panel.add_child(restart_button)
-	_place(restart_button, Control.PRESET_CENTER, Rect2(-330, 96, 320, 80))
+	_place(restart_button, Control.PRESET_CENTER, Rect2(-330, 92, 320, 86))
 	menu_button = Button.new()
 	menu_button.text = Loc.t("MENU")
 	menu_button.add_theme_font_size_override("font_size", 30)
 	pause_panel.add_child(menu_button)
-	_place(menu_button, Control.PRESET_CENTER, Rect2(10, 96, 320, 80))
+	_place(menu_button, Control.PRESET_CENTER, Rect2(10, 92, 320, 86))
 	music_button = Button.new()
 	music_button.add_theme_font_size_override("font_size", 22)
 	pause_panel.add_child(music_button)
@@ -130,9 +130,10 @@ func _ready() -> void:
 	pause_panel.add_child(controls_button)
 	var opts: Array[Button] = [music_button, view_button, quality_button, controls_button]
 	for i in opts.size():          # four across: 660 wide like the two rows above
-		opts[i].add_theme_font_size_override("font_size", 18)
+		opts[i].add_theme_font_size_override("font_size", 20)
 		opts[i].clip_text = true
-		_place(opts[i], Control.PRESET_CENTER, Rect2(-330 + i * 167, 190, 159, 64))
+		# 82 tall: ~44 px on a landscape phone (2026-11-24: 64 gave 35 px)
+		_place(opts[i], Control.PRESET_CENTER, Rect2(-330 + i * 167, 186, 159, 82))
 	_build_controls_panel()
 	set_quality_label(false)
 	set_view_label(false)
@@ -696,19 +697,20 @@ func _build_controls_panel() -> void:
 		grid[i].add_theme_font_size_override("font_size", 22)
 		grid[i].clip_text = true
 		controls_panel.add_child(grid[i])
-		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (i % 2) * 340, -140 + (i / 2) * 64, 320, 56))
+		# 78 tall: ~42 px on a landscape phone (2026-11-24: 56 gave 30 px)
+		_place(grid[i], Control.PRESET_CENTER, Rect2(-330 + (i % 2) * 340, -140 + (i / 2) * 86, 320, 78))
 	controls_status = Label.new()
 	controls_status.add_theme_font_size_override("font_size", 18)
 	controls_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	controls_status.modulate = Color(1.0, 0.86, 0.5)
 	controls_panel.add_child(controls_status)
-	_place(controls_status, Control.PRESET_CENTER, Rect2(-330, 120, 660, 44))
+	_place(controls_status, Control.PRESET_CENTER, Rect2(-330, 204, 660, 40))
 	controls_back_button = Button.new()
 	controls_back_button.text = Loc.t("BACK")
 	controls_back_button.add_theme_font_size_override("font_size", 30)
 	controls_panel.add_child(controls_back_button)
-	_place(controls_back_button, Control.PRESET_CENTER, Rect2(-160, 168, 320, 68))
+	_place(controls_back_button, Control.PRESET_CENTER, Rect2(-160, 248, 320, 78))
 	controls_back_button.pressed.connect(func() -> void: controls_panel.visible = false)
 	refresh_controls("")
 
