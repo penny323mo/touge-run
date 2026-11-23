@@ -1,0 +1,4 @@
+ M game/assets/shaders/two_tone.gdshader
+ M game/scripts/physics/car_visual_builder.gd
+?? evidence/tests/B160-20261124-053805/
+?? evidence/web/B160-paint-rear-glow.png

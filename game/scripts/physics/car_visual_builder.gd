@@ -50,7 +50,9 @@ static var env_sun_col: Color = Color(1.0, 0.95, 0.86)
 
 ## Clear-coat pass for a paint / glass material (see car_coat.gdshader), or null without a sky.
 ## Metallic share of the body paint: a light flake. The colour stays diffuse; the lacquer reflects.
-const PAINT_METALLIC := 0.25
+## (2026-11-24: 0.25 made a sunlit panel one flat bright red with no form, "glowing" (Penny); 0.72
+## before that turned it grey. 0.5 keeps both the colour and the reflections that shape the body.)
+const PAINT_METALLIC := 0.5
 
 
 static func coat(strength: float, f0: float, blur: float) -> ShaderMaterial:
@@ -472,12 +474,12 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			# coloured base under clear lacquer (see the CONCEPT GT's paint: a high metallic turned lit
 			# panels grey, Penny 2026-11-24)
 			m.metallic = lerpf(0.05, PAINT_METALLIC, paint_gloss)
-			m.roughness = lerpf(0.5, 0.32, paint_gloss)
+			m.roughness = lerpf(0.5, 0.28, paint_gloss)
 			m.metallic_specular = 0.5
 			m.clearcoat_enabled = true
 			m.clearcoat = 0.6 * paint_gloss
 			m.clearcoat_roughness = 0.12
-			m.next_pass = coat(1.0 * paint_gloss, 0.05, lerpf(2.5, 0.6, paint_gloss))
+			m.next_pass = coat(1.3 * paint_gloss, 0.06, lerpf(2.5, 0.6, paint_gloss))
 		"DarkOrange":                       # lower body / second tone
 			m.albedo_color = paint_color.darkened(0.45)
 			m.metallic = 0.15
@@ -615,14 +617,14 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				# went grey. Real car paint is a coloured base under a clear lacquer: mostly diffuse
 				# colour with a light metallic flake, and the lacquer (clearcoat + the coat pass) does
 				# the reflecting, uncoloured, on top.
-				m.albedo_color = paint_base(paint_color, 0.12)
+				m.albedo_color = paint_base(paint_color, 0.2)
 				m.metallic = PAINT_METALLIC
-				m.roughness = 0.32
+				m.roughness = 0.28
 				m.metallic_specular = 0.5
 				m.clearcoat_enabled = true
 				m.clearcoat = 0.5
 				m.clearcoat_roughness = 0.12
-				m.next_pass = coat(1.0, 0.05, 0.6)
+				m.next_pass = coat(1.3, 0.06, 0.6)
 			elif nm.begins_with("Paint 2"):
 				m.albedo_color = Color(0.06, 0.062, 0.068)
 				m.metallic = 0.15

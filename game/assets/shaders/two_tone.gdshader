@@ -47,8 +47,8 @@ void fragment() {
 	ALBEDO = col;
 	// coloured base under clear lacquer: a light flake only (Penny 2026-11-24: at 0.55 the lit white
 	// panels mirrored the grey surroundings and the car turned grey)
-	METALLIC = 0.2 * t;
-	ROUGHNESS = mix(mix(0.45, 0.32, t), 0.7, max(dirt * 1.6, gap));
+	METALLIC = 0.4 * t;      // (0.2 left a sunlit white panel flat and glowing, 2026-11-24)
+	ROUGHNESS = mix(mix(0.45, 0.28, t), 0.7, max(dirt * 1.6, gap));
 	SPECULAR = 0.5;
 	CLEARCOAT = 0.55 * (1.0 - gap);
 	CLEARCOAT_ROUGHNESS = 0.12;
