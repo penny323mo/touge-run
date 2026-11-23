@@ -105,3 +105,26 @@ func test_brake_boards_stand_on_the_outside() -> void:
 				bad.append("%s s=%.0f" % [def["id"], path.distance_at(ci)])
 	check(bad.is_empty(), "boards on the inside: %s" % str(bad))
 	check(lefts >= 2 and rights >= 2, "both left (%d) and right (%d) corners checked" % [lefts, rights])
+
+
+## Review 2026-11-23: the chevron boards stood on the corner's inside (the same sign slip as the brake
+## boards). Every chevron must be on the outside of the bend it marks, on every course.
+func test_chevrons_stand_on_the_outside() -> void:
+	var bad: Array = []
+	var n := 0
+	for def: Dictionary in TrackCatalog.all():
+		var path := TrackCatalog.build_path(def)
+		var groups := TrackBuilder.chevron_places(path, 40.0)
+		for dir: float in groups:
+			for xf: Transform3D in groups[dir]:
+				var i := path.nearest_index(xf.origin)
+				var lat := (xf.origin - path.positions[i]).dot(path.right(i))
+				n += 1
+				# outside, and the arrows toward the inside (the board faces back across the road, so
+				# the shader's dir is mirrored: checked on screen 2026-11-23, a left-hander's board on
+				# the right reads "<<" with dir +1)
+				# the local turn, from the road's own direction either side of the board
+				var turn_left := path.forward(maxi(i - 3, 0)).cross(path.forward(mini(i + 3, path.count() - 1))).y > 0.0
+				if signf(lat) != (1.0 if turn_left else -1.0) or dir != signf(lat):
+					bad.append("%s s=%.0f" % [def["id"], path.distance_at(i)])
+	check(n > 50 and bad.is_empty(), "%d chevrons, on the inside: %s" % [n, str(bad.slice(0, 8))])

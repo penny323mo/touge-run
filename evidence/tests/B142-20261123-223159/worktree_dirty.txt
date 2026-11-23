@@ -1,0 +1,3 @@
+ M game/scripts/core/track_builder.gd
+ M tests/unit/test_scenery_clearance.gd
+?? evidence/tests/B142-20261123-223159/

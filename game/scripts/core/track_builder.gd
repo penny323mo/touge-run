@@ -666,24 +666,34 @@ static func _chevrons(track: Node3D, path: TrackPath, max_radius: float = 40.0) 
 	# where the boards are how the driver reads the road), facing oncoming traffic.
 	var quad := QuadMesh.new()
 	quad.size = Vector2(2.6, 0.75)
+	var groups := chevron_places(path, max_radius)
+	for dir: float in groups:
+		var mat := ShaderMaterial.new()
+		mat.shader = load("res://game/assets/shaders/chevron.gdshader")
+		mat.set_shader_parameter("dir", dir)
+		track.add_child(_multimesh("Chevrons", quad, groups[dir], mat))
+
+
+## Chevron board transforms, keyed by the arrow direction the shader draws (+1 / -1).
+static func chevron_places(path: TrackPath, max_radius: float) -> Dictionary:
 	var groups := {1.0: [] as Array[Transform3D], -1.0: [] as Array[Transform3D]}
 	var last := -100
 	for i in path.count():
 		var k := path.curvature[i]
 		if absf(k) < 1.0 / max_radius or i - last < 4 or _in_tunnel(path, i):
 			continue
+		if signf(path.curvature[maxi(i - 3, 0)]) != signf(k) or signf(path.curvature[mini(i + 3, path.count() - 1)]) != signf(k):
+			continue                                  # where an S-bend changes hands neither side is the outside
 		last = i
-		var turn_left := k > 0.0
-		var outer := -1.0 if turn_left else 1.0   # right vector sign of the outside
+		var turn_left := k > 0.0                  # (positive curvature turns left)
+		# Review 2026-11-23: the boards stood on the corner's INSIDE with the arrows pointing away from
+		# the turn. Outside of a left-hander is the right, and the arrows point the way the road goes.
+		var outer := 1.0 if turn_left else -1.0   # right vector sign of the outside
 		var pos := path.positions[i] + path.right(i) * (RAIL_OFFSET + 0.25) * outer + Vector3.UP * 1.35
 		# face the inside of the corner (toward the driver sweeping through it)
-		var basis := Basis(Vector3.UP, path.headings[i] + (PI * 0.5 if turn_left else -PI * 0.5))
-		(groups[1.0 if not turn_left else -1.0] as Array[Transform3D]).append(Transform3D(basis, pos))
-	for dir: float in groups:
-		var mat := ShaderMaterial.new()
-		mat.shader = load("res://game/assets/shaders/chevron.gdshader")
-		mat.set_shader_parameter("dir", dir)
-		track.add_child(_multimesh("Chevrons", quad, groups[dir], mat))
+		var basis := Basis(Vector3.UP, path.headings[i] + (-PI * 0.5 if turn_left else PI * 0.5))
+		(groups[-1.0 if not turn_left else 1.0] as Array[Transform3D]).append(Transform3D(basis, pos))
+	return groups
 
 
 ## Where the tight corners start, in the direction of travel: Vector2i(index, metres of gentler road
