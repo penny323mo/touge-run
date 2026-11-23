@@ -352,6 +352,9 @@ static func sign_text_mesh(text: String, font: Font) -> TextMesh:
 	tm.font_size = 96
 	tm.pixel_size = 0.0065
 	tm.depth = 0.0
+	# 2 font px per curve segment (default 0.5): letters ~0.6 m tall read the same, with a quarter of
+	# the vertices (2026-11-24: 125k vertices for sixteen signs, 1 MB in the base pack)
+	tm.curve_step = 2.0
 	return tm
 
 

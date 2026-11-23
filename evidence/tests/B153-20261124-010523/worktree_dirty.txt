@@ -1,0 +1,3 @@
+ M game/assets/models/shop_signs.res
+ M game/scripts/core/track_builder.gd
+?? evidence/tests/B153-20261124-010523/

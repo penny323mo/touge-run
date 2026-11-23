@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+1c2be5d0.dirty","built_utc":"2026-11-23T17:04:43Z","commit":"1c2be5d000334f2395ef19eed2a9372cf30a464e","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 57 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 75 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+1c2be5d0.dirty","built_utc":"2026-11-23T17:04:43Z","commit":"1c2be5d000334f2395ef19eed2a9372cf30a464e","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 67 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 79 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+1c2be5d0.dirty","built_utc":"2026-11-23T17:04:43Z","commit":"1c2be5d000334f2395ef19eed2a9372cf30a464e","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 112 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 113 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+1c2be5d0.dirty","built_utc":"2026-11-23T17:04:43Z","commit":"1c2be5d000334f2395ef19eed2a9372cf30a464e","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 46 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 48 ms after _ready start, - ms after START, this frame 16 ms
+PASS  rally_endless
+      · autopilot (budget 6.3) for 170 s: 4.58 km, 9 checkpoints, clock never below 24.9 s, 11 chunks built, max 3 alive, rail hits 0
+      · rally_snow (stage 4241): 2.43 km in 100 s, 5 checkpoints, clock never below 22.6 s, rail hits 0
+      · rally_night (stage 4243): 2.64 km in 100 s, 5 checkpoints, clock never below 25.6 s, rail hits 0
+      · rally_dusk (stage 4240): 2.65 km in 100 s, 5 checkpoints, clock never below 24.3 s, rail hits 0
+
+T2-RALLY SUMMARY: 1 PASS / 1 RUN / 0 FAIL
