@@ -10,6 +10,7 @@ const SRC := "res://game/assets/models/car_concept.glb"
 const OUT := "res://game/assets/models/car_concept_body.res"
 const WHEELS: Array[String] = ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]
 const LEAN := "res://game/assets/models/car_concept_lean.scn"
+const SHADOW := "res://game/assets/models/car_concept_shadow.res"
 
 
 func _initialize() -> void:
@@ -42,6 +43,8 @@ func _initialize() -> void:
 	im.generate_lods(25.0, 60.0, [])
 	var mesh := im.get_mesh()
 	var err := ResourceSaver.save(mesh, OUT, ResourceSaver.FLAG_COMPRESS)
+	if err == OK:
+		err = _shadow_mesh(im)
 	print("merged %d parts into %d surfaces, %d triangles -> %s (%s)" % [parts, order.size(), tris, OUT, error_string(err)])
 	model.free()
 	var lean_err := _lean()
@@ -94,6 +97,35 @@ func _outside_wheels(mi: Node, model: Node) -> bool:
 			return false
 		cur = cur.get_parent()
 	return true
+
+
+## The body's shadow caster (2026-11-24: the full 79k-triangle body drawn into both shadow splits was
+## most of a frame's triangles): every surface at its coarsest generated LOD, one surface, positions only.
+func _shadow_mesh(im: ImporterMesh) -> Error:
+	var verts := PackedVector3Array()
+	var idx := PackedInt32Array()
+	var full := 0
+	for si in im.get_surface_count():
+		var arr := im.get_surface_arrays(si)
+		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+		full += ix.size() / 3
+		var lods := im.get_surface_lod_count(si)
+		if lods > 0:
+			ix = im.get_surface_lod_indices(si, lods - 1)
+		var base := verts.size()
+		verts.append_array(v)
+		for i in ix:
+			idx.append(base + i)
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = verts
+	a[Mesh.ARRAY_INDEX] = idx
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	var e := ResourceSaver.save(m, SHADOW, ResourceSaver.FLAG_COMPRESS)
+	print("shadow caster: %d -> %d triangles -> %s (%s)" % [full, idx.size() / 3, SHADOW, error_string(e)])
+	return e
 
 
 func _relative(n: Node3D, root: Node3D) -> Transform3D:

@@ -127,6 +127,7 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 ## materials re-authored for this renderer. See licenses/LICENSE_LEDGER.md.
 const CONCEPT_BODY := "res://game/assets/models/car_concept_body.res"
 const CONCEPT_LEAN := "res://game/assets/models/car_concept_lean.scn"
+const CONCEPT_SHADOW := "res://game/assets/models/car_concept_shadow.res"     ## tools/merge_concept_body.gd
 const CONCEPT_WHEELS: Array[String] = ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]
 
 
@@ -220,6 +221,23 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 		for n: Node in model.find_children("*", "MeshInstance3D", true, false):
 			if n != merged and concept_body_part(n as MeshInstance3D, model):
 				(n as MeshInstance3D).visible = false     # (kept in the tree: nothing below them is drawn now)
+	# Shadows (2026-11-24: the car was ~60% of a frame's triangles, most of it in the two shadow
+	# splits): the body throws its shadow from a coarse copy, set a few cm inside the paint so it never
+	# shades the body itself; rims, calipers and discs sit inside the tyres and throw none.
+	if merged != null and ResourceLoader.exists(CONCEPT_SHADOW):
+		merged.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var proxy := MeshInstance3D.new()
+		proxy.name = "ShadowProxy"
+		proxy.mesh = load(CONCEPT_SHADOW)
+		var pc := proxy.mesh.get_aabb().get_center()
+		var shrink := Vector3(0.95, 0.9, 0.98)
+		proxy.transform = merged.transform * Transform3D(Basis.from_scale(shrink), pc - shrink * pc)
+		proxy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		model.add_child(proxy)
+	for n: Node in wheels.find_children("*", "MeshInstance3D", true, false):
+		var wn := String(n.name)
+		if wn.contains("Rim") or wn.contains("Brake"):
+			(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Low-poly CC0 bodies converted by tools/prep_cars.gd (already oriented, scaled and split into

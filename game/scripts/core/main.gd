@@ -1306,7 +1306,7 @@ func _build_ghost() -> void:
 	_ghost_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
 	for n: Node in ghost_node.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
-		if mi.name == "ContactShadow" or mi.name == "Blur":
+		if mi.name == "ContactShadow" or mi.name == "Blur" or mi.name == "ShadowProxy":   # (a shadow-only copy would show once its shadow is switched off)
 			mi.visible = false
 			continue
 		mi.material_override = _ghost_mat

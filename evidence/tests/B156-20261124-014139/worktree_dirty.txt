@@ -1,0 +1,5 @@
+ M game/scripts/core/main.gd
+ M game/scripts/physics/car_visual_builder.gd
+ M tools/merge_concept_body.gd
+?? evidence/tests/B156-20261124-014139/
+?? game/assets/models/car_concept_shadow.res
