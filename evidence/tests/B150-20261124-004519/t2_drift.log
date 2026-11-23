@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+4c875b2e.dirty","built_utc":"2026-11-23T16:44:06Z","commit":"4c875b2ee6a5a10cf5f49f0b77e81135d7974efc","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 85 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 90 ms after _ready start, - ms after START, this frame 16 ms
+PASS  drift_attack
+      · tidy autopilot lap: 85.8 s of 132 s limit, 5 pts (targets 1000 / 2000 / 3300)
+
+T2-DRIFT SUMMARY: 1 PASS / 1 RUN / 0 FAIL

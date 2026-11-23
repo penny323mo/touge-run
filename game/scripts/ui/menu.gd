@@ -8,7 +8,8 @@ const GAME_SCENE := "res://game/scenes/boot/main.tscn"
 const ACCENT := Color(0.86, 0.12, 0.1)
 const AMBER := Color(0.95, 0.64, 0.07)       ## the road's centre line: the menu's second colour
 const INK := Color(0.045, 0.055, 0.075)      ## asphalt at dusk: panels and scrims
-const CAR_PITCH := 76.0                      ## row pitch of the car grid
+const CAR_PITCH := 88.0                      ## row pitch of the car grid (2026-11-24: 76 gave 36 px tall buttons on a landscape phone)
+const CAR_STAT_PITCH := 20.0                 ## figure rows under the car list (car page)
 const SLANT := 0.14                          ## every plate leans like a racing number board
 const BACKDROP_THEME := "mountain"            ## clear day: blue sky and clouds for the paint and glass to mirror
 const BACKDROP_SEED := 77
@@ -793,7 +794,7 @@ func _refresh_paints() -> void:
 func _paint_rect(i: int) -> Rect2:
 	var pw := _car_panel_w()
 	var w := minf(72.0, (pw - (MAX_PAINTS - 1) * 10.0) / MAX_PAINTS)
-	return Rect2(_car_rect(0).position.x + i * (w + 10.0), _top() + _car_rows() * CAR_PITCH + 14.0 + 30.0 + 4 * 26.0 + 30.0, w, 46.0)
+	return Rect2(_car_rect(0).position.x + i * (w + 10.0), _top() + _car_rows() * CAR_PITCH + 14.0 + 30.0 + 4 * CAR_STAT_PITCH + 30.0, w, 64.0)
 
 
 func _pick_level(level: int) -> void:
@@ -905,8 +906,14 @@ func _layout() -> void:
 		var cr := _car_rect(i)
 		_place(_car_buttons[i], cr)
 		_car_buttons[i].add_theme_font_size_override("font_size", fit_font_size(_font, _car_buttons[i].text, cr.size.x - 30.0, 24, 13))
+	if not _paint_buttons.is_empty() and not _cars.is_empty():
+		_refresh_paints()                       # the swatches follow a resize too (a phone turned round)
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
-	_place(_start, Rect2(vp.x * 0.5 - start_w * 0.5, vp.y - 108, start_w, 80))
+	var start_x := vp.x * 0.5 - start_w * 0.5
+	if page == Page.CAR and not _tall_car_page():
+		# keep clear of the car list's colour swatches on narrower landscape screens (951 x 640 overlapped)
+		start_x = maxf(28.0, minf(start_x, _car_rect(0).position.x - 24.0 - start_w))
+	_place(_start, Rect2(start_x, vp.y - 108, start_w, 80))
 	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(2, 104.0, 22.0), 22.0)
 	var mode_rows := int(ceil(_mode_buttons.size() / 2.0))
 	var mode_h := clampf((size.y - 92.0 - 16.0 - 14.0 * (mode_rows - 1)) / mode_rows, 64.0, 96.0)
@@ -962,7 +969,9 @@ func _layout() -> void:
 		_place(_len_button, Rect2(vp.x - 28 - 150 - 12 - 196 - 12 - 196, 4, 196, 56))
 	else:
 		_place(_len_button, Rect2(vp.x - 28 - 196, 70, 196, 46))
-	_place(_back, Rect2(vp.x - 28 - 150, 4, 150, 56))
+	# 74: ~40 px tall on a landscape phone (was 56: 30 px); 64 where the course length button sits under it
+	var back_h := 64.0 if page == Page.COURSE and vp.x < 1150.0 else 74.0
+	_place(_back, Rect2(vp.x - 28 - 150, 2, 150, back_h))
 	_place(_random_button, _track_rect(_tracks.size()))
 	_random_button.add_theme_font_size_override("font_size", fit_font_size(_font, _random_button.text, _track_rect(_tracks.size()).size.x - 16.0, 24, 12))
 	for sn: String in ["normal", "hover", "pressed", "disabled"]:      # the default right margin is for wide buttons
@@ -1313,8 +1322,9 @@ func _draw() -> void:
 	_text(Loc.t(String(_cars[_car_i]["tag"])), Vector2(cx, cy + 6), 17, Color(1, 1, 1, 0.75))
 	var stats := CarCatalog.stats(_cars[_car_i])
 	var row := 0
+	var stat_pitch := CAR_STAT_PITCH if page == Page.CAR else 26.0
 	for label: String in stats:
-		var y := cy + 30 + row * 26
+		var y := cy + 30 + row * stat_pitch
 		_text(Loc.t(label), Vector2(cx, y + 12), 15, Color(1, 1, 1, 0.6))
 		draw_rect(Rect2(cx + 76, y, col_w - 76, 12), Color(1, 1, 1, 0.1))
 		draw_rect(Rect2(cx + 76, y, (col_w - 76) * float(stats[label]), 12), Color.WHITE)
