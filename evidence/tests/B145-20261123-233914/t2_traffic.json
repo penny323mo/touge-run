@@ -1,0 +1,9 @@
+{
+  "failures": [],
+  "notes": [
+    "TRK-02 traffic, lane-changing driver: 7 cars, 7 clean passes, 0 contacts, 65.6 s",
+    "after the bump: 1 rail hit(s) in 0.75 s",
+    "rear-end bump: 28.1 m/s -> 15.9 m/s (traffic car at 14.0)"
+  ],
+  "pass": true
+}

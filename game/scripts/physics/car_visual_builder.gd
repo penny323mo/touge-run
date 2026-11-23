@@ -121,6 +121,26 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 ## Licensed model: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH, CC BY 4.0
 ## (Khronos glTF Sample Assets). Modified here: rescaled, logos/plate texture removed, interior hidden,
 ## materials re-authored for this renderer. See licenses/LICENSE_LEDGER.md.
+const CONCEPT_BODY := "res://game/assets/models/car_concept_body.res"
+const CONCEPT_WHEELS: Array[String] = ["WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"]
+
+
+static func _concept_hidden(nm: String) -> bool:
+	return nm.begins_with("Interior") or nm == "Engine" or nm.begins_with("BodyWindshieldWipers") or nm.begins_with("BodyHoodInterior")
+
+
+## A part of the CONCEPT GT that never moves against the body and is drawn: not in a wheel, not hidden.
+static func concept_body_part(mi: MeshInstance3D, model: Node) -> bool:
+	if _concept_hidden(String(mi.name)):
+		return false
+	var cur: Node = mi
+	while cur != null and cur != model:
+		if String(cur.name) in CONCEPT_WHEELS:
+			return false
+		cur = cur.get_parent()
+	return true
+
+
 static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color: Color) -> void:
 	var body := Node3D.new()
 	body.name = "Body"
@@ -148,9 +168,17 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 
 	# Hide what the chase camera never sees (≈65k triangles): cabin interior, engine, wipers.
 	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
-		var nm := String(n.name)
-		if nm.begins_with("Interior") or nm == "Engine" or nm.begins_with("BodyWindshieldWipers") or nm.begins_with("BodyHoodInterior"):
+		if _concept_hidden(String(n.name)):
 			(n as MeshInstance3D).visible = false
+	# The body as one pre-merged mesh (tools/merge_concept_body.gd): one draw call per material instead
+	# of one per part. Added here so the materials below restyle it too; the parts it replaces go once
+	# the wheels (children of some of them) have moved to their own pivots.
+	var merged: MeshInstance3D = null
+	if ResourceLoader.exists(CONCEPT_BODY):
+		merged = MeshInstance3D.new()
+		merged.name = "BodyMerged"
+		merged.mesh = load(CONCEPT_BODY)
+		model.add_child(merged)
 	# Auto-LOD is tuned for scenery; on a small phone viewport it collapses rims and body creases
 	# visibly (shape "pops"). The car is the hero object: keep it at higher detail.
 	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
@@ -180,6 +208,10 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 				part.reparent(pivot, true)
 		src.reparent(spin, true)
 		_blur_disc(pivot, spec.wheel_radius * 0.72, 0.16)   # must sit INSIDE the tyre (0.25 m wide) or it shows as a grey drum when steering
+	if merged != null:
+		for n: Node in model.find_children("*", "MeshInstance3D", true, false):
+			if n != merged and concept_body_part(n as MeshInstance3D, model):
+				(n as MeshInstance3D).visible = false     # (kept in the tree: nothing below them is drawn now)
 
 
 ## Low-poly CC0 bodies converted by tools/prep_cars.gd (already oriented, scaled and split into
