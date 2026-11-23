@@ -360,6 +360,7 @@ func set_page(p: int) -> void:
 		b.visible = page == Page.SETTINGS
 	_back.visible = page != Page.TITLE
 	_start.visible = page == Page.CAR or page == Page.COURSE
+	_prefetch_course()
 	_start.text = Loc.t("START" if page == Page.COURSE or GameConfig.rally else "NEXT")
 	if (page == Page.COURSE or page == Page.CAR) and GameConfig.online:
 		_start.text = Loc.t("DONE")
@@ -1100,6 +1101,16 @@ func _course(i: int) -> Dictionary:
 	return TrackCatalog.get_def(TrackCatalog.variant(_tracks[i]["id"], GameConfig.long_course))
 
 
+## Fetch the selected course's scenery in the background while the player looks at it (2026-11-24:
+## it was only fetched after START, behind the loading card). START waits for a fetch on its way.
+func _prefetch_course() -> void:
+	if page != Page.COURSE:
+		return
+	var need := ContentPacks.for_race(GameConfig.track_id, GameConfig.reverse, GameConfig.car_id)
+	if not need.is_empty():
+		ContentPacks.ensure(get_tree(), need)
+
+
 func _select_track(i: int) -> void:
 	_track_i = i
 	GameConfig.track_id = TrackCatalog.variant(_tracks[i]["id"], GameConfig.long_course)
@@ -1113,6 +1124,7 @@ func _select_track(i: int) -> void:
 		_len_button.modulate.a = 1.0 if has_long else 0.45
 		_len_button.add_theme_font_size_override("font_size", fit_font_size(_font, _len_button.text, 196.0 - 36.0, 18, 11))
 	_refresh_conditions()
+	_prefetch_course()
 	if _dir_button != null:
 		_dir_button.text = Loc.t("DIRECTION:  REVERSE" if GameConfig.reverse else "DIRECTION:  FORWARD")
 		_dir_button.add_theme_font_size_override("font_size", fit_font_size(_font, _dir_button.text, 196.0 - 36.0, 18, 11))

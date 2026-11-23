@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 92 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 97 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 67 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 68 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 82 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 83 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 213 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 215 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 53 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 55 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 70 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 71 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 116 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 117 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 130 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 132 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 65 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 67 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 182 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 183 ms after _ready start, - ms after START, this frame 16 ms
+[TougeRun] boot {"build_id":"0.1.0-m0+74758361.dirty","built_utc":"2026-11-23T17:10:05Z","commit":"74758361595ded2b7e37928ab5dc1e57a3aca080","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","version":"0.1.0-m0"}
+[timing] frame 1: 69 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 70 ms after _ready start, - ms after START, this frame 16 ms
+PASS  easy_mode_all_courses
+      · TRK-01: finished in 78.3 s, top 155 km/h, auto-brake 2579 ticks, wall hits 0
+      · TRK-02: finished in 64.7 s, top 153 km/h, auto-brake 2007 ticks, wall hits 0
+      · TRK-03: finished in 72.7 s, top 140 km/h, auto-brake 2237 ticks, wall hits 0
+      · TRK-04: finished in 74.0 s, top 163 km/h, auto-brake 2135 ticks, wall hits 0
+      · TRK-05: finished in 74.3 s, top 155 km/h, auto-brake 2420 ticks, wall hits 0
+      · TRK-06: finished in 59.8 s, top 169 km/h, auto-brake 1548 ticks, wall hits 0
+      · TRK-07: finished in 61.9 s, top 160 km/h, auto-brake 1857 ticks, wall hits 0
+      · TRK-08: finished in 134.5 s, top 177 km/h, auto-brake 4001 ticks, wall hits 0
+      · TRK-09: finished in 174.6 s, top 171 km/h, auto-brake 5192 ticks, wall hits 0
+      · TRK-10: finished in 156.5 s, top 175 km/h, auto-brake 4843 ticks, wall hits 0
+      · TRK-11: finished in 124.7 s, top 180 km/h, auto-brake 3637 ticks, wall hits 0
+
+T2-EASY SUMMARY: 1 PASS / 1 RUN / 0 FAIL
