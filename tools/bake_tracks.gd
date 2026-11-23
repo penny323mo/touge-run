@@ -80,6 +80,17 @@ func _tunnel_at(i: int, lat: float) -> bool:
 	return lat < 16.0 and TrackCatalog.in_tunnel(cur_def, path.distance_at(i), 14.0)
 
 
+## Clearings around the corner landmarks (TrackBuilder.landmark_places): Vector4(x, y, z, radius).
+var _lm_spots: Array[Vector4] = []
+
+
+func _near_landmark(p: Vector3) -> bool:
+	for c: Vector4 in _lm_spots:
+		if Vector2(p.x - c.x, p.z - c.z).length() < c.w:
+			return true
+	return false
+
+
 func _bake_one(def: Dictionary) -> bool:
 	var t0 := Time.get_ticks_msec()
 	var key := TrackCatalog.file_key(def)
@@ -91,6 +102,12 @@ func _bake_one(def: Dictionary) -> bool:
 		bk["tree_count"] = int(float(bk["tree_count"]) * path.length / TrackCatalog.build_path(TrackCatalog.get_def(def["base"])).length)
 	ctrl.clear()
 	ctrl_res.clear()
+	_lm_spots.clear()
+	if not bk["buildings"]:
+		for lm: Dictionary in TrackBuilder.landmark_places(path):
+			var i := int(lm["i"])
+			var c := path.positions[i] + path.right(i) * float(lm["side"]) * (float(lm["lat"]) + 0.8)
+			_lm_spots.append(Vector4(c.x, c.y, c.z, [2.2, 3.6, 3.8][int(lm["kind"])]))
 	_fit_plane()
 	for i in range(0, path.count(), 3):
 		var p := path.positions[i]
@@ -453,6 +470,8 @@ func _trees() -> Array:
 		var sp := 0 if rng.randf() < (big_ratio if lat < 22.0 else big_ratio * 0.65) else 1
 		var s := rng.randf_range(0.42, 0.78) if sp == 0 else rng.randf_range(1.5, 3.0)
 		p.y = (_verge_y(i, side, lat) if lat < VERGE_OUT else t.x) - 0.15
+		if _near_landmark(p):
+			continue
 		(xf[sp] as Array[Transform3D]).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.9, 1.15), s)), p))
 		var tint := rng.randf_range(0.82, 1.12)
 		(cols[sp] as Array[Color]).append(Color(tint * rng.randf_range(0.92, 1.05), tint, tint * rng.randf_range(0.85, 1.0)))
@@ -476,8 +495,11 @@ func _bushes() -> TreeField:
 				if _tunnel_at(i, lat):
 					continue
 				var s := rng.randf_range(0.75, 1.3)
-				xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.2), s)), p))
+				var bxf := Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * rng.randf_range(0.8, 1.2), s)), p)
 				var bt := rng.randf_range(0.8, 1.05)
+				if _near_landmark(p):
+					continue                          # (after the draws: the rest of the course bakes as before)
+				xf.append(bxf)
 				cols.append(Color(bt, bt, bt * 0.92))
 	return _field(_impostor_mesh("island_tree_02", 0.22), xf, cols)
 

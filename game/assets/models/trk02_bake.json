@@ -1,9 +1,9 @@
 {
-  "bake_ms": 665,
+  "bake_ms": 758,
   "counts": {
-    "bushes": 2873,
-    "trees": 1406,
-    "trees_b": 1194,
+    "bushes": 2852,
+    "trees": 1443,
+    "trees_b": 1157,
     "tufts": 2833
   },
   "grid_m": 8.0,

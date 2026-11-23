@@ -128,3 +128,32 @@ func test_chevrons_stand_on_the_outside() -> void:
 				if signf(lat) != (1.0 if turn_left else -1.0) or dir != signf(lat):
 					bad.append("%s s=%.0f" % [def["id"], path.distance_at(i)])
 	check(n > 50 and bad.is_empty(), "%d chevrons, on the inside: %s" % [n, str(bad.slice(0, 8))])
+
+
+## Corner landmarks (2026-11-23): every non-city course has them, each one is off every road on the
+## course (a hairpin's other leg included), and neighbouring corners do not get the same kind.
+func test_corner_landmarks_clear_of_every_road() -> void:
+	var bad: Array = []
+	var total := 0
+	for def: Dictionary in TrackCatalog.all():
+		if bool((TrackTheme.get_theme(def["theme"])["bake"] as Dictionary).get("buildings", false)):
+			continue
+		var path := TrackCatalog.build_path(def)
+		var places := TrackBuilder.landmark_places(path)
+		if TrackBuilder.brake_corners(path).size() >= 3 and places.size() < 3:
+			bad.append("%s: only %d landmarks" % [def["id"], places.size()])
+		for k in places.size():
+			var lm: Dictionary = places[k]
+			var i := int(lm["i"])
+			total += 1
+			if k > 0 and int(places[k - 1]["kind"]) == int(lm["kind"]):
+				bad.append("%s s=%.0f: same kind as the corner before" % [def["id"], path.distance_at(i)])
+			# the landmark's footprint: from its front edge to its back (shrine 2.5 m deep), 1.6 m either side
+			for depth: float in [-0.4, 0.8, 2.6]:
+				for along: float in [-1.6, 0.0, 1.6]:
+					var p := path.positions[i] + path.right(i) * float(lm["side"]) * (float(lm["lat"]) + depth) + path.forward(i) * along
+					var j := path.nearest_index(p)
+					var d := Vector2(p.x - path.positions[j].x, p.z - path.positions[j].z).length()
+					if d < TrackBuilder.RAIL_OFFSET + 0.4 and absf(p.y - path.positions[j].y) < 6.0:
+						bad.append("%s s=%.0f kind %d: %.1f m from the road at s=%.0f" % [def["id"], path.distance_at(i), lm["kind"], d, path.distance_at(j)])
+	check(total > 20 and bad.is_empty(), "%d landmarks; problems: %s" % [total, str(bad.slice(0, 8))])

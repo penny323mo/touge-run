@@ -57,6 +57,8 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 		_shopfronts(track, path, TrackCatalog.file_key(def))
 	_chevrons(track, path, float(theme.get("chevron_radius", 40.0)))
 	_brake_boards(track, path)
+	if not bool((theme["bake"] as Dictionary).get("buildings", false)):
+		_landmarks(track, path)
 	if float(theme["frost"]) > 0.0:
 		_snow_poles(track, path)
 	for t: Array in def.get("tunnels", []):
@@ -767,6 +769,126 @@ static func _brake_boards(track: Node3D, path: TrackPath) -> void:
 	if not boards.is_empty():
 		node.add_child(_multimesh("Boards", board, boards, white))
 		node.add_child(_multimesh("Posts", post, posts, grey))
+
+
+## Corner landmarks (review 2026-11-18: "every corner looks the same, nothing to learn it by"). Each
+## tight corner gets one of three roadside things, in turn, so neighbouring corners differ:
+##   0 a convex traffic mirror on an orange pole, on the outside where the corner starts
+##   1 a pair of lit drink vending machines on a gravel pad, on the inside 30 m before the corner
+##   2 a small red shrine gate with a stone lantern, on the inside at the middle of the corner
+## Off the road and behind the rail; no collision (the rail is the edge of the road).
+## Returns [{kind, i, side, lat}] (side: +1 right of the direction of travel, -1 left).
+static func landmark_places(path: TrackPath) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var corners := brake_corners(path)
+	for k in corners.size():
+		var ci := corners[k].x
+		var outer := brake_board_side(path, ci)
+		var kind := k % 3
+		var i := ci
+		var side := outer
+		var lat := RAIL_OFFSET + 1.1
+		match kind:
+			0:
+				i = maxi(ci - 2, 0)
+			1:
+				i = maxi(ci - int(30.0 / TrackPath.DS), 0)
+				side = -outer
+				lat = RAIL_OFFSET + 2.3
+			2:
+				var j := ci
+				while j < path.count() - 1 and absf(path.curvature[j]) >= 1.0 / BRAKE_RADIUS:
+					j += 1
+				i = (ci + j) / 2
+				side = -outer
+				lat = RAIL_OFFSET + 2.6
+		if _in_tunnel(path, i):
+			continue
+		out.append({"kind": kind, "i": i, "side": side, "lat": lat})
+	return out
+
+
+static func _landmarks(track: Node3D, path: TrackPath) -> void:
+	var parts := {}            # name -> [mesh, material, Array[Transform3D]]
+	var add := func(name: String, mesh: Mesh, mat: Material, xf: Transform3D) -> void:
+		if not parts.has(name):
+			parts[name] = [mesh, mat, [] as Array[Transform3D]]
+		(parts[name][2] as Array[Transform3D]).append(xf)
+	var cyl := func(r: float, h: float) -> CylinderMesh:
+		var m := CylinderMesh.new()
+		m.top_radius = r
+		m.bottom_radius = r
+		m.height = h
+		m.radial_segments = 12
+		return m
+	var box := func(size: Vector3) -> BoxMesh:
+		var m := BoxMesh.new()
+		m.size = size
+		return m
+	var orange := _flat(Color(0.95, 0.42, 0.08))
+	var mirror := StandardMaterial3D.new()
+	mirror.albedo_color = Color(0.75, 0.78, 0.8)
+	mirror.metallic = 1.0
+	mirror.roughness = 0.06
+	var concrete := _flat(Color(0.55, 0.54, 0.5))
+	concrete.roughness = 0.95
+	var vend_body: Array[StandardMaterial3D] = [_flat(Color(0.92, 0.92, 0.9)), _flat(Color(0.78, 0.1, 0.1))]
+	var vend_panel := _flat(Color(0.85, 0.92, 1.0))
+	vend_panel.emission_enabled = true
+	vend_panel.emission = Color(0.85, 0.92, 1.0)
+	vend_panel.emission_energy_multiplier = 0.9
+	var vermilion := _flat(Color(0.82, 0.2, 0.1))
+	var black := _flat(Color(0.1, 0.09, 0.09))
+	var stone := _flat(Color(0.5, 0.5, 0.47))
+	stone.roughness = 1.0
+	var wood := _flat(Color(0.42, 0.3, 0.2))
+	var lamp_glow := _flat(Color(1.0, 0.85, 0.55))
+	lamp_glow.emission_enabled = true
+	lamp_glow.emission = Color(1.0, 0.75, 0.4)
+	lamp_glow.emission_energy_multiplier = 1.2
+	for lm: Dictionary in landmark_places(path):
+		var i := int(lm["i"])
+		var side := float(lm["side"])
+		var base := path.positions[i] + path.right(i) * side * float(lm["lat"]) + Vector3.UP * -0.06
+		# facing the road: local +Z toward the road centre (Basis(UP, heading) has +Z pointing back
+		# down the road and +X to the right)
+		var face := Basis(Vector3.UP, path.headings[i] - side * PI * 0.5)
+		var at := func(local: Vector3) -> Vector3:
+			return base + face * local
+		match int(lm["kind"]):
+			0:
+				# faces the driver coming up to the corner, turned a little toward the road
+				var to_driver := Basis(Vector3.UP, path.headings[i] - side * 0.35)
+				add.call("MirrorPole", cyl.call(0.045, 3.0), orange, Transform3D(Basis(), base + Vector3.UP * 1.3))
+				var disc := to_driver * Basis(Vector3.RIGHT, PI * 0.5)
+				var head := base + Vector3.UP * 2.75
+				add.call("MirrorRim", cyl.call(0.46, 0.06), orange, Transform3D(disc, head))
+				add.call("MirrorFace", cyl.call(0.4, 0.02), mirror, Transform3D(disc, head + to_driver.z * 0.035))
+				add.call("MirrorPad", box.call(Vector3(0.5, 0.8, 0.5)), concrete, Transform3D(face, base - Vector3.UP * 0.3))
+			1:
+				add.call("VendPad", box.call(Vector3(3.0, 1.0, 1.6)), concrete, Transform3D(face, at.call(Vector3(0, -0.42, -0.2))))
+				for m in 2:
+					var x := -0.56 + m * 1.12
+					add.call("Vend%d" % m, box.call(Vector3(1.0, 1.85, 0.75)), vend_body[m], Transform3D(face, at.call(Vector3(x, 1.0, -0.3))))
+					add.call("VendPanel", box.call(Vector3(0.82, 0.95, 0.04)), vend_panel, Transform3D(face, at.call(Vector3(x, 1.3, 0.08))))
+			2:
+				# gate facing the road, shrine and lantern behind it
+				for x: float in [-0.95, 0.95]:
+					add.call("GatePost", cyl.call(0.1, 2.6), vermilion, Transform3D(face, at.call(Vector3(x, 1.2, 0.0))))
+				add.call("GateTop", box.call(Vector3(2.7, 0.16, 0.26)), black, Transform3D(face, at.call(Vector3(0, 2.55, 0.0))))
+				add.call("GateBeam", box.call(Vector3(2.3, 0.14, 0.14)), vermilion, Transform3D(face, at.call(Vector3(0, 2.2, 0.0))))
+				add.call("ShrinePad", box.call(Vector3(1.4, 1.0, 1.2)), stone, Transform3D(face, at.call(Vector3(0, -0.3, -1.8))))
+				add.call("Shrine", box.call(Vector3(0.7, 0.6, 0.6)), wood, Transform3D(face, at.call(Vector3(0, 0.5, -1.8))))
+				add.call("ShrineRoof", box.call(Vector3(1.0, 0.1, 0.9)), black, Transform3D(face, at.call(Vector3(0, 0.85, -1.8))))
+				add.call("Lantern", box.call(Vector3(0.3, 0.9, 0.3)), stone, Transform3D(face, at.call(Vector3(1.6, 0.3, -0.8))))
+				add.call("LanternLight", box.call(Vector3(0.36, 0.3, 0.36)), lamp_glow, Transform3D(face, at.call(Vector3(1.6, 0.9, -0.8))))
+				add.call("LanternCap", box.call(Vector3(0.55, 0.12, 0.55)), stone, Transform3D(face, at.call(Vector3(1.6, 1.11, -0.8))))
+	var node := Node3D.new()
+	node.name = "Landmarks"
+	track.add_child(node)
+	for name: String in parts:
+		var pt: Array = parts[name]
+		node.add_child(_multimesh(name, pt[0], pt[2], pt[1]))
 
 
 ## Snow courses: tall delineator poles along both edges (red and white bands, as on real snow roads,
