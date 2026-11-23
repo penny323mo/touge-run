@@ -788,6 +788,10 @@ Master Plan 指定 Coordinator = Claude Fable 5.2。本 session 前半（環境�
 - 結果：63.0 萬 → 35.6 萬三角形（−43%），draw call 238 → 188。截圖三個角度：地面陰影形狀正常、車身冇斑紋；幽靈車正常。全套通過。
 - 未確認：iPhone 實際 FPS 提升。
 
+**B157（2026-11-24）其餘 6 架車同樣用減面陰影**
+- COUPE／MUSCLE／SEDAN／HYPER／POD／LINER 車身 9–11 萬三角形，陰影副本係同一個 mesh，喺兩層陰影再畫。`tools/bake_car_shadows.gd`：每架車身取第一級 ≤8% 嘅自動減面，只保留用到嘅頂點，存做 `cars/<車>_shadow.res`（5.6k–8.1k 三角形，55–98 KB，`split_pck.py` 放入該車嘅下載包）。GT 陰影副本亦改用同一 8% 標準（4.3k → 6.3k，輪廓更準）。TOFU 車身本身得 4.9k，唔使。
+- 每格三角形（森林同一位置）：COUPE 57.1 → 40.2 萬、MUSCLE 57.7 → 40.8 萬、SEDAN 55.1 → 38.4 萬、HYPER 66.3 → 45.7 萬、POD 57.9 → 41.1 萬、LINER 58.0 → 41.7 萬；draw call 每架少 14–26。截圖 HYPER、SEDAN 陰影正常。全套通過。
+
 **同目標嘅差距（如實）**
 - 「PS4 GT 級」喺 iPhone Safari WebGL 2 做唔到；現時大約係 PS3 早期水平。
 - 車係概念超跑，唔係參考圖嗰種 90 年代日系跑車；冇內飾可見、冇透明玻璃。

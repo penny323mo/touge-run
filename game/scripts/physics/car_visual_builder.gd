@@ -268,7 +268,10 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 			# it throws onto the paint always lies below the surface. The road still gets the car's shadow.
 			var proxy := MeshInstance3D.new()
 			proxy.name = "ShadowProxy"
-			proxy.mesh = mi.mesh
+			# a coarse copy where one is baked (tools/bake_car_shadows.gd, 2026-11-24: the full body here
+			# was drawn into both shadow splits, most of a frame's triangles)
+			var coarse := path.get_basename() + "_shadow.res"
+			proxy.mesh = load(coarse) if ResourceLoader.exists(coarse) else mi.mesh
 			var c := mi.mesh.get_aabb().get_center()
 			var k := Vector3(0.93, 0.86, 0.97)        # roof / deck end up ~6 cm inside: more than a shadow-map texel on phones too
 			proxy.transform = mi.transform * Transform3D(Basis.from_scale(k), c - k * c)

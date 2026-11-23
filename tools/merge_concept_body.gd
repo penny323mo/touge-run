@@ -110,13 +110,18 @@ func _shadow_mesh(im: ImporterMesh) -> Error:
 		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
 		full += ix.size() / 3
-		var lods := im.get_surface_lod_count(si)
-		if lods > 0:
-			ix = im.get_surface_lod_indices(si, lods - 1)
-		var base := verts.size()
-		verts.append_array(v)
+		for l in im.get_surface_lod_count(si):        # first LOD at or under 8% (as tools/bake_car_shadows.gd)
+			var li := im.get_surface_lod_indices(si, l)
+			if li.size() <= ix.size() * 0.08:
+				ix = li
+				break
+		var sv: PackedVector3Array = v
+		var remap := {}                          # only the vertices the coarse triangles use
 		for i in ix:
-			idx.append(base + i)
+			if not remap.has(i):
+				remap[i] = verts.size()
+				verts.append(sv[i])
+			idx.append(int(remap[i]))
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
 	a[Mesh.ARRAY_VERTEX] = verts

@@ -36,3 +36,5 @@
 | **城市廣告牌** | 自製：`Loc.AD_BOARDS` 八個**虛構**品牌（山道汽水、疾走輪胎、夜霧咖啡、峠茶餐廳、極速快遞、豆腐日日鮮、霧谷電台、髮夾彎機油），`TrackBuilder._street_furniture` 生成 | 自製 | — | 冇用任何真實公司、產品或標語 |
 
 Poly Haven 授權頁：https://polyhaven.com/license（CC0：可商用、毋須署名）。授權以該頁為準；Agent 於 2026-11-11 經 API 下載，**冇另外人手核對每個資產頁嘅授權標示**。
+
+- 2026-11-24：`game/assets/models/cars/<車>_shadow.res` 係各車身（同一授權、同一署名）由 `tools/bake_car_shadows.gd` 自動減面得出嘅陰影副本，屬修改版，署名跟原車身。

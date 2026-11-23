@@ -14,7 +14,7 @@ import json, os, re, struct, sys
 
 HEADER = 112
 COURSE = re.compile(r'^game/assets/models/(trk\d\dl?)_[a-z_]+\.(res|json)$')
-CAR = re.compile(r'^game/assets/models/cars/([a-z0-9]+)\.scn$')
+CAR = re.compile(r'^game/assets/models/cars/([a-z0-9]+)(?:_shadow)?\.(?:scn|res)$')   # body + its shadow caster
 CAR_IN_BASE = {'traffic_a', 'traffic_b', 'liftback', 'hatch'}   # traffic bodies: several on screen, small
 
 
