@@ -749,6 +749,7 @@ static func _brake_boards(track: Node3D, path: TrackPath) -> void:
 	var grey := _flat(Color(0.3, 0.31, 0.33))
 	var boards: Array[Transform3D] = []
 	var posts: Array[Transform3D] = []
+	var numbers := {}                                # distance -> board face transforms
 	for bc: Vector2i in brake_corners(path):
 		var ci := bc.x
 		var outer := brake_board_side(path, ci)
@@ -762,20 +763,26 @@ static func _brake_boards(track: Node3D, path: TrackPath) -> void:
 			var basis := Basis(Vector3.UP, path.headings[i])     # faces the oncoming driver
 			posts.append(Transform3D(basis, base + Vector3.UP * 0.7))
 			boards.append(Transform3D(basis, base + Vector3.UP * 1.75))
-			var l := Label3D.new()
-			l.text = str(m)
-			l.font_size = 64
-			l.pixel_size = 0.0095
-			l.modulate = Color(0.75, 0.05, 0.05)
-			l.outline_size = 0
-			l.double_sided = false
-			l.shaded = false
-			l.no_depth_test = false
-			l.transform = Transform3D(basis, base + Vector3.UP * 1.75 + basis.z * 0.035)
-			node.add_child(l)
+			if not numbers.has(m):
+				numbers[m] = [] as Array[Transform3D]
+			(numbers[m] as Array[Transform3D]).append(Transform3D(basis, base + Vector3.UP * 1.75 + basis.z * 0.035))
 	if not boards.is_empty():
 		node.add_child(_multimesh("Boards", board, boards, white))
 		node.add_child(_multimesh("Posts", post, posts, grey))
+	# One text mesh per distance, instanced on every board with that number (2026-11-23: a Label3D
+	# per board was a draw call each, ~16 per course).
+	var red := StandardMaterial3D.new()
+	red.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	red.albedo_color = Color(0.75, 0.05, 0.05)
+	for m: int in numbers:
+		var tm := TextMesh.new()
+		tm.text = str(m)
+		tm.font_size = 64
+		tm.pixel_size = 0.0095
+		tm.depth = 0.0
+		var nm := _multimesh("Numbers%d" % m, tm, numbers[m], red)
+		nm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.add_child(nm)
 
 
 ## Corner landmarks (review 2026-11-18: "every corner looks the same, nothing to learn it by"). Each
