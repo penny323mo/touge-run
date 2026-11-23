@@ -927,14 +927,15 @@ func _layout() -> void:
 	var bw := minf(260.0, vp.x - 28.0 - bx)
 	var by := rp.position.y
 	for b: Button in [_room_car, _room_course, _ready_button]:
-		_place(b, Rect2(bx, by, bw, 60.0))
+		# 2026-11-24: 60 / 50 tall were 34 / 27 px on a landscape phone; 80 / 76 are ~43 / 41 px
+		_place(b, Rect2(bx, by, bw, 80.0))
 		b.add_theme_font_size_override("font_size", fit_font_size(_font, b.text, bw - 30.0, 24, 12))
 		if b.visible:
-			by += 70.0
+			by += 88.0
 	if page == Page.LOBBY:
 		for b: Button in [_time_button, _weather_button]:
-			_place(b, Rect2(bx, by, bw, 50.0))
-			by += 58.0
+			_place(b, Rect2(bx, by, bw, 76.0))
+			by += 84.0
 	else:
 		# course page: bottom right, beside START (clear of the car's stat bars at every width; at
 		# 1000x580 they used to cover the grip and drift bars)
