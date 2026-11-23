@@ -206,18 +206,21 @@ static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 		return
 	var tf := load(file) as TreeField
 	var boxes: Array[Transform3D] = []
+	var centres: PackedVector2Array = PackedVector2Array()
+	var reach: PackedFloat32Array = PackedFloat32Array()     # half the box's diagonal in plan
 	var t := tf.transforms
 	for k in tf.instance_count():
 		var o := k * 12
 		var xf := Transform3D(Basis(Vector3(t[o], t[o + 1], t[o + 2]), Vector3(t[o + 3], t[o + 4], t[o + 5]), Vector3(t[o + 6], t[o + 7], t[o + 8])), Vector3(t[o + 9], t[o + 10], t[o + 11]))
 		if xf.basis.get_scale().y < 30.0:          # podiums (street blocks), not towers or the skyline
 			boxes.append(xf.affine_inverse())
+			centres.append(Vector2(xf.origin.x, xf.origin.z))
+			var sc := xf.basis.get_scale()
+			reach.append(Vector2(sc.x, sc.z).length() * 0.5)
 	var parts := {"door": [], "frame": [], "window": [], "awning": [], "sign": []}
 	var cols := {"awning": [], "sign": []}
 	var palette: Array[Color] = [Color(0.72, 0.12, 0.1), Color(0.1, 0.38, 0.3), Color(0.12, 0.22, 0.5), Color(0.82, 0.58, 0.12), Color(0.3, 0.3, 0.32), Color(0.55, 0.2, 0.45)]
-	var labels := Node3D.new()
-	labels.name = "ShopSigns"
-	track.add_child(labels)
+	var signs := {}                                 # shop name -> sign face transforms
 	var font: Font = load("res://game/assets/fonts/ui_tc.ttf")
 	var n := 0
 	for side: float in [-1.0, 1.0]:
@@ -228,20 +231,27 @@ static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 			var fwd := path.forward(i)
 			fwd.y = 0.0
 			fwd = fwd.normalized()
+			# only the blocks that can reach this stretch (2026-11-23: every probe against every block
+			# took 160 ms natively, seconds on a phone, while the course loaded)
+			var c2 := Vector2(path.positions[i].x, path.positions[i].z)
+			var near: Array[Transform3D] = []
+			for bi in boxes.size():
+				if c2.distance_to(centres[bi]) < 16.0 + SHOP_W + reach[bi]:
+					near.append(boxes[bi])
 			# the actual wall line here: march outward until the probe enters a building (the boxes are
 			# not always square to the road), then check the whole unit width stands against it
 			var front := -1.0
 			var lat := 8.0
 			while lat < 16.0 and front < 0.0:
-				if _in_any(boxes, path.positions[i] + r * lat + Vector3.UP * 2.0):
+				if _in_any(near, path.positions[i] + r * lat + Vector3.UP * 2.0):
 					front = lat
 				lat += 0.15
 			var ok := front > 0.0
 			var base := path.positions[i] + r * (front - 0.05) + Vector3(0, PAVEMENT_Y, 0)
 			if ok:
 				for f: float in [-0.45, 0.45]:
-					ok = ok and _in_any(boxes, base + fwd * f * SHOP_W + r * 0.4 + Vector3.UP * 2.0) \
-						and not _in_any(boxes, base + fwd * f * SHOP_W - r * 0.9 + Vector3.UP * 2.0)
+					ok = ok and _in_any(near, base + fwd * f * SHOP_W + r * 0.4 + Vector3.UP * 2.0) \
+						and not _in_any(near, base + fwd * f * SHOP_W - r * 0.9 + Vector3.UP * 2.0)
 			if ok:
 				# unit frame: x along the street, y up, z toward the road
 				var zt := -r                                    # toward the road
@@ -271,20 +281,33 @@ static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 				cols["awning"].append(col)
 				parts["sign"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(SHOP_W - 0.6, 0.85, 0.14)), Vector3(0, 3.95, 0.08)))
 				cols["sign"].append(col.darkened(0.55))
-				var l := Label3D.new()
-				l.text = SHOP_NAMES[n % SHOP_NAMES.size()]
-				l.font = font
-				l.font_size = 96
-				l.pixel_size = 0.0065
-				l.modulate = Color(1.0, 0.95, 0.85)
-				l.outline_size = 0
-				l.shaded = false
-				l.double_sided = false
-				l.visibility_range_end = 80.0
-				l.transform = u * Transform3D(Basis.IDENTITY, Vector3(0, 3.95, 0.16))
-				labels.add_child(l)
+				var shop_name: String = SHOP_NAMES[n % SHOP_NAMES.size()]
+				if not signs.has(shop_name):
+					signs[shop_name] = [] as Array[Transform3D]
+				(signs[shop_name] as Array[Transform3D]).append(u * Transform3D(Basis.IDENTITY, Vector3(0, 3.95, 0.16)))
 				n += 1
 			s += SHOP_W + 0.6
+	# Sign lettering: one text mesh per shop name, instanced on every sign with that name (was a
+	# Label3D per shop, a draw call each).
+	var letters := StandardMaterial3D.new()
+	letters.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	letters.albedo_color = Color(1.0, 0.95, 0.85)
+	var sign_node := Node3D.new()
+	sign_node.name = "ShopSigns"
+	track.add_child(sign_node)
+	var baked: ArrayMesh = load(SIGN_MESHES) if ResourceLoader.exists(SIGN_MESHES) else null
+	for shop_name: String in signs:
+		var mesh: Mesh = null
+		var k := SHOP_NAMES.find(shop_name)
+		if baked != null and k >= 0 and k < baked.get_surface_count() and baked.surface_get_name(k) == shop_name:
+			var am := ArrayMesh.new()
+			am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, baked.surface_get_arrays(k))
+			mesh = am
+		else:
+			mesh = sign_text_mesh(shop_name, font)     # (not baked yet: slower, same result)
+		var sm := _multimesh("Sign", mesh, signs[shop_name], letters)
+		sm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		sign_node.add_child(sm)
 	var box := BoxMesh.new()
 	box.size = Vector3.ONE
 	var mats := {
@@ -317,6 +340,19 @@ static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 			m.emission = Color(0.25, 0.22, 0.18)
 		mi.material_override = m
 		track.add_child(mi)
+
+
+const SIGN_MESHES := "res://game/assets/models/shop_signs.res"   ## tools/bake_sign_meshes.gd
+
+
+static func sign_text_mesh(text: String, font: Font) -> TextMesh:
+	var tm := TextMesh.new()
+	tm.text = text
+	tm.font = font
+	tm.font_size = 96
+	tm.pixel_size = 0.0065
+	tm.depth = 0.0
+	return tm
 
 
 static func _in_any(inv_boxes: Array[Transform3D], p: Vector3) -> bool:

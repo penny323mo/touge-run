@@ -1,0 +1,5 @@
+ M game/scripts/core/track_builder.gd
+?? evidence/tests/B147-20261123-235514/
+?? game/assets/models/shop_signs.res
+?? tools/bake_sign_meshes.gd
+?? tools/bake_sign_meshes.gd.uid
