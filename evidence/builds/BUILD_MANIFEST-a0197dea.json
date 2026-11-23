@@ -1,0 +1,198 @@
+{
+  "build_id": "0.1.0-m0+a0197dea",
+  "commit": "a0197dea3da2e999b8d9ddcef6f8f766f71ecd4d",
+  "dirty_tracked_files": 0,
+  "built_utc": "2026-11-23T17:59:43Z",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "export_mode": "release",
+  "preset": "Web (single-thread, Compatibility/WebGL2)",
+  "build_sha256": "dc475dd1b7de2ed95c94ee4390f843125a877036ca6bf9bf96787669e627b831",
+  "total_bytes": 102572628,
+  "files": [
+    {
+      "path": "CREDITS.txt",
+      "sha256": "1ed6d71548238b0b1ed54f2b188a9e5609202bdd71094ed5ffaae7169f5d2a9c",
+      "bytes": 2110
+    },
+    {
+      "path": "g_a0197dea_175943.apple-touch-icon.png",
+      "sha256": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+      "bytes": 11944
+    },
+    {
+      "path": "g_a0197dea_175943.audio.position.worklet.js",
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+      "bytes": 2973
+    },
+    {
+      "path": "g_a0197dea_175943.audio.worklet.js",
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "bytes": 7298
+    },
+    {
+      "path": "g_a0197dea_175943.icon.png",
+      "sha256": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+      "bytes": 5700
+    },
+    {
+      "path": "g_a0197dea_175943.js",
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+      "bytes": 279815
+    },
+    {
+      "path": "g_a0197dea_175943.pck",
+      "sha256": "a6fc42a5b374ffcc35e5ca5f7351f95e68763a8adec28d2dba99c5570123e775",
+      "bytes": 32042284
+    },
+    {
+      "path": "g_a0197dea_175943.png",
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+      "bytes": 21443
+    },
+    {
+      "path": "g_a0197dea_175943.wasm",
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+      "bytes": 39514754
+    },
+    {
+      "path": "index.html",
+      "sha256": "4e2b655c752dd8a91b158fe1f918f6232ed650359a8ad37f823e08610db6b486",
+      "bytes": 5610
+    },
+    {
+      "path": "packs/car_coupe.pck",
+      "sha256": "1b2e953669a6e1b0e7086c891733355daa5be3208bca3da911c58155c48f006d",
+      "bytes": 1873440
+    },
+    {
+      "path": "packs/car_hyper.pck",
+      "sha256": "e1ac0a3ded34690516750a01c5b8a5b19b4a321d16c0792dde099fc27e2b289d",
+      "bytes": 2230480
+    },
+    {
+      "path": "packs/car_liner.pck",
+      "sha256": "eb3399710403e9cf6a142e83c6811ef1ff3fc6142c846fa443957150255154cd",
+      "bytes": 1927168
+    },
+    {
+      "path": "packs/car_muscle.pck",
+      "sha256": "4d2d9bd3ba52e309506e556c29a47a40022e782620ec0050078106f8a4009569",
+      "bytes": 1921204
+    },
+    {
+      "path": "packs/car_pod.pck",
+      "sha256": "7619a6a1dcbba1dfbb704235a647b5801692a1fdee7f17d88d5da397d0c59f7a",
+      "bytes": 1893212
+    },
+    {
+      "path": "packs/car_sedan.pck",
+      "sha256": "e6e48d6b4c8a034de226c996717e1d82f5d60093fe67bc96caf304b81fdd0643",
+      "bytes": 1905312
+    },
+    {
+      "path": "packs/car_tofu.pck",
+      "sha256": "42823354a70e954e679f7629ba5820cd925ce0aff09b701b9b5cc1128754f44e",
+      "bytes": 581308
+    },
+    {
+      "path": "packs/course_trk01l.pck",
+      "sha256": "48a16934f9d0e0997a8de2cdfda211f4dbd82ff01d9a510b95ad4c39b1bcad98",
+      "bytes": 1732836
+    },
+    {
+      "path": "packs/course_trk02l.pck",
+      "sha256": "bb499f07ce93d4ae54f44099e6522bd7e516b5dffc37bc8e9a1a0cdfd699f647",
+      "bytes": 2099684
+    },
+    {
+      "path": "packs/course_trk03.pck",
+      "sha256": "7a53574f085762136af444959e140b1b6377bb093b923a2a69f576a92e2d5f2a",
+      "bytes": 735600
+    },
+    {
+      "path": "packs/course_trk03l.pck",
+      "sha256": "7f4191cc6db899cfd9b9109bf0b724ad866412cd72efd3df7ab5116c04fbb8ce",
+      "bytes": 1513624
+    },
+    {
+      "path": "packs/course_trk04.pck",
+      "sha256": "bcdbbb4488be7ea514e38f05f5521be5509304f361412e1628cf40bd45fe02ba",
+      "bytes": 249032
+    },
+    {
+      "path": "packs/course_trk04l.pck",
+      "sha256": "81663296171470abf5253d2ab467269a6087e6fc5663318d656062cc87d6879b",
+      "bytes": 542720
+    },
+    {
+      "path": "packs/course_trk05.pck",
+      "sha256": "257ce822279a6d50a8d2becbe4f4059683b2ae4c9606d6bf9719ea8211383ab2",
+      "bytes": 784348
+    },
+    {
+      "path": "packs/course_trk05l.pck",
+      "sha256": "6d2cdf58a625bff681033c0a5aee9fa29b22a8bfcc67cdd03e9564d91452f09d",
+      "bytes": 1728228
+    },
+    {
+      "path": "packs/course_trk06.pck",
+      "sha256": "278c5815f85b56f4c604bdcb2a4f2f9c1b7276e9ec0151b0bd2274ba95b67dd5",
+      "bytes": 939484
+    },
+    {
+      "path": "packs/course_trk06l.pck",
+      "sha256": "046e99f570d6de2a8bef1413d8134822fb7e8072858f507fcf8fedf7115b6634",
+      "bytes": 1734244
+    },
+    {
+      "path": "packs/course_trk07.pck",
+      "sha256": "4ce9030064a75a3dac34c80f22171167a1f3659b456a615fea0f02f55afa09d9",
+      "bytes": 779756
+    },
+    {
+      "path": "packs/course_trk07l.pck",
+      "sha256": "618b623d1402fe493f69351b04ae7d02bac7331397e9c26d3decec0615445aee",
+      "bytes": 1854260
+    },
+    {
+      "path": "packs/course_trk08.pck",
+      "sha256": "7ae614c24d082fe5a2b0e7d2e079cd53ec90da7437915abb96a4e4859dafb515",
+      "bytes": 1688684
+    },
+    {
+      "path": "packs/course_trk09.pck",
+      "sha256": "a554dea034d4e1029225390b8ffaa89779c6bc25b10b42f80e1dd47480737ffb",
+      "bytes": 807372
+    },
+    {
+      "path": "packs/course_trk10.pck",
+      "sha256": "3313f362fe43f443d275ba996e20f6c0d177ddab73267e1d049700ed9470e3ac",
+      "bytes": 313896
+    },
+    {
+      "path": "packs/course_trk11.pck",
+      "sha256": "eb02a55bba945c54ed61e6d9e001fa1e2dcd47cee4390cc210329b377840d19e",
+      "bytes": 831660
+    },
+    {
+      "path": "packs/packs.json",
+      "sha256": "97219e762718bf26ec6ce1934b8761f5555bdb94cbe424bd3a79a3e44821563d",
+      "bytes": 574
+    },
+    {
+      "path": "touge_shell.css",
+      "sha256": "085efbed2ca01ef1b85b7a3887183f7abe9b506bd40fb92cc062ce2e12efb376",
+      "bytes": 1394
+    },
+    {
+      "path": "touge_shell.js",
+      "sha256": "f062f07a4d00ce48a286d54c462c5bc2df1fc55b27071628a352f4d30b3210cc",
+      "bytes": 8121
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "9e0eafa448e17ce6997a32326d5ca5ed49e6fddc4ee2eae20dcfc837027ed403",
+      "bytes": 1056
+    }
+  ]
+}
