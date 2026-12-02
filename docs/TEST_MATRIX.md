@@ -1,5 +1,12 @@
 # TEST MATRIX
 
+## 2026-12-02 入彎提示、分段練習同每日拉力
+
+- 雪谷下坡順走嘅箭嘴由 0 增至 19，午夜山道長版由 122 減至 53。幾何測試覆蓋 21 條路線嘅順走同逆走，檢查路牌正面朝向入彎前 35 米嘅車道，同隧道口保持距離。[雪谷修改前](../evidence/web/play-features-20261202-snow-before.jpg) · [同機位修改後](../evidence/web/play-features-20261202-snow-after.jpg)
+- 計時賽完賽後可以重練一段。有齊個人最佳分段時，會揀今次相對自己紀錄失時最多嗰段。首次完賽就揀用時最長嗰段。分段練習獨立計時及保存。重試可再練同一段，「完整賽道」可返回正式計時。[計時賽整合測試](../evidence/tests/play-features-final-20261202/t2_race.json) · [分段練習結算畫面](../evidence/web/play-features-20261202-practice.jpg)
+- 每日拉力以澳門日期固定路線同車款，重試同開分享連結會重現該日組合。當日最遠距離獨立於自由拉力儲存。[拉力整合測試](../evidence/tests/play-features-final-20261202/t2_rally.json) · [試玩版瀏覽器紀錄](../evidence/web/PLAYTEST-features-20261202.json)
+- 155 個單元測試、9 個場景案例、50 個賽道案例同其餘整合套件全部通過。試玩版 39 個公開檔案已逐一核對 SHA-256。[回歸結果](../evidence/tests/play-features-final-20261202/summary.log) · [Build manifest](../evidence/builds/BUILD_MANIFEST-play-features-2aea984806e3.json)
+
 更新：2026-11-24 · Build `0.1.0-m0+7797e5a0`（正式網址 https://touge-run-five.vercel.app/） · Reviewer：Coordinator（**SELF_REVIEW**，未有獨立審核）
 
 ## 層級結果（最新一次：`evidence/tests/B160-20261124-053805/`）

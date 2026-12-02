@@ -4,6 +4,23 @@ extends SceneTree
 ## godot --headless --path . --script tests/integration/run_menu.gd
 
 const MenuScript := preload("res://game/scripts/ui/menu.gd")
+
+class MenuTextProbe extends MenuScript:
+	var card_text: PackedStringArray = []
+	var starts: int = 0
+
+	func _on_start() -> void:
+		starts += 1
+
+	func _draw_course_card(col_w: float) -> void:
+		card_text.clear()
+		super._draw_course_card(col_w)
+
+	func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
+		card_text.append(s)
+		super._text(s, baseline, fs, col)
+
+
 var fails: Array = []
 var notes: Array = []
 
@@ -31,6 +48,7 @@ func _run() -> void:
 	GameConfig.menu_page = 0
 	GameConfig.set_mode_index(0)
 	var menu: Control = (load("res://game/scenes/menus/menu.tscn") as PackedScene).instantiate()
+	menu.set_script(MenuTextProbe)
 	root.add_child(menu)
 	await process_frame
 	await process_frame
@@ -43,10 +61,16 @@ func _run() -> void:
 	var start: Button = menu.get("_start")
 	var back: Button = menu.get("_back")
 	_check(int(menu.get("page")) == P.TITLE and _vis(tracks) + _vis(cars) + _vis(modes) + _vis(mains) + _vis(sets) == 0 and not start.visible and not back.visible, "first screen is the title: no lists, no settings, no START")
-	menu.call("advance")
-	_check(int(menu.get("page")) == P.MAIN and _vis(mains) == 2 and _vis(tracks) + _vis(cars) + _vis(modes) + _vis(sets) == 0, "main menu: START GAME and SETTINGS only")
+	var title_touch := InputEventScreenTouch.new()
+	title_touch.pressed = true
+	menu.call("_input", title_touch)
+	_check(int(menu.get("page")) == P.TITLE, "title touch does not expose the daily button under a held finger")
+	title_touch.pressed = false
+	menu.call("_input", title_touch)
+	await process_frame
+	_check(int(menu.get("page")) == P.MAIN and _vis(mains) == 4 and _vis(tracks) + _vis(cars) + _vis(modes) + _vis(sets) == 0, "main menu offers quick play, custom race, settings and daily rally")
 	# settings
-	(mains[1] as Button).pressed.emit()
+	(mains[2] as Button).pressed.emit()
 	_check(int(menu.get("page")) == P.SETTINGS and _vis(sets) == sets.size() and sets.size() == 12 and _vis(mains) == 0, "settings page (%d options)" % sets.size())
 	for b: Button in sets:
 		var r := Rect2(b.position, b.size)
@@ -54,11 +78,19 @@ func _run() -> void:
 		match String(b.get_meta("key", "")):
 			"music", "quality", "easy", "tilt":
 				b.pressed.emit()
-	_check(not SaveService.option("music", true) and SaveService.option("quality_low", false) and ControlPrefs.easy() and ControlPrefs.tilt and SaveService.option("auto_brake", false), "settings toggles are applied and saved")
+	_check(not SaveService.option("music", true) and SaveService.option("quality_low", false) and ControlPrefs.easy() and ControlPrefs.tilt and SaveService.number("brake_level_10", -1) == 10, "settings toggles are applied and saved")
+	for b: Button in sets:
+		if b is AssistStepper:
+			var row := b as AssistStepper
+			row.decrease.pressed.emit()
+			var is_brake: bool = b.get_meta("key") == "auto_brake"
+			_check((ControlPrefs.brake_level if is_brake else ControlPrefs.steer_level) == 9 and row.text.contains("9/10"), "menu decreases named assist")
+			row.increase.pressed.emit()
+			_check(row.increase.disabled and row.text.contains("10/10"), "menu stops at 10")
 	back.pressed.emit()
 	_check(int(menu.get("page")) == P.MAIN, "BACK from settings -> main menu")
 	# mode
-	(mains[0] as Button).pressed.emit()
+	(mains[1] as Button).pressed.emit()
 	_check(int(menu.get("page")) == P.MODE and _vis(modes) == 8 and modes.size() == MenuScript.MODE_MENU.size(), "mode page lists the 8 kinds of game (racing the computer is one entry; online battle is the 8th)")
 	for i in modes.size():
 		var b := modes[i] as Button
@@ -84,16 +116,58 @@ func _run() -> void:
 	(cars[1] as Button).pressed.emit()
 	menu.call("advance")
 	_check(int(menu.get("page")) == P.COURSE and _vis(tracks) == tracks.size() and _vis(cars) == 0 and start.text == Loc.t("START"), "course page: course list + START")
+	var cells := tracks.duplicate()
+	cells.append(menu.get("_random_button"))
+	for i in cells.size():
+		var cell := (cells[i] as Button).get_rect()
+		_check(cell.size.y >= 56.0 and Rect2(Vector2.ZERO, menu.size).encloses(cell), "course button %d fits and keeps its touch height" % i)
+		for j in range(i):
+			_check(not cell.intersects((cells[j] as Button).get_rect()), "course buttons %d and %d have separate touch targets" % [j, i])
+	for i in tracks.size():
+		(tracks[i] as Button).pressed.emit()
+		var def: Dictionary = TrackCatalog.all()[i]
+		_check(GameConfig.track_id == def["id"] and Loc.ZH.has(def["name"]) and Loc.ZH.has(def["blurb"]), "course %s is selectable and translated" % def["id"])
+	(tracks[0] as Button).pressed.emit()
 	_check(GameConfig.car_id == String(CarCatalog.all()[1]["id"]), "the chosen car is kept")
 	menu.call("go_back")
 	menu.call("go_back")
 	_check(int(menu.get("page")) == P.MODE, "BACK twice from the course page -> mode page")
+	(modes[2] as Button).pressed.emit()  # traffic
+	menu.call("advance")
+	var run_key := TrackCatalog.run_key(TrackCatalog.get_def(GameConfig.track_id), GameConfig.reverse)
+	var pace := GameConfig.pace_ms(run_key)
+	var traffic_ms := Medals.target_ms(Medals.Rank.SILVER, pace)
+	SaveService.submit(run_key, GameConfig.car_id, 12345)
+	SaveService.submit(GameConfig.mode_key(run_key), GameConfig.car_id, traffic_ms)
+	menu.queue_redraw()
+	await process_frame
+	await process_frame
+	var drawn: PackedStringArray = menu.get("card_text")
+	_check(drawn.has(SaveService.format_ms(traffic_ms)) and not drawn.has(SaveService.format_ms(12345)), "traffic course card draws the traffic best")
+	_check(drawn.has("%s %s" % [Loc.t("GOLD"), SaveService.format_ms(pace)]), "traffic course card draws the traffic gold target")
+	menu.call("go_back")
+	menu.call("go_back")
 	(modes[5] as Button).pressed.emit()
 	_check(GameConfig.rally and start.text == Loc.t("START"), "rally: the car page starts the run directly (no course to choose)")
 	menu.call("go_back")
 	menu.call("go_back")
 	menu.call("go_back")
 	_check(int(menu.get("page")) == P.TITLE, "BACK all the way -> title")
+	menu.call("advance")
+	GameConfig.reverse = true
+	GameConfig.long_course = true
+	GameConfig.track_id = "TRK-06L"
+	GameConfig.car_id = "pod"
+	GameConfig.time_of_day = "night"
+	GameConfig.weather = "rain"
+	var saved_mode := SaveService.number("versus", 0)
+	(mains[0] as Button).pressed.emit()
+	_check(menu.get("starts") == 1 and GameConfig.track_id == "TRK-01" and GameConfig.car_id == "gt", "quick play starts the bundled mountain pass and CONCEPT GT")
+	_check(GameConfig.mode_index() == 0 and not GameConfig.online and not GameConfig.reverse and not GameConfig.long_course and GameConfig.time_of_day == "" and GameConfig.weather == "", "quick play clears the previous race conditions")
+	_check(not GameConfig.versus_restored and SaveService.number("versus", 0) == saved_mode and ControlPrefs.easy(), "quick play preserves the saved custom mode and driving assists")
+	(mains[3] as Button).pressed.emit()
+	var day := GameConfig.today_in_macau()
+	_check(menu.get("starts") == 2 and GameConfig.rally and GameConfig.daily_date == day and GameConfig.rally_seed == int(day.replace("-", "")), "daily button starts today's fixed challenge")
 	menu.queue_redraw()
 	await process_frame
 	SaveService.wipe()

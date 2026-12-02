@@ -1,6 +1,6 @@
 extends Control
 ## Front end, one step per page like a console racing game:
-##   TITLE -> MAIN (start / settings) -> MODE -> CAR (showroom) -> COURSE -> race
+##   TITLE -> MAIN -> quick race, or MODE -> CAR (showroom) -> COURSE -> race
 ## SETTINGS hangs off MAIN. BACK (or Esc) goes one page back. The endless rally has no course page.
 ## Deep link: ?track=TRK-02&car=drift (or any ?s=) skips straight into the game.
 
@@ -82,6 +82,11 @@ func _ready() -> void:
 	var web := WebBridge.new()
 	add_child(web)
 	Loc.lang = Loc.resolve(web.query_param("lang"), SaveService.option("lang_en", false))
+	var day := web.query_param("daily")
+	if not GameConfig.query_applied and GameConfig.valid_daily_date(day):
+		GameConfig.start_daily(day)
+		_on_start.call_deferred()
+		return
 	if not GameConfig.query_applied and (web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != ""):
 		# deep link: fetch that course / car first (the race reads the same query)
 		var q_track := web.query_param("track")
@@ -224,8 +229,8 @@ func _process(delta: float) -> void:
 
 
 # ---------- UI ----------
-func _button(text: String, size: int) -> Button:
-	var b := Button.new()
+func _button(text: String, size: int, stepper: bool = false) -> Button:
+	var b: Button = AssistStepper.new() if stepper else Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -274,11 +279,23 @@ func _build_ui() -> void:
 	_back = _button(Loc.t("BACK"), 22)
 	_back.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_back.pressed.connect(go_back)
-	for def: Array in [["START GAME", Page.MODE], ["SETTINGS", Page.SETTINGS]]:
+	var quick := _primary_button(Loc.t("QUICK PLAY"), 34)
+	quick.focus_mode = Control.FOCUS_ALL
+	quick.pressed.connect(_quick_play)
+	_main_buttons.append(quick)
+	for def: Array in [["CUSTOM RACE", Page.MODE], ["SETTINGS", Page.SETTINGS]]:
 		var mb := _button(Loc.t(def[0]), 34)
 		mb.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		mb.focus_mode = Control.FOCUS_ALL
 		mb.pressed.connect(set_page.bind(int(def[1])))
 		_main_buttons.append(mb)
+	var daily := _button(Loc.t("DAILY RALLY"), 34)
+	daily.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	daily.focus_mode = Control.FOCUS_ALL
+	daily.pressed.connect(func() -> void:
+		GameConfig.start_daily(GameConfig.today_in_macau())
+		_on_start())
+	_main_buttons.append(daily)
 	for mi: int in MODE_MENU:
 		var b := _button(Loc.t(_mode_entry(mi)[0]), 24)
 		b.pressed.connect(_pick_mode.bind(mi))
@@ -295,8 +312,11 @@ func _build_ui() -> void:
 		get_tree().reload_current_scene())
 	_set_buttons.append(_lang_button)
 	for key: String in ["music", "quality", "easy", "auto_gas", "auto_brake", "steer_assist", "drift_assist", "steer_sense", "tilt", "tilt_level"]:
-		var sb := _button("", 22)
-		sb.pressed.connect(_toggle_setting.bind(key))
+		var sb := _button("", 22, key in ["auto_brake", "steer_assist"])
+		if sb is AssistStepper:
+			(sb as AssistStepper).level_changed.connect(func(level: int) -> void: _toggle_setting(key, level))
+		else:
+			sb.pressed.connect(_toggle_setting.bind(key))
 		sb.set_meta("key", key)
 		_set_buttons.append(sb)
 	# Takes the next free cell of the course grid.
@@ -313,20 +333,25 @@ func _build_ui() -> void:
 	_clear_button = _button(Loc.t("CLEAR RECORDS"), 22)
 	_clear_button.pressed.connect(_on_clear_pressed)
 	_set_buttons.append(_clear_button)
-	_start = _button(Loc.t("START"), 40)
-	_start.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_start = _primary_button(Loc.t("START"), 40)
+	_start.pressed.connect(advance)
+	_build_lobby()
+
+
+func _primary_button(label: String, font_size: int) -> Button:
+	var b := _button(label, font_size)
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var st := StyleBoxFlat.new()
 	st.bg_color = ACCENT
 	st.skew = Vector2(SLANT, 0.0)
 	st.border_width_bottom = 5
 	st.border_color = AMBER
-	_start.add_theme_stylebox_override("normal", st)
+	b.add_theme_stylebox_override("normal", st)
 	var sth := st.duplicate() as StyleBoxFlat
 	sth.bg_color = ACCENT.lightened(0.15)
-	_start.add_theme_stylebox_override("hover", sth)
-	_start.add_theme_stylebox_override("pressed", sth)
-	_start.pressed.connect(advance)
-	_build_lobby()
+	b.add_theme_stylebox_override("hover", sth)
+	b.add_theme_stylebox_override("pressed", sth)
+	return b
 
 
 ## Show one page: only its own controls are visible.
@@ -360,6 +385,8 @@ func set_page(p: int) -> void:
 		b.visible = page == Page.SETTINGS
 	_back.visible = page != Page.TITLE
 	_start.visible = page == Page.CAR or page == Page.COURSE
+	if page == Page.CAR:
+		_prefetch_beside(_car_i)
 	_prefetch_course()
 	_start.text = Loc.t("START" if page == Page.COURSE or GameConfig.rally else "NEXT")
 	if (page == Page.COURSE or page == Page.CAR) and GameConfig.online:
@@ -727,7 +754,7 @@ func advance() -> void:
 		Page.TITLE:
 			set_page(Page.MAIN)
 		Page.MAIN:
-			set_page(Page.MODE)
+			_quick_play()
 		Page.MODE:
 			set_page(Page.LEVEL if _plain_versus() else Page.CAR)
 		Page.LEVEL:
@@ -804,7 +831,7 @@ func _pick_level(level: int) -> void:
 	set_page(Page.CAR)
 
 
-func _toggle_setting(key: String) -> void:
+func _toggle_setting(key: String, level: int = 0) -> void:
 	match key:
 		"music":
 			var on := not SaveService.option("music", true)
@@ -818,9 +845,9 @@ func _toggle_setting(key: String) -> void:
 		"auto_gas":
 			ControlPrefs.auto_gas = not ControlPrefs.auto_gas
 		"auto_brake":
-			ControlPrefs.auto_brake = not ControlPrefs.auto_brake
+			ControlPrefs.brake_level = level
 		"steer_assist":
-			ControlPrefs.steer_level = (ControlPrefs.steer_level + 1) % ControlPrefs.STEER_LEVELS
+			ControlPrefs.steer_level = level
 		"drift_assist":
 			ControlPrefs.drift_assist = not ControlPrefs.drift_assist
 		"steer_sense":
@@ -846,9 +873,9 @@ func _refresh_settings() -> void:
 			"auto_gas":
 				b.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
 			"auto_brake":
-				b.text = Loc.t("AUTO BRAKE: ON" if ControlPrefs.auto_brake else "AUTO BRAKE: OFF")
+				(b as AssistStepper).show_level(Loc.t("AUTO BRAKE"), ControlPrefs.brake_level)
 			"steer_assist":
-				b.text = Loc.t(ControlPrefs.steer_label())
+				(b as AssistStepper).show_level(Loc.t("STEER ASSIST"), ControlPrefs.steer_level)
 			"drift_assist":
 				b.text = Loc.t("DRIFT ASSIST: ON" if ControlPrefs.drift_assist else "DRIFT ASSIST: OFF")
 			"steer_sense":
@@ -915,7 +942,7 @@ func _layout() -> void:
 		# keep clear of the car list's colour swatches on narrower landscape screens (951 x 640 overlapped)
 		start_x = maxf(28.0, minf(start_x, _car_rect(0).position.x - 24.0 - start_w))
 	_place(_start, Rect2(start_x, vp.y - 108, start_w, 80))
-	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(2, 104.0, 22.0), 22.0)
+	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(_main_buttons.size(), 104.0, 22.0), 22.0)
 	var mode_rows := int(ceil(_mode_buttons.size() / 2.0))
 	var mode_h := clampf((size.y - 92.0 - 16.0 - 14.0 * (mode_rows - 1)) / mode_rows, 64.0, 96.0)
 	_grid(_mode_buttons, 2, Vector2(410.0, mode_h), _grid_top(mode_rows, mode_h))
@@ -1002,10 +1029,17 @@ func _track_pitch() -> float:
 	return minf(84.0, (size.y - _top() - 6.0 - 180.0 - 20.0) / maxf(_track_rows(), 1.0))
 
 
-## More than four courses go in two columns so every button stays a comfortable touch target
-## (one column of six would be 27 CSS px high on a phone).
+## Keep the expanded catalogue to five rows on a landscape phone.
 func _track_cols() -> int:
+	if _tracks.size() >= 12:
+		return 3
 	return 2 if _tracks.size() > 4 else 1
+
+
+func _course_list_width() -> float:
+	if _track_cols() == 3:
+		return clampf(size.x * 0.42, 450.0, 600.0)
+	return clampf(size.x * 0.25, 280.0, 360.0)
 
 
 func _track_rows() -> int:
@@ -1013,9 +1047,8 @@ func _track_rows() -> int:
 
 
 func _track_rect(i: int) -> Rect2:
-	var col_w := clampf(size.x * 0.25, 280.0, 360.0)
 	var cols := _track_cols()
-	var w := (col_w - 8.0 * (cols - 1)) / cols
+	var w := (_course_list_width() - 8.0 * (cols - 1)) / cols
 	return Rect2(28.0 + (i % cols) * (w + 8.0), _top() + (i / cols) * _track_pitch(), w, _track_pitch() - 10.0)
 
 
@@ -1223,6 +1256,8 @@ func _fetch_car(i: int, need: Array[String]) -> void:
 ## Fetch the models of the cars either side of `i` quietly, so stepping through the showroom finds
 ## them already here.
 func _prefetch_beside(i: int) -> void:
+	if page != Page.CAR or _car_dl >= 0.0:
+		return
 	for d: int in [1, -1]:
 		var j := posmod(i + d, _cars.size())
 		var need := ContentPacks.for_car(String(_cars[j]["id"]))
@@ -1239,24 +1274,49 @@ func _deep_link(track_id: String, rev: bool, car_id: String) -> void:
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 
+func _quick_play() -> void:
+	GameConfig.online = false
+	GameConfig.set_mode_index(0)
+	GameConfig.track_id = "TRK-01"
+	GameConfig.car_id = "gt"
+	GameConfig.reverse = false
+	GameConfig.long_course = false
+	GameConfig.time_of_day = ""
+	GameConfig.weather = ""
+	GameConfig.query_applied = true
+	GameConfig.versus_restored = false   # custom mode is read from the save on return
+	_on_start()
+
+
 func _on_start() -> void:
-	GameConfig.rally_seed = 0             # a fresh stage every time the rally is started from the menu
+	if get_tree().root.has_node(LoadingOverlay.NODE_NAME):
+		return
+	if GameConfig.daily_date.is_empty():
+		GameConfig.rally_seed = 0
 	GameConfig.menu_page = Page.MAIN      # coming back from the race lands on the main menu
 	GameConfig.start_pressed_ms = Time.get_ticks_msec()
 	# Show the loading card first: the course build below blocks for seconds on a phone.
 	var td := TrackCatalog.get_def(GameConfig.track_id)
-	ContentPacks.go_to_race(get_tree(), GAME_SCENE, "%s  ·  %s" % [Loc.t(String(td.get("name", ""))), String(CarCatalog.get_def(GameConfig.car_id)["name"])])
+	var name_text := Loc.t("DAILY RALLY") + "  " + GameConfig.daily_date if not GameConfig.daily_date.is_empty() else Loc.t(String(td.get("name", "")))
+	ContentPacks.go_to_race(get_tree(), GAME_SCENE, "%s  ·  %s" % [name_text, String(CarCatalog.get_def(GameConfig.car_id)["name"])])
 
 
 func _input(event: InputEvent) -> void:
 	# Title screen: any tap, click or key goes on.
 	if page != Page.TITLE:
 		return
-	var go := (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) \
-		or (event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed) \
-		or (event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo)
-	if go:
+	if event is InputEventMouseButton or event is InputEventScreenTouch:
 		get_viewport().set_input_as_handled()
+		# A touch also emits mouse events. Reveal the buttons only after the title tap ends.
+		if not event.pressed:
+			_leave_title.call_deferred()
+	elif event is InputEventKey and event.pressed and not event.echo:
+		get_viewport().set_input_as_handled()
+		_leave_title.call_deferred()
+
+
+func _leave_title() -> void:
+	if page == Page.TITLE:
 		advance()
 
 
@@ -1300,8 +1360,8 @@ func _draw() -> void:
 		var side := Color(INK.r, INK.g, INK.b, 0.84)
 		if page == Page.CAR or page == Page.COURSE:      # the car stays in the clear; the lists sit on dark sides
 			if page == Page.COURSE:
-				draw_rect(Rect2(0, 0, col_w + 40.0, vp.y), side)
-				_fade(Rect2(col_w + 40.0, 0, 90.0, vp.y), side, clear)
+				draw_rect(Rect2(0, 0, _course_list_width() + 40.0, vp.y), side)
+				_fade(Rect2(_course_list_width() + 40.0, 0, 90.0, vp.y), side, clear)
 			var rw := _car_panel_w() if page == Page.CAR else col_w
 			draw_rect(Rect2(vp.x - rw - 40.0, 0, rw + 40.0, vp.y), side)
 			_fade(Rect2(vp.x - rw - 130.0, 0, 90.0, vp.y), clear, side)
@@ -1321,7 +1381,7 @@ func _draw() -> void:
 	_text(Loc.t("CAR"), Vector2(_car_rect(0).position.x if page == Page.CAR else vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 	if page == Page.COURSE:
 		_text(Loc.t("COURSE"), Vector2(28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
-		_draw_course_card(col_w)
+		_draw_course_card(_course_list_width())
 
 	# car card: under the list on the car page; on the course page the list is gone, so name + figures only
 	var cx := vp.x - col_w - 28
@@ -1375,10 +1435,11 @@ func _draw_course_card(col_w: float) -> void:
 	_text(Loc.t("%d corners") % _corners, Vector2(tx, ty + 56), 18, Color(1, 1, 1, 0.75))
 	var blurb := Loc.t(String(_tracks[_track_i]["blurb"]))
 	_text(blurb, Vector2(tx, ty + 84), fit_font_size(_font, blurb, 28.0 + col_w - tx, 15, 10), Color(1, 1, 1, 0.6))
+	var run_key := TrackCatalog.run_key(_course(_track_i), GameConfig.reverse)
+	var record_key := GameConfig.mode_key(run_key)
 	if GameConfig.drift:                      # drift attack: the course's record is a score, with its own medals
-		var dkey := GameConfig.mode_key(TrackCatalog.run_key(_course(_track_i), GameConfig.reverse))
-		var dbest := SaveService.best_drift(dkey, _cars[_car_i]["id"])
-		var dpace := Medals.pace_ms(TrackCatalog.run_key(_course(_track_i), GameConfig.reverse))
+		var dbest := SaveService.best_drift(record_key, _cars[_car_i]["id"])
+		var dpace := Medals.pace_ms(run_key)
 		var dmedal := DriftRules.rank_for(dbest, dpace)
 		_text(Loc.t("BEST"), Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
 		_text(Loc.t("%d pts") % dbest if dbest > 0 else "-", Vector2(tx, ty + 132), 22, Color(1.0, 0.86, 0.3))
@@ -1387,17 +1448,17 @@ func _draw_course_card(col_w: float) -> void:
 		if dmedal < Medals.Rank.GOLD and dpace > 0:
 			_text("%s %s" % [Loc.t(Medals.NAMES[dmedal + 1]), Loc.t("%d pts") % DriftRules.target(dmedal + 1, dpace)], Vector2(tx, ty + 152), 13, Medals.COLORS[dmedal + 1])
 		return
-	var best := SaveService.best_ms(TrackCatalog.run_key(_course(_track_i), GameConfig.reverse), _cars[_car_i]["id"])
+	var best := SaveService.best_ms(record_key, _cars[_car_i]["id"])
 	_text(Loc.t("BEST"), Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
 	_text(SaveService.format_ms(best), Vector2(tx, ty + 132), 22, Color(1.0, 0.86, 0.3))
-	var pace := Medals.pace_ms(TrackCatalog.run_key(_course(_track_i), GameConfig.reverse))
+	var pace := GameConfig.pace_ms(run_key)
 	var medal := Medals.rank_for(best, pace)
 	var goal := Medals.next_rank(medal)
 	if medal > 0:
 		draw_circle(Vector2(tx + 118, ty + 124), 8.0, Medals.COLORS[medal])
 	if goal > 0 and pace > 0:
 		_text("%s %s" % [Loc.t(Medals.NAMES[goal]), SaveService.format_ms(Medals.target_ms(goal, pace))], Vector2(tx, ty + 152), 13, Medals.COLORS[goal])
-	var drift_best := SaveService.best_drift(TrackCatalog.run_key(_course(_track_i), GameConfig.reverse), _cars[_car_i]["id"])
+	var drift_best := SaveService.best_drift(record_key, _cars[_car_i]["id"])
 	if drift_best > 0:
 		_text(Loc.t("DRIFT BEST  %d") % drift_best, Vector2(tx, ty + 172), 13, Color(1.0, 0.8, 0.15))
 
@@ -1450,9 +1511,9 @@ func _draw_badges() -> void:
 		return
 	if page != Page.COURSE:
 		return
-	var col_w := clampf(size.x * 0.25, 280.0, 360.0)
-	for k in 2:
-		_badges.draw_string(_font, Vector2(28 + col_w - 49 + k * 22, _top() - 12.0), Loc.t("F" if k == 0 else "R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.45))
+	for col in _track_cols():
+		for k in 2:
+			_badges.draw_string(_font, Vector2(_track_rect(col).end.x - 49 + k * 22, _top() - 12.0), Loc.t("F" if k == 0 else "R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.45))
 	for i in _tracks.size():
 		var r := _track_rect(i)
 		for k in 2:

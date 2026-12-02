@@ -1,6 +1,37 @@
 extends TestCase
 
 
+func test_daily_link_reproduces_stage_and_car() -> void:
+	check(GameConfig.valid_daily_date("2028-02-29") and not GameConfig.valid_daily_date("2026-02-29") and not GameConfig.valid_daily_date("2026-1-005"), "share links require a real, canonical date")
+	GameConfig.start_daily("2026-12-02")
+	var car := GameConfig.car_id
+	var seed_value := GameConfig.rally_seed
+	GameConfig.car_id = "pod"
+	GameConfig.start_daily("2026-12-02")
+	check(GameConfig.car_id == car and GameConfig.rally_seed == seed_value and GameConfig.rally and not GameConfig.online, "same date restores the same car and rally")
+	GameConfig.set_mode_index(0)
+	GameConfig.car_id = "gt"
+	GameConfig.rally_seed = 0
+	GameConfig.query_applied = false
+
+
+func test_practice_compares_individual_sectors_and_excludes_run_up() -> void:
+	var d := RaceDirector.new()
+	d.start(2000, 22)
+	d.splits_ms = PackedInt32Array([9000, 23000])
+	d.elapsed = 32.0
+	var p := SectorPractice.choose(d, 22, [10000, 20000, 30000])
+	check(p.sector == 2 and p.loss_ms == 4000 and p.start_s == d.checkpoints[0] and p.finish_s == d.checkpoints[1], "sector two lost four seconds even though the cumulative delta is three")
+	p.set_reference([10000, 20000], 30000)
+	check(p.reference_start_ms == 10000 and p.reference_ms == 10000, "personal ghost begins at the matching checkpoint")
+	d.start(2000, 500, false, 1)
+	d.timing_gate = 540
+	d.update(4.0, 525)
+	d.update(1.0, 540)
+	d.update(0.5, 545)
+	check(d.time_ms() == 500, "run-up does not count toward the practice time")
+
+
 func test_next_course_follows_the_catalog_and_wraps() -> void:
 	var all := TrackCatalog.all()
 	check(GameConfig.next_track_id(all[0]["id"]) == all[1]["id"], "first -> second")

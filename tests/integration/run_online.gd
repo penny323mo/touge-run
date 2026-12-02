@@ -53,8 +53,8 @@ func _run() -> void:
 
 	GameConfig.online = true
 	GameConfig.online_nonce = 42
-	SaveService.set_option("steer_assist", true)     # this player's own choice is STRONG...
-	SaveService.set_option("auto_brake", true)
+	SaveService.set_number("steer_level_10", 8)
+	SaveService.set_number("brake_level_10", 3)
 	ControlPrefs.load_saved(true)
 	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
 	root.add_child(main)
@@ -64,16 +64,16 @@ func _run() -> void:
 	var path: TrackPath = main.get("track_path")
 	var dir: RaceDirector = main.get("director")
 	_check(rival != null and (main.get("rival_def") as Dictionary).get("id", "") == "pod", "the other car is PLAYER 2's own (pod)")
-	_check(not ControlPrefs.steer_assist and not ControlPrefs.auto_brake and not ControlPrefs.auto_gas, "...but online both race with the normal driving help")
+	_check(ControlPrefs.steer_level == 5 and ControlPrefs.brake_level == 0 and not ControlPrefs.auto_gas, "...but online both race with the normal driving help")
 	_check(is_equal_approx(car.spec.assist_strength, CarCatalog.make_spec(CarCatalog.get_def("gt")).assist_strength), "the car carries the normal assist (%.2f)" % car.spec.assist_strength)
-	_check(SaveService.option("steer_assist", false), "the player's own setting is kept for later")
+	_check(SaveService.number("steer_level_10", -1) == 8, "the player's own setting is kept for later")
 	# changing phone tilt online saves only tilt (review 2026-11-18, B139: it wrote WEAK / OFF over STRONG / ON)
 	var tilt_before := ControlPrefs.tilt
 	(main.get("hud") as Hud).tilt_button.pressed.emit()
 	(main.get("hud") as Hud).tilt_level_button.pressed.emit()
 	_check(SaveService.option("tilt", false) != tilt_before, "the tilt change is saved")
-	_check(SaveService.option("steer_assist", false) and SaveService.option("auto_brake", false) and SaveService.number("steer_lv", 3) == 3,
-		"...and the single-player help is untouched (steer_lv %d, auto_brake %s)" % [SaveService.number("steer_lv", -1), str(SaveService.option("auto_brake", false))])
+	_check(SaveService.number("steer_level_10", -1) == 8 and SaveService.number("brake_level_10", -1) == 3,
+		"...and the single-player assist levels are untouched")
 	(main.get("hud") as Hud).tilt_button.pressed.emit()
 	if rival == null:
 		_finish(main)

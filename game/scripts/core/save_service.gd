@@ -66,11 +66,19 @@ static func best_splits(track_id: String, car_id: String) -> Array:
 	return v if v is Array else []
 
 
-static func set_best_splits(track_id: String, car_id: String, splits: Array) -> void:
+static func best_elapsed(track_id: String, car_id: String) -> int:
+	_load()
+	return int((_data.get("elapsed", {}) as Dictionary).get(track_id + "|" + car_id, 0))
+
+
+static func set_best_splits(track_id: String, car_id: String, splits: Array, elapsed_ms: int = 0) -> void:
 	_load()
 	if not _data.has("splits"):
 		_data["splits"] = {}
 	(_data["splits"] as Dictionary)[track_id + "|" + car_id] = splits
+	if not _data.has("elapsed"):
+		_data["elapsed"] = {}
+	(_data["elapsed"] as Dictionary)[track_id + "|" + car_id] = elapsed_ms
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	if f != null:
 		f.store_string(JSON.stringify(_data))
@@ -123,8 +131,13 @@ static func format_ms(ms: int) -> String:
 ## (music, language, view). Ghost files are removed by the caller (GhostRun.wipe).
 static func clear_records() -> void:
 	_load()
-	for k: String in ["best", "drift", "splits"]:
+	for k: String in ["best", "drift", "splits", "elapsed"]:
 		_data.erase(k)
+	(_data.get("options", {}) as Dictionary).erase("rally_best_m")
+	var options: Dictionary = _data.get("options", {})
+	for key: String in options.keys():
+		if key.begins_with("daily_rally_"):
+			options.erase(key)
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	if f != null:
 		f.store_string(JSON.stringify(_data))

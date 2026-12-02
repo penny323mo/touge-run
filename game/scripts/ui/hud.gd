@@ -21,8 +21,8 @@ var controls_panel: ColorRect      ## steering / pedal options, opened from the 
 var tilt_button: Button
 var tilt_level_button: Button
 var auto_gas_button: Button
-var auto_brake_button: Button
-var steer_assist_button: Button
+var auto_brake_button: AssistStepper
+var steer_assist_button: AssistStepper
 var drift_assist_button: Button
 var steer_sense_button: Button
 var easy_button: Button
@@ -31,6 +31,7 @@ var controls_status: Label
 var best_ms: int = 0
 var new_record: bool = false
 var title_text: String = ""
+var timer_label: String = ""
 var countdown: int = 0
 var go_flash: bool = false
 var penalty_ms: int = 0
@@ -42,6 +43,7 @@ var results_panel: ColorRect
 var retry_button: Button
 var next_button: Button
 var results_menu_button: Button
+var result_action: Button
 var debug_label: Label
 var drift: DriftScore
 var ghost_gap_s: float = NAN     ## + = ahead of the ghost
@@ -185,6 +187,11 @@ func _ready() -> void:
 	results_menu_button.add_theme_font_size_override("font_size", 26)
 	results_panel.add_child(results_menu_button)
 	_place(results_menu_button, Control.PRESET_CENTER, Rect2(108, 120, 198, 84))
+	result_action = Button.new()
+	result_action.add_theme_font_size_override("font_size", 24)
+	results_panel.add_child(result_action)
+	_place(result_action, Control.PRESET_CENTER, Rect2(-306, 235, 612, 68))
+	result_action.hide()
 	rotate_panel = _overlay(Loc.t("Rotate your phone to landscape"))
 	# Same plates as the front end; each panel's main action is the red one.
 	for panel: Control in [pause_panel, controls_panel, results_panel]:
@@ -199,6 +206,7 @@ func _set_results(v: Dictionary) -> void:
 	_results_at_ms = Time.get_ticks_msec()
 	if results_panel != null:
 		results_panel.visible = not v.is_empty()
+		result_action.hide()
 	queue_redraw()
 	if finish_banner_s > 0.0 and not v.is_empty() and is_inside_tree():
 		results_panel.visible = false            # buttons come with the card
@@ -438,6 +446,13 @@ func _draw_results(vp: Vector2) -> void:
 	draw_rect(card, Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.94))
 	draw_rect(Rect2(card.position, Vector2(card.size.x, 8)), UiStyle.ACCENT)
 	draw_rect(Rect2(card.position + Vector2(0, 8), Vector2(card.size.x, 3)), UiStyle.AMBER)
+	if results.has("practice"):
+		_centred(Loc.t("PRACTISE SECTOR %d") % int(results.practice), Vector2(c.x, c.y - 168), 38, Color.WHITE)
+		_centred(SaveService.format_ms(results.final_ms), Vector2(c.x, c.y - 52), 64, UiStyle.AMBER)
+		_centred(Loc.t("PRACTICE BEST") + "   " + SaveService.format_ms(results.best_ms), Vector2(c.x, c.y + 12), 27, Color.WHITE)
+		if int(results.reference_ms) > 0:
+			_centred(Loc.t("VS BEST LAP") + "   " + SaveService.format_delta(results.final_ms - results.reference_ms), Vector2(c.x, c.y + 62), 24, Color.WHITE)
+		return
 	if results.has("drift_run"):
 		var dr: Dictionary = results["drift_run"]
 		var medal := int(dr["medal"])
@@ -553,7 +568,8 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 	var w := 300.0 * k
 	_plate(Rect2(pos + Vector2(0, 34 * k), Vector2(w, 71 * k)), Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.55), false)      # behind the digits and the bar
 	_plate(Rect2(pos, Vector2(w, 34 * k)), Color(UiStyle.ACCENT.r, UiStyle.ACCENT.g, UiStyle.ACCENT.b, 0.94))
-	_text(Loc.t("FINISH" if _finished else "TIME"), pos + Vector2(12 * k, 25 * k), int(22 * k), Color.WHITE)
+	var label := timer_label if not timer_label.is_empty() else Loc.t("FINISH" if _finished else "TIME")
+	_text(label, pos + Vector2(12 * k, 25 * k), int(22 * k), Color.WHITE)
 	var total_ms := int(_time_s * 1000.0)
 	var txt := "%d'%02d\"%03d" % [total_ms / 60000, (total_ms / 1000) % 60, total_ms % 1000]
 	_text(txt, pos + Vector2(4 * k, 84 * k), int(50 * k), Color(1.0, 0.92, 0.3) if _finished else Color.WHITE)
@@ -691,8 +707,8 @@ func _build_controls_panel() -> void:
 	tilt_button = Button.new()
 	tilt_level_button = Button.new()
 	auto_gas_button = Button.new()
-	auto_brake_button = Button.new()
-	steer_assist_button = Button.new()
+	auto_brake_button = AssistStepper.new()
+	steer_assist_button = AssistStepper.new()
 	drift_assist_button = Button.new()
 	steer_sense_button = Button.new()
 	# rows: auto gas | auto brake, steering assist | drift assist, steering sensitivity | steering (stick/tilt),
@@ -727,13 +743,8 @@ func refresh_controls(tilt_state: String) -> void:
 	tilt_level_button.text = Loc.t("TILT SENSITIVITY: %s" % ControlPrefs.TILT_NAMES[ControlPrefs.tilt_level])
 	tilt_level_button.disabled = not ControlPrefs.tilt
 	auto_gas_button.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
-	auto_brake_button.text = Loc.t("AUTO BRAKE: ON" if ControlPrefs.auto_brake else "AUTO BRAKE: OFF")
-	steer_assist_button.text = Loc.t(ControlPrefs.steer_label())
-	for b: Button in [steer_assist_button, auto_brake_button]:
-		var fs := 22
-		while fs > 12 and _font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 320.0 - 28.0:
-			fs -= 1
-		b.add_theme_font_size_override("font_size", fs)
+	auto_brake_button.show_level(Loc.t("AUTO BRAKE"), ControlPrefs.brake_level)
+	steer_assist_button.show_level(Loc.t("STEER ASSIST"), ControlPrefs.steer_level)
 	drift_assist_button.text = Loc.t("DRIFT ASSIST: ON" if ControlPrefs.drift_assist else "DRIFT ASSIST: OFF")
 	steer_sense_button.text = Loc.t("STEERING SENSITIVITY: %s" % ControlPrefs.SENSE_NAMES[ControlPrefs.steer_sense])
 	controls_status.text = Loc.t(ControlPrefs.status_text(tilt_state))

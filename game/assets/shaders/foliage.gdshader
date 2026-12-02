@@ -8,10 +8,14 @@ uniform float frost = 0.0;               // 0..1 snow dusting
 uniform float blossom = 0.0;             // 1 = cherry in bloom: the leaves turn to pale pink blossom, the wood stays
 uniform float wrap_min = 0.42;
 uniform float wrap_gain = 0.78;
-varying vec3 wn;
+uniform vec3 shade_tint = vec3(1.0);
+varying vec3 leaf_light;
 uniform float sway = 0.014;              // wind: sideways lean of the card top as a fraction of its height
 void vertex() {
-	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	vec3 wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	float sun_face = dot(wn, normalize(sun_dir)) * 0.5 + 0.5;
+	float shelter = (1.0 - smoothstep(0.12, 0.84, sun_face)) * mix(0.65, 1.0, UV.y);
+	leaf_light = mix(vec3(1.0), shade_tint, shelter) * (wrap_min + wrap_gain * sun_face);
 	// Wind sway: the base stays planted, the crown leans. Phase comes from the instance position so
 	// neighbouring trees do not move in step.
 	vec3 origin = MODEL_MATRIX[3].xyz;
@@ -23,7 +27,6 @@ void vertex() {
 }
 void fragment() {
 	vec4 t = texture(tex, UV);
-	float l = dot(normalize(wn), normalize(sun_dir)) * 0.5 + 0.5;
 	float depth = mix(0.72, 1.0, 1.0 - UV.y);          // darker towards the bottom of each card
 	vec3 c = t.rgb * COLOR.rgb * tone;
 	// blossom: wherever the scan is leaf-green, paint pink instead (lighter on the sunlit clusters)
@@ -33,7 +36,7 @@ void fragment() {
 	c = mix(c, pink * mix(vec3(1.0), COLOR.rgb, 0.45) * tone, leaf);     // tone: the light of the hour (dark at night)
 	float lum = dot(c, vec3(0.3, 0.55, 0.15));
 	c = mix(c, vec3(0.86, 0.9, 0.96) * clamp(lum * 2.6, 0.35, 1.0), frost * smoothstep(0.1, 0.5, lum + (1.0 - UV.y) * 0.25));
-	ALBEDO = c * (wrap_min + wrap_gain * l) * depth;
+	ALBEDO = c * leaf_light * depth;
 	ALPHA = t.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.33;
 }

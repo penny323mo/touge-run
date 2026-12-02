@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+7ae9eb37.dirty","built_utc":"2026-12-02T08:29:15Z","commit":"7ae9eb378af5ad1c3bdb048077ab6d5c7b406727","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_7ae9eb37_1796200155767725000/","version":"0.1.0-m0"}
+[timing] frame 1: 146 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 153 ms after _ready start, - ms after START, this frame 16 ms
+PASS  versus_trk02
+      · NORMAL rival, unopposed lap on TRK-02: 71.55 s (gold target 67.98 s)
+      · player (autopilot, budget 9.0) vs EASY: won by 5.50 s
+
+T2-VERSUS SUMMARY: 1 PASS / 1 RUN / 0 FAIL

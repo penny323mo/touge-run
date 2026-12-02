@@ -82,12 +82,12 @@ func test_adapter_adds_tilt_and_auto_gas() -> void:
 func test_easy_mode_is_the_three_assists_together() -> void:
 	SaveService.wipe()
 	ControlPrefs.load_saved(true)
-	check(not ControlPrefs.easy() and not ControlPrefs.auto_brake and not ControlPrefs.steer_assist, "assists off by default")
+	check(not ControlPrefs.easy() and ControlPrefs.brake_level == 0 and ControlPrefs.steer_level == ControlPrefs.DEFAULT_STEER, "assists off by default")
 	ControlPrefs.set_easy(true)
-	check(ControlPrefs.auto_gas and ControlPrefs.auto_brake and ControlPrefs.steer_assist and ControlPrefs.easy(), "easy mode switches all three on")
-	ControlPrefs.auto_brake = false
+	check(ControlPrefs.auto_gas and ControlPrefs.brake_level == 10 and ControlPrefs.steer_level == 10 and ControlPrefs.easy(), "easy mode switches all three on")
+	ControlPrefs.brake_level = 0
 	check(not ControlPrefs.easy(), "one assist off = no longer easy mode")
-	ControlPrefs.auto_brake = true
+	ControlPrefs.brake_level = 10
 	ControlPrefs.save()
 	ControlPrefs.set_easy(false)
 	SaveService._loaded = false
@@ -99,33 +99,49 @@ func test_easy_mode_is_the_three_assists_together() -> void:
 
 
 func test_auto_brake_overrides_the_accelerator_only_when_needed() -> void:
-	var f := ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.3, 1.0, 0.0), 0.0)
+	var saved := ControlPrefs.brake_level
+	ControlPrefs.brake_level = 10
+	var f := ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.3, 1.0, 0.0), VehicleInputFrame.make(0.0, 1.0, 0.0))
 	check(f.throttle == 1.0 and f.brake == 0.0 and is_equal_approx(f.steer, 0.3), "no braking planned: the frame is untouched")
-	f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.3, 1.0, 0.0), 0.6)
+	f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.3, 1.0, 0.0), VehicleInputFrame.make(0.0, 0.35, 0.0))
+	check(is_equal_approx(f.throttle, 0.35) and f.brake == 0.0, "near the corner target, lift before braking")
+	f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.3, 1.0, 0.0), VehicleInputFrame.make(0.0, 0.0, 0.6))
 	check(f.throttle == 0.0 and is_equal_approx(f.brake, 0.6) and is_equal_approx(f.steer, 0.3), "braking planned: brake on, accelerator off, steering kept")
-	f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.0, 0.0, 1.0), 0.4)
+	f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0.0, 0.0, 1.0), VehicleInputFrame.make(0.0, 0.0, 0.4))
 	check(f.brake == 1.0, "the player's own harder braking wins")
-	check(ControlPrefs.AUTO_BRAKE_BUDGET < CarCatalog.make_spec(CarCatalog.get_def("tofu")).max_lateral_accel, "plans inside every car's grip")
+
+	var prev_lift := -1.0
+	for level in 11:
+		ControlPrefs.brake_level = level
+		var player := VehicleInputFrame.make(-0.4, 1.0, 0.0)
+		var stop := VehicleInputFrame.make(0, 0, 1)
+		f = ControlPrefs.with_auto_brake(player, stop)
+		var response := 1.0 - f.throttle + f.brake
+		var weight := pow(level / 10.0, 2) * (0.25 + 0.075 * level)
+		check(response > prev_lift and is_equal_approx(response, 2.0 * weight), "progressive pedal response %d" % level)
+		check(is_equal_approx(f.steer, -0.4) and (level > 4 or (f.throttle > 0.82 and f.brake == 0.0)), "first four steps ease off before braking")
+		prev_lift = response
+		f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0, 0, 0), stop)
+		check(is_equal_approx(f.brake, weight), "proportional when coasting %d" % level)
+		f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0, 0, 1), stop)
+		check(f.brake == 1.0, "manual full brake always wins")
+	ControlPrefs.brake_level = saved
 
 
 func test_every_assist_switches_off_and_has_a_strength() -> void:
 	var base := CarCatalog.make_spec(CarCatalog.get_def("gt"))
 	var spec := base.duplicate() as CarSpec
 	var keep := [ControlPrefs.steer_level, ControlPrefs.drift_assist, ControlPrefs.steer_sense]
-	ControlPrefs.steer_level = 0
-	ControlPrefs.apply_to_spec(spec, base)
-	check(spec.assist_strength == 0.0 and spec.drift_corner_brake == 0.0, "steering assist OFF: no road following, no corner braking")
-	ControlPrefs.steer_level = 1
-	ControlPrefs.apply_to_spec(spec, base)
-	var weak := spec.assist_strength
-	ControlPrefs.steer_level = 2
-	ControlPrefs.apply_to_spec(spec, base)
-	var mid := spec.assist_strength
-	var mid_brake := spec.drift_corner_brake
-	ControlPrefs.steer_level = 3
-	ControlPrefs.apply_to_spec(spec, base)
-	check(weak > 0.0 and mid > weak and spec.assist_strength > mid, "WEAK < MID < STRONG road following (%.2f %.2f %.2f)" % [weak, mid, spec.assist_strength])
-	check(mid_brake > 0.0 and spec.drift_corner_brake > mid_brake, "MID sheds a little corner speed, STRONG more")
+	var previous := -1.0
+	for level in 11:
+		ControlPrefs.steer_level = level
+		ControlPrefs.apply_to_spec(spec, base)
+		check(spec.assist_strength > previous and spec.drift_corner_brake == 0.0, "steering increases without braking at %d" % level)
+		if level <= 5:
+			check(is_equal_approx(spec.assist_strength, base.assist_strength * level / 5.0), "lower half evenly reaches former weak at 5")
+		if level == 10:
+			check(is_equal_approx(spec.assist_strength, 0.14) and is_equal_approx(spec.auto_drift_steer, minf(base.auto_drift_steer, 0.7)), "maximum exactly matches the old middle setting")
+		previous = spec.assist_strength
 	ControlPrefs.drift_assist = false
 	ControlPrefs.apply_to_spec(spec, base)
 	check(not spec.auto_drift, "drift assist OFF: steering hard does not start a slide by itself")
@@ -140,3 +156,27 @@ func test_every_assist_switches_off_and_has_a_strength() -> void:
 	ControlPrefs.steer_level = keep[0]
 	ControlPrefs.drift_assist = keep[1]
 	ControlPrefs.steer_sense = keep[2]
+
+
+func test_numeric_assist_saves_and_older_settings() -> void:
+	for enabled: bool in [false, true]:
+		SaveService.wipe()
+		SaveService.set_option("steer_assist", enabled)
+		ControlPrefs.load_saved(true)
+		check(ControlPrefs.steer_level == 10, "boolean-only saves retain the capped former middle/strong choice")
+	for key: String in ["steer_level", "steer_lv"]:
+		for old in (3 if key == "steer_level" else 4):
+			SaveService.wipe()
+			SaveService.set_number(key, old)
+			SaveService.set_option("auto_brake", old > 0)
+			ControlPrefs.load_saved(true)
+			check(ControlPrefs.steer_level == [0, 5, 10, 10][old] and ControlPrefs.brake_level == (10 if old > 0 else 0), "migrate %s=%d" % [key, old])
+	for level in 11:
+		ControlPrefs.steer_level = level
+		ControlPrefs.brake_level = 10 - level
+		ControlPrefs.save()
+		SaveService._loaded = false
+		ControlPrefs.load_saved(true)
+		check(ControlPrefs.steer_level == level and ControlPrefs.brake_level == 10 - level, "independent levels survive reload %d" % level)
+	SaveService.wipe()
+	ControlPrefs.load_saved(true)

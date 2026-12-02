@@ -8,16 +8,15 @@ extends RefCounted
 ## files are immutable per build). Off the web (editor, headless tests) every file is already in the
 ## project, so nothing is fetched.
 
-const DIR := "packs/"              ## next to index.html
 const LOCAL := "user://packs/"
 
 static var _mounted: Dictionary = {}
 
 
-## Directory of the page (HTTPRequest needs an absolute URL).
-static func _base_url() -> String:
+## Absolute URL of this export's pack directory, alongside index.html.
+static func _pack_url(filename: String) -> String:
 	var href := str(JavaScriptBridge.eval("window.location.href.split('?')[0].split('#')[0]", true))
-	return href.substr(0, href.rfind("/") + 1)
+	return href.substr(0, href.rfind("/") + 1) + str(BuildInfo.load_info().get("pack_dir", "packs/")) + filename
 
 
 ## Pack names a race needs: the course bake, the player's car, and the other car on the road.
@@ -88,7 +87,7 @@ static func _load_sizes(tree: SceneTree) -> void:
 	var http := HTTPRequest.new()
 	http.use_threads = false
 	tree.root.add_child(http)
-	if http.request(_base_url() + DIR + "packs.json") != OK:
+	if http.request(_pack_url("packs.json")) != OK:
 		http.queue_free()
 		return
 	var res: Array = await http.request_completed
@@ -104,7 +103,7 @@ static func _fetch_one(tree: SceneTree, name: String, progress: Callable) -> boo
 	http.use_threads = false
 	http.body_size_limit = 64 * 1024 * 1024
 	tree.root.add_child(http)
-	var err := http.request(_base_url() + DIR + name + ".pck")
+	var err := http.request(_pack_url(name + ".pck"))
 	if err != OK:
 		http.queue_free()
 		return false

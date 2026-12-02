@@ -52,6 +52,16 @@ func test_grade_is_smooth_and_drivable() -> void:
 	check(max_dgrade <= 0.004, "no sharp crests/dips")
 
 
+func test_road_lighting_normals_follow_the_grade() -> void:
+	var path := TrackPath.from_segments([["S", 80.0, 0.08], ["R", 45.0, 90.0, -0.08]])
+	for run: TrackPath in [path, path.reversed()]:
+		var mesh := TrackBuilder._ribbon(run, -3.5, 3.5, 0.0, 0.0, true)
+		var normals: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+		for i in run.count():
+			for n: Vector3 in [normals[2 * i], normals[2 * i + 1]]:
+				check(n.y > 0.0 and absf(n.dot(run.forward(i))) < 0.001, "road normal follows grade at sample %d" % i)
+
+
 func test_bake_matches_centreline_for_every_track() -> void:
 	for def: Dictionary in TrackCatalog.every():
 		var key := TrackCatalog.file_key(def)

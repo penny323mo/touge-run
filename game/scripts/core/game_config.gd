@@ -16,6 +16,38 @@ static var rally: bool = false       ## endless rally stage (random road, checkp
 static var long_course: bool = false ## menu: the LONG version of the selected course, where it has one
 static var drift: bool = false       ## drift attack: the course is scored on drift points against a time limit (own records)
 static var rally_seed: int = 0        ## 0 = pick a new stage at the next start
+static var daily_date: String = ""
+
+
+static func today_in_macau() -> String:
+	return Time.get_date_string_from_unix_time(int(Time.get_unix_time_from_system()) + 8 * 3600)
+
+
+static func valid_daily_date(day: String) -> bool:
+	var parts := day.split("-")
+	if day.length() != 10 or parts.size() != 3 or not day.replace("-", "").is_valid_int():
+		return false
+	var year := int(parts[0])
+	var month := int(parts[1])
+	var dom := int(parts[2])
+	if year < 2026 or year > 2099 or month < 1 or month > 12 or dom < 1:
+		return false
+	var limits := [31, 29 if year % 4 == 0 else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+	return dom <= int(limits[month - 1]) and day == "%04d-%02d-%02d" % [year, month, dom]
+
+
+static func start_daily(day: String) -> void:
+	set_mode_index(Rival.LEVELS.size() + 4)
+	daily_date = day
+	rally_seed = int(day.replace("-", ""))
+	car_id = ["gt", "tofu", "coupe"][rally_seed % 3]
+	track_id = "TRK-01"
+	online = false
+	reverse = false
+	long_course = false
+	time_of_day = ""
+	weather = ""
+	query_applied = true
 static var chase_lead: bool = false  ## chase battle the other way round: the player starts in front, the rival hunts
 static var chase: bool = false       ## chase battle: the rival (CHASE_LEVEL) starts ahead; implies versus = CHASE_LEVEL
 const LEAD_LEVEL := 2       ## NORMAL pace when it is the rival doing the hunting
@@ -68,6 +100,7 @@ static func mode_index() -> int:
 
 
 static func set_mode_index(i: int) -> void:
+	daily_date = ""
 	var n := Rival.LEVELS.size() + 6
 	i = posmod(i, n)
 	drift = i == n - 1

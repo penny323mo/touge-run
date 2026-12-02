@@ -5,6 +5,7 @@ extends RefCounted
 
 var path: TrackPath
 var lat_accel_budget: float = 7.5   ## m/s² used to choose corner speed
+var tight_bend_extra_grip: float = 0.0   ## extra lateral acceleration available when sliding in tight bends
 var brake_decel: float = 6.5        ## m/s² assumed when planning braking
 var max_speed: float = 43.0
 var index: int = 0
@@ -47,7 +48,8 @@ func drive(car: ArcadeCar) -> VehicleInputFrame:
 		var k := absf(path.curvature[i])
 		if k > 0.0:
 			var dist := (i - index) * TrackPath.DS
-			var corner_v := sqrt(lat_accel_budget / k)
+			var budget := lat_accel_budget + tight_bend_extra_grip * smoothstep(0.01, 0.02, k)
+			var corner_v := sqrt(budget / k)
 			allowed = minf(allowed, sqrt(corner_v * corner_v + 2.0 * brake_decel * dist))
 	if v < allowed - 1.0:
 		f.throttle = 1.0

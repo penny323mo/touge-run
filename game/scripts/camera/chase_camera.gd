@@ -3,10 +3,10 @@ extends Camera3D
 ## Third-person chase camera (Master Plan §7). Frame-rate-independent smoothing; blends
 ## follow direction between heading and velocity while drifting so the road stays visible.
 
-@export var distance: float = 4.3
+@export var distance: float = 5.8
 var ignore: Array[RID] = []          ## bodies the wall-avoidance ray passes through (the rival car)
-@export var height: float = 2.0
-@export var look_ahead: float = 5.0
+@export var height: float = 2.65
+@export var look_ahead: float = 6.8
 @export var fov_min: float = 58.0
 @export var fov_max: float = 77.0   ## wide at top speed: the main sense-of-speed cue
 @export var follow_rate: float = 7.0      ## 1/s

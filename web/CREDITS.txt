@@ -4,6 +4,7 @@ Car model: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group Gmb
   Licensed under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
   Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
   Changes: rescaled; logo/plate and tyre sidewall textures removed; interior hidden; materials re-authored.
+  The Touge Run app icon is an illustration based on the in-game Car Concept.
   The license excludes logos and trademarks; none are used.
 
 Textures, sky panorama and tree sources: Poly Haven — CC0 1.0 — https://polyhaven.com/license

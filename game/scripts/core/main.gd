@@ -38,6 +38,9 @@ var _go: AudioStreamPlayer
 var _music: AudioStreamPlayer
 var _split_text: String = ""
 var _record_splits: Array = []
+var _practice: SectorPractice
+var _practising := false
+var _race_title := ""
 var _first_query: bool = false
 var _auto: PathDriver
 var _auto_hold: float = 0.0
@@ -53,7 +56,7 @@ var _wall_hit_pending: bool = false
 var best_drift: int = 0
 var _ghost_index: int = -1
 var ghost_is_pace: bool = false
-var _brake_plan: PathDriver                   ## speed plan behind the automatic brake (ControlPrefs.auto_brake)
+var _brake_plan: PathDriver                   ## speed plan behind the automatic brake (brake_level > 0)
 var _base_spec: CarSpec                       ## the car as built, before the player's assist settings          ## the car's own corner-entry speed shedding, before steering assist
 var _tilt_state: String = "off"               ## motion-sensor state reported by the web shell
 const TRAFFIC_PACE_FACTOR := GameConfig.TRAFFIC_PACE_FACTOR
@@ -192,8 +195,8 @@ func _ready() -> void:
 			GameConfig.traffic = false
 			ControlPrefs.load_saved()
 			ControlPrefs.auto_gas = false          # the same driving help for both players: normal
-			ControlPrefs.auto_brake = false        # (not saved: the player's own choice is back after the race)
-			ControlPrefs.steer_level = 1          # WEAK steering assist, drift assist on, MID sensitivity: the same for both
+			ControlPrefs.brake_level = 0        # (not saved: the player's own choice is back after the race)
+			ControlPrefs.steer_level = ControlPrefs.WEAK_LEVEL  # WEAK steering assist, drift assist on, MID sensitivity: the same for both
 			ControlPrefs.drift_assist = true
 			ControlPrefs.steer_sense = 1
 			GameConfig.chase = false
@@ -355,11 +358,11 @@ func _ready() -> void:
 	hud.auto_gas_button.pressed.connect(func() -> void:
 		ControlPrefs.auto_gas = not ControlPrefs.auto_gas
 		_apply_controls(true))
-	hud.auto_brake_button.pressed.connect(func() -> void:
-		ControlPrefs.auto_brake = not ControlPrefs.auto_brake
+	hud.auto_brake_button.level_changed.connect(func(level: int) -> void:
+		ControlPrefs.brake_level = level
 		_apply_controls(true))
-	hud.steer_assist_button.pressed.connect(func() -> void:
-		ControlPrefs.steer_level = (ControlPrefs.steer_level + 1) % ControlPrefs.STEER_LEVELS
+	hud.steer_assist_button.level_changed.connect(func(level: int) -> void:
+		ControlPrefs.steer_level = level
 		_apply_controls(true))
 	hud.drift_assist_button.pressed.connect(func() -> void:
 		ControlPrefs.drift_assist = not ControlPrefs.drift_assist
@@ -383,7 +386,12 @@ func _ready() -> void:
 	hud.retry_button.pressed.connect(restart_run)
 	hud.results_menu_button.pressed.connect(go_to_menu)
 	hud.next_button.pressed.connect(next_course)
+	hud.result_action.pressed.connect(_on_result_action)
 	hud.title_text = "%s%s%s  /  %s" % [Loc.t(track_def.get("name", "")), Loc.t(" (LONG)") if track_def.has("base") else "", Loc.t(" (REVERSE)") if reverse else "", car_def.get("name", "")]
+	if not GameConfig.daily_date.is_empty():
+		hud.title_text = "%s  %s  /  %s" % [Loc.t("DAILY RALLY"), GameConfig.daily_date, car_def["name"]]
+		hud.timer_label = Loc.t("DAILY RALLY")
+		hud.next_button.text = Loc.t("FREE RALLY")
 	if rival != null and net != null:
 		hud.title_text += "  /  " + Loc.t("ONLINE BATTLE") + "  " + Loc.t("PLAYER %d" % net.room.seat)
 	elif rival != null:
@@ -722,17 +730,18 @@ func _car_contact(dt: float) -> void:
 	car.nudge(-dv)
 
 
-## Night themes: headlights on the car plus a soft street-light fill that travels with it.
+## One shared beam for the two headlamps. On unlit stages a soft cool bounce reveals the car.
 func _add_car_lights() -> void:
 	if theme.get("headlight", false):
+		var unlit_stage := bool(theme["fill_light"])
 		var beam := SpotLight3D.new()
 		beam.name = "Headlight"
-		beam.position = Vector3(0, 0.7, -1.7)
-		beam.rotation_degrees = Vector3(-5.0, 0, 0)
-		beam.spot_range = 55.0
-		beam.spot_angle = 34.0
-		beam.spot_attenuation = 0.7
-		beam.light_energy = 7.0
+		beam.position = Vector3(0, 0.78, -1.7)
+		beam.rotation_degrees = Vector3(-3.0, 0, 0)
+		beam.spot_range = 72.0 if unlit_stage else 55.0
+		beam.spot_angle = 31.0
+		beam.spot_attenuation = 0.16 if unlit_stage else 0.7
+		beam.light_energy = 18.0 if unlit_stage else 7.0
 		beam.light_color = Color(1.0, 0.96, 0.86)
 		beam.shadow_enabled = false
 		car.visual_root.add_child(beam)
@@ -741,16 +750,17 @@ func _add_car_lights() -> void:
 			var rb := beam.duplicate() as SpotLight3D
 			rb.name = "RivalHeadlight"
 			rb.spot_range = 30.0
+			rb.spot_attenuation = 0.7
 			rb.light_energy = 4.0
 			rival.visual_root.add_child(rb)
 	if theme.get("fill_light", false):
 		var fill := OmniLight3D.new()
 		fill.name = "StreetFill"
-		fill.position = Vector3(0, 7.0, 1.0)
-		fill.omni_range = 30.0
+		fill.position = Vector3(-2.0, 5.0, 2.5)
+		fill.omni_range = 13.0
 		fill.omni_attenuation = 0.8
 		fill.light_energy = float(theme.get("fill_energy", 4.5))
-		fill.light_color = Color(1.0, 0.82, 0.58)
+		fill.light_color = Color(0.8, 0.85, 1.0)
 		fill.shadow_enabled = false
 		car.add_child(fill)
 
@@ -760,13 +770,17 @@ func _add_car_lights() -> void:
 func set_shadows(on: bool) -> void:
 	shadows_on = on
 	sun.shadow_enabled = on
+	# Leaf shadows need a canopy and direct sun. Night headlights should illuminate clean asphalt.
+	var shade := 0.0
+	if not on and bool(theme["shadows"]) and int(theme["bake"]["tree_count"]) > 0:
+		shade = clampf(float(theme["sun_energy"]) * 0.23, 0.0, 0.32)
 	var track := get_node_or_null("Track")
 	if track is RallyStage:
-		(track as RallyStage).set_shade(0.0 if on else 0.4)
+		(track as RallyStage).set_shade(shade)
 	elif track != null:
 		for key: String in ["road_material", "terrain_material"]:
 			if track.has_meta(key):
-				(track.get_meta(key) as ShaderMaterial).set_shader_parameter("shade_strength", 0.0 if on else 0.4)
+				(track.get_meta(key) as ShaderMaterial).set_shader_parameter("shade_strength", shade)
 
 
 func _auto_quality(stats: Dictionary) -> void:
@@ -929,9 +943,9 @@ func _on_frame(frame: VehicleInputFrame) -> void:
 		frame = _auto.drive(car)               # dev aid ?auto=1: the test autopilot drives (browser end-to-end checks)
 		if director.elapsed < _auto_hold:      # ?autohold=0.5: the autopilot leaves the line late (finish-gap tests)
 			frame = VehicleInputFrame.new()
-	elif ControlPrefs.auto_brake and _brake_plan != null and director != null and not director.input_locked():
+	elif ControlPrefs.brake_level > 0 and _brake_plan != null and director != null and not director.input_locked():
 		_brake_plan.index = _progress_index
-		frame = ControlPrefs.with_auto_brake(frame, _brake_plan.drive(car).brake)
+		frame = ControlPrefs.with_auto_brake(frame, _brake_plan.drive(car))
 	if _menu_open:
 		frame = VehicleInputFrame.new()          # online pause menu over a running race: hands off
 	if frame.reset:
@@ -958,9 +972,14 @@ func _apply_controls(save: bool) -> void:
 			ControlPrefs.save()
 	input_adapter.auto_gas = ControlPrefs.auto_gas
 	ControlPrefs.apply_to_spec(car.spec, _base_spec)
-	if ControlPrefs.auto_brake and track_path != null and _brake_plan == null:
-		_brake_plan = PathDriver.new(track_path)
-		_brake_plan.lat_accel_budget = ControlPrefs.AUTO_BRAKE_BUDGET * float(theme["grip"])
+	if ControlPrefs.brake_level > 0 and track_path != null:
+		if _brake_plan == null:
+			_brake_plan = PathDriver.new(track_path)
+		# A fast sweeper stays on tyre grip. Only tight turns get an allowance for a slide.
+		# Both cornering limits and brake force already include surface grip.
+		_brake_plan.lat_accel_budget = car.spec.max_lateral_accel * 0.95
+		_brake_plan.tight_bend_extra_grip = (car.spec.drift_max_lateral_accel - car.spec.max_lateral_accel) * 0.4 if car.spec.auto_drift else 0.0
+		_brake_plan.brake_decel = car.spec.brake_force * 0.85
 		_brake_plan.max_speed = car.spec.max_speed
 	web.tilt_enable(ControlPrefs.tilt)
 	if not ControlPrefs.tilt:
@@ -1006,7 +1025,9 @@ func restart_run() -> void:
 	if stage != null:
 		stage.rebuild()                       # the same stage again from the start line
 		rally.reset()
-	car.reset_to_spawn(_spawn)
+	var grid_s := track_path.distance_at(track_path.nearest_index(_spawn.origin))
+	var launch_s := _practice.approach_s(track_path, grid_s) if _practising else grid_s
+	car.reset_to_spawn(TrackBuilder.spawn_transform(track_path, launch_s) if _practising else _spawn)
 	if rival != null:
 		rival.reset_to_spawn(_rival_spawn)
 		rival_driver.index = track_path.nearest_index(rival.global_position)
@@ -1021,7 +1042,11 @@ func restart_run() -> void:
 	if car_fx != null:
 		car_fx.clear_marks()
 	camera.snap_to_target()
-	_progress_index = track_path.nearest_index(car.global_position)
+	_progress_index = track_path.index_at(launch_s)
+	if _auto != null:
+		_auto.index = _progress_index
+	if _brake_plan != null:
+		_brake_plan.index = _progress_index
 	new_record = false
 	hud.results = {}
 	_split_text = ""
@@ -1032,8 +1057,18 @@ func restart_run() -> void:
 	ghost_rec.clear()
 	_ghost_index = -1
 	_wall_hit_pending = false
-	_run_counts = _auto == null
+	_run_counts = _auto == null and not _practising
 	director.start(track_path.length, track_path.distance_at(_progress_index), true)
+	if _practising:
+		director.checkpoints.clear()
+		director.finish_s = _practice.finish_s
+		director.timing_gate = _practice.start_s if _practice.sector > 1 else -1.0
+		_ghost_index = track_path.index_at(_practice.start_s)
+		hud.title_text = Loc.t("PRACTISE SECTOR %d") % _practice.sector
+		hud.timer_label = hud.title_text
+		best_ms = SaveService.best_ms(_practice.record_key(_key()), car_def["id"])
+		hud.next_button.text = Loc.t("FULL RACE")
+		hud.split_delta_ms = Hud.NO_DELTA
 	director.valid = director.valid and _run_counts
 	_rally_open_road()
 
@@ -1065,6 +1100,14 @@ func _pace_ms() -> int:
 
 
 func _on_finished(final_ms: int) -> void:
+	if _practising:
+		var practice_key := _practice.record_key(_key())
+		if _auto == null:
+			SaveService.submit(practice_key, car_def["id"], final_ms)
+		best_ms = SaveService.best_ms(practice_key, car_def["id"])
+		hud.results = {"practice": _practice.sector, "final_ms": final_ms,
+			"reference_ms": _practice.reference_ms, "best_ms": best_ms}
+		return
 	if net != null:
 		_net_fin_ms = Time.get_ticks_msec()
 	if net != null and _net_go_ms > 0:
@@ -1090,6 +1133,14 @@ func _on_finished(final_ms: int) -> void:
 		SaveService.set_option("help_done", true)
 	var key := _key()
 	var prev := SaveService.best_ms(key, car_def["id"])
+	var reference_elapsed := SaveService.best_elapsed(key, car_def["id"])
+	if reference_elapsed == 0 and ghost_play != null and not ghost_is_pace:
+		reference_elapsed = roundi(ghost_play.duration() * 1000.0)
+	_practice = null
+	if director.valid and rival == null and net == null and stage == null and traffic == null and not drift_run and director.splits_ms.size() == 2:
+		var previous := _record_splits.duplicate()
+		previous.append(reference_elapsed)
+		_practice = SectorPractice.choose(director, track_path.distance_at(track_path.nearest_index(_spawn.origin)), previous)
 	drift_score.bank()
 	var drift_record := false
 	if drift_run:                             # points are the result: no lap record, no ghost; a run that timed out still counts
@@ -1104,7 +1155,7 @@ func _on_finished(final_ms: int) -> void:
 		# The ghost is always the run that holds the record.
 		if new_record:
 			_record_splits = Array(director.splits_ms)
-			SaveService.set_best_splits(key, car_def["id"], _record_splits)
+			SaveService.set_best_splits(key, car_def["id"], _record_splits, director.time_ms())
 			ghost_rec.save(key, car_def["id"])
 			ghost_play = ghost_rec
 			ghost_rec = GhostRun.new()
@@ -1121,12 +1172,23 @@ func _on_finished(final_ms: int) -> void:
 		hud.results["drift_run"] = {"points": drift_score.total, "best": best_drift, "new_best": drift_record, "timed_out": _drift_timed_out,
 			"medal": DriftRules.rank_for(drift_score.total, _pace_ms()), "best_chain": drift_score.best_chain}
 	if stage != null:
-		var best_m := SaveService.number("rally_best_m", 0)
+		var distance_key := "rally_best_m" if GameConfig.daily_date.is_empty() else "daily_rally_" + GameConfig.daily_date
+		var best_m := SaveService.number(distance_key, 0)
 		var dist := int(rally.distance_m)
-		var is_best := RallyRules.is_new_best(dist, best_m)
+		var is_best := _run_counts and RallyRules.is_new_best(dist, best_m)
 		if is_best:
-			SaveService.set_number("rally_best_m", dist)
-		hud.results["rally"] = {"distance_m": dist, "best_m": maxi(best_m, dist), "new_best": is_best, "gates": rally.gates, "seed": stage.stage_seed, "look": RallyStage.LOOK_NAMES[track_def["theme"]]}
+			best_m = dist
+			SaveService.set_number(distance_key, best_m)
+		hud.results["rally"] = {"distance_m": dist, "best_m": best_m, "new_best": is_best, "gates": rally.gates, "seed": stage.stage_seed, "look": RallyStage.LOOK_NAMES[track_def["theme"]]}
+	if _practice != null:
+		_practice.set_reference(_record_splits, director.time_ms() if new_record else reference_elapsed)
+		hud.result_action.text = Loc.t("PRACTISE SECTOR %d") % _practice.sector
+		if _practice.loss_ms > 0:
+			hud.result_action.text += "   " + Loc.t("LOST %.2f s") % (_practice.loss_ms / 1000.0)
+		hud.result_action.show()
+	elif stage != null and not GameConfig.daily_date.is_empty() and web.enabled:
+		hud.result_action.text = Loc.t("SHARE CHALLENGE")
+		hud.result_action.show()
 	if traffic != null:
 		hud.results["traffic"] = {"overtakes": traffic.overtakes, "hits": traffic.hits, "total": traffic.total()}
 	if rival != null:
@@ -1168,10 +1230,12 @@ func _process(delta: float) -> void:
 	hud.new_record = new_record and finished
 	hud.countdown = director.countdown_number() if director != null else 0
 	hud.free_rev_rpm = CarFx.free_rev_rpm(car_fx.rev_throttle) if car_fx != null else 0.0
-	hud.go_flash = director != null and director.phase == RaceDirector.Phase.RUNNING and director.elapsed < 0.9
+	hud.go_flash = director != null and director.phase == RaceDirector.Phase.RUNNING and director.timing_gate < 0.0 and director.elapsed < 0.9
 	hud.penalty_ms = director.penalty_ms if director != null else 0
 	_split_timer = maxf(_split_timer - delta, 0.0)
 	hud.split_text = _split_text if _split_timer > 0.0 else ""
+	if _practising and director.timing_gate >= 0.0 and director.phase == RaceDirector.Phase.RUNNING:
+		hud.split_text = Loc.t("TIMING STARTS IN %d m") % maxi(0, roundi(director.timing_gate - track_path.distance_at(_progress_index)))
 	hud.drift = drift_score
 	hud.ghost_gap_s = _ghost_gap()
 	hud.ghost_label = "PACE" if ghost_is_pace else "BEST"
@@ -1208,7 +1272,8 @@ func _process(delta: float) -> void:
 			"race": race,
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
 			"controls": {"tilt": ControlPrefs.tilt, "tilt_state": _tilt_state, "tilt_level": ControlPrefs.tilt_level, "tilt_steer": snappedf(input_adapter.tilt_steer, 0.001),
-				"auto_gas": ControlPrefs.auto_gas, "auto_brake": ControlPrefs.auto_brake, "steer_assist": ControlPrefs.steer_assist, "panel": hud.controls_panel.visible},
+				"auto_gas": ControlPrefs.auto_gas, "auto_brake": ControlPrefs.brake_level > 0, "steer_assist": ControlPrefs.steer_level > 0,
+				"brake_level": ControlPrefs.brake_level, "steer_level": ControlPrefs.steer_level, "panel": hud.controls_panel.visible},
 			"drift_run": {"on": drift_run, "left_s": snappedf(hud.drift_left_s, 0.01) if drift_run and not is_nan(hud.drift_left_s) else 0.0, "goal": hud.drift_goal, "result": hud.results.get("drift_run", {})},
 			"rally": {"on": stage != null, "look": String(track_def["theme"]) if stage != null else "", "seed": stage.stage_seed if stage != null else 0, "time_left": snappedf(rally.time_left, 0.01) if rally != null else 0.0, "distance_m": snappedf(rally.distance_m, 0.1) if rally != null else 0.0,
 				"gates": rally.gates if rally != null else 0, "over": rally != null and rally.over, "chunks_live": stage.chunks.size() if stage != null else 0, "chunks_built": stage.chunks_built if stage != null else 0,
@@ -1230,6 +1295,8 @@ func _update_run(delta: float) -> void:
 	_progress_index = track_path.nearest_index(car.global_position, _progress_index)
 	var s := track_path.distance_at(_progress_index)
 	_progress = s / track_path.length
+	if _practising:
+		_progress = clampf(inverse_lerp(_practice.start_s, _practice.finish_s, s), 0.0, 1.0)
 	var laps := int(track_def.get("laps", 1))
 	if laps > 1 and lap_length > 0.0 and stage == null:
 		var lap := clampi(int(s / lap_length) + 1, 1, laps)
@@ -1246,7 +1313,7 @@ func _update_run(delta: float) -> void:
 	if stage != null:
 		_update_rally(delta, s, running)
 	if running:
-		if stage == null:
+		if stage == null and not _practising:
 			ghost_rec.record(director.elapsed, car.global_position, car.state.heading)
 		var t := car.telemetry
 		var lat := absf((car.global_position - track_path.positions[_progress_index]).dot(track_path.right(_progress_index)))
@@ -1322,8 +1389,8 @@ func _update_ghost(running: bool) -> void:
 		return
 	if ghost_node == null:
 		_build_ghost()
-	var t := director.elapsed
-	ghost_node.visible = running and t <= ghost_play.duration() + 0.5
+	var t := _ghost_time()
+	ghost_node.visible = running and t >= 0.0 and t <= ghost_play.duration() + 0.5
 	hud.ghost_visible = ghost_node.visible
 	if not ghost_node.visible:
 		return
@@ -1339,11 +1406,19 @@ func _update_ghost(running: bool) -> void:
 
 
 ## Seconds ahead (+) or behind (-) of the ghost at the player's current point on the road; NAN if none.
+func _ghost_time() -> float:
+	if _practising:
+		if director.timing_gate >= 0.0 or ghost_is_pace or _practice.reference_ms <= 0:
+			return -1.0
+		return _practice.reference_start_ms / 1000.0 + director.elapsed
+	return director.elapsed
+
+
 func _ghost_gap() -> float:
 	if ghost_play == null or director == null or director.phase != RaceDirector.Phase.RUNNING or director.elapsed < 1.0:
 		return NAN
-	var t := director.elapsed
-	if t > ghost_play.duration():
+	var t := _ghost_time()
+	if t < 0.0 or t > ghost_play.duration():
 		return NAN
 	var gp: Vector3 = ghost_play.sample(t)["pos"]
 	_ghost_index = track_path.nearest_index(gp, _ghost_index)
@@ -1352,11 +1427,33 @@ func _ghost_gap() -> float:
 
 
 ## Results screen: same car and direction on the next course in the list.
+func _on_result_action() -> void:
+	if _practice != null and hud.results_panel.visible:
+		_race_title = hud.title_text
+		_practising = true
+		restart_run()
+	elif stage != null and not GameConfig.daily_date.is_empty() and web.enabled:
+		var metres := int(hud.results["rally"]["distance_m"])
+		var caption := Loc.t("I drove %.2f km in the Touge Run daily rally. Your turn!") % (metres / 1000.0)
+		var shell := JavaScriptBridge.get_interface("window")
+		shell.__tougeShareDaily(GameConfig.daily_date, caption, Loc.t("SHARE CHALLENGE"), Loc.t("COPY LINK"), Loc.t("CLOSE"))
+
+
 func next_course() -> void:
+	if _practising:
+		_practising = false
+		_practice = null
+		hud.title_text = _race_title
+		hud.timer_label = ""
+		best_ms = SaveService.best_ms(_key(), car_def["id"])
+		hud.next_button.text = Loc.t("NEXT COURSE")
+		restart_run()
+		return
 	if net != null:                       # online: the course is PLAYER 1's choice in the room
 		GameConfig.menu_page = 7
 		go_to_menu()
 		return
+	GameConfig.daily_date = ""
 	GameConfig.rally_seed = 0             # rally: "next" = another random stage
 	GameConfig.track_id = GameConfig.next_track_id(track_def.get("id", GameConfig.track_id))
 	get_tree().paused = false
@@ -1364,6 +1461,10 @@ func next_course() -> void:
 
 
 func go_to_menu() -> void:
+	if not GameConfig.daily_date.is_empty():
+		GameConfig.daily_date = ""
+		GameConfig.rally_seed = 0
+		GameConfig.versus_restored = false
 	get_tree().paused = false
 	if net != null:
 		ControlPrefs.load_saved(true)          # the player's own driving help again

@@ -4,9 +4,7 @@ extends RefCounted
 ##   tilt        steer by rolling the phone like a wheel (motion sensor) instead of / as well as the stick
 ##   tilt_level  how far the phone must be rolled for full lock (0 low .. 2 high sensitivity)
 ##   auto_gas    the accelerator is held for the player; BRAKE lifts it
-##   auto_brake  the car brakes itself down to a speed the next bends can be taken at on grip
-##   steer_assist  the car follows the road much more strongly by itself
-## "Easy mode" is simply auto_gas + auto_brake + steer_assist together.
+##   brake_level and steer_level are independent, from 0 (off) to 10.
 
 const TILT_LOCK_DEG: Array[float] = [38.0, 27.0, 18.0]
 const TILT_NAMES: Array[String] = ["LOW", "MID", "HIGH"]
@@ -18,38 +16,29 @@ const TILT_MIN_PLANE_G := 2.5
 static var tilt: bool = false
 static var tilt_level: int = 1
 static var auto_gas: bool = false
-static var auto_brake: bool = false
-## Steering assist level (Penny 2026-11-18: every assist must switch OFF and have a strength):
-## 0 OFF  = none: no road following, no nose return, no corner braking, no anti-over-rotation
-## 1 WEAK = a light road following (CarSpec.assist_strength)
-## 2 MID    = between the two (Penny 2026-11-18: WEAK and STRONG were too far apart)
-## 3 STRONG = strong road following, corner-entry speed shedding, anti-over-rotation, easier slides
-static var steer_level: int = 2          ## default MID (Penny 2026-11-18)
+const MAX_LEVEL := 10
+const WEAK_LEVEL := 5
+const DEFAULT_STEER := 3
+static var brake_level: int = 0:
+	set(value):
+		brake_level = clampi(value, 0, MAX_LEVEL)
+static var steer_level: int = DEFAULT_STEER:
+	set(value):
+		steer_level = clampi(value, 0, MAX_LEVEL)
 ## Drift assist: pushing the steering hard (or a brake tap while steering) starts a slide by itself.
 ## OFF: only the handbrake (or a car really sliding) starts one.
 static var drift_assist: bool = true
 ## Steering sensitivity 0 LOW / 1 MID / 2 HIGH: stick curve, how fast the wheels turn, and how much
 ## lock is left at speed. (Above ~25 km/h the tyres' grip is what limits the turn, at every setting.)
 static var steer_sense: int = 1
-const LEVEL_NAMES: Array[String] = ["OFF", "WEAK", "MID", "STRONG"]
-const STEER_LEVELS := 4
-## MID: road following share, corner-entry shedding (m/s²), auto-drift steering threshold
-const MID_ASSIST_STRENGTH := 0.35
-const MID_CORNER_BRAKE := 4.0
-const WEAK_CORNER_BRAKE := 2.0          ## corner-entry shedding (m/s²) per level: WEAK 2, MID 4, STRONG 10 (Penny 2026-11-18)
+## The old middle setting is the ceiling for steering and drift entry.
+const MID_ASSIST_STRENGTH := 0.14
 const MID_AUTO_DRIFT := 0.7
 const SENSE_NAMES: Array[String] = ["LOW", "MID", "HIGH"]
 const SENSE_CURVE: Array[float] = [1.6, 1.35, 1.0]          ## stick response exponent (> 1 = finer near the centre)
 const SENSE_RESPONSE: Array[float] = [0.8, 1.0, 1.5]        ## x CarSpec.steering_response
 const SENSE_HIGH_LOCK: Array[float] = [0.8, 1.0, 1.7]       ## x CarSpec.steering_limit_high_speed
 static var _loaded: bool = false
-
-## STEER ASSIST: STRONG (kept for the easy-mode switch and older code paths).
-static var steer_assist: bool:
-	get:
-		return steer_level == 3
-	set(v):
-		steer_level = 3 if v else mini(steer_level, 2)
 
 
 static func load_saved(force: bool = false) -> void:
@@ -59,12 +48,18 @@ static func load_saved(force: bool = false) -> void:
 	tilt = SaveService.option("tilt", false)
 	tilt_level = clampi(SaveService.number("tilt_level", 1), 0, TILT_LOCK_DEG.size() - 1)
 	auto_gas = SaveService.option("auto_gas", false)
-	auto_brake = SaveService.option("auto_brake", false)
-	var strong_before := SaveService.option("steer_assist", false)        # saves from before the levels
-	# "steer_level" held 0..2 (OFF/WEAK/STRONG) before MID came in; "steer_lv" is 0..3
-	var old := SaveService.number("steer_level", -1)
-	var from_old := 3 if (old >= 2 or strong_before) else (old if old >= 0 else 2)    # nothing saved: MID
-	steer_level = clampi(SaveService.number("steer_lv", from_old), 0, STEER_LEVELS - 1)
+	brake_level = SaveService.number("brake_level_10", MAX_LEVEL if SaveService.option("auto_brake", false) else 0)
+	# steer_lv replaced the older steer_level when middle was introduced.
+	# The old middle and strong choices both migrate to the new ceiling.
+	var legacy := SaveService.number("steer_lv", -1)
+	if legacy < 0:
+		legacy = SaveService.number("steer_level", -1)
+		if SaveService.option("steer_assist", false) or legacy >= 2:
+			legacy = 3
+		elif legacy < 0 and SaveService.number("steer_assist", -1) >= 0:
+			legacy = 2
+	var migrated: int = DEFAULT_STEER if legacy < 0 else [0, WEAK_LEVEL, MAX_LEVEL, MAX_LEVEL][clampi(legacy, 0, 3)]
+	steer_level = SaveService.number("steer_level_10", migrated)
 	drift_assist = SaveService.option("drift_assist", true)
 	steer_sense = clampi(SaveService.number("steer_sense", 1), 0, 2)
 
@@ -73,9 +68,8 @@ static func save() -> void:
 	SaveService.set_option("tilt", tilt)
 	SaveService.set_number("tilt_level", tilt_level)
 	SaveService.set_option("auto_gas", auto_gas)
-	SaveService.set_option("auto_brake", auto_brake)
-	SaveService.set_option("steer_assist", steer_assist)
-	SaveService.set_number("steer_lv", steer_level)
+	SaveService.set_number("brake_level_10", brake_level)
+	SaveService.set_number("steer_level_10", steer_level)
 	SaveService.set_option("drift_assist", drift_assist)
 	SaveService.set_number("steer_sense", steer_sense)
 
@@ -87,65 +81,38 @@ static func save_tilt() -> void:
 	SaveService.set_number("tilt_level", tilt_level)
 
 
-## Cornering budget (m/s², before the surface's grip factor) the automatic brake plans with: a safe
-## grip line, slower than a good driver but never into the rail.
-const AUTO_BRAKE_BUDGET := 8.5
-## Share of the road's curvature the car follows by itself with steering assist on (normal: CarSpec.assist_strength).
-const STEER_ASSIST_STRENGTH := 0.8
-## Corner-entry speed shedding (m/s²) with steering assist on (normal: CarSpec.drift_corner_brake).
-const STEER_ASSIST_CORNER_BRAKE := 10.0
-## Steering past which a hard turn at speed starts a slide by itself, with steering assist on (normal: CarSpec.auto_drift_steer).
-const STEER_ASSIST_AUTO_DRIFT := 0.62
-
-
-## The player's assist settings on a car spec, from the car as built (`base`).
+## Level 5 matches the car's old weak setting. Level 10 matches its old middle setting.
 static func apply_to_spec(spec: CarSpec, base: CarSpec) -> void:
-	match steer_level:
-		0:
-			spec.assist_strength = 0.0
-			spec.drift_corner_brake = 0.0
-			spec.auto_drift_steer = base.auto_drift_steer
-		1:
-			spec.assist_strength = base.assist_strength
-			spec.drift_corner_brake = maxf(base.drift_corner_brake, WEAK_CORNER_BRAKE)
-			spec.auto_drift_steer = base.auto_drift_steer
-		2:
-			spec.assist_strength = maxf(base.assist_strength, MID_ASSIST_STRENGTH)
-			spec.drift_corner_brake = maxf(base.drift_corner_brake, MID_CORNER_BRAKE)
-			spec.auto_drift_steer = minf(base.auto_drift_steer, MID_AUTO_DRIFT)
-		_:
-			spec.assist_strength = maxf(base.assist_strength, STEER_ASSIST_STRENGTH)
-			spec.drift_corner_brake = maxf(base.drift_corner_brake, STEER_ASSIST_CORNER_BRAKE)
-			spec.auto_drift_steer = minf(base.auto_drift_steer, STEER_ASSIST_AUTO_DRIFT)
+	var upper := maxf(0.0, float(steer_level - WEAK_LEVEL) / (MAX_LEVEL - WEAK_LEVEL))
+	var weak := base.assist_strength
+	spec.assist_strength = weak * minf(float(steer_level) / WEAK_LEVEL, 1.0) + upper * (maxf(weak, MID_ASSIST_STRENGTH) - weak)
+	spec.auto_drift_steer = lerpf(base.auto_drift_steer, minf(base.auto_drift_steer, MID_AUTO_DRIFT), upper)
+	spec.drift_corner_brake = 0.0
 	spec.auto_drift = drift_assist and base.auto_drift
 	spec.steering_response = base.steering_response * SENSE_RESPONSE[steer_sense]
 	spec.steering_limit_high_speed = minf(base.steering_limit_high_speed * SENSE_HIGH_LOCK[steer_sense], base.steering_limit)
 
 
-## Steering assist button text (Loc key). Every level above OFF also slows the car before tight
-## corners, with AUTO BRAKE off too (review 2026-11-18, B139): the label says so.
-static func steer_label() -> String:
-	if steer_level == 0:
-		return "STEER ASSIST: OFF"
-	return "STEER ASSIST: %s + corner slowing" % LEVEL_NAMES[steer_level]
-
-
 static func easy() -> bool:
-	return auto_gas and auto_brake and steer_assist
+	return auto_gas and brake_level == MAX_LEVEL and steer_level == MAX_LEVEL
 
 
 static func set_easy(on: bool) -> void:
 	auto_gas = on
-	auto_brake = on
-	steer_assist = on
+	brake_level = MAX_LEVEL if on else 0
+	steer_level = MAX_LEVEL if on else 0
 
 
-## The player's frame with the automatic brake applied: when the plan wants the car slowed, the
-## brake goes on (never less than the player's own) and the accelerator comes off.
-static func with_auto_brake(frame: VehicleInputFrame, plan_brake: float) -> VehicleInputFrame:
-	if plan_brake > 0.0:
-		frame.brake = maxf(frame.brake, plan_brake)
-		frame.throttle = 0.0
+## Spend light interventions lifting the accelerator first. This avoids an incidental brake tap
+## cancelling a slide boost. A driver who already lifted gets the proportional brake directly.
+static func with_auto_brake(frame: VehicleInputFrame, plan: VehicleInputFrame) -> VehicleInputFrame:
+	var fraction := float(brake_level) / MAX_LEVEL
+	var lift := maxf(0.0, frame.throttle - plan.throttle)
+	var brake := maxf(0.0, plan.brake - frame.brake)
+	var weight := fraction * fraction * lerpf(0.25, 1.0, fraction)
+	var intervention := (lift + brake) * weight
+	frame.throttle -= minf(lift, intervention)
+	frame.brake += maxf(0.0, intervention - lift)
 	return frame
 
 

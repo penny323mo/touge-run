@@ -1,0 +1,100 @@
+ M docs/TEST_MATRIX.md
+ M game/assets/fonts/ui_tc.ttf
+ M game/assets/shaders/foliage.gdshader
+ M game/assets/shaders/road.gdshader
+ M game/scripts/ai/path_driver.gd
+ M game/scripts/camera/chase_camera.gd
+ M game/scripts/core/content_packs.gd
+ M game/scripts/core/game_config.gd
+ M game/scripts/core/main.gd
+ M game/scripts/core/save_service.gd
+ M game/scripts/core/track_builder.gd
+ M game/scripts/core/track_theme.gd
+ M game/scripts/input/control_prefs.gd
+ M game/scripts/physics/car_spec.gd
+ M game/scripts/race/race_director.gd
+ M game/scripts/race/track_catalog.gd
+ M game/scripts/ui/hud.gd
+ M game/scripts/ui/loc.gd
+ M game/scripts/ui/menu.gd
+ M project.godot
+ M tests/integration/run_easy_mode.gd
+ M tests/integration/run_menu.gd
+ M tests/integration/run_online.gd
+ M tests/integration/run_race_flow.gd
+ M tests/integration/run_rally.gd
+ M tests/integration/run_scene_tests.gd
+ M tests/integration/run_track_tests.gd
+ M tests/integration/run_traffic.gd
+ M tests/run_unit.gd
+ M tests/unit/test_car_draw_cost.gd
+ M tests/unit/test_control_prefs.gd
+ M tests/unit/test_game_config.gd
+ M tests/unit/test_save_options.gd
+ M tests/unit/test_scenery_clearance.gd
+ M tests/unit/test_track.gd
+ M tools/build_web.sh
+ M tools/deploy_vercel.sh
+ M tools/test.sh
+ M web/CREDITS.txt
+ M web/touge_shell.css
+ M web/touge_shell.js
+ M web/vercel.json
+?? AGENTS.md
+?? evidence/builds/BUILD_MANIFEST-assist-levels-b8a4baa17af0.json
+?? evidence/builds/BUILD_MANIFEST-courses-71c16f9aebe1.json
+?? evidence/builds/BUILD_MANIFEST-handling-c1df85012188.json
+?? evidence/builds/BUILD_MANIFEST-lighting-c88c444c6dba.json
+?? evidence/builds/BUILD_MANIFEST-playtest-f094581adfec.json
+?? evidence/builds/BUILD_MANIFEST-review-fixes-cf5fcc995893.json
+?? evidence/tests/assist-levels-20261127/
+?? evidence/tests/courses-20261201/
+?? evidence/tests/handling-camera-20261126/
+?? evidence/tests/handling-camera-verified-20261126/
+?? evidence/tests/lighting-20261126/
+?? evidence/tests/play-features-20261202/
+?? evidence/tests/play-features-final-20261202/
+?? evidence/tests/playtest-final-20261126/
+?? evidence/tests/review-fixes-20261126T042614Z/
+?? evidence/web/PLAYTEST-assist-levels-20261127.json
+?? evidence/web/PLAYTEST-courses-20261201.json
+?? evidence/web/PLAYTEST-final-20261126-browser.json
+?? evidence/web/PLAYTEST-handling-20261126.json
+?? evidence/web/PLAYTEST-lighting-20261126.json
+?? evidence/web/PROD-review-fixes-20261126-browser.json
+?? evidence/web/PROD-review-fixes-20261126-smoke.txt
+?? evidence/web/PROD-review-fixes-20261126-webkit.json
+?? evidence/web/assist-levels-20261127.png
+?? evidence/web/courses-20261201-menu.jpg
+?? evidence/web/handling-camera-20261126-before.png
+?? evidence/web/handling-camera-20261126-preview.png
+?? evidence/web/lighting-20261126-comparison.jpg
+?? game/assets/models/trk12_bake.json
+?? game/assets/models/trk12_bushes.res
+?? game/assets/models/trk12_terrain.res
+?? game/assets/models/trk12_trees.res
+?? game/assets/models/trk12_trees_b.res
+?? game/assets/models/trk12_tufts.res
+?? game/assets/models/trk13_bake.json
+?? game/assets/models/trk13_bushes.res
+?? game/assets/models/trk13_terrain.res
+?? game/assets/models/trk13_trees.res
+?? game/assets/models/trk13_trees_b.res
+?? game/assets/models/trk13_tufts.res
+?? game/assets/models/trk14_bake.json
+?? game/assets/models/trk14_bushes.res
+?? game/assets/models/trk14_terrain.res
+?? game/assets/models/trk14_trees.res
+?? game/assets/models/trk14_trees_b.res
+?? game/assets/touge-run-icon.png
+?? game/assets/touge-run-icon.png.import
+?? game/resources/ghosts/trk-12-rev.res
+?? game/resources/ghosts/trk-12.res
+?? game/resources/ghosts/trk-13-rev.res
+?? game/resources/ghosts/trk-13.res
+?? game/resources/ghosts/trk-14-rev.res
+?? game/resources/ghosts/trk-14.res
+?? game/scripts/race/sector_practice.gd
+?? game/scripts/race/sector_practice.gd.uid
+?? game/scripts/ui/assist_stepper.gd
+?? game/scripts/ui/assist_stepper.gd.uid

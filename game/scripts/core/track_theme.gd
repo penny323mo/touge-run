@@ -44,7 +44,7 @@ static func get_theme(name: String) -> Dictionary:
 					"tufts": true, "noise_amp": 0.7, "far_rise": 0.0, "sea_drop": 30.0, "sea_side_clear": 0.9, "buildings": false}}, true)
 		"night":
 			# Unlit mountain road at night: faint moonlight, the car's headlights do the work.
-			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.09, "sun_euler": Vector3(-52, -140, 0), "sun_energy": 0.16, "sun_color": Color(0.62, 0.72, 1.0),
+			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.18, "sun_euler": Vector3(-52, -140, 0), "sun_energy": 0.25, "sun_color": Color(0.62, 0.72, 1.0),
 				"shadows": false, "ambient_energy": 0.5, "fog_color": Color(0.02, 0.03, 0.05), "fog_density": 0.006,
 				"road_tint": Color(0.85, 0.87, 0.95), "green_tint": Color(0.4, 0.55, 0.42), "foliage_tone": Color(0.42, 0.5, 0.56),
 				"headlight": true, "fill_light": true, "fill_energy": 2.6, "chevron_radius": 75.0, "reflector_scale": 1.8,
@@ -74,7 +74,7 @@ static func get_theme(name: String) -> Dictionary:
 		"rally_night":
 			# Rally stage at night: headlights on gravel, black woods.
 			t = get_theme("rally")
-			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.09, "sun_euler": Vector3(-52, -140, 0), "sun_energy": 0.16, "sun_color": Color(0.62, 0.72, 1.0),
+			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.18, "sun_euler": Vector3(-52, -140, 0), "sun_energy": 0.25, "sun_color": Color(0.62, 0.72, 1.0),
 				"shadows": false, "ambient_energy": 0.5, "fog_color": Color(0.02, 0.03, 0.05), "fog_density": 0.006,
 				"road_tint": Color(0.9, 0.84, 0.78), "green_tint": Color(0.4, 0.55, 0.42), "foliage_tone": Color(0.42, 0.5, 0.56),
 				"headlight": true, "fill_light": true, "fill_energy": 2.6, "chevron_radius": 75.0, "reflector_scale": 1.8}, true)

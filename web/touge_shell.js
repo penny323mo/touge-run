@@ -7,6 +7,55 @@
     m.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
   }
   fixViewport();
+  // An invited preview can carry its deployment-scoped invitation in the fragment.
+  // Keep game links free of other URL parameters (debug starts, car overrides, etc.).
+  window.__tougeShareDaily = function (day, text, title, copyLabel, closeLabel) {
+    var url = new URL(location.pathname, location.origin);
+    url.searchParams.set('daily', day);
+    var invite = new URLSearchParams(location.hash.slice(1)).get('invite');
+    if (location.hostname.endsWith('.vercel.app') && invite && /^[a-zA-Z0-9_-]{16,128}$/.test(invite)) {
+      url.searchParams.set('_vercel_share', invite);
+      url.hash = 'invite=' + invite;
+    }
+    var payload = { title: title, text: text, url: url.href };
+    function showLink() {
+      if (document.querySelector('#touge-share-dialog')) { return; }
+      var dialog = document.createElement('dialog');
+      dialog.id = 'touge-share-dialog';
+      var label = document.createElement('label');
+      label.textContent = title;
+      var input = document.createElement('input');
+      input.value = url.href;
+      input.readOnly = true;
+      label.appendChild(input);
+      dialog.appendChild(label);
+      function action(caption, fn) {
+        var button = document.createElement('button');
+        button.textContent = caption;
+        button.onclick = fn;
+        dialog.appendChild(button);
+      }
+      if (navigator.share) {
+        action(title, function () {
+          navigator.share(payload).then(function () { dialog.close(); }).catch(function () { input.select(); });
+        });
+      }
+      action(copyLabel, function () {
+        input.select();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text + '\n' + url.href).then(function () { dialog.close(); }).catch(function () { input.select(); });
+        }
+      });
+      action(closeLabel, function () { dialog.close(); });
+      dialog.onclose = function () { dialog.remove(); };
+      document.body.appendChild(dialog);
+      dialog.showModal();
+      input.select();
+    }
+    if (navigator.share && navigator.userActivation && navigator.userActivation.isActive) {
+      navigator.share(payload).catch(function (error) { if (error.name !== 'AbortError') { showLink(); } });
+    } else { showLink(); }
+  };
   document.addEventListener('DOMContentLoaded', function () {
     fixViewport();
     var p = document.createElement('div');

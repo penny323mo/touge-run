@@ -109,6 +109,26 @@ func _run() -> void:
 		await physics_frame
 	_check(car.state.speed() < 1.0, "car is held (braked) after the finish despite throttle")
 
+	var full_best := SaveService.best_ms("TRK-02", "gt")
+	var full_ghost := FileAccess.get_file_as_bytes(GhostRun.path_for("TRK-02", "gt"))
+	_check(hud.result_action.is_visible_in_tree(), "time attack offers sector practice after the first personal lap")
+	hud.result_action.pressed.emit()
+	var drill: SectorPractice = main.get("_practice")
+	driver.index = int(main.get("_progress_index"))
+	_check(not dir.valid and dir.finish_s == drill.finish_s, "practice uses its own timing gates")
+	for tick in 6000:
+		feed.call(driver.drive(car))
+		await physics_frame
+		await process_frame
+		if dir.phase == RaceDirector.Phase.FINISHED:
+			break
+	_check(hud.results.get("practice", 0) == drill.sector and hud.results.get("best_ms", 0) == dir.final_ms(), "practice result stores the sector time")
+	_check(SaveService.best_ms("TRK-02", "gt") == full_best and FileAccess.get_file_as_bytes(GhostRun.path_for("TRK-02", "gt")) == full_ghost and SaveService.best_splits("TRK-02", "gt") == stored, "practice preserves full-run record, splits and ghost bytes")
+	hud.retry_button.pressed.emit()
+	_check(not dir.valid and dir.finish_s == drill.finish_s, "retry repeats the same drill")
+	hud.next_button.pressed.emit()
+	_check(dir.valid and dir.checkpoints.size() == 2 and dir.finish_s > path.length - 41, "full race restores its original gates and record eligibility")
+
 	# 4. retry: back at the start, countdown again, clock cleared, record kept
 	hud.retry_button.pressed.emit()
 	await physics_frame

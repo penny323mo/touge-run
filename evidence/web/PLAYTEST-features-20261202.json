@@ -1,0 +1,131 @@
+{
+  "build_utc": "2026-12-02T08:29:15Z",
+  "deployment": {
+    "id": "dpl_AWymkHhwnzdadcnWu3MF81F4iioK",
+    "target": "preview",
+    "expires": "2026-12-09T08:30:16+00:00",
+    "verified_assets": 39,
+    "build_sha256": "2aea984806e355e49713149d46520adfd5554dcd72404ef90f0ffdc6f176aa6c"
+  },
+  "browser": "macOS WebKit, emulated iPhone 13 landscape, 750 x 342 CSS pixels",
+  "physical_device_tested": false,
+  "title": "First tap on lower title area reached the four-option menu without launching a race. A second tap opened Daily Rally.",
+  "road_camera_samples": [
+    {
+      "version": "before",
+      "track": "TRK-14",
+      "reverse": false,
+      "view": [
+        750,
+        342
+      ],
+      "build": "2026-12-01T15:10:50Z",
+      "progress": 0.8568,
+      "errors": []
+    },
+    {
+      "version": "before",
+      "track": "TRK-07",
+      "reverse": false,
+      "view": [
+        750,
+        342
+      ],
+      "build": "2026-12-01T15:10:50Z",
+      "progress": 0.4189,
+      "errors": []
+    },
+    {
+      "version": "before",
+      "track": "TRK-14",
+      "reverse": true,
+      "view": [
+        750,
+        342
+      ],
+      "build": "2026-12-01T15:10:50Z",
+      "progress": 0.123,
+      "errors": []
+    },
+    {
+      "version": "after",
+      "track": "TRK-14",
+      "reverse": false,
+      "view": [
+        750,
+        342
+      ],
+      "build": "2026-12-02T08:29:15Z",
+      "progress": 0.8568,
+      "errors": []
+    },
+    {
+      "version": "after",
+      "track": "TRK-07",
+      "reverse": false,
+      "view": [
+        750,
+        342
+      ],
+      "build": "2026-12-02T08:29:15Z",
+      "progress": 0.4189,
+      "errors": []
+    },
+    {
+      "version": "after",
+      "track": "TRK-14",
+      "reverse": true,
+      "view": [
+        750,
+        342
+      ],
+      "build": "2026-12-02T08:29:15Z",
+      "progress": 0.123,
+      "errors": []
+    }
+  ],
+  "daily_rally": {
+    "browser": "WebKit iPhone 13 landscape simulation",
+    "fromMenu": {
+      "car": "gt",
+      "seed": 20261202,
+      "look": "rally",
+      "metres": 0,
+      "phase": "RUNNING",
+      "build": "2026-12-02T08:29:15Z"
+    },
+    "result": {
+      "car": "gt",
+      "seed": 20261202,
+      "look": "rally",
+      "metres": 103.8,
+      "phase": "FINISHED",
+      "build": "2026-12-02T08:29:15Z"
+    },
+    "date": "2026-12-02",
+    "fromLink": {
+      "car": "gt",
+      "seed": 20261202,
+      "look": "rally",
+      "metres": 0,
+      "phase": "RUNNING",
+      "build": "2026-12-02T08:29:15Z"
+    },
+    "errors": []
+  },
+  "prior_date_link": {
+    "seed": 20261201,
+    "car": "coupe",
+    "reverse": false,
+    "look": "rally_snow",
+    "build": "2026-12-02T08:29:15Z"
+  },
+  "sector_practice": {
+    "course": "TRK-06",
+    "full_ms": 91373,
+    "practice_ms": 31233,
+    "full_best_restored_ms": 91373,
+    "errors": [],
+    "method": "WebKit, iPhone landscape; keyboard driver completed two runs and tapped both result buttons."
+  }
+}

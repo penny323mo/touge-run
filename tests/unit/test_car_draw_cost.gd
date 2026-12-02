@@ -21,6 +21,7 @@ func _drawn(n: Node) -> int:
 
 func test_concept_body_is_one_mesh() -> void:
 	var h := Node3D.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(h)
 	var def := CarCatalog.get_def("gt")
 	CarVisualBuilder.build_visual(h, CarCatalog.make_spec(def), CarCatalog.look(def, 0))
 	var merged := h.find_child("BodyMerged", true, false) as MeshInstance3D

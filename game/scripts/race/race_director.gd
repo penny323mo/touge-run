@@ -20,6 +20,7 @@ var finish_s: float = 0.0
 var valid: bool = true                ## false for dev starts (not from the start line): no record
 var resets: int = 0
 var _last_s: float = 0.0
+var timing_gate: float = -1.0         ## sector practice run-up; clock starts as the car crosses this gate
 
 signal checkpoint_passed(index: int, time_ms: int)
 signal finished(final_ms: int)
@@ -28,6 +29,7 @@ signal countdown_tick(number: int)    ## 3, 2, 1, then 0 = GO
 
 func start(track_length: float, start_s: float, with_countdown: bool = true, sectors: int = 3) -> void:
 	finish_s = track_length - 40.0
+	timing_gate = -1.0
 	checkpoints.clear()
 	for i in range(1, sectors):
 		checkpoints.append(start_s + (finish_s - start_s) * float(i) / float(sectors))
@@ -58,6 +60,16 @@ func update(dt: float, s: float) -> void:
 				phase = Phase.RUNNING
 				_last_s = s
 		Phase.RUNNING:
+			if timing_gate >= 0.0:
+				var step := s - _last_s
+				var crossed := _last_s < timing_gate and s >= timing_gate and step <= MAX_STEP_M
+				_last_s = s
+				if not crossed:
+					return
+				elapsed = dt * (s - timing_gate) / step
+				penalty_ms = 0
+				timing_gate = -1.0
+				return
 			elapsed += dt
 			if absf(s - _last_s) > MAX_STEP_M:
 				_last_s = s           # teleport (recovery / dev): never counts as passing anything
@@ -82,7 +94,7 @@ func abort() -> void:
 
 
 func add_reset_penalty() -> void:
-	if phase == Phase.RUNNING:
+	if phase == Phase.RUNNING and timing_gate < 0.0:
 		penalty_ms += RESET_PENALTY_MS
 		resets += 1
 

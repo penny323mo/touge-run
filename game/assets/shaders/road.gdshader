@@ -44,13 +44,16 @@ void fragment() {
 	col *= 1.0 - texture(dapple, wp.xz * 0.03).r * shade_strength;
 	ALBEDO = col;
 	NORMAL_MAP = mix(texture(normal_tex, uv).rgb, texture(normal_tex, uv2).rgb, pick);
-	NORMAL_MAP_DEPTH = 1.1;
+	// Fine aggregate still reads near the tyres. At a grazing angle soften it before it sparkles.
+	float facing = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
+	float grain = mix(0.28, 0.8, smoothstep(0.06, 0.45, facing));
+	NORMAL_MAP_DEPTH = grain;
 	ROUGHNESS = clamp(mix(texture(rough_tex, uv).r, texture(rough_tex, uv2).r, pick) * 0.95 + 0.25 * max(edge, centre), 0.0, 1.0);
 	ROUGHNESS *= rough_scale;
 	// Worn asphalt shines at a low angle (the bright band you see down a sunlit road); the dusty
 	// verge stays dull.
-	float graze = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.0);
-	ROUGHNESS *= 1.0 - 0.38 * graze * (0.4 + 0.6 * lane) * (1.0 - verge);
+	float graze = pow(1.0 - facing, 3.0);
+	ROUGHNESS *= 1.0 - 0.24 * graze * (0.4 + 0.6 * lane) * (1.0 - verge);
 	SPECULAR = 0.45;
 	if (puddles > 0.0) {
 		// Standing water collects in the wheel ruts and low patches: mirror-smooth, darker, and the
@@ -65,7 +68,7 @@ void fragment() {
 		ALBEDO = mix(ALBEDO, ALBEDO * 0.12, water);
 		ROUGHNESS = mix(ROUGHNESS, 0.03, water);
 		METALLIC = water * 0.85;
-		NORMAL_MAP_DEPTH = mix(1.1, 0.03, water);
+		NORMAL_MAP_DEPTH = mix(grain, 0.03, water);
 		SPECULAR = mix(0.45, 0.9, water);
 	}
 }

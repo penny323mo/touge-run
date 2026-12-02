@@ -65,12 +65,12 @@ extends Resource
 @export var drift_boost_min_slide: float = 0.9      ## s of DRIFTING needed to earn a boost
 @export var drift_boost_max_time: float = 1.5       ## s cap on one boost
 @export_group("Assist")
-@export var drift_corner_brake: float = 0.0         ## m/s² the corner-entry assist may shed (0 = off: the player brakes); STEER ASSIST: STRONG turns it on
-@export var assist_strength: float = 0.06           ## 0..1 share of the road's curvature the car follows by itself; STEER ASSIST: STRONG raises it
+@export var drift_corner_brake: float = 0.0         ## m/s² the corner-entry assist may shed (0 = off: the player brakes)
+@export var assist_strength: float = 0.025           ## 0..1 share of the road's curvature the car follows by itself; player level 5 uses this value
 
 @export_group("Collision")
 @export var wall_friction: float = 0.72            ## speed loss factor per (impact speed / speed)
-@export var wall_scrape: float = 1.2               ## 1/s speed decay while grinding along a wall (rail riding costs dearly)
+@export var wall_scrape: float = 2.8               ## 1/s speed decay while grinding along a wall (rail riding costs dearly)
 @export var wall_yaw_damping: float = 0.5          ## yaw-rate multiplier on wall hit
 @export var wall_align_rate: float = 2.4           ## rad/s the nose is deflected along a wall it is pressed into
 

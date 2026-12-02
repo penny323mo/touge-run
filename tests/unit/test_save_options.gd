@@ -32,6 +32,7 @@ func test_clear_records_keeps_options() -> void:
 	SaveService.submit("TRK-01", "gt", 80000)
 	SaveService.submit_drift("TRK-01", "gt", 1234)
 	SaveService.set_best_splits("TRK-01", "gt", [1, 2])
+	SaveService.set_number("rally_best_m", 1234)
 	SaveService.set_option("music", false)
 	SaveService.clear_records()
 	SaveService._loaded = false
@@ -39,6 +40,7 @@ func test_clear_records_keeps_options() -> void:
 	check(SaveService.best_ms("TRK-01", "gt") == 0, "times gone")
 	check(SaveService.best_drift("TRK-01", "gt") == 0, "drift scores gone")
 	check(SaveService.best_splits("TRK-01", "gt").is_empty(), "checkpoint times gone")
+	check(SaveService.number("rally_best_m", 0) == 0, "rally distance gone after reload")
 	check(not SaveService.option("music", true), "options kept")
 	SaveService.wipe()
 

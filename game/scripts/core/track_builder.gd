@@ -55,7 +55,8 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	if bool((theme["bake"] as Dictionary).get("buildings", false)):
 		_street_furniture(track, path)
 		_shopfronts(track, path, TrackCatalog.file_key(def))
-	_chevrons(track, path, float(theme.get("chevron_radius", 40.0)))
+	# Lower grip makes medium-radius bends worth marking too.
+	_chevrons(track, path, chevron_radius(theme), def)
 	_brake_boards(track, path)
 	if not bool((theme["bake"] as Dictionary).get("buildings", false)):
 		_landmarks(track, path)
@@ -439,14 +440,15 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 	for i in path.count():
 		var c := path.positions[i]
 		var r := path.right(i)
+		var normal := r.cross(path.forward(i)).normalized()
 		var s := path.distance_at(i) + path.uv_offset
 		# right edge first: clockwise from above = Godot front face
 		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
-		st.set_normal(Vector3.UP)
+		st.set_normal(normal)
 		st.set_uv(Vector2(lat_b if uv_metres else 1.0, s))
 		st.add_vertex(c + r * lat_b + Vector3.UP * lift_b)
 		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
-		st.set_normal(Vector3.UP)
+		st.set_normal(normal)
 		st.set_uv(Vector2(lat_a if uv_metres else 0.0, s))
 		st.add_vertex(c + r * lat_a + Vector3.UP * lift_a)
 	return st.commit()
@@ -499,9 +501,9 @@ static func _shoulders(track: Node3D, path: TrackPath, hw: float, theme: Diction
 
 static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	var steel := StandardMaterial3D.new()
-	steel.albedo_color = Color(0.74, 0.75, 0.77)
+	steel.albedo_color = Color(0.64, 0.65, 0.67)
 	steel.metallic = 0.7
-	steel.roughness = 0.42
+	steel.roughness = 0.55
 	steel.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var concrete: bool = theme["rail"] == "concrete"
 	if concrete:
@@ -707,40 +709,58 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	track.add_child(_multimesh("LampHeads", head, heads, head_mat))
 
 
-static func _chevrons(track: Node3D, path: TrackPath, max_radius: float = 40.0) -> void:
-	# Boards on the outside of every corner tighter than `max_radius` (40 m by day; wider at night,
-	# where the boards are how the driver reads the road), facing oncoming traffic.
+static func chevron_radius(theme: Dictionary) -> float:
+	return maxf(float(theme.get("chevron_radius", 0.0)), 64.0 / maxf(float(theme["grip"]), 0.72))
+
+
+static func _chevrons(track: Node3D, path: TrackPath, max_radius: float, def: Dictionary = {}) -> void:
 	var quad := QuadMesh.new()
 	quad.size = Vector2(2.6, 0.75)
-	var groups := chevron_places(path, max_radius)
+	var groups := chevron_places(path, max_radius, def)
+	var posts: Array[Transform3D] = []
 	for dir: float in groups:
+		if groups[dir].is_empty():
+			continue
 		var mat := ShaderMaterial.new()
 		mat.shader = load("res://game/assets/shaders/chevron.gdshader")
 		mat.set_shader_parameter("dir", dir)
 		var cm := _multimesh("Chevrons", quad, groups[dir], mat)
 		cm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF     # a flat board on the rail
 		track.add_child(cm)
+		for xf: Transform3D in groups[dir]:
+			posts.append(Transform3D(Basis.IDENTITY, xf.origin - Vector3.UP * 0.8))
+	if not posts.is_empty():
+		var pole := BoxMesh.new()
+		pole.size = Vector3(0.09, 1.15, 0.09)
+		var mounts := _multimesh("ChevronPosts", pole, posts, _flat(Color(0.44, 0.46, 0.47)))
+		mounts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		track.add_child(mounts)
 
 
 ## Chevron board transforms, keyed by the arrow direction the shader draws (+1 / -1).
-static func chevron_places(path: TrackPath, max_radius: float) -> Dictionary:
+static func chevron_places(path: TrackPath, max_radius: float, def: Dictionary = {}) -> Dictionary:
 	var groups := {1.0: [] as Array[Transform3D], -1.0: [] as Array[Transform3D]}
-	var last := -100
+	var last_s := -100.0
+	var last_segment := -1
 	for i in path.count():
 		var k := path.curvature[i]
-		if absf(k) < 1.0 / max_radius or i - last < 4 or _in_tunnel(path, i):
+		if absf(k) < 1.0 / max_radius:
 			continue
 		if signf(path.curvature[maxi(i - 3, 0)]) != signf(k) or signf(path.curvature[mini(i + 3, path.count() - 1)]) != signf(k):
 			continue                                  # where an S-bend changes hands neither side is the outside
-		last = i
-		var turn_left := k > 0.0                  # (positive curvature turns left)
-		# Review 2026-11-23: the boards stood on the corner's INSIDE with the arrows pointing away from
-		# the turn. Outside of a left-hander is the right, and the arrows point the way the road goes.
-		var outer := 1.0 if turn_left else -1.0   # right vector sign of the outside
-		var pos := path.positions[i] + path.right(i) * (RAIL_OFFSET + 0.25) * outer + Vector3.UP * 1.35
-		# face the inside of the corner (toward the driver sweeping through it)
-		var basis := Basis(Vector3.UP, path.headings[i] + (-PI * 0.5 if turn_left else PI * 0.5))
-		(groups[-1.0 if not turn_left else 1.0] as Array[Transform3D]).append(Transform3D(basis, pos))
+		var s := path.distance_at(i)
+		var segment := path.segment_index[i]
+		var spacing := clampf(0.38 / absf(k), 14.0, 32.0) if segment == last_segment else 10.0
+		if s - last_s < spacing or TrackCatalog.in_tunnel(def, s, 8.0):
+			continue
+		last_s = s
+		last_segment = segment
+		var outer := signf(k)
+		var pos := path.positions[i] + path.right(i) * (RAIL_OFFSET + 1.5) * outer + Vector3.UP * 1.35
+		# The front of a QuadMesh is +Z. Aim it at the incoming lane, including on reverse runs.
+		var toward := path.positions[path.index_at(s - 35.0)] - pos
+		var basis := Basis(Vector3.UP, atan2(toward.x, toward.z))
+		(groups[outer] as Array[Transform3D]).append(Transform3D(basis, pos))
 	return groups
 
 
@@ -1335,6 +1355,10 @@ static func _cutout(t: Texture2D, wrap_min: float, wrap_gain: float, theme: Dict
 	m.set_shader_parameter("wrap_gain", wrap_gain)
 	var tone: Color = theme["foliage_tone"]
 	m.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b))
+	# Backlit leaves pick up cooler skylight, most visibly against a low warm sun.
+	var sun_color: Color = theme["sun_color"]
+	var warmth := clampf((sun_color.r - sun_color.b) * float(theme["sun_energy"]), 0.0, 1.0)
+	m.set_shader_parameter("shade_tint", Vector3(0.83, 0.89, 0.98).lerp(Vector3(0.57, 0.74, 1.04), warmth))
 	m.set_shader_parameter("frost", theme["frost"])
 	m.set_shader_parameter("sun_dir", Basis.from_euler((theme["sun_euler"] as Vector3) * PI / 180.0).z)
 	return m

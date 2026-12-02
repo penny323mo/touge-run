@@ -108,6 +108,36 @@ func _run() -> void:
 		await process_frame
 	_check(car.global_position.y > path.positions[0].y - 2.0, "the rebuilt road holds the car")
 	_check(String((main.get("track_def") as Dictionary)["theme"]) == "rally" and is_equal_approx(rules.pace, 1.0), "stage 4242 is a woods stage at reference pace")
+	# An autopilot practice run can travel farther without earning a personal record.
+	var saved_best := SaveService.number("rally_best_m", 0)
+	main.set("_auto", PathDriver.new(path))
+	main.call("restart_run")
+	dir.update(RaceDirector.COUNTDOWN_S + 0.1, 0.0)
+	rules.distance_m = saved_best + 1234.0
+	dir.abort()
+	var practice: Dictionary = hud.results["rally"]
+	_check(int(practice["distance_m"]) > saved_best and not practice["new_best"] and int(practice["best_m"]) == saved_best, "practice result keeps the previous best")
+	_check(SaveService.number("rally_best_m", 0) == saved_best, "autopilot rally leaves the saved distance alone")
+	GameConfig.start_daily("2026-12-02")
+	main.queue_free()
+	await process_frame
+	main = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	await physics_frame
+	dir = main.get("director")
+	rules = main.get("rally")
+	rules.distance_m = 1234.0
+	dir.update(4.0, 22.0)
+	dir.abort()
+	_check(SaveService.number("daily_rally_2026-12-02", 0) == 1234 and SaveService.number("rally_best_m", 0) == saved_best, "daily distance is saved independently of free rally")
+	main.call("restart_run")
+	_check((main.get("stage") as RallyStage).stage_seed == 20261202 and (main.get("car_def") as Dictionary).id == GameConfig.car_id, "daily retry retains date, course and car")
+	main.call("restart_run")
+	dir.update(4.0, 22.0)
+	rules.distance_m = 500.0
+	dir.abort()
+	_check(int((main.get("hud") as Hud).results.rally.best_m) == 1234, "shorter retry shows today's longer best")
+	GameConfig.daily_date = ""
 	main.queue_free()
 	await process_frame
 	await physics_frame

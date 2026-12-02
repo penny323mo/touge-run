@@ -227,6 +227,64 @@ const CIRCUIT_HILL: Array = [
 ]
 
 
+## The coast climb builds to a tight uphill left, then opens out above the sea.
+const TIDAL_ASCENT: Array = [
+	["S", 180.0, 0.01],
+	["R", 115.0, 65.0, 0.02],
+	["S", 95.0, 0.03],
+	["L", 65.0, 90.0, 0.035],
+	["R", 85.0, 55.0, 0.04],
+	["S", 145.0, 0.045],
+	["L", 34.0, 150.0, 0.04],
+	["S", 120.0, 0.035],
+	["R", 74.0, 105.0, 0.025],
+	["S", 90.0, 0.025],
+	["L", 95.0, 55.0, 0.015],
+	["R", 110.0, 50.0, 0.01],
+	["S", 150.0, 0.005],
+	["L", 145.0, 48.0, 0.0],
+	["S", 185.0, 0.0],
+]
+
+## Paired woodland bends lead into a straight cut through the ridge and two offset switchbacks.
+const CEDAR_RUN: Array = [
+	["S", 150.0, 0.015],
+	["L", 54.0, 82.0, 0.02],
+	["R", 48.0, 98.0, 0.025],
+	["S", 85.0, 0.03],
+	["R", 46.0, 75.0, 0.03],
+	["L", 58.0, 100.0, 0.02],
+	["S", 260.0, 0.005],
+	["R", 32.0, 150.0, -0.025],
+	["S", 145.0, -0.035],
+	["L", 40.0, 138.0, -0.03],
+	["S", 95.0, -0.025],
+	["R", 68.0, 75.0, -0.015],
+	["L", 72.0, 58.0, -0.01],
+	["S", 185.0, 0.0],
+]
+
+## A low-grip descent: a long opening sweeper, alternating esses, then a tightening right.
+const GLACIER_DESCENT: Array = [
+	["S", 165.0, -0.02],
+	["L", 145.0, 85.0, -0.03],
+	["S", 145.0, -0.04],
+	["R", 88.0, 62.0, -0.045],
+	["L", 72.0, 70.0, -0.04],
+	["S", 95.0, -0.035],
+	["R", 90.0, 90.0, -0.03],
+	["S", 135.0, -0.035],
+	["L", 58.0, 95.0, -0.04],
+	["R", 82.0, 58.0, -0.035],
+	["S", 135.0, -0.025],
+	["L", 100.0, 55.0, -0.025],
+	["S", 80.0, -0.02],
+	["R", 82.0, 42.0, -0.02],
+	["R", 44.0, 80.0, -0.015],
+	["S", 185.0, -0.005],
+]
+
+
 static func all() -> Array:
 	return [
 		{"id": "TRK-01", "name": "MOUNTAIN PASS", "theme": "mountain", "segments": Trk01.SEGMENTS, "start_y": 120.0,
@@ -251,6 +309,12 @@ static func all() -> Array:
 			"blurb": "Circuit, 2 laps: hairpins and a chicane"},
 		{"id": "TRK-11", "name": "HILL CIRCUIT", "theme": "sunset", "segments": CIRCUIT_HILL, "start_y": 40.0, "circuit": true, "laps": 2,
 			"blurb": "Circuit, 2 laps: climb, crest, esses"},
+		{"id": "TRK-12", "name": "TIDAL ASCENT", "theme": "coast", "segments": TIDAL_ASCENT, "start_y": 28.0,
+			"blurb": "Uphill hairpin above the sea"},
+		{"id": "TRK-13", "name": "CEDAR RUN", "theme": "forest", "segments": CEDAR_RUN, "start_y": 55.0,
+			"tunnels": [[585.0, 725.0]], "blurb": "Tunnel straight into switchbacks"},
+		{"id": "TRK-14", "name": "GLACIER DESCENT", "theme": "snow", "segments": GLACIER_DESCENT, "start_y": 105.0,
+			"blurb": "Downhill esses, tightening right"},
 	]
 
 

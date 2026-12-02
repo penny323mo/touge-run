@@ -5,9 +5,26 @@ cd "$(dirname "$0")/.."
 STAMP="${STAMP:-$(date -u +%Y%m%dT%H%M%SZ)}"
 OUT="evidence/tests/$STAMP"; mkdir -p "$OUT"
 ./tools/godot.sh --headless --path . --import > "$OUT/t0_import.log" 2>&1
-if grep -E "SCRIPT ERROR|Parse Error" "$OUT/t0_import.log"; then echo "T0 FAIL (see $OUT/t0_import.log)"; T0=1; else echo "T0 PASS: import/parse clean"; T0=0; fi
+T0=$?
+ERROR_LINE='^ERROR:|SCRIPT ERROR|Parse Error'
+# On the first import Godot starts the project theme before importing its font.
+# Only retry that specific bootstrap diagnostic. The verification import must be clean.
+if [[ $T0 == 0 ]] && grep -Fq "Error loading custom project font 'res://game/assets/fonts/ui_tc.ttf'" "$OUT/t0_import.log"; then
+  FONT_ERRORS="^ERROR: (Cannot open file|Failed loading resource:|Error loading custom project font) '?res://(\.godot/imported/ui_tc\.ttf-[[:xdigit:]]+\.fontdata|game/assets/fonts/ui_tc\.ttf)'?\.?$"
+  if [[ -z "$(grep -E "$ERROR_LINE" "$OUT/t0_import.log" | grep -Ev "$FONT_ERRORS")" ]]; then
+    mv "$OUT/t0_import.log" "$OUT/t0_bootstrap.log"
+    ./tools/godot.sh --headless --path . --import > "$OUT/t0_import.log" 2>&1
+    T0=$?
+  fi
+fi
+if [[ $T0 != 0 ]] || grep -Eq "$ERROR_LINE" "$OUT/t0_import.log"; then
+  echo "T0 FAIL (see $OUT/t0_import.log)"
+  exit 1
+fi
+echo "T0 PASS: import/parse clean"
 TOUGE_TEST_JSON="$PWD/$OUT/t1_unit.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/run_unit.gd 2>&1 | tee "$OUT/t1_unit.log" | grep -vE '^\s*$|^Godot Engine'
 T1=${PIPESTATUS[0]}
+if grep -Eq "$ERROR_LINE" "$OUT/t1_unit.log"; then T1=1; fi
 TOUGE_TEST_JSON="$PWD/$OUT/t2_scene.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_scene_tests.gd 2>&1 | tee "$OUT/t2_scene.log" | grep -vE '^\s*$|^Godot Engine'
 T2=${PIPESTATUS[0]}
 TOUGE_TEST_JSON="$PWD/$OUT/t2_track.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_track_tests.gd 2>&1 | tee "$OUT/t2_track.log" | grep -vE '^\s*$|^Godot Engine'

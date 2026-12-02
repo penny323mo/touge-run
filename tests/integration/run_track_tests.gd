@@ -12,7 +12,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for def: Dictionary in TrackCatalog.all():
+	for def: Dictionary in TrackCatalog.every():
 		await _track(def, false)
 		await _track(def, true)
 	for car_id: String in ["coupe", "muscle", "sedan", "tofu"]:
@@ -123,11 +123,12 @@ func _track(def: Dictionary, rev: bool) -> void:
 		# point here is only that the car gets off the rail and on its way
 		if gained < 20.0 or car.telemetry.speed_kmh < 10.0: fails.append("stays pinned on the rail (progress %.0f m, %.0f km/h)" % [gained, car.telemetry.speed_kmh])
 
-	# Beginner run: throttle pinned, no braking, full-stick steering, with STEER ASSIST: STRONG (the
-	# setting offered to beginners; the default assist is deliberately lighter since 2026-11-17, Penny:
-	# "assists too strong, default too easy"). The car must still get round without being pinned on a wall.
+	# The full-help preset now pairs the former middle steering with a separate brake planner.
+	var saved_steer := ControlPrefs.steer_level
+	var saved_brake := ControlPrefs.brake_level
 	if not rev:
-		ControlPrefs.steer_assist = true
+		ControlPrefs.steer_level = 10
+		ControlPrefs.brake_level = 10
 		main.call("_apply_controls", false)
 		main.call("restart_run")              # as the player does (RETRY): back on the grid with the race re-armed
 		for i in 30:
@@ -141,7 +142,7 @@ func _track(def: Dictionary, rev: bool) -> void:
 		var slow_t := 0.0
 		var done := false
 		while tn < 200.0:
-			car.set_input(nov.drive_flat_out(car))
+			main.call("_on_frame", nov.drive_flat_out(car))
 			await physics_frame
 			tn += 1.0 / 60.0
 			if car.telemetry.drift_state == "DRIFTING": drift_frames += 1
@@ -154,7 +155,8 @@ func _track(def: Dictionary, rev: bool) -> void:
 		notes.append("beginner flat-out run: finished=%s time=%.1f s, wall hits %d, drifting %.0f%% of the time" % [done, tn, nh, drift_frames / (tn * 60.0) * 100.0])
 		if not done: fails.append("beginner flat-out run got stuck at s=%.0f" % nov.progress())
 		if nh > 6: fails.append("beginner flat-out run hit walls %d times (limit 6)" % nh)
-		ControlPrefs.steer_assist = false
+		ControlPrefs.steer_level = saved_steer
+		ControlPrefs.brake_level = saved_brake
 		main.call("_apply_controls", false)
 
 	# Riding the rail must not pay (Penny 2026-11-18): flat out, steering held into the outside rail.
@@ -171,40 +173,18 @@ func _track(def: Dictionary, rev: bool) -> void:
 			notes.append("rail riding (%s rail, flat out, 3 s): %.0f km/h, %d hit(s)" % ["right" if side > 0.0 else "left", kmh, car.telemetry.wall_hits - h0])
 			if kmh > 60.0: fails.append("leaning on the rail flat out still runs at %.0f km/h after 3 s (limit 60)" % kmh)
 
-	# Keyboard-style hairpin: throttle pinned, steering either centred or held at FULL lock, never braking.
-	# Run with the default assist (since 2026-11-17 deliberately light: not braking costs wall hits) and
-	# with STEER ASSIST: STRONG (must still get round cleanly).
+	main.queue_free()
+	await physics_frame
+	await physics_frame
 	if def["id"] == "TRK-01" and not rev:
-		var hits_by_mode := {}
-		for strong: bool in [false, true]:
-			ControlPrefs.steer_assist = strong
-			main.call("_apply_controls", false)
-			car.reset_to_spawn(path.transform_at(560.0, 0.0, 0.05))
-			var h0 := car.telemetry.wall_hits
-			var kd := PathDriver.new(path)
-			var saw_drift := false
-			var min_kmh := 999.0
-			for k in 60 * 12:
-				kd.index = path.nearest_index(car.global_position, kd.index)
-				var sdist := kd.progress()
-				car.set_input(VehicleInputFrame.make(1.0 if sdist > 657.0 and sdist < 706.0 else 0.0, 1.0, 0.0))
-				await physics_frame
-				if sdist > 657.0 and sdist < 712.0:
-					saw_drift = saw_drift or car.telemetry.drift_state == "DRIFTING"
-					min_kmh = minf(min_kmh, car.telemetry.speed_kmh)
-				if sdist > 740.0: break
-			var hh := car.telemetry.wall_hits - h0
-			var mode := "strong assist" if strong else "default assist"
-			hits_by_mode[strong] = hh
-			notes.append("full-lock hairpin, %s (digital steer, no brake): wall hits %d, drifted=%s, min speed %.0f km/h, reached s=%.0f" % [mode, hh, saw_drift, min_kmh, kd.progress()])
-			# default assist: never braking into a hairpin at full lock ends on the rail (realistic, Penny
-			# 2026-11-18); getting off it again is the wedge test. The strong assist must still get round.
-			if strong and kd.progress() <= 740.0: fails.append("full-lock hairpin, %s: did not get through (s=%.0f)" % [mode, kd.progress()])
-			if strong and hh > 2: fails.append("full-lock hairpin, strong assist, hit walls %d times (limit 2)" % hh)
-			if strong and not saw_drift: fails.append("full-lock hairpin, strong assist, did not drift")
-		ControlPrefs.steer_assist = false
-		main.call("_apply_controls", false)
-		if hits_by_mode[false] < hits_by_mode[true]: fails.append("default assist should not be more forgiving than the strong one")
+		ControlPrefs.steer_level = 10
+		ControlPrefs.brake_level = 0
+		var legacy := await _digital_hairpin(true)
+		var capped := await _digital_hairpin(false)
+		if legacy != capped or capped["scrubbed"]:
+			fails.append("level 10 must reproduce the old middle hairpin response: %s vs %s" % [capped, legacy])
+		ControlPrefs.steer_level = saved_steer
+		ControlPrefs.brake_level = saved_brake
 
 	var ok := fails.is_empty()
 	if not ok: failed += 1
@@ -212,9 +192,37 @@ func _track(def: Dictionary, rev: bool) -> void:
 	print("%s  %s %s %s end_to_end" % ["PASS" if ok else "FAIL", def["id"], def["name"], "REVERSE" if rev else "FORWARD"])
 	for x: String in fails: print("      ✗ ", x)
 	for x: String in notes: print("      · ", x)
+
+
+## Start with fresh physics contacts on each pass. Compare identical full-lock inputs through
+## the hairpin against the former middle spec, with the driver responsible for the pedals.
+func _digital_hairpin(legacy: bool) -> Dictionary:
+	var main := (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	await physics_frame
+	var car: ArcadeCar = main.get("car")
+	var path: TrackPath = main.get("track_path")
+	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
+	if legacy:
+		var base: CarSpec = main.get("_base_spec")
+		car.spec.assist_strength = maxf(base.assist_strength, 0.14)
+		car.spec.auto_drift_steer = minf(base.auto_drift_steer, 0.7)
+		car.spec.drift_corner_brake = 0.0
+	car.reset_to_spawn(path.transform_at(560.0, 0.0, 0.05))
+	var index := path.nearest_index(car.global_position)
+	var scrubbed := false
+	for k in 60 * 8:
+		index = path.nearest_index(car.global_position, index)
+		var distance := path.distance_at(index)
+		car.set_input(VehicleInputFrame.make(1.0 if distance > 657.0 and distance < 706.0 else 0.0, 1.0, 0.0))
+		await physics_frame
+		scrubbed = scrubbed or car.assist_braking
+	var result := {"index": index, "speed_kmh": snappedf(car.telemetry.speed_kmh, 0.01),
+		"heading": snappedf(car.state.heading, 0.0001), "wall_hits": car.telemetry.wall_hits, "scrubbed": scrubbed}
 	main.queue_free()
 	await physics_frame
 	await physics_frame
+	return result
 
 
 ## Every other car body: built from the catalog, driven start to finish on a course by the autopilot.

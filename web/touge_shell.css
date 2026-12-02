@@ -15,3 +15,7 @@ html, body { margin: 0; padding: 0; overflow: hidden; background: #000;
 #status::after { content: "載入中\2026  首次開啟要下載約 34 MB\A Loading\2026  first visit downloads about 34 MB"; white-space: pre-line; position: absolute; left: 0; right: 0; top: calc(38% + 52px);
   text-align: center; color: rgba(255,255,255,0.55); font: 400 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
 #status-progress { accent-color: #dc1f1a; }
+#touge-share-dialog { max-width: min(90vw, 32rem); color: white; background: #18191d; border: 1px solid #888; font: 600 1rem system-ui; padding: 1rem; }
+#touge-share-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+#touge-share-dialog input { display: block; box-sizing: border-box; width: 100%; margin: .75rem 0; padding: .6rem; font: inherit; }
+#touge-share-dialog button { min-height: 44px; margin-right: .5rem; padding: .4rem .8rem; font: inherit; }

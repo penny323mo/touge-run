@@ -109,6 +109,26 @@ func test_brake_boards_stand_on_the_outside() -> void:
 
 ## Review 2026-11-23: the chevron boards stood on the corner's inside (the same sign slip as the brake
 ## boards). Every chevron must be on the outside of the bend it marks, on every course.
+func test_chevrons_face_the_approach_in_both_directions() -> void:
+	var counts := {}
+	for def: Dictionary in TrackCatalog.every():
+		var radius := TrackBuilder.chevron_radius(TrackTheme.get_theme(def.theme))
+		for rev: bool in [false, true]:
+			var path := TrackCatalog.build_path(def, rev)
+			var course := TrackCatalog.reversed_def(def, path.length) if rev else def
+			var n := 0
+			for boards: Array in TrackBuilder.chevron_places(path, radius, course).values():
+				for xf: Transform3D in boards:
+					n += 1
+					var i := path.nearest_index(xf.origin)
+					var s := path.distance_at(i)
+					var toward := path.positions[path.index_at(s - 35)] - xf.origin
+					check(xf.basis.z.dot(toward.normalized()) > 0.94 and not TrackCatalog.in_tunnel(course, s, 6.0), "%s sign at %.1f m faces the approach and clears tunnel portals" % [def.id, s])
+			counts[TrackCatalog.run_key(def, rev)] = n
+			check(n > 0, "%s has bend guidance" % TrackCatalog.run_key(def, rev))
+	note("snow descent forward / reverse: %d / %d boards; long midnight forward / reverse: %d / %d" % [counts["TRK-14"], counts["TRK-14-REV"], counts["TRK-07L"], counts["TRK-07L-REV"]])
+
+
 func test_chevrons_stand_on_the_outside() -> void:
 	var bad: Array = []
 	var n := 0
