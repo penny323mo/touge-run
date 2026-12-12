@@ -48,31 +48,35 @@ static func _add(out: Array[String], name: String, probe: String) -> void:
 
 
 ## Fetch and mount `names`. `progress` gets 0..1 while downloading. Returns false if any failed (the
-## game then falls back: a course without its bake, a car drawn with the simple procedural body).
+## showroom can fall back, but a race must wait for all required packs).
 ## Safe to call again for a pack that is still on its way (the showroom fetches the cars beside the
 ## selected one in the background): the second call waits for the first.
-static func ensure(tree: SceneTree, names: Array[String], progress: Callable = Callable()) -> bool:
+static func ensure(tree: SceneTree, names: Array[String], progress: Callable = Callable(), overlay: LoadingOverlay = null) -> bool:
 	if names.is_empty():
 		return true
 	DirAccess.make_dir_recursive_absolute(LOCAL)
 	await tree.process_frame                 # never add the request node while a scene is still entering
 	await _load_sizes(tree)
-	var ok := true
 	for k in names.size():
 		var name := names[k]
 		while _loading.has(name):
+			if overlay != null and overlay.cancelled:
+				return false
 			await tree.process_frame
+		if overlay != null and overlay.cancelled:
+			return false
 		if _mounted.has(name):
 			continue
 		_loading[name] = true
 		var got: bool = await _fetch_one(tree, name, func(f: float) -> void:
 			if progress.is_valid():
-				progress.call((float(k) + f) / names.size()))
+				progress.call((float(k) + f) / names.size()), overlay)
 		_loading.erase(name)
-		ok = ok and got
+		if not got:
+			return false
 	if progress.is_valid():
 		progress.call(1.0)
-	return ok
+	return true
 
 
 static var _loading: Dictionary = {}
@@ -86,6 +90,7 @@ static func _load_sizes(tree: SceneTree) -> void:
 	_sizes_asked = true
 	var http := HTTPRequest.new()
 	http.use_threads = false
+	http.timeout = 3.0
 	tree.root.add_child(http)
 	if http.request(_pack_url("packs.json")) != OK:
 		http.queue_free()
@@ -98,9 +103,10 @@ static func _load_sizes(tree: SceneTree) -> void:
 			_sizes = d
 
 
-static func _fetch_one(tree: SceneTree, name: String, progress: Callable) -> bool:
+static func _fetch_one(tree: SceneTree, name: String, progress: Callable, overlay: LoadingOverlay) -> bool:
 	var http := HTTPRequest.new()
 	http.use_threads = false
+	http.timeout = 20.0
 	http.body_size_limit = 64 * 1024 * 1024
 	tree.root.add_child(http)
 	var err := http.request(_pack_url(name + ".pck"))
@@ -114,6 +120,10 @@ static func _fetch_one(tree: SceneTree, name: String, progress: Callable) -> boo
 		done[2] = code
 		done[3] = body)
 	while not done[0]:
+		if overlay != null and overlay.cancelled:
+			http.cancel_request()
+			http.queue_free()
+			return false
 		# the response has no length when the host compresses it: the sizes come from packs.json
 		var total := http.get_body_size()
 		if total <= 0:
@@ -124,14 +134,21 @@ static func _fetch_one(tree: SceneTree, name: String, progress: Callable) -> boo
 	if int(done[1]) != HTTPRequest.RESULT_SUCCESS or int(done[2]) != 200:
 		push_warning("content pack %s: download failed (%s / %s)" % [name, done[1], done[2]])
 		return false
+	var bytes: PackedByteArray = done[3]
+	if bytes.size() < 4 or bytes.slice(0, 4).get_string_from_ascii() != "GDPC" or (_sizes.has(name) and int(_sizes[name]) != bytes.size()):
+		return false
 	# written by hand (HTTPRequest.download_file does not write on the web build)
 	var file := LOCAL + name + ".pck"
 	var fa := FileAccess.open(file, FileAccess.WRITE)
 	if fa == null:
 		push_warning("content pack %s: cannot write %s (%s)" % [name, file, error_string(FileAccess.get_open_error())])
 		return false
-	fa.store_buffer(done[3])
+	fa.store_buffer(bytes)
+	fa.flush()
+	var written := fa.get_error() == OK and fa.get_length() == bytes.size()
 	fa.close()
+	if not written:
+		return false
 	print("[packs] %s: %d bytes" % [name, (done[3] as PackedByteArray).size()])      # (browser checks read this line)
 	if not ProjectSettings.load_resource_pack(file):
 		push_warning("content pack %s: could not be mounted" % name)
@@ -158,12 +175,32 @@ static func other_car_id() -> String:
 
 ## Every way into a race goes through here: fetch what it needs behind the loading card, then load it.
 static func go_to_race(tree: SceneTree, scene: String, subtitle: String) -> void:
+	if tree.root.has_node(LoadingOverlay.NODE_NAME):
+		return
 	var o := LoadingOverlay.open(tree, subtitle)
 	var need := for_race(GameConfig.track_id, GameConfig.reverse, GameConfig.car_id, other_car_id())
-	if not need.is_empty():
-		await ensure(tree, need, func(f: float) -> void:
-			o.set_subtitle(Loc.t("Downloading course data  %d%%") % int(f * 100.0)))
-		o.set_subtitle(subtitle)
+	while not need.is_empty():
+		o.download_state(false)
+		var ok := await ensure(tree, need, func(f: float) -> void:
+			o.set_subtitle(Loc.t("Downloading course data  %d%%") % int(f * 100.0)), o)
+		if not ok and not o.cancelled:
+			o.download_state(true)
+			await o.decided
+		if o.cancelled:
+			# A deep link bypassed menu construction. Rebuild it without reapplying the URL.
+			GameConfig.query_applied = true
+			GameConfig.clear_daily()
+			GameConfig.menu_page = 7 if GameConfig.online else 1
+			if GameConfig.online:
+				var link := NetLink.get_link(tree)
+				if link != null:
+					link.room.racing = false
+			o.queue_free()
+			tree.change_scene_to_file("res://game/scenes/menus/menu.tscn")
+			return
+		if ok:
+			break
+	o.building()
 	await tree.process_frame
 	await tree.process_frame
 	tree.change_scene_to_file(scene)

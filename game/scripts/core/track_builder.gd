@@ -80,7 +80,7 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 		_gantry(track, path, fposmod(cs, path.length), "checkpoint", "CHECKPOINT  檢查站")
 	_baked(track, TrackCatalog.file_key(def), theme)
 	if float(theme.get("sea", 0.0)) > 0.0:
-		_sea(track, path, float(theme["sea"]))
+		_sea(track, path, theme)
 
 
 ## City streets: hydrants and bins on the pavement (Poly Haven scans, CC0, reduced by
@@ -468,6 +468,8 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary) 
 	mat.set_shader_parameter("centre_color", Vector3(cc.r, cc.g, cc.b))
 	mat.set_shader_parameter("centre_dash", theme["centre_dash"])
 	mat.set_shader_parameter("rough_scale", theme["rough_scale"])
+	mat.set_shader_parameter("golden_hour", theme["golden_hour"])
+	mat.set_shader_parameter("packed_snow", 1.0 if float(theme["frost"]) > 0.0 else 0.0)
 	mat.set_shader_parameter("puddles", float(theme.get("puddles", 0.0)))
 	mat.set_shader_parameter("paint", float(theme.get("paint", 1.0)))
 	mat.set_shader_parameter("centre_line", float(theme.get("centre_line", 1.0)))
@@ -565,7 +567,7 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 
 
 ## Flat sea a fixed drop below the lowest point of the road (coast themes).
-static func _sea(track: Node3D, path: TrackPath, below: float) -> void:
+static func _sea(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	var lo := INF
 	var mid := Vector3.ZERO
 	for p: Vector3 in path.positions:
@@ -576,11 +578,13 @@ static func _sea(track: Node3D, path: TrackPath, below: float) -> void:
 	plane.size = Vector2(6000.0, 6000.0)
 	var m := ShaderMaterial.new()
 	m.shader = load("res://game/assets/shaders/sea.gdshader")
+	m.set_shader_parameter("to_sun", TrackTheme.sun_direction(theme))
+	m.set_shader_parameter("golden_hour", theme["golden_hour"])
 	var mi := MeshInstance3D.new()
 	mi.name = "Sea"
 	mi.mesh = plane
 	mi.material_override = m
-	mi.position = Vector3(mid.x, lo - below, mid.z)
+	mi.position = Vector3(mid.x, lo - float(theme["sea"]), mid.z)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	track.add_child(mi)
 
@@ -1354,11 +1358,14 @@ static func _cutout(t: Texture2D, wrap_min: float, wrap_gain: float, theme: Dict
 	m.set_shader_parameter("wrap_min", wrap_min)
 	m.set_shader_parameter("wrap_gain", wrap_gain)
 	var tone: Color = theme["foliage_tone"]
-	m.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b))
+	# The leaf cards are unshaded. Match the overcast and moonlit terrain explicitly.
+	var light := 0.73 if theme["fill_light"] else (0.83 if theme.get("rain", false) else 1.0)
+	m.set_shader_parameter("tone", Vector3(tone.r, tone.g, tone.b) * light)
 	# Backlit leaves pick up cooler skylight, most visibly against a low warm sun.
 	var sun_color: Color = theme["sun_color"]
 	var warmth := clampf((sun_color.r - sun_color.b) * float(theme["sun_energy"]), 0.0, 1.0)
 	m.set_shader_parameter("shade_tint", Vector3(0.83, 0.89, 0.98).lerp(Vector3(0.57, 0.74, 1.04), warmth))
 	m.set_shader_parameter("frost", theme["frost"])
-	m.set_shader_parameter("sun_dir", Basis.from_euler((theme["sun_euler"] as Vector3) * PI / 180.0).z)
+	m.set_shader_parameter("sun_dir", TrackTheme.sun_direction(theme))
+	m.set_shader_parameter("golden_hour", theme["golden_hour"])
 	return m

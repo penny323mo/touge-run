@@ -118,7 +118,7 @@ func _run() -> void:
 	var practice: Dictionary = hud.results["rally"]
 	_check(int(practice["distance_m"]) > saved_best and not practice["new_best"] and int(practice["best_m"]) == saved_best, "practice result keeps the previous best")
 	_check(SaveService.number("rally_best_m", 0) == saved_best, "autopilot rally leaves the saved distance alone")
-	GameConfig.start_daily("2026-12-02")
+	GameConfig.start_daily("2026-12-02", "1000")
 	main.queue_free()
 	await process_frame
 	main = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
@@ -130,14 +130,16 @@ func _run() -> void:
 	dir.update(4.0, 22.0)
 	dir.abort()
 	_check(SaveService.number("daily_rally_2026-12-02", 0) == 1234 and SaveService.number("rally_best_m", 0) == saved_best, "daily distance is saved independently of free rally")
+	var daily_hud := main.get("hud") as Hud
+	_check(daily_hud.rally_target_m == 1000 and daily_hud.results.rally.target_m == 1000 and daily_hud.results.rally.distance_m == 1234, "result compares the run to the invited target")
 	main.call("restart_run")
 	_check((main.get("stage") as RallyStage).stage_seed == 20261202 and (main.get("car_def") as Dictionary).id == GameConfig.car_id, "daily retry retains date, course and car")
 	main.call("restart_run")
 	dir.update(4.0, 22.0)
 	rules.distance_m = 500.0
 	dir.abort()
-	_check(int((main.get("hud") as Hud).results.rally.best_m) == 1234, "shorter retry shows today's longer best")
-	GameConfig.daily_date = ""
+	_check(daily_hud.results.rally.best_m == 1234 and daily_hud.results.rally.target_m == 1000 and daily_hud.results.rally.distance_m == 500, "shorter retry keeps the personal best and the friend's target distinct")
+	GameConfig.clear_daily()
 	main.queue_free()
 	await process_frame
 	await physics_frame
@@ -170,8 +172,23 @@ func _look_run(seed_value: int, look: String) -> Node3D:
 	_check(float(theme["paint"]) == 0.0, "%s: still an unmarked road" % look)
 	if look == "rally_snow":
 		_check(rules.pace < 0.97 and float(theme["frost"]) > 0.0 and main.get("_snowfall") != null, "snow stage: slippery, snowing, checkpoints pay more (pace %.2f)" % rules.pace)
+	if look == "rally_dusk":
+		var sky := (main.get("world_env") as Environment).sky.sky_material as ShaderMaterial
+		var sun := main.get("sun") as DirectionalLight3D
+		_check(sky != null and (sky.get_shader_parameter("to_sun") as Vector3).is_equal_approx(sun.global_basis.z), "the visible sunset matches the light casting the shadows")
 	if look == "rally_night":
-		_check(bool(theme["headlight"]), "night stage: headlights on")
+		var beam := car.visual_root.get_node_or_null("Headlight") as SpotLight3D
+		_check(bool(theme["headlight"]) and beam != null, "night stage has a real headlight")
+		if beam != null:
+			_check(beam.spot_range >= 70.0 and beam.spot_attenuation < 0.5 and beam.spot_angle_attenuation < 1.0, "night beam has reach and a soft edge")
+		var env: Environment = main.get("world_env")
+		_check(env.ambient_light_source == Environment.AMBIENT_SOURCE_COLOR and env.ambient_light_sky_contribution == 0.0, "night fill is independent of the dusk panorama")
+		main.call("set_quality_low", true)
+		var road := main.get_node("Track/Chunk0/Road") as MeshInstance3D
+		var mat := road.material_override as ShaderMaterial
+		_check(not env.glow_enabled and is_zero_approx(float(mat.get_shader_parameter("shade_strength"))), "low quality keeps headlit roads clear of leaf shadows")
+		main.call("set_quality_low", false)
+		_check(env.glow_enabled and not bool(main.get("shadows_on")), "back to automatic quality preserves the night preset")
 	var driver := PathDriver.new(path)
 	driver.index = path.nearest_index(car.global_position)
 	driver.lat_accel_budget = 7.0 * float(theme["grip"])

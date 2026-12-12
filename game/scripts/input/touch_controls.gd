@@ -176,10 +176,12 @@ func _draw() -> void:
 		var rad: float = _btn[c]["r"]
 		var down := touch.is_down(c)
 		var acc: Color = ACCENT[c]
-		draw_circle(centre, rad, Color(acc.r, acc.g, acc.b, 0.5) if down else Color(0.02, 0.03, 0.04, 0.34))
-		draw_arc(centre, rad, 0.0, TAU, 56, Color(acc.r, acc.g, acc.b, 1.0 if down else 0.75), 3.5 if rad > 60.0 else 2.5, true)
+		# A dark keyline keeps the coloured ring visible against snow and headlight glare.
+		draw_circle(centre, rad + 2.5, Color(0.015, 0.02, 0.04, 0.37))
+		draw_circle(centre, rad, Color(acc.r, acc.g, acc.b, 0.64) if down else Color(0.025, 0.04, 0.07, 0.25))
+		draw_arc(centre, rad, 0.0, TAU, 56, Color(acc.r, acc.g, acc.b, 1.0 if down else 0.88), 3.5 if rad > 60.0 else 2.5, true)
 		draw_arc(centre, rad * 0.86, 0.0, TAU, 48, Color(1, 1, 1, 0.12), 1.5, true)
-		_draw_icon(c, centre, rad, Color(1, 1, 1, 1.0 if down else 0.88))
+		_draw_icon(c, centre, rad, Color(1, 1, 1, 1.0 if down else 0.96))
 	_draw_stick()
 
 
@@ -218,15 +220,15 @@ func _draw_icon(c: int, o: Vector2, r: float, col: Color) -> void:
 func _label(text: String, centre: Vector2, fs: int, col: Color) -> void:
 	var size_px := maxi(fs, 12)
 	var sz := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px)
-	draw_string(_font, centre + Vector2(-sz.x * 0.5, sz.y * 0.3), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, Color(col.r, col.g, col.b, col.a * 0.8))
+	draw_string(_font, centre + Vector2(-sz.x * 0.5, sz.y * 0.3), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, Color(col.r, col.g, col.b, col.a * 0.96))
 
 
 func _draw_stick() -> void:
 	var active := _stick_finger != -1
 	var origin := _stick_origin if active else _stick_home
 	var knob := _stick_knob if active else _stick_home
-	var a := 1.0 if active else 0.45
-	draw_circle(origin, _stick_radius, Color(0, 0, 0, 0.22 * a))
+	var a := 1.0 if active else 0.64
+	draw_circle(origin, _stick_radius, Color(0, 0, 0, 0.34 * a))
 	draw_arc(origin, _stick_radius, 0.0, TAU, 48, Color(1, 1, 1, 0.55 * a), 3.0, true)
 	# left / right chevrons on the rim
 	for dir: float in [-1.0, 1.0]:

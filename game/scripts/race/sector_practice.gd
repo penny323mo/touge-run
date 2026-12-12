@@ -3,6 +3,9 @@ extends RefCounted
 ## Practice covers the exact gates of a completed time attack. Splits are cumulative race time.
 
 var sector: int
+var corner := 0
+var left := false
+var speeds: Dictionary = {}
 var start_s: float
 var finish_s: float
 var loss_ms: int = 0
@@ -11,6 +14,8 @@ var reference_ms: int = 0
 
 
 func record_key(course_key: String) -> String:
+	if corner > 0:
+		return "%s-CORNER-%d" % [course_key, corner]
 	return "%s-PRACTICE-%d" % [course_key, sector]
 
 
@@ -44,10 +49,14 @@ func set_reference(splits: Array, elapsed_ms: int) -> void:
 
 
 func approach_s(path: TrackPath, grid_s: float) -> float:
-	if sector == 1:
+	if sector == 1 and corner == 0:
 		return grid_s
 	var fallback := maxf(grid_s, start_s - 80.0)
 	for i in range(path.index_at(fallback), path.index_at(maxf(grid_s, start_s - 150.0)) - 1, -1):
 		if is_zero_approx(path.curvature[i]):
 			return path.distance_at(i)
 	return fallback
+
+
+func label() -> String:
+	return Loc.t("LEFT T%d" if left else "RIGHT T%d") % corner

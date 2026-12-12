@@ -154,3 +154,39 @@ func test_time_of_day_and_weather_are_choices_not_part_of_the_course() -> void:
 	var snow := TrackTheme.with_conditions("snow", "", "rain")
 	check(not snow.has("rain"), "no rain on the snow course: it snows there")
 	check(TrackTheme.with_conditions("snow", "day", "")["grass_tex"] == "snow_02_diffuse_1k.jpg", "the scenery stays the course's own")
+
+
+func test_lighting_changes_with_time_without_leaking_night_options() -> void:
+	for def: Dictionary in TrackCatalog.every():
+		var name := String(def["theme"])
+		var day := TrackTheme.with_conditions(name, "day", "")
+		var night := TrackTheme.with_conditions(name, "night", "")
+		check(bool(day["shadows"]) and not bool(day["fill_light"]), "%s daytime uses sunlight" % name)
+		check(not bool(night["shadows"]) and bool(night["headlight"]) and bool(night["fill_light"]), "%s nighttime lights" % name)
+		check(is_equal_approx(float(day["grip"]), float(night["grip"])), "%s lighting leaves grip unchanged" % name)
+		check((night["ambient_color"] as Color).a > 0 and (day["ambient_color"] as Color).a == 0, "%s separates night fill from daylight" % name)
+	var day_pass := TrackTheme.with_conditions("night", "day", "")
+	check(not day_pass.has("fill_energy") and not day_pass.has("reflector_scale"), "night-only overrides reset in daylight")
+	check(not TrackTheme.with_conditions("city", "day", "")["lamps_lit"], "daytime street lamps are off")
+	check(TrackTheme.with_conditions("city", "night", "")["lamps_lit"], "night city keeps street lamps on")
+
+
+func test_rain_and_snow_keep_their_own_lighting() -> void:
+	var wet := TrackTheme.with_conditions("mountain", "night", "rain")
+	check(wet["headlight"] and wet["fill_light"] and wet["rain"], "rain retains night visibility aids")
+	check(wet["sun_scatter"] == 0.0 and float(wet["puddles"]) > 0.0, "overcast sky has no sun haze")
+	var snow := TrackTheme.get_theme("snow")
+	var snow_night := TrackTheme.with_conditions("snow", "night", "rain")
+	var tint: Color = snow_night["green_tint"]
+	check(not snow_night.has("rain") and tint.b / tint.r < 1.2, "moonlight is not doubled by a blue snow tint")
+	check(float(snow["exposure"]) < float(TrackTheme.get_theme("mountain")["exposure"]), "snow has highlight headroom")
+	check(TrackTheme.get_theme("rally_snow")["exposure"] == snow["exposure"], "snow rally shares exposure with snow courses")
+
+
+func test_dusk_light_follows_the_sky_and_weather() -> void:
+	for name: String in ["sunset", "city", "rally_dusk", "mountain"]:
+		var dusk := TrackTheme.with_conditions(name, "dusk", "")
+		var dir := TrackTheme.sun_direction(dusk)
+		check(dusk["golden_hour"] and dir.is_normalized() and dir.y > 0.1 and dir.y < 0.25, "%s has a low sun at dusk" % name)
+		check(not TrackTheme.with_conditions(name, "dusk", "rain")["golden_hour"], "%s clouds hide the sun" % name)
+		check(not TrackTheme.with_conditions(name, "night", "")["golden_hour"], "%s no sunset disc at night" % name)

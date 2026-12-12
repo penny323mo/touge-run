@@ -3,6 +3,8 @@ shader_type spatial;
 // reflection breaks up and glints; ripples fade with distance so the horizon does not shimmer.
 uniform vec3 deep : source_color = vec3(0.02, 0.16, 0.26);
 uniform vec3 shallow : source_color = vec3(0.05, 0.3, 0.36);
+uniform bool golden_hour = false;
+uniform vec3 to_sun;
 varying vec3 wp;
 void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -22,4 +24,12 @@ void fragment() {
 	ROUGHNESS = 0.14;
 	METALLIC = 0.35;
 	SPECULAR = 0.7;
+	if (golden_hour) {
+		// A broken path of warm light on the water, aligned with the sun's azimuth.
+		vec3 eye = normalize(CAMERA_POSITION_WORLD - wp);
+		vec3 mirrored = reflect(-eye, n);
+		float along = max(dot(normalize(mirrored.xz), normalize(to_sun.xz)), 0.0);
+		float sheen = pow(along, 130.0) * (1.0 - smoothstep(0.02, 0.35, abs(mirrored.y - to_sun.y)));
+		EMISSION = vec3(1.0, 0.58, 0.22) * sheen * 0.62;
+	}
 }

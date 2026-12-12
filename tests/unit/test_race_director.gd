@@ -84,3 +84,15 @@ func test_dev_start_is_not_a_valid_record_run() -> void:
 	check(not d.valid, "starting mid-track is not valid for records")
 	d.start(2000.0, 22.0)
 	check(d.valid, "starting at the line is valid")
+
+
+func test_teleport_past_finish_requires_a_real_forward_crossing() -> void:
+	var d := RaceDirector.new()
+	d.start(1000.0, 22.0, false)
+	_run_to(d, 22.0, 672.0)
+	check(d.next_checkpoint == 2, "passed both splits before jump")
+	for s: float in [965.0, 965.0, 968.0, 952.0]:
+		d.update(0.016, s)
+		check(d.phase == RaceDirector.Phase.RUNNING, "no finish by teleport, waiting or reversing")
+	d.update(0.016, 967.0)
+	check(d.phase == RaceDirector.Phase.FINISHED, "a real forward crossing finishes")

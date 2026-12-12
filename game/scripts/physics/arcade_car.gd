@@ -30,6 +30,8 @@ var _wheels_front: Array[Node3D] = []
 var _wheels_all: Array[Node3D] = []
 var _wheel_spin: float = 0.0
 var _body_mesh: Node3D
+var _coats: Array[ShaderMaterial] = []
+var _open_sky := 1.0
 var _touching_wall: bool = false
 var _rail_t: float = 0.0                 ## s since the last rail contact (bouncing along a rail still grinds)
 var _vel: Vector3 = Vector3.ZERO
@@ -50,10 +52,28 @@ func _ready() -> void:
 		CarVisualBuilder.build(self, spec, look)
 	visual_root = get_node("Visual")
 	_body_mesh = visual_root.get_node("Body")
+	for part: MeshInstance3D in _body_mesh.find_children("*", "MeshInstance3D", true, false):
+		if part.mesh == null:
+			continue
+		for surface in part.mesh.get_surface_count():
+			var material := part.get_active_material(surface)
+			var coat := material.next_pass as ShaderMaterial if material != null else null
+			if coat != null and coat.shader == preload("res://game/assets/shaders/car_coat.gdshader") and not _coats.has(coat):
+				_coats.append(coat)
 	for w: Node3D in visual_root.get_node("Wheels").get_children():
 		_wheels_all.append(w)
 		if w.name.begins_with("F"):
 			_wheels_front.append(w)
+
+
+## Only fade the outdoor reflection. The base material still catches the actual tunnel lamps.
+func update_sky_reflection(inside: bool, dt: float) -> void:
+	var target := 0.0 if inside else 1.0
+	if _open_sky == target:
+		return
+	_open_sky = move_toward(_open_sky, target, dt * 5.0)
+	for coat in _coats:
+		coat.set_shader_parameter("open_sky", _open_sky)
 
 
 func set_input(frame: VehicleInputFrame) -> void:

@@ -44,3 +44,12 @@ func test_wipe_all_removes_every_saved_ghost() -> void:
 	check(GhostRun.wipe_all() == 2, "both files removed")
 	check(GhostRun.load_run("TRK-05-REV", "muscle") == null and GhostRun.load_run("TRK-01", "gt") == null, "nothing left to load")
 	check(GhostRun.wipe_all() == 0, "second call finds nothing")
+
+
+func test_wipe_includes_previously_saved_traffic_ghosts() -> void:
+	var g := GhostRun.new()
+	g.record(0.0, Vector3.ZERO, 0.0)
+	check(g.save("TRK-02-TRF", "gt"), "legacy traffic file seeded")
+	GhostRun.wipe_all()
+	check(GhostRun.load_run("TRK-02-TRF", "gt") == null, "clear removes legacy traffic ghosts")
+	GhostRun.wipe("TRK-02-TRF", "gt")

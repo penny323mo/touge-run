@@ -9,9 +9,12 @@
   fixViewport();
   // An invited preview can carry its deployment-scoped invitation in the fragment.
   // Keep game links free of other URL parameters (debug starts, car overrides, etc.).
-  window.__tougeShareDaily = function (day, text, title, copyLabel, closeLabel) {
+  window.__tougeShareDaily = function (day, text, title, copyLabel, closeLabel, metres) {
     var url = new URL(location.pathname, location.origin);
     url.searchParams.set('daily', day);
+    if (Number.isSafeInteger(metres) && metres >= 0 && metres <= 999999999) {
+      url.searchParams.set('target', String(metres));
+    }
     var invite = new URLSearchParams(location.hash.slice(1)).get('invite');
     if (location.hostname.endsWith('.vercel.app') && invite && /^[a-zA-Z0-9_-]{16,128}$/.test(invite)) {
       url.searchParams.set('_vercel_share', invite);

@@ -84,7 +84,7 @@ func _ready() -> void:
 	Loc.lang = Loc.resolve(web.query_param("lang"), SaveService.option("lang_en", false))
 	var day := web.query_param("daily")
 	if not GameConfig.query_applied and GameConfig.valid_daily_date(day):
-		GameConfig.start_daily(day)
+		GameConfig.start_daily(day, web.query_param("target"))
 		_on_start.call_deferred()
 		return
 	if not GameConfig.query_applied and (web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != ""):
@@ -92,7 +92,14 @@ func _ready() -> void:
 		var q_track := web.query_param("track")
 		var tid := q_track if q_track != "" else GameConfig.track_id
 		var cid := web.query_param("car") if web.query_param("car") != "" else GameConfig.car_id
-		_deep_link.call_deferred(tid, web.query_param("dir") == "rev", cid)
+		GameConfig.track_id = tid
+		GameConfig.car_id = cid
+		GameConfig.reverse = web.query_param("dir") == "rev"
+		if web.query_param("vs").is_valid_int():
+			GameConfig.versus = clampi(web.query_param("vs").to_int(), 0, Rival.LEVELS.size())
+		if web.query_param("chase") in ["1", "2"]:
+			GameConfig.versus = GameConfig.LEAD_LEVEL if web.query_param("chase") == "2" else GameConfig.CHASE_LEVEL
+		_on_start.call_deferred()
 		return
 	if not GameConfig.versus_restored:
 		GameConfig.versus_restored = true
@@ -159,12 +166,13 @@ func _build_showroom() -> void:
 	env.ambient_light_energy = float(theme["ambient_energy"]) * 0.8      # a little less fill than in the race: more shape on the parked car
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_white = 6.0
+	env.tonemap_white = 8.0
+	env.tonemap_exposure = float(theme["exposure"])
 	env.fog_enabled = true
 	env.fog_light_color = theme["fog_color"]
 	env.fog_density = float(theme["fog_density"]) * 1.5
 	env.fog_sky_affect = 0.0
-	env.fog_sun_scatter = 0.22
+	env.fog_sun_scatter = float(theme["sun_scatter"])
 	var we := WorldEnvironment.new()
 	we.environment = env
 	_vp.add_child(we)
@@ -192,6 +200,8 @@ func _build_showroom() -> void:
 	stage.name = "Backdrop"
 	_vp.add_child(stage)
 	stage.setup(theme, BACKDROP_SEED)
+	if phone:
+		stage.set_shade(0.2)
 	var path := stage.path
 	var i := 0
 	while i < path.count() - 4 and path.distance_at(i) < BACKDROP_S:
@@ -311,7 +321,7 @@ func _build_ui() -> void:
 		Loc.lang = "en" if Loc.lang != "en" else "zh"
 		get_tree().reload_current_scene())
 	_set_buttons.append(_lang_button)
-	for key: String in ["music", "quality", "easy", "auto_gas", "auto_brake", "steer_assist", "drift_assist", "steer_sense", "tilt", "tilt_level"]:
+	for key: String in ["music", "quality", "easy", "auto_gas", "auto_brake", "steer_assist", "drift_assist", "steer_sense", "tilt", "tilt_level", "corner_cues", "brake_test"]:
 		var sb := _button("", 22, key in ["auto_brake", "steer_assist"])
 		if sb is AssistStepper:
 			(sb as AssistStepper).level_changed.connect(func(level: int) -> void: _toggle_setting(key, level))
@@ -844,6 +854,14 @@ func _toggle_setting(key: String, level: int = 0) -> void:
 			ControlPrefs.set_easy(not ControlPrefs.easy())
 		"auto_gas":
 			ControlPrefs.auto_gas = not ControlPrefs.auto_gas
+		"corner_cues":
+			ControlPrefs.corner_cues = not ControlPrefs.corner_cues
+		"brake_test":
+			if not has_node("BrakePreview"):
+				var preview := preload("res://game/scripts/ui/brake_preview.gd").new()
+				preview.applied.connect(func(value: int) -> void: _toggle_setting("auto_brake", value))
+				add_child(preview)
+			return
 		"auto_brake":
 			ControlPrefs.brake_level = level
 		"steer_assist":
@@ -872,6 +890,10 @@ func _refresh_settings() -> void:
 				b.text = Loc.t("EASY MODE: ON" if ControlPrefs.easy() else "EASY MODE: OFF").get_slice("（", 0)
 			"auto_gas":
 				b.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
+			"corner_cues":
+				b.text = Loc.t("CORNER CUES ON" if ControlPrefs.corner_cues else "CORNER CUES OFF")
+			"brake_test":
+				b.text = Loc.t("BRAKE TEST")
 			"auto_brake":
 				(b as AssistStepper).show_level(Loc.t("AUTO BRAKE"), ControlPrefs.brake_level)
 			"steer_assist":
@@ -1107,7 +1129,9 @@ func _on_clear_pressed() -> void:
 				_clear_button.text = Loc.t("CLEAR RECORDS"))
 		return
 	_clear_armed_ms = 0
-	SaveService.clear_records()
+	if not SaveService.clear_records():
+		_clear_button.text = Loc.t("CLEAR FAILED")
+		return
 	GhostRun.wipe_all()
 	_clear_button.text = Loc.t("RECORDS CLEARED")
 	queue_redraw()
@@ -1265,15 +1289,6 @@ func _prefetch_beside(i: int) -> void:
 			ContentPacks.ensure(get_tree(), need)
 
 
-func _deep_link(track_id: String, rev: bool, car_id: String) -> void:
-	var need := ContentPacks.for_race(track_id, rev, car_id)
-	if not need.is_empty():
-		var o := LoadingOverlay.open(get_tree(), "")
-		await ContentPacks.ensure(get_tree(), need, func(f: float) -> void:
-			o.set_subtitle(Loc.t("Downloading course data  %d%%") % int(f * 100.0)))
-	get_tree().change_scene_to_file(GAME_SCENE)
-
-
 func _quick_play() -> void:
 	GameConfig.online = false
 	GameConfig.set_mode_index(0)
@@ -1302,6 +1317,8 @@ func _on_start() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if get_tree().root.has_node(LoadingOverlay.NODE_NAME):
+		return
 	# Title screen: any tap, click or key goes on.
 	if page != Page.TITLE:
 		return
@@ -1321,6 +1338,8 @@ func _leave_title() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if get_tree().root.has_node(LoadingOverlay.NODE_NAME):
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key := (event as InputEventKey).keycode
 		if key == KEY_ENTER or key == KEY_KP_ENTER or key == KEY_SPACE:

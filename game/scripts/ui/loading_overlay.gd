@@ -8,6 +8,11 @@ const NODE_NAME := "LoadingOverlay"
 
 var _label: Label
 var _dots: float = 0.0
+var _retry := Button.new()
+var _back := Button.new()
+var cancelled := false
+var failed := false
+signal decided
 
 
 static func open(tree: SceneTree, subtitle: String = "") -> LoadingOverlay:
@@ -65,20 +70,51 @@ func _build(subtitle: String) -> void:
 		box.add_child(sub)
 
 
+	_sub = Label.new()
+	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sub.add_theme_font_size_override("font_size", 23)
+	box.add_child(_sub)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 26)
+	box.add_child(actions)
+	for b: Button in [_back, _retry]:
+		b.custom_minimum_size = Vector2(250, 78)
+		b.add_theme_font_size_override("font_size", 26)
+		b.text = Loc.t("MENU" if b == _back else "RETRY")
+		UiStyle.plate(b, b == _retry)
+		b.hide()
+		actions.add_child(b)
+	_back.pressed.connect(func() -> void:
+		cancelled = true
+		decided.emit())
+	_retry.pressed.connect(func() -> void:
+		_retry.hide()
+		decided.emit())
+
+
 var _sub: Label
 
 
 func set_subtitle(text: String) -> void:
-	if _sub == null:
-		_sub = Label.new()
-		_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_sub.add_theme_font_size_override("font_size", 18)
-		_sub.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
-		_label.get_parent().add_child(_sub)
 	_sub.text = text
+
+
+func download_state(error: bool) -> void:
+	failed = error
+	_retry.visible = failed
+	_back.show()
+	_label.text = Loc.t("DOWNLOAD FAILED") if failed else Loc.t("LOADING")
+	set_subtitle(Loc.t("Check your connection and retry.") if failed else Loc.t("Downloading course data  %d%%") % 0)
+
+
+func building() -> void:
+	_back.hide()
+	_retry.hide()
+	set_subtitle("")
 
 
 func _process(delta: float) -> void:
 	_dots = fmod(_dots + delta * 2.5, 4.0)
-	if _label != null:
+	if _label != null and not failed:
 		_label.text = Loc.t("LOADING") + ".".repeat(int(_dots))

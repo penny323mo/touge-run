@@ -88,6 +88,7 @@ func _run() -> void:
 	# 2. retry, then drive straight into the back of the first car
 	main.call("restart_run")
 	await physics_frame
+	_check(main.get("ghost_play") == null and main.get("ghost_node") == null and GhostRun.load_run("TRK-02-TRF", "gt") == null, "personal traffic best never creates a replay on retry")
 	_check(traffic.overtakes == 0 and traffic.hits == 0 and is_equal_approx(float(first["s"]), s_start), "retry puts the traffic back")
 	driver.index = path.nearest_index(car.global_position)
 	driver.lane = float(first["lat"])

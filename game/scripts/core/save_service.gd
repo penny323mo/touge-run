@@ -23,21 +23,74 @@ static func best_ms(track_id: String, car_id: String) -> int:
 	return int((_data.get("best", {}) as Dictionary).get(track_id + "|" + car_id, 0))
 
 
-## Stores the time if it beats the previous best. Returns true when it is a new record.
-static func submit(track_id: String, car_id: String, ms: int) -> bool:
+## The old file and the live cache stay intact until the complete replacement is readable.
+static func _commit(candidate: Dictionary) -> bool:
+	var tmp := PATH + ".writing"
+	var file := FileAccess.open(tmp, FileAccess.WRITE)
+	if file == null:
+		return false
+	var encoded := JSON.stringify(candidate)
+	file.store_string(encoded)
+	file.flush()
+	var ok := file.get_error() == OK
+	file.close()
+	if ok and FileAccess.get_file_as_string(tmp) == encoded and DirAccess.rename_absolute(tmp, PATH) == OK:
+		_data = candidate
+		return true
+	DirAccess.remove_absolute(tmp)
+	return false
+
+
+static func _put(candidate: Dictionary, group: String, key: String, value: Variant) -> void:
+	if not candidate.has(group):
+		candidate[group] = {}
+	candidate[group][key] = value
+
+
+static func replay_slot(track_id: String, car_id: String) -> int:
 	_load()
-	if ms <= 0:
-		return false
+	return int(_data.get("replays", {}).get(track_id + "|" + car_id, 0)) & 1
+
+
+static func corners(track_id: String, car_id: String) -> Dictionary:
+	_load()
+	return _data.get("corners", {}).get(track_id + "|" + car_id, {})
+
+
+## Prepare an inactive replay first. The atomic JSON rename publishes the slot, time,
+## splits and corner samples together. Old saves use the original filename (slot 0).
+static func save_result(track_id: String, car_id: String, ms: int, points: int, splits: Array = [], elapsed_ms: int = 0, replay: GhostRun = null, samples: Dictionary = {}) -> Dictionary:
 	var prev := best_ms(track_id, car_id)
-	if prev > 0 and ms >= prev:
-		return false
-	if not _data.has("best"):
-		_data["best"] = {}
-	(_data["best"] as Dictionary)[track_id + "|" + car_id] = ms
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(_data))
-	return true
+	var faster := ms > 0 and (prev <= 0 or ms < prev)
+	var higher := points > best_drift(track_id, car_id)
+	var result := {"ok": true, "time": false, "drift": false}
+	if not faster and not higher:
+		return result
+	var next := _data.duplicate(true)
+	var key := track_id + "|" + car_id
+	var slot := replay_slot(track_id, car_id)
+	if faster:
+		_put(next, "best", key, ms)
+		_put(next, "splits", key, splits.duplicate())
+		_put(next, "elapsed", key, elapsed_ms)
+		_put(next, "corners", key, samples.duplicate(true))
+		if replay != null:
+			if not replay.save(track_id, car_id, 1 - slot):
+				result.ok = false
+				return result
+			_put(next, "replays", key, 1 - slot)
+	if higher:
+		_put(next, "drift", key, points)
+	result.ok = _commit(next)
+	if faster and replay != null:
+		GhostRun.remove_slot(track_id, car_id, slot if result.ok else 1 - slot)
+	result.time = faster and result.ok
+	result.drift = higher and result.ok
+	return result
+
+
+static func submit(track_id: String, car_id: String, ms: int) -> bool:
+	return save_result(track_id, car_id, ms, 0).time
 
 
 static func best_drift(track_id: String, car_id: String) -> int:
@@ -45,18 +98,8 @@ static func best_drift(track_id: String, car_id: String) -> int:
 	return int((_data.get("drift", {}) as Dictionary).get(track_id + "|" + car_id, 0))
 
 
-## Stores the drift score if it beats the previous best. Returns true when it is a new best.
 static func submit_drift(track_id: String, car_id: String, points: int) -> bool:
-	_load()
-	if points <= 0 or points <= best_drift(track_id, car_id):
-		return false
-	if not _data.has("drift"):
-		_data["drift"] = {}
-	(_data["drift"] as Dictionary)[track_id + "|" + car_id] = points
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(_data))
-	return true
+	return save_result(track_id, car_id, 0, points).drift
 
 
 ## Checkpoint times (ms from the start) of the run that holds the record; empty if none stored.
@@ -71,17 +114,12 @@ static func best_elapsed(track_id: String, car_id: String) -> int:
 	return int((_data.get("elapsed", {}) as Dictionary).get(track_id + "|" + car_id, 0))
 
 
-static func set_best_splits(track_id: String, car_id: String, splits: Array, elapsed_ms: int = 0) -> void:
+static func set_best_splits(track_id: String, car_id: String, splits: Array, elapsed_ms: int = 0) -> bool:
 	_load()
-	if not _data.has("splits"):
-		_data["splits"] = {}
-	(_data["splits"] as Dictionary)[track_id + "|" + car_id] = splits
-	if not _data.has("elapsed"):
-		_data["elapsed"] = {}
-	(_data["elapsed"] as Dictionary)[track_id + "|" + car_id] = elapsed_ms
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(_data))
+	var next := _data.duplicate(true)
+	_put(next, "splits", track_id + "|" + car_id, splits.duplicate())
+	_put(next, "elapsed", track_id + "|" + car_id, elapsed_ms)
+	return _commit(next)
 
 
 ## "+0.321" / "-0.214": a time difference in seconds with its sign.
@@ -95,14 +133,16 @@ static func option(key: String, default: bool) -> bool:
 	return bool((_data.get("options", {}) as Dictionary).get(key, default))
 
 
-static func set_option(key: String, value: bool) -> void:
+static func set_options(values: Dictionary) -> bool:
 	_load()
-	if not _data.has("options"):
-		_data["options"] = {}
-	(_data["options"] as Dictionary)[key] = value
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(_data))
+	var next := _data.duplicate(true)
+	for key: String in values:
+		_put(next, "options", key, values[key])
+	return _commit(next)
+
+
+static func set_option(key: String, value: bool) -> bool:
+	return set_options({key: value})
 
 
 ## Whole-number settings (e.g. the last versus level picked in the menu).
@@ -111,14 +151,8 @@ static func number(key: String, default: int) -> int:
 	return int((_data.get("options", {}) as Dictionary).get(key, default))
 
 
-static func set_number(key: String, value: int) -> void:
-	_load()
-	if not _data.has("options"):
-		_data["options"] = {}
-	(_data["options"] as Dictionary)[key] = value
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(_data))
+static func set_number(key: String, value: int) -> bool:
+	return set_options({key: value})
 
 
 static func format_ms(ms: int) -> String:
@@ -129,18 +163,17 @@ static func format_ms(ms: int) -> String:
 
 ## Player action "clear records": drops times, drift scores and checkpoint times but keeps options
 ## (music, language, view). Ghost files are removed by the caller (GhostRun.wipe).
-static func clear_records() -> void:
+static func clear_records() -> bool:
 	_load()
-	for k: String in ["best", "drift", "splits", "elapsed"]:
-		_data.erase(k)
-	(_data.get("options", {}) as Dictionary).erase("rally_best_m")
-	var options: Dictionary = _data.get("options", {})
+	var next := _data.duplicate(true)
+	for k: String in ["best", "drift", "splits", "elapsed", "corners", "replays"]:
+		next.erase(k)
+	var options: Dictionary = next.get("options", {})
+	options.erase("rally_best_m")
 	for key: String in options.keys():
 		if key.begins_with("daily_rally_"):
 			options.erase(key)
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(_data))
+	return _commit(next)
 
 
 ## Test helper: forget everything in memory and on disk for the current PATH.

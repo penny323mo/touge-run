@@ -174,6 +174,46 @@ func _run() -> void:
 		_check(hud.split_delta_ms > 500, "slower than the record at checkpoint 1 after a parked start (%s)" % SaveService.format_delta(hud.split_delta_ms))
 		notes.append("second attempt, checkpoint 1: %s vs record" % SaveService.format_delta(hud.split_delta_ms))
 	notes.append("drift score of the autopilot run: %d" % int(hud.results.get("drift", 0)) if false else "ghost samples: %d" % (ghost.count() if ghost != null else 0))
+	# Finish again, then repeat the offered bend from exactly the same standing start.
+	for tick in 8400:
+		feed.call(d2.drive(car))
+		await physics_frame
+		await process_frame
+		if dir.phase == RaceDirector.Phase.FINISHED:
+			break
+	_check(hud.corner_action.is_visible_in_tree() and hud.result_action.visible, "one bend and the whole sector are both available")
+	var reference := SaveService.best_ms("TRK-02", "gt")
+	var snapshot := SaveService.corners("TRK-02", "gt").duplicate(true)
+	var ghost_bytes := FileAccess.get_file_as_bytes(GhostRun.path_for("TRK-02", "gt"))
+	hud.corner_action.pressed.emit()
+	var bend: SectorPractice = main.get("_practice")
+	var first_pos := car.global_position
+	for attempt in 3:
+		if attempt > 0:
+			hud.retry_button.pressed.emit()
+		_check(not dir.valid and dir.timing_gate == bend.start_s and bend.corner > 0, "single bend is an untimed run-up")
+		_check(first_pos.is_equal_approx(car.global_position) and car.state.speed() == 0, "same standing start on attempt %d" % attempt)
+		d2.index = int(main.get("_progress_index"))
+		var save_path := SaveService.PATH
+		if attempt == 0:
+			SaveService.PATH = save_path + "/unwritable"
+		for tick in 2400:
+			feed.call(d2.drive(car))
+			await physics_frame
+			await process_frame
+			if dir.phase == RaceDirector.Phase.FINISHED:
+				break
+		if attempt == 0:
+			SaveService.PATH = save_path
+			_check(hud.retry_save.is_visible_in_tree() and hud.results.get("save_failed", false), "failed write offers a retry")
+			_check(SaveService.best_ms(bend.record_key("TRK-02"), "gt") == 0, "failed write never updates the personal best")
+			hud.retry_save.pressed.emit()
+			_check(not hud.retry_save.visible and SaveService.best_ms(bend.record_key("TRK-02"), "gt") == dir.final_ms(), "retry stores the original finish")
+		var speeds: Dictionary = hud.results.get("speeds", {})
+		_check(speeds.has_all(["entry", "low", "exit"]) and int(speeds.low) <= mini(speeds.entry, speeds.exit), "entry, minimum and exit are measured")
+		_check(not hud.results.get("previous", {}).is_empty() and hud.results.get("best_ms", 0) > 0, "practice compares with a personal run")
+	_check(reference == SaveService.best_ms("TRK-02", "gt") and snapshot == SaveService.corners("TRK-02", "gt") and ghost_bytes == FileAccess.get_file_as_bytes(GhostRun.path_for("TRK-02", "gt")), "three drills preserve the lap, sectors and replay")
+	hud.next_button.pressed.emit()
 	# 7. the browser test autopilot (?auto=1) never writes records (review 2026-11-18)
 	main.set("_auto", PathDriver.new(path))
 	main.call("restart_run")

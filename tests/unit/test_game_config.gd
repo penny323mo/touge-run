@@ -15,6 +15,21 @@ func test_daily_link_reproduces_stage_and_car() -> void:
 	GameConfig.query_applied = false
 
 
+func test_daily_friend_target_is_optional_and_uses_whole_metres() -> void:
+	for invalid: String in ["", "-1", "1e3", "1.5", "+2", "3m", "1000000000"]:
+		GameConfig.start_daily("2026-12-02", invalid)
+		check(GameConfig.daily_target_m == -1, "plain or invalid link starts the ordinary daily challenge")
+	for distance: int in [0, 103, 999999999]:
+		GameConfig.start_daily("2026-12-02", str(distance))
+		check(GameConfig.daily_target_m == distance, "canonical metre target survives the link")
+	check(Hud.rally_gap_text(99, 100) == Loc.t("%d m TO TIE") % 1 and Hud.rally_gap_text(100, 100) == Loc.t("TIED") and Hud.rally_gap_text(101, 100) == Loc.t("AHEAD BY %d m") % 1, "win, tie and loss have distinct whole-metre feedback")
+	GameConfig.set_mode_index(0)
+	check(GameConfig.daily_target_m == -1, "changing modes discards the friend target")
+	GameConfig.rally_seed = 0
+	GameConfig.car_id = "gt"
+	GameConfig.query_applied = false
+
+
 func test_practice_compares_individual_sectors_and_excludes_run_up() -> void:
 	var d := RaceDirector.new()
 	d.start(2000, 22)

@@ -79,7 +79,7 @@ func update(dt: float, s: float) -> void:
 				checkpoint_passed.emit(next_checkpoint, time_ms())
 				next_checkpoint += 1
 			# The finish only counts once every checkpoint has been taken, in order.
-			if s >= finish_s and next_checkpoint >= checkpoints.size():
+			if _last_s < finish_s and s >= finish_s and next_checkpoint >= checkpoints.size():
 				phase = Phase.FINISHED
 				finished.emit(final_ms())
 			_last_s = s

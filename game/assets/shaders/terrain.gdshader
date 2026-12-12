@@ -27,8 +27,11 @@ void fragment() {
 	green = mix(green, vec3(lum) * vec3(1.18, 1.02, 0.62), dryness * 0.7);
 	green = mix(green, vec3(dot(green, vec3(0.3, 0.59, 0.11))), 0.14 * step(0.001, dry));
 	green *= mix(1.0, 0.72, smoothstep(0.5, 0.9, texture(dapple, wp.xz * 0.0091 + vec2(0.17, 0.53)).r) * step(0.001, dry));
-	vec3 bare = f * (COLOR.rgb * 1.7);
+	vec3 bare = f * (COLOR.rgb * 1.38);
 	vec3 col = mix(bare, green, COLOR.a);
+	// Desaturate distant ridges towards the sky before the atmospheric fog takes over.
+	float far_bank = smoothstep(60.0, 330.0, length(wp - CAMERA_POSITION_WORLD));
+	col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))) * vec3(0.66, 0.79, 0.95), far_bank * 0.56);
 	col *= 1.0 - texture(dapple, wp.xz * 0.03).r * shade_strength;
 	ALBEDO = col;
 	ROUGHNESS = 1.0;
@@ -38,13 +41,13 @@ void fragment() {
 		// catch the light as the camera moves.
 		float drift = texture(dapple, wp.xz * vec2(0.012, 0.031) + vec2(0.4, 0.1)).r;
 		float hollow = smoothstep(0.3, 0.62, drift) * COLOR.a;
-		col = mix(col, col * vec3(0.6, 0.71, 0.93), hollow * 0.85 * snow);
+		col = mix(col, col * vec3(0.66, 0.74, 0.86), hollow * 0.8 * snow);
 		vec2 cell = floor(wp.xz * 9.0);
 		float spark = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
 		float facing = fract(spark * 7.31 + dot(normalize(VIEW), vec3(0.6, 0.2, 0.75)) * 3.0);
 		float glint = step(0.985, spark) * smoothstep(0.75, 1.0, facing) * COLOR.a * snow;
 		ALBEDO = col;
-		EMISSION = vec3(0.9, 0.95, 1.0) * glint * 1.6;
+		EMISSION = vec3(0.9, 0.95, 1.0) * glint * 0.48 * (1.0 - far_bank);
 		ROUGHNESS = mix(1.0, 0.62, COLOR.a * snow);
 		SPECULAR = mix(0.08, 0.35, COLOR.a * snow);
 	}

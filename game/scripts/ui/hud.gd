@@ -44,6 +44,10 @@ var retry_button: Button
 var next_button: Button
 var results_menu_button: Button
 var result_action: Button
+var corner_action := Button.new()
+var retry_save := Button.new()
+var cues_button := Button.new()
+var corner_cue: Dictionary = {}
 var debug_label: Label
 var drift: DriftScore
 var ghost_gap_s: float = NAN     ## + = ahead of the ghost
@@ -53,7 +57,8 @@ var ghost_world: Vector3 = Vector3.ZERO
 var versus: bool = false          ## the "ghost" read-outs describe a live rival car instead
 var rival_done: bool = false      ## the rival has taken the flag
 var rally_left_s: float = NAN     ## endless rally: seconds on the clock; NAN in every other mode
-var rally_km: float = 0.0
+var rally_distance_m: float = 0.0
+var rally_target_m: int = -1
 var drift_left_s: float = NAN     ## drift attack: seconds left; NAN in every other mode
 var drift_goal: int = 0           ## drift attack: points for the next medal
 var lap_text: String = ""         ## circuits: "LAP 2 / 3"
@@ -192,6 +197,13 @@ func _ready() -> void:
 	results_panel.add_child(result_action)
 	_place(result_action, Control.PRESET_CENTER, Rect2(-306, 235, 612, 68))
 	result_action.hide()
+	for b: Button in [corner_action, retry_save]:
+		b.add_theme_font_size_override("font_size", 23)
+		results_panel.add_child(b)
+		b.hide()
+	_place(corner_action, Control.PRESET_CENTER, Rect2(7, 235, 299, 75))
+	_place(retry_save, Control.PRESET_CENTER, Rect2(-306, 235, 612, 75))
+	retry_save.text = Loc.t("SAVE FAILED  /  RETRY SAVE")
 	rotate_panel = _overlay(Loc.t("Rotate your phone to landscape"))
 	# Same plates as the front end; each panel's main action is the red one.
 	for panel: Control in [pause_panel, controls_panel, results_panel]:
@@ -201,12 +213,28 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(queue_redraw)
 
 
+func offer_practice(sector: SectorPractice, bend: SectorPractice) -> void:
+	result_action.text = Loc.t("PRACTISE SECTOR %d") % sector.sector
+	if sector.loss_ms > 0:
+		result_action.text += "\n" + Loc.t("LOST %.2f s") % (sector.loss_ms / 1000.0)
+	result_action.show()
+	if bend != null:
+		_place(result_action, Control.PRESET_CENTER, Rect2(-306, 235, 299, 75))
+		corner_action.text = Loc.t("PRACTISE  %s") % bend.label()
+		if bend.loss_ms > 0:
+			corner_action.text += "\n" + Loc.t("LOST %.2f s") % (bend.loss_ms / 1000.0)
+		corner_action.show()
+
+
 func _set_results(v: Dictionary) -> void:
 	results = v
 	_results_at_ms = Time.get_ticks_msec()
 	if results_panel != null:
 		results_panel.visible = not v.is_empty()
 		result_action.hide()
+		corner_action.hide()
+		retry_save.hide()
+		_place(result_action, Control.PRESET_CENTER, Rect2(-306, 235, 612, 75))
 	queue_redraw()
 	if finish_banner_s > 0.0 and not v.is_empty() and is_inside_tree():
 		results_panel.visible = false            # buttons come with the card
@@ -284,10 +312,14 @@ func _draw() -> void:
 		_draw_minimap(Rect2(26, vp.y - 236, 200, 200))
 		_draw_tacho(Vector2(vp.x - 178, vp.y - 176), 138.0)
 	if results.is_empty():
-		_draw_drift(Vector2(vp.x * 0.5, 104.0 if not touch_layout else 98.0 + _top_row_drop(vp)))
+		var notice := Vector2(vp.x * 0.5, 104.0 if not touch_layout else 98.0 + _top_row_drop(vp))
+		if not corner_cue.is_empty() and not pause_panel.visible and not go_flash and countdown == 0 and (drift == null or not drift.active()):
+			_draw_cue(notice)
+		else:
+			_draw_drift(notice)
 		if (not is_nan(rally_left_s) or not is_nan(drift_left_s)) and countdown == 0:
 			var low := rally_left_s < RallyRules.LOW_S
-			var rtxt := Loc.t("TIME  %.1f     %.2f km") % [rally_left_s, rally_km]
+			var rtxt := Loc.t("TIME  %.1f     %.2f km") % [rally_left_s, rally_distance_m / 1000.0]
 			if is_nan(rally_left_s):
 				low = drift_left_s < DriftRules.LOW_S
 				rtxt = Loc.t("%d / %d     TIME  %.1f") % [(drift.total + int(drift.chain)) if drift != null else 0, drift_goal, drift_left_s]
@@ -295,7 +327,7 @@ func _draw() -> void:
 			# On a narrow canvas the centred line would run into the timer plate: keep it to the plate's right.
 			var plate_right := (safe_left + 22.0 + 240.0) if touch_layout else 326.0
 			var rcx := maxf(vp.x * 0.5, plate_right + 14.0 + _font.get_string_size(rtxt, HORIZONTAL_ALIGNMENT_LEFT, -1, rfs).x * 0.5)
-			_centred(rtxt, Vector2(rcx, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)), rfs, Color(1.0, 0.35, 0.3) if low else Color(1.0, 0.92, 0.3))
+			_race_readout(rtxt, Vector2(rcx, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)), rfs, Color(1.0, 0.35, 0.3) if low else Color(1.0, 0.92, 0.3))
 		elif not is_nan(ghost_gap_s) and countdown == 0:
 			var ahead := ghost_gap_s >= 0.0
 			var gtext := "%s  %s%.2f" % [Loc.t(ghost_label), "-" if ahead else "+", absf(ghost_gap_s)]
@@ -311,7 +343,7 @@ func _draw() -> void:
 						gtext = Loc.t("LOSING THEM!  %d m") % int(chase_gap_m)
 				if rival_done:
 					gtext = Loc.t("RIVAL FINISHED")
-			_centred(gtext, Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)),
+			_race_readout(gtext, Vector2(vp.x * 0.5, 44.0 if not touch_layout else 34.0 + _top_row_drop(vp)),
 				28 if not touch_layout else 22, Color(0.4, 1.0, 0.5) if ahead else Color(1.0, 0.5, 0.42))
 	if pause_panel.visible:
 		pass                                   # the big countdown digit / GO! would sit on top of the pause title
@@ -408,6 +440,24 @@ static func help_lines(touch: bool) -> Array:
 
 
 ## Drift chain (live), banked pop-up and lost notice, centred at the top.
+func _draw_cue(c: Vector2) -> void:
+	var left := bool(corner_cue.left)
+	var turn := Loc.t("LEFT" if left else "RIGHT")
+	if corner_cue.tight:
+		turn = Loc.t("TIGHT LEFT" if left else "TIGHT RIGHT")
+	var urgent := bool(corner_cue.lift)
+	var ink := UiStyle.AMBER if urgent else Color.WHITE
+	var text := turn + "   " + (Loc.t("LIFT") if urgent else Loc.t("%d m") % int(corner_cue.metres))
+	var plate := Rect2(c + Vector2(-143, -37), Vector2(286, 53))
+	_plate(plate, Color(0.035, 0.045, 0.064, 0.92), false)
+	draw_rect(Rect2(plate.position, Vector2(6, 53)), ink)
+	var arrow := c + Vector2(-101, -13)
+	var dx := -1.0 if left else 1.0
+	draw_polyline(PackedVector2Array([arrow + Vector2(-9*dx, 15), arrow + Vector2(-9*dx, 1), arrow + Vector2(-3*dx, -6), arrow + Vector2(13*dx, -6)]), ink, 5, true)
+	draw_colored_polygon(PackedVector2Array([arrow + Vector2(18*dx,-6), arrow + Vector2(4*dx,-16), arrow + Vector2(4*dx,4)]), ink)
+	_centred(text, c + Vector2(26, 0), _fit(text, 209, 26, 18), ink)
+
+
 func _draw_drift(c: Vector2) -> void:
 	if drift == null:
 		if _drift:
@@ -439,6 +489,13 @@ func _centred(s: String, centre_baseline: Vector2, fs: int, col: Color) -> void:
 	_text(s, centre_baseline - Vector2(w * 0.5, 0), fs, col)
 
 
+static func rally_gap_text(distance_m: int, target_m: int) -> String:
+	var gap := distance_m - target_m
+	if gap == 0:
+		return Loc.t("TIED")
+	return Loc.t("AHEAD BY %d m" if gap > 0 else "%d m TO TIE") % absi(gap)
+
+
 func _draw_results(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.55))
 	var c := vp * 0.5
@@ -446,6 +503,23 @@ func _draw_results(vp: Vector2) -> void:
 	draw_rect(card, Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.94))
 	draw_rect(Rect2(card.position, Vector2(card.size.x, 8)), UiStyle.ACCENT)
 	draw_rect(Rect2(card.position + Vector2(0, 8), Vector2(card.size.x, 3)), UiStyle.AMBER)
+	if results.has("corner"):
+		_centred(results.corner + "   /   " + SaveService.format_ms(results.final_ms), c + Vector2(0,-173), 39, Color.WHITE)
+		var now: Dictionary = results.speeds
+		var before: Dictionary = results.previous
+		var labels := ["ENTRY", "MINIMUM", "EXIT"]
+		var keys := ["entry", "low", "exit"]
+		for i in 3:
+			var x := c.x + (i - 1) * 205.0
+			_centred(Loc.t(labels[i]), Vector2(x, c.y - 107), 23, Color(0.82,0.84,0.89))
+			var value := str(int(now[keys[i]])) if now.has(keys[i]) else "--"
+			_centred(value, Vector2(x, c.y - 49), 48, UiStyle.AMBER)
+			if before.has(keys[i]) and now.has(keys[i]):
+				var delta := int(now[keys[i]]) - int(before[keys[i]])
+				_centred("%+d km/h" % delta, Vector2(x, c.y - 12), 21, Color.WHITE)
+		_centred(Loc.t("VS PERSONAL BEST  (km/h)") if not before.is_empty() else "km/h", c + Vector2(0, 33), 19, Color(0.75,0.78,0.84))
+		_centred(Loc.t("CORNER BEST") + "   " + SaveService.format_ms(results.best_ms), c + Vector2(0, 85), 26, Color.WHITE)
+		return
 	if results.has("practice"):
 		_centred(Loc.t("PRACTISE SECTOR %d") % int(results.practice), Vector2(c.x, c.y - 168), 38, Color.WHITE)
 		_centred(SaveService.format_ms(results.final_ms), Vector2(c.x, c.y - 52), 64, UiStyle.AMBER)
@@ -472,9 +546,16 @@ func _draw_results(vp: Vector2) -> void:
 		return
 	if results.has("rally"):
 		var ry: Dictionary = results["rally"]
-		_centred(Loc.t("TIME UP"), Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
-		_centred(title_text, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
-		_centred(Loc.t("%.2f km") % (int(ry["distance_m"]) / 1000.0), Vector2(c.x, card.position.y + 200), 74, Color(1.0, 0.92, 0.3))
+		var distance := int(ry["distance_m"])
+		var heading := Loc.t("TIME UP")
+		var detail := title_text
+		if ry.has("target_m"):
+			heading = rally_gap_text(distance, int(ry["target_m"]))
+			detail += "   ·   " + (Loc.t("FRIEND'S TARGET  %d m") % int(ry["target_m"]))
+		var score := Loc.t("%.2f km") % (distance / 1000.0) if GameConfig.daily_date.is_empty() else Loc.t("%d m") % distance
+		_centred(heading, Vector2(c.x, card.position.y + 62), 44, Color.WHITE)
+		_centred(detail, Vector2(c.x, card.position.y + 96), 18, Color(1, 1, 1, 0.6))
+		_centred(score, Vector2(c.x, card.position.y + 200), 74, Color(1.0, 0.92, 0.3))
 		if ry["new_best"]:
 			_centred(Loc.t("NEW BEST DISTANCE"), Vector2(c.x, card.position.y + 246), 30, Color(0.4, 1.0, 0.5))
 		else:
@@ -564,23 +645,39 @@ func _draw_results(vp: Vector2) -> void:
 		_centred(Loc.t("DRIFT  %d pts   (%s)") % [dp, tail], Vector2(c.x, card.position.y + 352), 20, Color(1.0, 0.8, 0.15))
 
 
+## A compact backing keeps the live gap and rally clock readable against the sky.
+func _race_readout(text: String, at: Vector2, fs: int, colour: Color) -> void:
+	var width := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	_plate(Rect2(at.x - width * 0.5 - 12.0, at.y - fs * 1.12, width + 24.0, fs * 1.48), Color(0.02, 0.03, 0.05, 0.68), false)
+	_centred(text, at, fs, colour)
+
+
 func _draw_timer(pos: Vector2, k: float) -> void:
 	var w := 300.0 * k
-	_plate(Rect2(pos + Vector2(0, 34 * k), Vector2(w, 71 * k)), Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.55), false)      # behind the digits and the bar
+	_plate(Rect2(pos + Vector2(0, 34 * k), Vector2(w, 99 * k)), Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.7), false)      # behind the digits and the bar
 	_plate(Rect2(pos, Vector2(w, 34 * k)), Color(UiStyle.ACCENT.r, UiStyle.ACCENT.g, UiStyle.ACCENT.b, 0.94))
 	var label := timer_label if not timer_label.is_empty() else Loc.t("FINISH" if _finished else "TIME")
-	_text(label, pos + Vector2(12 * k, 25 * k), int(22 * k), Color.WHITE)
+	var label_size := _fit(label, w - 20 * k, int(22 * k), int(14 * k)) if rally_target_m >= 0 else int(22 * k)
+	_text(label, pos + Vector2(12 * k, 25 * k), label_size, Color.WHITE)
 	var total_ms := int(_time_s * 1000.0)
 	var txt := "%d'%02d\"%03d" % [total_ms / 60000, (total_ms / 1000) % 60, total_ms % 1000]
-	_text(txt, pos + Vector2(4 * k, 84 * k), int(50 * k), Color(1.0, 0.92, 0.3) if _finished else Color.WHITE)
+	var fs := int(50 * k)
+	var progress := _progress
+	var detail := Loc.t("NEW RECORD  " if new_record else "BEST  ") + SaveService.format_ms(best_ms)
+	if rally_target_m >= 0:
+		txt = rally_gap_text(int(rally_distance_m), rally_target_m)
+		fs = _fit(txt, w - 10 * k, fs, int(20 * k))
+		detail = Loc.t("DISTANCE  %d m") % int(rally_distance_m)
+		progress = rally_distance_m / rally_target_m if rally_target_m > 0 else 1.0
+	_text(txt, pos + Vector2(4 * k, 84 * k), fs, Color(1.0, 0.92, 0.3) if _finished else Color.WHITE)
 	if penalty_ms > 0:
 		_text("+%d s" % (penalty_ms / 1000), pos + Vector2(w + 10 * k, 84 * k), int(26 * k), Color(1.0, 0.4, 0.35))
 	# distance bar
 	var bar := Rect2(pos + Vector2(0, 96 * k), Vector2(w, 9 * k))
 	draw_rect(bar, Color(0, 0, 0, 0.55))
-	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(_progress, 0.0, 1.0), bar.size.y)), UiStyle.AMBER)
+	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(progress, 0.0, 1.0), bar.size.y)), UiStyle.AMBER)
 	var best_col := Color(0.4, 1.0, 0.5) if new_record else Color(1, 1, 1, 0.9)
-	_text(Loc.t("NEW RECORD  " if new_record else "BEST  ") + SaveService.format_ms(best_ms), pos + Vector2(0, 128 * k), int(20 * k), best_col)
+	_text(detail, pos + Vector2(8 * k, 127 * k), int(21 * k), best_col)
 	var row := 154.0
 	if lap_text != "":
 		_text(lap_text, pos + Vector2(0, row * k), int(22 * k), Color.WHITE)
@@ -590,8 +687,8 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 
 
 func _draw_minimap(r: Rect2) -> void:
-	draw_rect(r, Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.66))
-	draw_rect(r, Color(1, 1, 1, 0.22), false, 1.5)
+	draw_rect(r, Color(UiStyle.INK.r, UiStyle.INK.g, UiStyle.INK.b, 0.76))
+	draw_rect(r, Color(1, 1, 1, 0.26), false, 1.5)
 	draw_rect(Rect2(r.position, Vector2(r.size.x, 3.0)), UiStyle.AMBER)
 	if not is_nan(rally_left_s):
 		var box := r.grow(-8)
@@ -622,8 +719,9 @@ func _draw_minimap(r: Rect2) -> void:
 		var g := (Vector2(ghost_world.x, ghost_world.z) - (get_meta("map_min") as Vector2)) / float(get_meta("map_span"))
 		draw_circle(inner.position + g * inner.size.x, 5.0 if versus else 4.5, Color(1.0, 0.35, 0.3) if versus else Color(0.75, 0.95, 1.0, 0.9))
 	var c := inner.position + _car_map * inner.size.x
-	draw_circle(c, 7.0, Color(0, 0, 0, 0.9))
-	draw_circle(c, 5.0, Color(0.25, 0.75, 1.0))
+	draw_circle(c, 9.0, Color(0, 0, 0, 0.9))
+	draw_circle(c, 7.0, Color(0.25, 0.75, 1.0))
+	draw_circle(c, 3.0, Color.WHITE)
 
 
 func _draw_tacho(c: Vector2, radius: float) -> void:
@@ -640,19 +738,22 @@ func _draw_tacho(c: Vector2, radius: float) -> void:
 		if radius > 100.0:
 			_text(str(i), c + dir * radius * 0.63 - Vector2(6, -8), 20, Color(1, 1, 1, 0.95))
 	var an := lerpf(a0, a1, clampf(_rpm / GearDisplay.MAX_RPM, 0.0, 1.0))
+	if an > a0:
+		draw_arc(c, radius * 0.9, a0, an, 40, UiStyle.AMBER if an < red0 else UiStyle.ACCENT, radius * 0.055, true)
 	var nd := Vector2(cos(an), sin(an))
 	draw_line(c - nd * radius * 0.12, c + nd * radius * 0.86, Color(1.0, 0.25, 0.1), maxf(radius * 0.035, 3.0), true)
 	draw_circle(c, radius * 0.09, Color(0.85, 0.85, 0.88))
 	# gear + speed
 	var gs := int(radius * 0.38)
 	_text(_gear_text, c + Vector2(-radius * 0.12, -radius * 0.2), gs, Color(1.0, 0.85, 0.2))
-	var box := Rect2(c + Vector2(-radius * 0.18, radius * 0.3), Vector2(radius * 1.12, radius * 0.42))
+	# Centre the speed window under the needle, clear of the phone reset button.
+	var box := Rect2(c + Vector2(-radius * 0.78, radius * 0.29), Vector2(radius * 1.56, radius * 0.54))
 	_plate(box, Color(UiStyle.ACCENT.r, UiStyle.ACCENT.g, UiStyle.ACCENT.b, 0.94))
 	var sp := "%d" % roundi(_speed_kmh)
-	var fs := int(radius * 0.36)
+	var fs := int(radius * 0.45)
 	var w := _font.get_string_size(sp, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	_text(sp, box.position + Vector2(box.size.x * 0.62 - w, box.size.y * 0.8), fs, Color.WHITE)
-	_text("km/h", box.position + Vector2(box.size.x * 0.66, box.size.y * 0.8), int(radius * 0.15), Color.WHITE)
+	_text("km/h", box.position + Vector2(box.size.x * 0.66, box.size.y * 0.8), int(radius * 0.17), Color.WHITE)
 
 
 ## Slanted plate (the front end's look) with the amber under-edge.
@@ -713,7 +814,7 @@ func _build_controls_panel() -> void:
 	steer_sense_button = Button.new()
 	# rows: auto gas | auto brake, steering assist | drift assist, steering sensitivity | steering (stick/tilt),
 	# tilt sensitivity
-	var grid: Array[Button] = [auto_gas_button, auto_brake_button, steer_assist_button, drift_assist_button, steer_sense_button, tilt_button, tilt_level_button]
+	var grid: Array[Button] = [auto_gas_button, auto_brake_button, steer_assist_button, drift_assist_button, steer_sense_button, tilt_button, tilt_level_button, cues_button]
 	for i in grid.size():
 		grid[i].add_theme_font_size_override("font_size", 22)
 		grid[i].clip_text = true
@@ -747,6 +848,7 @@ func refresh_controls(tilt_state: String) -> void:
 	steer_assist_button.show_level(Loc.t("STEER ASSIST"), ControlPrefs.steer_level)
 	drift_assist_button.text = Loc.t("DRIFT ASSIST: ON" if ControlPrefs.drift_assist else "DRIFT ASSIST: OFF")
 	steer_sense_button.text = Loc.t("STEERING SENSITIVITY: %s" % ControlPrefs.SENSE_NAMES[ControlPrefs.steer_sense])
+	cues_button.text = Loc.t("CORNER CUES ON" if ControlPrefs.corner_cues else "CORNER CUES OFF")
 	controls_status.text = Loc.t(ControlPrefs.status_text(tilt_state))
 
 

@@ -24,9 +24,22 @@ const AD_BOARDS: Array = [
 ]
 
 const ZH := {
+	"CLEAR FAILED": "未能清除紀錄", "SAVE FAILED  /  RETRY SAVE": "本局未能儲存　按此重試",
+	"DOWNLOAD FAILED": "未能下載賽道或車輛", "Check your connection and retry.": "請檢查網絡連線，再試一次。",
+	"LEFT T%d": "第 %d 彎・左", "RIGHT T%d": "第 %d 彎・右", "PRACTISE  %s": "練習 %s",
+	"LEFT": "左彎", "RIGHT": "右彎", "TIGHT LEFT": "左急彎", "TIGHT RIGHT": "右急彎", "LIFT": "收油",
+	"ENTRY": "入彎", "MINIMUM": "最低速", "EXIT": "出彎", "CORNER BEST": "單彎練習最佳",
+	"CORNER CUES ON": "入彎提示　開", "CORNER CUES OFF": "入彎提示　關",
+	"VS PERSONAL BEST  (km/h)": "與個人最佳比較  (km/h)",
+	"BRAKE TEST": "煞車對比試跑", "APPLY": "套用", "ENTRY SPEED": "入彎速度",
+	"GT  /  120 km/h  /  35 m radius": "GT  /  120 km/h 起步  /  彎道半徑 35 米",
+	"BRAKE LEVEL": "輔助級別", "CURRENT": "現時", "TRIAL": "試用", "Approach simulation": "全油門入彎模擬",
+
 	"DAILY RALLY": "每日拉力挑戰", "FREE RALLY": "自由拉力賽",
 	"SHARE CHALLENGE": "分享挑戰", "COPY LINK": "複製連結", "CLOSE": "關閉",
-	"I drove %.2f km in the Touge Run daily rally. Your turn!": "我喺山道疾走每日拉力挑戰跑咗 %.2f 公里，到你！",
+	"I drove %d m in the Touge Run daily rally. Your turn!": "我喺山道疾走每日拉力挑戰跑咗 %d 米，到你！",
+	"FRIEND'S TARGET  %d m": "朋友目標  %d 米", "%d m TO TIE": "差 %d 米追平", "TIED": "打和", "AHEAD BY %d m": "領先 %d 米", "%d m": "%d 米",
+	"DISTANCE  %d m": "距離  %d 米",
 	"PRACTISE SECTOR %d": "重練第 %d 段", "LOST %.2f s": "慢咗 %.2f 秒",
 	"PRACTICE BEST": "分段練習最佳", "VS BEST LAP": "對個人最佳一轉",
 	"TIMING STARTS IN %d m": "距離開始計時 %d 米", "FULL RACE": "完整賽道",

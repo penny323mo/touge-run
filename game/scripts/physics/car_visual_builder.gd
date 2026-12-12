@@ -41,30 +41,34 @@ static func build(car: CharacterBody3D, spec: CarSpec, look: Dictionary = {}) ->
 ## Sky the cars' clear coat mirrors (set by the scene before it builds its cars; null = no coat pass).
 static var env_sky: Texture2D = null
 static var env_energy: float = 1.0
+static var env_canopy: float = 0.0
+static var env_golden_hour: bool = false
+static var env_sun: Vector3 = Vector3.UP
 static var env_surround: Color = Color(0.12, 0.16, 0.1)      ## what the roadside looks like in a reflection (trees, banks, buildings)
 static var env_ground: Color = Color(0.05, 0.05, 0.055)
 static var paint_gloss: float = 1.0      ## per car (look "gloss"): 1 = metallic lacquer, lower = plainer solid paint for flat low-poly panels
-static var env_sun_dir: Vector3 = Vector3(0.37, 0.77, 0.53)
-static var env_sun_col: Color = Color(1.0, 0.95, 0.86)
 
 
-## Clear-coat pass for a paint / glass material (see car_coat.gdshader), or null without a sky.
 ## Metallic share of the body paint: a light flake. The colour stays diffuse; the lacquer reflects.
 ## (2026-11-24: 0.25 made a sunlit panel one flat bright red with no form, "glowing" (Penny); 0.72
 ## before that turned it grey. 0.5 keeps both the colour and the reflections that shape the body.)
 const PAINT_METALLIC := 0.5
 
 
+## Clear-coat pass for paint and glass, or null without a sky.
 static func coat(strength: float, f0: float, blur: float) -> ShaderMaterial:
 	if env_sky == null:
 		return null
 	var m := ShaderMaterial.new()
 	m.shader = load("res://game/assets/shaders/car_coat.gdshader")
 	m.set_shader_parameter("sky", env_sky)
+	if env_canopy > 0.0:
+		m.set_shader_parameter("crown", TrackBuilder.ph("imp_jacaranda_tree.png"))
+	m.set_shader_parameter("canopy", env_canopy)
+	m.set_shader_parameter("golden_hour", env_golden_hour)
+	m.set_shader_parameter("to_sun", env_sun)
 	m.set_shader_parameter("energy", env_energy)
 	m.set_shader_parameter("strength", strength)
-	m.set_shader_parameter("sun_dir", env_sun_dir)
-	m.set_shader_parameter("sun_col", env_sun_col)
 	m.set_shader_parameter("surround", env_surround)
 	m.set_shader_parameter("ground_col", env_ground)
 	m.set_shader_parameter("f0", f0)
@@ -84,6 +88,9 @@ static func paint_base(c: Color, darken: float) -> Color:
 static func set_environment(theme: Dictionary, sky: Texture2D) -> void:
 	env_sky = sky
 	env_energy = float(theme["sky_energy"])
+	env_golden_hour = bool(theme["golden_hour"])
+	env_sun = TrackTheme.sun_direction(theme)
+	env_canopy = clampf(float(theme["bake"]["tree_count"]) / 1600.0, 0.0, 0.96)
 	var fog: Color = theme["fog_color"]
 	var green: Color = theme["green_tint"]
 	var tone: Color = theme["foliage_tone"]
@@ -92,10 +99,7 @@ static func set_environment(theme: Dictionary, sky: Texture2D) -> void:
 		env_surround = Color(0.2, 0.17, 0.17) * lit
 	else:
 		env_surround = (Color(green.r * tone.r, green.g * tone.g, green.b * tone.b) * 0.3).lerp(fog, 0.25) * lit
-	env_ground = Color(0.07, 0.07, 0.075) * lit
-	env_sun_dir = Basis.from_euler((theme["sun_euler"] as Vector3) * PI / 180.0).z
-	var sc: Color = theme["sun_color"]
-	env_sun_col = sc * minf(float(theme["sun_energy"]), 1.4)
+	env_ground = (Color(0.33, 0.37, 0.45) if float(theme["frost"]) > 0.0 else Color(0.07, 0.07, 0.075)) * lit
 
 
 ## Visual only (no collision): used by the car itself and by the menu showroom.
@@ -202,6 +206,8 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
 		(n as MeshInstance3D).lod_bias = 64.0 if String(n.get_parent().name).begins_with("Wheel") else 3.0   # wheels: never simplify (a decimated tyre is a visibly rotating polygon)
 	_restyle_materials(car, model, paint_color)
+	if merged != null and car.has_meta("tail_material"):
+		preload("res://game/scripts/physics/concept_trim.gd").fit(body, car.get_meta("tail_material"))
 
 	# The source model is posed with its FRONT wheels steered 30° (showroom pose). Straighten every
 	# wheel so its real axle is the car's lateral axis; otherwise it sits crooked and wobbles when spun.
@@ -474,11 +480,11 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			# coloured base under clear lacquer (see the CONCEPT GT's paint: a high metallic turned lit
 			# panels grey, Penny 2026-11-24)
 			m.metallic = lerpf(0.05, PAINT_METALLIC, paint_gloss)
-			m.roughness = lerpf(0.5, 0.28, paint_gloss)
+			m.roughness = lerpf(0.5, 0.37, paint_gloss)
 			m.metallic_specular = 0.5
 			m.clearcoat_enabled = true
-			m.clearcoat = 0.6 * paint_gloss
-			m.clearcoat_roughness = 0.12
+			m.clearcoat = 0.35 * paint_gloss
+			m.clearcoat_roughness = 0.26
 			m.next_pass = coat(1.3 * paint_gloss, 0.06, lerpf(2.5, 0.6, paint_gloss))
 		"DarkOrange":                       # lower body / second tone
 			m.albedo_color = paint_color.darkened(0.45)
@@ -601,13 +607,18 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 		if mi.mesh == null:
 			continue                          # (the lean model: a part that only carries a wheel)
 		for sidx in mi.mesh.get_surface_count():
-			var m := mi.mesh.surface_get_material(sidx) as BaseMaterial3D
-			if m == null or seen.has(m):
+			var source := mi.mesh.surface_get_material(sidx) as BaseMaterial3D
+			if source == null:
 				continue
-			seen[m] = true
-			var nm := m.resource_name
+			# The merged mesh is cached. Paint, reflections and brake lights belong to this car.
+			if seen.has(source):
+				mi.set_surface_override_material(sidx, seen[source])
+				continue
+			var m := source.duplicate() as BaseMaterial3D
+			mi.set_surface_override_material(sidx, m)
+			seen[source] = m
+			var nm := source.resource_name
 			if nm.begins_with("Paint 1"):
-				m.albedo_color = paint_color
 				m.normal_enabled = false     # source flake normal map tiles wrongly here -> blotchy paint
 				m.ao_enabled = false
 				# Solid paint with a modest clearcoat. The earlier near-mirror setting (metallic 0.62,
@@ -617,14 +628,14 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				# went grey. Real car paint is a coloured base under a clear lacquer: mostly diffuse
 				# colour with a light metallic flake, and the lacquer (clearcoat + the coat pass) does
 				# the reflecting, uncoloured, on top.
-				m.albedo_color = paint_base(paint_color, 0.2)
+				m.albedo_color = paint_base(paint_color, 0.27)
 				m.metallic = PAINT_METALLIC
-				m.roughness = 0.28
+				m.roughness = 0.33
 				m.metallic_specular = 0.5
 				m.clearcoat_enabled = true
-				m.clearcoat = 0.5
-				m.clearcoat_roughness = 0.12
-				m.next_pass = coat(1.3, 0.06, 0.6)
+				m.clearcoat = 0.32
+				m.clearcoat_roughness = 0.26
+				m.next_pass = coat(1.45, 0.085, 0.8)
 			elif nm.begins_with("Paint 2"):
 				m.albedo_color = Color(0.06, 0.062, 0.068)
 				m.metallic = 0.15
@@ -637,12 +648,13 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				m.roughness = 0.12
 				m.metallic_specular = 0.5
 				m.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
-				m.next_pass = coat(1.0, 0.08, 0.0)
+				m.next_pass = coat(1.24, 0.145, 0.0)
 			elif nm == "Brakelight":
 				m.albedo_color = Color(0.5, 0.02, 0.02)
 				m.emission_enabled = true
-				m.emission = Color(1.0, 0.05, 0.03)
-				m.emission_energy_multiplier = 0.9
+				m.emission = Color(1.0, 0.025, 0.012)
+				m.emission_energy_multiplier = 0.88 if env_energy < 0.5 or env_golden_hour else 0.45
+				car.set_meta("tail_rest", m.emission_energy_multiplier)
 				car.set_meta("tail_material", m)
 			elif nm == "Headlight":
 				m.albedo_color = Color(0.9, 0.9, 0.85)
@@ -653,7 +665,7 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				m.albedo_color = Color(0.75, 0.35, 0.03)
 			elif nm == "License":
 				m.albedo_texture = null          # source plate carries a third-party logo: blank it
-				m.albedo_color = Color(0.9, 0.9, 0.86)
+				m.albedo_color = Color(0.54, 0.58, 0.59)
 			elif nm == "Tireside":
 				m.albedo_texture = null          # sidewall lettering texture removed (logo-free)
 				m.albedo_color = Color(0.035, 0.035, 0.038)
@@ -758,12 +770,16 @@ static func _contact_shadow(visual: Node3D, spec: CarSpec) -> void:
 	var blob := MeshInstance3D.new()
 	blob.name = "ContactShadow"
 	var q := QuadMesh.new()
-	q.size = Vector2(spec.width * 1.3, spec.length * 1.15)   # just past the body outline: a wider card reads as a black patch from a high camera
+	q.size = Vector2(spec.width * 1.44, spec.length * 1.21)   # just past the body outline: a wider card reads as a black patch from a high camera
 	blob.mesh = q
 	blob.rotation.x = -PI * 0.5
-	blob.position = Vector3(0.12, 0.035, 0.1)
+	blob.position = Vector3(0.0, 0.035, 0.0)
+	blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://game/assets/shaders/blob_shadow.gdshader")
+	var wheel := visual.get_node_or_null("Wheels/RL") as Node3D
+	if wheel != null:
+		sm.set_shader_parameter("wheel_centre", Vector2(absf(wheel.position.x) * 2.0, spec.wheelbase) / q.size)
 	blob.material_override = sm
 	visual.add_child(blob)
 

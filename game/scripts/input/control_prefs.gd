@@ -16,6 +16,7 @@ const TILT_MIN_PLANE_G := 2.5
 static var tilt: bool = false
 static var tilt_level: int = 1
 static var auto_gas: bool = false
+static var corner_cues: bool = true
 const MAX_LEVEL := 10
 const WEAK_LEVEL := 5
 const DEFAULT_STEER := 3
@@ -48,6 +49,7 @@ static func load_saved(force: bool = false) -> void:
 	tilt = SaveService.option("tilt", false)
 	tilt_level = clampi(SaveService.number("tilt_level", 1), 0, TILT_LOCK_DEG.size() - 1)
 	auto_gas = SaveService.option("auto_gas", false)
+	corner_cues = SaveService.option("corner_cues", true)
 	brake_level = SaveService.number("brake_level_10", MAX_LEVEL if SaveService.option("auto_brake", false) else 0)
 	# steer_lv replaced the older steer_level when middle was introduced.
 	# The old middle and strong choices both migrate to the new ceiling.
@@ -65,13 +67,9 @@ static func load_saved(force: bool = false) -> void:
 
 
 static func save() -> void:
-	SaveService.set_option("tilt", tilt)
-	SaveService.set_number("tilt_level", tilt_level)
-	SaveService.set_option("auto_gas", auto_gas)
-	SaveService.set_number("brake_level_10", brake_level)
-	SaveService.set_number("steer_level_10", steer_level)
-	SaveService.set_option("drift_assist", drift_assist)
-	SaveService.set_number("steer_sense", steer_sense)
+	SaveService.set_options({"tilt": tilt, "tilt_level": tilt_level, "auto_gas": auto_gas,
+		"brake_level_10": brake_level, "steer_level_10": steer_level, "drift_assist": drift_assist,
+		"steer_sense": steer_sense, "corner_cues": corner_cues})
 
 
 ## Only the phone-tilt options (online, review 2026-11-18 B139: the driving help is fixed for the race
@@ -103,16 +101,18 @@ static func set_easy(on: bool) -> void:
 	steer_level = MAX_LEVEL if on else 0
 
 
-## Spend light interventions lifting the accelerator first. This avoids an incidental brake tap
-## cancelling a slide boost. A driver who already lifted gets the proportional brake directly.
-static func with_auto_brake(frame: VehicleInputFrame, plan: VehicleInputFrame) -> VehicleInputFrame:
-	var fraction := float(brake_level) / MAX_LEVEL
-	var lift := maxf(0.0, frame.throttle - plan.throttle)
-	var brake := maxf(0.0, plan.brake - frame.brake)
-	var weight := fraction * fraction * lerpf(0.25, 1.0, fraction)
-	var intervention := (lift + brake) * weight
-	frame.throttle -= minf(lift, intervention)
-	frame.brake += maxf(0.0, intervention - lift)
+## Separate curves prevent full throttle from swallowing all the middle levels.
+## 1–4 only ease the accelerator. Leave handbrake entries and stronger pedal inputs alone.
+const LIFT: Array[float] = [0.0, 0.008, 0.03, 0.08, 0.17, 0.34, 0.53, 0.71, 0.86, 0.96, 1.0]
+const BRAKE: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.07, 0.18, 0.34, 0.54, 0.77, 1.0]
+
+
+static func with_auto_brake(frame: VehicleInputFrame, plan: VehicleInputFrame, level: int = brake_level) -> VehicleInputFrame:
+	if level <= 0 or frame.drift or frame.reset:
+		return frame
+	level = mini(level, MAX_LEVEL)
+	frame.throttle -= maxf(0.0, frame.throttle - plan.throttle) * LIFT[level]
+	frame.brake = maxf(frame.brake, plan.brake * BRAKE[level])
 	return frame
 
 

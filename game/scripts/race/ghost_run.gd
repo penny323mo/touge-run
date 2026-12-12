@@ -45,19 +45,32 @@ func sample(t: float) -> Dictionary:
 	return {"pos": a.lerp(b, k), "heading": lerp_angle(data[i * STRIDE + 3], data[j * STRIDE + 3], k)}
 
 
-static func path_for(run_key: String, car_id: String) -> String:
+static func path_for(run_key: String, car_id: String, slot: int = -1) -> String:
+	if slot < 0:
+		slot = SaveService.replay_slot(run_key, car_id)
 	var prefix := "ghost_headless_" if DisplayServer.get_name() == "headless" else "ghost_"
-	return "user://%s%s_%s.dat" % [prefix, run_key.validate_filename().replace(" ", "_").replace("|", "_"), car_id]
+	return "user://%s%s_%s%s.dat" % [prefix, run_key.validate_filename().replace(" ", "_").replace("|", "_"), car_id, ".alt" if slot == 1 else ""]
 
 
-func save(run_key: String, car_id: String) -> bool:
-	var f := FileAccess.open(path_for(run_key, car_id), FileAccess.WRITE)
+func save(run_key: String, car_id: String, slot: int = -1) -> bool:
+	if count() == 0 or count() > MAX_SAMPLES or data.size() % STRIDE != 0:
+		return false
+	var path := path_for(run_key, car_id, slot)
+	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
 		return false
-	f.store_32(1)                 # format version
+	var bytes := data.to_byte_array()
+	f.store_32(1)
 	f.store_32(data.size())
-	f.store_buffer(data.to_byte_array())
-	return true
+	f.store_buffer(bytes)
+	f.flush()
+	var ok := f.get_error() == OK
+	f.close()
+	var check := FileAccess.open(path, FileAccess.READ)
+	if ok and check != null and check.get_32() == 1 and check.get_32() == data.size() and check.get_buffer(bytes.size()) == bytes:
+		return true
+	DirAccess.remove_absolute(path)
+	return false
 
 
 static func load_run(run_key: String, car_id: String) -> GhostRun:
@@ -78,21 +91,24 @@ static func load_run(run_key: String, car_id: String) -> GhostRun:
 	return g
 
 
+static func remove_slot(run_key: String, car_id: String, slot: int) -> bool:
+	var p := path_for(run_key, car_id, slot)
+	return FileAccess.file_exists(p) and DirAccess.remove_absolute(p) == OK
+
+
 static func wipe(run_key: String, car_id: String) -> void:
-	var p := path_for(run_key, car_id)
-	if FileAccess.file_exists(p):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+	for slot in 2:
+		remove_slot(run_key, car_id, slot)
 
 
-## Removes the saved ghost of every course, direction and car (player action "clear records").
-## Returns how many files were removed.
 static func wipe_all() -> int:
 	var n := 0
 	for def: Dictionary in TrackCatalog.every():
 		for rev: bool in [false, true]:
+			var key := TrackCatalog.run_key(def, rev)
 			for car: Dictionary in CarCatalog.all():
-				var key := TrackCatalog.run_key(def, rev)
-				if FileAccess.file_exists(path_for(key, car["id"])):
-					wipe(key, car["id"])
-					n += 1
+				for suffix: String in ["", "-TRF"]:
+					for slot in 2:
+						if remove_slot(key + suffix, car["id"], slot):
+							n += 1
 	return n

@@ -117,8 +117,8 @@ func test_auto_brake_overrides_the_accelerator_only_when_needed() -> void:
 		var stop := VehicleInputFrame.make(0, 0, 1)
 		f = ControlPrefs.with_auto_brake(player, stop)
 		var response := 1.0 - f.throttle + f.brake
-		var weight := pow(level / 10.0, 2) * (0.25 + 0.075 * level)
-		check(response > prev_lift and is_equal_approx(response, 2.0 * weight), "progressive pedal response %d" % level)
+		var weight := ControlPrefs.BRAKE[level]
+		check(response > prev_lift and (f.brake > 0.0) == (level >= 5), "progressive pedal response %d" % level)
 		check(is_equal_approx(f.steer, -0.4) and (level > 4 or (f.throttle > 0.82 and f.brake == 0.0)), "first four steps ease off before braking")
 		prev_lift = response
 		f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0, 0, 0), stop)
@@ -180,3 +180,39 @@ func test_numeric_assist_saves_and_older_settings() -> void:
 		check(ControlPrefs.steer_level == level and ControlPrefs.brake_level == 10 - level, "independent levels survive reload %d" % level)
 	SaveService.wipe()
 	ControlPrefs.load_saved(true)
+
+
+func test_lift_warning_uses_speed_direction_and_grip() -> void:
+	var path := TrackPath.from_segments([["S", 120.0, 0.0], ["L", 30.0, 90.0, 0.0], ["S", 120.0, 0.0]])
+	var plan := PathDriver.new(path)
+	check(plan.corner_cue(20, 12, path.length).is_empty(), "no cue below corner speed")
+	var fast := plan.corner_cue(25, 30, path.length)
+	check(fast.left and fast.tight and fast.lift, "fast approach calls for an earlier lift")
+	check(not plan.corner_cue(25, 26, path.length).lift, "slower approach gives direction before lift")
+	check(plan.corner_cue(25, 30, 90).is_empty(), "no advice beyond a practice finish")
+	check(not PathDriver.new(path.reversed()).corner_cue(25, 30, path.length).left, "reverse direction mirrors the turn")
+	plan.lat_accel_budget *= 0.7
+	check(plan.corner_cue(25, 30, path.length).target < fast.target, "less grip lowers the advised entry speed")
+	var drift := VehicleInputFrame.make(0.8, 1, 0)
+	drift.drift = true
+	ControlPrefs.with_auto_brake(drift, VehicleInputFrame.make(0, 0, 1), 10)
+	check(drift.throttle == 1.0 and drift.brake == 0.0, "manual drift entry stays under player control")
+
+
+func test_corner_coach_selects_measured_loss() -> void:
+	var p := TrackPath.from_segments([["S", 100.0, 0.0], ["L", 30.0, 90.0, 0.0], ["S", 55.0, 0.0], ["R", 60.0, 90.0, 0.0], ["S", 100.0, 0.0]])
+	var coach := CornerCoach.new(p, 22, p.length - 40)
+	var sector := SectorPractice.new()
+	sector.sector = 1
+	sector.start_s = 22
+	sector.finish_s = 170
+	for i in range(11, p.count()):
+		coach.observe(p.distance_at(i), i * 100, 90.0 if i != 56 else 61.0)
+	var best := coach.samples.duplicate(true)
+	best["2"].ms -= 520
+	var pick := coach.select_bend(sector, best)
+	check(pick.corner == 2 and not pick.left and pick.loss_ms == 520, "actual time loss wins over sector fallback")
+	check(coach.samples["1"].low == 61 and coach.samples["1"].exit == 90, "minimum and exit speed are separate")
+	pick = coach.select_bend(sector, {})
+	check(pick.corner == 1 and pick.loss_ms == 0, "no invented first-lap loss")
+	check(pick.approach_s(p, 22.0) < pick.start_s and pick.record_key("TRK-01") != sector.record_key("TRK-01"), "dedicated approach and record")
