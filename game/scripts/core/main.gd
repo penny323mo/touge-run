@@ -233,6 +233,7 @@ func _ready() -> void:
 	car.add_child(fx)
 
 	camera = ChaseCamera.new()
+	camera.load_preferences()
 	camera.name = "ChaseCamera"
 	camera.target = car
 	camera.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -339,6 +340,7 @@ func _ready() -> void:
 	hud = Hud.new()
 	ui.add_child(hud)
 	touch_controls = TouchControls.new()
+	touch_controls.snow_contrast = float(theme["frost"]) > 0.0
 	touch_controls.touch = input_adapter.touch
 	ui.add_child(touch_controls)
 	hud.resume_button.pressed.connect(func() -> void: set_paused(false))
@@ -348,6 +350,12 @@ func _ready() -> void:
 	hud.set_music_label(SaveService.option("music", true))
 	hud.music_button.pressed.connect(_toggle_music)
 	hud.view_button.pressed.connect(toggle_view)
+	hud.camera_button.pressed.connect(func() -> void:
+		hud.pause_panel.hide()
+		hud.camera_panel.open(camera, maxf(hud.safe_left, hud.safe_right)))
+	hud.camera_panel.closed.connect(func() -> void:
+		hud.set_view_label(camera.hood)
+		hud.pause_panel.visible = _menu_open)
 	hud.quality_button.pressed.connect(_toggle_quality)
 	ControlPrefs.load_saved()
 	hud.controls_button.pressed.connect(func() -> void:
@@ -940,6 +948,8 @@ func _make_snowfall() -> CPUParticles3D:
 
 ## Chase view <-> bonnet view (key C / V, or the pause-menu button). Remembered between sessions.
 func toggle_view() -> void:
+	if hud.camera_panel.visible:
+		return
 	camera.hood = not camera.hood
 	SaveService.set_option("hood_view", camera.hood)
 	hud.set_view_label(camera.hood)
@@ -1345,6 +1355,9 @@ func _process(delta: float) -> void:
 				"splits": Array(director.splits_ms), "valid": director.valid, "new_record": new_record}
 		web.publish({
 			"build": build,
+			"camera": {"distance": camera.distance, "height": camera.height, "look_ahead": camera.look_ahead,
+				"steady": camera.steady, "hood": camera.hood, "panel": hud.camera_panel.visible,
+				"fov": camera.fov, "shake": Vector2(camera.h_offset, camera.v_offset).length()},
 			"perf": stats,
 			"telemetry": car.telemetry.to_dict(),
 			"input": input_adapter.current.to_dict(),
@@ -1576,6 +1589,9 @@ func go_to_menu() -> void:
 var _menu_open: bool = false
 
 func toggle_pause() -> void:
+	if hud.camera_panel.visible:
+		hud.camera_panel.discard()
+		return
 	set_paused(not _menu_open)
 
 
@@ -1586,8 +1602,9 @@ func set_paused(p: bool) -> void:
 	# with no input) and the clock keeps going.
 	get_tree().paused = p and net == null
 	_menu_open = p
-	hud.pause_panel.visible = p
+	hud.pause_panel.visible = p and not hud.camera_panel.visible
 	if not p:
+		hud.camera_panel.discard()
 		hud.controls_panel.visible = false
 	touch_controls.queue_redraw()
 
@@ -1617,6 +1634,9 @@ func _on_layout_changed() -> void:
 	var css := web.safe_area_css()
 	if css.is_empty():
 		touch_controls.set_safe_insets(0, 0, 0, 0)
+		hud.safe_left = 0.0
+		hud.safe_right = 0.0
+		hud.camera_panel.inset = 0.0
 		return
 	# CSS px -> canvas px.
 	var vp := get_viewport().get_visible_rect().size
@@ -1626,6 +1646,7 @@ func _on_layout_changed() -> void:
 		float(css.get("right", 0)) * k, float(css.get("bottom", 0)) * k)
 	hud.safe_left = float(css.get("left", 0)) * k
 	hud.safe_right = float(css.get("right", 0)) * k
+	hud.camera_panel.inset = maxf(hud.safe_left, hud.safe_right)
 
 
 var _t_ready: int = 0

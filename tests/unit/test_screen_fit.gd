@@ -1,6 +1,33 @@
 extends TestCase
 
 
+func test_chase_settings_keep_the_car_in_frame() -> void:
+	var camera := ChaseCamera.new()
+	var car := ArcadeCar.new()
+	camera.target = car
+	camera.set_framing(ChaseCamera.DEFAULT_FRAME, false)
+	near(camera.distance, 5.8, 0.001, "original distance")
+	near(camera.height, 2.65, 0.001, "original height")
+	near(camera.look_ahead, 6.8, 0.001, "original aim")
+	camera.set_framing(Vector3i(-2, 99, 200), true)
+	check(camera.framing == Vector3i(0, 10, 10), "invalid saved levels are clamped")
+	for def: Dictionary in CarCatalog.all():
+		car.spec = CarCatalog.make_spec(def)
+		var clearance := INF
+		for d in 11:
+			for h in 11:
+				for a in 11:
+					camera.set_framing(Vector3i(d, h, a), false)
+					var pitch := atan2(camera.height - 0.75, camera.distance + camera.look_ahead)
+					var rear := atan2(camera.height - 0.2, camera.distance - car.spec.length * 0.5)
+					var angle := rad_to_deg(rear - pitch)
+					clearance = minf(clearance, minf(camera.chase_fov(0.0), camera.chase_fov(1.0)) * 0.5 - angle)
+		check(clearance > 0.0, "%s rear clears the frame by %.2f degrees or more" % [def.id, clearance])
+		near(camera.chase_fov(1.0), camera.fov_max, 0.001, "top-speed view is preserved")
+	car.free()
+	camera.free()
+
+
 func test_phone_and_desktop_keep_the_1280_canvas() -> void:
 	check(ScreenFit.ref_size(844, 390) == Vector2i(1280, 720), "iPhone landscape")
 	check(ScreenFit.ref_size(1920, 1080) == Vector2i(1280, 720), "16:9 desktop")

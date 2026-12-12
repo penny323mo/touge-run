@@ -86,6 +86,10 @@ func _process(dt: float) -> void:
 	(_vignette.material as ShaderMaterial).set_shader_parameter("strength", 0.55 * level + 0.3 * trauma)
 
 	# Lens shake through the camera's frustum offsets, so the follow logic is untouched.
+	if camera.steady:
+		camera.h_offset = 0.0
+		camera.v_offset = 0.0
+		return
 	var amp := SHAKE_SPEED * level * level + SHAKE_HIT * trauma * trauma
 	camera.h_offset = amp * (sin(_t * 47.0) * 0.6 + sin(_t * 83.0 + 1.3) * 0.4)
 	camera.v_offset = amp * (sin(_t * 59.0 + 0.7) * 0.6 + sin(_t * 97.0) * 0.4)

@@ -24,6 +24,9 @@ const AD_BOARDS: Array = [
 ]
 
 const ZH := {
+	"CHASE CAMERA": "追車鏡頭", "DISTANCE": "跟車距離", "HEIGHT": "離地高度", "LOOK AHEAD": "前望距離",
+	"SHAKE ON": "鏡頭震動　開", "SHAKE OFF": "鏡頭震動　關", "DEFAULTS": "還原預設",
+	"CANCEL": "取消", "RETRY SAVE": "重試儲存",
 	"CLEAR FAILED": "未能清除紀錄", "SAVE FAILED  /  RETRY SAVE": "本局未能儲存　按此重試",
 	"DOWNLOAD FAILED": "未能下載賽道或車輛", "Check your connection and retry.": "請檢查網絡連線，再試一次。",
 	"LEFT T%d": "第 %d 彎・左", "RIGHT T%d": "第 %d 彎・右", "PRACTISE  %s": "練習 %s",

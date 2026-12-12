@@ -12,6 +12,7 @@ const STICK_DEADZONE := 0.07
 const STICK_CURVE := 1.35  ## > 1 = finer control near the centre
 
 var touch: TouchState
+var snow_contrast := false
 ## True while a full-screen panel (pause, results, rotate prompt) is up: the driving controls are
 ## neither drawn nor pressable, so they cannot sit on top of the panel's buttons.
 var suppressed: bool = false:
@@ -177,7 +178,7 @@ func _draw() -> void:
 		var down := touch.is_down(c)
 		var acc: Color = ACCENT[c]
 		# A dark keyline keeps the coloured ring visible against snow and headlight glare.
-		draw_circle(centre, rad + 2.5, Color(0.015, 0.02, 0.04, 0.37))
+		draw_circle(centre, rad + (5.5 if snow_contrast else 2.5), Color(0.015, 0.02, 0.04, 0.58 if snow_contrast else 0.37))
 		draw_circle(centre, rad, Color(acc.r, acc.g, acc.b, 0.64) if down else Color(0.025, 0.04, 0.07, 0.25))
 		draw_arc(centre, rad, 0.0, TAU, 56, Color(acc.r, acc.g, acc.b, 1.0 if down else 0.88), 3.5 if rad > 60.0 else 2.5, true)
 		draw_arc(centre, rad * 0.86, 0.0, TAU, 48, Color(1, 1, 1, 0.12), 1.5, true)
@@ -227,8 +228,8 @@ func _draw_stick() -> void:
 	var active := _stick_finger != -1
 	var origin := _stick_origin if active else _stick_home
 	var knob := _stick_knob if active else _stick_home
-	var a := 1.0 if active else 0.64
-	draw_circle(origin, _stick_radius, Color(0, 0, 0, 0.34 * a))
+	var a := 1.0 if active or snow_contrast else 0.64
+	draw_circle(origin, _stick_radius + (5.0 if snow_contrast else 0.0), Color(0, 0, 0, (0.48 if snow_contrast else 0.34) * a))
 	draw_arc(origin, _stick_radius, 0.0, TAU, 48, Color(1, 1, 1, 0.55 * a), 3.0, true)
 	# left / right chevrons on the rim
 	for dir: float in [-1.0, 1.0]:

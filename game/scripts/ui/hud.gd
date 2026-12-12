@@ -15,6 +15,8 @@ var menu_button: Button
 var restart_button: Button
 var music_button: Button
 var view_button: Button
+var camera_button := Button.new()
+var camera_panel := CameraPanel.new()
 var quality_button: Button
 var controls_button: Button
 var controls_panel: ColorRect      ## steering / pedal options, opened from the pause menu
@@ -112,41 +114,46 @@ func _ready() -> void:
 	_place(debug_label, Control.PRESET_CENTER_TOP, Rect2(-280, 150, 560, 40))
 
 	pause_panel = _overlay(Loc.t("PAUSED"))
+	(pause_panel.get_child(0) as Label).position.y -= 96
 	resume_button = Button.new()
 	resume_button.text = Loc.t("RESUME")
 	resume_button.add_theme_font_size_override("font_size", 40)
 	pause_panel.add_child(resume_button)
-	_place(resume_button, Control.PRESET_CENTER, Rect2(-160, -20, 320, 96))
+	_place(resume_button, Control.PRESET_CENTER, Rect2(-160, -116, 320, 96))
 	restart_button = Button.new()
 	restart_button.text = Loc.t("RESTART")
 	restart_button.add_theme_font_size_override("font_size", 30)
 	pause_panel.add_child(restart_button)
-	_place(restart_button, Control.PRESET_CENTER, Rect2(-330, 92, 320, 86))
+	_place(restart_button, Control.PRESET_CENTER, Rect2(-330, -6, 320, 86))
 	menu_button = Button.new()
 	menu_button.text = Loc.t("MENU")
 	menu_button.add_theme_font_size_override("font_size", 30)
 	pause_panel.add_child(menu_button)
-	_place(menu_button, Control.PRESET_CENTER, Rect2(10, 92, 320, 86))
+	_place(menu_button, Control.PRESET_CENTER, Rect2(10, -6, 320, 86))
 	music_button = Button.new()
 	music_button.add_theme_font_size_override("font_size", 22)
 	pause_panel.add_child(music_button)
-	_place(music_button, Control.PRESET_CENTER, Rect2(-330, 190, 213, 64))
 	view_button = Button.new()
 	view_button.add_theme_font_size_override("font_size", 22)
 	pause_panel.add_child(view_button)
-	_place(view_button, Control.PRESET_CENTER, Rect2(-106, 190, 213, 64))
+	_place(view_button, Control.PRESET_CENTER, Rect2(-330, 92, 320, 84))
+	camera_button.text = Loc.t("CHASE CAMERA")
+	camera_button.add_theme_font_size_override("font_size", 24)
+	pause_panel.add_child(camera_button)
+	_place(camera_button, Control.PRESET_CENTER, Rect2(10, 92, 320, 84))
 	quality_button = Button.new()
 	pause_panel.add_child(quality_button)
 	controls_button = Button.new()
 	controls_button.text = Loc.t("CONTROLS")
 	pause_panel.add_child(controls_button)
-	var opts: Array[Button] = [music_button, view_button, quality_button, controls_button]
-	for i in opts.size():          # four across: 660 wide like the two rows above
+	var opts: Array[Button] = [music_button, quality_button, controls_button]
+	for i in opts.size():
 		opts[i].add_theme_font_size_override("font_size", 20)
 		opts[i].clip_text = true
 		# 82 tall: ~44 px on a landscape phone (2026-11-24: 64 gave 35 px)
-		_place(opts[i], Control.PRESET_CENTER, Rect2(-330 + i * 167, 186, 159, 82))
+		_place(opts[i], Control.PRESET_CENTER, Rect2(-330 + i * 224, 186, 212, 82))
 	_build_controls_panel()
+	add_child(camera_panel)
 	set_quality_label(false)
 	set_view_label(false)
 	set_music_label(true)
@@ -302,6 +309,8 @@ func show_state(t: CarTelemetry, perf: Dictionary, _touch_dbg: String, run_time:
 
 # ---------- drawing ----------
 func _draw() -> void:
+	if camera_panel.visible:
+		return
 	var vp := size
 	if touch_layout:
 		_draw_timer(Vector2(safe_left + 22, 14), 0.8)

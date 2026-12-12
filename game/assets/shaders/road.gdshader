@@ -11,6 +11,7 @@ uniform float tile = 0.2;               // 1 / metres per texture repeat
 uniform vec3 albedo_tint = vec3(1.0);
 uniform vec3 centre_color = vec3(0.86, 0.5, 0.08);
 uniform bool golden_hour = false;
+uniform bool night_markings = false;
 uniform float packed_snow = 0.0;
 uniform float rough_scale = 1.0;         // < 1 = damp, glossy road (city)
 uniform float centre_dash = 0.0;        // 1 = dashed centre line (city), 0 = solid
@@ -48,6 +49,13 @@ void fragment() {
 	col = mix(col, centre_color, centre * 0.9);
 	col *= 1.0 - texture(dapple, wp.xz * 0.03).r * shade_strength;
 	ALBEDO = col;
+	if (night_markings) {
+		// The glass beads in the paint return a soft highlight towards the driver.
+		// Fade beyond headlamp range and preserve worn stripes and unmarked gravel.
+		float range_m = length(VERTEX);
+		float bounce = smoothstep(7.0, 22.0, range_m) * (1.0 - smoothstep(48.0, 92.0, range_m));
+		EMISSION = (vec3(0.28, 0.27, 0.24) * edge + centre_color * 0.12 * centre) * bounce;
+	}
 	NORMAL_MAP = mix(texture(normal_tex, uv).rgb, texture(normal_tex, uv2).rgb, pick);
 	// Fine aggregate still reads near the tyres. At a grazing angle soften it before it sparkles.
 	float facing = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);

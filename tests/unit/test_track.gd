@@ -2,6 +2,21 @@ extends TestCase
 ## TRK-01 centreline spec checks (Master Plan §6.2).
 
 
+func test_night_guides_follow_lighting_without_extra_draw_batches() -> void:
+	var path := TrackPath.from_segments([["S", 120.0, 0.0]])
+	for time: String in ["day", "night"]:
+		var node := Node3D.new()
+		var theme := TrackTheme.with_conditions("night", time, "")
+		TrackBuilder._rails(node, path, theme)
+		TrackBuilder._road(node, path, 3.5, theme)
+		var markers := node.get_node("Reflectors") as MultiMeshInstance3D
+		var road := node.get_meta("road_material") as ShaderMaterial
+		check((markers.material_override is ShaderMaterial) == (time == "night"), "night-only reflector material")
+		check(road.get_shader_parameter("night_markings") == (time == "night"), "paint follows the selected time")
+		check(markers.multimesh.instance_count == (32 if time == "night" else 22), "paired markers every 8 m at night, 12 m by day")
+		node.free()
+
+
 func test_trk01_meets_layout_spec() -> void:
 	var p := Trk01.build()
 	var corners := 0

@@ -469,6 +469,7 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary) 
 	mat.set_shader_parameter("centre_dash", theme["centre_dash"])
 	mat.set_shader_parameter("rough_scale", theme["rough_scale"])
 	mat.set_shader_parameter("golden_hour", theme["golden_hour"])
+	mat.set_shader_parameter("night_markings", theme["fill_light"])
 	mat.set_shader_parameter("packed_snow", 1.0 if float(theme["frost"]) > 0.0 else 0.0)
 	mat.set_shader_parameter("puddles", float(theme.get("puddles", 0.0)))
 	mat.set_shader_parameter("paint", float(theme.get("paint", 1.0)))
@@ -508,6 +509,7 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	steel.roughness = 0.55
 	steel.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var concrete: bool = theme["rail"] == "concrete"
+	var night: bool = theme["fill_light"]
 	if concrete:
 		steel.albedo_texture = ph("concrete_pavement_diffuse_1k.jpg")
 		steel.uv1_triplanar = true
@@ -534,8 +536,12 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 			if i % 2 == 0:
 				var basis := Basis(Vector3.UP, path.headings[i])
 				post_xf.append(Transform3D(basis, base + path.right(i) * 0.08 * side + Vector3.UP * 0.37))
-				if i % 6 == 0:
-					refl_xf.append(Transform3D(basis, base - path.right(i) * 0.03 * side + Vector3.UP * 0.58))
+				if i % (4 if night else 6) == 0:
+					# At night mount the marker above the W beam, clear of the folded steel.
+					var marker := base + inward * 0.03 + Vector3.UP * 0.58
+					if night:
+						marker = base + inward * (0.07 if concrete else 0.0) + Vector3.UP * (0.91 if concrete else 0.79)
+					refl_xf.append(Transform3D(basis, marker))
 		for i in path.count() - 1:
 			for k in np - 1:
 				var a := i * np + k
@@ -562,6 +568,10 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	refl_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	refl_mat.albedo_color = Color(1.0, 0.55, 0.12)
 	var rm := _multimesh("Reflectors", refl, refl_xf, refl_mat)
+	if night:
+		var markers := ShaderMaterial.new()
+		markers.shader = load("res://game/assets/shaders/rail_marker.gdshader")
+		rm.material_override = markers
 	rm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	track.add_child(rm)
 

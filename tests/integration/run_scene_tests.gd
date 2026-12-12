@@ -31,6 +31,7 @@ func _run() -> void:
 	await _case("wheels_are_straight_and_do_not_wobble", _t_wheels)
 	await _case("pause_and_interrupt_release_input", _t_pause)
 	await _case("controls_panel_options", _t_controls)
+	await _case("chase_camera_preview_and_storage", _t_camera)
 
 	print("\nT2 SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
 	var out := OS.get_environment("TOUGE_TEST_JSON")
@@ -209,6 +210,47 @@ func _t_pause(ctx: Dictionary) -> void:
 	main.call("set_paused", false)
 	_check(ctx, not paused, "resume")
 	_check(ctx, adapter.sample().throttle == 0.0, "no stuck throttle after resume")
+
+
+func _t_camera(ctx: Dictionary) -> void:
+	var hud: Hud = main.get("hud")
+	var camera: ChaseCamera = main.get("camera")
+	var fx: SpeedFx = main.get("speed_fx")
+	var panel := hud.camera_panel
+	camera.set_framing(ChaseCamera.DEFAULT_FRAME, false)
+	camera.hood = true
+	main.call("set_paused", true)
+	hud.camera_button.pressed.emit()
+	_check(ctx, paused and panel.visible and not hud.pause_panel.visible and not camera.hood, "preview chase without unpausing")
+	var p0 := camera.global_position
+	panel.rows[0].increase.pressed.emit()
+	_check(ctx, p0.distance_to(camera.global_position) > 0.2, "camera moves before applying")
+	main.call("toggle_pause")
+	_check(ctx, paused and not panel.visible and camera.hood and camera.framing == ChaseCamera.DEFAULT_FRAME, "Escape restores bonnet and pauses")
+	hud.camera_button.pressed.emit()
+	panel.rows[1].increase.pressed.emit()
+	panel.rows[2].decrease.pressed.emit()
+	panel.shake.pressed.emit()
+	var path := SaveService.PATH
+	SaveService.PATH = path + "/blocked"
+	panel.apply.pressed.emit()
+	SaveService.PATH = path
+	_check(ctx, panel.visible and not SaveService.option("cam_steady", false), "failed save stays open and preserves settings")
+	panel.apply.pressed.emit()
+	_check(ctx, not panel.visible and not camera.hood and hud.pause_panel.visible, "save returns to the pause menu in chase view")
+	SaveService._loaded = false
+	SaveService._data = {}
+	camera.load_preferences()
+	_check(ctx, camera.steady and camera.framing == Vector3i(2, 4, 3), "reload saved camera choices")
+	fx.trauma = 1.0
+	fx._process(0.016)
+	_check(ctx, camera.h_offset == 0.0 and camera.v_offset == 0.0, "no impact shake in steady mode")
+	hud.camera_button.pressed.emit()
+	panel.defaults.pressed.emit()
+	panel.apply.pressed.emit()
+	fx._process(0.016)
+	_check(ctx, camera.framing == ChaseCamera.DEFAULT_FRAME and Vector2(camera.h_offset, camera.v_offset).length() > 0.0, "defaults restore normal shake")
+	main.call("set_paused", false)
 
 
 func _t_controls(ctx: Dictionary) -> void:

@@ -12,6 +12,9 @@ var ignore: Array[RID] = []          ## bodies the wall-avoidance ray passes thr
 @export var follow_rate: float = 7.0      ## 1/s
 @export var direction_rate: float = 4.0   ## 1/s
 
+const DEFAULT_FRAME := Vector3i(2, 3, 4)
+var framing := DEFAULT_FRAME
+var steady := false
 var target: ArcadeCar
 ## Dev/photo aid: rotates the camera around the car (degrees, 0 = behind). Not a gameplay feature.
 var orbit_deg: float = 0.0
@@ -22,6 +25,48 @@ var _fov_v: float = 58.0   ## designed vertical FOV before the screen-shape corr
 ## 0..1: how upright the screen is (0 = landscape, 1 = opened foldable held upright). The camera then
 ## sits higher and looks further down so the car rides above the touch controls instead of under them.
 var _tall: float = 0.0
+
+
+func load_preferences() -> void:
+	set_framing(Vector3i(SaveService.number("cam_distance", DEFAULT_FRAME.x),
+		SaveService.number("cam_height", DEFAULT_FRAME.y), SaveService.number("cam_ahead", DEFAULT_FRAME.z)),
+		SaveService.option("cam_steady", false))
+
+
+func set_framing(steps: Vector3i, stabilise: bool) -> void:
+	framing = steps.clampi(0, 10)
+	distance = 5.2 + 0.3 * framing.x
+	height = 2.2 + 0.15 * framing.y
+	look_ahead = 4.4 + 0.6 * framing.z
+	steady = stabilise
+	if steady:
+		h_offset = 0.0
+		v_offset = 0.0
+
+
+func save_preferences() -> bool:
+	return SaveService.set_options({"cam_distance": framing.x, "cam_height": framing.y,
+		"cam_ahead": framing.z, "cam_steady": steady, "hood_view": hood})
+
+
+## Keep the rear tyres in frame even at the highest, closest setting.
+## The normal speed-dependent field of view takes over once it is wider.
+func chase_fov(ratio: float) -> float:
+	var pitch := atan2(height - 0.75, distance + look_ahead)
+	var rear := atan2(height - 0.2, distance - target.spec.length * 0.5)
+	var minimum := 2.0 * rad_to_deg(rear - pitch) + 3.0
+	return clampf(lerpf(fov_min, fov_max, ratio), minimum, ScreenFit.MAX_FOV)
+
+
+func preview() -> void:
+	var ratio := clampf(target.state.speed() / target.spec.max_speed, 0.0, 1.0)
+	_fov_v = lerpf(fov_min + 8.0, fov_max + 6.0, ratio) if hood else chase_fov(ratio)
+	if hood:
+		_hood_view(0.0)
+	else:
+		var vp := get_viewport().get_visible_rect().size
+		fov = ScreenFit.fov_for_aspect(_fov_v, vp.x / maxf(vp.y, 1.0))
+		snap_to_target()
 
 
 func snap_to_target() -> void:
@@ -69,7 +114,7 @@ func _physics_process(dt: float) -> void:
 	look_at(_look_point(), Vector3.UP)
 
 	var ratio := clampf(target.state.speed() / target.spec.max_speed, 0.0, 1.0)
-	_fov_v = lerpf(_fov_v, lerpf(fov_min, fov_max, ratio), 1.0 - exp(-3.0 * dt))
+	_fov_v = lerpf(_fov_v, chase_fov(ratio), 1.0 - exp(-3.0 * dt))
 	var vp := get_viewport().get_visible_rect().size
 	fov = ScreenFit.fov_for_aspect(_fov_v, vp.x / maxf(vp.y, 1.0))   # squarer screens (opened foldables): keep the side view
 	_tall = ScreenFit.tall_bias(vp.x / maxf(vp.y, 1.0))
