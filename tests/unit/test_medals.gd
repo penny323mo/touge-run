@@ -55,3 +55,16 @@ func test_medal_upgrade_detection() -> void:
 	check(not Medals.upgraded(79000, 78000, pace), "gold stays gold")
 	check(not Medals.upgraded(0, 120000, pace), "no medal earned")
 	check(not Medals.upgraded(79000, 90000, pace), "a slower run never upgrades")
+
+
+func test_next_challenge_uses_the_nearest_unearned_medal_or_best() -> void:
+	var g := Medals.next_goal(89497, 0, 82349)
+	check(g.rank == Medals.Rank.SILVER and g.target == 88937 and g.gap == 560, "exact gap to silver from the observed finish")
+	g = Medals.next_goal(98600, 88937, 82349)
+	check(g.rank == Medals.Rank.GOLD and g.gap == 16251, "do not suggest a medal already earned")
+	g = Medals.next_goal(84300, 79000, 82349)
+	check(g.rank == 0 and g.target == 79000 and g.gap == 5300, "already gold: compare PB")
+	check(Medals.next_goal(80100, 82349, 82349).gap == -2249, "improved PB after gold")
+	check(Medals.next_goal(80200, 0, 0).is_empty(), "no fictional reference")
+	check(Medals.next_goal(0, 89210, 82349).is_empty(), "unranked run has no target")
+	check(Medals.next_goal(88937, 0, 82349).rank == Medals.Rank.GOLD, "exact silver earns next target")

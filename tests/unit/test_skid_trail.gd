@@ -71,3 +71,9 @@ func test_smoke_and_squeal_only_in_a_real_slide() -> void:
 	check(not CarFx.is_sliding("DRIFTING", 20.0, 20.0), "walking pace: no")
 	check(CarFx.is_sliding("DRIFTING", 20.0, 90.0), "sideways at speed: yes")
 	check(CarFx.skid_gain(1.0) > CarFx.engine_mix(5000.0, 1.0).y, "a full slide is louder than the engine")
+
+
+func test_auto_stop_is_not_hard_player_braking() -> void:
+	near(CarFx.brake_squeal(1.0, 102.0, false), 0.6, 0.001, "driver lockup is unchanged")
+	near(CarFx.brake_squeal(1.0, 102.0, true), 0.0, 0.001, "no artificial lockup on the results card")
+	near(CarFx.brake_squeal(1.0, 20.0, false), 0.0, 0.001, "parking speeds stay quiet")

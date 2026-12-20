@@ -9,6 +9,7 @@ uniform sampler2D tex : source_color, filter_linear, repeat_disable;      // sof
 uniform sampler2D billow : filter_linear, repeat_enable;                 // tiling noise
 uniform vec3 tint : source_color = vec3(0.93, 0.93, 0.95);
 uniform float max_alpha = 0.4;
+uniform float wake = 0.0;
 uniform float shade = 0.35;          // how much darker the underside is
 varying float seed;
 void vertex() {
@@ -26,7 +27,11 @@ void fragment() {
 	float n = texture(billow, r * 0.9 + seed * 7.3).r * 0.65 + texture(billow, r * 2.1 + seed * 3.1).r * 0.35;
 	float radial = texture(tex, UV).a;
 	// lumpy edge: the noise eats into the falloff, the core stays solid
-	float body = smoothstep(0.18, 0.62, radial * (0.55 + n * 0.9));
+	float puff = smoothstep(0.18, 0.62, radial * (0.55 + n * 0.9));
+	// Dry smoke is sheared by the passing air. Keep the diffuse skirt and
+	// vary density through the core, avoiding equally spaced white discs.
+	float haze = radial * (0.26 + 1.08 * n);
+	float body = mix(puff, haze, wake);
 	float light = mix(1.0 - shade, 1.08, clamp(0.5 - c.y * 1.4 + (n - 0.5) * 0.6, 0.0, 1.0));
 	ALBEDO = tint * light;
 	ALPHA = min(COLOR.a, max_alpha) * body;

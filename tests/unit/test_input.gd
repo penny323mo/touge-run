@@ -128,3 +128,41 @@ func test_stick_curve_has_deadzone_and_full_lock() -> void:
 	check(half > 0.2 and half < 0.5, "half travel gives gentle steering (%.2f)" % half)
 	check(tc.stick_value_for(30.0) < tc.stick_value_for(60.0), "monotonic")
 	tc.free()
+
+
+func test_pedal_layout_bounds_collision_and_notch_swap() -> void:
+	for vp: Vector2 in [Vector2(860, 720), Vector2(1280, 720), Vector2(1579, 720), Vector2(1704, 720), Vector2(860, 1080)]:
+		for safe: Rect2 in [Rect2(0, 0, 0, 0), Rect2(104, 0, 0, 44), Rect2(0, 0, 104, 44)]:
+			for left: bool in [false, true]:
+				var layout := PedalLayout.new()
+				layout.left = left
+				var bounds := layout.area(vp, safe)
+				check(bounds.position.x >= safe.position.x and bounds.end.x <= vp.x - safe.size.x, "notch protected")
+				check(bounds.position.y >= 264 and bounds.end.y <= vp.y - safe.size.y, "clear HUD and home bar")
+				for step: int in [0, 5, 10]:
+					layout.sizes = Vector3i.ONE * step
+					for dest: Vector2 in [PedalLayout.AUTO, Vector2(0.5, 0.5), Vector2.ZERO, Vector2.ONE]:
+						layout.positions.fill(dest)
+						var buttons := layout.buttons_for(vp, safe)
+						for ctl: int in PedalLayout.PEDALS:
+							var b: Dictionary = buttons[ctl]
+							var p: Vector2 = b.c
+							check(bounds.grow(0.01).encloses(Rect2(p - Vector2.ONE * b.r, Vector2.ONE * 2.0 * b.r)), "pedal fits safe area")
+							for other: int in PedalLayout.PEDALS:
+								if other > ctl:
+									check(p.distance_to(buttons[other].c) >= (b.r + buttons[other].r) * PedalLayout.HIT, "distinct hit targets")
+
+
+func test_pedal_layout_drag_and_mirror() -> void:
+	var layout := PedalLayout.new()
+	var vp := Vector2(1579, 720)
+	var buttons := layout.buttons_for(vp, Rect2())
+	var region := layout.area(vp, Rect2())
+	check(buttons[C.GAS].c == Vector2(1441, 588) and buttons[C.GAS].r == 108, "original accelerator preserved")
+	layout.move(0, buttons[C.BRAKE].c, region, buttons)
+	check(layout.positions[0] == PedalLayout.AUTO, "drag onto another key rejected")
+	layout.move(0, Vector2(885, 480), region, buttons)
+	layout.left = true
+	var mirrored := layout.buttons_for(vp, Rect2())
+	check((mirrored[C.GAS].c as Vector2).is_equal_approx(Vector2(694, 480)), "mirrored custom position")
+	check(layout.scale_percent(0) == 100 and layout.opacity_percent(0) == 100, "original size and alpha")

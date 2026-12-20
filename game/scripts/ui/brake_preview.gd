@@ -62,7 +62,7 @@ func _ready() -> void:
 		b.offset_top = 178
 		b.offset_right = x + (324 if b == _adjust else 200)
 		b.offset_bottom = 266
-	_change(7 if ControlPrefs.brake_level != 7 else 10)
+	_change(5 if ControlPrefs.brake_level != 5 else 10)
 
 
 func _change(value: int) -> void:

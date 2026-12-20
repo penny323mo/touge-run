@@ -2,20 +2,36 @@ class_name CarFx
 extends Node3D
 ## Feel layer for the car: engine / tyre / wind / impact audio, tyre smoke and snow spray.
 ## Engine: two recorded loops crossfaded by revs (idle-ish and mid-range, pitched from their measured
-## firing frequency) plus the synthesized note for the top end; overrun pops when the throttle is
+## firing frequency) plus a baked combustion loop. Overrun pops when the throttle is
 ## snapped shut at high revs. Tyres: a recorded squeal on tarmac, the synthesized scrub on snow.
 ## Reads the car's state only; never affects handling. Add as a child of the ArcadeCar.
 
 const AUDIO := "res://game/assets/audio/"
+const MOTOR_CARS := ["coupe", "muscle", "sedan", "hyper", "pod", "liner"]
+const MOTOR_RPM := 3000.0
+var _engine_note := "original"
 
 var car: ArcadeCar
-var _engine: AudioStreamPlayer          ## synthesized note: the top end
+var _engine: AudioStreamPlayer          ## original top layer or selected car exhaust
 var _eng_low: AudioStreamPlayer         ## recorded loop around ENG_LOW_RPM
 var _eng_mid: AudioStreamPlayer         ## recorded loop around ENG_MID_RPM
 var _pop: AudioStreamPlayer
 var _skid: AudioStreamPlayer
 var _wind: AudioStreamPlayer
 var _impact: AudioStreamPlayer
+var _surface: AudioStreamPlayer
+var _echo: AudioStreamPlayer
+var _shift: AudioStreamPlayer
+var _exit_notes: Array[AudioStreamPlayer] = []
+var _gear := 1
+var _shift_hold := 0.0
+var _echo_mix := 0.0
+var _rubber_gain := 0.0
+var _exit_sounds := 0
+var after_flag := false
+var _vehicle_gain := 1.0
+var has_tunnels := false
+var in_tunnel := false
 var _smoke: Array[CPUParticles3D] = []    ## trail left in the air: rear left, rear right, front left, front right
 var _puff: Array[CPUParticles3D] = []
 var _spray: Array[CPUParticles3D] = []    ## wet road: fine water mist off the rear tyres     ## dense smoke right at each tyre (moves with the car), same order
@@ -34,6 +50,7 @@ var _skid_level: float = 0.0
 var loose_surface: bool = false
 ## Wet road (city puddles): a finer spray off the rear wheels, only at speed.
 var wet_surface: bool = false
+var spray_enabled := true
 ## Throttle held on the start line while the car is locked (0..1): free-revs the engine note.
 var rev_throttle: float = 0.0
 var _launch_t: float = 0.0
@@ -48,7 +65,10 @@ const MARK_TINT_LOOSE := Color(0.32, 0.36, 0.42, 0.5)      ## on snow: packed, g
 
 func _ready() -> void:
 	car = get_parent() as ArcadeCar
-	_engine = _player("engine", true)
+	var pressure := motor_loop(car.spec.car_id)
+	if pressure != null:
+		_engine_note = car.spec.car_id
+	_engine = _player("engine", true, pressure)
 	_eng_low = _player("engine_low", true)
 	_eng_mid = _player("engine_mid", true)
 	_pop = _player("pop", false)
@@ -56,6 +76,12 @@ func _ready() -> void:
 	_skid = _player("skid" if loose_surface else "skid_rec", true)
 	_wind = _player("wind", true)
 	_impact = _player("impact", false)
+	_surface = _player("crunch" if loose_surface else ("spray" if wet_surface else "rubber"), true)
+	if has_tunnels:
+		_echo = _player("tunnel", true)
+	_shift = _player("upshift", false)
+	for note: String in ["exit_grip", "exit_drift", "exit_chain"]:
+		_exit_notes.append(_player(note, false))
 	car.wall_hit.connect(_on_wall_hit)
 	_sparks = _make_sparks()
 	add_child(_sparks)
@@ -102,10 +128,30 @@ func _ready() -> void:
 	_marks.global_transform = Transform3D.IDENTITY
 
 
-func _player(name: String, autoplay: bool) -> AudioStreamPlayer:
+## Optional data lives in the same content pack as the car. If a pack
+## lacks the new sound, the original engine is still available.
+static func motor_loop(id: String) -> AudioStreamWAV:
+	if id not in MOTOR_CARS:
+		return null
+	var path := AUDIO + "motors/" + id + ".res"
+	if not ResourceLoader.exists(path):
+		return null
+	var loop := load(path) as AudioStreamWAV
+	if loop == null or loop.mix_rate != 24000 or loop.stereo or loop.format != AudioStreamWAV.FORMAT_16_BITS:
+		return null
+	if loop.loop_mode != AudioStreamWAV.LOOP_FORWARD or loop.loop_begin != 0 or loop.loop_end != 38400:
+		return null
+	if not is_equal_approx(loop.get_length(), 1.6):
+		return null
+	return loop
+
+
+func _player(name: String, autoplay: bool, custom: AudioStream = null) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.name = name.capitalize()
-	if ResourceLoader.exists(AUDIO + name + ".res"):
+	if custom != null:
+		p.stream = custom
+	elif ResourceLoader.exists(AUDIO + name + ".res"):
 		p.stream = load(AUDIO + name + ".res")
 	p.volume_db = -60.0
 	add_child(p)
@@ -125,7 +171,7 @@ func _make_smoke() -> CPUParticles3D:
 	p.lifetime = 1.3
 	p.local_coords = false
 	p.direction = Vector3(0, 0.3, 1.0)
-	p.spread = 22.0
+	p.spread = 22.0 if loose_surface else 9.0
 	p.initial_velocity_min = 0.6
 	p.initial_velocity_max = 1.8
 	p.gravity = Vector3(0, 0.45, 0)
@@ -134,8 +180,8 @@ func _make_smoke() -> CPUParticles3D:
 	p.scale_amount_min = 0.85
 	p.scale_amount_max = 1.15
 	var grow := Curve.new()
-	grow.add_point(Vector2(0, 0.22))
-	grow.add_point(Vector2(0.25, 0.7))
+	grow.add_point(Vector2(0, 0.22 if loose_surface else 0.49))
+	grow.add_point(Vector2(0.25, 0.7 if loose_surface else 0.95))
 	grow.add_point(Vector2(1, 1.9))
 	p.scale_amount_curve = grow
 	var fade := Gradient.new()
@@ -143,7 +189,7 @@ func _make_smoke() -> CPUParticles3D:
 	fade.colors = PackedColorArray([Color(1, 1, 1, 0.7), Color(1, 1, 1, 0.38), Color(1, 1, 1, 0.0)])
 	p.color_ramp = fade
 	var quad := QuadMesh.new()
-	quad.size = Vector2(1.6, 1.6)
+	quad.size = Vector2(1.6, 1.6) if loose_surface else Vector2(2.10, 1.82)
 	p.mesh = quad
 	p.material_override = _smoke_material()
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -183,11 +229,73 @@ func _smoke_material() -> ShaderMaterial:
 	nt.seamless = true
 	nt.normalize = true
 	_smoke_mat.set_shader_parameter("billow", nt)
+	_smoke_mat.set_shader_parameter("wake", 0.0 if loose_surface or wet_surface else 1.0)
 	_smoke_mat.set_shader_parameter("shade", 0.18 if loose_surface else 0.38)
 	_smoke_mat.set_shader_parameter("max_alpha", 0.85 if not loose_surface else 0.45)    # powder: thinner, or a slide is a whiteout
 	# rubber smoke is a slightly warm grey-white, not pure white; powder snow is blue-white
 	_smoke_mat.set_shader_parameter("tint", Color(0.97, 0.98, 1.0) if loose_surface else Color(0.88, 0.88, 0.87))
 	return _smoke_mat
+
+
+## Only the contact patch makes road noise. Load is lateral acceleration
+## divided by available grip. Scrub gives way to the existing tyre squeal.
+static func road_gain(kmh: float, load: float, sliding: float, grounded: bool) -> float:
+	if not grounded:
+		return 0.0
+	var tread := smoothstep(4.0, 70.0, kmh) * (0.057 + 0.105 * smoothstep(0.18, 0.95, load))
+	return tread * (1.0 - 0.65 * clampf(sliding, 0.0, 1.0))
+
+
+func _road_sound(dt: float, t: CarTelemetry, throttle: float) -> float:
+	var speed := t.speed_kmh
+	var load := absf(t.yaw_rate * t.forward_speed_mps) / maxf(1.0, car.spec.max_lateral_accel)
+	var target := road_gain(speed, load, _skid_level, t.on_ground)
+	_echo_mix = move_toward(_echo_mix, 1.0 if in_tunnel else 0.0, dt * 3.5)
+	if wet_surface:
+		target *= lerpf(1.18, 0.4, _echo_mix)
+	_rubber_gain = lerpf(_rubber_gain, target, 1.0 - exp(-13.0 * dt))
+	_surface.volume_db = linear_to_db(maxf(_rubber_gain * _vehicle_gain, 0.0001))
+	_surface.pitch_scale = 0.69 + 0.59 * smoothstep(0.0, 165.0, speed)
+	if _echo != null:
+		var send := _echo_mix * (0.13 + 0.18 * throttle) * smoothstep(3.0, 35.0, speed)
+		_echo.volume_db = linear_to_db(maxf(send * _vehicle_gain, 0.0001))
+		_echo.pitch_scale = clampf(_rpm / 2400.0, 0.4, 3.6)
+	# A single short transmission cut under load. Hysteresis prevents chatter
+	# when speed hovers on a gear boundary. No change to the simulated car.
+	_shift_hold = maxf(0.0, _shift_hold - dt)
+	var gear := GearDisplay.gear_for(speed)
+	if gear == _gear + 1 and throttle >= 0.65 and t.forward_speed_mps > 0 and t.on_ground and _shift_hold <= 0.0:
+		_shift_hold = 0.48
+		if _shift.stream != null and DisplayServer.get_name() != "headless":
+			_shift.volume_db = -16.5
+			_shift.pitch_scale = 0.94 + 0.035 * gear
+			_shift.play()
+	if gear > _gear or speed < GearDisplay.TOP_KMH[_gear - 1] - 2.0:
+		_gear = gear
+	return 1.0 - 0.44 * smoothstep(0.36, 0.46, _shift_hold)
+
+
+func reward_exit(flow: CornerFlow) -> void:
+	var milestone := flow.chain % 3 == 0
+	var note := _exit_notes[2 if milestone else (1 if flow.drift else 0)]
+	if note.stream == null or DisplayServer.get_name() == "headless":
+		return
+	note.volume_db = -11.0 if milestone else -11.8
+	note.play()
+	_exit_sounds += 1
+
+
+func clear_exit() -> void:
+	for p in _exit_notes:
+		p.stop()
+	_exit_sounds = 0
+	_shift.stop()
+	_gear = 1
+	_shift_hold = 0.0
+
+
+static func brake_squeal(brake: float, kmh: float, computer_stop: bool) -> float:
+	return 0.0 if computer_stop else brake * clampf((kmh - 40.0) / 80.0, 0.0, 0.6)
 
 
 func _process(delta: float) -> void:
@@ -200,11 +308,14 @@ func _process(delta: float) -> void:
 	# Engine: pitch follows the displayed revs (so gear changes are audible), louder on throttle.
 	_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(kmh, reverse) + inp.throttle * 350.0, free_rev_rpm(rev_throttle)), 1.0 - exp(-10.0 * delta))
 	var load := maxf(inp.throttle, rev_throttle)
-	var mix := engine_mix(_rpm, load) * (1.0 - 0.45 * clampf(_skid_level * 1.5, 0.0, 1.0))   # the squeal comes through
+	_vehicle_gain = lerpf(_vehicle_gain, 0.24 if after_flag else 1.0, 1.0 - exp(-18.0 * delta))
+	var voiced := _engine_note != "original"
+	var mix := engine_mix(_rpm, load, voiced) * _vehicle_gain * _road_sound(delta, t, load)
+	mix *= 1.0 - 0.45 * clampf(_skid_level * 1.5, 0.0, 1.0)   # the squeal comes through
 	var k := 1.0 - exp(-8.0 * delta)
 	_eng_low.pitch_scale = clampf(_rpm / ENG_LOW_RPM, 0.5, 2.4)
 	_eng_mid.pitch_scale = clampf(_rpm / ENG_MID_RPM, 0.45, 3.2)
-	_engine.pitch_scale = clampf(_rpm / 2400.0, 0.4, 3.6)
+	_engine.pitch_scale = clampf(_rpm / MOTOR_RPM, 0.29, 3.0) if voiced else clampf(_rpm / 2400.0, 0.4, 3.6)
 	_eng_low.volume_db = lerpf(_eng_low.volume_db, linear_to_db(maxf(mix.x, 0.0001)), k)
 	_eng_mid.volume_db = lerpf(_eng_mid.volume_db, linear_to_db(maxf(mix.y, 0.0001)), k)
 	_engine.volume_db = lerpf(_engine.volume_db, linear_to_db(maxf(mix.z, 0.0001)), k)
@@ -212,22 +323,34 @@ func _process(delta: float) -> void:
 	# Tyres squeal only in a real slide (or a hard stop at speed): ordinary cornering is quiet.
 	var sliding := is_sliding(t.drift_state, t.slip_angle_deg, kmh) and t.on_ground
 	var slip := clampf((absf(t.slip_angle_deg) - 7.0) / 18.0, 0.0, 1.0) if sliding else 0.0
-	var brake_squeal := inp.brake * clampf((kmh - 40.0) / 80.0, 0.0, 0.6)
-	var target := maxf(slip, brake_squeal) * clampf(kmh / 50.0, 0.0, 1.0) if t.on_ground else 0.0
+	var braking := brake_squeal(inp.brake, kmh, after_flag)
+	var target := maxf(slip, braking) * clampf(kmh / 50.0, 0.0, 1.0) if t.on_ground else 0.0
 	# quick to come in, slower to die away: a slide that ends does not cut the sound off
 	_skid_level = lerpf(_skid_level, target, 1.0 - exp(-(12.0 if target > _skid_level else 5.0) * delta))
-	_skid.volume_db = linear_to_db(maxf(skid_gain(_skid_level), 0.0001))
+	_skid.volume_db = linear_to_db(maxf(skid_gain(_skid_level) * _vehicle_gain, 0.0001))
 	_skid.pitch_scale = skid_pitch(_skid_level, kmh)
-	_wind.volume_db = linear_to_db(maxf(pow(clampf(kmh / 190.0, 0.0, 1.0), 1.6) * 0.5, 0.0001))
+	_wind.volume_db = linear_to_db(maxf(pow(clampf(kmh / 190.0, 0.0, 1.0), 1.6) * 0.5 * _vehicle_gain * (1.0 - 0.72 * _echo_mix), 0.0001))
 	_wind.pitch_scale = 0.8 + 0.5 * clampf(kmh / 190.0, 0.0, 1.0)
 	_launch_t = maxf(0.0, _launch_t - delta)
 	# smoke only from a tyre that is actually sliding (or snow being kicked up); a wet road throws a
 	# thin water mist instead (its own emitter), never smoke
-	var rear := t.on_ground and (sliding or (loose_surface and kmh > 25.0) or _launch_t > 0.0)
+	var rear := t.on_ground and not wet_surface and (sliding or (loose_surface and kmh > 25.0) or _launch_t > 0.0)
 	for sp in _spray:
-		sp.emitting = t.on_ground and wet_surface and kmh > spray_from_kmh()
+		sp.visible = spray_enabled
+		sp.emitting = spray_enabled and t.on_ground and wet_surface and kmh > spray_from_kmh()
+		if sp.emitting:
+			var speed := smoothstep(spray_from_kmh(), 145.0, kmh)
+			sp.scale_amount_min = 0.52 + speed * 0.56
+			sp.scale_amount_max = 0.95 + speed * 1.25
+			# Retain some forward velocity so the spray forms a wake instead of
+			# isolated rows of drops as the car runs away from them.
+			var carry_mps := absf(car.state.v_fwd) * 0.36
+			var jet := Vector3(signf(sp.position.x) * (1.7 + speed), 1.2 + speed * 0.64, -carry_mps)
+			sp.direction = jet.normalized()
+			sp.initial_velocity_min = jet.length() * 0.55
+			sp.initial_velocity_max = jet.length()
 	# the fronts only in a real slide (all four tyres sideways), or kicking up snow
-	var front := t.on_ground and sliding and kmh > 35.0 and absf(t.slip_angle_deg) > 12.0
+	var front := t.on_ground and not wet_surface and sliding and kmh > 35.0 and absf(t.slip_angle_deg) > 12.0
 	# Smoke leaves the tyre with most of the car's speed and is slowed by the air: the cloud trails the
 	# car through the corner and stays in view instead of being dropped behind the camera at once.
 	# The trail keeps a little of the car's speed (the tyre throws it along) and the air stops it within
@@ -240,9 +363,10 @@ func _process(delta: float) -> void:
 		p.emitting = rear if i < 2 else front
 		_puff[i].emitting = p.emitting and (sliding or _launch_t > 0.0) and not loose_surface
 		if p.emitting:
-			p.direction = (carry * 0.6 + Vector3(0, 0.2, 0.0)).normalized()
-			p.initial_velocity_min = spd * 0.2
-			p.initial_velocity_max = spd * 0.32 + 1.0
+			# Rubber leaves as a low wake. Keep loose powder higher and shorter.
+			p.direction = (carry * 0.6 + Vector3.UP * (0.2 if loose_surface else 0.07)).normalized()
+			p.initial_velocity_min = spd * (0.2 if loose_surface else 0.36)
+			p.initial_velocity_max = spd * (0.32 if loose_surface else 0.53) + 1.0
 			p.damping_min = spd * 0.3 + 1.0
 			p.damping_max = spd * 0.4 + 2.0
 	for i in _snow.size():
@@ -288,6 +412,17 @@ func _redraw_marks() -> void:
 	_marks_mesh.surface_end()
 
 
+## The real skid material on a temporary triangle. No tyre trail is recorded.
+func prime_skid_material() -> void:
+	var at := car.global_position
+	_marks_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	_marks_mesh.surface_set_color(Color.TRANSPARENT)
+	_marks_mesh.surface_add_vertex(at)
+	_marks_mesh.surface_add_vertex(at + Vector3.RIGHT)
+	_marks_mesh.surface_add_vertex(at + Vector3.BACK)
+	_marks_mesh.surface_end()
+
+
 ## Wipe the marks (restart).
 func clear_marks() -> void:
 	for tr in _trails:
@@ -301,7 +436,10 @@ func debug_state() -> Dictionary:
 	var sm: Array = []
 	for p in _smoke:
 		sm.append([p.emitting, snappedf(p.initial_velocity_max, 0.1)])
-	return {"smoke": sm, "skid": snappedf(_skid_level, 0.01), "snow": _snow.size()}
+	return {"engine_note": _engine_note, "rpm": roundi(_rpm), "surface": _surface.name,
+		"vehicle_gain": snappedf(_vehicle_gain, 0.01), "road_gain": snappedf(_rubber_gain, 0.001),
+		"tunnel_send": snappedf(_echo_mix, 0.01), "exit_sounds": _exit_sounds, "smoke": sm, "skid": snappedf(_skid_level, 0.01), "snow": _snow.size(),
+		"spray": not _spray.is_empty() and _spray[0].emitting}
 
 
 ## A real slide, not ordinary cornering: the drift state machine says so and the car is clearly
@@ -310,18 +448,29 @@ static func is_sliding(drift_state: String, slip_deg: float, kmh: float) -> bool
 	return drift_state == "DRIFTING" and absf(slip_deg) > 8.0 and kmh > 30.0
 
 
-## Linear gains (low recording, mid recording, synthesized top) for engine speed and load 0..1.
-## Low below ~1500 rpm, mid through the range, the synth added from 4500 rpm for the hard top end;
-## off the throttle the whole note drops (engine braking is quieter than pulling).
-static func engine_mix(rpm_v: float, load: float) -> Vector3:
+## Linear gains for the low recording, mid recording and third player. The
+## original synth enters above 4500 rpm. Voiced cars use that player across
+## the rev range. Off the throttle the whole note drops.
+static func engine_mix(rpm_v: float, load: float, voiced: bool = false) -> Vector3:
 	var to_mid := smoothstep(1500.0, 2400.0, rpm_v)
 	var top := smoothstep(4500.0, 7500.0, rpm_v)
 	var level := lerpf(0.18, 0.4, clampf(load, 0.0, 1.0))     # under the tyres and wind, not over everything
+	if voiced:
+		# The pressure loops are calibrated at 0.315 RMS. At idle keep
+		# the close mechanical sound. Open the exhaust under load.
+		var pedal := clampf(load, 0.0, 1.0)
+		var low := (1.0 - to_mid) * (0.78 - 0.10 * pedal)
+		var mid := to_mid * (0.68 - 0.08 * pedal - 0.04 * top)
+		return Vector3(low, mid, 0.57 + 0.13 * pedal + 0.095 * top) * level
 	return Vector3((1.0 - to_mid) * level, to_mid * level * (1.0 - 0.35 * top), top * level * 0.45)
 
 
 ## Throttle snapped shut at high revs: a short run of exhaust pops (the touge crackle on lift-off).
 func _overrun_pops(throttle: float, delta: float) -> void:
+	if after_flag:
+		_throttle_was = 0.0
+		_pops_left = 0
+		return
 	if _throttle_was > 0.7 and throttle < 0.15 and _rpm > 4200.0 and _pop.stream != null:
 		_pops_left = randi_range(2, 4)
 		_pop_t = randf_range(0.03, 0.09)
@@ -343,42 +492,33 @@ func _make_spray() -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	p.name = "Spray"
 	p.emitting = false
-	p.amount = 26
-	p.lifetime = 0.45
+	p.amount = 38
+	p.lifetime = 0.31
 	p.local_coords = false
 	p.direction = Vector3(0, 0.25, 1.0)
-	p.spread = 14.0
+	p.spread = 9.0
 	p.initial_velocity_min = 3.0
 	p.initial_velocity_max = 6.0
 	p.gravity = Vector3(0, -3.0, 0)
 	p.damping_min = 2.0
 	p.damping_max = 4.0
 	var grow := Curve.new()
-	grow.add_point(Vector2(0, 0.3))
+	grow.add_point(Vector2(0, 0.44))
 	grow.add_point(Vector2(1, 1.0))
 	p.scale_amount_curve = grow
 	var fade := Gradient.new()
 	fade.offsets = PackedFloat32Array([0.0, 1.0])
-	fade.colors = PackedColorArray([Color(1, 1, 1, 0.22), Color(1, 1, 1, 0.0)])
+	fade.colors = PackedColorArray([Color(1, 1, 1, 0.23), Color(1, 1, 1, 0.0)])
 	p.color_ramp = fade
 	var quad := QuadMesh.new()
-	quad.size = Vector2(0.9, 0.45)
+	quad.size = Vector2(1.29, 0.72)
 	p.mesh = quad
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	m.vertex_color_use_as_albedo = true
-	m.albedo_color = Color(0.78, 0.82, 0.86)
-	var g := GradientTexture2D.new()
-	var gg := Gradient.new()
-	gg.offsets = PackedFloat32Array([0.0, 1.0])
-	gg.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
-	g.gradient = gg
-	g.fill = GradientTexture2D.FILL_RADIAL
-	g.fill_from = Vector2(0.5, 0.5)
-	g.fill_to = Vector2(1.0, 0.5)
-	m.albedo_texture = g
+	# Reuse the filtered, irregular particle mask with a cooler mist colour.
+	var m := _smoke_material().duplicate() as ShaderMaterial
+	m.set_shader_parameter("tint", Color(0.75, 0.83, 0.93))
+	m.set_shader_parameter("shade", 0.19)
+	m.set_shader_parameter("max_alpha", 0.17)
+	m.set_shader_parameter("wake", 0.88)
 	p.material_override = m
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return p
@@ -438,8 +578,8 @@ func _make_snow_lumps() -> CPUParticles3D:
 	fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
 	p.color_ramp = fade
 	var ball := SphereMesh.new()                # small round clods, not cubes
-	ball.radius = 0.045
-	ball.height = 0.075
+	ball.radius = 0.032
+	ball.height = 0.055
 	ball.radial_segments = 6
 	ball.rings = 3
 	p.mesh = ball
@@ -530,21 +670,21 @@ func _contact_point() -> Vector3:
 
 
 func _on_wall_hit(impact_speed: float) -> void:
-	if impact_speed > 1.5:
+	if impact_speed > 2.5:
 		_sparks.global_position = _contact_point() + Vector3.UP * 0.15
-		_sparks.amount = 16 + int(clampf(impact_speed, 0.0, 14.0) * 2.5)
+		_sparks.amount = 6 + int(clampf(impact_speed, 0.0, 14.0) * 2.8)
 		_sparks.restart()
 	if _impact.stream == null or DisplayServer.get_name() == "headless":
 		return
-	_impact.volume_db = linear_to_db(clampf(impact_speed / 14.0, 0.15, 1.0) * 0.9)
-	_impact.pitch_scale = randf_range(0.85, 1.15)
+	_impact.volume_db = linear_to_db(lerpf(0.055, 0.84, smoothstep(0.5, 14.0, impact_speed)))
+	_impact.pitch_scale = lerpf(1.2, 0.87, smoothstep(1.0, 13.0, impact_speed))
 	_impact.play()
 
 
 ## Stop the looping players when the car leaves the tree; otherwise the audio server keeps their
 ## playbacks (and streams) alive past scene changes and reports them as leaked at exit.
 func _exit_tree() -> void:
-	for p: AudioStreamPlayer in [_engine, _skid, _wind, _impact]:
+	for p: AudioStreamPlayer in [_engine, _eng_low, _eng_mid, _pop, _skid, _wind, _impact, _surface, _echo, _shift] + _exit_notes:
 		if p != null:
 			p.stop()
 			p.stream = null

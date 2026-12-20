@@ -58,15 +58,29 @@ func _run() -> void:
 
 	# 2. player parked: the rival runs the whole course by itself
 	var t := 0.0
+	_check(hud.nearby.snapshot().is_empty(), "countdown has no driving arrows")
+	var door := false
 	var seen_behind := false
 	while t < 150.0 and float(main.get("rival_finish_s")) < 0.0:
 		feed.call(VehicleInputFrame.make(0, 0, 0))
 		await physics_frame
 		await process_frame
 		t += 1.0 / 60.0
+		if not door and hud.nearby.at(1) != Vector2.ZERO:
+			door = true
+			_check(dir.phase == RaceDirector.Phase.RUNNING, "right arrow only from GO")
+			main.call("set_paused", true)
+			await process_frame
+			await process_frame
+			_check(hud.nearby.snapshot().is_empty(), "no proximity on pause")
+			main.call("set_paused", false)
+			await process_frame
+			await process_frame
+			_check(hud.nearby.at(1) != Vector2.ZERO, "right arrow resumes with the race")
 		if not is_nan(hud.ghost_gap_s) and hud.ghost_gap_s < -1.0:
 			seen_behind = true
 	var rf := float(main.get("rival_finish_s"))
+	_check(door and hud.nearby.snapshot().is_empty(), "right arrow clears once the rival is gone")
 	_check(rf > 30.0, "rival reaches the flag (%.1f s)" % rf)
 	_check(seen_behind and hud.versus, "HUD shows the player behind while the rival pulls away")
 	_check(rival.telemetry.wall_hits == 0, "rival's solo lap touches no rail (%d hits)" % rival.telemetry.wall_hits)
@@ -79,11 +93,20 @@ func _run() -> void:
 	_check(rival.state.speed() < 1.0 and rival.telemetry.wall_hits == 0, "rival pulls up after the flag without hitting the end of the road (%.1f m/s, %d hits)" % [rival.state.speed(), rival.telemetry.wall_hits])
 	_check(dir.phase == RaceDirector.Phase.RUNNING, "the player's race goes on after the rival finishes")
 
+	# The same gate is usable after the AI has crossed the line. It must
+	# not replace the live gap or put a large split across the driving line.
+	main.call("_on_checkpoint", 1, 58721)
+	await physics_frame
+	await process_frame
+	_check(hud.live_sector == 2 and hud.split_text == SaveService.format_ms(58721), "a duel uses the compact CP2 cumulative time")
+	_check(hud.split_delta_ms == Hud.NO_DELTA, "a non-record duel has no invented comparison")
+
 	# 3. retry puts both cars back; easy rival this time
 	GameConfig.versus = 1
 	main.call("restart_run")
 	await physics_frame
 	await process_frame
+	_check(hud.nearby.snapshot().is_empty(), "no stale arrow after restart")
 	_check(rival.global_position.distance_to(r0) < 1.0 and float(main.get("rival_finish_s")) < 0.0, "retry: rival back on the grid, result cleared")
 
 	# 4. soft contact: overlapped cars are pushed apart, neither stops dead
@@ -117,6 +140,7 @@ func _run() -> void:
 			driver.index = path.nearest_index(car.global_position)
 	_check(dir.phase == RaceDirector.Phase.FINISHED, "player finishes the race")
 	await process_frame
+	_check(hud.nearby.snapshot().is_empty(), "proximity hidden at flag")
 	var vs: Dictionary = hud.results.get("versus", {})
 	_check(not vs.is_empty(), "result card carries the versus outcome")
 	if not vs.is_empty():
@@ -151,6 +175,41 @@ func _run() -> void:
 		notes.append("player (autopilot, budget 9.0) vs EASY: %s by %.2f s" % ["won" if vs["win"] else "lost", float(vs["gap_s"])])
 	hud.queue_redraw()
 	await process_frame            # the win / lose card draws without script errors
+
+	# Replay the same race twice. Legacy times include penalties, so they
+	# cannot be used to infer S3 when no driving duration was saved.
+	var pb := SaveService.best_ms("TRK-02", "gt")
+	var gates := SaveService.best_splits("TRK-02", "gt")
+	var driven := SaveService.best_elapsed("TRK-02", "gt")
+	_check(gates.size() == 2 and pb >= driven and driven > 0, "duel saved a complete lap")
+	_check(Hud.race_report(hud.results).delta.is_empty(), "first duel has no fabricated comparison")
+	if gates.size() == 2 and driven > 0:
+		for legacy: bool in [true, false]:
+			_check(SaveService.set_best_splits("TRK-02", "gt", gates, 0 if legacy else driven), "prepare prior split format")
+			main.call("restart_run")
+			await physics_frame
+			driver.index = path.nearest_index(car.global_position)
+			driver.lat_accel_budget = 7.2
+			t = 0.0
+			while t < 200.0 and dir.phase != RaceDirector.Phase.FINISHED:
+				feed.call(driver.drive(car))
+				await physics_frame
+				t += 1.0 / 60.0
+			await process_frame
+			_check(dir.phase == RaceDirector.Phase.FINISHED and dir.valid, "duel retry completes")
+			_check(hud.results.has("versus") and not hud.result_action.visible, "keep the duel result without solo practice")
+			var card := Hud.race_report(hud.results)
+			_check(card.times.size() == 3, "all three duel times remain visible")
+			if legacy:
+				_check(card.delta.is_empty(), "no fabricated delta for legacy record without elapsed time")
+				_check(SaveService.best_ms("TRK-02", "gt") == pb, "prior duel remains the reference")
+			else:
+				var prior := [gates[0], gates[1] - gates[0], driven - gates[1]]
+				_check(card.delta.size() == 3, "compare the complete duel with the player's previous race")
+				if card.delta.size() == 3:
+					for i in 3:
+						_check(card.delta[i] == card.times[i] - prior[i], "S%d uses the player's personal time rather than the rival" % (i + 1))
+			notes.append("duel retry legacy=%s, sector deltas %s ms" % [legacy, str(card.delta)])
 	SaveService.wipe()
 	GhostRun.wipe("TRK-02", "gt")
 	GameConfig.versus = 0

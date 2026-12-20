@@ -28,12 +28,12 @@ func _run() -> void:
 		var track_id := String(def["id"])
 		var max_ms := await _lap(track_id)
 		if track_id == "TRK-01":
-			ControlPrefs.steer_level = ControlPrefs.WEAK_LEVEL
-			var weak_ms := await _lap(track_id)
+			ControlPrefs.steer_level = ControlPrefs.NORMAL_LEVEL
+			var normal_ms := await _lap(track_id)
 			ControlPrefs.steer_level = 0
 			ControlPrefs.brake_level = 0
 			var rail_ms := await _lap(track_id)
-			_check(maxi(weak_ms, max_ms) < rail_ms, "clean 5/10 steering laps must beat the full-throttle rail run (%d / %d vs %d ms)" % [weak_ms, max_ms, rail_ms])
+			_check(maxi(normal_ms, max_ms) < rail_ms, "clean 5/10 steering laps must beat the full-throttle rail run (%d / %d vs %d ms)" % [normal_ms, max_ms, rail_ms])
 			ControlPrefs.set_easy(true)
 	ControlPrefs.set_easy(false)
 	SaveService.wipe()

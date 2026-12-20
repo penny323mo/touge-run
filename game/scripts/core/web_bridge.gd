@@ -7,6 +7,7 @@ extends Node
 
 signal interrupted(reason: String)
 signal layout_changed
+signal launch_requested(action: String)
 
 var _callbacks: Array = []  # keep JavaScriptObject callbacks alive
 var _window: JavaScriptObject
@@ -79,3 +80,35 @@ func tilt_report() -> String:
 	if not enabled:
 		return ""
 	return str(JavaScriptBridge.eval("window.__tougeTilt ? window.__tougeTilt.packed() : ''", true))
+
+
+## The web launcher runs before WebAssembly. Its selection is consumed once,
+## including when the player returns to the menu after a race or cancels a download.
+func launch_choice(lang: String = "") -> String:
+	if not enabled:
+		return ""
+	var action := str(JavaScriptBridge.eval("window.__tougeStartup ? window.__tougeStartup.take(%s) : ''" % JSON.stringify(lang), true))
+	if action == "pending" and lang != "":
+		_listen(_window, "touge-launch", func(_a: Array) -> void:
+			launch_requested.emit.call_deferred(launch_choice()))
+	return action
+
+
+func showroom_ready() -> void:
+	if enabled:
+		JavaScriptBridge.eval("window.__tougeStartup && window.__tougeStartup.ready()", true)
+
+
+func remember_language(lang: String) -> void:
+	if enabled:
+		JavaScriptBridge.eval("try { localStorage.setItem('touge-language', %s) } catch (_) {}" % JSON.stringify(lang), true)
+
+
+static func finish_launch() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.__tougeStartup && window.__tougeStartup.close()", true)
+
+
+static func mark_startup(stage: String) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.__tougeStartup && window.__tougeStartup.mark(%s)" % JSON.stringify(stage), true)

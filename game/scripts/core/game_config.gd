@@ -16,6 +16,8 @@ static var rally: bool = false       ## endless rally stage (random road, checkp
 static var long_course: bool = false ## menu: the LONG version of the selected course, where it has one
 static var drift: bool = false       ## drift attack: the course is scored on drift points against a time limit (own records)
 static var rally_seed: int = 0        ## 0 = pick a new stage at the next start
+static var daily_splits := PackedInt32Array()
+static var daily_invalid := false
 static var daily_date: String = ""
 static var daily_target_m: int = -1   ## A friend's whole-metre result, or -1 for an ordinary daily run.
 
@@ -37,13 +39,23 @@ static func valid_daily_date(day: String) -> bool:
 	return dom <= int(limits[month - 1]) and day == "%04d-%02d-%02d" % [year, month, dom]
 
 
-static func start_daily(day: String, target: String = "") -> void:
+static func start_daily(day: String, target: String = "", splits: String = "") -> void:
 	set_mode_index(Rival.LEVELS.size() + 4)
+	if not valid_daily_date(day):
+		daily_invalid = true
+		day = today_in_macau()
+		target = ""
+		splits = ""
 	daily_date = day
 	if target.length() > 0 and target.length() <= 9:
 		var metres := target.to_int()
 		if metres >= 0 and str(metres) == target:
 			daily_target_m = metres
+	if not target.is_empty() and daily_target_m < 0:
+		daily_invalid = true
+	if not splits.is_empty():
+		daily_splits = RallyRules.parse_splits(splits, daily_target_m)
+		daily_invalid = daily_splits.is_empty()
 	rally_seed = int(day.replace("-", ""))
 	car_id = ["gt", "tofu", "coupe"][rally_seed % 3]
 	track_id = "TRK-01"
@@ -107,6 +119,8 @@ static func mode_index() -> int:
 static func clear_daily() -> void:
 	daily_date = ""
 	daily_target_m = -1
+	daily_splits.clear()
+	daily_invalid = false
 
 
 static func set_mode_index(i: int) -> void:

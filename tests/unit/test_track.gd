@@ -205,3 +205,83 @@ func test_dusk_light_follows_the_sky_and_weather() -> void:
 		check(dusk["golden_hour"] and dir.is_normalized() and dir.y > 0.1 and dir.y < 0.25, "%s has a low sun at dusk" % name)
 		check(not TrackTheme.with_conditions(name, "dusk", "rain")["golden_hour"], "%s clouds hide the sun" % name)
 		check(not TrackTheme.with_conditions(name, "night", "")["golden_hour"], "%s no sunset disc at night" % name)
+
+
+func test_racing_line_uses_the_outside_then_the_apex() -> void:
+	var p := TrackPath.from_segments([["S", 120.0, 0.0], ["L", 30.0, 90.0, 0.0], ["S", 120.0, 0.0]])
+	for reverse: bool in [false, true]:
+		var run := p.reversed() if reverse else p
+		var line := RacingLine.profile(run, false)
+		var side := -1.0 if reverse else 1.0
+		check(line[0].y == 0.0 and line[-1].y == 0.0, "long straights stay clear")
+		check(line[run.index_at(110)].x * side > 0.8 and line[run.index_at(144)].x * side < -1.2
+			and line[run.index_at(170)].x * side > 0.7, "outside, inside, outside (reverse %s)" % reverse)
+
+
+func test_racing_line_clearance_and_lap_seam() -> void:
+	var runs := 0
+	var max_step := 0.0
+	for def: Dictionary in TrackCatalog.every():
+		var circuit := bool(def.get("circuit", false))
+		for reverse: bool in [false, true]:
+			var path := TrackCatalog.build_path(def, reverse)
+			var line := RacingLine.profile(path, circuit)
+			var bounded := line.size() == path.count()
+			var visible := false
+			for i in line.size():
+				bounded = bounded and absf(line[i].x) <= 1.551 and line[i].y >= 0.0 and line[i].y <= 1.0
+				visible = visible or line[i].y > 0.9
+				if i > 0:
+					max_step = maxf(max_step, absf(line[i].x - line[i - 1].x))
+			check(bounded and visible and (not circuit or line[0] == line[-1]), "%s safe and continuous (reverse %s)" % [def.id, reverse])
+			runs += 1
+	note("%d routes, biggest lateral step %.3f m" % [runs, max_step])
+	check(max_step < 0.45, "no abrupt jumps across the road")
+
+
+func test_racing_line_responds_to_speed_grip_and_finish() -> void:
+	var path := TrackPath.from_segments([["S", 120.0, 0.0], ["L", 30.0, 90.0, 0.0], ["S", 120.0, 0.0]])
+	var plan := PathDriver.new(path)
+	var at := path.index_at(50.0)
+	for v: float in [26.0, 30.0, 38.0]:
+		var cue := plan.corner_cue(at, v, path.length)
+		var expected := 0.0 if v == 26.0 else (0.5 if v == 30.0 else 1.0)
+		check(RacingLine.pressure(plan, at, v, cue) == expected, "bend warning at %.0f m/s" % v)
+	plan.lat_accel_budget *= 0.6
+	plan.brake_decel *= 0.6
+	check(RacingLine.pressure(plan, at, 30.0, plan.corner_cue(at, 30.0, path.length)) == 1.0, "same speed needs earlier braking on low grip")
+	check(RacingLine.window(1023, 1000, 2000, 30, 0.5) == Vector4(23, 58, 0.5, 1), "second lap reuses the road")
+	check(RacingLine.window(980, 1000, 1000, 30, 0).y == 20, "never point past a practice finish")
+	check(RacingLine.window(996, 1000, 1000, 30, 0) == Vector4.ZERO and RacingLine.window(10, 0, 500, 0, 0) == Vector4.ZERO, "clear when finished or stopped")
+
+
+func test_twilight_survives_rain_without_a_direct_sun() -> void:
+	for name: String in ["mountain", "city", "coast", "sunset", "night"]:
+		var wet := TrackTheme.with_conditions(name, "dusk", "rain")
+		var clear := TrackTheme.with_conditions(name, "dusk", "")
+		var light := float(wet.get("twilight", 0.0))
+		check(light > 0.0 and light < float(clear.get("twilight", 0.0)), "%s rain keeps a softer sunset" % name)
+		check(not wet["golden_hour"] and wet["sun_scatter"] == 0.0 and wet["sky"] == "sky_overcast.jpg", "clouds cover the disc")
+		check(is_equal_approx(float(wet["grip"]), float(clear["grip"]) * 0.86), "same wet grip")
+		for time: String in ["day", "night"]:
+			check(TrackTheme.with_conditions(name, time, "rain").get("twilight", 0.0) == 0.0, "no dusk palette after a time change")
+		var road := Node3D.new()
+		TrackBuilder._road(road, TrackPath.from_segments([["S", 100.0, 0.0]]), 3.5, wet)
+		var mat := road.get_meta("road_material") as ShaderMaterial
+		check(mat.get_shader_parameter("twilight") == light and mat.get_shader_parameter("to_sun") == TrackTheme.sun_direction(wet),
+			"%s road shares the sky direction even without a canopy" % name)
+		road.free()
+
+
+func test_shoulder_uses_road_metres_without_changing_painted_or_collision_width() -> void:
+	var path := TrackPath.from_segments([["S", 80.0, 0.08]])
+	path.uv_offset = 123.5
+	var node := Node3D.new()
+	TrackBuilder._road(node, path, 3.5, TrackTheme.with_conditions("night", "day", ""))
+	var road := node.get_meta("road_material") as ShaderMaterial
+	var mesh := (node.get_node("Road") as MeshInstance3D).mesh
+	var uv: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+	check(uv[0].is_equal_approx(Vector2(4.7, 123.5)) and uv[1].is_equal_approx(Vector2(-4.7, 123.5)), "both gutters have continuous road UVs")
+	check(is_equal_approx(road.get_shader_parameter("half_width"), 3.5) and is_equal_approx(road.get_shader_parameter("rail_offset"), 4.35), "paint and steel keep their positions")
+	check(road.get_shader_parameter("post_spacing") == 4.0 and road.get_shader_parameter("post_origin") == 123.5, "no drifting post shadow on streamed sections")
+	node.free()

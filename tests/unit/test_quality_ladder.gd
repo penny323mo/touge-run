@@ -29,3 +29,38 @@ func test_later_steps_need_lower_frame_rates() -> void:
 	active["msaa_glow"] = false
 	check(QualityLadder.next_step(31.0, active) == "", "31 fps: keep effects")
 	check(QualityLadder.next_step(29.0, active) == "fx", "29 fps: drop particle effects")
+
+
+func test_phone_pixels_follow_backing_size_and_rotation() -> void:
+	for px: Vector2i in [Vector2i(2532, 1170), Vector2i(1170, 2532), Vector2i(2796, 1290), Vector2i(2048, 2732)]:
+		var normal := QualityLadder.phone_scale(px, false)
+		var low := QualityLadder.phone_scale(px, true)
+		check(px.x * px.y * normal * normal <= 920001.0, "Auto 3D pixel budget")
+		check(px.x * px.y * low * low <= 520001.0 and low < normal, "Low 3D pixel budget")
+	check(QualityLadder.phone_scale(Vector2i(844, 390), false) == 1.0, "small buffers are never upscaled")
+	check(QualityLadder.phone_scale(Vector2i.ZERO, false) == 1.0, "layout before first size")
+
+
+func test_phone_pressure_after_a_fast_start_and_brief_jitter() -> void:
+	var ladder := QualityLadder.new()
+	var drops := 0
+	for i in 600:
+		if ladder.sample_phone(0.08 if i == 250 else 1.0 / 60.0):
+			drops += 1
+	check(drops == 0, "isolated stutter does not downgrade a smooth run")
+	for i in 100:
+		if ladder.sample_phone(1.0 / 24.0):
+			drops += 1
+	check(drops > 0, "a fast first ten seconds cannot hide sustained late slowdown")
+
+
+func test_phone_repeated_hitches_even_with_a_fast_median() -> void:
+	var ladder := QualityLadder.new()
+	var dropped := false
+	for i in 220:
+		if ladder.sample_phone(0.051 if i % 7 == 0 else 1.0 / 60.0):
+			dropped = true
+	check(dropped, "persistent frame spikes trigger a drop even at a 60 fps median")
+	ladder.reset()
+	for i in 160:
+		check(not ladder.sample_phone(1.0 / 60.0), "no stale samples after reset")

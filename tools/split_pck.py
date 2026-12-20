@@ -1,5 +1,5 @@
 """Splits the exported Web .pck into a base pack (loaded at start) and content packs fetched on demand
-(game/scripts/core/content_packs.gd): one per course bake and one per prepared car body.
+(game/scripts/core/content_packs.gd): course bakes, prepared car bodies and shared scenery.
 
   python3 tools/split_pck.py <base.pck> <out_dir> <keep_course_key> [<keep_course_key> ...]
 
@@ -14,8 +14,32 @@ import json, os, re, struct, sys
 
 HEADER = 112
 COURSE = re.compile(r'^game/assets/models/(trk\d\dl?)_[a-z_]+\.(res|json)$')
-CAR = re.compile(r'^game/assets/models/cars/([a-z0-9]+)(?:_shadow)?\.(?:scn|res)$')   # body + its shadow caster
-CAR_IN_BASE = {'traffic_a', 'traffic_b', 'liftback', 'hatch'}   # traffic bodies: several on screen, small
+CAR = re.compile(r'^game/assets/models/cars/(traffic_[ab]|[a-z0-9]+)(?:_shadow)?\.(?:scn|res)$')   # body + its shadow caster
+MOTOR = re.compile(r'^game/assets/audio/motors/([a-z0-9]+)\.res$')
+TRAFFIC = {'traffic_a', 'traffic_b', 'liftback', 'hatch'}
+# RallyStage uses these meshes for both the live showroom and endless stages.
+RALLY_TREES = re.compile(r'^game/assets/models/trk02_(trees|trees_b|bushes)\.res$')
+# Always move the exported .import and its compressed texture together.
+CITY = ('facade002_', 'facade003_', 'facade006_', 'brick_wall_006_', 'rectangular_facade_tiles_02_')
+SNOW = ('asphalt_snow_', 'snow_02_')
+
+
+def group(path, keep):
+    course = COURSE.match(path)
+    if course and course[1] not in keep and not RALLY_TREES.match(path):
+        return 'course_' + course[1]
+    car = CAR.match(path) or MOTOR.match(path)
+    if car:
+        return 'traffic' if car[1] in TRAFFIC else 'car_' + car[1]
+    if path == 'game/assets/models/shop_signs.res':
+        return 'city'
+    if path.startswith(('.godot/imported/', 'game/assets/textures/')):
+        name = os.path.basename(path)
+        if name.startswith(CITY):
+            return 'city'
+        if name.startswith(SNOW):
+            return 'snow'
+    return None
 
 
 def read(path):
@@ -64,12 +88,9 @@ def main():
     header, entries = read(src)
     groups, base = {}, []
     for e in entries:
-        m = COURSE.match(e['path'])
-        c = CAR.match(e['path'])
-        if m and m.group(1) not in keep:
-            groups.setdefault('course_' + m.group(1), []).append(e)
-        elif c and c.group(1) not in CAR_IN_BASE:
-            groups.setdefault('car_' + c.group(1), []).append(e)
+        name = group(e['path'], keep)
+        if name:
+            groups.setdefault(name, []).append(e)
         else:
             base.append(e)
     os.makedirs(out, exist_ok=True)

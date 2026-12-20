@@ -118,7 +118,7 @@ func _run() -> void:
 	var practice: Dictionary = hud.results["rally"]
 	_check(int(practice["distance_m"]) > saved_best and not practice["new_best"] and int(practice["best_m"]) == saved_best, "practice result keeps the previous best")
 	_check(SaveService.number("rally_best_m", 0) == saved_best, "autopilot rally leaves the saved distance alone")
-	GameConfig.start_daily("2026-12-02", "1000")
+	GameConfig.start_daily("2026-12-02", "1000", "21000")
 	main.queue_free()
 	await process_frame
 	main = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
@@ -126,6 +126,12 @@ func _run() -> void:
 	await physics_frame
 	dir = main.get("director")
 	rules = main.get("rally")
+	var invited_hud := main.get("hud") as Hud
+	main.call("_update_rally", 0.0, 22.0, false)
+	_check(invited_hud.rally_split == Loc.t("FIRST CHECKPOINT AHEAD"), "first checkpoint has not been reached")
+	rules.pass_gate(500, 20500)
+	main.call("_update_rally", 0.0, 522.0, false)
+	_check(invited_hud.rally_split == Hud.split_gap(1, -500), "live checkpoint gap uses the friend's same gate")
 	rules.distance_m = 1234.0
 	dir.update(4.0, 22.0)
 	dir.abort()
@@ -133,6 +139,7 @@ func _run() -> void:
 	var daily_hud := main.get("hud") as Hud
 	_check(daily_hud.rally_target_m == 1000 and daily_hud.results.rally.target_m == 1000 and daily_hud.results.rally.distance_m == 1234, "result compares the run to the invited target")
 	main.call("restart_run")
+	_check(rules.checkpoint_ms.is_empty() and GameConfig.daily_splits.size() == 1, "rematch resets own clock only")
 	_check((main.get("stage") as RallyStage).stage_seed == 20261202 and (main.get("car_def") as Dictionary).id == GameConfig.car_id, "daily retry retains date, course and car")
 	main.call("restart_run")
 	dir.update(4.0, 22.0)

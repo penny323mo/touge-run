@@ -21,6 +21,8 @@ var orbit_deg: float = 0.0
 ## Front view: the camera rides on the nose of the car and looks where the car points.
 var hood: bool = false
 var _dir: Vector3 = Vector3.FORWARD
+var _aim := Vector2.ZERO  ## metres right and up at the look point
+var _previous_speed := 0.0
 var _fov_v: float = 58.0   ## designed vertical FOV before the screen-shape correction
 ## 0..1: how upright the screen is (0 = landscape, 1 = opened foldable held upright). The camera then
 ## sits higher and looks further down so the car rides above the touch controls instead of under them.
@@ -39,6 +41,7 @@ func set_framing(steps: Vector3i, stabilise: bool) -> void:
 	height = 2.2 + 0.15 * framing.y
 	look_ahead = 4.4 + 0.6 * framing.z
 	steady = stabilise
+	_reset_aim()
 	if steady:
 		h_offset = 0.0
 		v_offset = 0.0
@@ -72,6 +75,7 @@ func preview() -> void:
 func snap_to_target() -> void:
 	if target == null:
 		return
+	_reset_aim()
 	_dir = -target.global_transform.basis.z
 	_dir.y = 0.0
 	_dir = _dir.normalized()
@@ -82,6 +86,7 @@ func snap_to_target() -> void:
 func _physics_process(dt: float) -> void:
 	if target == null:
 		return
+	_update_aim(dt)
 	if hood and orbit_deg == 0.0:
 		_hood_view(dt)
 		return
@@ -143,6 +148,27 @@ func _hood_view(dt: float) -> void:
 	fov = ScreenFit.fov_for_aspect(_fov_v, vp.x / maxf(vp.y, 1.0))
 
 
+func _reset_aim() -> void:
+	_aim = Vector2.ZERO
+	_previous_speed = target.state.speed() if target != null else 0.0
+
+
+## Look into the bend and dip under braking. Use measured acceleration so
+## coasting, automatic braking and touch controls all give the same response.
+## Keep the horizon level and the chase distance unchanged.
+func _update_aim(dt: float) -> void:
+	if steady or hood or orbit_deg != 0.0 or dt <= 0.0:
+		_reset_aim()
+		return
+	var speed := target.state.speed()
+	var accel := (speed - _previous_speed) / dt
+	_previous_speed = speed
+	var turn := -target.state.yaw_rate * target.state.v_fwd
+	var offset := Vector2(clampf(turn * 0.034, -0.46, 0.46), clampf(accel * 0.013, -0.16, 0.085))
+	offset *= smoothstep(2.0, 10.0, target.state.v_fwd)
+	_aim = _aim.lerp(offset, 1.0 - exp(-5.5 * dt))
+
+
 func _desired_position() -> Vector3:
 	return target.global_position - _dir.rotated(Vector3.UP, deg_to_rad(orbit_deg)) * distance + Vector3.UP * (height + 0.9 * _tall)
 
@@ -150,4 +176,5 @@ func _desired_position() -> Vector3:
 func _look_point() -> Vector3:
 	if orbit_deg != 0.0:
 		return target.global_position + Vector3.UP * 0.6
-	return target.global_position + _dir * look_ahead + Vector3.UP * (0.75 - 2.6 * _tall)
+	var centre := target.global_position + _dir * look_ahead + Vector3.UP * (0.75 - 2.6 * _tall)
+	return centre + _dir.cross(Vector3.UP) * _aim.x + Vector3.UP * _aim.y

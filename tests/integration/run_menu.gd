@@ -68,11 +68,51 @@ func _run() -> void:
 	title_touch.pressed = false
 	menu.call("_input", title_touch)
 	await process_frame
-	_check(int(menu.get("page")) == P.MAIN and _vis(mains) == 4 and _vis(tracks) + _vis(cars) + _vis(modes) + _vis(sets) == 0, "main menu offers quick play, custom race, settings and daily rally")
+	_check(int(menu.get("page")) == P.MAIN and _vis(mains) == 5 and _vis(tracks) + _vis(cars) + _vis(modes) + _vis(sets) == 0, "main menu offers quick play, custom race, settings, daily rally and series")
+	(mains[4] as Button).pressed.emit()
+	var board: SeriesBoard = menu.get("_series")
+	_check(int(menu.get("page")) == P.SERIES and board.visible and board.routes.size() == 3, "three preview routes on the challenge board")
+	board.tabs[1].pressed.emit()
+	board.next_car.pressed.emit()
+	_check(board.group == 1 and board.car_index == 1 and board.routes.size() == 3, "choose cup and car")
+	_check(GameConfig.car_id == "gt" and MountainSeries.current == null, "browsing a series keeps the custom selection")
+	back.pressed.emit()
+	_check(int(menu.get("page")) == P.MAIN and not board.visible, "back from series returns to the main menu")
 	# settings
 	(mains[2] as Button).pressed.emit()
-	_check(int(menu.get("page")) == P.SETTINGS and _vis(sets) == sets.size() and sets.size() == 14 and _vis(mains) == 0, "settings page (%d options)" % sets.size())
+	_check(int(menu.get("page")) == P.SETTINGS and _vis(sets) == sets.size() and sets.size() == 18 and _vis(mains) == 0, "settings page (%d options)" % sets.size())
+	var normal := sets.filter(func(b: Button) -> bool: return b.get_meta("key", "") == "balanced")
+	var feedback := sets.filter(func(b: Button) -> bool: return b.get_meta("key", "") == "corner_feedback")
+	_check(normal.size() == 1 and feedback.size() == 1, "separate balanced and corner response choices")
+	var auto_before := ControlPrefs.auto_gas
+	normal[0].pressed.emit()
+	ControlPrefs.load_saved(true)
+	_check(ControlPrefs.balanced() and ControlPrefs.auto_gas == auto_before, "standard pair saves 5/5 without changing gas")
+	var previous := ControlPrefs.corner_feedback
+	feedback[0].pressed.emit()
+	ControlPrefs.load_saved(true)
+	_check(ControlPrefs.corner_feedback != previous and ControlPrefs.balanced(), "exit effects independent of assistance")
+	feedback[0].pressed.emit()
+	var line := sets.filter(func(b: Button) -> bool: return b.get_meta("key", "") == "racing_line")
+	_check(line.size() == 1, "dedicated time trial line setting")
+	if line.size() == 1:
+		var on_text: String = line[0].text
+		_check(line[0] == sets[1] and is_equal_approx(line[0].position.y, sets[0].position.y), "racing line is directly beside language in the first row")
+		_check(on_text == "輔助線：開（計時賽）" and line[0].text == Loc.t("RACING LINE: ON  (TIME ATTACK)"), "identify the line, scope and active state")
+		var levels := Vector2i(ControlPrefs.steer_level, ControlPrefs.brake_level)
+		line[0].pressed.emit()
+		ControlPrefs.load_saved(true)
+		_check(line[0].text == "輔助線：關（計時賽）" and not ControlPrefs.racing_line, "show the saved off state")
+		_check(Vector2i(ControlPrefs.steer_level, ControlPrefs.brake_level) == levels, "line does not change steering or braking")
+		_check(not SaveService.option("racing_line", true) and ControlPrefs.corner_cues and on_text != line[0].text, "racing line toggles independently of the speed board")
+		line[0].pressed.emit()
+		_check(SaveService.option("racing_line", false) and line[0].text == on_text, "restore the line from settings")
 	var preview_key := ControlPrefs.brake_level
+	menu.call("_toggle_setting", "pedals")
+	var editor: PedalEditor = menu.get_node("PedalEditor")
+	editor.hand.pressed.emit()
+	editor.cancel.pressed.emit()
+	_check(not editor.visible and not SaveService.option("pedals_left", false), "cancel discards touch layout in settings")
 	menu.call("_toggle_setting", "brake_test")
 	var preview := menu.get_node("BrakePreview")
 	_check(preview.get("_current").kmh != preview.get("_trial").kmh, "GT approach compares two different brake levels")
@@ -121,7 +161,10 @@ func _run() -> void:
 	(modes[3] as Button).pressed.emit()
 	_check(int(menu.get("page")) == P.CAR and GameConfig.chase and not GameConfig.chase_lead and SaveService.number("versus", 0) == 5, "picking a mode sets it and goes to the car page")
 	_check(_vis(cars) == cars.size() and _vis(tracks) == 0 and start.visible and start.text == Loc.t("NEXT"), "car page: car list + NEXT, no course list")
+	_check_inspector(menu, P)
+	_check_trials(menu, P, back)
 	(cars[1] as Button).pressed.emit()
+	await _check_paint_fault(menu)
 	menu.call("advance")
 	_check(int(menu.get("page")) == P.COURSE and _vis(tracks) == tracks.size() and _vis(cars) == 0 and start.text == Loc.t("START"), "course page: course list + START")
 	var cells := tracks.duplicate()
@@ -192,3 +235,200 @@ func _run() -> void:
 	menu.queue_free()
 	await process_frame
 	quit(0 if ok else 1)
+
+
+func _check_paint_fault(menu: MenuTextProbe) -> void:
+	var selected := GameConfig.car_id
+	var swatches: Array = menu.get("_paint_buttons")
+	var zoom: Button = menu.get("_enlarge")
+	var table: Node3D = menu.get("_turntable")
+	var before := table.get_child(-1)
+	var chosen := CarCatalog.paint_index(selected)
+	var other := (chosen + 1) % CarCatalog.paints(selected).size()
+	var old_path := SaveService.PATH
+	var saved := FileAccess.get_file_as_bytes(old_path)
+	for enlarged in [false, true]:
+		if enlarged:
+			zoom.pressed.emit()
+		menu.card_text.clear()
+		SaveService.PATH = old_path + "/blocked.json"
+		(swatches[other] as Button).pressed.emit()
+		SaveService.PATH = old_path
+		await process_frame
+		await process_frame
+		_check(menu.card_text.has(Loc.t("NOT SAVED")), "paint write failure is drawn in both garage views")
+		_check(CarCatalog.paint_index(selected) == chosen and table.get_child(-1) == before, "write failure keeps paint and actual car")
+		_check(FileAccess.get_file_as_bytes(old_path) == saved, "failed paint preserves records and livery")
+	menu.card_text.clear()
+	(swatches[other] as Button).pressed.emit()
+	await process_frame
+	await process_frame
+	_check(CarCatalog.paint_index(selected) == other and not menu.card_text.has(Loc.t("NOT SAVED")), "paint retry succeeds and clears the warning")
+	(swatches[chosen] as Button).pressed.emit()
+	menu.call("go_back")
+
+
+func _check_studio_controls(menu: Control) -> void:
+	var original := menu.size
+	var views: Array = menu.get("_angles")
+	var swatches: Array = menu.get("_paint_buttons")
+	var dimensions: Array[Vector2] = [Vector2(1025, 720), Vector2(860, 1375), Vector2(860, 1376), Vector2(860, 1861)]
+	for width in range(860, 1281):
+		dimensions.append(Vector2(width, 720))
+	var overlap := ""
+	for vp: Vector2 in dimensions:
+		menu.size = vp
+		menu.call("_view_layout")
+		menu.call("_refresh_paints")
+		var last := (views.back() as Button).get_rect()
+		var first := (swatches.front() as Button).get_rect()
+		if last.grow(6).intersects(first.grow(6)) and overlap.is_empty():
+			overlap = "at %s ORBIT %s vs paint %s" % [vp, last, first]
+		for i in views.size():
+			var view := (views[i] as Button).get_rect()
+			if i > 0:
+				_check(not (views[i-1] as Button).get_rect().intersects(view), "adjacent view buttons are disjoint")
+			_check(Rect2(Vector2.ZERO, vp).encloses(view), "view inside %s" % vp)
+	_check(overlap.is_empty(), "angle controls leave room for slanted paint swatches " + overlap)
+	menu.size = original
+	menu.call("_layout")
+
+
+func _check_inspector(menu: Control, pages: Dictionary) -> void:
+	var orbit: GarageOrbit = menu.get("_orbit")
+	var camera: Camera3D = menu.get("_cam")
+	var model: Node3D = menu.get("_turntable")
+	var zoom: Button = menu.get("_enlarge")
+	var start: Button = menu.get("_start")
+	var buttons: Array = menu.get("_car_buttons")
+	var angles: Array = menu.get("_angles")
+	var bay: GarageStudio = menu.get("_bay")
+	var room: Button = menu.get("_bay_button")
+	var detail: Button = menu.get("_detail_button")
+	var selected: int = menu.get("_car_i")
+	var before := model.basis
+	var prefs := [GameConfig.track_id, GameConfig.mode_index(), ControlPrefs.steer_level, ControlPrefs.brake_level]
+	_check(not orbit.enlarged and orbit.visible and zoom.visible and not orbit.manual, "car preview starts in parked view")
+	_check(not orbit.get_rect().intersects(start.get_rect()), "drag surface leaves the race action free")
+	zoom.pressed.emit()
+	_check(orbit.enlarged and not start.visible and _vis(buttons) == 0 and _vis(angles) == 4, "inspector replaces the car list, never the selection")
+	_check(bay.visible and room.visible and not bay._stage.visible and bay._world.environment == bay._bay, "studio only replaces the preview room")
+	_check(detail.visible == (CarCatalog.supports_livery(GameConfig.car_id) or GameConfig.car_id == "tofu"), "the selected model determines livery availability")
+	(angles[1] as Button).pressed.emit()
+	menu.call("_process", 1.0)
+	_check(absf(orbit.angle - PI * 0.5) < 0.001 and not model.basis.is_equal_approx(before), "side key rotates the actual 3D model")
+	_check(is_zero_approx(camera.h_offset), "full view has no list offset")
+	var side := orbit.angle
+	orbit._contact(4, Vector2(260, 200), true)
+	orbit._contact(7, Vector2(200, 195), true)
+	orbit._move(7, Vector2(170, 300))
+	_check(orbit.angle == side, "second touch cannot take over")
+	orbit._move(4, Vector2(335, 102))
+	orbit._contact(4, Vector2(335, 102), false)
+	var held := orbit.angle
+	orbit._move(4, Vector2(434, 100))
+	menu.call("_process", 0.5)
+	_check(held != side and held == orbit.angle and orbit.elevation > GarageOrbit.HOME_ELEVATION, "manual horizontal and vertical movement stops on release")
+	var elevation := orbit.elevation
+	var parked := model.get_child(-1)
+	var originals := bay._passes.duplicate()
+	_check_studio_controls(menu)
+	_check(not bay._key.shadow_enabled, "bay has its own floor contact without a sun shadow pass")
+	_check(not originals.is_empty() and bay._floor.get_shader_parameter("parked") == true, "light panels and ground contact applied to actual car")
+	for material: Material in originals:
+		_check(material.next_pass != originals[material], "only the showroom uses studio reflections")
+	room.pressed.emit()
+	_check(not bay.visible and bay._stage.visible and bay._world.environment == bay._day, "open road restores original environment")
+	_check(bay._passes.is_empty() and bay._key.light_energy == bay._strength.x and bay._rim.light_energy == bay._strength.y, "road lights restored")
+	for material: Material in originals:
+		_check(material.next_pass == originals[material], "road restores each original material")
+	_check(bay._key.shadow_enabled == bay._road_shadows, "road recovers the original sun shadow")
+	room.pressed.emit()
+	_check(bay.visible and model.get_child(-1) == parked and held == orbit.angle and elevation == orbit.elevation, "switching lights keeps the actual car and its pose")
+	orbit._contact(9, Vector2.ZERO, true)
+	orbit.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	orbit._move(9, Vector2(100, 100))
+	_check(held == orbit.angle, "focus loss cancels a held contact")
+	menu.call("_cycle_car", 1)
+	_check(menu.get("_car_i") != selected and orbit.angle == held, "next car at the same angle")
+	_check(detail.visible == (CarCatalog.supports_livery(GameConfig.car_id) or GameConfig.car_id == "tofu"), "livery action follows cycling")
+	menu.call("_cycle_car", -1)
+	for i in buttons.size():
+		menu.call("_cycle_car", 1)
+		if GameConfig.car_id == "tofu":
+			_check(bay._finishes.has("fleet") and detail.visible and not CarCatalog.supports_livery("tofu"), "delivery hatch uses fleet finishes without racing vinyl")
+			var lamp_car := model.get_child(-1)
+			_check(lamp_car.has_node("Visual/Body/Popups") and detail.text == Loc.t("LAMPS UP"), "hinged light control starts raised")
+			detail.pressed.emit()
+			_check(detail.text == Loc.t("LAMPS DOWN") and model.get_child(-1) == lamp_car, "fold lights without replacing the car")
+			detail.pressed.emit()
+			_check(detail.text == Loc.t("LAMPS UP") and model.get_child(-1) == lamp_car, "reverse during movement without replacing the car")
+	_check(bay._finishes.size() == 2 and bay._finishes.has_all(["gt", "fleet"]), "one set per showroom finish family")
+	var retained := bay._finishes.duplicate(true)
+	for family in retained:
+		_check(not retained[family].is_empty(), "finish cache has no empty placeholders")
+		for mat in retained[family]:
+			_check(mat is Material, "only keep material resources, not inactive cars")
+	for i in buttons.size():
+		menu.call("_cycle_car", 1)
+	_check(retained == bay._finishes and orbit.angle == held, "another tour reuses the same bounded set at the same angle")
+	menu.call("go_back")
+	_check(not bay.visible and not room.visible and not detail.visible and bay._world.environment == bay._day and bay._passes.is_empty(), "close removes studio controls and lighting")
+	_check(orbit.angle == held and orbit.elevation == elevation, "close keeps both inspection axes")
+	zoom.pressed.emit()
+	(angles[3] as Button).pressed.emit()
+	menu.call("_process", 0.2)
+	_check(orbit.angle != held, "automatic orbit runs only by request")
+	menu.call("go_back")
+	_check(int(menu.get("page")) == pages.CAR and start.visible and not orbit.enlarged and _vis(buttons) == buttons.size(), "back returns to car choice with original actions")
+	zoom.pressed.emit()
+	menu.call("advance")
+	_check(int(menu.get("page")) == pages.CAR and not orbit.enlarged, "enter never starts a race from the enlarged view")
+	menu.call("set_page", pages.MODE)
+	_check(not orbit.visible and not orbit.manual and model.basis.is_equal_approx(before), "leaving car choice resets the actual turntable")
+	menu.call("set_page", pages.CAR)
+	_check(menu.get("_car_i") == selected and prefs == [GameConfig.track_id, GameConfig.mode_index(), ControlPrefs.steer_level, ControlPrefs.brake_level], "inspection preserves race, car and assists")
+
+
+func _check_trials(menu: Control, pages: Dictionary, back: Button) -> void:
+	var trial: TrialBoard = menu.get("_trial")
+	var compare: Button = menu.get("_compare")
+	var start: Button = menu.get("_start")
+	_check(compare.visible and not compare.get_rect().intersects(start.get_rect()), "test drive beside NEXT in garage")
+	SaveService.submit("TRK-01", "gt", 55555)
+	SaveService.save_round("licence", 0, 77777, "gt")
+	var saved := FileAccess.get_file_as_bytes(SaveService.PATH)
+	var original := GameConfig.car_id
+	var previous := [GameConfig.track_id, GameConfig.mode_index(), ControlPrefs.steer_level, ControlPrefs.brake_level]
+	compare.pressed.emit()
+	_check(int(menu.get("page")) == pages.TRIAL and trial.visible and not start.visible and not compare.visible, "test drive outside normal race flow")
+	_check(trial.cars[trial.pair[0]].id == original and trial.is_processing(), "current car in lane A, running")
+	trial.replay.pressed.emit()
+	_check(not trial.is_processing() and trial.replay.text == Loc.t("RESUME"), "pause both lanes")
+	trial.replay.pressed.emit()
+	_check(trial.is_processing(), "resume both lanes")
+	trial._process(15)
+	_check(not trial.is_processing() and trial.replay.text == Loc.t("REPLAY"), "stay on the final comparison")
+	trial.replay.pressed.emit()
+	_check(trial.is_processing() and trial._clock == 0.0, "replay from start")
+	var pairs := {}
+	for i in trial.cars.size():
+		trial.open(i)
+		for j in trial.cars.size() - 1:
+			trial.arrows[3].pressed.emit()
+			_check(trial.pair[0] == i and trial.pair[1] != i, "B skips A")
+			pairs[str(trial.pair)] = true
+	_check(pairs.size() == 56, "all distinct A/B pairs reachable")
+	trial.arrows[0].pressed.emit()
+	trial.arrows[1].pressed.emit()
+	_check(trial.pair[0] == 7 and trial.pair[1] != 7, "lane A cycles in both directions")
+	_check(FileAccess.get_file_as_bytes(SaveService.PATH) == saved and SaveService.best_ms("TRK-01", "gt") == 55555 and MountainSeries.progress(0) == [77777], "free records and series unchanged")
+	back.pressed.emit()
+	_check(int(menu.get("page")) == pages.CAR and not trial.visible and GameConfig.car_id == original, "return to original showroom without applying")
+	compare.pressed.emit()
+	trial.arrows[2].pressed.emit()
+	var selected: String = trial.cars[trial.pair[1]].id
+	trial.use[1].pressed.emit()
+	_check(int(menu.get("page")) == pages.CAR and GameConfig.car_id == selected and not trial.visible, "apply lane B to garage")
+	_check([GameConfig.track_id, GameConfig.mode_index(), ControlPrefs.steer_level, ControlPrefs.brake_level] == previous and FileAccess.get_file_as_bytes(SaveService.PATH) == saved, "choice keeps mode, course, assists and file")
+	notes.append("All 56 ordered car pairs, replay, back and apply checked")

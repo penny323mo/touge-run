@@ -117,9 +117,12 @@ func test_auto_brake_overrides_the_accelerator_only_when_needed() -> void:
 		var stop := VehicleInputFrame.make(0, 0, 1)
 		f = ControlPrefs.with_auto_brake(player, stop)
 		var response := 1.0 - f.throttle + f.brake
-		var weight := ControlPrefs.BRAKE[level]
-		check(response > prev_lift and (f.brake > 0.0) == (level >= 5), "progressive pedal response %d" % level)
-		check(is_equal_approx(f.steer, -0.4) and (level > 4 or (f.throttle > 0.82 and f.brake == 0.0)), "first four steps ease off before braking")
+		var weight := 0.068 * level if level <= 5 else 0.34 + 0.132 * (level - 5)
+		check(response > prev_lift and (f.brake > 0.0) == (level > 0), "progressive pedal response %d" % level)
+		check(is_equal_approx(f.steer, -0.4), "assisted pedals preserve steering")
+		var lift := 0.142 * level if level <= 5 else 0.71 + 0.058 * (level - 5)
+		near(f.throttle, 1.0 - lift, 0.00001, "two linear throttle ranges")
+		near(f.brake, weight, 0.00001, "two linear braking ranges")
 		prev_lift = response
 		f = ControlPrefs.with_auto_brake(VehicleInputFrame.make(0, 0, 0), stop)
 		check(is_equal_approx(f.brake, weight), "proportional when coasting %d" % level)
@@ -137,8 +140,10 @@ func test_every_assist_switches_off_and_has_a_strength() -> void:
 		ControlPrefs.steer_level = level
 		ControlPrefs.apply_to_spec(spec, base)
 		check(spec.assist_strength > previous and spec.drift_corner_brake == 0.0, "steering increases without braking at %d" % level)
-		if level <= 5:
-			check(is_equal_approx(spec.assist_strength, base.assist_strength * level / 5.0), "lower half evenly reaches former weak at 5")
+		var expected := 0.071 * level / 5.0 if level <= 5 else 0.071 + 0.069 * (level - 5) / 5.0
+		near(spec.assist_strength, expected, 0.000001, "two linear steering ranges")
+		if level == 5:
+			near(spec.auto_drift_steer, 0.76, 0.000001, "former 7 drift threshold")
 		if level == 10:
 			check(is_equal_approx(spec.assist_strength, 0.14) and is_equal_approx(spec.auto_drift_steer, minf(base.auto_drift_steer, 0.7)), "maximum exactly matches the old middle setting")
 		previous = spec.assist_strength
@@ -216,3 +221,54 @@ func test_corner_coach_selects_measured_loss() -> void:
 	pick = coach.select_bend(sector, {})
 	check(pick.corner == 1 and pick.loss_ms == 0, "no invented first-lap loss")
 	check(pick.approach_s(p, 22.0) < pick.start_s and pick.record_key("TRK-01") != sector.record_key("TRK-01"), "dedicated approach and record")
+
+func test_midpoint_upgrade_is_applied_once() -> void:
+	SaveService.wipe()
+	SaveService.set_options({"steer_level_10": 7, "brake_level_10": 7})
+	ControlPrefs.load_saved(true)
+	check(ControlPrefs.steer_level == 5 and ControlPrefs.brake_level == 5, "old normal becomes new midpoint")
+	ControlPrefs.brake_level = 7
+	ControlPrefs.steer_level = 0
+	ControlPrefs.save()
+	ControlPrefs.load_saved(true)
+	check(ControlPrefs.steer_level == 0 and ControlPrefs.brake_level == 7, "new levels persist unchanged")
+	SaveService.wipe()
+	ControlPrefs.load_saved(true)
+
+
+func test_racing_line_respects_old_saves_then_stays_independent() -> void:
+	SaveService.wipe()
+	SaveService.set_option("corner_cues", false)
+	ControlPrefs.load_saved(true)
+	check(not ControlPrefs.racing_line, "keep the road clear for a player who opted out of guidance")
+	ControlPrefs.racing_line = true
+	ControlPrefs.save()
+	SaveService._loaded = false
+	SaveService._data = {}
+	ControlPrefs.load_saved(true)
+	check(ControlPrefs.racing_line and not ControlPrefs.corner_cues, "line alone survives reload")
+	SaveService.wipe()
+	ControlPrefs.load_saved(true)
+
+
+func test_corner_coach_uses_real_sector_and_observed_contact() -> void:
+	var path := TrackPath.from_segments([["S", 100.0, 0.0], ["L", 30.0, 90.0, 0.0], ["S", 55.0, 0.0], ["R", 60.0, 90.0, 0.0], ["S", 100.0, 0.0]])
+	var coach := CornerCoach.new(path, 22, path.length - 40)
+	var sector := SectorPractice.new()
+	sector.sector = 1
+	sector.start_s = 22
+	sector.finish_s = 170
+	var gates := PackedFloat32Array([170.0, 300.0])
+	for i in range(11, path.count()):
+		coach.observe(path.distance_at(i), i * 85, 89, i == 110)
+	var bend := coach.select_bend(sector, {}, gates)
+	check(bend.corner == 2 and bend.sector == 2 and bend.contact and bend.loss_ms == 0, "no reference: show the actual rub and sector")
+	var best := coach.samples.duplicate(true)
+	best["1"].ms -= 210
+	bend = coach.select_bend(sector, best, gates)
+	check(bend.corner == 1 and bend.sector == 1 and bend.loss_ms == 210 and not bend.contact, "actual lost time takes precedence")
+	best["2"].ms -= 410
+	bend = coach.select_bend(sector, best, gates)
+	check(bend.corner == 2 and bend.sector == 2 and bend.loss_ms == 410, "two independent practice actions point at the right location")
+	coach.reset(22)
+	check(coach.select_bend(sector, {}, gates) == null, "new race forgets the old contact")

@@ -104,13 +104,13 @@ func _xf(s: float, lat: float) -> Transform3D:
 
 
 ## One physics tick. `player_s` = the player's distance down the road.
-func step(dt: float, player: ArcadeCar, player_s: float, moving: bool) -> void:
+func step(dt: float, player: ArcadeCar, player_s: float, phase: RaceDirector.Phase) -> void:
 	var fwd := -player.global_transform.basis.z
 	var right := player.global_transform.basis.x
 	for c: Dictionary in cars:
 		var node := c["node"] as Node3D
 		var s := float(c["s"])
-		if moving and s < _end_s:
+		if phase != RaceDirector.Phase.COUNTDOWN and s < _end_s:
 			var i := path.index_at(s + 12.0)
 			c["v"] = move_toward(float(c["v"]), pace_for(float(c["cruise"]), path.curvature[i], grip), 3.5 * dt)
 			s = minf(s + float(c["v"]) * dt, _end_s)
@@ -119,6 +119,10 @@ func step(dt: float, player: ArcadeCar, player_s: float, moving: bool) -> void:
 		elif s >= _end_s:
 			c["v"] = 0.0
 		node.visible = absf(s - player_s) < SHOW_M
+		# Keep the background rolling without scoring or nudging a car
+		# that has crossed the line. The result is final at the flag.
+		if phase != RaceDirector.Phase.RUNNING:
+			continue
 		if not c["passed"] and player_s > s + PASS_CLEAR_M:
 			c["passed"] = true
 			if not c["hit"]:

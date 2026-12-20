@@ -29,6 +29,8 @@ signal lost(points: int)
 
 
 func reset() -> void:
+	close = false
+	close_time = 0.0
 	total = 0
 	chain = 0.0
 	chain_time = 0.0
@@ -77,6 +79,7 @@ func update(dt: float, drifting: bool, slip_deg: float, speed_kmh: float, wall_h
 
 ## Banks whatever is in the chain now (also called at the finish line).
 func bank() -> void:
+	close = false
 	var pts := int(chain)
 	chain = 0.0
 	chain_time = 0.0

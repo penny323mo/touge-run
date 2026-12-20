@@ -1,5 +1,5 @@
 extends SceneTree
-## Offline synthesis of every sound in the game (no recordings, no third-party audio).
+## Offline synthesis of the original sounds. Imported engine loops are handled separately.
 ## godot --headless --path . --script tools/bake_audio.gd  ->  game/assets/audio/*.res (AudioStreamWAV)
 const RATE := 22050
 const OUT := "res://game/assets/audio/"
@@ -21,6 +21,17 @@ func _initialize() -> void:
 	_save("skid", _skid(3.0), true)
 	rng.seed = 5150
 	_save("pop", _pop(0.14), false)
+	rng.seed = 2924
+	for surface: String in ["rubber", "spray", "crunch"]:
+		_save(surface, _road_bed(surface), true)
+	_save("tunnel", _reflected_motor(), true)
+	_save("upshift", _upshift(), false)
+	_save("exit_grip", _exit_note([76, 81]), false)
+	_save("exit_drift", _exit_note([69, 76, 79]), false)
+	_save("exit_chain", _exit_note([76, 81, 88]), false)
+	_save("stage_miss", _cadence([64, 59], 0.135, 0.30), false)
+	_save("stage_pass", _cadence([64, 69, 76], 0.104, 0.36), false)
+	_save("stage_award", _cadence([52, 59, 64, 68, 71, 76], 0.11, 0.66), false)
 	quit()
 
 
@@ -279,3 +290,90 @@ func _music() -> PackedFloat32Array:
 
 func _hz(midi: int) -> float:
 	return 440.0 * pow(2.0, (midi - 69) / 12.0)
+
+
+## Tyre tread rumble below the engine, with a different upper band for water
+## displacement or snow. Irregular swells avoid a pitched hiss at constant speed.
+func _road_bed(surface: String) -> PackedFloat32Array:
+	var n := RATE * 2 + 2800
+	var low := _bandpass(_noise(n), 178.0, 1.0)
+	var grain := _bandpass(_noise(n), 580.0, 0.75)
+	var spray := _bandpass(_noise(n), 3300.0, 0.75)
+	var envelope := _bandpass(_noise(n), 13.0, 1.4)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for i in n:
+		var a := clampf(0.60 + 8.0 * envelope[i], 0.22, 1.0)
+		match surface:
+			"rubber": out[i] = low[i] * 1.9 + grain[i] * (0.52 + 0.25 * a) + 0.08 * spray[i]
+			"spray": out[i] = low[i] * 0.65 + grain[i] * 0.75 + spray[i] * (0.24 + 0.55 * a)
+			"crunch": out[i] = low[i] * 1.3 + (grain[i] + 0.18 * spray[i]) * a * a * 2.2
+	return _loopable(out, 2800)
+
+
+## Bake a diffuse tail from the existing synthesized motor, pitched with RPM.
+## No run-time convolution, audio bus routing or delayed browser feedback.
+func _reflected_motor() -> PackedFloat32Array:
+	var dry := _engine(2.0)
+	var n := dry.size()
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for ms: int in [17, 29, 43, 63, 88, 117, 144, 193, 228]:
+		var delay := roundi(ms * 0.001 * RATE)
+		var gain := exp(-ms / 135.0)
+		for i in n:
+			out[i] += dry[posmod(i - delay, n)] * gain
+	var space := _bandpass(out, 240.0, 0.82)
+	return _loopable(space, 1024)
+
+
+func _upshift() -> PackedFloat32Array:
+	var sound := _bandpass(_noise(int(RATE * 0.155)), 750.0, 0.72)
+	for i in sound.size():
+		var t := float(i) / RATE
+		var seat := sin(TAU * (135.0 - 345.0 * t) * t) * exp(-34.0 * t)
+		var snap := sound[i] * (0.9 * exp(-100.0 * t) + 0.3 * exp(-64.0 * absf(t - 0.036)))
+		sound[i] = (seat + snap) * smoothstep(0.0, 0.002, t)
+	return sound
+
+
+## Original damped, struck partials. A short mechanical attack opens into two
+## rising notes on a clean line, three for a slide or a milestone.
+func _exit_note(notes: Array) -> PackedFloat32Array:
+	var sound := _bandpass(_noise(int(RATE * 0.55)), 1200.0, 0.82)
+	for i in sound.size():
+		var t := float(i) / RATE
+		var value := sound[i] * (0.35 * exp(-58.0 * t) + 0.12 * exp(-28.0 * absf(t - 0.07)))
+		value += 0.31 * sin(TAU * (155.0 - 175.0 * t) * t) * exp(-15.0 * t)
+		for j in notes.size():
+			var u := t - j * 0.077
+			if u <= 0.0:
+				continue
+			var phase := TAU * _hz(notes[j]) * u
+			var tone := sin(phase) + 0.24 * sin(phase * 2.004) + 0.07 * sin(phase * 3.86)
+			var decay := 11.5 if j == notes.size() - 1 else 19.0
+			value += tone * smoothstep(0.0, 0.005, u) * exp(-decay * u)
+		sound[i] = value * smoothstep(0.0, 0.003, t) * (1.0 - smoothstep(0.39, 0.55, t))
+	return sound
+
+
+## An original, pitched steel attack and a low resonant tail. The last tone
+## of the badge cadence settles into the same harmony as the exit cues.
+func _cadence(notes: Array, step: float, tail: float) -> PackedFloat32Array:
+	var secs := step * (notes.size() - 1) + tail
+	var out := PackedFloat32Array()
+	out.resize(roundi(secs * RATE))
+	for i in out.size():
+		var t := float(i) / RATE
+		var sum := 0.0
+		for j in notes.size():
+			var u := t - j * step
+			if u <= 0:
+				break
+			var phase := TAU * _hz(notes[j]) * u
+			var body := sin(phase) + 0.29 * sin(2.002 * phase) + 0.12 * sin(3.001 * phase)
+			var tap := (0.24 * sin(4.13 * phase) + 0.13 * sin(5.74 * phase)) * exp(-41 * u)
+			var hold := 4.0 / tail if j == notes.size() - 1 else 8.5
+			sum += smoothstep(0.0, 0.003, u) * (body * exp(-hold * u) + tap)
+		out[i] = sum * (1.0 - smoothstep(secs - 0.085, secs, t))
+	return out

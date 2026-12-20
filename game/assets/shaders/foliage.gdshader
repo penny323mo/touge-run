@@ -2,6 +2,13 @@ shader_type spatial;
 render_mode unshaded, cull_disabled;
 // Alpha-scissor leaf cards with wrapped (half-Lambert) sun shading so back faces never go black.
 uniform sampler2D tex : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D dapple : filter_linear_mipmap, repeat_enable;
+uniform bool wet = false;
+uniform bool night = false;
+uniform float cloud_shadow = 0.0;
+varying float coverage;
+varying float variety;
+varying vec2 world_xz;
 uniform vec3 sun_dir = vec3(0.37, 0.77, 0.53);   // world space, towards the sun
 uniform bool golden_hour = false;
 uniform vec3 tone = vec3(1.0, 1.0, 1.0);
@@ -22,6 +29,14 @@ void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	float phase = origin.x * 0.37 + origin.z * 0.23;
 	float lift = 1.0 - UV.y;
+	variety = fract(phase * 4.37);
+	// Each baked tree has two perpendicular views. Ease away the edge-on
+	// view before its mip chain collapses into a solid vertical stripe.
+	vec3 axis = abs(VERTEX.x) > abs(VERTEX.z) ? MODEL_MATRIX[2].xyz : MODEL_MATRIX[0].xyz;
+	vec3 to_eye = CAMERA_POSITION_WORLD - origin;
+	float facing = abs(dot(normalize(axis.xz), normalize(to_eye.xz)));
+	coverage = smoothstep(0.18, 0.55, facing);
+	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	if (golden_hour) {
 		// Backlit crown edges transmit warm light. The shaded trunk remains cool.
 		vec3 toward_tree = normalize((MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz - CAMERA_POSITION_WORLD);
@@ -43,9 +58,27 @@ void fragment() {
 	c = mix(c, pink * mix(vec3(1.0), COLOR.rgb, 0.45) * tone, leaf);     // tone: the light of the hour (dark at night)
 	float lum = dot(c, vec3(0.3, 0.55, 0.15));
 	c = mix(c, vec3(0.86, 0.9, 0.96) * clamp(lum * 2.6, 0.35, 1.0), frost * smoothstep(0.1, 0.5, lum + (1.0 - UV.y) * 0.25));
+	// Broad cool shadows and warmer outer leaves give a cluster depth
+	// without adding a second layer of alpha-tested geometry.
+	float canopy = textureLod(dapple, UV * vec2(0.93, 0.58) + variety, 3.0).r;
+	float sunlit = smoothstep(0.24, 0.77, canopy + 0.28 * (0.52 - UV.y));
+	float green = (1.0 - blossom) * (1.0 - frost);
+	c *= mix(vec3(0.68, 0.76, 0.83), vec3(1.05, 1.06, 1.0), sunlit);
+	c *= mix(vec3(1.0), mix(vec3(0.8, 0.97, 1.04), vec3(1.06, 1.0, 0.84), variety), green);
+	if (cloud_shadow > 0.0) {
+		float cloud = texture(dapple, world_xz * 0.0038 + TIME * vec2(0.002, -0.001)).r;
+		c *= 1.0 - vec3(1.0, 0.91, 0.74) * smoothstep(0.34, 0.68, cloud) * cloud_shadow;
+	}
+	if (wet) {
+		c *= vec3(0.76, 0.88, 0.94);
+	}
 	// Desaturate shadowed foliage without bleaching the spring blossom.
 	float grey = dot(c, vec3(0.27, 0.63, 0.1));
 	ALBEDO = mix(c, vec3(grey), 0.12 * (1.0 - blossom)) * leaf_light * depth;
-	ALPHA = t.a;
-	ALPHA_SCISSOR_THRESHOLD = 0.33;
+	if (night) {
+		// Cool skylight separates successive tree crowns from their trunks.
+		ALBEDO += vec3(0.019, 0.041, 0.081) * (0.35 + 0.65 * sunlit) * leaf;
+	}
+	ALPHA = t.a * coverage;
+	ALPHA_SCISSOR_THRESHOLD = 0.34;
 }

@@ -163,3 +163,80 @@ func test_ready_is_for_the_settings_it_was_given_to() -> void:
 	check(a.peer_ready_for_current(), "READY for clear weather")
 	a.weather = "rain"                       # the host changes a setting; PLAYER 2 has not seen it yet
 	check(not a.peer_ready_for_current(), "the old READY does not count for rain, even before PLAYER 2 hears of it")
+
+
+func _pair() -> Array[NetRoom]:
+	var a := NetRoom.new("a")
+	var b := NetRoom.new("b")
+	a.join()
+	_run([a], 2.0)
+	b.join()
+	_run([a, b], 3.0)
+	a.begin(10)
+	b.begin(10)
+	_run([a, b], 0.3)
+	return [a, b]
+
+
+func test_reserved_seat_recovers_then_expires_once() -> void:
+	var pair := _pair()
+	var a := pair[0]
+	var b := pair[1]
+	a.step(4.0, [])
+	check(a.remaining() > 0 and a.has_peer(), "brief outage has a countdown")
+	var c := NetRoom.new("0")
+	c.join()
+	_run([a, c], 2.2)
+	check(c.seat == NetRoom.Seat.FULL and a.peer.id == "b" and a.seat == 1, "third visitor cannot take a silent player's place")
+	_run(pair, 1.2)
+	check(a.remaining() == 0 and a.has_peer() and a.heat == 10, "same player resumes the heat")
+	a.events.clear()
+	a.step(NetRoom.LOST_S + 0.1, [{"id": "b", "t": "h", "seat": 2}])
+	a.step(1.0, [])
+	check(not a.has_peer() and a.events.size() == 1 and a.events[0].t == "left", "buffered hello after expiry cannot restore a stale session")
+
+
+func test_confirmed_rematch_and_first_to_two() -> void:
+	var pair := _pair()
+	var a := pair[0]
+	var b := pair[1]
+	for i in 6:
+		var heat := a.heat
+		var action: String = ["swap", "next", "cup", "round", "round", "swap"][i]
+		a.finish_ms = 52000
+		a.choose(action)
+		check(a.choice.is_empty(), "both times required")
+		b.finish_ms = 52000 if i == 3 else 53000
+		_run(pair, 1.2)
+		check(a.rival_ms == b.finish_ms and b.rival_ms == a.finish_ms, "a lost finish is recovered by the next heartbeat")
+		a.step(0.0, [{"id": "b", "t": "fin", "n": heat, "ms": 1}, {"id": "b", "t": "fin", "n": heat - 1, "ms": 2}])
+		check(a.rival_ms == b.finish_ms, "duplicates and stale heats cannot rewrite the result")
+		if i >= 3:
+			var expected := [2 if i == 5 else (1 if i == 4 else 0), 0]
+			check(a.score() == expected and b.score() == expected and a.continuing() == (i < 5), "same confirmed score, ties replay, stop at two")
+		a.choose(action)
+		_run(pair, 0.3)
+		b.choose("next" if action != "next" else "swap")
+		check(not b.agreed(), "guest can only confirm the offered action")
+		b.choose(action)
+		_run(pair, 0.3)
+		var lead := a.lead
+		check(a.agreed() and a.advance(heat + 1), "host can commit matching choices")
+		a.outbox.clear()
+		b.events.clear()
+		_run(pair, 1.2)
+		check(b.events.any(func(e: Dictionary) -> bool: return e.t == "advance" and e.n == heat + 1), "lost transition is repeated")
+		check(b.advance(heat + 1) and not b.advance(heat + 1), "guest changes heat exactly once")
+		check(a.cup == b.cup and a.lead == b.lead and a.lead != lead and a.grid_s(a.lead) > a.grid_s(lead), "both grids agree and leadership rotates")
+		_run(pair, 0.3)
+
+
+func test_race_exit_releases_both_seats_but_lobby_exit_only_one() -> void:
+	for racing in [false, true]:
+		var slots := NetSlots.new()
+		slots.heard(0, {"t": "h", "id": "a", "seat": 1, "race": racing})
+		slots.heard(0, {"t": "h", "id": "b", "seat": 2, "race": racing})
+		slots.heard(0, {"t": "bye", "id": "c"})
+		check(slots.players(0) == 2, "a visitor leaving cannot evict either racer")
+		slots.heard(0, {"t": "bye", "id": "b"})
+		check(slots.state(0) == (NetSlots.State.EMPTY if racing else NetSlots.State.WAITING), "no stale badge while returning from a race")

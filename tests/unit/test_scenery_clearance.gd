@@ -177,3 +177,51 @@ func test_corner_landmarks_clear_of_every_road() -> void:
 					if d < TrackBuilder.RAIL_OFFSET + 0.4 and absf(p.y - path.positions[j].y) < 6.0:
 						bad.append("%s s=%.0f kind %d: %.1f m from the road at s=%.0f" % [def["id"], path.distance_at(i), lm["kind"], d, path.distance_at(j)])
 	check(total > 20 and bad.is_empty(), "%d landmarks; problems: %s" % [total, str(bad.slice(0, 8))])
+
+
+func test_crown_map_places_the_cover_at_the_actual_tree() -> void:
+	var tree := TreeField.new()
+	tree.mesh = (load("res://game/assets/models/trk01_trees.res") as TreeField).mesh
+	tree.transforms = PackedFloat32Array([0.0, 0.0, -0.5, 0.0, 0.48, 0.0, 0.5, 0.0, 0.0, 10.0, 70.0, -20.0])
+	var projection := Vector3(-256.0, -256.0, 1.0 / Landscape.MAP_SIZE)
+	var mask := Landscape.crown_map([tree], projection).get_image()
+	check(mask != null and mask.get_width() == 512 and mask.has_mipmaps(), "bounded filtered canopy texture")
+	if mask != null and not mask.is_empty():
+		check(mask.get_pixel(266, 236).r > 0.85, "tree rooted at (10,-20) covers its centre")
+		check(mask.get_pixel(266, 276).r < 0.01, "opposite side of the road stays open")
+
+
+func test_grass_window_crosses_negative_cells_and_teleports() -> void:
+	var data := TreeField.new()
+	for x: float in [-65.0, -0.2, 0.1, 33.0, 67.0, 420.0]:
+		data.transforms.append_array([1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, x, 2.5, 0.0])
+		data.colors.append(Color.WHITE)
+	var grass := VergeGrass.new()
+	grass.setup(data, TrackTheme.get_theme("mountain"))
+	check(grass.process_mode == Node.PROCESS_MODE_PAUSABLE, "the overhead loading camera cannot replace the grass patch while paused")
+	check(grass.multimesh.visible_instance_count > 0, "at least one grass patch is visible before the first process tick for lighting warm-up")
+	check(is_equal_approx(data.transform_at(1).origin.x, -0.2), "baked transform survives selection")
+	check(VergeGrass.cell_of(Vector3(-0.2, 0, 0)).x == -1, "negative positions floor away from zero")
+	grass.select_near(Vector3.ZERO)
+	check(grass.multimesh.visible_instance_count == 3, "only adjacent cells selected")
+	grass.select_near(Vector3(420, 0, 0))
+	check(grass.multimesh.visible_instance_count == 1, "respawn discards the old batch")
+	grass.select_near(Vector3(-200, 0, 0))
+	check(grass.multimesh.visible_instance_count == 0, "no stale blades in a clearing")
+	check(grass.multimesh.mesh.get_faces().size() == 3 * VergeGrass.BLADES, "one triangle per blade")
+	grass.free()
+
+
+func test_backdrop_closes_at_the_seam_and_reuses_one_surface() -> void:
+	for coast: bool in [false, true]:
+		var mesh := Landscape.ranges(Vector3.ZERO, 1500.0, 0.8, 10, coast)
+		var rings := 1 if coast else 3
+		check(mesh.get_surface_count() == 1, "all ranges in one draw batch")
+		var indices: PackedInt32Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
+		check(indices.size() == Landscape.SEGMENTS * 6 * rings, "limited triangle count")
+		for layer in rings:
+			var end := (layer + 1) * Landscape.SEGMENTS * 6
+			var start := layer * Landscape.SEGMENTS * 2
+			var last := start + (Landscape.SEGMENTS - 1) * 2
+			var seam := PackedInt32Array([last, start, last + 1, start, start + 1, last + 1])
+			check(indices.slice(end - 6, end) == seam, "both triangles join the last pair of vertices to the first")

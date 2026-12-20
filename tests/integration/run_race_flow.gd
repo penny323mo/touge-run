@@ -29,6 +29,14 @@ func _run() -> void:
 	var path: TrackPath = main.get("track_path")
 	var dir: RaceDirector = main.get("director")
 	var hud: Hud = main.get("hud")
+	var road: ShaderMaterial = main.get_node("Track").get_meta("road_material")
+	_check(hud.line_button.visible and not hud.line_button.text.is_empty(), "time attack offers the line in pause controls")
+	hud.cues_button.pressed.emit()
+	_check(not ControlPrefs.corner_cues and SaveService.option("racing_line", false), "first board toggle preserves the independent line setting")
+	hud.cues_button.pressed.emit()
+	hud.line_button.pressed.emit()
+	_check(not ControlPrefs.racing_line and ControlPrefs.corner_cues, "switching off the line leaves the speed board alone")
+	hud.line_button.pressed.emit()
 	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
 	var feed := func(f: VehicleInputFrame) -> void: main.call("_on_frame", f)
 
@@ -45,12 +53,26 @@ func _run() -> void:
 	# quality toggle (pause menu): Low applies the whole ladder and locks it, Auto restores everything
 	main.call("set_quality_low", true)
 	var vp := main.get_viewport()
+	var card: ShaderMaterial = car.get_node("Visual/ContactShadow").material_override
+	var sun: DirectionalLight3D = main.get("sun")
+	_check(float(card.get_shader_parameter("cast_strength")) > 0.0 and (card.get_shader_parameter("to_sun") as Vector3).is_equal_approx(sun.global_basis.z),
+		"low detail projects the daylight shadow from the actual sun")
 	_check(not bool(main.get("shadows_on")) and not bool(main.get("fx_on")) and is_equal_approx(vp.scaling_3d_scale, 0.75)
 		and vp.msaa_3d == Viewport.MSAA_DISABLED and bool(main.get("_quality_locked")), "Low: every ladder step applied and locked")
 	_check(hud.quality_button.text == Loc.t("QUALITY: LOW"), "button label follows (%s)" % hud.quality_button.text)
 	main.call("set_quality_low", false)
 	_check(bool(main.get("shadows_on")) and bool(main.get("fx_on")) and is_equal_approx(vp.scaling_3d_scale, 1.0)
 		and vp.msaa_3d != Viewport.MSAA_DISABLED and not bool(main.get("_quality_locked")), "Auto: full quality restored, ladder free again")
+	_check(card.get_shader_parameter("cast_strength") == 0.0, "restoring real shadows avoids a second cast shadow")
+	# Simulate the phone pause menu returning to Auto on the real race viewport.
+	main.set("is_phone", true)
+	main.call("set_quality_low", true)
+	main.call("set_quality_low", false)
+	_check(not main.get("shadows_on") and not main.get("world_env").glow_enabled and vp.msaa_3d == Viewport.MSAA_DISABLED,
+		"phone Auto avoids dynamic shadows, bloom and MSAA before the first frame")
+	_check(main.get("fx_on") and not main.get("_quality_locked"), "phone Auto keeps scenery and keeps monitoring")
+	main.set("is_phone", false)
+	main.call("set_quality_low", false)
 	_check(hud.show_help, "how-to-drive card shown on a first run")
 	var fx: CarFx = main.get("car_fx")
 	_check(fx.rev_throttle > 0.9, "throttle on the line revs the engine (rev %.2f)" % fx.rev_throttle)
@@ -61,6 +83,7 @@ func _run() -> void:
 	driver.index = path.nearest_index(car.global_position)
 	var t := 0.0
 	var recovered := false
+	var saw_line := false
 	var s_before := 0.0
 	var off_after := 0.0
 	while t < 200.0 and dir.phase != RaceDirector.Phase.FINISHED:
@@ -72,6 +95,9 @@ func _run() -> void:
 		feed.call(f)
 		await physics_frame
 		await process_frame
+		if not saw_line:
+			var guide: Vector4 = main.get("_line_window")
+			saw_line = guide.w > 0.0 and road.get_shader_parameter("guide") == guide
 		if recovered and off_after == 0.0:
 			var i := path.nearest_index(car.global_position)
 			off_after = absf(path.distance_at(i) - s_before) + 0.001
@@ -90,13 +116,30 @@ func _run() -> void:
 
 	# 3. results + record
 	await process_frame
+	_check(saw_line and road.get_shader_parameter("guide") == Vector4.ZERO, "road guidance runs during the race and clears at the finish")
 	_check(hud.results_panel.visible and not hud.results.is_empty(), "results panel shown")
 	_check(hud.results.get("final_ms", 0) == dir.final_ms(), "results show the final time")
 	_check(hud.results.get("new_record", false), "first valid run is a new record")
+	var link_data: Dictionary = hud.results.get("links", {})
+	var full_links := SaveService.best_link("TRK-02", "gt")
+	_check(full_links > 0 and link_data.get("run", -1) == full_links and link_data.get("new", false), "full valid race stores real corner streak")
+	_check(hud.results.get("goal", {}) == Medals.next_goal(dir.final_ms(), 0, int(hud.results.pace_ms)), "timing goal includes penalty")
+	var first_sections: Dictionary = hud.results.get("sectors", {})
+	_check(first_sections.get("times", []) == [dir.splits_ms[0], dir.splits_ms[1] - dir.splits_ms[0], dir.time_ms() - dir.splits_ms[1]],
+		"sector durations sum to elapsed time without the reset penalty")
+	_check(first_sections.get("delta", [0]).is_empty(), "first run cannot compare against its own record")
 	_check(not hud.show_help and SaveService.option("help_done", false), "how-to-drive card retired after the first finish")
 	var stored := SaveService.best_splits(TrackCatalog.run_key(TrackCatalog.get_def(GameConfig.track_id), GameConfig.reverse), GameConfig.car_id)
 	_check(stored.size() == dir.splits_ms.size() and int(stored[0]) == int(dir.splits_ms[0]), "record run's checkpoint times stored for later comparison")
 	_check(hud.split_delta_ms == Hud.NO_DELTA, "no split delta shown on the first run (nothing to compare with)")
+	# The friend link also contains the finish, unlike the two stored
+	# checkpoints. It should still compare individual sectors while racing.
+	hud.friend_lap = LapChallenge.parse("TRK-02", "gt", "97000", "30000.62000.97000")
+	for i in 2:
+		main.call("_on_checkpoint", i, dir.splits_ms[i])
+		var wanted := int(first_sections.times[i]) - int(hud.friend_lap.sectors[i])
+		_check(hud.live_sector == i + 1 and hud.split_delta_ms == wanted, "live sector %d compares with the friend" % (i + 1))
+	hud.friend_lap = null
 	var pace_ms := int(hud.results.get("pace_ms", 0))
 	_check(pace_ms > 0, "results carry the course pace lap")
 	_check(int(hud.results.get("medal", -1)) == Medals.rank_for(dir.final_ms(), pace_ms), "medal matches the final time (rank %d)" % int(hud.results.get("medal", -1)))
@@ -122,6 +165,7 @@ func _run() -> void:
 		await process_frame
 		if dir.phase == RaceDirector.Phase.FINISHED:
 			break
+	_check(SaveService.best_link("TRK-02", "gt") == full_links and not hud.results.has("links"), "sector practice excluded from link PB")
 	_check(hud.results.get("practice", 0) == drill.sector and hud.results.get("best_ms", 0) == dir.final_ms(), "practice result stores the sector time")
 	_check(SaveService.best_ms("TRK-02", "gt") == full_best and FileAccess.get_file_as_bytes(GhostRun.path_for("TRK-02", "gt")) == full_ghost and SaveService.best_splits("TRK-02", "gt") == stored, "practice preserves full-run record, splits and ghost bytes")
 	hud.retry_button.pressed.emit()
@@ -175,13 +219,27 @@ func _run() -> void:
 		notes.append("second attempt, checkpoint 1: %s vs record" % SaveService.format_delta(hud.split_delta_ms))
 	notes.append("drift score of the autopilot run: %d" % int(hud.results.get("drift", 0)) if false else "ghost samples: %d" % (ghost.count() if ghost != null else 0))
 	# Finish again, then repeat the offered bend from exactly the same standing start.
+	var second_split := ""
+	var second_gap := Hud.NO_DELTA
 	for tick in 8400:
 		feed.call(d2.drive(car))
 		await physics_frame
 		await process_frame
+		if dir.splits_ms.size() == 2 and second_split.is_empty():
+			second_split = hud.split_text
+			second_gap = hud.split_delta_ms
 		if dir.phase == RaceDirector.Phase.FINISHED:
 			break
 	_check(hud.corner_action.is_visible_in_tree() and hud.result_action.visible, "one bend and the whole sector are both available")
+	var again: Dictionary = hud.results.get("sectors", {})
+	var differences: Array = again.get("delta", [])
+	_check(differences.size() == 3 and differences[0] == int(dir.splits_ms[0]) - int(stored[0])
+		and differences[1] == int(dir.splits_ms[1]) - int(dir.splits_ms[0]) - int(stored[1]) + int(stored[0])
+		and differences[0] + differences[1] + differences[2] == dir.time_ms() - (full_best - RaceDirector.RESET_PENALTY_MS),
+		"compare three independent sectors against the previous record before any replacement")
+	_check(differences.size() == 3 and second_split == SaveService.format_ms(again.times[1])
+		and second_gap == differences[1], "live S2 time and gap match the independent result row")
+	_check(again.get("practice", -1) == (main.get("_practice") as SectorPractice).sector, "marked row and practice launch agree")
 	var reference := SaveService.best_ms("TRK-02", "gt")
 	var snapshot := SaveService.corners("TRK-02", "gt").duplicate(true)
 	var ghost_bytes := FileAccess.get_file_as_bytes(GhostRun.path_for("TRK-02", "gt"))

@@ -82,3 +82,109 @@ func test_help_card_stays_clear_of_touch_controls() -> void:
 	check(t.position.y > 1161 * 0.46 and t.end.y < 1161 * 0.62, "upright touch: between the digit and the buttons (%s)" % str(t))
 	var k := Hud.help_rect(Vector2(1280, 720), false, 3)
 	check(k.position.y > 720 * 0.6 and absf(k.get_center().x - 640.0) < 1.0, "keyboard: low centre")
+
+
+func test_corner_advice_clears_the_instruments() -> void:
+	for width: float in [860.0, 1027.0, 1180.0, 1280.0, 1558.0]:
+		for inset: float in [0.0, 78.0]:
+			var plate := Hud.cue_rect(Vector2(width, 720), true, inset, inset)
+			check(not plate.intersects(Rect2(inset + 22, 14, 240, 105)), "turn clear of timer")
+			check(not plate.intersects(Rect2(width - inset - 370, 12, 370, 144)), "entry speed clear of dial")
+			check(not plate.intersects(Rect2(inset + 22, 124, 240, 140)), "turn clear of map and score")
+			check(plate.end.x <= width - inset, "cue remains inside the safe area")
+			check(plate.end.y < 270.0 and plate.size.x >= 320, "cue stays in upper band")
+	var desktop := Hud.cue_rect(Vector2(1280, 720), false, 0, 0)
+	near(desktop.get_center().x, 640, 0.1, "centred on desktop")
+
+
+func test_chase_aim_follows_motion_and_resets() -> void:
+	var camera := ChaseCamera.new()
+	var car := ArcadeCar.new()
+	camera.target = car
+	for hz in [30, 60, 120]:
+		car.state.v_fwd = 30.0
+		car.state.yaw_rate = 0.85
+		camera.set_framing(ChaseCamera.DEFAULT_FRAME, false)
+		for tick in hz:
+			car.state.v_fwd = 30.0 - (tick + 1) * 14.0 / hz
+			camera._update_aim(1.0 / hz)
+		near(camera._aim.x, -0.46 * (1.0 - exp(-5.5)), 0.001, "look left at %d Hz" % hz)
+		near(camera._aim.y, -0.16 * (1.0 - exp(-5.5)), 0.001, "bounded braking dip at %d Hz" % hz)
+	car.state.yaw_rate = -0.7
+	for tick in 30:
+		car.state.v_fwd += 0.1
+		camera._update_aim(1.0 / 60.0)
+	check(camera._aim.x > 0.0 and camera._aim.y > 0.0, "accelerating into a right turn")
+	camera.set_framing(ChaseCamera.DEFAULT_FRAME, true)
+	camera._update_aim(0.1)
+	check(camera._aim == Vector2.ZERO, "steady mode removes any residual movement immediately")
+	camera.steady = false
+	camera.hood = true
+	camera._update_aim(0.1)
+	check(camera._aim == Vector2.ZERO, "bonnet view is unchanged")
+	camera.hood = false
+	camera.orbit_deg = 45.0
+	camera._update_aim(0.1)
+	check(camera._aim == Vector2.ZERO, "photo framing stays fixed")
+	camera.orbit_deg = 0.0
+	car.state.v_fwd = -6.0
+	camera._update_aim(0.1)
+	check(camera._aim == Vector2.ZERO, "no lean in reverse")
+	camera.free()
+	car.free()
+
+
+func test_corner_cue_leaves_room_for_the_gap_on_a_foldable() -> void:
+	for width: float in [860.0, 974.0, 1027.0, 1109.0, 1110.0, 1280.0, 1558.0]:
+		for inset: float in [0.0, 78.0]:
+			var vp := Vector2(width, 720)
+			var plate := Hud.cue_rect(vp, true, inset, inset)
+			var gap_y := Hud.readout_baseline(vp, inset, inset)
+			check(plate.position.y >= gap_y + 12.0, "clock and gap clear the cue at %d" % width)
+
+
+func test_contest_card_keeps_elapsed_separate_from_penalty_and_pending() -> void:
+	var r := {"time_ms": 86000, "final_ms": 91000, "penalty_ms": 5000, "splits": [25000, 54000]}
+	check(Hud.race_report(r).times == [25000, 29000, 32000], "all three sector times exclude the reset penalty")
+	var opponent := {"win": false, "gap_s": 1.23, "rival": "RIVAL", "pending": true}
+	check(Hud.battle_title(opponent) == Loc.t("FINISH") and Hud.battle_detail(opponent).contains("RIVAL"), "pending race is not a loss")
+	opponent.erase("pending")
+	check(Hud.battle_title(opponent) == Loc.t("YOU LOSE") and Hud.battle_detail(opponent).contains("1.23"), "completed gap and result")
+	opponent.draw = true
+	check(Hud.battle_title(opponent) == Loc.t("DRAW"), "exact tie")
+	r.versus = {"escaped": true}
+	check(Hud.race_report(r).times == [25000, 29000], "escaping rival cannot create an uncompleted sector")
+	r.splits = []
+	check(Hud.race_report(r).times.is_empty(), "a race can end before checkpoint one")
+
+
+func test_leader_can_pull_away_and_finish_normally() -> void:
+	var vs := {"lead": true, "chase": true, "escaped": true, "win": true, "rival": "R", "gap_s": 9.5}
+	check(Hud.race_report({"time_ms": 90000, "splits": [30000, 55000], "versus": vs}).times == [30000, 25000, 35000], "leader still completes the last sector")
+	check(Hud.battle_detail(vs) == Loc.t("beat %s by %.2f s") % ["R", 9.5], "the winner did not lose contact")
+
+
+func test_time_trial_reference_belongs_with_the_clock() -> void:
+	var clock := Hud.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(clock)
+	check(not clock._timer_gap_visible(), "missing ghosts do not reserve space")
+	clock.ghost_label = "PACE"
+	clock.ghost_gap_s = -0.254
+	check(clock._timer_gap_visible() and clock._ghost_text() == Loc.t("PACE") + "  +0.25", "time behind a pace car")
+	clock.ghost_label = "BEST"
+	clock.ghost_gap_s = 0.426
+	check(clock._ghost_text() == Loc.t("BEST") + "  -0.43", "faster than the personal best")
+	clock.ghost_gap_s = -0.002
+	check(clock._ghost_text().ends_with("  0.00"), "never display positive zero")
+	clock.go_flash = true
+	check(not clock._timer_gap_visible(), "launch has priority")
+	clock.go_flash = false
+	clock.versus = true
+	check(not clock._timer_gap_visible(), "leave rival warnings centred")
+	clock.versus = false
+	clock.timer_label = "1/3"
+	check(not clock._timer_gap_visible(), "never truncate event names")
+	clock.timer_label = ""
+	clock.drift_left_s = 31
+	check(not clock._timer_gap_visible(), "drift target stays separate")
+	clock.free()

@@ -94,3 +94,66 @@ func test_replay_and_splits_switch_only_with_the_complete_record() -> void:
 	check(retried.time and retried.drift and GhostRun.load_run(key, "gt").count() == 2 and SaveService.best_elapsed(key, "gt") == 82000, "retry promotes the complete new run")
 	GhostRun.wipe(key, "gt")
 	SaveService.wipe()
+
+
+func test_link_record_can_improve_without_replacing_any_lap_data() -> void:
+	SaveService.wipe()
+	var key := "probe"
+	var ghost := GhostRun.new()
+	ghost.record(0.0, Vector3.ZERO, 0.0)
+	SaveService.save_result(key, "gt", 81000, 56, [25000, 53000], 81000, ghost, {"2":{"ms": 2401}})
+	check(SaveService.best_link(key, "gt") == 0, "legacy saves have no linked corners")
+	var old_slot := SaveService.replay_slot(key, "gt")
+	ghost.record(0.1, Vector3.ONE, 0.1)
+	var improved := SaveService.save_result(key, "gt", 90000, 32, [], 90000, ghost, {}, 4)
+	check(improved.link and not improved.time and not improved.drift, "improve links on slower lap")
+	SaveService._loaded = false
+	SaveService._data = {}
+	check(SaveService.best_link(key, "gt") == 4 and SaveService.best_ms(key, "gt") == 81000, "separate PB on disk")
+	check(SaveService.best_link(key + "-REV", "gt") == 0 and SaveService.best_link(key, "tofu") == 0, "key includes direction and car")
+	check(SaveService.corners(key, "gt")["2"].ms == 2401 and SaveService.best_splits(key, "gt")[1] == 53000, "no replacement timing")
+	check(SaveService.replay_slot(key, "gt") == old_slot and GhostRun.load_run(key, "gt").count() == 1, "no replacement ghost")
+	var original := SaveService.PATH
+	SaveService.PATH += "/not-a-folder"
+	var failed := SaveService.save_result(key, "gt", 80000, 66, [], 80000, ghost, {}, 5)
+	SaveService.PATH = original
+	check(not failed.ok and not failed.link and not failed.time and not failed.drift, "whole candidate refused")
+	check(SaveService.best_link(key, "gt") == 4 and GhostRun.load_run(key, "gt").count() == 1, "no phantom link")
+	var retry := SaveService.save_result(key, "gt", 80000, 66, [], 80000, ghost, {}, 5)
+	check(retry.link and retry.time and retry.drift and SaveService.best_link(key, "gt") == 5, "whole bundle made visible on retry")
+	check(not SaveService.save_result(key, "gt", 0, 0, [], 0, null, {}, 6).link, "no time cannot set a streak")
+	SaveService._data.links = "broken"
+	check(SaveService.best_link(key, "gt") == 0, "missing or invalid group is safe")
+	SaveService.save_result(key, "gt", 82000, 0, [], 0, null, {}, 2)
+	check(SaveService.best_link(key, "gt") == 2, "repair on a subsequent valid run")
+	SaveService.set_option("corner_feedback", false)
+	check(SaveService.clear_records() and SaveService.best_link(key, "gt") == 0, "clear covers link records")
+	check(not SaveService.option("corner_feedback", true), "clearing records keeps preferences")
+	GhostRun.wipe(key, "gt")
+	SaveService.wipe()
+
+
+func test_driver_liveries_preserve_existing_paint_and_results() -> void:
+	SaveService.wipe()
+	var coupe := CarCatalog.get_def("coupe")
+	var sedan := CarCatalog.get_def("sedan")
+	SaveService.set_number("paint_coupe", 2)
+	SaveService.submit("TRK-01", "coupe", 83115)
+	var before := SaveService._data.duplicate(true)
+	check(not CarCatalog.player_look(coupe).livery, "existing custom paint stays plain")
+	check(CarCatalog.player_look(sedan).livery, "factory colour can preview its team graphics")
+	check(SaveService._data == before, "looking does not rewrite the old profile")
+	check(not CarCatalog.look(sedan, 0).get("livery", false), "rivals use their own look")
+	for id: String in ["gt", "tofu", "unknown", "../not-a-car"]:
+		check(not CarCatalog.livery_enabled(id), id + " no additional graphics")
+	CarCatalog.set_paint_index("coupe", 0)
+	CarCatalog.set_paint_index("sedan", 3)
+	check(not CarCatalog.player_look(coupe).livery and CarCatalog.player_look(sedan).livery, "changing paint retains both prior choices")
+	check(SaveService.set_option("livery_sedan", false), "choose plain")
+	check(SaveService.set_option("livery_coupe", true), "choose graphics")
+	SaveService._loaded = false
+	SaveService._data = {}
+	check(CarCatalog.player_look(coupe).livery and not CarCatalog.player_look(sedan).livery, "livery saved per car")
+	check(CarCatalog.paint_index("sedan") == 3 and CarCatalog.paint_index("coupe") == 0, "colours remain independent")
+	check(SaveService.best_ms("TRK-01", "coupe") == 83115, "personal record survives")
+	SaveService.wipe()

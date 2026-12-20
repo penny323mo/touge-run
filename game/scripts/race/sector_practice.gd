@@ -5,6 +5,7 @@ extends RefCounted
 var sector: int
 var corner := 0
 var left := false
+var contact := false
 var speeds: Dictionary = {}
 var start_s: float
 var finish_s: float
@@ -19,19 +20,41 @@ func record_key(course_key: String) -> String:
 	return "%s-PRACTICE-%d" % [course_key, sector]
 
 
-static func choose(director: RaceDirector, grid_s: float, previous: Array) -> SectorPractice:
+## Split timestamps always exclude reset penalties. Only compare complete runs
+## with the same gates. Older save files may lack the unpenalised finish time.
+static func durations(ends: Array) -> Array:
+	var times := []
+	var last := 0
+	for stamp: Variant in ends:
+		if typeof(stamp) not in [TYPE_INT, TYPE_FLOAT] or int(stamp) <= last:
+			return []
+		times.append(int(stamp) - last)
+		last = int(stamp)
+	return times
+
+
+static func breakdown(director: RaceDirector, previous: Array) -> Dictionary:
 	var ends := Array(director.splits_ms)
 	ends.append(director.time_ms())
+	var times := durations(ends)
+	var best := durations(previous)
+	var delta := []
+	if best.size() == times.size():
+		for i in times.size():
+			delta.append(times[i] - best[i])
+	return {"times": times, "delta": delta}
+
+
+static func choose(director: RaceDirector, grid_s: float, previous: Array) -> SectorPractice:
+	var report := breakdown(director, previous)
+	var has_reference: bool = not report.delta.is_empty()
+	var metrics: Array = report.delta if has_reference else report.times
 	var gates := Array(director.checkpoints)
 	gates.append(director.finish_s)
 	var pick := SectorPractice.new()
 	var largest := -INF
-	var has_reference := previous.size() == ends.size() and int(previous[-1]) > 0
-	for i in ends.size():
-		var duration := int(ends[i]) - (0 if i == 0 else int(ends[i - 1]))
-		var metric := duration
-		if has_reference:
-			metric -= int(previous[i]) - (0 if i == 0 else int(previous[i - 1]))
+	for i in metrics.size():
+		var metric := int(metrics[i])
 		if metric > largest:
 			largest = metric
 			pick.sector = i + 1
@@ -42,10 +65,12 @@ static func choose(director: RaceDirector, grid_s: float, previous: Array) -> Se
 
 
 func set_reference(splits: Array, elapsed_ms: int) -> void:
-	if sector > splits.size() + 1 or elapsed_ms <= 0:
+	# A legacy finish time on its own must never become a sector-one target.
+	var times := durations(splits + [elapsed_ms])
+	if times.size() != 3 or sector < 1 or sector > times.size():
 		return
 	reference_start_ms = 0 if sector == 1 else int(splits[sector - 2])
-	reference_ms = (elapsed_ms if sector == splits.size() + 1 else int(splits[sector - 1])) - reference_start_ms
+	reference_ms = int(times[sector - 1])
 
 
 func approach_s(path: TrackPath, grid_s: float) -> float:

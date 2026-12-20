@@ -40,7 +40,7 @@ func reset(launch: float) -> void:
 		_next += 1
 
 
-func observe(s: float, time_ms: int, speed_kmh: float) -> void:
+func observe(s: float, time_ms: int, speed_kmh: float, contact := false) -> void:
 	var previous := _last_s
 	_last_s = s
 	if _next >= bends.size():
@@ -56,6 +56,8 @@ func observe(s: float, time_ms: int, speed_kmh: float) -> void:
 		_entry = {"begin": time_ms, "entry": speed, "low": speed}
 	if not _entry.is_empty():
 		_entry.low = mini(int(_entry.low), speed)
+		if contact:
+			_entry.contact = true
 	if s >= bend.finish_s:
 		if not _entry.is_empty():
 			_entry.exit = speed
@@ -65,26 +67,31 @@ func observe(s: float, time_ms: int, speed_kmh: float) -> void:
 		_next += 1
 
 
-## If there is no positive loss against a prior best, offer the longest timed
-## bend in the recommended sector without labelling it as lost time.
-func select_bend(sector: SectorPractice, previous: Dictionary) -> SectorPractice:
+## A measured loss beats a scrape, then favour the recommended sector.
+## The best opportunity can be outside that sector. Use the actual gates.
+func select_bend(sector: SectorPractice, previous: Dictionary, gates := PackedFloat32Array()) -> SectorPractice:
 	var pick: SectorPractice
 	var best_loss := 0
 	var longest := 0
-	var preferred := false
+	var priority := -1
 	for bend in bends:
 		var key := str(bend.corner)
 		if not samples.has(key):
 			continue
 		var dt := int(samples[key].ms)
-		var loss := maxi(0, dt - int(previous.get(key, {}).get("ms", dt)))
+		var old: Variant = previous.get(key)
+		var prior := int(old.get("ms", 0)) if old is Dictionary else 0
+		var loss := maxi(0, dt - prior) if prior > 0 else 0
 		var in_sector := bend.start_s >= sector.start_s and bend.start_s < sector.finish_s
-		var fallback := best_loss == 0 and ((in_sector and not preferred) or (in_sector == preferred and dt > longest))
+		var contact := bool(samples[key].get("contact", false))
+		var weight := (2 if contact else 0) + (1 if in_sector else 0)
+		var fallback := best_loss == 0 and (weight > priority or (weight == priority and dt > longest))
 		if loss > best_loss or fallback:
 			pick = bend
-			pick.sector = sector.sector
+			pick.sector = sector.sector if gates.is_empty() else 1 + gates.bsearch(bend.start_s, false)
 			pick.loss_ms = loss
+			pick.contact = contact
 			best_loss = loss
 			longest = dt
-			preferred = in_sector
+			priority = weight
 	return pick

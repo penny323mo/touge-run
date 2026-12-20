@@ -14,6 +14,9 @@ uniform sampler2D tower_b_em : source_color, filter_linear_mipmap, repeat_enable
 uniform sampler2D tower_c : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float photo = 0.0;          // 1 when the tower textures are set
 uniform float lit_ratio = 0.36;
+uniform float twilight = 0.0;
+uniform vec3 to_sun;
+uniform bool night = false;
 varying vec3 wp;
 varying vec3 wn;
 varying float base_y;
@@ -92,7 +95,7 @@ void fragment() {
 	vec3 alb = wall;
 	alb = mix(alb, wall * 0.55, clamp(frame, 0.0, 1.0));
 	alb = mix(alb, wall * 0.7, sill);
-	alb *= 1.0 - 0.25 * (1.0 - street) * (1.0 - glass_tower) * smoothstep(0.16, 0.0, f.y - 0.045) * step(0.045, f.y);   // shadow under each sill line
+	alb *= 1.0 - 0.25 * (1.0 - street) * (1.0 - glass_tower) * (1.0 - smoothstep(0.0, 0.16, f.y - 0.045)) * step(0.045, f.y);   // shadow under each sill line
 	alb = mix(alb, wall * 0.8, street * (1.0 - pane));
 	alb = mix(alb, vec3(0.04, 0.055, 0.075), glass);
 	alb = mix(alb, vec3(0.06, 0.06, 0.065), max(door_frame, mullion));
@@ -129,5 +132,22 @@ void fragment() {
 	vec3 neon = sign_col * sign_col * 1.6 + 0.08;
 	em += sign_band * sign_on * mix(sign_col * 0.55 * (1.0 - glyph), neon * glyph * 1.5, sign_dark);
 	em = mix(em, tem * vec3(1.0, 0.86, 0.66) * 1.3, tower);
+	// The lower floors of a street canyon receive cool bounced light.
+	// Upper floors and glass facing the open sunset pick up its warm band.
+	float open = smoothstep(2.5, 24.0, hy);
+	float facing = max(dot(n, to_sun), 0.0);
+	float sunlit = twilight * facing * (0.17 + 0.83 * open);
+	if (night || twilight > 0.0) {
+		vec3 shade = night ? vec3(0.59, 0.73, 1.09) : vec3(0.64, 0.77, 1.04);
+		ALBEDO *= mix(shade, vec3(1.13, 0.93, 0.76), sunlit);
+		vec3 bounce = night ? vec3(0.026, 0.049, 0.115) : vec3(0.055, 0.084, 0.16);
+		em += bounce * (0.46 + 0.54 * open) * (1.0 - glass * 0.52);
+		em += vec3(0.5, 0.195, 0.065) * sunlit * (0.26 + 0.74 * glass);
+	}
+	// Distant office lights should sit in the haze rather than glitter
+	// at full contrast behind the next junction. Leave the road untouched.
+	float far_block = smoothstep(34.0, 156.0, length(wp - CAMERA_POSITION_WORLD));
+	vec3 air = mix(vec3(0.11, 0.16, 0.26), vec3(0.36, 0.17, 0.15), twilight);
+	em = mix(em, air, far_block * (night ? 0.42 : 0.32));
 	EMISSION = em * (1.0 - roof);
 }

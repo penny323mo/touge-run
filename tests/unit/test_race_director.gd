@@ -96,3 +96,16 @@ func test_teleport_past_finish_requires_a_real_forward_crossing() -> void:
 		check(d.phase == RaceDirector.Phase.RUNNING, "no finish by teleport, waiting or reversing")
 	d.update(0.016, 967.0)
 	check(d.phase == RaceDirector.Phase.FINISHED, "a real forward crossing finishes")
+
+
+func test_finish_progress_excludes_both_grid_and_runoff() -> void:
+	var d := RaceDirector.new()
+	d.start(1040.0, 20.0, false)
+	near(d.timed_progress(), 0.0, 0.001, "zero on grid")
+	_run_to(d, 20.0, 510.0)
+	near(d.timed_progress(), 0.5, 0.001, "half from grid to flag")
+	d.abort()
+	near(d.timed_progress(), 0.5, 0.001, "early abort cannot claim the remaining course")
+	d.start(1040.0, 20.0, false)
+	_run_to(d, 20.0, 1004.0)
+	near(d.timed_progress(), 1.0, 0.001, "100 percent at the finish, not the end of the runoff")

@@ -4,10 +4,15 @@ shader_type spatial;
 uniform sampler2D grass_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D ground_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D dapple : filter_linear_mipmap, repeat_enable;
+uniform sampler2D crown_map : filter_linear_mipmap, repeat_disable;
+uniform vec3 crown_uv = vec3(0.0);  // world XZ origin, then inverse size in metres
+uniform vec3 to_sun = vec3(0.0, 1.0, 0.0);
 uniform float shade_strength = 0.0;
 uniform vec3 green_tint = vec3(0.5, 0.74, 0.36);
 uniform float snow = 0.0;               // 1 = snowfield: drift shading, cold shadows, glints
 uniform float dry = 0.4;                // 0..1 sun-bleached patches in the grass (0 on snow / paving)
+uniform float cloud_shadow = 0.0;
+uniform bool wet = false;
 varying vec3 wp;
 void vertex() {
 	wp = VERTEX;
@@ -29,13 +34,33 @@ void fragment() {
 	green *= mix(1.0, 0.72, smoothstep(0.5, 0.9, texture(dapple, wp.xz * 0.0091 + vec2(0.17, 0.53)).r) * step(0.001, dry));
 	vec3 bare = f * (COLOR.rgb * 1.38);
 	vec3 col = mix(bare, green, COLOR.a);
+	if (crown_uv.z > 0.0) {
+		// Occlusion at the foot of the canopy. Preserve open grass on the
+		// seaward side and keep distant facets from turning pale lime.
+		float canopy = texture(crown_map, (wp.xz - crown_uv.xy) * crown_uv.z).r;
+		col *= 1.0 - vec3(0.44, 0.39, 0.29) * canopy;
+	}
 	// Desaturate distant ridges towards the sky before the atmospheric fog takes over.
 	float far_bank = smoothstep(60.0, 330.0, length(wp - CAMERA_POSITION_WORLD));
-	col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))) * vec3(0.66, 0.79, 0.95), far_bank * 0.56);
-	col *= 1.0 - texture(dapple, wp.xz * 0.03).r * shade_strength;
-	ALBEDO = col;
-	ROUGHNESS = 1.0;
-	SPECULAR = 0.08;
+	float foothill = smoothstep(42.0, 162.0, length(wp - CAMERA_POSITION_WORLD));
+	float cover = mix(0.32, 0.65, patch);
+	vec3 pine = vec3(0.39, 0.62, 0.65) * dot(col, vec3(0.3, 0.59, 0.11)) * cover;
+	col = mix(col, pine, foothill * 0.88 * (1.0 - snow) * step(0.001, crown_uv.z));
+	float shade = texture(dapple, wp.xz * 0.03).r;
+	if (crown_uv.z > 0.0 && shade_strength > 0.0) {
+		vec2 hit = wp.xz + to_sun.xz * (7.5 / max(to_sun.y, 0.24));
+		float cover = texture(crown_map, (hit - crown_uv.xy) * crown_uv.z).r;
+		shade = smoothstep(0.07, 0.84, cover) * (0.72 + 0.96 * shade);
+	}
+	col *= 1.0 - vec3(1.08, 0.94, 0.68) * shade * shade_strength;
+	// Road and bank share a world-space cloud layer, independent of the chase camera.
+	if (cloud_shadow > 0.0) {
+		float cloud = texture(dapple, wp.xz * 0.0038 + TIME * vec2(0.002, -0.001)).r;
+		col *= 1.0 - vec3(1.0, 0.91, 0.74) * smoothstep(0.34, 0.68, cloud) * cloud_shadow;
+	}
+	ALBEDO = wet ? col * 0.78 : col;
+	ROUGHNESS = wet ? mix(0.42, 0.84, COLOR.a) : 1.0;
+	SPECULAR = wet ? 0.32 : 0.08;
 	if (snow > 0.0) {
 		// Wind-packed drifts: broad soft ridges, blue-grey in the hollows, and ice crystals that
 		// catch the light as the camera moves.

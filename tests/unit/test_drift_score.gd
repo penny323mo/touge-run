@@ -63,3 +63,32 @@ func test_unknown_gap_gives_no_bonus() -> void:
 		a.update(1.0 / 60.0, true, 30.0, 100.0, false)
 		b.update(1.0 / 60.0, true, 30.0, 100.0, false, 3.0)
 	near(a.chain, b.chain, 0.001, "default gap = no bonus")
+
+
+func test_close_state_is_local_to_the_chain() -> void:
+	var score := DriftScore.new()
+	for end: String in ["reset", "bank"]:
+		score.update(0.2, true, 24, 110, false, 0.28)
+		check(score.close and score.close_time > 0.0, "near-rail chain underway")
+		score.call(end)
+		check(not score.close and score.close_time == 0.0, "%s clears near-rail state" % end)
+
+
+func test_contact_and_impact_events_are_separate() -> void:
+	var c := ArcadeCar.new()
+	c.spec = CarSpec.new()
+	const DT := 1.0 / 60.0
+	check(not c._register_wall(0.12, Vector3.RIGHT, DT) and c.scraping_wall(), "sub-threshold pressure prevents farming without a crash sound")
+	check(c._register_wall(1.4, Vector3.RIGHT, DT), "first impact on left")
+	for tick in 17:
+		c._register_wall(0.0, Vector3.ZERO, DT)
+	check(not c._register_wall(2.3, Vector3.RIGHT, DT), "tyres regripping against the same barrier do not retrigger")
+	check(c._register_wall(8.5, Vector3.RIGHT, DT), "a genuine crash after a graze is audible")
+	check(not c._register_wall(8.7, Vector3.RIGHT, DT), "one heavy event")
+	check(c._register_wall(15, Vector3.RIGHT, DT), "a second much harder impact is resolved")
+	check(c._register_wall(1.8, Vector3.LEFT, DT), "an opposite side impact is immediately distinct")
+	for tick in 21:
+		c._register_wall(0.0, Vector3.ZERO, DT)
+	check(not c.scraping_wall() and c._register_wall(1.8, Vector3.LEFT, DT), "real clearance starts another episode")
+	check(c.telemetry.wall_hits == 5, "one event per genuine strike")
+	c.free()

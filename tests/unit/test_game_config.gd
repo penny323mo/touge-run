@@ -111,3 +111,63 @@ func test_bonnet_camera_sits_at_eye_height_over_the_bonnet() -> void:
 		var o := ChaseCamera.hood_offset(spec)
 		check(o.y >= 1.0 and o.y <= 1.45, "%s: camera %.2f m above the road (driver's eye, not bumper)" % [def["id"], o.y])
 		check(o.z < 0.0 and -o.z < spec.length * 0.5, "%s: camera over the bonnet, inside the car's length" % def["id"])
+
+
+func test_shared_packs_follow_course_and_traffic() -> void:
+	check(ContentPacks.extras("mountain", false, false, 0).is_empty(), "quick play needs no optional content")
+	for course: Dictionary in TrackCatalog.every():
+		var name := String(course["theme"])
+		var normal := ContentPacks.extras(name, false, false, 0)
+		var with_traffic := ContentPacks.extras(name, true, false, 0)
+		check(with_traffic.has("traffic") and not normal.has("traffic"), "traffic only with moving cars")
+		check(normal.has("city") == bool(TrackTheme.get_theme(name)["bake"]["buildings"]), "city services every baked street scene")
+		check(normal.has("snow") == (name == "snow"), "snow only on snowy tracks")
+
+
+func test_rally_packs_follow_forecast_not_last_course() -> void:
+	for seed_value in range(1, 13):
+		var need := ContentPacks.extras("city", false, true, seed_value)
+		check(not need.has("city") and need.has("snow") == (RallyStage.look_for(seed_value) == "rally_snow"), "stage forecast replaces previous course")
+	check(ContentPacks.extras("mountain", false, true, 0).has("snow"), "unknown stage can still roll snow")
+
+
+func test_friend_checkpoint_round_trip_and_fallbacks() -> void:
+	var rules := RallyRules.new()
+	rules.pass_gate(520, 20500)
+	rules.pass_gate(540, 45120)
+	GameConfig.start_daily("2026-12-02", "1200", rules.share_splits())
+	check(GameConfig.daily_splits == rules.checkpoint_ms and not GameConfig.daily_invalid, "cumulative times survive sharing")
+	check(Hud.split_gap(2, 0).contains(Loc.t("TIED")) and Hud.split_gap(2, -1) != Hud.split_gap(2, 1), "gate ties and either side of one millisecond")
+	rules.reset()
+	check(rules.share_splits().is_empty(), "retry clears the previous attempt")
+	for bad: String in ["0", "100.100", "20.10", "1..3", "1.2.", "+2", "04", "-1", "45001", "20000.95001", "2.".repeat(101) + "4", "999999999999999"]:
+		GameConfig.start_daily("2026-12-02", "1200", bad)
+		check(GameConfig.daily_target_m == 1200 and GameConfig.daily_splits.is_empty() and GameConfig.daily_invalid, "bad split series keeps distance only: " + bad)
+	GameConfig.start_daily("2026-12-02", "1200")
+	check(not GameConfig.daily_invalid and GameConfig.daily_splits.is_empty(), "legacy link needs no gate times")
+	GameConfig.start_daily("2026-02-31", "1200", "16000")
+	check(GameConfig.daily_invalid and GameConfig.daily_date == GameConfig.today_in_macau() and GameConfig.daily_target_m < 0, "bad day falls back to today's stage with a warning")
+	GameConfig.set_mode_index(0)
+	GameConfig.rally_seed = 0
+	GameConfig.query_applied = false
+
+
+func test_timing_card_uses_elapsed_and_complete_reference_only() -> void:
+	var d := RaceDirector.new()
+	d.start(2000, 22)
+	d.splits_ms = PackedInt32Array([9000, 23000])
+	d.elapsed = 32.0
+	d.penalty_ms = 2000
+	var card := SectorPractice.breakdown(d, [10000.0, 20000.0, 29000.0])
+	check(card.times == [9000, 14000, 9000] and card.delta == [-1000, 4000, 0], "each sector stands on its own, penalties stay in the total")
+	for previous: Array in [[], [10000, 20000], [10000, 20000, 0], [10000, 5000, 35000], [10000, null, 35000]]:
+		check(SectorPractice.breakdown(d, previous).delta.is_empty(), "no comparison with absent or reversed gates")
+	var drill := SectorPractice.new()
+	drill.sector = 1
+	drill.set_reference([], 32000)
+	check(drill.reference_ms == 0, "a legacy whole-run record is not a valid first sector target")
+	drill.set_reference([10000, 20000], 32000)
+	check(drill.reference_ms == 10000, "complete record sets a sector target")
+	var original: Array = card.times.duplicate()
+	d.splits_ms.clear()
+	check(card.times == original, "retry cannot change the captured sector times")

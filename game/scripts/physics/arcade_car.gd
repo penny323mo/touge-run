@@ -29,11 +29,29 @@ var _vy: float = 0.0
 var _wheels_front: Array[Node3D] = []
 var _wheels_all: Array[Node3D] = []
 var _wheel_spin: float = 0.0
+var _tyre_radius: float
 var _body_mesh: Node3D
 var _coats: Array[ShaderMaterial] = []
+var _paint: Array[StandardMaterial3D] = []
+var _day_colours: Array[Color] = []
+var _day_roughness: Array[float] = []
+var _crowns: Image
+var _crown_uv := Vector3.ZERO
+var _sun_offset := Vector2.ZERO
+var _sun_cast := 0.0
+var _shadow_mix := 0.0
+var _light_index := -1
 var _open_sky := 1.0
-var _touching_wall: bool = false
-var _rail_t: float = 0.0                 ## s since the last rail contact (bouncing along a rail still grinds)
+var _stop_lit := false
+var _contact: ShaderMaterial
+## Small separations between the tyres re-gripping and the nose turning parallel
+## belong to one contact. Count feedback once but keep physics active throughout.
+var _wall_normal := Vector3.ZERO
+var _wall_gap_s := 0.0
+var _wall_peak := 0.0
+var _wall_pressure := false
+var _rail_load: float = 0.0    ## accumulated inward impulses (m/s)
+var _crash_time: float = 0.0   ## remaining heavy-impact slowdown (s)
 var _vel: Vector3 = Vector3.ZERO
 var _was_on_floor: bool = false
 
@@ -51,7 +69,11 @@ func _ready() -> void:
 	if get_node_or_null("Visual") == null:
 		CarVisualBuilder.build(self, spec, look)
 	visual_root = get_node("Visual")
+	_tyre_radius = float(visual_root.get_meta("wheel_radius", spec.wheel_radius))
 	_body_mesh = visual_root.get_node("Body")
+	var card := visual_root.get_node_or_null("ContactShadow") as MeshInstance3D
+	if card != null:
+		_contact = card.material_override as ShaderMaterial
 	for part: MeshInstance3D in _body_mesh.find_children("*", "MeshInstance3D", true, false):
 		if part.mesh == null:
 			continue
@@ -60,20 +82,106 @@ func _ready() -> void:
 			var coat := material.next_pass as ShaderMaterial if material != null else null
 			if coat != null and coat.shader == preload("res://game/assets/shaders/car_coat.gdshader") and not _coats.has(coat):
 				_coats.append(coat)
+				if material is StandardMaterial3D and material.clearcoat_enabled:
+					_paint.append(material)
+					_day_colours.append(material.albedo_color)
+					_day_roughness.append(material.roughness)
 	for w: Node3D in visual_root.get_node("Wheels").get_children():
 		_wheels_all.append(w)
 		if w.name.begins_with("F"):
 			_wheels_front.append(w)
 
 
-## Only fade the outdoor reflection. The base material still catches the actual tunnel lamps.
+## The contact card follows chassis yaw and road grade. Only extend it when
+## there is direct sunlight and no real-time shadow map.
+func set_sun_shadow(direction: Vector3, opacity: float) -> void:
+	_sun_cast = opacity
+	_sun_offset = Vector2(direction.x, direction.z) * (7.5 / maxf(direction.y, 0.24))
+	if _contact != null:
+		_contact.set_shader_parameter("to_sun", direction)
+		_contact.set_shader_parameter("cast_strength", opacity)
+
+
+## Fade outdoor lighting at the portal. The base still catches the actual tunnel lamps.
 func update_sky_reflection(inside: bool, dt: float) -> void:
 	var target := 0.0 if inside else 1.0
 	if _open_sky == target:
 		return
 	_open_sky = move_toward(_open_sky, target, dt * 5.0)
+	if _contact != null:
+		_contact.set_shader_parameter("open_sky", _open_sky)
 	for coat in _coats:
 		coat.set_shader_parameter("open_sky", _open_sky)
+
+
+func set_canopy(texture: Texture2D, projection: Vector3) -> void:
+	_crowns = texture.get_meta("coverage") as Image if texture.has_meta("coverage") else null
+	_crown_uv = projection
+	if _contact != null:
+		_contact.set_shader_parameter("crown_map", texture)
+		_contact.set_shader_parameter("crown_uv", projection)
+	for coat in _coats:
+		coat.set_shader_parameter("crown_map", texture)
+		coat.set_shader_parameter("crown_uv", projection)
+
+
+## The opaque paint receives the same projected tree shadow as the road and
+## contact card. The clear coat still reflects open sky from other directions.
+func _shade_paint(dt: float) -> void:
+	if _crowns == null or _paint.is_empty() or (_sun_cast <= 0.0 and _shadow_mix == 0.0):
+		return
+	var hit := Vector2(global_position.x, global_position.z) + _sun_offset
+	var uv := (hit - Vector2(_crown_uv.x, _crown_uv.y)) * _crown_uv.z
+	var size := _crowns.get_width()
+	var p := (uv * size - Vector2.ONE * 0.5).clampf(0.0, size - 1.001)
+	var x := int(p.x)
+	var y := int(p.y)
+	var a := lerpf(_crowns.get_pixel(x, y).r, _crowns.get_pixel(x + 1, y).r, p.x - x)
+	var b := lerpf(_crowns.get_pixel(x, y + 1).r, _crowns.get_pixel(x + 1, y + 1).r, p.x - x)
+	var cover := smoothstep(0.07, 0.84, lerpf(a, b, p.y - y))
+	var target := cover * _open_sky * minf(1.0, _sun_cast * 2.3)
+	var amount := move_toward(_shadow_mix, target, dt * 10.0)
+	if absf(amount - _shadow_mix) < 0.012 and (amount == _shadow_mix or amount > 0.0):
+		return
+	_shadow_mix = amount
+	for i in _paint.size():
+		_paint[i].albedo_color = _day_colours[i] * Color.WHITE.lerp(Color(0.72, 0.8, 0.91), amount)
+		_paint[i].roughness = _day_roughness[i] + 0.24 * amount
+
+
+func set_shop_reflections(frontage: Texture2D, street: Vector2) -> void:
+	for coat in _coats:
+		coat.set_shader_parameter("shop_lights", frontage)
+		coat.set_shader_parameter("street", street)
+
+
+## Sample the road, not the car's heading. The world-space fragment position
+## supplies continuous motion between samples, even while sliding sideways.
+func set_light_frame(path: TrackPath, i: int, metres: float) -> void:
+	if _light_index == i:
+		return
+	_light_index = i
+	var c := path.positions[i]
+	var right := path.right(i)
+	var anchor := Vector4(c.x, c.y, c.z, metres)
+	for coat in _coats:
+		coat.set_shader_parameter("road_anchor", anchor)
+		coat.set_shader_parameter("road_right", Vector2(right.x, right.z))
+
+
+func set_lamp_reflections(sources: PackedVector3Array, count: int, tint: Vector3) -> void:
+	for coat in _coats:
+		coat.set_shader_parameter("lamp_positions", sources)
+		coat.set_shader_parameter("lamp_count", count)
+		coat.set_shader_parameter("lamp_colour", tint)
+
+
+func body_transform() -> Transform3D:
+	return _body_mesh.global_transform
+
+
+func brake_lights_on() -> bool:
+	return input_frame.brake > 0.0 or input_frame.drift or assist_braking
 
 
 func set_input(frame: VehicleInputFrame) -> void:
@@ -213,9 +321,34 @@ func _corner_scrub(dt: float, v_before: float) -> void:
 		assist_braking = true
 
 
+func scraping_wall() -> bool:
+	return _wall_pressure or _wall_gap_s > 0.0
+
+
+## Returns true only for an independent strike. A harder second blow still
+## deserves feedback even if we have not yet left this side of the road.
+func _register_wall(impact: float, normal: Vector3, dt: float) -> bool:
+	_wall_gap_s = maxf(0.0, _wall_gap_s - dt)
+	_wall_pressure = impact > 0.03
+	if not _wall_pressure:
+		return false
+	var same := _wall_gap_s > 0.0 and _wall_normal.dot(normal) > 0.5
+	if not same and impact <= 0.5:
+		return false
+	var strike := not same or (impact >= 7.5 and (_wall_peak < 7.5 or impact > _wall_peak + 5.0))
+	_wall_normal = normal
+	_wall_gap_s = spec.wall_contact_gap
+	_wall_peak = impact if not same else maxf(_wall_peak, impact)
+	if strike:
+		telemetry.wall_hits += 1
+		wall_hit.emit(impact)
+	return strike
+
+
 func _handle_walls(v: Vector3, dt: float) -> Vector3:
-	var touching := false
-	var pressing := false
+	var impact := 0.0
+	var normal := Vector3.ZERO
+	var incoming := v.length()
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i)
 		var n := c.get_normal()
@@ -223,36 +356,54 @@ func _handle_walls(v: Vector3, dt: float) -> Vector3:
 			continue  # floor/ceiling
 		n.y = 0.0
 		n = n.normalized()
-		# Deflect the nose along the wall. Yaw is proportional to speed, so without this a car
-		# pressed nose-first into a rail at ~0 km/h could never steer away (only reverse out).
-		var nose := -global_transform.basis.z
-		nose.y = 0.0
-		nose = nose.normalized()
-		var nose_into := nose.dot(n)
-		if nose_into < -0.05:
-			var tangent := nose - n * nose_into
-			if tangent.length() > 0.15:  # not (nearly) head-on
+		var into := -v.dot(n)
+		if into > 0.0:
+			# Resolve every plane, using only the strongest for feedback at a seam.
+			v += n * into
+			if into > impact:
+				normal = n
+				impact = into
+
+	var strike := _register_wall(impact, normal, dt)
+	if scraping_wall():
+		state.boost_time = 0.0
+	if _wall_gap_s > 0.0:
+		# Keep unwinding the nose over short gaps while the driver releases the
+		# stick. Otherwise each recovery tick steers the tyres back into the rail.
+		var nose := Vector3(-sin(state.heading), 0.0, -cos(state.heading))
+		var nose_into := nose.dot(_wall_normal)
+		var released := absf(input_frame.steer) < 0.15
+		# At 90 km/h even 2 degrees of residual toe-in drags the car
+		# another 87 cm across the road each second. Finish the alignment.
+		if nose_into < (-0.002 if released else -0.05) and (impact > 0.0 or released):
+			var tangent := nose - _wall_normal * nose_into
+			if tangent.length() > 0.15:
 				state.heading = rotate_toward(state.heading, atan2(-tangent.x, -tangent.z), spec.wall_align_rate * dt)
-		var into := v.dot(n)
-		if into >= 0.0:
-			touching = true
-			continue
-		var impact := -into
-		pressing = pressing or impact > 0.3
-		v -= n * into  # remove the into-wall component (no bounce)
-		if impact > 0.5:
-			var spd := maxf(v.length() + impact, 1.0)
-			v *= clampf(1.0 - spec.wall_friction * impact / spd, 0.44, 1.0)     # rail penalty 20 % lighter than B130 (Penny 2026-11-18)
-			state.yaw_rate *= spec.wall_yaw_damping
-			if not _touching_wall:
-				telemetry.wall_hits += 1  # count contact episodes, not frames
-				state.boost_time = 0.0
-				wall_hit.emit(impact)
-		touching = true
-	_rail_t = 0.0 if touching else _rail_t + dt
-	if pressing or _rail_t < 0.25:
-		v *= exp(-spec.wall_scrape * dt)        # leaning on / bouncing along the rail: speed bleeds away
-	_touching_wall = touching
+
+	if strike:
+		var severity := smoothstep(1.0, 6.0, impact)
+		var loss := spec.wall_friction * impact / (v.length() + impact)
+		v *= maxf(0.44, 1.0 - loss * severity)
+		state.yaw_rate *= lerpf(1.0, spec.wall_yaw_damping, severity)
+		# A glancing slide already lost its inward velocity. Keep recovery drag
+		# for a steep strike or enough perpendicular energy to count as a crash.
+		var incidence := impact / maxf(incoming, 0.01)
+		var crash := maxf(smoothstep(0.43, 0.68, incidence), smoothstep(10.5, 14.0, impact))
+		# A fast car sweeps more of the barrier during a strike. Normal impulse
+		# times approach speed estimates the work of that friction per unit mass.
+		crash = maxf(crash, smoothstep(260.0, 405.0, impact * incoming))
+		_crash_time = maxf(_crash_time, 0.55 * smoothstep(7.5, 12.0, impact) * crash)
+	var drag := minf(_crash_time, dt)
+	_crash_time -= drag
+
+	# Keep wall riding expensive even though repeated impulses are silent.
+	_rail_load = maxf(_rail_load - 7.5 * dt, 0.0)
+	if impact > 0.0:
+		_rail_load = minf(_rail_load + minf(impact, 1.0), 3.5)
+		var grind := smoothstep(1.15, 3.5, _rail_load) * smoothstep(0.03, 0.25, impact)
+		drag = maxf(drag, grind * dt)
+	if drag > 0.0:
+		v *= exp(-spec.wall_scrape * drag)
 	return v
 
 
@@ -274,7 +425,12 @@ func reset_to_spawn(t: Transform3D = spawn_transform) -> void:
 	_was_on_floor = false
 	_vy = 0.0
 	_up = Vector3.UP
-	_touching_wall = false
+	_wall_gap_s = 0.0
+	_wall_pressure = false
+	_wall_normal = Vector3.ZERO
+	_wall_peak = 0.0
+	_rail_load = 0.0
+	_crash_time = 0.0
 	_assist_idx = -1
 	state.reset(t.basis.get_euler().y)
 	telemetry.resets += 1
@@ -301,10 +457,11 @@ func _update_telemetry(on_floor: bool) -> void:
 
 
 func _update_visuals(dt: float) -> void:
+	_shade_paint(dt)
 	# Visual wheel rotation. At 60 fps a 5-spoke rim strobes ("wagon-wheel" effect) once it turns more
 	# than ~1/3 of a spoke gap per frame, which reads as the rim warping. So the visible spin rate is
 	# capped, and a motion-blur disc fades in over the spokes as real wheel speed rises.
-	var omega := state.v_fwd / spec.wheel_radius
+	var omega := state.v_fwd / _tyre_radius
 	_wheel_spin += clampf(omega, -MAX_VISUAL_SPIN, MAX_VISUAL_SPIN) * dt
 	var blur := smoothstep(MAX_VISUAL_SPIN * 0.8, MAX_VISUAL_SPIN * 3.0, absf(omega))
 	for w in _wheels_all:
@@ -329,7 +486,11 @@ func _update_visuals(dt: float) -> void:
 		pitch = 0.015 * input_frame.throttle
 	var k := 1.0 - exp(-8.0 * dt)
 	if has_meta("tail_material"):
-		var braking := input_frame.brake > 0.0 or input_frame.drift or assist_braking
-		(get_meta("tail_material") as StandardMaterial3D).emission_energy_multiplier = 3.2 if braking else float(get_meta("tail_rest", 0.9))
+		var braking := brake_lights_on()
+		if _stop_lit != braking:
+			_stop_lit = braking
+			(get_meta("tail_material") as StandardMaterial3D).emission_energy_multiplier = 1.95 if braking else float(get_meta("tail_rest", 0.9))
+			if has_meta("back_glass"):
+				(get_meta("back_glass") as ShaderMaterial).set_shader_parameter("stop_light", braking)
 	_body_mesh.rotation.z = lerpf(_body_mesh.rotation.z, roll, k)
 	_body_mesh.rotation.x = lerpf(_body_mesh.rotation.x, pitch, k)

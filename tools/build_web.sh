@@ -38,15 +38,18 @@ grep -E "ERROR|WARNING|error" build/export.log || true
 [[ -f "$OUT/$TAG.wasm" && -f "$OUT/$TAG.pck" ]] || { echo "EXPORT FAILED (see build/export.log)"; exit 1; }
 mv "$OUT/$TAG.html" "$OUT/index.html"
 # On-demand content (game/scripts/core/content_packs.gd): course bakes and car bodies leave the base
-# pack; TRK-01 (default course) and TRK-02 (rally / menu trees) stay. Packs go to packs/<TAG>/ so a new build never reuses old ones.
+# pack; TRK-01 and the TRK-02 trees stay. Packs go to packs/<TAG>/ so a new build never reuses old ones.
 BEFORE=$(stat -f%z "$OUT/$TAG.pck")
-# trk02 too: RallyStage (menu backdrop, endless rally) borrows its tree meshes
-python3 tools/split_pck.py "$OUT/$TAG.pck" "$OUT/$PACK_DIR" trk01 trk02
+python3 tools/split_pck.py "$OUT/$TAG.pck" "$OUT/$PACK_DIR" trk01
 AFTER=$(stat -f%z "$OUT/$TAG.pck")
 # the HTML shell's progress bar reads the pack size from its config
 sed -i '' "s/\"$TAG.pck\":$BEFORE/\"$TAG.pck\":$AFTER/" "$OUT/index.html"
 grep -q "\"$TAG.pck\":$AFTER" "$OUT/index.html" || echo "WARNING: pck size in index.html not updated"
+python3 tools/prepare_web.py "$OUT" "$TAG"
 cp web/touge_shell.css web/touge_shell.js web/CREDITS.txt "$OUT/"
+# Record an immutable game-only receipt first. After a capture, run
+# tools/package_comparison.py --game build/web <approved-gallery> <new-output>.
+# A later build must never inherit the previous render's photographs.
 # Tabs opened before pack versioning still request /packs/<name>.
 sed "s|__TOUGE_PACK_DIR__|$PACK_DIR|g" web/vercel.json > "$OUT/vercel.json"
 

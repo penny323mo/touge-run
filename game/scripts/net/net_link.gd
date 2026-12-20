@@ -14,6 +14,7 @@ var slot: int = -1                    ## room slot this player is in (0-based), 
 var code: String = ""                 ## channel of that room ("" = not in a room)
 var watching: bool = false
 var _web: bool = false
+var _last_tick := 0
 var _read: Dictionary = {}            ## off-web bus: channel -> messages already read
 static var _bus: Dictionary = {}      ## channel -> Array of [sender instance id, message] (off-web only)
 
@@ -74,6 +75,7 @@ func leave() -> void:
 		return
 	room.outbox.clear()
 	_post(code, room.bye_message())
+	slots.heard(slot, room.bye_message())
 	if not watching:
 		_close(code)
 	code = ""
@@ -93,6 +95,11 @@ func status() -> String:
 
 
 func _process(delta: float) -> void:
+	if _web:
+		var now := Time.get_ticks_msec()
+		if _last_tick > 0:
+			delta = (now - _last_tick) / 1000.0
+		_last_tick = now
 	slots.step(delta)
 	for i in NetSlots.SLOTS:
 		var ch := channel(i)

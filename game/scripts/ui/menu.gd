@@ -16,7 +16,7 @@ const BACKDROP_SEED := 77
 const BACKDROP_S := 250.0                    ## metres along the backdrop road where the car is parked
 const PARK_YAW := 0.62                       ## parked across the lane, nose towards the camera side
 
-enum Page { TITLE, MAIN, MODE, CAR, COURSE, SETTINGS, LEVEL, LOBBY }
+enum Page { TITLE, MAIN, MODE, CAR, COURSE, SETTINGS, LEVEL, LOBBY, SERIES, TRIAL }
 ## Mode page entries, in GameConfig.set_mode_index order: [name, one-line description].
 const MODES: Array = [
 	["TIME ATTACK", "Alone against the clock"],
@@ -36,9 +36,27 @@ const ONLINE_ENTRY := 9                     ## mode-page entry of the two-player
 const MODE_MENU: Array[int] = [0, 1, 4, 5, 6, 7, 8, 9]
 const VS_ENTRY := ["VS CPU", "Side by side start, first to the flag"]
 const LEVEL_NOTES: Array[String] = ["Slower rival: learn the course", "An even fight", "Fast rival: only a clean run wins"]
-const PAGE_TITLES: Array = ["", "MAIN MENU", "SELECT MODE", "SELECT CAR", "SELECT COURSE", "SETTINGS", "SELECT DIFFICULTY", "ONLINE ROOM"]
+const PAGE_TITLES: Array = ["", "MAIN MENU", "SELECT MODE", "SELECT CAR", "SELECT COURSE", "SETTINGS", "SELECT DIFFICULTY", "ONLINE ROOM", "WEEKLY & CUPS", "TEST DRIVE"]
 
 var page: int = Page.TITLE
+var _series: SeriesBoard
+var _trial: TrialBoard
+var _compare: Button
+var _orbit: GarageOrbit
+var _angles: Array[Button] = []
+var _cycle: Array[Button] = []
+var _enlarge: Button
+var _detail_button: Button
+var _popups: MeshInstance3D
+var _lamps_up := true
+var _lamp_motion: Tween
+var _bay_button: Button
+var _bay: GarageStudio
+var _studio_mode := true
+var _paint_failed := false
+var _road_frame := Basis.IDENTITY
+var _preview_sun := Vector3.ZERO
+var _preview_half := Vector3(1.08, 0.74, 2.36)
 var _back: Button
 var _main_buttons: Array[Button] = []
 var _mode_buttons: Array[Button] = []
@@ -72,6 +90,8 @@ var _cam: Camera3D
 var _spot: Vector3 = Vector3.ZERO
 var _spot_fwd: Vector3 = Vector3.FORWARD
 var _swing: float = 0.0
+var _launch_pending := false
+@onready var web := WebBridge.new()
 
 
 func _ready() -> void:
@@ -79,15 +99,17 @@ func _ready() -> void:
 	_font = ThemeDB.fallback_font
 	_tracks = TrackCatalog.all()
 	_cars = CarCatalog.all()
-	var web := WebBridge.new()
 	add_child(web)
 	Loc.lang = Loc.resolve(web.query_param("lang"), SaveService.option("lang_en", false))
+	var launch := web.launch_choice(Loc.lang)
 	var day := web.query_param("daily")
-	if not GameConfig.query_applied and GameConfig.valid_daily_date(day):
-		GameConfig.start_daily(day, web.query_param("target"))
+	if not GameConfig.query_applied and not day.is_empty():
+		GameConfig.start_daily(day, web.query_param("target"), web.query_param("splits"))
 		_on_start.call_deferred()
 		return
-	if not GameConfig.query_applied and (web.query_param("track") != "" or web.query_param("car") != "" or web.query_param("s") != "" or web.query_param("dir") != ""):
+	if not GameConfig.query_applied and (web.query_param("track") != "" or web.query_param("car") != ""
+			or web.query_param("s") != "" or web.query_param("dir") != ""
+			or web.query_param("traffic") == "1" or web.query_param("rally") == "1"):
 		# deep link: fetch that course / car first (the race reads the same query)
 		var q_track := web.query_param("track")
 		var tid := q_track if q_track != "" else GameConfig.track_id
@@ -95,20 +117,43 @@ func _ready() -> void:
 		GameConfig.track_id = tid
 		GameConfig.car_id = cid
 		GameConfig.reverse = web.query_param("dir") == "rev"
+		# Resolve shared content before main.gd reads these deep-link options.
+		GameConfig.traffic = web.query_param("traffic") == "1"
+		GameConfig.drift = web.query_param("drift") == "1"
+		GameConfig.rally = web.query_param("rally") == "1"
 		if web.query_param("vs").is_valid_int():
 			GameConfig.versus = clampi(web.query_param("vs").to_int(), 0, Rival.LEVELS.size())
 		if web.query_param("chase") in ["1", "2"]:
 			GameConfig.versus = GameConfig.LEAD_LEVEL if web.query_param("chase") == "2" else GameConfig.CHASE_LEVEL
 		_on_start.call_deferred()
 		return
-	if not GameConfig.versus_restored:
+	# An early race choice bypasses the map, showroom and its shader compilation.
+	if launch in ["quick", "daily"]:
+		_launch_race.call_deferred(launch)
+		return
+	_launch_pending = launch == "pending"
+	if launch == "series" or MountainSeries.returning >= 0:
+		GameConfig.menu_page = Page.SERIES
+	elif launch in ["settings", "mode"]:
+		GameConfig.menu_page = Page.SETTINGS if launch == "settings" else Page.MODE
+	if not GameConfig.versus_restored and MountainSeries.returning < 0:
 		GameConfig.versus_restored = true
 		GameConfig.set_mode_index(clampi(SaveService.number("versus", 0), 0, Rival.LEVELS.size() + 5))
 	for i in _tracks.size():
 		if _tracks[i]["id"] == String(TrackCatalog.get_def(GameConfig.track_id).get("base", GameConfig.track_id)):
 			_track_i = i
 	GameConfig.long_course = TrackCatalog.get_def(GameConfig.track_id).has("base")
+	# A gallery link opens only a catalogue entry. Normal race and daily
+	# links were resolved above. Never use query text as a resource path.
+	var gallery := web.query_param("garage") if not GameConfig.query_applied else ""
+	var show_car := false
 	for i in _cars.size():
+		if _cars[i]["id"] == gallery:
+			_car_i = i
+			GameConfig.menu_page = Page.CAR
+			GameConfig.query_applied = true
+			show_car = true
+			break
 		if _cars[i]["id"] == GameConfig.car_id:
 			_car_i = i
 	ControlPrefs.load_saved()
@@ -134,6 +179,56 @@ func _ready() -> void:
 		ScreenFit.apply(get_tree())
 		_layout())
 	set_page(GameConfig.menu_page)
+	if show_car:
+		# Direct links skip the normal home road. Compile its outdoor
+		# lighting once before exposing the room switch. No timed wait.
+		WebBridge.mark_startup("garage")
+		await _prepare_gallery_road()
+		if not is_inside_tree():
+			return
+		_orbit.angle = 0.89
+		_set_enlarged(true)
+		await RenderingServer.frame_post_draw
+	if _launch_pending:
+		web.launch_requested.connect(_take_launch, CONNECT_ONE_SHOT)
+		# Keep button positions stable while the live car replaces the first frame.
+		await RenderingServer.frame_post_draw
+		if _launch_pending:
+			web.showroom_ready()
+	else:
+		WebBridge.finish_launch()
+
+
+func _prepare_gallery_road() -> void:
+	var primer: Node3D
+	if _car_dl >= 0.0:
+		# The GT is part of the base pack. Never select it or ask for
+		# additional packs. Reuse only its finishes for this menu visit.
+		var bundled := CarCatalog.get_def("gt")
+		primer = Node3D.new()
+		_turntable.add_child(primer)
+		CarVisualBuilder.build_visual(primer, CarCatalog.make_spec(bundled), CarCatalog.player_look(bundled))
+		_bay.retain_finishes("gt", primer)
+	await RenderingServer.frame_post_draw
+	if is_instance_valid(primer):
+		primer.queue_free()
+
+
+func _launch_race(action: String) -> void:
+	if action == "daily":
+		GameConfig.start_daily(GameConfig.today_in_macau())
+		_on_start()
+	else:
+		_quick_play()
+
+
+func _take_launch(action: String) -> void:
+	_launch_pending = false
+	if action in ["quick", "daily"]:
+		_launch_race(action)
+	else:
+		set_page(Page.SERIES if action == "series" else (Page.SETTINGS if action == "settings" else Page.MODE))
+		WebBridge.finish_launch()
 
 
 # ---------- 3D showroom ----------
@@ -209,11 +304,17 @@ func _build_showroom() -> void:
 	_spot = path.positions[i]
 	_spot_fwd = (path.positions[i + 3] - path.positions[i]).normalized()
 	var road := Basis.looking_at(_spot_fwd, Vector3.UP)
+	_road_frame = road
 	_turntable.transform = Transform3D(road.rotated(road.y, PARK_YAW), _spot + road.y * 0.02)
 	# Sun from the camera's side of the road, so the paint facing the player is lit and the shadow falls behind the car.
 	key.look_at_from_position(_spot + _spot_fwd * 8.0 + _spot_fwd.cross(Vector3.UP).normalized() * 6.0 + Vector3.UP * 7.5, _spot, Vector3.UP)
+	if phone:
+		_preview_sun = key.global_basis.z.normalized()
 	var cam := Camera3D.new()
 	_cam = cam
+	_bay = GarageStudio.new()
+	_vp.add_child(_bay)
+	_bay.setup(stage, we, key, rim, Transform3D(_road_frame, _turntable.position))
 	cam.fov = 38.0
 	_vp.add_child(cam)
 	_aim_camera()
@@ -223,18 +324,61 @@ func _build_showroom() -> void:
 func _aim_camera() -> void:
 	if _cam == null:
 		return
-	var a := sin(_swing) * 0.5
+	var a := -0.16 + sin(_swing) * 0.2 if _launch_pending else sin(_swing) * 0.5
+	if _bay.visible:
+		# The roadside camera sweeps while browsing. Keep both lights in
+		# frame in the studio, independent of when the user opened it.
+		a = 0.0
 	var right := _spot_fwd.cross(Vector3.UP).normalized()
-	_cam.global_position = _spot + (_spot_fwd * cos(a) + right * sin(a)) * 6.9 + Vector3.UP * 1.35
+	var direction := _spot_fwd * cos(a) + right * sin(a)
+	if page == Page.CAR and _orbit != null and _orbit.manual:
+		_turntable.basis = _road_frame.rotated(_road_frame.y, _orbit.angle - a)
+		_bay.turn(_turntable)
+		var axis := (direction * cos(_orbit.elevation) + _road_frame.y * sin(_orbit.elevation)).normalized()
+		var centre := _turntable.position + _road_frame.y * (_preview_half.y - (0.118 if _orbit.enlarged else 0.0))
+		var camera_frame := Basis.looking_at(-axis, Vector3.UP)
+		var distance := _view_distance(camera_frame)
+		_cam.look_at_from_position(centre + axis * distance, centre, Vector3.UP)
+		# Centre the car in the left preview, including narrow and tall displays.
+		var margin := 0.0 if _orbit.enlarged else size.x - _orbit.size.x
+		_cam.h_offset = margin / maxf(_vp.size.y, 1.0) * tan(deg_to_rad(_cam.fov) * 0.5) * distance
+		return
+	_cam.global_position = _spot + direction * 6.9 + Vector3.UP * 1.35
 	_cam.look_at(_spot + Vector3.UP * 0.6, Vector3.UP)
 
 
+## Project all eight corners of the selected vehicle into the available
+## preview. A long car broadside or a raised camera needs more clearance.
+func _view_distance(frame: Basis) -> float:
+	var slope := tan(deg_to_rad(_cam.fov) * 0.5)
+	var full := _orbit.enlarged
+	var span := _orbit.size.x - (202.0 if full else 26.0)
+	var width := maxf(0.1, slope * span / maxf(1.0, _vp.size.y))
+	var height := slope * (0.719 if full else 0.695)
+	var shift := 0.0 if full else (size.x - _orbit.size.x) * slope / maxf(1.0, _vp.size.y)
+	var distance := 4.12 if full else 6.9
+	var basis := frame.transposed() * _turntable.basis
+	# Use the bonnet, roof and boot separately. A full-height box at
+	# the bumper made the head-on view look farther away than the side.
+	for i in 12:
+		var roof := i >= 8
+		var y := _preview_half.y * (1.0 if roof else (0.21 if i >= 4 else -0.98))
+		var x := _preview_half.x if i & 1 else -_preview_half.x
+		var z := _preview_half.z if i & 2 else -_preview_half.z
+		var p := basis * Vector3(x, y + (0.118 if full else 0.0), z * (0.43 if roof else 1.0))
+		distance = maxf(distance, p.z + maxf(absf(p.x - shift * p.z) / width, absf(p.y) / height))
+	return distance
+
+
 func _process(delta: float) -> void:
-	_swing += delta * 0.22
+	if page != Page.CAR or not _orbit.manual:
+		_swing += delta * 0.22
+	if page == Page.CAR:
+		_orbit.update_view(delta, PARK_YAW + sin(_swing) * 0.5)
 	_aim_camera()
 	if GameConfig.online:
 		_lobby_tick()
-	if page == Page.TITLE and _badges != null:
+	if not _launch_pending and page == Page.TITLE and _badges != null:
 		_badges.queue_redraw()                  # blinking prompt
 
 
@@ -267,7 +411,213 @@ func _button(text: String, size: int, stepper: bool = false) -> Button:
 	return b
 
 
+func _view_button(label: String, action: Callable) -> Button:
+	var b := _button(Loc.t(label), 24)
+	b.clip_text = true
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for sn: String in ["normal", "hover", "pressed", "disabled"]:
+		var style := b.get_theme_stylebox(sn) as StyleBoxFlat
+		style.content_margin_left = 4
+		style.content_margin_right = 4
+	b.pressed.connect(action)
+	return b
+
+
+func _build_car_view() -> void:
+	_orbit = GarageOrbit.new()
+	add_child(_orbit)
+	_orbit.changed.connect(_view_changed)
+	_enlarge = _view_button("360° VIEW", _set_enlarged.bind(true))
+	_enlarge.add_theme_color_override("font_color", AMBER)
+	_detail_button = _view_button("LIVERY ON", _toggle_car_detail)
+	_bay_button = _view_button("ROAD", _switch_room)
+	for label: String in ["FRONT", "SIDE", "REAR", "ORBIT"]:
+		_angles.append(_view_button(label, _orbit.choose.bind(_angles.size())))
+	for step in [-1, 1]:
+		var b := _view_button("", _cycle_car.bind(step))
+		b.tooltip_text = Loc.t("PREVIOUS CAR" if step == -1 else "NEXT CAR")
+		b.draw.connect(func() -> void:
+			var at := b.size * 0.5
+			var tip := at + Vector2(step * 10, 0)
+			var base := at - Vector2(step * 9, 0)
+			b.draw_polyline(PackedVector2Array([base + Vector2.UP * 20, tip, base + Vector2.DOWN * 20]), Color.WHITE, 5.0, true))
+		_cycle.append(b)
+
+
+func _switch_room() -> void:
+	if not _orbit.enlarged:
+		return
+	_studio_mode = not _studio_mode
+	_bay.set_active(_studio_mode, _turntable)
+	_show_car_detail()
+	queue_redraw()
+
+
+func _toggle_car_detail() -> void:
+	var id := String(_cars[_car_i]["id"])
+	if not _orbit.enlarged:
+		return
+	if is_instance_valid(_popups):
+		_lamps_up = not _lamps_up
+		if _lamp_motion != null:
+			_lamp_motion.kill()
+		_lamp_motion = _popups.create_tween()
+		var target := 0.0 if _lamps_up else float(_popups.get_meta("lower_by"))
+		_lamp_motion.tween_property(_popups, "rotation:x", target, 0.38).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_show_car_detail()
+		return
+	if not CarCatalog.supports_livery(id):
+		return
+	if not SaveService.set_option("livery_" + id, not CarCatalog.livery_enabled(id)):
+		_detail_button.text = Loc.t("NOT SAVED")
+		return
+	_select_car(_car_i)
+
+
+func _show_car_detail() -> void:
+	if _detail_button == null or _cars.is_empty():
+		return
+	var id := String(_cars[_car_i]["id"])
+	_bay_button.visible = page == Page.CAR and _orbit.enlarged
+	var hinged := is_instance_valid(_popups)
+	_detail_button.visible = _bay_button.visible and (hinged or CarCatalog.supports_livery(id))
+	if _bay_button.visible:
+		_bay_button.text = Loc.t("ROAD" if _studio_mode else "STUDIO")
+		var right := 388.0 if _detail_button.visible else 199.0
+		_place(_bay_button, Rect2(size.x - right - 139.0, 2, 139, 96 if _phone_studio() else 72))
+	if not _detail_button.visible:
+		return
+	var active := _lamps_up if hinged else CarCatalog.livery_enabled(id)
+	if hinged:
+		_detail_button.text = Loc.t("LAMPS UP" if active else "LAMPS DOWN")
+	else:
+		_detail_button.text = Loc.t("LIVERY ON" if active else "LIVERY OFF")
+	_detail_button.add_theme_color_override("font_color", AMBER if active else Color.WHITE)
+	_place(_detail_button, Rect2(size.x - 370, 2, 171, 96 if _phone_studio() else 72))
+
+
+func _cycle_car(step: int) -> void:
+	_select_car(posmod(_car_i + step, _cars.size()))
+
+
+func _set_enlarged(value: bool) -> void:
+	_orbit.cancel()
+	_orbit.enlarged = value
+	_bay.set_active(value and _studio_mode, _turntable)
+	_orbit.manual = true
+	if not value:
+		_orbit.preset = -1
+	_compare.visible = not value
+	_start.visible = not value
+	for b in _car_buttons:
+		b.visible = not value
+	_layout()
+	_view_changed()
+
+
+func _view_changed() -> void:
+	for i in _angles.size():
+		_angles[i].disabled = _orbit.preset == i
+	queue_redraw()
+
+
+func _phone_studio() -> bool:
+	return _orbit.enlarged and size.y >= size.x * 1.6
+
+
+func _view_layout() -> void:
+	_show_car_detail()
+	var full := _orbit.enlarged
+	_orbit.visible = page == Page.CAR
+	_enlarge.visible = page == Page.CAR and not full
+	for b in _cycle + _angles:
+		b.visible = full
+	if not _orbit.visible:
+		return
+	var bottom := _top() - 48.0 if _tall_car_page() else size.y - 112.0
+	var width := size.x if _tall_car_page() else _car_rect(0).position.x - 14
+	_place(_orbit, Rect2(0, 76, size.x if full else width, (size.y - 180.0) if full else bottom - 76))
+	_place(_enlarge, Rect2(28, 86, 198, 72))
+	if not full:
+		return
+	var phone := _phone_studio()
+	if phone:
+		_place(_orbit, Rect2(0, 104, size.x, size.y - 364))
+	# On tablets the swatches can start before the old fixed reserve.
+	# Leave 16 units between the last view and paint, including slants.
+	var row_end := size.x - 18.0 if phone else _paint_rect(0).position.x - 6.0
+	var step := (row_end - 28.0) / _angles.size()
+	if not phone:
+		step = minf(step, 154.0)
+	for i in _angles.size():
+		_place(_angles[i], Rect2(28 + step * i, size.y - (123.0 if phone else 96.0), step - 10.0, 96.0 if phone else 72.0))
+		_angles[i].add_theme_font_size_override("font_size", fit_font_size(_font, _angles[i].text, step - 27.0, 28 if phone else 24, 16))
+	var arrow_width := 90 if phone else 76
+	_place(_cycle[0], Rect2(22, size.y * 0.5 - 45, arrow_width, 90))
+	_place(_cycle[1], Rect2(size.x - 22 - arrow_width, size.y * 0.5 - 45, arrow_width, 90))
+
+
+func _draw_car_view() -> void:
+	var dim := Color(0.025, 0.033, 0.054, 0.92)
+	var clear := Color(dim, 0.0)
+	if _phone_studio():
+		_draw_portrait_view(dim, clear)
+		return
+	var shade := Color(dim, 0.68)
+	_fade(Rect2(0, 0, size.x, 104), dim, shade, true)
+	_fade(Rect2(0, 104, size.x, 52), shade, clear, true)
+	_fade(Rect2(0, size.y - 160, size.x, 160), clear, dim, true)
+	draw_rect(Rect2(0, 19, 9, 52), ACCENT)
+	_text("%02d  /  %02d" % [_car_i + 1, _cars.size()], Vector2(30, 56), 25, AMBER)
+	var model_name := String(_cars[_car_i].name)
+	var title_w := size.x - (691 if _detail_button.visible else 502)
+	_text(model_name, Vector2(153, 58), fit_font_size(_font, model_name, title_w, 38, 22), Color.WHITE)
+	if _paint_failed:
+		_text(Loc.t("NOT SAVED"), Vector2(32, 99), 24, AMBER)
+	elif _orbit.preset < 0:
+		var hint := Loc.t("Drag to rotate and tilt")
+		_text(hint, Vector2(32, 99), 21, Color(1, 1, 1, 0.85))
+
+
+func _draw_portrait_view(dim: Color, clear: Color) -> void:
+	# Keep the middle of the image free for the car at every yaw. Use
+	# the same car ratings as the selection screen.
+	var head := size.y * 0.168
+	var footer := size.y - 475.0
+	var shade := Color(dim, 0.80)
+	_fade(Rect2(0, 0, size.x, head + 121), dim, shade, true)
+	_fade(Rect2(0, head + 121, size.x, 141), shade, clear, true)
+	_fade(Rect2(0, footer - 190, size.x, 236), clear, dim, true)
+	draw_rect(Rect2(0, footer + 46, size.x, size.y - footer - 46), dim)
+	draw_rect(Rect2(0, 22, 10, 56), ACCENT)
+	_text("%02d  /  %02d" % [_car_i + 1, _cars.size()], Vector2(36, 64), 32, AMBER)
+	var car: Dictionary = _cars[_car_i]
+	var title := String(car.name)
+	var note := Loc.t(String(car.tag))
+	draw_rect(Rect2(40, head - 99, 82, 7), ACCENT)
+	_text(title, Vector2(38, head), fit_font_size(_font, title, size.x - 76, 74, 42), Color.WHITE)
+	_text(note, Vector2(42, head + 56), fit_font_size(_font, note, size.x - 84, 32, 22), Color("dce3ed"))
+	if _orbit.preset < 0:
+		_text(Loc.t("Drag to rotate and tilt"), Vector2(43, head + 106), 25, AMBER)
+	var stats := CarCatalog.stats(car)
+	var width := (size.x - 114) * 0.5
+	var i := 0
+	for label: String in stats:
+		var x := 39 + (i % 2) * (width + 36)
+		var y := footer + floorf(i / 2.0) * 63
+		var bar := Rect2(x + 118, y - 16, width - 118, 13)
+		_text(Loc.t(label), Vector2(x, y), 26, Color("e2e5ea"))
+		draw_rect(bar, Color("333c49"))
+		bar.size.x *= float(stats[label])
+		draw_rect(bar, Color.WHITE)
+		i += 1
+	var colour := Loc.t(String(CarCatalog.paints(car.id)[CarCatalog.paint_index(car.id)][0]))
+	var caption := Loc.t("NOT SAVED") if _paint_failed else "%s   /   %s" % [Loc.t("COLOUR"), colour]
+	_text(caption, Vector2(39, size.y - 274), 28, AMBER)
+
+
 func _build_ui() -> void:
+	_build_car_view()
 	for i in _tracks.size():
 		var b := _button(Loc.t(_tracks[i]["name"]), 24)
 		b.pressed.connect(_select_track.bind(i))
@@ -276,6 +626,18 @@ func _build_ui() -> void:
 		var b := _button(_cars[i]["name"], 24)
 		b.pressed.connect(_select_car.bind(i))
 		_car_buttons.append(b)
+	_compare = _button(Loc.t("TEST DRIVE"), 28)
+	_compare.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_compare.clip_text = true
+	_compare.add_theme_color_override("font_color", AMBER)
+	_compare.pressed.connect(set_page.bind(Page.TRIAL))
+	_trial = TrialBoard.new()
+	_trial.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_trial)
+	_trial.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_trial.chosen.connect(func(index: int) -> void:
+		_select_car(index)
+		set_page(Page.CAR))
 	_dir_button = _button("", 18)
 	_dir_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_dir_button.pressed.connect(func() -> void:
@@ -302,10 +664,21 @@ func _build_ui() -> void:
 	var daily := _button(Loc.t("DAILY RALLY"), 34)
 	daily.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	daily.focus_mode = Control.FOCUS_ALL
-	daily.pressed.connect(func() -> void:
-		GameConfig.start_daily(GameConfig.today_in_macau())
-		_on_start())
+	daily.pressed.connect(_launch_race.bind("daily"))
 	_main_buttons.append(daily)
+	var series_button := _button(Loc.t("WEEKLY & CUPS"), 32)
+	series_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	series_button.focus_mode = Control.FOCUS_ALL
+	series_button.pressed.connect(set_page.bind(Page.SERIES))
+	_main_buttons.append(series_button)
+	_series = SeriesBoard.new()
+	_series.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_series)
+	_series.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_series.start_requested.connect(func(group: int, car_id: String) -> void:
+		if page == Page.SERIES and not get_tree().root.has_node(LoadingOverlay.NODE_NAME):
+			MountainSeries.begin(group, car_id, _series.week)
+			_on_start())
 	for mi: int in MODE_MENU:
 		var b := _button(Loc.t(_mode_entry(mi)[0]), 24)
 		b.pressed.connect(_pick_mode.bind(mi))
@@ -319,14 +692,20 @@ func _build_ui() -> void:
 	_lang_button.pressed.connect(func() -> void:
 		SaveService.set_option("lang_en", Loc.lang != "en")
 		Loc.lang = "en" if Loc.lang != "en" else "zh"
+		web.remember_language(Loc.lang)
 		get_tree().reload_current_scene())
+	_lang_button.set_meta("key", "language")
 	_set_buttons.append(_lang_button)
-	for key: String in ["music", "quality", "easy", "auto_gas", "auto_brake", "steer_assist", "drift_assist", "steer_sense", "tilt", "tilt_level", "corner_cues", "brake_test"]:
+	for key: String in ["racing_line", "balanced", "easy", "steer_assist", "auto_brake",
+			"drift_assist", "auto_gas", "corner_cues", "corner_feedback", "steer_sense", "pedals",
+			"tilt", "tilt_level", "music", "quality", "brake_test"]:
 		var sb := _button("", 22, key in ["auto_brake", "steer_assist"])
 		if sb is AssistStepper:
 			(sb as AssistStepper).level_changed.connect(func(level: int) -> void: _toggle_setting(key, level))
 		else:
 			sb.pressed.connect(_toggle_setting.bind(key))
+		if key == "racing_line":
+			sb.draw.connect(_draw_line_icon.bind(sb))
 		sb.set_meta("key", key)
 		_set_buttons.append(sb)
 	# Takes the next free cell of the course grid.
@@ -342,6 +721,8 @@ func _build_ui() -> void:
 		_paint_buttons.append(pb)
 	_clear_button = _button(Loc.t("CLEAR RECORDS"), 22)
 	_clear_button.pressed.connect(_on_clear_pressed)
+	_clear_button.set_meta("key", "clear")
+	_clear_button.add_theme_color_override("font_color", Color("ffa09a"))
 	_set_buttons.append(_clear_button)
 	_start = _primary_button(Loc.t("START"), 40)
 	_start.pressed.connect(advance)
@@ -366,13 +747,26 @@ func _primary_button(label: String, font_size: int) -> Button:
 
 ## Show one page: only its own controls are visible.
 func set_page(p: int) -> void:
-	page = clampi(p, Page.TITLE, Page.LOBBY)
+	_disarm_clear()
+	_paint_failed = false
+	page = clampi(p, Page.TITLE, Page.TRIAL)
+	_orbit.reset()
+	_bay.set_active(false, _turntable)
+	_turntable.basis = _road_frame.rotated(_road_frame.y, PARK_YAW)
+	_view_changed()
+	_compare.visible = page == Page.CAR
+	_trial.visible = page == Page.TRIAL
+	if _trial.visible:
+		_trial.open(_car_i)
+	_series.visible = page == Page.SERIES
+	if _series.visible:
+		_series.open()
 	if page == Page.LOBBY and not GameConfig.online:
 		page = Page.MODE
 	var link := NetLink.ensure(get_tree()) if GameConfig.online and page == Page.LOBBY else NetLink.get_link(get_tree())
 	if link != null:
 		# the room list listens to every room; in a room, the car and course pages keep the seat
-		var keep := GameConfig.online and (page == Page.LOBBY or (link.is_open() and (page == Page.CAR or page == Page.COURSE)))
+		var keep := GameConfig.online and (page == Page.LOBBY or (link.is_open() and page in [Page.CAR, Page.COURSE, Page.TRIAL]))
 		if not keep:
 			link.leave()
 		link.watch(GameConfig.online and page == Page.LOBBY and not link.is_open())
@@ -397,6 +791,8 @@ func set_page(p: int) -> void:
 	_start.visible = page == Page.CAR or page == Page.COURSE
 	if page == Page.CAR:
 		_prefetch_beside(_car_i)
+		if GameConfig.traffic:
+			ContentPacks.ensure(get_tree(), ContentPacks.for_conditions(""))
 	_prefetch_course()
 	_start.text = Loc.t("START" if page == Page.COURSE or GameConfig.rally else "NEXT")
 	if (page == Page.COURSE or page == Page.CAR) and GameConfig.online:
@@ -410,11 +806,16 @@ func set_page(p: int) -> void:
 
 
 func go_back() -> void:
+	if _orbit.enlarged:
+		_set_enlarged(false)
+		return
 	match page:
 		Page.MAIN:
 			set_page(Page.TITLE)
-		Page.MODE, Page.SETTINGS:
+		Page.MODE, Page.SETTINGS, Page.SERIES:
 			set_page(Page.MAIN)
+		Page.TRIAL:
+			set_page(Page.CAR)
 		Page.LEVEL:
 			set_page(Page.MODE)
 		Page.CAR:
@@ -498,8 +899,10 @@ func _build_lobby() -> void:
 		GameConfig.weather = TrackTheme.WEATHERS[(k + 1) % TrackTheme.WEATHERS.size()]
 		SaveService.set_number("weather", TrackTheme.WEATHERS.find(GameConfig.weather))
 		_refresh_conditions())
-	GameConfig.time_of_day = TrackTheme.TIMES[clampi(SaveService.number("time_of_day", 0), 0, TrackTheme.TIMES.size() - 1)]
-	GameConfig.weather = TrackTheme.WEATHERS[clampi(SaveService.number("weather", 0), 0, TrackTheme.WEATHERS.size() - 1)]
+	# Returning from a challenge already restored the exact free-race setup.
+	if MountainSeries.returning < 0:
+		GameConfig.time_of_day = TrackTheme.TIMES[clampi(SaveService.number("time_of_day", 0), 0, TrackTheme.TIMES.size() - 1)]
+		GameConfig.weather = TrackTheme.WEATHERS[clampi(SaveService.number("weather", 0), 0, TrackTheme.WEATHERS.size() - 1)]
 	_refresh_conditions()
 
 
@@ -624,9 +1027,7 @@ func _go_race() -> void:
 	var link := NetLink.get_link(get_tree())
 	if link != null:
 		link.watch(false)
-		link.room.racing = true
-		link.room.ready = false
-		link.room.announce()
+		link.room.begin(GameConfig.online_nonce)
 	GameConfig.menu_page = Page.LOBBY
 	GameConfig.start_pressed_ms = Time.get_ticks_msec()
 	var td := TrackCatalog.get_def(GameConfig.track_id)
@@ -639,7 +1040,8 @@ func _lobby_tick() -> void:
 	if link == null:
 		return
 	if link.is_open():
-		link.room.racing = false
+		if link.room.racing:
+			return
 		_sync_room()
 		var r := link.room
 		if r.seat == NetRoom.Seat.TWO and r.has_peer():
@@ -760,11 +1162,18 @@ func _draw_lobby() -> void:
 
 ## The page's main action (START / NEXT button, Enter).
 func advance() -> void:
+	if _orbit.enlarged:
+		_set_enlarged(false)
+		return
 	match page:
 		Page.TITLE:
 			set_page(Page.MAIN)
 		Page.MAIN:
 			_quick_play()
+		Page.TRIAL:
+			_trial.toggle()
+		Page.SERIES:
+			_series.launch()
 		Page.MODE:
 			set_page(Page.LEVEL if _plain_versus() else Page.CAR)
 		Page.LEVEL:
@@ -803,7 +1212,10 @@ func _pick_mode(i: int) -> void:
 
 
 func _pick_paint(i: int) -> void:
-	CarCatalog.set_paint_index(String(_cars[_car_i]["id"]), i)
+	if not CarCatalog.set_paint_index(String(_cars[_car_i]["id"]), i):
+		_paint_failed = true
+		queue_redraw()
+		return
 	_select_car(_car_i)
 
 
@@ -830,6 +1242,12 @@ func _refresh_paints() -> void:
 
 ## Swatch `i`: a row under the car's figures.
 func _paint_rect(i: int) -> Rect2:
+	if _phone_studio():
+		var span := (size.x - 46.0) / MAX_PAINTS
+		return Rect2(28 + i * span, size.y - 239, span - 10, 92)
+	if _orbit.enlarged:
+		var cell := minf(84.0, (size.x - 506.0) / MAX_PAINTS)
+		return Rect2(size.x - 18.0 - cell * (MAX_PAINTS - i), size.y - 96.0, cell - 10, 72.0)
 	var pw := _car_panel_w()
 	var w := minf(72.0, (pw - (MAX_PAINTS - 1) * 10.0) / MAX_PAINTS)
 	return Rect2(_car_rect(0).position.x + i * (w + 10.0), _top() + _car_rows() * CAR_PITCH + 14.0 + 30.0 + 4 * CAR_STAT_PITCH + 30.0, w, 64.0)
@@ -842,6 +1260,7 @@ func _pick_level(level: int) -> void:
 
 
 func _toggle_setting(key: String, level: int = 0) -> void:
+	_disarm_clear()
 	match key:
 		"music":
 			var on := not SaveService.option("music", true)
@@ -850,12 +1269,22 @@ func _toggle_setting(key: String, level: int = 0) -> void:
 				_music.stream_paused = not on
 		"quality":
 			SaveService.set_option("quality_low", not SaveService.option("quality_low", false))
+		"balanced":
+			ControlPrefs.set_balanced()
 		"easy":
 			ControlPrefs.set_easy(not ControlPrefs.easy())
 		"auto_gas":
 			ControlPrefs.auto_gas = not ControlPrefs.auto_gas
+		"corner_feedback":
+			ControlPrefs.corner_feedback = not ControlPrefs.corner_feedback
 		"corner_cues":
 			ControlPrefs.corner_cues = not ControlPrefs.corner_cues
+		"racing_line":
+			ControlPrefs.racing_line = not ControlPrefs.racing_line
+		"pedals":
+			if not has_node("PedalEditor"):
+				PedalEditor.new().open_on(self, web)
+			return
 		"brake_test":
 			if not has_node("BrakePreview"):
 				var preview := preload("res://game/scripts/ui/brake_preview.gd").new()
@@ -876,6 +1305,16 @@ func _toggle_setting(key: String, level: int = 0) -> void:
 			ControlPrefs.tilt_level = (ControlPrefs.tilt_level + 1) % ControlPrefs.TILT_LOCK_DEG.size()
 	ControlPrefs.save()
 	_refresh_settings()
+	_layout()
+
+
+## Repeat the chevrons painted on the road so the switch is easy to recognise.
+func _draw_line_icon(button: Button) -> void:
+	var ink := Color(0.23, 0.94, 0.76) if ControlPrefs.racing_line else Color(1, 1, 1, 0.36)
+	var tip := Vector2(button.size.x - 38.0, button.size.y * 0.5 - 12.0)
+	for i in 2:
+		button.draw_polyline(PackedVector2Array([tip + Vector2(-13, 9), tip, tip + Vector2(13, 9)]), ink, 5.0, true)
+		tip.y += 13.0
 
 
 func _refresh_settings() -> void:
@@ -886,12 +1325,21 @@ func _refresh_settings() -> void:
 				b.text = Loc.t("MUSIC: ON" if SaveService.option("music", true) else "MUSIC: OFF")
 			"quality":
 				b.text = Loc.t("QUALITY: LOW" if SaveService.option("quality_low", false) else "QUALITY: AUTO")
+			"balanced":
+				b.text = Loc.t("BALANCED   5 / 5   ON" if ControlPrefs.balanced() else "BALANCED   5 / 5")
+				b.add_theme_color_override("font_color", Color("57f2cc") if ControlPrefs.balanced() else Color("ffcf70"))
 			"easy":
 				b.text = Loc.t("EASY MODE: ON" if ControlPrefs.easy() else "EASY MODE: OFF").get_slice("（", 0)
 			"auto_gas":
 				b.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
+			"racing_line":
+				b.text = Loc.t("RACING LINE: ON  (TIME ATTACK)" if ControlPrefs.racing_line else "RACING LINE: OFF  (TIME ATTACK)")
+			"corner_feedback":
+				b.text = Loc.t("CORNER FEEDBACK: ON" if ControlPrefs.corner_feedback else "CORNER FEEDBACK: OFF")
 			"corner_cues":
 				b.text = Loc.t("CORNER CUES ON" if ControlPrefs.corner_cues else "CORNER CUES OFF")
+			"pedals":
+				b.text = Loc.t("TOUCH LAYOUT")
 			"brake_test":
 				b.text = Loc.t("BRAKE TEST")
 			"auto_brake":
@@ -909,6 +1357,50 @@ func _refresh_settings() -> void:
 				b.modulate.a = 1.0 if ControlPrefs.tilt else 0.45
 
 
+# The racing line stays beside language on the first row. Both assist
+# steppers share a column with the one-touch pair and the beginner preset.
+const SETTINGS_COLUMNS := [
+	["balanced", "steer_assist", "auto_brake", "drift_assist", "auto_gas", "easy"],
+	["racing_line", "corner_cues", "corner_feedback", "steer_sense", "tilt", "tilt_level"],
+	["language", "music", "quality", "pedals", "brake_test", "clear"],
+]
+const SETTING_GROUPS := ["ASSIST LEVELS", "LINE & CONTROLS", "PREFERENCES"]
+
+
+func _layout_settings() -> void:
+	if size.x < 1060.0:
+		var h := clampf((size.y - 122.0 - 8.0 * 10.0) / 9.0, 48.0, 84.0)
+		_grid(_set_buttons, 2, Vector2(425, h), _grid_top(9, h, 10.0), 10.0)
+		return
+	var w := minf((size.x - 116) / 3, 424.0)
+	var x0 := (size.x - w * 3 - 48.0) * 0.5
+	var h := minf(84.0, (size.y - 150.0 - 5 * 11) / 6)
+	for b: Button in _set_buttons:
+		var key := String(b.get_meta("key"))
+		for col in SETTINGS_COLUMNS.size():
+			var row: int = SETTINGS_COLUMNS[col].find(key)
+			if row < 0:
+				continue
+			var extra := 9.0 if key == "clear" else 0.0
+			b.clip_text = true
+			_place(b, Rect2(x0 + col * (w + 24.0), 128 + row * (h + 11) + extra, w, h - extra))
+			var style := b.get_theme_stylebox("normal") as StyleBoxFlat
+			style.bg_color = Color("331f29fa") if key == "clear" else Color("101c2af0")
+			style.border_color = Color("ec7566") if key == "clear" else (AMBER if col == 0 and row < 3 else Color("43576d"))
+			break
+
+
+func _draw_settings_groups() -> void:
+	if size.x < 1060.0:
+		return
+	var w := minf((size.x - 116) / 3, 424.0)
+	var x0 := (size.x - w * 3 - 48.0) * 0.5
+	for col in SETTING_GROUPS.size():
+		var x := x0 + col * (w + 24.0)
+		_text("0%d" % (col + 1), Vector2(x + 4.0, 109), 21, AMBER)
+		_text(Loc.t(SETTING_GROUPS[col]), Vector2(x + 54.0, 109), 23, Color.WHITE)
+
+
 ## Centred grid of equal buttons.
 func _grid(buttons: Array[Button], cols: int, cell: Vector2, top: float, gap: float = 14.0) -> void:
 	var w := minf(cell.x, (size.x - 56.0 - gap * (cols - 1)) / cols)
@@ -924,6 +1416,7 @@ func _grid_top(rows: int, cell_h: float, gap: float = 14.0) -> float:
 
 
 func _layout() -> void:
+	_view_layout()
 	var vp := size
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	var top := _top()
@@ -960,11 +1453,15 @@ func _layout() -> void:
 		_refresh_paints()                       # the swatches follow a resize too (a phone turned round)
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
 	var start_x := vp.x * 0.5 - start_w * 0.5
-	if page == Page.CAR and not _tall_car_page():
-		# keep clear of the car list's colour swatches on narrower landscape screens (951 x 640 overlapped)
-		start_x = maxf(28.0, minf(start_x, _car_rect(0).position.x - 24.0 - start_w))
+	if page == Page.CAR:
+		var space := vp.x if _tall_car_page() else _car_rect(0).position.x
+		start_w = minf(300.0, (space - 80.0) * 0.5)
+		start_x = space * 0.5 + 12.0
+		_place(_compare, Rect2(space * 0.5 - 12.0 - start_w, vp.y - 108, start_w, 80))
+		_compare.add_theme_font_size_override("font_size", fit_font_size(_font, _compare.text, start_w - 32, 28, 16))
 	_place(_start, Rect2(start_x, vp.y - 108, start_w, 80))
-	_grid(_main_buttons, 1, Vector2(440.0, 104.0), _grid_top(_main_buttons.size(), 104.0, 22.0), 22.0)
+	var main_h := minf(100.0, (size.y - 108.0 - 4 * 14.0) / 5)
+	_grid(_main_buttons, 1, Vector2(440.0, main_h), _grid_top(_main_buttons.size(), main_h))
 	var mode_rows := int(ceil(_mode_buttons.size() / 2.0))
 	var mode_h := clampf((size.y - 92.0 - 16.0 - 14.0 * (mode_rows - 1)) / mode_rows, 64.0, 96.0)
 	_grid(_mode_buttons, 2, Vector2(410.0, mode_h), _grid_top(mode_rows, mode_h))
@@ -1001,9 +1498,7 @@ func _layout() -> void:
 			var lsb := _level_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat
 			lsb.border_color = ACCENT if i + 1 == GameConfig.versus else Color(1, 1, 1, 0.18)
 			lsb.content_margin_bottom = 30.0
-	var set_rows := int(ceil(_set_buttons.size() / 2.0))
-	var set_h := clampf((size.y - 92.0 - 16.0 - 14.0 * (set_rows - 1)) / set_rows, 48.0, 70.0)
-	_grid(_set_buttons, 2, Vector2(410.0, set_h), _grid_top(set_rows, set_h))
+	_layout_settings()
 	for i in _mode_buttons.size():
 		for sn: String in ["normal", "hover"]:           # the current mode is lit; the description sits under the name
 			var msb := _mode_buttons[i].get_theme_stylebox(sn) as StyleBoxFlat
@@ -1011,7 +1506,8 @@ func _layout() -> void:
 			msb.content_margin_bottom = 30.0
 		_mode_buttons[i].add_theme_font_size_override("font_size", fit_font_size(_font, _mode_buttons[i].text, _mode_buttons[i].size.x - 36.0, 26, 14))
 	for b: Button in _set_buttons:
-		b.add_theme_font_size_override("font_size", fit_font_size(_font, b.text, b.size.x - 36.0, 22, 12))
+		var padding := 84.0 if b.get_meta("key", "") == "racing_line" else 36.0
+		b.add_theme_font_size_override("font_size", fit_font_size(_font, b.text, b.size.x - padding, 22, 12))
 	# Direction lives in the top bar: the row it used to take under the course card goes to the list,
 	# which keeps the course buttons a comfortable touch size as courses are added.
 	_place(_dir_button, Rect2(vp.x - 28 - 150 - 12 - 196, 4, 196, 56))
@@ -1022,6 +1518,8 @@ func _layout() -> void:
 		_place(_len_button, Rect2(vp.x - 28 - 196, 70, 196, 46))
 	# 74: ~40 px tall on a landscape phone (was 56: 30 px); 64 where the course length button sits under it
 	var back_h := 64.0 if page == Page.COURSE and vp.x < 1150.0 else 74.0
+	if _phone_studio():
+		back_h = 96.0
 	_place(_back, Rect2(vp.x - 28 - 150, 2, 150, back_h))
 	_place(_random_button, _track_rect(_tracks.size()))
 	_random_button.add_theme_font_size_override("font_size", fit_font_size(_font, _random_button.text, _track_rect(_tracks.size()).size.x - 16.0, 24, 12))
@@ -1037,7 +1535,9 @@ func _layout() -> void:
 			_place(show, Rect2(0, 70, vp.x, _top() - 118.0))      # stacked: car on top, lists underneath
 		if _cam != null:
 			# car list on the right: the car moves left; upright title: clear of the signboard
-			_cam.h_offset = 1.5 if page == Page.CAR and _scene_fills() else (-0.9 if page == Page.TITLE and ScreenFit.is_tall_canvas(vp) else 0.0)
+			_cam.h_offset = 1.5 if page == Page.CAR and _scene_fills() and not _orbit.enlarged else (-0.9 if page == Page.TITLE and ScreenFit.is_tall_canvas(vp) else 0.0)
+			if _launch_pending:
+				_cam.h_offset = -1.48
 			var sr := show.size
 			_cam.fov = ScreenFit.fov_for_aspect(38.0, sr.x / maxf(sr.y, 1.0))
 	queue_redraw()
@@ -1077,7 +1577,7 @@ func _track_rect(i: int) -> Rect2:
 ## The 3D scene covers the whole page, except on an upright canvas while choosing a car or a course
 ## (there the lists need the lower half, so the scene takes a band on top).
 func _scene_fills() -> bool:
-	return not (ScreenFit.is_tall_canvas(size) and (page == Page.CAR or page == Page.COURSE))
+	return not (_tall_car_page() or (ScreenFit.is_tall_canvas(size) and page == Page.COURSE))
 
 
 ## Rectangle that fades from `c0` (left / top) to `c1` (right / bottom).
@@ -1104,7 +1604,7 @@ func _car_rect(i: int) -> Rect2:
 
 
 func _tall_car_page() -> bool:
-	return page == Page.CAR and ScreenFit.is_tall_canvas(size)
+	return page == Page.CAR and not _orbit.enlarged and ScreenFit.is_tall_canvas(size) and size.y >= 1000
 
 
 ## Y where the two lists start. On a tall canvas (opened foldable held upright) the showroom takes
@@ -1112,9 +1612,15 @@ func _tall_car_page() -> bool:
 func _top() -> float:
 	if _tall_car_page():
 		return 118.0 + clampf(size.y - 118.0 - _car_rows() * CAR_PITCH - 230.0 - 130.0, 200.0, 620.0)     # more room for the car
-	if ScreenFit.is_tall_canvas(size):
+	if page != Page.CAR and ScreenFit.is_tall_canvas(size):
 		return 118.0 + clampf(size.y - 118.0 - 6.0 * 84.0 - 180.0 - 120.0, 200.0, 460.0)
 	return 118.0
+
+
+func _disarm_clear() -> void:
+	if _clear_armed_ms != 0:
+		_clear_armed_ms = 0
+		_clear_button.text = Loc.t("CLEAR RECORDS")
 
 
 ## Clearing records cannot be undone, so it takes two presses within 4 s.
@@ -1217,17 +1723,40 @@ func _select_track(i: int) -> void:
 
 
 func _select_car(i: int) -> void:
+	_paint_failed = false
+	if _car_i != i:
+		_lamps_up = true
+	if _lamp_motion != null:
+		_lamp_motion.kill()
+		_lamp_motion = null
+	_popups = null
 	_car_i = i
+	var spec := CarCatalog.make_spec(_cars[i])
+	_preview_half = Vector3(spec.width * 0.5 + 0.122, 0.756, spec.length * 0.5 + 0.107)
 	GameConfig.car_id = _cars[i]["id"]
 	for k in _car_buttons.size():
 		_car_buttons[k].disabled = k == i
+	_bay.clear_car()
 	for c in _turntable.get_children():
 		c.queue_free()
 	var need := ContentPacks.for_car(String(_cars[i]["id"]))
 	if need.is_empty() or _car_failed.has(i):
 		var holder := Node3D.new()
 		_turntable.add_child(holder)
-		CarVisualBuilder.build_visual(holder, CarCatalog.make_spec(_cars[i]), CarCatalog.look(_cars[i], CarCatalog.paint_index(String(_cars[i]["id"]))))
+		CarVisualBuilder.build_visual(holder, spec, CarCatalog.player_look(_cars[i]))
+		_popups = holder.get_node_or_null("Visual/Body/Popups") as MeshInstance3D
+		if _popups != null and not _lamps_up:
+			_popups.rotation.x = _popups.get_meta("lower_by")
+		if not _car_failed.has(i):
+			_bay.retain_finishes(GameConfig.car_id, holder)
+		if not _preview_sun.is_zero_approx():
+			# The phone showroom disables shadow maps. Cast from the same
+			# fixed light as the paint while the turntable rotates.
+			var patch := holder.get_node("Visual/ContactShadow") as MeshInstance3D
+			var shadow := patch.material_override as ShaderMaterial
+			shadow.set_shader_parameter("to_sun", _preview_sun)
+			shadow.set_shader_parameter("cast_strength", 0.48)
+		_bay.fit(holder)
 		_car_dl = -1.0
 		_prefetch_beside(i)
 	else:
@@ -1235,6 +1764,7 @@ func _select_car(i: int) -> void:
 		# stays empty with a loading line until the model has arrived.
 		_car_dl = 0.0
 		_fetch_car(i, need)
+	_show_car_detail()
 	_refresh_paints()
 	queue_redraw()
 	if _badges != null:
@@ -1308,6 +1838,9 @@ func _on_start() -> void:
 		return
 	if GameConfig.daily_date.is_empty():
 		GameConfig.rally_seed = 0
+		if GameConfig.rally:
+			var seed_text := web.query_param("seed") if not GameConfig.query_applied else ""
+			GameConfig.rally_seed = seed_text.to_int() if seed_text.is_valid_int() else randi_range(1, 999999)
 	GameConfig.menu_page = Page.MAIN      # coming back from the race lands on the main menu
 	GameConfig.start_pressed_ms = Time.get_ticks_msec()
 	# Show the loading card first: the course build below blocks for seconds on a phone.
@@ -1317,6 +1850,8 @@ func _on_start() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _launch_pending:
+		return
 	if get_tree().root.has_node(LoadingOverlay.NODE_NAME):
 		return
 	# Title screen: any tap, click or key goes on.
@@ -1338,20 +1873,36 @@ func _leave_title() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _launch_pending:
+		return
 	if get_tree().root.has_node(LoadingOverlay.NODE_NAME):
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key := (event as InputEventKey).keycode
-		if key == KEY_ENTER or key == KEY_KP_ENTER or key == KEY_SPACE:
+		if page == Page.CAR and key == KEY_V:
+			_set_enlarged(not _orbit.enlarged)
+		elif _orbit.enlarged and key in [KEY_1, KEY_2, KEY_3, KEY_4]:
+			_orbit.choose(key - KEY_1)
+		elif key == KEY_ENTER or key == KEY_KP_ENTER or key == KEY_SPACE:
 			advance()
 		elif key == KEY_ESCAPE or key == KEY_BACKSPACE:
 			go_back()
+		elif page == Page.CAR and key == KEY_T and not _orbit.enlarged:
+			set_page(Page.TRIAL)
+		elif page == Page.TRIAL and key in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]:
+			_trial.cycle(0 if key in [KEY_UP, KEY_DOWN] else 1, 1 if key in [KEY_RIGHT, KEY_DOWN] else -1)
+		elif page == Page.TRIAL and key in [KEY_A, KEY_B]:
+			_trial.use[0 if key == KEY_A else 1].pressed.emit()
+		elif page == Page.SERIES and key in [KEY_LEFT, KEY_RIGHT]:
+			_series.cycle(1 if key == KEY_RIGHT else -1)
+		elif page == Page.SERIES and key in [KEY_UP, KEY_DOWN]:
+			_series.select(1 - _series.group)
 		elif page == Page.COURSE and (key == KEY_UP or key == KEY_DOWN):
 			_select_track(posmod(_track_i + (1 if key == KEY_DOWN else -1), _tracks.size()))
 		elif page == Page.COURSE and key == KEY_R:
 			_dir_button.pressed.emit()
 		elif page == Page.CAR and (key == KEY_LEFT or key == KEY_RIGHT or key == KEY_UP or key == KEY_DOWN):
-			_select_car(posmod(_car_i + (1 if key == KEY_RIGHT or key == KEY_DOWN else -1), _cars.size()))
+			_cycle_car(1 if key == KEY_RIGHT or key == KEY_DOWN else -1)
 		elif page == Page.MODE and (key == KEY_UP or key == KEY_DOWN):
 			GameConfig.set_mode_index(MODE_MENU[posmod(_mode_entry_index() + (1 if key == KEY_DOWN else -1), MODE_MENU.size())])
 			SaveService.set_number("versus", GameConfig.mode_index())
@@ -1364,6 +1915,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # ---------- drawing ----------
 func _draw() -> void:
+	if _launch_pending:
+		return
+	if _orbit != null and _orbit.enlarged:
+		_draw_car_view()
+		return
 	var vp := size
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	var clear := Color(INK.r, INK.g, INK.b, 0.0)
@@ -1395,6 +1951,8 @@ func _draw() -> void:
 	if page == Page.CAR or page == Page.COURSE:
 		sub += "  /  " + Loc.t("ONLINE BATTLE" if GameConfig.online else MODES[GameConfig.mode_index()][0])
 	_text(sub, Vector2(288, 44), fit_font_size(_font, sub, vp.x - 288.0 - (400.0 if page == Page.COURSE else 200.0), 24, 11), Color(1, 1, 1, 0.92))
+	if page == Page.SETTINGS:
+		_draw_settings_groups()
 	if page != Page.CAR and page != Page.COURSE:
 		return
 	_text(Loc.t("CAR"), Vector2(_car_rect(0).position.x if page == Page.CAR else vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
@@ -1423,7 +1981,10 @@ func _draw() -> void:
 		draw_rect(Rect2(cx + 76, y, (col_w - 76) * float(stats[label]), 12), Color.WHITE)
 		row += 1
 	if page == Page.CAR and _paint_buttons[0].visible:
-		_text(Loc.t("COLOUR"), _paint_rect(0).position + Vector2(0, -8), 15, Color(1, 1, 1, 0.6))
+		if _paint_failed:
+			_text(Loc.t("NOT SAVED"), _paint_rect(0).position + Vector2(0, -8), 17, AMBER)
+		else:
+			_text(Loc.t("COLOUR"), _paint_rect(0).position + Vector2(0, -8), 15, Color(1, 1, 1, 0.6))
 	var hint := Loc.t("Enter = next   Esc = back   arrows = choose")
 	if DisplayServer.is_touchscreen_available():
 		hint = ""                             # a phone has no keys to press
@@ -1470,6 +2031,11 @@ func _draw_course_card(col_w: float) -> void:
 	var best := SaveService.best_ms(record_key, _cars[_car_i]["id"])
 	_text(Loc.t("BEST"), Vector2(tx, ty + 108), 14, Color(1, 1, 1, 0.5))
 	_text(SaveService.format_ms(best), Vector2(tx, ty + 132), 22, Color(1.0, 0.86, 0.3))
+	if GameConfig.versus == 0 and not GameConfig.traffic and not GameConfig.online:
+		var links := SaveService.best_link(record_key, _cars[_car_i]["id"])
+		if links > 0:
+			var label := Loc.t("LINK BEST   x%d") % links
+			_text(label, Vector2(tx + 144, ty + 130), fit_font_size(_font, label, col_w - tx - 122.0, 19, 12), Color("67e2be"))
 	var pace := GameConfig.pace_ms(run_key)
 	var medal := Medals.rank_for(best, pace)
 	var goal := Medals.next_rank(medal)
@@ -1489,6 +2055,8 @@ func _text(s: String, baseline: Vector2, fs: int, col: Color) -> void:
 ## Records at a glance: two dots per course (forward, reverse) for the selected car, filled in the
 ## medal colour that car has earned there, hollow when it has none yet.
 func _draw_badges() -> void:
+	if _launch_pending:
+		return
 	if page == Page.CAR and _car_dl >= 0.0 and _cam != null and _turntable != null:
 		var at := _cam.unproject_position(_turntable.global_position + Vector3.UP * 0.7)
 		var lt := Loc.t("Loading car  %d%%") % int(_car_dl * 100.0) if _car_dl > 0.0 else Loc.t("Loading car...")

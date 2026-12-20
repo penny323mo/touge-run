@@ -1,5 +1,8 @@
 # EVIDENCE INDEX
 
+> 2026-12-20　[Touge Run EVO 1 · R10 實拍及驗收](specs/evolution/EVIDENCE_INDEX.md)　以下保留舊版紀錄。
+
+
 更新：2026-11-24（build `0.1.0-m0+7797e5a0`；最新測試 `B160-20261124-053805`）
 
 | 證據 | 路徑 | 對應 |

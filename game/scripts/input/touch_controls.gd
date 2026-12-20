@@ -1,8 +1,8 @@
 class_name TouchControls
 extends Control
 ## Landscape mobile driving controls (Master Plan §8.3–8.5). Drawn procedurally (no assets).
-## Left half: floating analog steering stick (appears where the thumb lands, MOBA-style).
-## Right side: GAS / BRAKE / DRIFT. Top right: RESET / pause.
+## Steering side: floating analog steering stick (appears where the thumb lands, MOBA-style).
+## Pedal side: GAS / BRAKE / DRIFT. Top right: RESET / pause.
 ## Real multi-touch: every InputEventScreenTouch/Drag carries a finger index; TouchState tracks each.
 ## Mouse events (incl. touch->mouse emulation) are ignored here so a finger never counts twice.
 
@@ -13,13 +13,15 @@ const STICK_CURVE := 1.35  ## > 1 = finer control near the centre
 
 var touch: TouchState
 var snow_contrast := false
+var pedals := PedalLayout.new()
+var preview := false
 ## True while a full-screen panel (pause, results, rotate prompt) is up: the driving controls are
 ## neither drawn nor pressable, so they cannot sit on top of the panel's buttons.
 var suppressed: bool = false:
 	set(v):
 		if v != suppressed:
 			suppressed = v
-			queue_redraw()
+			clear_input()
 var safe_insets: Rect2 = Rect2()  ## position = (left, top), size = (right, bottom) in canvas px
 var _btn: Dictionary = {}         ## Ctl -> {"c": Vector2 centre, "r": float radius}
 var _stick_zone: Rect2 = Rect2()  ## where a touch starts the floating stick
@@ -39,13 +41,26 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_font = ThemeDB.fallback_font
-	visible = DisplayServer.is_touchscreen_available()   # keyboard-only desktops get a clean screen
-	get_viewport().size_changed.connect(_layout)
+	pedals.load_saved()
+	visible = preview or DisplayServer.is_touchscreen_available()   # keyboard-only desktops get a clean screen
+	get_viewport().size_changed.connect(_resize)
 	_layout()
 
 
 func set_safe_insets(left: float, top: float, right: float, bottom: float) -> void:
 	safe_insets = Rect2(left, top, right, bottom)
+	_resize()
+
+
+func clear_input() -> void:
+	if touch != null:
+		touch.clear_all()
+	_stick_finger = -1
+	queue_redraw()
+
+
+func _resize() -> void:
+	clear_input()
 	_layout()
 
 
@@ -55,26 +70,21 @@ func _layout() -> void:
 	var t := safe_insets.position.y + 16.0
 	var r := vp.x - safe_insets.size.x - 24.0
 	var b := vp.y - safe_insets.size.y - 20.0
-	# Right thumb cluster: one big accelerator with brake and drift on an arc around it.
-	var gr := clampf(vp.y * 0.15, 86.0, 124.0)
-	var gas_c := Vector2(r - gr - 6.0, b - gr - 4.0)
-	_btn = {
-		Ctl.GAS: {"c": gas_c, "r": gr},
-		Ctl.BRAKE: {"c": gas_c + Vector2(-gr * 1.95, gr * 0.2), "r": gr * 0.74},
-		Ctl.DRIFT: {"c": gas_c + Vector2(-gr * 1.2, -gr * 1.55), "r": gr * 0.66},
-		Ctl.PAUSE: {"c": Vector2(r - 44.0, t + 44.0), "r": 42.0},
-		Ctl.RESET: {"c": Vector2(r - 150.0, t + 44.0), "r": 42.0},
-	}
+	_btn = pedals.buttons_for(vp, safe_insets)
+	if not preview:
+		_btn[Ctl.PAUSE] = {"c": Vector2(r - 44.0, t + 44.0), "r": 42.0}
+		_btn[Ctl.RESET] = {"c": Vector2(r - 150.0, t + 44.0), "r": 42.0}
 	_stick_radius = clampf(vp.y * 0.135, 78.0, 120.0)
-	# Whole left 46% of the screen below the top HUD strip starts the stick.
-	_stick_zone = Rect2(0.0, vp.y * 0.24, vp.x * 0.46, vp.y * 0.76)
-	_stick_home = Vector2(l + _stick_radius * 1.55, b - _stick_radius * 1.35)
+	var width := vp.x * PedalLayout.STICK_WIDTH
+	_stick_zone = Rect2(vp.x - width if pedals.left else 0.0, vp.y * 0.24, width, vp.y * 0.76)
+	var home := r - _stick_radius * 1.55 if pedals.left else l + _stick_radius * 1.55
+	_stick_home = Vector2(home, b - _stick_radius * 1.35)
 	queue_redraw()
 
 
 func _in_button(c: int, p: Vector2, grow: float = 0.0) -> bool:
 	var d: Dictionary = _btn[c]
-	return p.distance_to(d["c"]) <= float(d["r"]) * 1.08 + grow
+	return p.distance_to(d["c"]) <= float(d["r"]) * PedalLayout.HIT + grow
 
 
 func hit_test(p: Vector2) -> int:
@@ -177,12 +187,26 @@ func _draw() -> void:
 		var rad: float = _btn[c]["r"]
 		var down := touch.is_down(c)
 		var acc: Color = ACCENT[c]
-		# A dark keyline keeps the coloured ring visible against snow and headlight glare.
-		draw_circle(centre, rad + (5.5 if snow_contrast else 2.5), Color(0.015, 0.02, 0.04, 0.58 if snow_contrast else 0.37))
-		draw_circle(centre, rad, Color(acc.r, acc.g, acc.b, 0.64) if down else Color(0.025, 0.04, 0.07, 0.25))
-		draw_arc(centre, rad, 0.0, TAU, 56, Color(acc.r, acc.g, acc.b, 1.0 if down else 0.88), 3.5 if rad > 60.0 else 2.5, true)
-		draw_arc(centre, rad * 0.86, 0.0, TAU, 48, Color(1, 1, 1, 0.12), 1.5, true)
-		_draw_icon(c, centre, rad, Color(1, 1, 1, 1.0 if down else 0.96))
+		var i := PedalLayout.PEDALS.find(c)
+		var a := pedals.opacity_percent(i) / 100.0 if i >= 0 else 1.0
+		# The visual face moves inside the same hit circle. Keep the pressed
+		# fill and the icon change readable even when colour is hard to see.
+		var face := rad * (0.94 if down else 1.0)
+		var rim := Color(acc, (1.0 if down else 0.84) * a)
+		var keyline := Color(0.02, 0.04, 0.07, (0.80 if snow_contrast else 0.54) * a)
+		draw_circle(centre, rad + (5.0 if snow_contrast else 3.0), keyline)
+		var ink := Color(0.026, 0.069, 0.115, (0.57 if i >= 0 else 0.62) * a)
+		if down:
+			ink = Color(acc, 0.82 * a)
+		elif i >= 0:
+			ink = Color(ink.lerp(acc, 0.105), ink.a)
+		draw_circle(centre, face, ink)
+		draw_arc(centre, face, 0.0, TAU, 56, Color(rim, a * (0.85 if i < 0 else 0.63)), 2.3, true)
+		if i >= 0:
+			draw_arc(centre, face - 3.0, -2.39, -0.75, 22, rim, 6.0 if down else 4.2, true)
+			draw_arc(centre, face - 3.0, 0.94, 2.20, 18, rim, 4.0, true)
+		var fg := Color(0.018, 0.045, 0.068, a) if down else Color(1, 1, 1, a)
+		_draw_icon(c, centre, face, fg)
 	_draw_stick()
 
 
@@ -194,7 +218,7 @@ func _draw_icon(c: int, o: Vector2, r: float, col: Color) -> void:
 			for k in 2:
 				var y := o.y + r * (0.2 - k * 0.34)
 				draw_polyline(PackedVector2Array([Vector2(o.x - r * 0.34, y), Vector2(o.x, y - r * 0.3), Vector2(o.x + r * 0.34, y)]), col, w * 1.25, true)
-			_label(Loc.t("GAS"), o + Vector2(0, r * 0.62), int(r * 0.2), col)
+			_label(Loc.t("GAS"), o + Vector2(0, r * 0.62), int(r * 0.235), col)
 		Ctl.BRAKE:    # brake warning symbol: disc between two shoes
 			var co := o + Vector2(0, -r * 0.1)
 			draw_arc(co, r * 0.26, 0.0, TAU, 32, col, w, true)
@@ -202,13 +226,13 @@ func _draw_icon(c: int, o: Vector2, r: float, col: Color) -> void:
 			draw_arc(co, r * 0.44, deg_to_rad(132), deg_to_rad(228), 16, col, w, true)
 			draw_line(co + Vector2(0, -r * 0.12), co + Vector2(0, r * 0.03), col, w, true)
 			draw_circle(co + Vector2(0, r * 0.12), w * 0.55, col)
-			_label(Loc.t("BRAKE"), o + Vector2(0, r * 0.66), int(r * 0.22), col)
+			_label(Loc.t("BRAKE"), o + Vector2(0, r * 0.66), int(r * 0.27), col)
 		Ctl.DRIFT:    # sliding-car swoosh: arc with an arrow head
 			var cd := o + Vector2(-r * 0.02, r * 0.02)
 			draw_arc(cd, r * 0.36, deg_to_rad(150), deg_to_rad(330), 24, col, w, true)
 			var tip := cd + Vector2(cos(deg_to_rad(330)), sin(deg_to_rad(330))) * r * 0.36
 			draw_colored_polygon(PackedVector2Array([tip + Vector2(r * 0.18, r * 0.2), tip + Vector2(-r * 0.2, r * 0.06), tip + Vector2(r * 0.12, -r * 0.18)]), col)
-			_label(Loc.t("DRIFT"), o + Vector2(0, r * 0.68), int(r * 0.24), col)
+			_label(Loc.t("DRIFT"), o + Vector2(0, r * 0.68), int(r * 0.28), col)
 		Ctl.PAUSE:
 			for dx: float in [-0.2, 0.2]:
 				draw_line(o + Vector2(r * dx, -r * 0.3), o + Vector2(r * dx, r * 0.3), col, w * 1.6, true)
@@ -228,13 +252,22 @@ func _draw_stick() -> void:
 	var active := _stick_finger != -1
 	var origin := _stick_origin if active else _stick_home
 	var knob := _stick_knob if active else _stick_home
-	var a := 1.0 if active or snow_contrast else 0.64
-	draw_circle(origin, _stick_radius + (5.0 if snow_contrast else 0.0), Color(0, 0, 0, (0.48 if snow_contrast else 0.34) * a))
-	draw_arc(origin, _stick_radius, 0.0, TAU, 48, Color(1, 1, 1, 0.55 * a), 3.0, true)
-	# left / right chevrons on the rim
-	for dir: float in [-1.0, 1.0]:
-		var c := origin + Vector2(dir * _stick_radius * 0.72, 0)
-		var s := _stick_radius * 0.14
-		draw_colored_polygon(PackedVector2Array([c + Vector2(dir * s, 0), c + Vector2(-dir * s * 0.6, -s), c + Vector2(-dir * s * 0.6, s)]), Color(1, 1, 1, 0.6 * a))
-	draw_circle(knob, _stick_radius * 0.42, Color(1, 1, 1, 0.5 if active else 0.22))
-	draw_arc(knob, _stick_radius * 0.42, 0.0, TAU, 32, Color(1, 1, 1, 0.9 * a), 3.0, true)
+	var a := 1.0 if active or snow_contrast else 0.82
+	var r := _stick_radius
+	draw_circle(origin, r + (5.0 if snow_contrast else 2.0), Color(0.016, 0.042, 0.074, 0.70 * a))
+	draw_arc(origin, r, 0.0, TAU, 48, Color(0.8, 0.91, 1, 0.68 * a), 2.5, true)
+	var amount := (knob.x - origin.x) / r
+	for j in range(-4, 5):
+		var v := Vector2.UP.rotated(j * 0.235)
+		var hot := j != 0 and signf(amount) == signf(j) and absf(amount) * 4.0 >= absf(j) - 0.5
+		var mark := Color("58efcf") if hot else Color(0.86, 0.93, 1, 0.48 * a)
+		draw_line(origin + v * r * (0.75 if j == 0 else 0.81), origin + v * r * 0.91, mark, 4.0, true)
+	for side: float in [-1.0, 1.0]:
+		var c := origin + Vector2(side * r * 0.73, 0)
+		var s := r * 0.118
+		var tint := Color("63f5cd") if amount * side > 0.08 else Color(1, 1, 1, 0.84 * a)
+		draw_polyline(PackedVector2Array([c + Vector2(-side*s*0.4, -s), c + Vector2(side*s*0.48, 0), c + Vector2(-side*s*0.4, s)]), tint, 4.0, true)
+	if active:
+		draw_line(origin, knob, Color("60e5cc99"), 9, true)
+	draw_circle(knob, r * 0.44, Color("c5f7eede") if active else Color("c0d7ed38"))
+	draw_arc(knob, r * 0.44, 0.0, TAU, 40, Color(0.89, 0.96, 1.0, 0.95 * a), 3.0, true)

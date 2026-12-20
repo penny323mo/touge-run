@@ -1,0 +1,20 @@
+<!-- Render before the engine script. The exporter inlines the launcher, even on a cold cache. -->
+<section id="launch" aria-label="Touge Run">
+  <div class="launch-art"></div>
+  <div class="launch-body">
+    <h1><span>TOUGE</span> RUN</h1>
+    <div class="launch-name">山道疾走</div>
+    <div class="launch-actions">
+      <button type="button" data-launch="quick" data-en="QUICK PLAY" data-zh="快速試玩">快速試玩</button>
+      <button type="button" data-launch="mode" data-en="CUSTOM RACE" data-zh="自選模式">自選模式</button>
+      <button type="button" data-launch="series" data-en="WEEKLY &amp; CUPS" data-zh="週賽、駕照與盃賽">週賽、駕照與盃賽</button>
+      <button type="button" data-launch="daily" data-en="DAILY RALLY" data-zh="每日拉力挑戰">每日拉力挑戰</button>
+      <button type="button" data-launch="settings" data-en="SETTINGS" data-zh="設定">設定</button>
+    </div>
+    <div class="launch-status">
+      <div><span role="status"></span><output></output></div>
+      <progress aria-label="Loading"></progress>
+      <button id="launch-retry" type="button" hidden data-en="RETRY" data-zh="重新載入">重新載入</button>
+    </div>
+  </div>
+</section>

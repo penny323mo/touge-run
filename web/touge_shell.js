@@ -9,7 +9,7 @@
   fixViewport();
   // An invited preview can carry its deployment-scoped invitation in the fragment.
   // Keep game links free of other URL parameters (debug starts, car overrides, etc.).
-  window.__tougeShareDaily = function (day, text, title, copyLabel, closeLabel, metres) {
+  window.__tougeShareDaily = function (day, text, title, copyLabel, closeLabel, metres, splits, splitLabel) {
     var url = new URL(location.pathname, location.origin);
     url.searchParams.set('daily', day);
     if (Number.isSafeInteger(metres) && metres >= 0 && metres <= 999999999) {
@@ -20,11 +20,37 @@
       url.searchParams.set('_vercel_share', invite);
       url.hash = 'invite=' + invite;
     }
+    offerLink(url, text, title, copyLabel, closeLabel, splits, splitLabel, 'splits');
+  };
+
+  // Start from a clean route. Never forward debugging options, invitation
+  // parameters, a friend's previous result, a token or a private fragment.
+  window.__tougeShareLap = function (route, text, title, copyLabel, closeLabel, gates, gatesLabel) {
+    var lap = JSON.parse(route);
+    var url = new URL(location.pathname, location.origin);
+    url.searchParams.set('track', lap.track);
+    url.searchParams.set('car', lap.car);
+    if (lap.reverse) url.searchParams.set('dir', 'rev');
+    if (lap.time) url.searchParams.set('time', lap.time);
+    if (lap.weather) url.searchParams.set('weather', lap.weather);
+    url.searchParams.set('beat', String(lap.ms));
+    offerLink(url, text, title, copyLabel, closeLabel, gates, gatesLabel, 'gates');
+  };
+
+  function offerLink(url, text, title, copyLabel, closeLabel, splits, splitLabel, key) {
+    var lap = key === 'gates';
     var payload = { title: title, text: text, url: url.href };
     function showLink() {
       if (document.querySelector('#touge-share-dialog')) { return; }
       var dialog = document.createElement('dialog');
       dialog.id = 'touge-share-dialog';
+      dialog.setAttribute('aria-label', title);
+      if (lap) {
+        dialog.className = 'lap-invite';
+        var route = document.createElement('p');
+        route.textContent = text;
+        dialog.appendChild(route);
+      }
       var label = document.createElement('label');
       label.textContent = title;
       var input = document.createElement('input');
@@ -32,6 +58,18 @@
       input.readOnly = true;
       label.appendChild(input);
       dialog.appendChild(label);
+      if (splits) {
+        var option = document.createElement('label');
+        var checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.onchange = function () {
+          if (checkbox.checked) { url.searchParams.set(key, splits); }
+          else { url.searchParams.delete(key); }
+          payload.url = input.value = url.href;
+        };
+        option.append(checkbox, splitLabel);
+        dialog.appendChild(option);
+      }
       function action(caption, fn) {
         var button = document.createElement('button');
         button.textContent = caption;
@@ -46,7 +84,7 @@
       action(copyLabel, function () {
         input.select();
         if (navigator.clipboard) {
-          navigator.clipboard.writeText(text + '\n' + url.href).then(function () { dialog.close(); }).catch(function () { input.select(); });
+          navigator.clipboard.writeText(lap ? url.href : text + '\n' + url.href).then(function () { dialog.close(); }).catch(function () { input.select(); });
         }
       });
       action(closeLabel, function () { dialog.close(); });
@@ -55,10 +93,10 @@
       dialog.showModal();
       input.select();
     }
-    if (navigator.share && navigator.userActivation && navigator.userActivation.isActive) {
+    if (!lap && !splits && navigator.share && navigator.userActivation && navigator.userActivation.isActive) {
       navigator.share(payload).catch(function (error) { if (error.name !== 'AbortError') { showLink(); } });
     } else { showLink(); }
-  };
+  }
   document.addEventListener('DOMContentLoaded', function () {
     fixViewport();
     var p = document.createElement('div');
@@ -210,7 +248,8 @@
       if (c) { closeChan(c); delete chans[clean(name)]; }
     }
   };
-  window.addEventListener('pagehide', function () {
+  window.addEventListener('pagehide', function (event) {
+    if (event.persisted) { return; }
     Object.keys(chans).forEach(function (k) { var c = chans[k]; if (c.state === 'open' && c.bye) { window.__tougeNet.send(k, c.bye); } });
   });
 })();

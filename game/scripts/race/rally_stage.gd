@@ -66,7 +66,9 @@ func ensure(player_s: float) -> bool:
 	return added
 
 
-func set_shade(strength: float) -> void:
+func set_shade(strength: float, rail: float = 0.0) -> void:
+	if _mats.has("road"):
+		(_mats["road"] as ShaderMaterial).set_shader_parameter("rail_cast", rail)
 	for key: String in ["road", "terrain"]:
 		if _mats.has(key):
 			(_mats[key] as ShaderMaterial).set_shader_parameter("shade_strength", strength)
@@ -83,7 +85,6 @@ func _add_chunk() -> void:
 	add_child(node)
 	var hw := TrackCatalog.ROAD_WIDTH * 0.5
 	TrackBuilder._road(node, cp, hw, theme)
-	TrackBuilder._shoulders(node, cp, hw, theme)
 	TrackBuilder._rails(node, cp, theme)
 	TrackBuilder._collision(node, cp, false)
 	TrackBuilder._chevrons(node, cp, float(theme.get("chevron_radius", 40.0)))

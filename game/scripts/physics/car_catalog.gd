@@ -2,8 +2,7 @@ class_name CarCatalog
 extends RefCounted
 ## Selectable cars. Each entry = base tuning (proto_a.tres) + overrides + look.
 ## Every entry has its own body: no recolours sold as separate cars (Penny, 2026-11-11).
-## "concept" = licensed CC BY model; coupe / muscle / sedan / hyper / pod / liner = Unity Fan concept
-## bodies (tools/build_concept_car.gd); tofu = own Blender body. The old low-poly bodies serve as traffic.
+## "concept" = licensed GT. The seven other bodies are built offline by tools/vehicles.
 
 const BASE_SPEC := "res://game/resources/cars/proto_a.tres"
 ## Door lettering of the tofu hatch: "Mountain-road tofu shop (private use)". An invented shop.
@@ -22,16 +21,12 @@ static func all() -> Array:
 		{"id": "sedan", "name": "STREET SEDAN", "tag": "Light and easy", "body": "sedan", "paint": Color(0.06, 0.2, 0.62),
 			"spec": {"eye_height": 1.28, "eye_back": 1.0, "length": 4.4, "width": 1.9, "wheelbase": 2.47, "wheel_radius": 0.39, "max_speed": 46.0, "engine_accel": 8.2,
 				"steering_response": 2.6, "max_lateral_accel": 11.5, "drift_grip": 2.3}},
-		# Homage to the downhill-tofu-delivery legend of mountain-pass racing fiction: a low-poly 80s
-		# liftback (model by IvOfficial, CC-BY 3.0, supplied by Penny; maker lettering removed) in white
-		# over black, with door lettering in the same form but an INVENTED shop name. No character or
-		# shop name from any existing work is used (Master Plan: no unlicensed material).
+		# Original two-tone liftback. The shop and lettering belong to our delivery car.
 		{"id": "tofu", "name": "TOFU HATCH", "tag": "Light 80s hatch, born for the downhill", "body": "tofu", "paint": Color(0.84, 0.84, 0.81),
-			"gloss": 0.25, "door_text": TOFU_DOOR_TEXT, "door_text_place": {"x": 0.816, "y": 0.757, "z": -0.29, "tilt": 17.0, "char": 0.066},
-			"tail_lamps": {"z": 2.036, "y": 0.70, "x0": 0.22, "x1": 0.69, "h": 0.15, "zs": [2.058, 2.074, 2.076]},
+			"gloss": 0.46, "door_text": TOFU_DOOR_TEXT, "door_text_place": {"x": 0.816, "y": 0.659, "z": -0.238, "tilt": 0.0, "char": 0.072},
 			"spec": {"eye_height": 1.09, "length": 4.2, "width": 1.68, "wheelbase": 2.37, "wheel_radius": 0.297, "max_speed": 47.5, "engine_accel": 8.6,
 				"steering_response": 2.9, "max_lateral_accel": 12.6, "drift_grip": 2.0, "drift_steer_gain": 1.7}},
-		# Concept bodies by Unity Fan (public domain / CC0) and (TRACK RACER, the AI-generated body supplied by Penny, was withdrawn 2026-11-16: its surface is lumpy and blotchy; files kept): see licenses/LICENSE_LEDGER.md.
+		# Track Racer stays out of the roster. See licenses/LICENSE_LEDGER.md.
 		{"id": "hyper", "name": "HYPER GT", "tag": "Wide and low: very fast, needs room", "body": "hyper", "paint": Color(0.03, 0.42, 0.22),
 			"spec": {"eye_height": 1.05, "length": 4.05, "width": 2.0, "wheelbase": 2.55, "wheel_radius": 0.38, "max_speed": 52.0, "engine_accel": 9.4,
 				"max_lateral_accel": 12.6, "drift_grip": 2.5, "brake_force": 11.5}},
@@ -91,17 +86,40 @@ static func paint_index(id: String) -> int:
 	return clampi(SaveService.number("paint_" + id, 0), 0, paints(id).size() - 1)
 
 
-static func set_paint_index(id: String, i: int) -> void:
-	SaveService.set_number("paint_" + id, posmod(i, paints(id).size()))
+static func set_paint_index(id: String, i: int) -> bool:
+	var change := {"paint_" + id: posmod(i, paints(id).size())}
+	# Freeze the original preference before changing the colour. Both
+	# values commit together, so swapping paint cannot switch the vinyl.
+	if supports_livery(id):
+		change["livery_" + id] = livery_enabled(id)
+	return SaveService.set_options(change)
 
 
 ## `paint_i` < 0 = the car's default colour (rivals, traffic).
 static func look(def: Dictionary, paint_i: int = -1) -> Dictionary:
 	var l := {"body": def["body"], "paint": def["paint"] if paint_i < 0 else paints(def["id"])[clampi(paint_i, 0, paints(def["id"]).size() - 1)][1]}
-	for k: String in ["two_tone", "two_tone_split", "door_text", "door_text_place", "rim", "gloss", "tail_lamps"]:
+	for k: String in ["two_tone", "two_tone_split", "door_text", "door_text_place", "rim", "gloss"]:
 		if def.has(k):
 			l[k] = def[k]
 	return l
+
+
+## A player's vinyl choice is local. Other drivers still use look()
+## and are independent of this device’s paint and vinyl selections.
+static func supports_livery(id: String) -> bool:
+	return id != "tofu" and preload("res://game/scripts/physics/concept_trim.gd").FLEET.has(id)
+
+
+static func livery_enabled(id: String) -> bool:
+	# Compute this default without writing an option into an old profile.
+	return supports_livery(id) and SaveService.option("livery_" + id, paint_index(id) == 0)
+
+
+static func player_look(def: Dictionary) -> Dictionary:
+	var id := String(def["id"])
+	var result := look(def, paint_index(id))
+	result["livery"] = livery_enabled(id)
+	return result
 
 
 ## 0..1 bars for the menu.

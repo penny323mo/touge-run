@@ -10,6 +10,8 @@ const REF_SPEED_END := 27.0        ## ...and from gate RAMP_GATES on (a clean, q
 const RAMP_GATES := 30
 const LOW_S := 10.0                ## HUD warning below this
 
+const MAX_SHARED_GATES := 100
+var checkpoint_ms := PackedInt32Array()
 var time_left: float = START_S
 var gates: int = 0
 var distance_m: float = 0.0
@@ -20,6 +22,7 @@ var pace: float = 1.0              ## < 1 on slippery stages: checkpoints assume
 func reset() -> void:
 	time_left = START_S
 	gates = 0
+	checkpoint_ms.clear()
 	distance_m = 0.0
 	over = false
 
@@ -38,14 +41,42 @@ static func bonus_for(section_m: float, gate_index: int, pace_k: float = 1.0) ->
 
 
 ## A checkpoint at the end of a `section_m` long section. Returns the seconds added.
-func pass_gate(section_m: float) -> float:
+func pass_gate(section_m: float, elapsed_ms: int = 0) -> float:
 	if over:
 		return 0.0
 	var before := time_left
 	time_left = minf(time_left + bonus_for(section_m, gates, pace), MAX_S)
+	if gates < MAX_SHARED_GATES and elapsed_ms > 0:
+		checkpoint_ms.append(elapsed_ms)
 	gates += 1
 	return time_left - before
 
 
 static func is_new_best(distance: float, best: float) -> bool:
 	return distance > best + 0.5
+
+
+func share_splits() -> String:
+	var parts := PackedStringArray()
+	for ms in checkpoint_ms:
+		parts.append(str(ms))
+	return ".".join(parts)
+
+
+## One cumulative millisecond timestamp per gate. Reject the entire series on a
+## bad field so that a missing time can never shift later gate comparisons.
+static func parse_splits(value: String, target_m: int) -> PackedInt32Array:
+	var times := PackedInt32Array()
+	if target_m <= 0 or value.length() > 8 * MAX_SHARED_GATES:
+		return times
+	var previous := 0
+	for part in value.split("."):
+		if times.size() >= MAX_SHARED_GATES or part.length() > 7 or not part.is_valid_int():
+			return PackedInt32Array()
+		var ms := int(part)
+		var limit := START_S if times.is_empty() else MAX_S
+		if str(ms) != part or ms <= previous or ms - previous > limit * 1000:
+			return PackedInt32Array()
+		times.append(ms)
+		previous = ms
+	return times

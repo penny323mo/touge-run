@@ -19,6 +19,7 @@ var next_checkpoint: int = 0
 var finish_s: float = 0.0
 var valid: bool = true                ## false for dev starts (not from the start line): no record
 var resets: int = 0
+var _grid_s: float = 0.0
 var _last_s: float = 0.0
 var timing_gate: float = -1.0         ## sector practice run-up; clock starts as the car crosses this gate
 
@@ -38,10 +39,19 @@ func start(track_length: float, start_s: float, with_countdown: bool = true, sec
 	elapsed = 0.0
 	penalty_ms = 0
 	resets = 0
+	_grid_s = start_s
 	_last_s = start_s
 	valid = start_s < 60.0
 	phase = Phase.COUNTDOWN if with_countdown else Phase.RUNNING
 	countdown_left = COUNTDOWN_S if with_countdown else 0.0
+
+
+## Counter for the clock panel. Keep the map and the public road coordinate
+## in the full path's reference frame, including the run-off after the flag.
+func timed_progress() -> float:
+	if not is_finite(finish_s) or finish_s <= _grid_s:
+		return 0.0
+	return clampf(inverse_lerp(_grid_s, finish_s, _last_s), 0.0, 1.0)
 
 
 func input_locked() -> bool:

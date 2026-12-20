@@ -51,8 +51,14 @@ TOUGE_TEST_JSON="$PWD/$OUT/t2_drift.json" ./tools/godot.sh --headless --fixed-fp
 T2K=${PIPESTATUS[0]}
 TOUGE_TEST_JSON="$PWD/$OUT/t2_online.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_online.gd 2>&1 | tee "$OUT/t2_online.log" | grep -vE '^\s*$|^Godot Engine'
 T2L=${PIPESTATUS[0]}
+TOUGE_TEST_JSON="$PWD/$OUT/t2_series.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_series.gd 2>&1 | tee "$OUT/t2_series.log" | grep -vE '^\s*$|^Godot Engine'
+T2M=${PIPESTATUS[0]}
+TOUGE_TEST_JSON="$PWD/$OUT/t2_rail.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_rail.gd 2>&1 | tee "$OUT/t2_rail.log" | grep -vE '^\s*$|^Godot Engine'
+T2N=${PIPESTATUS[0]}
+TOUGE_TEST_JSON="$PWD/$OUT/t2_corner_exits.json" ./tools/godot.sh --headless --fixed-fps 60 --path . --script tests/integration/run_corner_exits.gd 2>&1 | tee "$OUT/t2_corner_exits.log" | grep -vE '^\s*$|^Godot Engine'
+T2O=${PIPESTATUS[0]}
 # Any engine ERROR line in the scene/track logs is a failure even if assertions passed.
-ERRS=$(grep -c "^ERROR\|SCRIPT ERROR" "$OUT/t2_scene.log" "$OUT/t2_track.log" "$OUT/t2_race.log" "$OUT/t2_versus.log" "$OUT/t2_easy.log" "$OUT/t2_traffic.log" "$OUT/t2_chase.log" "$OUT/t2_lead.log" "$OUT/t2_rally.log" "$OUT/t2_menu.log" "$OUT/t2_drift.log" "$OUT/t2_online.log" | awk -F: '{s+=$2} END {print s+0}')
+ERRS=$(grep -c "^ERROR\|SCRIPT ERROR" "$OUT/t2_scene.log" "$OUT/t2_track.log" "$OUT/t2_race.log" "$OUT/t2_versus.log" "$OUT/t2_easy.log" "$OUT/t2_traffic.log" "$OUT/t2_chase.log" "$OUT/t2_lead.log" "$OUT/t2_rally.log" "$OUT/t2_menu.log" "$OUT/t2_drift.log" "$OUT/t2_online.log" "$OUT/t2_series.log" "$OUT/t2_rail.log" "$OUT/t2_corner_exits.log" | awk -F: '{s+=$2} END {print s+0}')
 if [[ "$ERRS" != "0" ]]; then echo "ENGINE ERRORS in logs: $ERRS"; T2B=1; else echo "engine error lines in T2 logs: 0"; fi
-echo "evidence: $OUT  (T0=$T0 T1=$T1 T2=$T2 T2-track=$T2B T2-race=$T2C T2-versus=$T2D T2-easy=$T2E T2-traffic=$T2F T2-chase=$T2G T2-lead=$T2H T2-rally=$T2I T2-menu=$T2J T2-drift=$T2K T2-online=$T2L)"
-exit $(( T0 | T1 | T2 | T2B | T2C | T2D | T2E | T2F | T2G | T2H | T2I | T2J | T2K | T2L ))
+echo "evidence: $OUT  (T0=$T0 T1=$T1 T2=$T2 T2-track=$T2B T2-race=$T2C T2-versus=$T2D T2-easy=$T2E T2-traffic=$T2F T2-chase=$T2G T2-lead=$T2H T2-rally=$T2I T2-menu=$T2J T2-drift=$T2K T2-online=$T2L T2-series=$T2M T2-rail=$T2N T2-corner-exits=$T2O)"
+exit $(( T0 | T1 | T2 | T2B | T2C | T2D | T2E | T2F | T2G | T2H | T2I | T2J | T2K | T2L | T2M | T2N | T2O ))

@@ -42,7 +42,7 @@ static func build(car: CharacterBody3D, spec: CarSpec, look: Dictionary = {}) ->
 static var env_sky: Texture2D = null
 static var env_energy: float = 1.0
 static var env_canopy: float = 0.0
-static var env_golden_hour: bool = false
+static var env_twilight: float = 0.0
 static var env_sun: Vector3 = Vector3.UP
 static var env_surround: Color = Color(0.12, 0.16, 0.1)      ## what the roadside looks like in a reflection (trees, banks, buildings)
 static var env_ground: Color = Color(0.05, 0.05, 0.055)
@@ -56,7 +56,7 @@ const PAINT_METALLIC := 0.5
 
 
 ## Clear-coat pass for paint and glass, or null without a sky.
-static func coat(strength: float, f0: float, blur: float) -> ShaderMaterial:
+static func coat(strength: float, f0: float, blur: float, pigment: Color = Color.BLACK) -> ShaderMaterial:
 	if env_sky == null:
 		return null
 	var m := ShaderMaterial.new()
@@ -65,12 +65,13 @@ static func coat(strength: float, f0: float, blur: float) -> ShaderMaterial:
 	if env_canopy > 0.0:
 		m.set_shader_parameter("crown", TrackBuilder.ph("imp_jacaranda_tree.png"))
 	m.set_shader_parameter("canopy", env_canopy)
-	m.set_shader_parameter("golden_hour", env_golden_hour)
+	m.set_shader_parameter("twilight", env_twilight)
 	m.set_shader_parameter("to_sun", env_sun)
 	m.set_shader_parameter("energy", env_energy)
 	m.set_shader_parameter("strength", strength)
 	m.set_shader_parameter("surround", env_surround)
 	m.set_shader_parameter("ground_col", env_ground)
+	m.set_shader_parameter("pigment", pigment)
 	m.set_shader_parameter("f0", f0)
 	m.set_shader_parameter("blur", blur)
 	return m
@@ -88,7 +89,7 @@ static func paint_base(c: Color, darken: float) -> Color:
 static func set_environment(theme: Dictionary, sky: Texture2D) -> void:
 	env_sky = sky
 	env_energy = float(theme["sky_energy"])
-	env_golden_hour = bool(theme["golden_hour"])
+	env_twilight = float(theme["twilight"])
 	env_sun = TrackTheme.sun_direction(theme)
 	env_canopy = clampf(float(theme["bake"]["tree_count"]) / 1600.0, 0.0, 0.96)
 	var fog: Color = theme["fog_color"]
@@ -114,15 +115,13 @@ static func build_visual(holder: Node3D, spec: CarSpec, look: Dictionary = {}) -
 	if body_id == "concept" and (ResourceLoader.exists(MODEL_PATH) or ResourceLoader.exists(CONCEPT_LEAN)):
 		_build_model(holder, visual, spec, paint)
 	elif ResourceLoader.exists(CARS_DIR + body_id + ".scn"):
-		_build_prepared(holder, visual, spec, paint, CARS_DIR + body_id + ".scn")
+		_build_prepared(holder, visual, spec, paint, CARS_DIR + body_id + ".scn", bool(look.get("livery", false)))
 		if look.has("rim"):
 			_paint_rims(visual, look["rim"])
 		if look.has("two_tone"):
 			_two_tone(visual, paint, look["two_tone"], float(look.get("two_tone_split", 0.5)))
 		if String(look.get("door_text", "")) != "":
-			_door_text(visual, spec, String(look["door_text"]), look.get("door_text_place", {}))
-		if look.has("tail_lamps"):
-			_tail_lamps(holder, visual, look["tail_lamps"])
+			_door_text(visual, spec, paint, String(look["door_text"]), look.get("door_text_place", {}))
 	else:
 		_build_procedural(holder, visual, spec, paint)
 	_contact_shadow(visual, spec)
@@ -251,9 +250,9 @@ static func _build_model(car: Node3D, visual: Node3D, spec: CarSpec, paint_color
 		model.add_child(proxy)
 
 
-## Low-poly CC0 bodies converted by tools/prep_cars.gd (already oriented, scaled and split into
-## Body + FL/FR/RL/RR hub-centred wheels). Materials are re-authored here from the source names.
-static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_color: Color, path: String) -> void:
+## Fleet built by tools/vehicles, plus existing traffic. All are split into
+## Body + FL/FR/RL/RR hub-centred wheels. Materials are re-authored here from the source names.
+static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_color: Color, path: String, with_livery: bool) -> void:
 	var src := (load(path) as PackedScene).instantiate() as Node3D
 	var body := Node3D.new()
 	body.name = "Body"
@@ -262,6 +261,9 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 	wheels.name = "Wheels"
 	visual.add_child(wheels)
 	var mats: Dictionary = {}
+	var model := path.get_file().get_basename()
+	if src.has_meta("coachwork"):
+		visual.set_meta("wheel_radius", src.get_meta("wheel_radius"))
 	for child: Node in src.get_children():
 		var mi := child as MeshInstance3D
 		src.remove_child(mi)
@@ -269,7 +271,7 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 		for s in mi.mesh.get_surface_count():
 			var m := mi.mesh.surface_get_material(s) as StandardMaterial3D
 			if not mats.has(m):
-				mats[m] = _prepared_material(car, m, paint_color)
+				mats[m] = _prepared_material(car, m, paint_color, model)
 			mi.set_surface_override_material(s, mats[m])
 		if mi.name == "Body":
 			mi.name = "Shell"
@@ -300,6 +302,27 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 		mi.position = Vector3.ZERO
 		spin.add_child(mi)
 		_blur_disc(pivot, float(src.get_meta("wheel_radius", spec.wheel_radius)) * 0.7, 0.12)
+	if src.has_meta("popups"):
+		# Both headlights hinge as one rigid part. Use the same paint
+		# overrides, lamp material and suspension parent as this car's shell.
+		var lamps := MeshInstance3D.new()
+		lamps.name = "Popups"
+		lamps.mesh = src.get_meta("popups")
+		lamps.position = src.get_meta("hinge")
+		lamps.set_meta("lower_by", src.get_meta("lower_by"))
+		for i in lamps.mesh.get_surface_count():
+			lamps.set_surface_override_material(i, mats[lamps.mesh.surface_get_material(i)])
+		lamps.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		body.add_child(lamps)
+	if with_livery and src.has_meta("race_film"):
+		# This optional overlay travels with the sprung body. It reuses
+		# the exact trim material already on the shell, with no shadow pass.
+		var film := MeshInstance3D.new()
+		film.name = "RaceFilm"
+		film.mesh = src.get_meta("race_film")
+		film.set_surface_override_material(0, mats[film.mesh.surface_get_material(0)])
+		film.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		body.add_child(film)
 	if not src.get_meta("plain", false):
 		_dress_prepared(body, body.get_node("Shell") as MeshInstance3D, path.get_file().get_basename(), paint_color)
 	# The holder outlives its mesh instances: keep the shared override materials referenced until
@@ -351,62 +374,7 @@ static func _paint_rims(visual: Node3D, colour: Color) -> void:
 ## Lettering on both doors (the delivery-car look). Sits a hair outside the widest point of the body.
 ## `place` (optional): {"x": door surface from the centreline, "y", "z": centre of the lettering,
 ## "tilt": degrees the door leans in, "char": character height in metres}.
-## Layered tail lamps over a body whose lamps are only painted on its texture: per side a dark bezel,
-## then lens sections (outer red, amber, clear reverse) standing slightly proud of it, each with
-## horizontal ribs. place: {"z": rear face, "y": centre height, "x0": inner edge, "x1": outer edge,
-## "h": height}. The red lenses become the car's brake lights.
-static func _tail_lamps(car: Node3D, visual: Node3D, place: Dictionary) -> void:
-	var z := float(place["z"])
-	var y := float(place["y"])
-	var x0 := float(place["x0"])
-	var x1 := float(place["x1"])
-	var h := float(place["h"])
-	var bezel := _mat(Color(0.05, 0.05, 0.055), 0.4, 0.3)
-	var red := StandardMaterial3D.new()
-	red.albedo_color = Color(0.42, 0.02, 0.02)
-	red.roughness = 0.18
-	red.metallic_specular = 0.7
-	red.emission_enabled = true
-	red.emission = Color(1.0, 0.06, 0.04)
-	red.emission_energy_multiplier = 0.35
-	var amber := _mat(Color(0.75, 0.34, 0.04), 0.2, 0.0)
-	amber.emission_enabled = true
-	amber.emission = Color(1.0, 0.45, 0.05)
-	amber.emission_energy_multiplier = 0.08
-	var clear := _mat(Color(0.82, 0.84, 0.86), 0.1, 0.4)
-	var rib := _mat(Color(0.12, 0.02, 0.02), 0.5, 0.0)
-	var node := Node3D.new()
-	node.name = "TailLamps"
-	visual.add_child(node)
-	var w := x1 - x0
-	# The rear face is not flat (2.04 m at the outer end, 2.06 m near the plate): each section stands
-	# 1.2 cm proud of the deepest body point behind it ("zs": outer red, amber, clear), so the body never
-	# shows through the lens (z-fighting showed as grey blotches on phones, Penny 2026-11-18).
-	var zs: Array = place.get("zs", [z + 0.012, z + 0.012, z + 0.012])
-	var edges := [1.0, 0.45, 0.2, 0.0]
-	var mats: Array[Material] = [red, amber, clear]
-	for sx: float in [-1.0, 1.0]:
-		for k in 3:
-			var a := x0 + w * float(edges[k + 1])
-			var b := x0 + w * float(edges[k])
-			var zf := float(zs[k])
-			# bezel behind this section: from inside the body out to just under the lens
-			var bz := _box(Vector3(b - a + 0.02, h + 0.02, 0.05), Vector3(sx * (a + b) * 0.5, y, zf - 0.006 - 0.025), bezel)
-			bz.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			node.add_child(bz)
-			var sec := _box(Vector3(b - a - 0.012, h - 0.012, 0.012), Vector3(sx * (a + b) * 0.5, y, zf - 0.006), mats[k])
-			sec.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			node.add_child(sec)
-			for r in 2:                              # horizontal ribs across the lens
-				var ry := y - h * 0.5 + h * (r + 1) / 3.0
-				var rb := _box(Vector3(b - a - 0.012, 0.008, 0.004), Vector3(sx * (a + b) * 0.5, ry, zf + 0.002), rib)
-				rb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				node.add_child(rb)
-	car.set_meta("tail_material", red)
-	car.set_meta("tail_rest", 0.35)
-
-
-static func _door_text(visual: Node3D, spec: CarSpec, text: String, place: Dictionary = {}) -> void:
+static func _door_text(visual: Node3D, spec: CarSpec, paint: Color, text: String, place: Dictionary = {}) -> void:
 	var body := visual.get_node("Body") as Node3D
 	var char_h := float(place.get("char", 0.08))
 	for sx: float in [-1.0, 1.0]:
@@ -416,7 +384,7 @@ static func _door_text(visual: Node3D, spec: CarSpec, text: String, place: Dicti
 		l.font = load("res://game/assets/fonts/ui_tc.ttf")
 		l.font_size = 128                      # drawn large and scaled down: stays sharp on the showroom close-up
 		l.pixel_size = char_h / 128.0
-		l.modulate = Color(0.04, 0.04, 0.045)
+		l.modulate = Color(0.04, 0.04, 0.045) if paint.srgb_to_linear().get_luminance() > 0.18 else Color(0.94, 0.94, 0.89)
 		l.outline_size = 0
 		l.shaded = false
 		l.double_sided = false
@@ -471,8 +439,10 @@ static func _dress_prepared(body: Node3D, shell: MeshInstance3D, body_id: String
 		body.add_child(p)
 
 
-static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color: Color) -> StandardMaterial3D:
+static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color: Color, model: String) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
+	const Trim = preload("res://game/scripts/physics/concept_trim.gd")
+	var fleet := Trim.FLEET.has(model)
 	var nm := src.resource_name
 	match nm:
 		"White", "Orange", "LightBlue":
@@ -485,7 +455,19 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.clearcoat_enabled = true
 			m.clearcoat = 0.35 * paint_gloss
 			m.clearcoat_roughness = 0.26
-			m.next_pass = coat(1.3 * paint_gloss, 0.06, lerpf(2.5, 0.6, paint_gloss))
+			if fleet:
+				# Local sky visibility is baked once on the shaped body. Keep
+				# the sun, foliage, lamp and track reflections live at runtime.
+				m.vertex_color_use_as_albedo = true
+				m.vertex_color_is_srgb = true
+				m.roughness = 0.34
+				m.metallic = 0.18 if model == "tofu" else 0.47
+				m.metallic_specular = 0.42
+				m.clearcoat = 0.38
+				m.clearcoat_roughness = 0.19
+			m.next_pass = coat(1.3 * paint_gloss, 0.082 if fleet else 0.06, lerpf(2.5, 0.6, paint_gloss), m.albedo_color)
+			if fleet and m.next_pass != null:
+				(m.next_pass as ShaderMaterial).set_shader_parameter("body_finish", true)
 		"DarkOrange":                       # lower body / second tone
 			m.albedo_color = paint_color.darkened(0.45)
 			m.metallic = 0.15
@@ -500,7 +482,6 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.clearcoat = 0.25
 			m.clearcoat_roughness = 0.3
 		"Windows":
-			# Glass reads as glass when it mirrors the sky: near-black body, strong sharp reflection.
 			# Glass reads as glass when it mirrors the sky; on flat low-poly glass (low paint gloss) a
 			# sharp full-strength mirror turned the rear window into one bright slab (review 2026-11-18):
 			# there it is weaker and softer, and the dark cabin shows through.
@@ -508,7 +489,17 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.metallic = lerpf(0.0, 0.3, paint_gloss)
 			m.roughness = lerpf(0.4, 0.08, paint_gloss)
 			m.metallic_specular = lerpf(0.35, 0.6, paint_gloss)
-			m.next_pass = coat(lerpf(0.12, 1.0, paint_gloss * paint_gloss), 0.03, lerpf(3.0, 0.0, paint_gloss))
+			if fleet:
+				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				m.albedo_color = Color(0.041, 0.061, 0.087, 0.85 if car is ArcadeCar else 0.745)
+				m.next_pass = coat(1.24, 0.136, 0.18)
+				if m.next_pass != null:
+					# Separate transparent draws can otherwise sort in the wrong
+					# order, attenuating reflections through the tinted base.
+					m.next_pass.render_priority = m.render_priority + 1
+					(m.next_pass as ShaderMaterial).set_shader_parameter("laminated", true)
+			else:
+				m.next_pass = coat(lerpf(0.12, 1.0, paint_gloss * paint_gloss), 0.03, lerpf(3.0, 0.0, paint_gloss))
 		"Rim":                              # keeps the model's own rim colour (dark or bright alloy)
 			m.albedo_color = src.albedo_color.lerp(Color(0.5, 0.5, 0.52), 0.15)
 			m.metallic = 0.8
@@ -522,6 +513,14 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.metallic = 0.2
 			m.roughness = 0.45
 			m.next_pass = coat(0.35, 0.03, 1.0)
+		"BodyTrim", "Tyre", "Machined":
+			m.vertex_color_use_as_albedo = true
+			m.vertex_color_is_srgb = true
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m.metallic = 0.0 if nm == "Tyre" else (0.71 if nm == "Machined" else 0.25)
+			m.roughness = 0.73 if nm == "Tyre" else (0.29 if nm == "Machined" else 0.39)
+			if nm == "BodyTrim":
+				m.albedo_texture = Trim.plate(Trim.FLEET[model])
 		"Grey":
 			m.albedo_color = Color(0.42, 0.43, 0.45)
 			m.metallic = 0.7
@@ -535,16 +534,18 @@ static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color
 			m.roughness = 0.12
 			m.emission_enabled = true
 			m.emission = Color(1.0, 0.95, 0.82)
-			m.emission_energy_multiplier = 0.12
+			m.emission_energy_multiplier = 1.28 if fleet else 0.12
+			if fleet and model != "tofu":
+				m.emission = Color(0.81, 0.93, 1.0)
 		"TailRed":
 			m.albedo_color = Color(0.3, 0.015, 0.015)
 			m.roughness = 0.22
 			m.metallic_specular = 0.6
 			m.emission_enabled = true
 			m.emission = Color(1.0, 0.05, 0.03)
-			m.emission_energy_multiplier = 0.25
+			m.emission_energy_multiplier = 0.72 if fleet else 0.25
 			car.set_meta("tail_material", m)
-			car.set_meta("tail_rest", 0.25)
+			car.set_meta("tail_rest", m.emission_energy_multiplier)
 		"Amber":
 			m.albedo_color = Color(0.7, 0.33, 0.04)
 			m.roughness = 0.25
@@ -630,12 +631,15 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				# the reflecting, uncoloured, on top.
 				m.albedo_color = paint_base(paint_color, 0.27)
 				m.metallic = PAINT_METALLIC
-				m.roughness = 0.33
-				m.metallic_specular = 0.5
+				# A broad metallic base beneath a tighter, neutral lacquer reflection.
+				m.roughness = 0.39
+				m.metallic_specular = 0.43
 				m.clearcoat_enabled = true
-				m.clearcoat = 0.32
-				m.clearcoat_roughness = 0.26
-				m.next_pass = coat(1.45, 0.085, 0.8)
+				m.clearcoat = 0.39
+				m.clearcoat_roughness = 0.19
+				m.next_pass = coat(1.38, 0.064, 0.65, m.albedo_color)
+				if m.next_pass != null:
+					(m.next_pass as ShaderMaterial).set_shader_parameter("gt_paint", true)
 			elif nm.begins_with("Paint 2"):
 				m.albedo_color = Color(0.06, 0.062, 0.068)
 				m.metallic = 0.15
@@ -643,17 +647,20 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 				m.next_pass = coat(0.45, 0.04, 3.0)
 			elif nm == "Glass":
 				# KHR_materials_transmission is not available here: dark reflective glass instead.
-				m.albedo_color = Color(0.02, 0.024, 0.03)
-				m.metallic = 0.2
-				m.roughness = 0.12
-				m.metallic_specular = 0.5
+				m.albedo_color = Color(0.018, 0.027, 0.04)
+				m.metallic = 0.06
+				m.roughness = 0.19
+				m.metallic_specular = 0.16
 				m.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
-				m.next_pass = coat(1.24, 0.145, 0.0)
+				m.next_pass = coat(1.36, 0.16, 0.0)
+				if m.next_pass != null:
+					(m.next_pass as ShaderMaterial).set_shader_parameter("gt_glass", true)
+					car.set_meta("back_glass", m.next_pass)
 			elif nm == "Brakelight":
 				m.albedo_color = Color(0.5, 0.02, 0.02)
 				m.emission_enabled = true
 				m.emission = Color(1.0, 0.025, 0.012)
-				m.emission_energy_multiplier = 0.88 if env_energy < 0.5 or env_golden_hour else 0.45
+				m.emission_energy_multiplier = 0.88 if env_energy < 0.5 or env_twilight > 0.0 else 0.45
 				car.set_meta("tail_rest", m.emission_energy_multiplier)
 				car.set_meta("tail_material", m)
 			elif nm == "Headlight":
@@ -664,18 +671,36 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 			elif nm == "Signallight":
 				m.albedo_color = Color(0.75, 0.35, 0.03)
 			elif nm == "License":
-				m.albedo_texture = null          # source plate carries a third-party logo: blank it
-				m.albedo_color = Color(0.54, 0.58, 0.59)
+				# Keep the original logo out of the game. The plate uses the
+				# existing UVs, one small atlas and no new surface.
+				m.albedo_texture = preload("res://game/scripts/physics/concept_trim.gd").plate()
+				m.albedo_color = Color(0.75, 0.79, 0.8)
+				m.metallic = 0.04
+				m.roughness = 0.42
+				m.emission_enabled = true
+				m.emission_texture = m.albedo_texture
+				m.emission = Color(0.085, 0.10, 0.13)
 			elif nm == "Tireside":
 				m.albedo_texture = null          # sidewall lettering texture removed (logo-free)
-				m.albedo_color = Color(0.035, 0.035, 0.038)
-				m.roughness = 0.85
+				m.albedo_color = Color(0.083, 0.087, 0.095)
+				m.metallic = 0.0
+				m.roughness = 0.74
 			elif nm == "Tiretread":
 				m.albedo_color = Color(0.03, 0.03, 0.033)
 				m.roughness = 0.9
+			elif nm == "Rim1":
+				# The source's near-black spoke and white hub lose the bevels at phone scale.
+				m.albedo_color = Color(0.315, 0.34, 0.385)
+				m.roughness = 0.32
+				m.metallic = 0.68
 			elif nm == "Rim2":
-				m.roughness = 0.4
-				m.metallic = 0.75
+				m.albedo_color = Color(0.64, 0.67, 0.71)
+				m.roughness = 0.37
+				m.metallic = 0.78
+			elif nm == "Disc":
+				m.albedo_color = Color(0.34, 0.335, 0.32)
+				m.roughness = 0.57
+				m.metallic = 0.72
 			elif nm == "Mirror" or nm == "Hardware":
 				m.roughness = maxf(m.roughness, 0.35)
 
@@ -772,6 +797,7 @@ static func _contact_shadow(visual: Node3D, spec: CarSpec) -> void:
 	var q := QuadMesh.new()
 	q.size = Vector2(spec.width * 1.44, spec.length * 1.21)   # just past the body outline: a wider card reads as a black patch from a high camera
 	blob.mesh = q
+	blob.extra_cull_margin = 5.5  # maximum low-sun extension of the contact card
 	blob.rotation.x = -PI * 0.5
 	blob.position = Vector3(0.0, 0.035, 0.0)
 	blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -779,7 +805,9 @@ static func _contact_shadow(visual: Node3D, spec: CarSpec) -> void:
 	sm.shader = load("res://game/assets/shaders/blob_shadow.gdshader")
 	var wheel := visual.get_node_or_null("Wheels/RL") as Node3D
 	if wheel != null:
-		sm.set_shader_parameter("wheel_centre", Vector2(absf(wheel.position.x) * 2.0, spec.wheelbase) / q.size)
+		sm.set_shader_parameter("wheel_centre", Vector2(absf(wheel.position.x), absf(wheel.position.z)) * 2.0 / q.size)
+		# Soft penumbra outside the tread. Scale in metres, independent of body length.
+		sm.set_shader_parameter("footprint", Vector2(0.24, float(visual.get_meta("wheel_radius", spec.wheel_radius))) * 2.0 / q.size)
 	blob.material_override = sm
 	visual.add_child(blob)
 

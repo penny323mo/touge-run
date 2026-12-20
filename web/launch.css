@@ -1,0 +1,59 @@
+#launch {
+  --unit: min(1vh, .65vw);
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center;
+  font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color: white; isolation: isolate; background: #0c1018;
+}
+#launch .launch-art, #launch::before { position: absolute; inset: 0; z-index: -2; }
+#launch .launch-art { background: url("__SHOWROOM__") center right / cover no-repeat; }
+#launch::before {
+  content: ""; z-index: -1;
+  background: linear-gradient(90deg, #060a13f5, #0b101ad9 27%, #1016233d 53%, transparent 75%),
+    linear-gradient(0deg, #080c15a6, transparent 36%);
+}
+@media (min-aspect-ratio: 5/4) {
+  #launch.live { background: transparent; }
+  #launch.live .launch-art { opacity: 0; transition: opacity .4s; }
+}
+.launch-body { margin-left: max(6.4vw, calc(16px + env(safe-area-inset-left))); width: min(35vw, 460px); }
+#launch h1 { font: italic 1000 clamp(26px, calc(10 * var(--unit)), 66px)/1 Arial, sans-serif;
+  letter-spacing: -.062em; margin: 0; white-space: nowrap; }
+#launch h1 span { color: #ff4935; }
+.launch-name { font-size: clamp(13px, calc(3.8 * var(--unit)), 21px); letter-spacing: .52em;
+  margin: 1.5vh 0 3.2vh; display: flex; align-items: center; gap: 12px; }
+.launch-name::after { content: ""; background: #ffad27; width: 42px; height: 3px; transform: skewX(-20deg); }
+.launch-actions { display: grid; gap: clamp(5px, 1.25vh, 12px); }
+#launch button { cursor: pointer; border: none; color: #fff; background: #1a2230ec;
+  font: inherit; font-size: clamp(14px, calc(4.65 * var(--unit)), 23px); text-align: left;
+  padding: 0 9%; height: clamp(36px, 11vh, 68px); box-shadow: inset 5px 0 #ffffff42;
+  clip-path: polygon(2.8% 0, 100% 0, 97.2% 100%, 0 100%); touch-action: manipulation; }
+#launch button::after { content: "›"; float: right; font: 700 1.22em/.9 Arial, sans-serif; color: #ffb233; }
+#launch [data-launch=quick], #launch #launch-retry { background: #da231b; box-shadow: inset 0 -3px #ffae27; }
+#launch button:focus-visible, #launch button:active, #launch button[aria-pressed=true] {
+  background: #f0442b; box-shadow: inset 0 -4px #ffc759; }
+#launch button[aria-pressed=false] { opacity: .66; }
+.launch-status { height: 32px; margin: 3vh 2% 0; font-size: clamp(11px, calc(3.2 * var(--unit)), 15px); }
+.launch-status div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.launch-status output { color: #ffc352; font-variant-numeric: tabular-nums; }
+#launch progress { display: block; width: 100%; height: 4px; margin: 8px 0 0; border: none; background: #ffffff40; accent-color: #ffac23; }
+#launch progress::-webkit-progress-bar { background: #ffffff40; }
+#launch progress::-webkit-progress-value { background: #ffac23; }
+#launch.ready progress, #launch.failed progress, #launch.direct .launch-actions, #launch.failed .launch-actions { display: none; }
+#launch.failed .launch-status { height: auto; }
+#launch #launch-retry { width: 100%; margin-top: 14px; }
+#launch.ready .launch-status { color: #ffbe4d; }
+@media (max-aspect-ratio: 5/4) {
+  #launch { --unit: min(1vh, 1vw); align-items: flex-end; }
+  #launch .launch-art { background-size: auto 55%; background-position: 92% top; }
+  #launch::before { background: linear-gradient(0deg, #080c14 43%, transparent 74%); }
+  .launch-body { width: min(80vw, 400px); margin: 0 auto max(3vh, env(safe-area-inset-bottom)); }
+  #launch h1 { font-size: min(11vw, 6vh); }
+  .launch-name { margin: 1vh 0 2.4vh; }
+  #launch button { height: clamp(38px, 6.6vh, 65px); }
+  .launch-status { margin-top: 2.4vh; }
+}
+@media (max-height: 340px) and (orientation: landscape) {
+  .launch-name { margin: 4px 0 9px; }
+  .launch-status { margin-top: 8px; height: 22px; }
+  #launch button { height: 11vh; }
+}

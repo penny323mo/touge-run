@@ -65,7 +65,7 @@ func _run() -> void:
 	var dir: RaceDirector = main.get("director")
 	_check(rival != null and (main.get("rival_def") as Dictionary).get("id", "") == "pod", "the other car is PLAYER 2's own (pod)")
 	_check(ControlPrefs.steer_level == 5 and ControlPrefs.brake_level == 0 and not ControlPrefs.auto_gas, "...but online both race with the normal driving help")
-	_check(is_equal_approx(car.spec.assist_strength, CarCatalog.make_spec(CarCatalog.get_def("gt")).assist_strength), "the car carries the normal assist (%.2f)" % car.spec.assist_strength)
+	_check(is_equal_approx(car.spec.assist_strength, 0.071), "the car carries the normal assist (%.2f)" % car.spec.assist_strength)
 	_check(SaveService.number("steer_level_10", -1) == 8, "the player's own setting is kept for later")
 	# changing phone tilt online saves only tilt (review 2026-11-18, B139: it wrote WEAK / OFF over STRONG / ON)
 	var tilt_before := ControlPrefs.tilt
@@ -124,16 +124,39 @@ func _run() -> void:
 	# The race clock does not stop for one player (review 2026-11-18): the pause menu (and a phone going
 	# to the background, which opens it) leaves the race running.
 	var t_before := dir.elapsed
+	var opponent := main.get("_opponent_audio") as RivalSound
 	main.call("set_paused", true)
-	await _wait(1.0)
+	# Keep the network feed fresh. The normal stale-packet timeout must not be the reason for silence.
+	var packet := {"t": "st", "n": 42, "p": [target.origin.x, target.origin.y, target.origin.z], "q": [q.x, q.y, q.z, q.w], "v": [0, 0, 0]}
+	other.room.send(packet)
+	await _wait(0.15)
+	_check(opponent._engine.volume_db <= -79.0 and float(main.get("_net_age")) < 0.5, "pause menu silences a fresh opponent")
+	await _wait(0.85)
 	_check(not paused and dir.elapsed > t_before + 0.8, "online pause menu: the race clock runs on (%.2f -> %.2f s)" % [t_before, dir.elapsed])
 	main.call("_on_interrupted", "visibility_hidden")
 	await _wait(0.5)
 	_check(not paused and car.input_frame.throttle == 0.0, "going to the background: inputs released, race not stopped")
+	other.room.send(packet)
+	await _wait(0.1)
+	_check(float(main.get("_net_age")) < 0.4, "position received while the menu was open")
 	main.call("set_paused", false)
+	var old_packet := packet.duplicate()
+	old_packet["n"] = 41
+	other.room.send(old_packet)
+	await _wait(0.15)
+	_check(opponent.stale and opponent._engine.volume_db <= -79.0, "neither the paused packet nor an earlier race may restart the sound")
+	other.room.send(packet)
+	await _wait(0.15)
+	_check(opponent._engine.volume_db > -79.0 and not opponent.stale, "new position after resuming restores opponent sound")
 	other.room.send({"t": "fin", "n": 42, "ms": 61234})
 	await _wait(0.3)
 	_check(is_equal_approx(float(main.get("rival_finish_s")), 61.234), "PLAYER 2's finish time is taken as reported (%.3f)" % float(main.get("rival_finish_s")))
+
+	other.take_events()
+	other.room.send({"t": "ld", "n": 42})
+	await _wait(0.2)
+	var replayed := other.take_events().any(func(e: Dictionary) -> bool: return e.t == "go" and e.n == 42 and e.has("elapsed_ms"))
+	_check(replayed, "a repeated load after a dropped GO includes the missed time")
 
 	# result card: decided by both finish times, never by a guess while PLAYER 2's time is on its way
 	var hud: Hud = main.get("hud")

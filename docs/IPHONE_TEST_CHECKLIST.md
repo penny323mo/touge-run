@@ -1,5 +1,29 @@
 # 真機測試清單（T5）— iPhone 同 iPhone Duo
 
+## 2026-12-20　EVO 1 真機驗收
+
+**UNVERIFIED**　執行環境未找到可測試嘅實體 iPhone。下面嘅正式站連結會跟目前發布版本，版本以 [正式站清單](https://touge-run-five.vercel.app/BUILD_MANIFEST.json) 為準。先記機型、iOS、Safari 或主畫面、低耗電狀態及有冇外接音訊。保留原有紀錄，唔需要清除設定或網站資料。
+
+| 場景 | 實際操作 | 觀察要點 |
+|---|---|---|
+| 05 揭燈 | [05 TOFU HATCH](https://touge-run-five.vercel.app/?garage=tofu) 揀車頭，試「頭燈」收起、升起同按到半途再按。轉車側揀紅、藍、白。收燈後由車房參賽 | 燈罩同車頭冚貼合、兩燈同步、深色淺字、白色黑字。轉山路唔改燈位。落場同重新開房預設揭燈，車色另按原有設定 |
+| 07 揭背 | [07 AERO POD](https://touge-run-five.vercel.app/?garage=pod) 正側對照[斜後實拍](https://touge-run-five.vercel.app/compare.html#fleet-pod-side)，試拉花開關、換色、轉山路及落場 | 短車頂、單門線、尾翼落腳、輪拱唔穿車身。08 銀車切換後仍然清晰分到兩架 |
+| 七車行駛 | [05 斜前實錄](https://touge-run-five.vercel.app/drive.html?view=front#tofu)，直屏按播放，橫屏試跳到 07、銀車、暫停同返回車房 | 網頁只喺按播放後載入影片。上格開工前、下格新版連原聲。播放器次序按片段編號，車房按車位編號。返回相片後車型同鏡位正確 |
+| 即時比較 | 橫屏打開 [黃車斜前](https://touge-run-five.vercel.app/compare.html#fleet-muscle-front)，按 2× 切回全圖，再試拉動同 360° 睇車 | 頭冚及雙圓燈有冇變形，鏡位同車色正唔正確 |
+| 車房 | [白車](https://touge-run-five.vercel.app/?garage=coupe) → 黃車 → 藍車 → TOFU。轉一圈後重試。拖動車身，切山路，返回 | 首次入房、第一次換到 TOFU 同第二次分開記。觀察車輪、接地及玻璃，無亂跳型號。重開後維持原有偏好 |
+| 駕駛 | [黃昏海岸白車](https://touge-run-five.vercel.app/?track=TRK-06&car=coupe&time=dusk&weather=clear)，用自己習慣嘅輔助。靠邊入彎、短觸欄後放開轉向及手掣 | 無接觸唔應突然大幅扣速，同一段輕擦唔應連續震屏。連續頂欄或重撞仍會減速。成功出彎嘅音效唔蓋住引擎 |
+| 雨夜 | [銀車市區](https://touge-run-five.vercel.app/?track=TRK-04&car=liner&time=night&weather=rain)，首次及重試各一圈 | 留意八成路程及過線嘅長停頓。反光唔遮路線、紅色煞車燈清楚。過線可用「再嚟一次」或下一條 |
+| 車流重跑 | [日間山道](https://touge-run-five.vercel.app/?lang=zh&track=TRK-01&time=day&weather=clear&car=gt&traffic=1) 以相同車款跑兩場。試一次過閘時有其他車喺附近，過線後留意交通統計 | CP1、CP2 係累計時間，超車或碰撞唔會蓋過計時。結算 S1、S2、S3 各自比較上次最佳嘅同一段。首次冇比較，過線後唔會多算碰撞 |
+| 長玩 | 保持同一分頁轉場，間中暫停、切出同恢復，分別用喇叭同耳機聽。20 分鐘後再跑首條路 | 記錄觸控失靈、黑屏、聲音斷層、明顯降亮度、發熱或重新載入。冇硬件儀器嘅耗電同 GPU 數據留空 |
+| 資料 | 重開一個有舊紀錄嘅路線，檢查時間、鬼車、控制設定及新紀錄。試一次練習再返回 | 練習唔應覆寫完整圈。真機分享對話框只預覽再取消，唔需要對外發送 |
+
+需要數字時另用 [山道診斷入口](https://touge-run-five.vercel.app/?track=TRK-01&car=gt&time=day&weather=clear&debug=1)。記錄診斷畫面有顯示嘅讀數及停頓位置。攝錄同無攝錄分開，無法量度嘅數字不要推算。[Mac 瀏覽器紀錄](specs/evolution/EVIDENCE_INDEX.md) 另列。
+
+## 舊版檢查記錄
+
+以下保留早期檢查項目。接觸回饋、新車、選單及賽道數目以本輪版本為準。
+
+
 更新：2026-11-13（對應正式網址 build `200a29ce` 或之後）
 狀態：**DEVICE_UNVERIFIED** — 普通 iPhone 只有 2026-11-11 一次回報（好舊嘅 build）；iPhone Duo 從未喺真機行過。Agent 操作唔到真機，以下要 Penny 親手做。全部做晒約 10 分鐘；只做「A. 最少要做」都已經好有用。
 

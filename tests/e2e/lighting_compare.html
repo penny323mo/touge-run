@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Touge Run ｜ 車身與環境光影</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;color:#f5f5fc;background:#10121b;--gold:#ffbd83}
+body{margin:0;background:radial-gradient(ellipse at 85% 0,#2c283b,transparent 58%);min-height:100vh;padding:clamp(14px,4vw,48px) max(14px,env(safe-area-inset-left),env(safe-area-inset-right))}
+main{max-width:1000px;margin:auto}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font:900 italic 19px/1.2 system-ui;letter-spacing:.035em}
+.brand:before{content:"";display:inline-block;vertical-align:-.06em;width:.78em;height:.9em;background:linear-gradient(90deg,#ff786a 42%,transparent 42% 57%,var(--gold) 57%);transform:skew(-22deg);margin:0 .5em 0 .2em}
+.version,.track{font:600 12px ui-monospace,monospace;letter-spacing:.07em;color:#c0bbda}
+h1{font-size:clamp(22px,3vw,32px);margin:22px 0 12px}
+nav{display:flex;gap:5px;border:1px solid #414258;padding:4px;border-radius:12px}
+button,a{font:inherit;font-weight:600;cursor:pointer;color:#e2e0ee;border:0;background:none;padding:9px 14px;border-radius:8px}
+button[aria-pressed=true],a{background:var(--gold);color:#231a24}
+button:hover:not([aria-pressed=true]){background:#393448}
+a{text-decoration:none;white-space:nowrap}
+section{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px #06070b75;aspect-ratio:844 / 390;--split:50%}
+img,input{position:absolute;inset:0;width:100%;height:100%;margin:0;user-select:none}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rail{position:absolute;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 4px #0d0b18}
+#rail:after{content:"‹ ›";position:absolute;white-space:pre;text-align:center;top:16%;transform:translate(-50%,-50%);font:600 20px/34px system-ui;border-radius:50%;width:34px;color:#231a24;background:#fff;box-shadow:0 2px 7px #090a1644}
+input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+section:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.bar{margin-top:10px;font-size:14px;color:#b9b9ce}
+.bar button{font-size:14px;padding:8px;color:#faf6ff;background:#272736}
+footer{margin:20px 0;padding:18px 0;border-top:1px solid #404056}
+.track{color:var(--gold)}
+p{margin:5px 0 0}
+small{color:#a9abc3;display:block}
+@media(max-width:700px){nav{width:100%;gap:0}nav button{flex:1;white-space:nowrap;padding:9px 0;font-size:13px}.bar{font-size:12px;gap:0}.bar button{font-size:12px}footer{font-size:15px}.version{font-size:11px}}
+@media(max-height:500px) and (orientation:landscape){body{padding-top:6px}.top,h1{display:none}nav{margin:auto}nav button{padding:4px 8px;font-size:13px}section{margin:6px auto 0;max-width:calc((100vh - 106px) * 2.164)}.bar{margin:3px auto;max-width:calc((100vh - 106px) * 2.164)}}
+section.close img{transform:scale(2);transform-origin:50% 69%}section.close #old{clip-path:inset(0 calc(75% - var(--split) * 0.5) 0 0)}.bar button[aria-pressed=true]{background:var(--gold);color:#231a24}</style>
+<main>
+<header class="top"><div class="brand">TOUGE RUN</div><span class="version">VERSIONS</span></header>
+<header><h1>車身與環境光影</h1><nav aria-label="選擇場景"></nav></header>
+<section aria-label="固定機位截圖比較">
+<img id="after" alt="升級後"><img id="old" alt="升級前">
+<span id="rail" aria-hidden="true"></span>
+<input type="range" min="0" max="100" value="50" aria-label="升級前畫面所佔比例">
+</section>
+<div class="bar"><button id="beforeOnly">← 升級前</button><button id="zoom" aria-pressed="false">放大車身</button><button id="afterOnly">升級後 →</button></div>
+<footer><div aria-live="polite"><span class="track"></span><p></p></div><a target="_blank" rel="noopener">由起點試玩 ↗</a></footer>
+<small>左右拖動分隔線。兩版用同一架 CONCEPT GT，停喺相同位置，以相同鏡頭同畫質拍攝。雨點位置會變動。截圖來自 Mac WebKit 模擬嘅 iPhone 13 橫向畫面。</small>
+</main>
+<script>
+const pairs = /*PAIRS*/[];
+const $ = s => document.querySelector(s);
+function move(v) {
+  $('input').value = v;
+  $('section').style.setProperty('--split', v + '%');
+  $('input').setAttribute('aria-valuetext', '舊版 ' + v + '%，新版 ' + (100 - v) + '%');
+}
+function show(i) {
+  const shot = pairs[i];
+  document.querySelectorAll('nav button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  $('#old').src = shot.images[0];
+  $('#after').src = shot.images[1];
+  $('.track').textContent = shot.track + ' / ' + shot.title + ' ・ ' + shot.metres + ' m ・ ' + shot.orbit + '°';
+  $('p').textContent = shot.hint;
+  $('a').href = shot.play;
+}
+pairs.forEach(({label}, i) => {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.onclick = () => show(i);
+  $('nav').appendChild(b);
+});
+$('input').oninput = () => move($('input').value);
+$('#beforeOnly').onclick = () => move(100);
+$('#afterOnly').onclick = () => move(0);
+$('#zoom').onclick = () => {
+  const on = $('section').classList.toggle('close');
+  $('#zoom').setAttribute('aria-pressed', on);
+  $('#zoom').textContent = on ? '完整畫面' : '放大車身';
+};
+if (pairs.length) {
+  move(50);
+  show(0);
+}
+</script>
+</html>

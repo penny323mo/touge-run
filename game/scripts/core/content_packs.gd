@@ -1,8 +1,8 @@
 class_name ContentPacks
 extends RefCounted
 ## On-demand content (review 2026-11-18: the first visit downloaded ~60 MB). The web build ships a base
-## pack (menu, every script, textures, TRK-01 (default) and TRK-02 (its trees dress the rally and the
-## menu backdrop), the CONCEPT GT and the traffic bodies); each other course
+## pack (menu, scripts, common textures, TRK-01, TRK-02 trees and the CONCEPT GT).
+## City, snow and traffic are shared on-demand packs. Each other course
 ## bake and each other car body is its own pack (tools/split_pck.py), fetched over HTTP and mounted
 ## with ProjectSettings.load_resource_pack just before it is needed. The browser caches them (the
 ## files are immutable per build). Off the web (editor, headless tests) every file is already in the
@@ -19,11 +19,34 @@ static func _pack_url(filename: String) -> String:
 	return href.substr(0, href.rfind("/") + 1) + str(BuildInfo.load_info().get("pack_dir", "packs/")) + filename
 
 
+## A new stage from the results screen can still have an undecided forecast.
+## Otherwise the seed tells us whether to fetch snow before the race.
+static func extras(theme: String, traffic: bool, rally: bool, seed_value: int) -> Array[String]:
+	var out: Array[String] = []
+	if traffic and not rally:
+		out.append("traffic")
+	if rally:
+		if seed_value == 0 or RallyStage.look_for(seed_value) == "rally_snow":
+			out.append("snow")
+	elif theme == "city" or theme == "snow":
+		out.append(theme)
+	return out
+
+
+static func for_conditions(theme: String) -> Array[String]:
+	var out: Array[String] = []
+	for name: String in extras(theme, GameConfig.traffic, GameConfig.rally, GameConfig.rally_seed):
+		if OS.has_feature("web") and not _mounted.has(name):
+			out.append(name)
+	return out
+
+
 ## Pack names a race needs: the course bake, the player's car, and the other car on the road.
 static func for_race(track_id: String, reverse: bool, car_id: String, other_car_id: String = "") -> Array[String]:
-	var out: Array[String] = []
 	var def := TrackCatalog.get_def(track_id)
-	_add(out, "course_" + TrackCatalog.file_key(def), "res://game/assets/models/%s_terrain.res" % TrackCatalog.file_key(def))
+	var out := for_conditions(def["theme"])
+	if not GameConfig.rally:
+		_add(out, "course_" + TrackCatalog.file_key(def), "res://game/assets/models/%s_terrain.res" % TrackCatalog.file_key(def))
 	for id: String in [car_id, other_car_id]:
 		if id != "":
 			var body := String(CarCatalog.get_def(id)["body"])
@@ -88,6 +111,12 @@ static func _load_sizes(tree: SceneTree) -> void:
 	if _sizes_asked:
 		return
 	_sizes_asked = true
+	if OS.has_feature("web"):
+		var packed: Variant = JavaScriptBridge.eval("JSON.stringify(window.__tougeStartup?.sizes || {})", true)
+		var embedded: Variant = JSON.parse_string(str(packed))
+		if embedded is Dictionary and not embedded.is_empty():
+			_sizes = embedded
+			return
 	var http := HTTPRequest.new()
 	http.use_threads = false
 	http.timeout = 3.0
@@ -178,6 +207,7 @@ static func go_to_race(tree: SceneTree, scene: String, subtitle: String) -> void
 	if tree.root.has_node(LoadingOverlay.NODE_NAME):
 		return
 	var o := LoadingOverlay.open(tree, subtitle)
+	WebBridge.finish_launch()
 	var need := for_race(GameConfig.track_id, GameConfig.reverse, GameConfig.car_id, other_car_id())
 	while not need.is_empty():
 		o.download_state(false)
@@ -188,19 +218,22 @@ static func go_to_race(tree: SceneTree, scene: String, subtitle: String) -> void
 			await o.decided
 		if o.cancelled:
 			# A deep link bypassed menu construction. Rebuild it without reapplying the URL.
+			MountainSeries.leave()
 			GameConfig.query_applied = true
 			GameConfig.clear_daily()
 			GameConfig.menu_page = 7 if GameConfig.online else 1
 			if GameConfig.online:
 				var link := NetLink.get_link(tree)
 				if link != null:
-					link.room.racing = false
+					link.leave()
+					ControlPrefs.load_saved(true)
 			o.queue_free()
 			tree.change_scene_to_file("res://game/scenes/menus/menu.tscn")
 			return
 		if ok:
 			break
 	o.building()
+	WebBridge.mark_startup("packs")
 	await tree.process_frame
 	await tree.process_frame
 	tree.change_scene_to_file(scene)

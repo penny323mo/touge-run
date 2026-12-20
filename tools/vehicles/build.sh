@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Produce the seven original Touge Run cars. Without --write only compare
+# geometry and material assignments with the existing distributable scenes.
+set -euo pipefail
+if [[ $# -gt 1 || ( "$#" -eq 1 && "$1" != --write && "$1" != --check ) ]]; then
+  echo "usage: tools/vehicles/build.sh [--check | --write]" >&2
+  exit 2
+fi
+/sbin/mount | /usr/bin/grep -Fq ' on /Volumes/Ext (' || { echo 'Ext 未掛載，停止工作。' >&2; exit 1; }
+export TMPDIR=/Volumes/Ext/agent-tmp/TougeRun/tmp
+export UV_CACHE_DIR=/Volumes/Ext/agent-tmp/cache/uv
+export HF_HOME=/Volumes/Ext/agent-tmp/cache/huggingface
+mkdir -p "$TMPDIR"
+cd "$(dirname "$0")/../.."
+python3 -c "import shutil; u=shutil.disk_usage('/'); print(round(u.used/u.total*100, 1), '%')"
+batch=$(mktemp -d /Volumes/Ext/agent-tmp/TougeRun/vehicles.XXXXXXXX)
+trap 'rm -rf -- "$batch"' EXIT
+export TMPDIR="$batch" CLANG_MODULE_CACHE_PATH="$batch/modules"
+export TOUGE_MESH_DIR="$batch" TOUGE_SCENE_DIR="$batch/scenes"
+mkdir -p "$TOUGE_SCENE_DIR"
+"${CXX:-clang++}" -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror tools/vehicles/build.cpp -o "$batch/vehicles"
+"$batch/vehicles" "$batch"
+target=game/assets/models/cars
+if [[ "${1:-}" != --write ]]; then
+  export TOUGE_CHECK_SCENES=1
+else
+  export TOUGE_CHECK_SCENES=0
+fi
+./tools/godot.sh --headless --path . --script tools/vehicles/pack.gd 2>&1 | tee "$batch/pack.log"
+if grep -Eq '^(SCRIPT )?ERROR' "$batch/pack.log"; then exit 1; fi
+if [[ "$TOUGE_CHECK_SCENES" == 1 ]]; then
+  echo 'Seven existing cars and their shadow meshes match the C++ generator.'
+  exit 0
+fi
+files=()
+for id in coupe muscle sedan hyper pod liner tofu; do
+  for suffix in .scn _shadow.res; do
+    file="$TOUGE_SCENE_DIR/$id$suffix"
+    test -s "$file"
+    files+=("$file")
+  done
+done
+# Only replace generated resources after every staged mesh round trips.
+cp "${files[@]}" "$target/"

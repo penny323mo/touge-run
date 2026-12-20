@@ -14,13 +14,14 @@ Textures, sky panorama and tree sources: Poly Haven — CC0 1.0 — https://poly
   qwantani_dusk_2_puresky, jacaranda_tree, island_tree_02
 
 Engine: Godot Engine 4.7.2 — MIT — https://godotengine.org/license
-Cars "Sport Coupe", "Street Sedan", "V8 Muscle", "Tofu Hatch": low-poly models by Quaternius (CC0), modified.
+Sport Coupe, Street Sedan, V8 Muscle, Hyper GT, Aero Pod, Streamliner and Tofu Hatch use original Touge Run geometry.
+Some traffic models and wheels use modified Quaternius geometry (CC0).
 UI font: Noto Sans TC (subset) — SIL Open Font License 1.1 — https://openfontlicense.org
-Sound effects and music: synthesized for this game (no recordings or samples).
+Music and additional sound effects were synthesized for this game. Recorded engine and tyre sources are credited below.
 
-"Toyota AE86" by IvOfficial - https://poly.pizza/m/ZEFWmOPSgh - CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Earlier Tofu Hatch model and historical comparison footage: "Toyota AE86" by IvOfficial - https://poly.pizza/m/ZEFWmOPSgh - CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 Modified: reoriented and rescaled, maker lettering removed, body repainted, door lettering added.
-Concept cars 011 / 025 / 033 / 038 / 039 / 040 by Unity Fan (public domain, CC0). Facade textures: ambientCG (CC0).
+Earlier versions used concept cars by Unity Fan (CC0). Facade textures by ambientCG (CC0).
 
 Sounds (OpenGameArt; edited: mono, 22.05 kHz, crossfaded into seamless loops by tools/audio/prep_recordings.py):
 "Car Engine Loop 96kHz, 4s" by qubodup - https://opengameart.org/content/car-engine-loop-96khz-4s - CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).

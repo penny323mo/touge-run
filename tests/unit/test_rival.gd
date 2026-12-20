@@ -86,3 +86,41 @@ func test_rival_engine_is_heard_by_distance_and_throttle() -> void:
 	check(RivalSound.pitch_for(4800.0, 0.0) > RivalSound.pitch_for(2400.0, 0.0), "pitch rises with revs")
 	check(RivalSound.pitch_for(3000.0, 20.0) > RivalSound.pitch_for(3000.0, 0.0) and RivalSound.pitch_for(3000.0, -20.0) < RivalSound.pitch_for(3000.0, 0.0), "closing raises the note, pulling away lowers it")
 	check(RivalSound.pitch_for(3000.0, 500.0) <= RivalSound.pitch_for(3000.0, 0.0) * 1.1 + 0.001, "pitch shift is bounded")
+
+
+func test_blind_spot_side_limits_and_nearest_per_side() -> void:
+	var radar := Proximity.new()
+	radar.include(Vector3(2.1, 0.0, 4.0))
+	radar.include(Vector3(3.0, 0.0, 8.0))
+	radar.include(Vector3(-2.2, 0.0, -1.8))
+	radar.include(Vector3(0.25, 0.0, 6.0))
+	near(radar.at(1).y, 4.0, 0.01, "right rear keeps the nearest car")
+	near(radar.at(-1).y, -1.8, 0.01, "another car on the left")
+	near(radar.at(0).y, 6.0, 0.01, "straight behind")
+	radar.clear()
+	check(radar.snapshot().is_empty(), "no stale alert left at reset")
+	for pos in [Vector3(0, 0, -2), Vector3(2, 0, -3.1), Vector3(2, 0, 12.1), Vector3(6.1, 0, 4), Vector3(-2, 3, 1)]:
+		radar.include(pos)
+	check(radar.snapshot().is_empty(), "in view, too far, or on another road")
+	radar.include(Vector3(2.1, 0.1, 0.0))
+	check(radar.at(1).x > 2.0 and radar.at(-1) == Vector2.ZERO, "right side by side only")
+
+
+func test_engine_stereo_tracks_position_without_hard_pan() -> void:
+	near(RivalSound.pan_for(0, 6), 0, 0.001, "straight ahead")
+	var right := RivalSound.pan_for(3, 3.2)
+	check(right > 0.25 and right < 0.8, "distinct, not hard panned")
+	near(RivalSound.pan_for(-3, 3.2), -right, 0.001, "left and right symmetry")
+	check(RivalSound.pan_for(3, 25) < right * 0.35, "distant opponent is centred")
+
+	near(RivalSound.near_pan_db(0.0, 2), 0, 0.001, "no extra gain to the rear")
+	near(RivalSound.near_pan_db(0.6, 15), 0, 0.001, "no extra gain at range")
+	near(RivalSound.near_pan_db(-0.7, 2), RivalSound.near_pan_db(0.7, 2), 0.001, "same gain on both sides")
+
+
+func test_passing_tyres_need_relative_motion_and_real_range() -> void:
+	var quick := RivalSound.pass_gain(2.0, 15.0)
+	check(quick > 0.15 and quick <= 0.42, "present at the door")
+	near(RivalSound.pass_gain(2.0, 0.0), 0, 0.001, "no rush when following at the same speed")
+	near(RivalSound.pass_gain(19.0, 15.0), 0, 0.001, "out of earshot")
+	check(RivalSound.pass_gain(10.0, 15.0) < quick and RivalSound.pass_gain(2.0, 5.0) < quick, "slower and further are softer")

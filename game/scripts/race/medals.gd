@@ -36,6 +36,19 @@ static func next_rank(rank: int) -> int:
 	return rank + 1 if rank < Rank.GOLD else Rank.NONE
 
 
+## The next medal is based on the strongest run. The gap is what the
+## player must change about *this* lap, including any time penalties.
+static func next_goal(ms: int, previous_ms: int, pace: int) -> Dictionary:
+	if ms <= 0:
+		return {}
+	var best := mini(ms, previous_ms) if previous_ms > 0 else ms
+	var rank := next_rank(rank_for(best, pace)) if pace > 0 else Rank.NONE
+	var target := target_ms(rank, pace) if rank > 0 else previous_ms
+	if target <= 0:
+		return {}
+	return {"rank": rank, "target": target, "gap": ms - target}
+
+
 ## True when a run of `new_ms` earns a better medal than the previous best `prev_ms` did (0 = no previous run).
 static func upgraded(prev_ms: int, new_ms: int, pace_ms: int) -> bool:
 	return rank_for(new_ms, pace_ms) > rank_for(prev_ms, pace_ms)

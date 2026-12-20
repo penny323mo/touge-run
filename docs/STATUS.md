@@ -1,5 +1,8 @@
 # STATUS
 
+> 2026-12-20　[Touge Run EVO 1 · R10 實拍及驗收](specs/evolution/PROGRESS.md)　以下保留舊版紀錄。
+
+
 更新：2026-11-11 · 最新 build：`0.1.0-m0+12445723`（commit 1244572，build SHA256 9b7f54b1528315b9f9f42b31eb36b30925cb0c717f43ff0df09faad93677f563；之後嘅 commit 只有文件同證據）
 
 ## Batch 狀態

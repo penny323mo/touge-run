@@ -66,9 +66,10 @@ extends Resource
 @export var drift_boost_max_time: float = 1.5       ## s cap on one boost
 @export_group("Assist")
 @export var drift_corner_brake: float = 0.0         ## m/s² the corner-entry assist may shed (0 = off: the player brakes)
-@export var assist_strength: float = 0.025           ## 0..1 share of the road's curvature the car follows by itself; player level 5 uses this value
+@export var assist_strength: float = 0.025           ## 0..1 share of the road's curvature the car follows by itself; baseline for the old level 5
 
 @export_group("Collision")
+@export var wall_contact_gap: float = 0.32          ## s clear of inward impulses before a fresh strike
 @export var wall_friction: float = 0.72            ## speed loss factor per (impact speed / speed)
 @export var wall_scrape: float = 2.8               ## 1/s speed decay while grinding along a wall (rail riding costs dearly)
 @export var wall_yaw_damping: float = 0.5          ## yaw-rate multiplier on wall hit

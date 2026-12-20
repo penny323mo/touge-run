@@ -4,7 +4,7 @@ extends RefCounted
 ## hellos of whoever is inside (pure logic; NetLink feeds it).
 
 const SLOTS := 3
-const LOST_S := 4.0
+const LOST_S := NetRoom.LOST_S
 
 enum State { EMPTY, WAITING, FULL, RACING }
 
@@ -28,6 +28,11 @@ func heard(slot: int, raw: Variant) -> void:
 	if m.get("t", "") == "bye":
 		for s: int in (_seen[slot] as Dictionary).keys():
 			if _seen[slot][s].get("id", "") == m.get("id", ""):
+				# In a race both links close when either player leaves. The
+				# departing client can miss the other BYE while resubscribing.
+				if _seen[slot][s].race:
+					_seen[slot].clear()
+					return
 				_seen[slot].erase(s)
 		return
 	var seat := int(m.get("seat", 0))

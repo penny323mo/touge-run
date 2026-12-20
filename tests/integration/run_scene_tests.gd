@@ -26,12 +26,17 @@ func _run() -> void:
 	await _case("straight_line_acceleration", _t_straight)
 	await _case("reset_returns_to_spawn", _t_reset)
 	await _case("wall_collision_no_tunnel_no_launch_not_stuck", _t_wall)
+	await _case("wall_brush_vs_impact", _t_wall_glance)
 	await _case("hill_up_and_down_stays_on_road", _t_hill)
 	await _case("drift_in_engine_physics", _t_drift)
 	await _case("wheels_are_straight_and_do_not_wobble", _t_wheels)
 	await _case("pause_and_interrupt_release_input", _t_pause)
 	await _case("controls_panel_options", _t_controls)
 	await _case("chase_camera_preview_and_storage", _t_camera)
+	await _case("touch_layout_multitouch_and_storage", _t_pedals)
+	await _case("wet_circuit_lamps_follow_car_and_wrap", _t_lamps)
+	await _case("tunnel_weather_and_quality", _t_shelter)
+	await _case("lighting_warmup_restores_the_race", _t_warmup)
 
 	print("\nT2 SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
 	var out := OS.get_environment("TOUGE_TEST_JSON")
@@ -111,6 +116,52 @@ func _t_reset(ctx: Dictionary) -> void:
 	_check(ctx, car.global_position.distance_to(car.spawn_transform.origin) < 0.3, "back at spawn")
 	_check(ctx, car.velocity.length() < 0.5, "velocity cleared (%.2f)" % car.velocity.length())
 	_check(ctx, car.telemetry.resets == resets + 1, "reset counted once")
+
+
+## Use the real car and the flat wall at x = -8.5. Its rear corner reaches the
+## wall during a drift even when its nose points back towards the road.
+func _wall_pass(ctx: Dictionary, label: String, heading_deg: float, approach_deg: float, gap: float) -> Dictionary:
+	var heading := deg_to_rad(heading_deg)
+	var reach := (car.spec.width * cos(heading) + car.spec.length * absf(sin(heading))) * 0.5
+	_place(Vector3(-8.5 + reach + gap, 0.01, 10.0), heading)
+	await physics_frame
+	await physics_frame
+	if heading_deg < 0.0:
+		car.state.drift_state = CarState.Drift.DRIFTING
+	car.nudge(Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(approach_deg)) * (100.0 / 3.6))
+	var hits := car.telemetry.wall_hits
+	var touches := 0
+	var first := 0.0
+	for tick in 16:
+		await physics_frame
+		if car.is_on_wall():
+			touches += 1
+		if tick == 0:
+			first = car._vel.length() * 3.6
+			if heading_deg < 0.0:
+				_check(ctx, car.state.drift_state == CarState.Drift.DRIFTING, "rear corner test must actually be drifting")
+	var speed := car._vel.length() * 3.6
+	var count := car.telemetry.wall_hits - hits
+	_note(ctx, "%s: 100 km/h entry, %.2f after 1 tick, %.2f after another 0.25 s, %d wall frames, %d hits" % [label, first, speed, touches, count])
+	return {"speed": speed, "touches": touches, "hits": count}
+
+
+func _t_wall_glance(ctx: Dictionary) -> void:
+	var clear := await _wall_pass(ctx, "straight, 1 m clear", 0, 0, 1.0)
+	var near := await _wall_pass(ctx, "straight, 5 cm clear", 0, 0, 0.05)
+	_check(ctx, near.touches == 0 and absf(near.speed - clear.speed) < 0.1, "proximity must not cost speed")
+	var slide := await _wall_pass(ctx, "drift, 1 m clear", -14, 5, 1.0)
+	var brush := await _wall_pass(ctx, "drift, rear corner brush", -14, 5, 0.03)
+	_check(ctx, slide.touches == 0 and brush.touches > 0 and brush.hits == 1, "compare a clear drift with one real contact")
+	_check(ctx, brush.speed >= slide.speed - 4.0, "a released graze should cost at most 4 km/h against a clean drift")
+	var rub := await _wall_pass(ctx, "shallow rub", 3, 3, 0.03)
+	_check(ctx, rub.hits == 1 and rub.speed >= clear.speed - 5.0, "a shallow scrape should keep momentum")
+	var glance := await _wall_pass(ctx, "10 degree glance", 10, 10, 0.06)
+	_check(ctx, glance.hits > 0 and glance.speed > 80.0 and glance.speed < rub.speed, "a moderate side impact should cost more than a brush without halving speed")
+	var crash := await _wall_pass(ctx, "45 degree impact", 45, 45, 0.1)
+	_check(ctx, crash.hits >= 1 and crash.speed < 55.0, "a hard impact must still slow the car significantly")
+	var reset := await _wall_pass(ctx, "straight after reset", 0, 0, 0.05)
+	_check(ctx, absf(reset.speed - clear.speed) < 0.1, "reset must clear wall drag immediately")
 
 
 func _t_wall(ctx: Dictionary) -> void:
@@ -281,7 +332,7 @@ func _t_controls(ctx: Dictionary) -> void:
 	_check(ctx, ControlPrefs.easy() and adapter.auto_gas and is_equal_approx(car.spec.assist_strength, ControlPrefs.MID_ASSIST_STRENGTH), "easy preset uses the capped maximum")
 	for i in 5:
 		hud.steer_assist_button.decrease.pressed.emit()
-	_check(ctx, ControlPrefs.steer_level == 5 and ControlPrefs.brake_level == 10 and is_equal_approx(car.spec.assist_strength, base), "steering at 5 matches former weak; brake stays at 10")
+	_check(ctx, ControlPrefs.steer_level == 5 and ControlPrefs.brake_level == 10 and is_equal_approx(car.spec.assist_strength, lerpf(base, 0.14, 0.4)), "steering at 5 matches former 7; brake stays at 10")
 	for i in 10:
 		hud.auto_brake_button.decrease.pressed.emit()
 	hud.steer_assist_button.increase.pressed.emit()
@@ -341,3 +392,215 @@ func _t_wheels(ctx: Dictionary) -> void:
 	_note(ctx, "front-left axle while steering: %.1f deg (shown steer %.1f deg)" % [fl, shown])
 	_check(ctx, absf(fl - shown) < 1.5, "front wheel turns by exactly the shown steer angle")
 	_check(ctx, _wheel_axle_error_deg("RL") < 1.0, "rear wheel unaffected by steering")
+
+
+func _press_three(target: Control, tc: TouchControls) -> void:
+	var points := [tc._stick_home, tc._btn[TouchState.Ctl.GAS].c, tc._btn[TouchState.Ctl.DRIFT].c]
+	for i in points.size():
+		var event := InputEventScreenTouch.new()
+		event.index = i
+		event.position = points[i]
+		event.pressed = true
+		target.call("_input", event)
+	var drag := InputEventScreenDrag.new()
+	drag.index = 0
+	drag.position = tc._stick_home - Vector2(tc._stick_radius, 0)
+	target.call("_input", drag)
+
+
+func _t_pedals(ctx: Dictionary) -> void:
+	var hud: Hud = main.get("hud")
+	var tc: TouchControls = main.get("touch_controls")
+	var adapter: InputAdapter = main.get("input_adapter")
+	main.call("set_paused", true)
+	hud.controls_button.pressed.emit()
+	hud.layout_button.pressed.emit()
+	await process_frame
+	var editor: PedalEditor = main.get("_pedal_editor")
+	editor.hand.pressed.emit()
+	editor.scale_row.increase.pressed.emit()
+	editor.opacity_row.decrease.pressed.emit()
+	editor.test.pressed.emit()
+	_press_three(editor, editor.preview)
+	var state := editor.preview.touch
+	_check(ctx, state.finger_count() == 3 and state.steer_value() < -0.8 and state.is_down(TouchState.Ctl.GAS) and state.is_down(TouchState.Ctl.DRIFT), "three touches in test")
+	_check(ctx, tc.touch.finger_count() == 0 and paused, "test is isolated from live pedals")
+	(main.get("web") as WebBridge).interrupted.emit("blur")
+	_check(ctx, state.finger_count() == 0, "blur clears test fingers")
+	var path := SaveService.PATH
+	SaveService.PATH = path + "/blocked"
+	editor.apply.pressed.emit()
+	SaveService.PATH = path
+	_check(ctx, editor.visible and not tc.pedals.left and not SaveService.option("pedals_left", false), "failed save preserves live layout")
+	editor.apply.pressed.emit()
+	SaveService._loaded = false
+	var saved := PedalLayout.new()
+	saved.load_saved()
+	_check(ctx, saved.left and saved.sizes == Vector3i(6, 5, 5) and saved.alphas == Vector3i(9, 10, 10), "per-pedal settings survive reload")
+	_check(ctx, hud.left_pedals and tc.pedals.left and tc._stick_home.x > tc.size.x * 0.5, "steering and tutorial swap sides")
+	main.call("set_paused", false)
+	await process_frame
+	await process_frame
+	_press_three(tc, tc)
+	var frame := adapter.sample()
+	_check(ctx, frame.throttle == 1.0 and frame.steer < -0.8 and frame.drift, "three fingers reach driving frame")
+	tc.set_safe_insets(90, 0, 0, 42)
+	_check(ctx, tc.touch.finger_count() == 0 and adapter.sample().throttle == 0.0, "safe area change releases throttle")
+	_press_three(tc, tc)
+	main.call("_on_interrupted", "blur")
+	_check(ctx, tc.touch.finger_count() == 0 and adapter.sample().throttle == 0.0, "focus loss releases throttle")
+	hud.controls_button.pressed.emit()
+	hud.layout_button.pressed.emit()
+	editor = main.get("_pedal_editor")
+	editor.defaults.pressed.emit()
+	editor.apply.pressed.emit()
+	_check(ctx, not tc.pedals.left and tc.pedals.sizes == Vector3i(5, 5, 5) and tc.pedals.alphas == Vector3i(10, 10, 10), "defaults restore the original pedals")
+	main.call("set_paused", false)
+
+
+func _rain_scene(id: String) -> Node3D:
+	GameConfig.set_mode_index(0)
+	GameConfig.track_id = id
+	GameConfig.car_id = "gt"
+	GameConfig.time_of_day = "night"
+	GameConfig.weather = "rain"
+	var race := (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate() as Node3D
+	root.add_child(race)
+	race.call("set_quality_low", false)
+	return race
+
+
+func _t_lamps(ctx: Dictionary) -> void:
+	var race := _rain_scene("TRK-10")
+	var player: ArcadeCar = race.get("car")
+	var wet: WetLighting = race.get("_wet_lighting")
+	var fixture := (race.get_node("Track/LampHeads") as MultiMeshInstance3D).multimesh
+	_check(ctx, wet.lamps.size() == fixture.instance_count, "each source belongs to an actual lamp")
+	var windows := (race.get_node("Track/ShopWindow") as MultiMeshInstance3D).multimesh
+	var signs := (race.get_node("Track/ShopSign") as MultiMeshInstance3D).multimesh
+	_check(ctx, windows.use_colors and windows.instance_count > signs.instance_count, "both panes of split storefronts receive the shop tint")
+	var frontage := wet.road.get_shader_parameter("shop_lights") as Texture2D
+	_check(ctx, frontage != null and frontage.get_height() == 2, "city wet road carries one strip per side")
+	_check(ctx, not player._coats.is_empty(), "city paint and glass have reflection passes")
+	for coat in player._coats:
+		_check(ctx, coat.get_shader_parameter("shop_lights") == frontage, "car and road use the same storefronts")
+	var contact := player.get_node("Visual/ContactShadow").material_override as ShaderMaterial
+	race.call("set_shadows", false)
+	_check(ctx, contact.get_shader_parameter("cast_strength") == 0.0, "night rain has no cast sun shadow")
+	# The dummy headless renderer returns identity for every MultiMesh transform.
+	# Check world positions against the actual centreline, including the turns.
+	var lap := TrackCatalog.build_path(TrackCatalog.get_def("TRK-10"))
+	_check(ctx, frontage != null and frontage.get_width() == ceili(lap.length), "shop reflections repeat with the lap")
+	var race_path: TrackPath = race.get("track_path")
+	for distance: float in [150.0, 150.0 + wet.loop_m]:
+		var at := race_path.index_at(distance)
+		player.reset_to_spawn(TrackBuilder.spawn_transform(race_path, distance))
+		race.set("_progress_index", at)
+		race.call("_update_run", 1.0 / 60.0)
+		var anchor: Vector4 = player._coats[0].get_shader_parameter("road_anchor")
+		_check(ctx, absf(anchor.w - 150.0) <= TrackPath.DS, "shop address wraps on the next lap")
+		var r := race_path.right(at)
+		_check(ctx, player._coats[0].get_shader_parameter("road_right") == Vector2(r.x, r.z), "reflection follows the track across laps")
+	for i in wet.lamps.size():
+		var index := lap.index_at(wet.distances[i])
+		var offset := wet.lamps[i] - lap.positions[index]
+		var lateral := offset.dot(lap.right(index))
+		_check(ctx, absf(absf(lateral) - 4.15) < 0.001 and absf(offset.y - 6.4) < 0.001, "source %d lies at lamp height and setback" % i)
+	_check(ctx, wet.distances[0] == wet.distances[1] and wet.lamps[0] != wet.lamps[1], "two heads flank the city circuit")
+	wet.update(150.0, player, null)
+	var initial: PackedVector3Array = wet.road.get_shader_parameter("lamp_positions")
+	var left: Vector3 = wet.road.get_shader_parameter("tail_left")
+	player.global_position += Vector3.RIGHT
+	player.assist_braking = true
+	wet.update(150.0 + wet.loop_m, player, null)
+	_check(ctx, wet.road.get_shader_parameter("lamp_positions") == initial, "same lamps on lap two")
+	_check(ctx, wet.road.get_shader_parameter("braking") and left + Vector3.RIGHT == wet.road.get_shader_parameter("tail_left"), "braking and movement update independently of the lamp row")
+	wet.update(300.0, player, null)
+	_check(ctx, wet.road.get_shader_parameter("lamp_positions") != initial, "moving along the road replaces distant lamps")
+	race.call("set_quality_low", true)
+	wet.update(300.0, player, null)
+	for coat in player._coats:
+		_check(ctx, coat.get_shader_parameter("street") == Vector2.ZERO, "low quality bypasses storefront samples")
+	_check(ctx, wet.active == 2 and not wet.road.get_shader_parameter("rain_detail"), "low quality keeps just two reflections")
+	race.call("set_quality_low", false)
+	wet.update(300.0, player, null)
+	for coat in player._coats:
+		_check(ctx, coat.get_shader_parameter("street") == wet.road.get_shader_parameter("street"), "restore the correct street scale")
+	_check(ctx, wet.active == WetLighting.LIMIT and wet.road.get_shader_parameter("rain_detail"), "restores quality without moving")
+	race.queue_free()
+	await process_frame
+
+
+func _t_shelter(ctx: Dictionary) -> void:
+	var race := _rain_scene("TRK-13")
+	var player: ArcadeCar = race.get("car")
+	var path: TrackPath = race.get("track_path")
+	var rain: CPUParticles3D = race.get("_rain")
+	var fx: CarFx = race.get("car_fx")
+	var road := race.get_node("Track/Road") as MeshInstance3D
+	var mask: PackedVector2Array = road.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV2]
+	for backwards in [false, true]:
+		var def := TrackCatalog.get_def("TRK-08")
+		var route := TrackCatalog.build_path(def, backwards)
+		if backwards:
+			def = TrackCatalog.reversed_def(def, route.length)
+		for span: Array in def["tunnels"]:
+			var portal := route.index_at(span[0])
+			_check(ctx, TrackBuilder.tunnel_metres(route, def, portal + 6) == 12.0, "fitting pattern restarts at each entrance in either direction")
+			_check(ctx, TrackBuilder.tunnel_metres(route, def, portal - 1) == 0.0, "no fitting before the portal")
+	for s: float in [550.0, 650.0, 760.0]:
+		player.reset_to_spawn(TrackBuilder.spawn_transform(path, s))
+		race.set("_progress_index", path.index_at(s))
+		race.call("_update_run", 1.0 / 60.0)
+		var outside := s != 650.0
+		_check(ctx, (mask[path.index_at(s) * 2].x < 0.5) == outside, "road water mask at %d m" % s)
+		if not outside:
+			var i := path.index_at(s)
+			var metres := (i - path.index_at(585.0)) * TrackPath.DS
+			_check(ctx, is_equal_approx(mask[i * 2].y, metres), "ceiling lights start at the actual portal")
+			for coat in player._coats:
+				var c := path.positions[i]
+				_check(ctx, coat.get_shader_parameter("road_anchor") == Vector4(c.x, c.y, c.z, metres), "car and asphalt see the same tunnel bay")
+		_check(ctx, rain.visible == outside and rain.emitting == outside and fx.spray_enabled == outside, "rain and spray at %d m" % s)
+		race.call("set_fx", false)
+		_check(ctx, not rain.visible and not fx.spray_enabled, "effects off at %d m" % s)
+		race.call("set_fx", true)
+		_check(ctx, rain.visible == outside and fx.spray_enabled == outside, "effects restored respect cover at %d m" % s)
+	race.queue_free()
+	await process_frame
+
+
+func _t_warmup(ctx: Dictionary) -> void:
+	var race := _rain_scene("TRK-07")
+	var fx: CarFx = race.get("car_fx")
+	var marks := fx.get_node("SkidMarks") as MeshInstance3D
+	var hidden := OmniLight3D.new()
+	hidden.hide()
+	race.add_child(hidden)
+	var lights := race.find_children("*", "Light3D", true, false)
+	var visible_before := lights.map(func(light: Light3D) -> bool: return light.visible)
+	paused = true
+	fx.prime_skid_material()
+	_check(ctx, marks.mesh.get_surface_count() == 1, "skid material drawn before first brake")
+	var variants := {}
+	var observe := func() -> void:
+		var mask := 0
+		for light: Light3D in race.find_children("*", "Light3D", true, false):
+			if light.is_visible_in_tree():
+				if light is SpotLight3D:
+					mask |= 1
+				if light is OmniLight3D:
+					mask |= 2
+		variants[mask] = true
+	process_frame.connect(observe)
+	await race.call("_warm_lights", Vector3.ZERO, 1000.0)
+	process_frame.disconnect(observe)
+	_check(ctx, variants.size() == 4, "prime spot, point, both and neither before the start")
+	fx.clear_marks()
+	_check(ctx, marks.mesh.get_surface_count() == 0, "temporary triangle gone before countdown")
+	_check(ctx, race.find_children("*", "Light3D", true, false) == lights, "only original lights remain")
+	_check(ctx, lights.map(func(light: Light3D) -> bool: return light.visible) == visible_before, "preserve individual light visibility")
+	_check(ctx, paused and (race.get("director") as RaceDirector).time_ms() == 0, "lighting does not advance the clock")
+	paused = false
+	race.queue_free()
+	await process_frame

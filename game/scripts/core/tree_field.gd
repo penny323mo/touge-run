@@ -19,10 +19,14 @@ func to_multimesh(mesh_override: Mesh = null) -> MultiMesh:
 	var n := instance_count()
 	mm.instance_count = n
 	for i in n:
-		var o := i * 12
-		var b := Basis(Vector3(transforms[o], transforms[o + 1], transforms[o + 2]),
-			Vector3(transforms[o + 3], transforms[o + 4], transforms[o + 5]),
-			Vector3(transforms[o + 6], transforms[o + 7], transforms[o + 8]))
-		mm.set_instance_transform(i, Transform3D(b, Vector3(transforms[o + 9], transforms[o + 10], transforms[o + 11])))
+		mm.set_instance_transform(i, transform_at(i))
 		mm.set_instance_color(i, colors[i])
 	return mm
+
+
+func transform_at(i: int) -> Transform3D:
+	var o := i * 12
+	var b := Basis(Vector3(transforms[o], transforms[o + 1], transforms[o + 2]),
+		Vector3(transforms[o + 3], transforms[o + 4], transforms[o + 5]),
+		Vector3(transforms[o + 6], transforms[o + 7], transforms[o + 8]))
+	return Transform3D(b, Vector3(transforms[o + 9], transforms[o + 10], transforms[o + 11]))
