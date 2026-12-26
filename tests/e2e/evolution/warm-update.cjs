@@ -6,7 +6,9 @@ const fs = require('node:fs')
 const path = require('node:path')
 const readline = require('node:readline/promises')
 const { devices, webkit } = require('playwright')
-const [origin, before, after, dest] = process.argv.slice(2)
+const [origin, before, after, dest, variant = 'muscle'] = process.argv.slice(2)
+assert(['muscle', 'traffic'].includes(variant))
+const traffic = variant === 'traffic'
 const root = new URL(origin)
 assert(root.href === 'https://touge-run-five.vercel.app/' || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(root.href))
 const get = (file) => JSON.parse(fs.readFileSync(file, 'utf8'))
@@ -14,10 +16,14 @@ const previous = get(before)
 const next = get(after)
 const carFile = (version) => version.files.find((file) => file.path.endsWith('/car_muscle.pck'))
 assert.notEqual(previous.built_utc, next.built_utc)
-assert.notEqual(carFile(previous).sha256, carFile(next).sha256)
+const streetFile = version => version.files.find(file => file.path.endsWith('/traffic.pck'))
+const changed = traffic ? streetFile : carFile
+assert.notEqual(changed(previous).sha256, changed(next).sha256)
+assert.notEqual(carFile(previous).path, carFile(next).path)
 const output = (file) => path.join(dest, file)
 const viewport = { width: 844, height: 390 }
 const route = new URL('?lang=zh&track=TRK-01&car=muscle&time=day&weather=clear&ghost=0', root).href
+const street = new URL('?lang=zh&track=TRK-01&car=gt&time=dusk&traffic=1&ghost=0', root).href
 const audit = { url: route, viewport, errors: [], requests: [], readings: [] }
 async function verifySite(expected) {
   const res = await fetch(new URL('BUILD_MANIFEST.json', root), { redirect: 'error' })
@@ -125,17 +131,54 @@ async function test() {
       state.line,
     )
   }
+  // Warm the changed on-demand traffic pack separately. Running the ordinary
+  // time trial on both sides still checks the user's independent guide setting.
+  async function checkStreet(expected) {
+    const pack = streetFile(expected)
+    const [res] = await Promise.all([
+      page.waitForResponse(r => new URL(r.url()).pathname.endsWith('/traffic.pck'), {timeout: 90000}),
+      page.goto(street, navigate),
+    ])
+    const bytes = await res.body()
+    const sha = crypto.createHash('sha256').update(bytes).digest('hex')
+    assert.equal(res.status(), 200)
+    assert.equal(new URL(res.url()).pathname, '/' + pack.path)
+    assert.equal(bytes.length, pack.bytes)
+    assert.equal(sha, pack.sha256)
+    await page.waitForFunction(() => window.__tougeRun?.race?.phase === 'RUNNING' &&
+      window.__tougeRun?.traffic?.cars > 0 && !document.querySelector('#launch'), null, { timeout: 90000 })
+    const state = await page.evaluate(() => {
+      const g = window.__tougeRun
+      return {build:g.build.built_utc, track:g.track, car:g.car, traffic:g.traffic, steer:g.controls.steer_level,
+        brake:g.controls.brake_level}
+    })
+    assert.deepEqual([state.build, state.track, state.car, state.steer, state.brake],
+      [expected.built_utc, 'TRK-01', 'gt', 4, 1])
+    await snap(stage + '-street')
+    audit[stage + 'Traffic'] = { file:pack.path, bytes:bytes.length, sha, state }
+    assert.deepEqual(audit.errors, [])
+    save()
+  }
   try {
     await page.goto(new URL('?lang=zh', root).href, navigate)
     await page.locator('[data-launch=settings]').tap({ timeout: 30000 })
     await page.waitForFunction(() => !document.querySelector('#launch'), null, { timeout: 90000 })
     await page.waitForTimeout(850)
     await snap('original')
-    await tap(627, 196)
-    await tap(397, 196)
-    await tap(556, 68)
+    // R10 grouped the assist steppers in the left column. Keep the R9
+    // layout for reproducing the original pre-traffic comparison.
+    if (traffic) {
+      await tap(273, 145)
+      await tap(273, 196)
+      await tap(491, 92)
+    } else {
+      await tap(627, 196)
+      await tap(397, 196)
+      await tap(556, 68)
+    }
     await page.waitForTimeout(1600)
     await snap('configured')
+    if (traffic) await checkStreet(previous)
     await readRace(previous)
     await tap(798, 37)
     await page.waitForFunction(() => window.__tougeRun?.paused, null, { timeout: 6000 })
@@ -152,6 +195,7 @@ async function test() {
     await verifySite(next)
     stage = 'after'
     await readRace(next)
+    if (traffic) await checkStreet(next)
     assert.deepEqual(audit.errors, [])
     audit.complete = true
   } catch (err) {

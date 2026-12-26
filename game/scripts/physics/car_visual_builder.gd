@@ -44,6 +44,7 @@ static var env_energy: float = 1.0
 static var env_canopy: float = 0.0
 static var env_twilight: float = 0.0
 static var env_sun: Vector3 = Vector3.UP
+static var env_frame := Vector4(0.0, 1.0, 0.0, 0.0)
 static var env_surround: Color = Color(0.12, 0.16, 0.1)      ## what the roadside looks like in a reflection (trees, banks, buildings)
 static var env_ground: Color = Color(0.05, 0.05, 0.055)
 static var paint_gloss: float = 1.0      ## per car (look "gloss"): 1 = metallic lacquer, lower = plainer solid paint for flat low-poly panels
@@ -67,6 +68,7 @@ static func coat(strength: float, f0: float, blur: float, pigment: Color = Color
 	m.set_shader_parameter("canopy", env_canopy)
 	m.set_shader_parameter("twilight", env_twilight)
 	m.set_shader_parameter("to_sun", env_sun)
+	m.set_shader_parameter("celestial", env_frame)
 	m.set_shader_parameter("energy", env_energy)
 	m.set_shader_parameter("strength", strength)
 	m.set_shader_parameter("surround", env_surround)
@@ -91,6 +93,7 @@ static func set_environment(theme: Dictionary, sky: Texture2D) -> void:
 	env_energy = float(theme["sky_energy"])
 	env_twilight = float(theme["twilight"])
 	env_sun = TrackTheme.sun_direction(theme)
+	env_frame = TrackTheme.sky_frame(theme)
 	env_canopy = clampf(float(theme["bake"]["tree_count"]) / 1600.0, 0.0, 0.96)
 	var fog: Color = theme["fog_color"]
 	var green: Color = theme["green_tint"]
@@ -271,7 +274,7 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 		for s in mi.mesh.get_surface_count():
 			var m := mi.mesh.surface_get_material(s) as StandardMaterial3D
 			if not mats.has(m):
-				mats[m] = _prepared_material(car, m, paint_color, model)
+				mats[m] = _street_finish(car, paint_color) if src.has_meta("street") else _prepared_material(car, m, paint_color, model)
 			mi.set_surface_override_material(s, mats[m])
 		if mi.name == "Body":
 			mi.name = "Shell"
@@ -301,7 +304,8 @@ static func _build_prepared(car: Node3D, visual: Node3D, spec: CarSpec, paint_co
 		pivot.add_child(spin)
 		mi.position = Vector3.ZERO
 		spin.add_child(mi)
-		_blur_disc(pivot, float(src.get_meta("wheel_radius", spec.wheel_radius)) * 0.7, 0.12)
+		if not src.has_meta("street"):
+			_blur_disc(pivot, float(src.get_meta("wheel_radius", spec.wheel_radius)) * 0.7, 0.12)
 	if src.has_meta("popups"):
 		# Both headlights hinge as one rigid part. Use the same paint
 		# overrides, lamp material and suspension parent as this car's shell.
@@ -437,6 +441,21 @@ static func _dress_prepared(body: Node3D, shell: MeshInstance3D, body_id: String
 	for p: MeshInstance3D in parts:
 		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # a thin wing's shadow aliases into a ripple across the deck
 		body.add_child(p)
+
+
+static func _street_finish(car: Node3D, colour: Color) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://game/assets/shaders/street_vehicle.gdshader")
+	mat.set_shader_parameter("paint", colour)
+	mat.set_shader_parameter("sky", env_sky)
+	mat.set_shader_parameter("energy", env_energy)
+	mat.set_shader_parameter("to_sun", env_sun)
+	mat.set_shader_parameter("celestial", env_frame)
+	mat.set_shader_parameter("twilight", env_twilight)
+	mat.set_shader_parameter("surround", env_surround)
+	mat.set_shader_parameter("ground", env_ground)
+	car.set_meta("street_finish", mat)
+	return mat
 
 
 static func _prepared_material(car: Node3D, src: StandardMaterial3D, paint_color: Color, model: String) -> StandardMaterial3D:

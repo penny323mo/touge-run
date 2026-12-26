@@ -11,6 +11,7 @@ var _key: DirectionalLight3D
 var _rim: DirectionalLight3D
 var _strength: Vector2
 var _road_shadows := false
+var _road_key: Color
 var _passes := {}
 var _finishes := {}
 var _floor: ShaderMaterial
@@ -30,6 +31,28 @@ func setup(road: Node3D, world: WorldEnvironment, key: DirectionalLight3D, rim: 
 	_day = world.environment
 	_strength = Vector2(key.light_energy, rim.light_energy)
 	_road_shadows = key.shadow_enabled
+	_road_key = key.light_color
+
+
+## A warm version of the same parked-car shot while the web start buttons
+## are up. Leave both the underlying road and the user-controlled bay intact.
+func set_landing(on: bool) -> void:
+	if not on:
+		_world.environment = _day
+		_key.light_color = _road_key
+		_key.light_energy = _strength.x
+		_rim.light_energy = _strength.y
+		return
+	var sunset := TrackTheme.get_theme("sunset")
+	var evening := _day.duplicate() as Environment
+	evening.sky = Sky.new()
+	evening.sky.sky_material = TrackTheme.sky_material(sunset, TrackBuilder.ph(sunset.sky))
+	evening.fog_light_color = sunset.fog_color
+	evening.fog_density = sunset.fog_density * 1.65
+	_key.light_color = sunset.sun_color
+	_key.light_energy = sunset.sun_energy
+	_rim.light_energy = 0.36
+	_world.environment = evening
 
 
 func _build() -> void:

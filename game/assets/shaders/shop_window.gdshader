@@ -1,37 +1,93 @@
 shader_type spatial;
-// A shallow display behind glass. Local pane coordinates keep the frame fixed
-// while the shelves slide past at a different rate as the car approaches.
-varying vec3 local_eye;
+#include "street_beam.gdshaderinc"
+// A street-facing pane with a recessed display, back wall, strip lighting
+// and reflected shops across the carriageway. All coordinates are local.
+varying vec3 ray;
+varying vec2 pane;
 varying float shop;
+varying vec2 size_m;
+varying vec2 fit;
+uniform float night_light = 0.0;
+
 void vertex() {
-	vec3 to_eye = CAMERA_POSITION_WORLD - (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	local_eye = to_eye * mat3(normalize(MODEL_MATRIX[0].xyz), normalize(MODEL_MATRIX[1].xyz), normalize(MODEL_MATRIX[2].xyz));
+	vec3 eye = CAMERA_POSITION_WORLD - (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	ray = eye * mat3(normalize(MODEL_MATRIX[0].xyz), normalize(MODEL_MATRIX[1].xyz), normalize(MODEL_MATRIX[2].xyz));
+	pane = VERTEX.xy + vec2(0.5);
 	shop = fract(dot(MODEL_MATRIX[3].xz, vec2(0.137, 0.319)));
+	size_m = vec2(length(MODEL_MATRIX[0].xyz),length(MODEL_MATRIX[1].xyz));
+	fit = INSTANCE_CUSTOM.xy;
 }
+
+float joint(float x, float w) {
+	float span = max(fwidth(x), 0.002);
+	return 1.0 - smoothstep(w - span, w + span, abs(x));
+}
+
 void fragment() {
-	vec2 pane = vec2(UV.x, 1.0 - UV.y);
-	// Limit the shelf displacement at grazing angles so the display
-	// stays behind its frame when approaching another block.
-	vec2 interior = pane - 0.14 * local_eye.xy / max(1.0, abs(local_eye.z) + 0.22 * abs(local_eye.x));
-	float detail = 1.0 - smoothstep(0.06, 0.23, fwidth(pane.x));
-	vec2 rack = interior * vec2(12.0, 4.0);
-	float shelf = smoothstep(0.015, 0.15, fract(rack.y)) * (1.0 - smoothstep(0.83, 0.99, fract(rack.y)));
-	float stock = fract(dot(floor(rack), vec2(0.63, 0.31)) + shop);
-	float mullion = 1.0 - smoothstep(0.01, 0.027, abs(pane.x - 0.5));
-	float edge = min(min(pane.x, 1.0 - pane.x), min(pane.y, 1.0 - pane.y));
-	float frame = max(mullion, 1.0 - smoothstep(0.01, 0.04, edge));
-	float strip = smoothstep(0.8, 0.86, interior.y) * (1.0 - smoothstep(0.89, 0.95, interior.y));
-	vec3 hue = mix(vec3(1.0, 0.68, 0.36), vec3(0.66, 0.83, 1.0), smoothstep(0.56, 0.73, shop));
-	float light = mix(0.34, 0.1 + shelf * (0.1 + stock * 0.52) + strip * 1.6, detail);
-	float head = smoothstep(0.53, 1.0, pane.y);
-	float lateral = clamp(abs(local_eye.x) / max(1.0, length(local_eye)), 0.0, 1.0);
-	vec3 display = hue * light * (0.32 + 0.74 * pane.y);
-	// Reflected sky on glass and a coloured pool below the canopy.
-	// Both fade into the averaged window colour at a distance.
-	vec3 canopy = COLOR.rgb * (0.11 + 0.82 * head) * (0.5 + 0.5 * detail);
-	vec3 sky = vec3(0.035, 0.073, 0.155) * lateral * lateral;
-	EMISSION = (display + canopy + sky) * (1.0 - frame * detail);
-	ALBEDO = vec3(0.075, 0.09, 0.12);
-	ROUGHNESS = 0.16 + 0.37 * frame;
-	METALLIC = 0.54;
+	vec2 p = pane * size_m;
+	vec2 view = ray.xy/max(.55,abs(ray.z)+.08*abs(ray.x));
+	float aa = max(fwidth(p.x), .002);
+	float near = 1.0 - smoothstep(.09, .46, aa);
+	float door = fit.y;
+	float w = size_m.x/(door>.5 ? 1.0 : ceil(size_m.x / 1.20));
+	float bottom = p.y - (door>.5 ? .27 : 0.0);
+	float edge = joint(mod(p.x+w*.5,w)-w*.5,.026);
+	float lip = max(joint(p.y,.075),joint(p.y-size_m.y,.067));
+	float transom = joint(p.y-size_m.y+.37,.024);
+	float steel = max(max(edge,lip),transom);
+	if(door>.5) steel=max(steel,max(joint(p.y-.288,.057),joint(p.y-1.0,.038)));
+	// Parallax planes for the rear wall, shelving and front counter. The
+	// angle at a passing window exposes the return, not a repeated shelf.
+	vec2 room = vec2(p.x,bottom) - view*.65;
+	vec2 rear = vec2(p.x,bottom) - view*1.85;
+	vec2 close = vec2(p.x,bottom) - view*.239;
+	float side = smoothstep(.1,.47,abs(rear.x-size_m.x*.5)-size_m.x*.5);
+	float section = fract((rear.x+shop)*.54);
+	float sockets = 1.0-smoothstep(.088,.15,abs(section-.5));
+	float glow = (1.0-smoothstep(.04,.49,length(vec2(section-.5,rear.y-1.52))));
+	float pendants = sockets * (1.0-smoothstep(.043,.082,abs(rear.y-1.53))) + glow*.39;
+	vec3 light = fit.x < .5 ? vec3(1.,.50,.19) : (fit.x < 1.5 ? vec3(1.,.76,.47) :
+	             (fit.x < 2.5 ? vec3(.42,.77,1.) : vec3(1.,.69,.39)));
+	vec3 interior = vec3(.057,.039,.025)+light*(.068+.112*smoothstep(.19,1.7,rear.y));
+	if(fit.x<.5) {
+		float wood = 1.0-smoothstep(.052,.095,abs(fract(room.x*2.01)-.5));
+		float plaster = 1.0-smoothstep(.44,.5,abs(fract(rear.y*.94)-.5));
+		interior = mix(light*(.24+plaster*.34),vec3(.145,.069,.035),wood*.83);
+		float bar = 1.0-smoothstep(.56,.62,close.y);
+		interior = mix(interior,vec3(.22,.086,.025),bar);
+		interior += light*(.24*joint(close.y-.609,.032)+pendants*.76);
+	} else if(fit.x<1.5) {
+		// Glass café with pendants and a bench across the back.
+		interior+=vec3(.036,.077,.084)+light*(pendants*1.94+.16*glow);
+		interior*=1.0-.67*joint(rear.y-1.80,.033);
+		float banquette = 1.0-smoothstep(.48,.54,room.y);
+		interior=mix(interior,vec3(.085,.101,.058),banquette*.91);
+		interior+=light*.47*joint(close.y-.955,.027);
+	} else if(fit.x<2.5) {
+		// Blue fluorescent workshop with broad cabinets and roller ribs.
+		interior=vec3(.064,.098,.127)*(1.0+.39*step(.5,section));
+		interior+=vec3(.99,.81,.51)*.49*joint(room.y-.744,.054);
+		interior+=vec3(.69,.88,1.)*1.38*joint(rear.y-1.26,.049);
+		interior*=1.0-.31*joint(fract(rear.y*2.47)-.5,.041);
+	} else {
+		// Crates and uneven stock in the market, with a cooler rear wall.
+		vec2 item=floor(room*vec2(5.7,2.6));
+		float seed=fract(dot(item,vec2(.373,.689))+shop*2.1);
+		float stock=step(.16,seed)*(1.0-smoothstep(.26,.84,fract(room.y*2.6)));
+		vec3 tint=mix(COLOR.rgb,light,seed);
+		interior+=tint*(.05+.31*stock)+light*joint(rear.y-1.53,.041);
+		interior*=1.0-.74*joint(fract(room.y*2.6)-.5,.067);
+	}
+	interior=mix(interior,interior*.19+vec3(.060,.049,.034),side*.78);
+	float grazing=1.0-clamp(abs(ray.z)/max(.1,length(ray)),0.0,1.0);
+	vec2 across = p + view*5.65;
+	float facade=smoothstep(.15,.34,fract(across.x*.268))*smoothstep(.14,.43,fract(across.y*.44));
+	float sky=smoothstep(.32,3.34,across.y);
+	vec3 reflected = vec3(.039,.073,.118)+vec3(.107,.145,.183)*sky+facade*vec3(.092,.081,.059);
+	vec3 display=mix(light*.27,interior,near)*(1.0-.26*door)*(.93+.86*night_light);
+	display=mix(display,reflected*(1.0-.53*night_light),.126+(.63-.23*night_light)*grazing*grazing);
+	EMISSION=display*(1.0-steel*.94*near);
+	ALBEDO=mix(vec3(.037,.051,.072),vec3(.086,.079,.066),steel);
+	METALLIC=.34;
+	ROUGHNESS=.232+steel*.34;
 }

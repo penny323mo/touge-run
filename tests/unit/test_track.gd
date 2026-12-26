@@ -17,6 +17,96 @@ func test_night_guides_follow_lighting_without_extra_draw_batches() -> void:
 		node.free()
 
 
+func test_city_boards_and_vertical_shop_names() -> void:
+	var font: Font = load("res://game/assets/fonts/ui_tc.ttf")
+	var signs: ArrayMesh = load(TrackBuilder.SIGN_MESHES)
+	check(signs.get_surface_count() == TrackBuilder.SHOP_NAMES.size(), "one baked surface per shop")
+	for i in TrackBuilder.SHOP_NAMES.size():
+		var shop: String = TrackBuilder.SHOP_NAMES[i]
+		check(shop.length() == 4 and signs.surface_get_name(i) == shop, "four complete cells on blade sign " + shop)
+		for c in shop:
+			check(font.has_char(c.unicode_at(0)), "missing letter on " + shop)
+	var node := Node3D.new()
+	var theme := TrackTheme.with_conditions("city", "day", "")
+	TrackBuilder._street_furniture(node, TrackCatalog.build_path(TrackCatalog.get_def("TRK-04")), int(theme["lamp_step"]), false)
+	var boards := node.get_node("AdBoards")
+	var positions := {}
+	var atlas: Texture2D
+	check(boards.get_child_count() == 9, "downtown has nine landmarks")
+	for i in boards.get_child_count():
+		var brand := i % Loc.AD_BOARDS.size()
+		var ad: Array = Loc.AD_BOARDS[brand]
+		for line in [ad[0], ad[1]]:
+			for c in line:
+				check(font.has_char(c.unicode_at(0)), "missing letter in " + str(line))
+		var holder := boards.get_child(i)
+		check(holder.get_child_count() == 3, "post, frame and printed face only")
+		var face := holder.get_child(2) as MeshInstance3D
+		var mat := face.material_override as StandardMaterial3D
+		check(mat.albedo_texture != null, "printed artwork for " + str(ad[0]))
+		if mat.albedo_texture == null:
+			continue
+		if atlas == null:
+			atlas = mat.albedo_texture
+		check(mat.albedo_texture == atlas and mat.emission_texture == atlas, "one shared colour and light map")
+		check(mat.emission_operator == BaseMaterial3D.EMISSION_OP_MULTIPLY, "preserve ink colour under backlighting")
+		var origin := Vector2(mat.uv1_offset.x, mat.uv1_offset.y) * atlas.get_size()
+		var extent := Vector2(mat.uv1_scale.x, mat.uv1_scale.y) * atlas.get_size()
+		check(extent == Vector2(480, 220), "same proportions as the 7.2 m by 3.3 m face")
+		check(origin == Vector2(16 + (brand % 2) * 512, 18 + floori(brand * 0.5) * 256), "safe area and correct brand")
+		positions[origin] = true
+	check(positions.size() == Loc.AD_BOARDS.size(), "all eight brands represented")
+	node.free()
+
+
+func test_city_boards_clear_the_carriageway_and_building_fronts() -> void:
+	for def: Dictionary in TrackCatalog.every():
+		if def["theme"] != "city":
+			continue
+		for reverse in [false, true]:
+			var road := Node3D.new()
+			var path := TrackCatalog.build_path(def, reverse)
+			var theme := TrackTheme.with_conditions("city", "day", "")
+			TrackBuilder._street_furniture(road, path, int(theme["lamp_step"]), bool(def.get("circuit", false)))
+			var errors := []
+			for item: Node3D in road.get_node("AdBoards").get_children():
+				var post := item.get_child(0) as MeshInstance3D
+				var frame := item.get_child(1) as MeshInstance3D
+				var anchor := item.transform * post.position
+				var i := path.nearest_index(anchor)
+				var r := path.right(i)
+				var position := path.positions[i]
+				var lateral := absf((anchor - position).dot(r))
+				if not def.get("circuit", false):
+					var step := int(theme["lamp_step"])
+					var previous := floori(float(i - TrackBuilder.FIRST_LAMP) / step)
+					var after := (i - TrackBuilder.FIRST_LAMP) % step
+					var lamp_side := -1.0 if previous % 2 == 0 else 1.0
+					if after * TrackPath.DS <= 16.0 and (anchor - position).dot(r) * lamp_side > 0.0:
+						errors.append("behind lamp at %d" % i)
+				var bottom := (item.transform * frame.position).y - frame.mesh.get_aabb().size.y * 0.5
+				if lateral < 5.3 or bottom - position.y < 5.4:
+					errors.append("clearance at %d" % i)
+				for j in 8:
+					var corner := item.transform * (frame.transform * frame.mesh.get_aabb().get_endpoint(j))
+					if absf((corner - position).dot(r)) >= TrackBuilder.FRONT_LAT:
+						errors.append("outside street at %d" % i)
+						break
+			check(errors.is_empty(), "%s: %s" % [TrackCatalog.run_key(def, reverse), str(errors)])
+			road.free()
+
+
+func test_city_text_fallback_stays_inside_the_frame() -> void:
+	for ad: Array in Loc.AD_BOARDS:
+		var holder := Node3D.new()
+		TrackBuilder._board_labels(holder, ad, 7.2, 9.2)
+		check(holder.get_child_count() == 2, "missing print leaves the brand and its caption")
+		for line: Label3D in holder.get_children():
+			var span := line.font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.font_size).x
+			check(span * line.pixel_size <= 7.2 * 0.901, "fallback fits " + line.text)
+		holder.free()
+
+
 func test_trk01_meets_layout_spec() -> void:
 	var p := Trk01.build()
 	var corners := 0
@@ -169,6 +259,26 @@ func test_time_of_day_and_weather_are_choices_not_part_of_the_course() -> void:
 	var snow := TrackTheme.with_conditions("snow", "", "rain")
 	check(not snow.has("rain"), "no rain on the snow course: it snows there")
 	check(TrackTheme.with_conditions("snow", "day", "")["grass_tex"] == "snow_02_diffuse_1k.jpg", "the scenery stays the course's own")
+
+
+func test_city_wetness_follows_weather_but_lights_follow_time() -> void:
+	var path := TrackPath.from_segments([["S", 180.0, 0.0]])
+	for time: String in ["", "day", "dusk", "night"]:
+		var dry := TrackTheme.with_conditions("city", time, "")
+		var wet := TrackTheme.with_conditions("city", time, "rain")
+		check(float(dry.get("puddles", 0.0)) == 0.0 and dry["rough_scale"] >= 0.85, "dry street has no standing water at %s" % time)
+		check(wet["puddles"] >= 0.6 and wet["rough_scale"] <= 0.5, "rain restores the water layer at %s" % time)
+		check(is_equal_approx(dry["grip"], 1.0) and is_equal_approx(wet["grip"], 0.86), "dry and rain handling preserved")
+		for theme: Dictionary in [dry, wet]:
+			var track := Node3D.new()
+			TrackBuilder._road(track, path, 3.5, theme)
+			TrackBuilder._lamps(track, path, theme)
+			var mat: ShaderMaterial = track.get_meta("road_material")
+			check((float(mat.get_shader_parameter("puddles")) > 0.0) == bool(theme.get("rain", false)), "only wet streets reflect rear lamps")
+			if time != "day":
+				var lighting := track.get_meta("wet_lighting", null) as WetLighting
+				check(lighting != null and not lighting.lamps.is_empty(), "dry city paint still catches the lit street lamps")
+			track.free()
 
 
 func test_lighting_changes_with_time_without_leaking_night_options() -> void:

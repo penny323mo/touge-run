@@ -45,6 +45,7 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_def = def
 	var hw := TrackCatalog.ROAD_WIDTH * 0.5
 	_road(track, path, hw, theme, def)
+	RoadSun.install(track, def, path, theme)
 	_rails(track, path, theme)
 	var circuit := bool(def.get("circuit", false))
 	if circuit:
@@ -52,8 +53,8 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_collision(track, path, not circuit)
 	_lamps(track, path, theme)
 	if bool((theme["bake"] as Dictionary).get("buildings", false)):
-		_street_furniture(track, path)
-		_shopfronts(track, path, TrackCatalog.file_key(def))
+		_street_furniture(track, path, int(theme["lamp_step"]), circuit)
+		_shopfronts(track, path, TrackCatalog.file_key(def), theme["fill_light"], def.get("reverse_sun", false))
 	# Lower grip makes medium-radius bends worth marking too.
 	_chevrons(track, path, chevron_radius(theme), def)
 	_brake_boards(track, path)
@@ -78,6 +79,7 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 		var cs := start_s + (finish_s - start_s) * k / 3.0
 		_gantry(track, path, fposmod(cs, path.length), "checkpoint", "CHECKPOINT  檢查站")
 	_baked(track, TrackCatalog.file_key(def), theme, path)
+	PassScenery.install(track, path, def, theme)
 	if float(theme.get("sea", 0.0)) > 0.0:
 		_sea(track, path, theme)
 
@@ -85,9 +87,13 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 ## City streets: hydrants and bins on the pavement (Poly Haven scans, CC0, reduced by
 ## tools/blender/prep_prop.py) and advertising boards for invented brands (Loc.AD_BOARDS).
 const PROPS_DIR := "res://game/assets/models/props/"
+const CITY_PRINTS := TEX_DIR + "city_roadside.png"
 const PAVEMENT_Y := 0.0          ## pavement height above the road centreline in the city
 
-static func _street_furniture(track: Node3D, path: TrackPath) -> void:
+const FIRST_LAMP := 10
+
+
+static func _street_furniture(track: Node3D, path: TrackPath, lamp_step: int, circuit: bool) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 9091
 	for def: Array in [["hydrant", 62.0, 6.1, 1.0, Color(0.6, 0.07, 0.05), 0.5, 0.0], ["trash_can", 41.0, 7.4, 1.0, Color(0.42, 0.44, 0.46), 0.42, 0.7]]:
@@ -120,12 +126,14 @@ static func _street_furniture(track: Node3D, path: TrackPath) -> void:
 		mmi.material_override = pmat
 		track.add_child(mmi)
 		scene.free()
-	# advertising boards on poles behind the pavement, facing the oncoming driver
-	var font: Font = load("res://game/assets/fonts/ui_tc.ttf")
+	# The panel projects over the verge. Its post stays on the pavement.
+	# Read at city load time. Other themes do not fetch the pack.
+	var atlas: Texture2D = load(CITY_PRINTS) if ResourceLoader.exists(CITY_PRINTS) else null
 	var pole_mat := StandardMaterial3D.new()
 	pole_mat.albedo_color = Color(0.16, 0.17, 0.19)
 	pole_mat.metallic = 0.6
 	pole_mat.roughness = 0.5
+	var keep_clear: PackedVector3Array = []
 	var boards := Node3D.new()
 	boards.name = "AdBoards"
 	track.add_child(boards)
@@ -133,15 +141,25 @@ static func _street_furniture(track: Node3D, path: TrackPath) -> void:
 	var n := 0
 	while bs < path.length - 60.0:
 		var i := clampi(int(bs / TrackPath.DS), 0, path.count() - 1)
-		var ad: Array = Loc.AD_BOARDS[n % Loc.AD_BOARDS.size()]
+		# Keep the panel off the lamp head even on circuits with lamps on both sides.
+		if (i - FIRST_LAMP) % lamp_step == 0:
+			i -= 1
+		var brand := n % Loc.AD_BOARDS.size()
+		var ad: Array = Loc.AD_BOARDS[brand]
 		var side := -1.0 if n % 2 == 0 else 1.0
+		# On staggered streets a nearby lamp can cover the whole name on
+		# approach. Use the other pavement. Stadium lights come in pairs.
+		if not circuit and ((i - FIRST_LAMP) % lamp_step) * TrackPath.DS <= 16.0:
+			var lamp := floori(float(i - FIRST_LAMP) / lamp_step)
+			side = 1.0 if lamp % 2 == 0 else -1.0
 		var holder := Node3D.new()
 		# -Z of the holder points back up the road, so the board's face meets the driver
-		holder.transform = Transform3D(Basis.looking_at(-path.forward(i) + path.right(i) * side * -0.25, Vector3.UP), path.positions[i] + path.right(i) * side * 8.1 + Vector3(0, PAVEMENT_Y, 0))
+		holder.transform = Transform3D(Basis.looking_at(-path.forward(i) + path.right(i) * side * -0.25, Vector3.UP), path.positions[i] + path.right(i) * side * 4.8 + Vector3(0, PAVEMENT_Y, 0))
 		boards.add_child(holder)
+		keep_clear.append(holder.position)
 		var w := 7.2
 		var h := 3.3
-		var top := 9.2
+		var top := 7.35
 		var pole := MeshInstance3D.new()
 		var pm := CylinderMesh.new()
 		pm.top_radius = 0.16
@@ -150,7 +168,7 @@ static func _street_furniture(track: Node3D, path: TrackPath) -> void:
 		pm.radial_segments = 8
 		pole.mesh = pm
 		pole.material_override = pole_mat
-		pole.position = Vector3(0, pm.height * 0.5, 0.2)
+		pole.position = Vector3(-side * 0.9, pm.height * 0.5, 0.2)
 		holder.add_child(pole)
 		var frame := MeshInstance3D.new()
 		var fb := BoxMesh.new()
@@ -164,46 +182,77 @@ static func _street_furniture(track: Node3D, path: TrackPath) -> void:
 		qm.size = Vector2(w, h)
 		face.mesh = qm
 		var fmat := StandardMaterial3D.new()
-		fmat.albedo_color = ad[2]
-		fmat.emission_enabled = true          # a lit poster box: readable at dusk, glows a little at night
-		fmat.emission = ad[2]
-		fmat.emission_energy_multiplier = 0.55
-		fmat.roughness = 0.5
+		fmat.emission_enabled = true
+		fmat.roughness = 0.72
+		if atlas != null:
+			# 480 x 220 visible pixels inside each 512 x 256 print slot.
+			# The rest repeats edge pixels so mips do not borrow other posters.
+			fmat.albedo_texture = atlas
+			fmat.emission_texture = atlas
+			# Light passes through the ink. Adding white lifts every dark colour.
+			fmat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+			fmat.emission = Color.WHITE
+			fmat.emission_energy_multiplier = 0.46
+			fmat.uv1_scale = Vector3(480, 220, 1024) / 1024.0
+			fmat.uv1_offset = Vector3(16 + 512 * (brand % 2), 18 + 256 * floori(brand * 0.5), 0) / 1024.0
+			fmat.texture_repeat = false
+		else:
+			fmat.albedo_color = ad[2]
+			fmat.emission = ad[2]
+			fmat.emission_energy_multiplier = 0.55
 		face.material_override = fmat
 		face.position = Vector3(0, top, 0.0)
 		face.rotation.y = PI                  # QuadMesh faces +Z; the driver is on the -Z side
 		holder.add_child(face)
-		for line: Array in [[ad[0], 190, 0.42], [ad[1], 56, -0.95]]:
-			var l := Label3D.new()
-			l.text = String(line[0])
-			l.font = font
-			l.font_size = int(line[1])
-			l.pixel_size = 0.0085
-			l.modulate = ad[3]
-			l.outline_size = 0
-			l.shaded = false
-			l.double_sided = false
-			l.position = Vector3(0, top + float(line[2]), -0.03)
-			l.rotation.y = PI
-			l.width = w / l.pixel_size * 0.94
-			holder.add_child(l)
+		if atlas == null:
+			_board_labels(holder, ad, w, top)
 		bs += rng.randf_range(170.0, 260.0)
 		n += 1
+	track.set_meta("ad_sites", keep_clear)
+
+
+## Plain lettering for a missing print asset. Label3D.width alone does not
+## fit the ink to the face when automatic wrapping is off.
+static func _board_labels(holder: Node3D, ad: Array, width: float, top: float) -> void:
+	var font: Font = load("res://game/assets/fonts/ui_tc.ttf")
+	for line: Array in [[ad[0], 190, 0.42], [ad[1], 56, -0.95]]:
+		var l := Label3D.new()
+		l.text = String(line[0])
+		l.font = font
+		l.font_size = int(line[1])
+		var advance := font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size).x
+		l.pixel_size = minf(0.0085, width * 0.90 / maxf(advance, 1.0))
+		l.modulate = ad[3]
+		l.outline_size = 0
+		l.shaded = false
+		l.double_sided = false
+		l.position = Vector3(0, top + float(line[2]), -0.03)
+		l.rotation.y = PI
+		holder.add_child(l)
 
 
 ## Shop names on the street-level signs (invented: no real brand).
-const SHOP_NAMES: Array[String] = ["山道拉麵", "峠珈琲", "夜行書店", "白線洗衣", "八六車房", "月光茶室", "鐵橋燒鳥",
+const SHOP_NAMES: Array[String] = ["山道拉麵", "山道珈琲", "夜行書店", "白線洗衣", "八六車房", "月光茶室", "鐵橋燒鳥",
 	"坂上藥房", "雲海麵包", "轉角士多", "急彎眼鏡", "霧谷花店", "銀杏文具", "晴雨傘舖", "星空唱片", "老街五金"]
 const SHOP_W := 5.2               ## one shop unit along the street
 const FRONT_LAT := 9.2            ## building fronts stand this far from the centreline (tools/bake_tracks.gd)
 
-## Street-level shop units along the building fronts (review 2026-11-18: ground floors were flat
-## colour bands). Four reusable layouts, each a recessed dark doorway, a lit shop window, a coloured
-## awning over the pavement and a sign with an invented name. Only where a building front is there.
-static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
+# Mapping follows SHOP_NAMES. A garage gets a shutter and tyres rather
+# than randomly becoming a café on the return trip.
+const FITTINGS := [0, 1, 3, 2, 2, 1, 0, 3, 1, 3, 1, 3, 3, 3, 1, 2]
+
+
+## Model space to the doorway centre, metres above the pavement.
+static func shop_mount() -> Transform3D:
+	return Transform3D(Basis.from_scale(Vector3.ONE * SHOP_W), Vector3(0, SHOP_W * .5, .7))
+
+
+## Return the input arrays so the headless light baker can use the same
+## transforms. The dummy renderer cannot read back MultiMesh matrices.
+static func _shopfronts(track: Node3D, path: TrackPath, key: String, night: bool, reverse := false) -> Array:
 	var file := "res://game/assets/models/%s_buildings.res" % key
 	if not ResourceLoader.exists(file):
-		return
+		return []
 	var tf := load(file) as TreeField
 	var boxes: Array[Transform3D] = []
 	var centres: PackedVector2Array = PackedVector2Array()
@@ -217,26 +266,36 @@ static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 			centres.append(Vector2(xf.origin.x, xf.origin.z))
 			var sc := xf.basis.get_scale()
 			reach.append(Vector2(sc.x, sc.z).length() * 0.5)
-	var parts := {"door": [], "frame": [], "window": [], "awning": [], "sign": []}
-	var cols := {"awning": [], "sign": [], "window": []}
+	var parts := {"frame": [], "window": [], "sign": []}
+	var cols := {"sign": [], "window": []}
+	var shops := [[], [], [], []]
+	var pigments := [[], [], [], []]
+	var panes: Array[Color] = []
 	var palette: Array[Color] = [Color(0.72, 0.12, 0.1), Color(0.1, 0.38, 0.3), Color(0.12, 0.22, 0.5), Color(0.82, 0.58, 0.12), Color(0.3, 0.3, 0.32), Color(0.55, 0.2, 0.45)]
 	# One metre per texel on each side. Fill only where the geometry probe
 	# actually found a wall. No reflection camera or per-frame light search.
 	var frontage := Image.create(ceili(path.length), 2, false, Image.FORMAT_RGBA8)
 	var signs := {}                                 # shop name -> sign face transforms
 	var font: Font = load("res://game/assets/fonts/ui_tc.ttf")
+	var board_sites: PackedVector3Array = track.get_meta("ad_sites", PackedVector3Array())
 	var n := 0
-	for side: float in [-1.0, 1.0]:
+	# Keep an address, type and awning colour attached to each facade.
+	for street_side: float in [-1.0, 1.0]:
+		var side := -street_side if reverse else street_side
 		var s := 30.0
 		while s < path.length - 30.0:
-			var i := path.index_at(s)
-			var r := path.right(i) * side
-			var fwd := path.forward(i)
-			fwd.y = 0.0
-			fwd = fwd.normalized()
+			var road_s := path.length - s if reverse else s
+			# A 5.8 m lease interval rounded to the nearest 2 m station used
+			# to put two 5 m shopfronts only 4 m apart. Fit between stations.
+			var station := road_s * float(path.count() - 1) / path.length
+			var i := floori(station)
+			var centre := path.positions[i].lerp(path.positions[i+1], station-i)
+			var lateral := path.right(i).lerp(path.right(i+1), station-i).normalized()
+			var r := lateral * side
+			var fwd := Vector3.UP.cross(lateral)
 			# only the blocks that can reach this stretch (2026-11-23: every probe against every block
 			# took 160 ms natively, seconds on a phone, while the course loaded)
-			var c2 := Vector2(path.positions[i].x, path.positions[i].z)
+			var c2 := Vector2(centre.x, centre.z)
 			var near: Array[Transform3D] = []
 			for bi in boxes.size():
 				if c2.distance_to(centres[bi]) < 16.0 + SHOP_W + reach[bi]:
@@ -246,53 +305,77 @@ static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 			var front := -1.0
 			var lat := 8.0
 			while lat < 16.0 and front < 0.0:
-				if _in_any(near, path.positions[i] + r * lat + Vector3.UP * 2.0):
+				if _in_any(near, centre + r * lat + Vector3.UP * 2.0):
 					front = lat
 				lat += 0.15
 			var ok := front > 0.0
-			var base := path.positions[i] + r * (front - 0.05) + Vector3(0, PAVEMENT_Y, 0)
+			var base := centre + r * (front - 0.05) + Vector3(0, PAVEMENT_Y, 0)
 			if ok:
 				for f: float in [-0.45, 0.45]:
 					ok = ok and _in_any(near, base + fwd * f * SHOP_W + r * 0.4 + Vector3.UP * 2.0) \
 						and not _in_any(near, base + fwd * f * SHOP_W - r * 0.9 + Vector3.UP * 2.0)
 			if ok:
+				# The first positive probe can be up to 15 cm inside the
+				# podium. Fit the shop to the nearest edge across its width.
+				for f: float in [-0.45, 0.0, 0.45]:
+					for _probe in 10:
+						if not _in_any(near, base + fwd * f * SHOP_W + Vector3.UP * 2.0):
+							break
+						base -= r * 0.10
+				base -= r * 0.12
 				# unit frame: x along the street, y up, z toward the road
 				var zt := -r                                    # toward the road
 				var b := Basis(Vector3.UP.cross(zt), Vector3.UP, zt)   # right-handed (x = y × z): no mirrored text
+				# On the inside of a bend the line of doorways is shorter
+				# than the road centreline. Narrow a bay in that proportion.
+				var arc := path.positions[i+1] - path.positions[i-1]
+				var chord := arc + (path.right(i+1) - path.right(i-1)) * side * front
+				b.x *= clampf(chord.length() / maxf(.01, arc.length()), .72, 1.0)
 				var u := Transform3D(b, base)
-				var layout := n % 4
-				var door_x: float = [-1.6, 1.6, 0.0, -1.9][layout]
-				var win_x: float = [0.9, -0.9, 0.0, 0.8][layout]
-				var win_w: float = [2.6, 2.6, 3.8, 2.9][layout]
-				if layout == 2:
-					door_x = 0.0
-				parts["door"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(1.3, 2.3, 0.08)), Vector3(door_x, 1.15, 0.04)))
-				parts["frame"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(SHOP_W - 0.2, 0.25, 0.22)), Vector3(0, 2.7, 0.11)))
-				var col := palette[(n * 7 + int(side + 1.0)) % palette.size()]
-				if win_w > 0.0:
-					# Glass, awning and the reflected shop strip share one colour.
+				var fit: int = FITTINGS[n % SHOP_NAMES.size()]
+				var col := palette[(n * 7 + int(street_side + 1.0)) % palette.size()].lerp(Color(0.39, 0.355, 0.326), 0.19)
+				shops[fit].append(u * shop_mount())
+				pigments[fit].append(col)
+				# Hardware, metalwork and cloth share an instance. Door glass and
+				# display panes share a second draw, including shuttered garages.
+				var split := fit == 0
+				var door_x := 0.0 if split else (1.63 if fit == 1 else -1.63)
+				parts["window"].append(u * Transform3D(Basis.from_scale(Vector3(1.25, 2.24, .068)), Vector3(door_x, 1.195, .057)))
+				cols["window"].append(col)
+				panes.append(Color(float(fit), 1, float(n % 13), 1))
+				parts["frame"].append(u * Transform3D(Basis.from_scale(Vector3(.053, .6, .099)), Vector3(door_x+.46, 1.17, .121)))
+				for j in (2 if split else 1):
+					var x := (float(j)*2-1)*1.489 if split else (-.63 if fit == 1 else .63)
+					parts["window"].append(u * Transform3D(Basis.from_scale(Vector3(1.49 if split else 3.2, 1.99, .072)), Vector3(x, 1.302, .058)))
 					cols["window"].append(col)
-					var wx := win_x if layout != 2 else 0.0
-					if layout == 2:
-						# wide window either side of a centre door
-						cols["window"].append(col)
-						for wsx: float in [-1.0, 1.0]:
-							parts["window"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(1.6, 1.7, 0.06)), Vector3(wsx * 1.6, 1.35, 0.05)))
-					else:
-						parts["window"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(win_w, 1.7, 0.06)), Vector3(wx, 1.35, 0.05)))
-				# awning: a sloped slab over the pavement
-				# scale first, then tilt (Basis.scaled scales along the already-tilted axes' world frame)
-				var aw := Transform3D(Basis(Vector3.RIGHT, deg_to_rad(18.0)) * Basis.from_scale(Vector3(SHOP_W - 0.4, 0.08, 1.4)), Vector3(0, 2.95, 0.7))
-				parts["awning"].append(u * aw)
-				cols["awning"].append(col)
-				parts["sign"].append(u * Transform3D(Basis.IDENTITY.scaled(Vector3(SHOP_W - 0.6, 0.85, 0.14)), Vector3(0, 3.95, 0.08)))
-				cols["sign"].append(col.darkened(0.55))
-				var strip := Rect2i(roundi(s - SHOP_W * 0.5), 0 if side < 0.0 else 1, roundi(SHOP_W), 1)
+					panes.append(Color(float(fit), 0, float(n % 13), 1))
+				var sign := u * Transform3D(Basis.IDENTITY, Vector3(0, 3.95, 0.08))
+				var panel_size := Vector3(SHOP_W - 0.6, 0.85, 0.14)
+				var lettering := Basis.IDENTITY
+				var blade := n % 3 == 1 and front > 8.7
+				if blade:
+					var foot := u * Vector3(1.86, 0, 1.16)
+					for site: Vector3 in board_sites:
+						if site.distance_squared_to(foot) < 4.6*4.6:
+							blade = false
+							break
+				if blade:
+					# A blade sign shares the existing lettering batch, with a
+					# smaller glyph advance for its four upright characters.
+					var high := 5.03 + 0.38 * (n % 4)
+					sign = u * Transform3D(Basis(Vector3.UP, side * PI * 0.5), Vector3(1.86, high, 1.16))
+					panel_size = Vector3(0.87, 2.76, 0.185)
+					lettering = Basis.from_scale(Vector3.ONE * 0.92)
+					for y: float in [-0.98, 0.98]:
+						parts["frame"].append(u * Transform3D(Basis.from_scale(Vector3(0.11, 0.095, 0.85)), Vector3(1.86, high + y, 0.43)))
+				parts["sign"].append(sign * Transform3D(Basis.from_scale(panel_size), Vector3.ZERO))
+				cols["sign"].append(col.darkened(0.1 if blade else 0.54))
+				var strip := Rect2i(roundi(road_s - SHOP_W * 0.5), 0 if side < 0.0 else 1, roundi(SHOP_W), 1)
 				frontage.fill_rect(strip, col)
 				var shop_name: String = SHOP_NAMES[n % SHOP_NAMES.size()]
 				if not signs.has(shop_name):
 					signs[shop_name] = [] as Array[Transform3D]
-				(signs[shop_name] as Array[Transform3D]).append(u * Transform3D(Basis.IDENTITY, Vector3(0, 3.95, 0.16)))
+				(signs[shop_name] as Array[Transform3D]).append(sign * Transform3D(lettering, Vector3(0, 0, panel_size.z * 0.5 + 0.012)))
 				n += 1
 			s += SHOP_W + 0.6
 	if n > 0:
@@ -301,9 +384,8 @@ static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 		road.set_shader_parameter("street", Vector2(FRONT_LAT, 1.0 / frontage.get_width()))
 	# Sign lettering: one text mesh per shop name, instanced on every sign with that name (was a
 	# Label3D per shop, a draw call each).
-	var letters := StandardMaterial3D.new()
-	letters.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	letters.albedo_color = Color(1.0, 0.95, 0.85)
+	var letters := ShaderMaterial.new()
+	letters.shader = load("res://game/assets/shaders/shop_lettering.gdshader")
 	var sign_node := Node3D.new()
 	sign_node.name = "ShopSigns"
 	track.add_child(sign_node)
@@ -322,39 +404,61 @@ static func _shopfronts(track: Node3D, path: TrackPath, key: String) -> void:
 		sign_node.add_child(sm)
 	var box := BoxMesh.new()
 	box.size = Vector3.ONE
-	var mats := {
-		"door": _flat(Color(0.05, 0.05, 0.06)),
-		"frame": _flat(Color(0.22, 0.22, 0.24)),
-	}
-	for k: String in ["door", "frame"]:
-		if not (parts[k] as Array).is_empty():
-			track.add_child(_multimesh("Shop" + k.capitalize(), box, Array(parts[k], TYPE_TRANSFORM3D, "", null), mats[k]))
-	for k: String in ["awning", "sign", "window"]:
+	if not parts["frame"].is_empty():
+		track.add_child(_multimesh("ShopFrame", box, Array(parts["frame"], TYPE_TRANSFORM3D, "", null), _flat(Color(.30, .295, .304))))
+	var fittings := Node3D.new()
+	fittings.name = "ShopFittings"
+	track.add_child(fittings)
+	var faces := ShaderMaterial.new()
+	faces.shader = load("res://game/assets/shaders/shop_fittings.gdshader")
+	faces.set_shader_parameter("night", night)
+	var catalog := load("res://game/assets/models/city_forms.res") as MeshLibrary
+	for fi in shops.size():
+		if shops[fi].is_empty():
+			continue
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.mesh = catalog.get_item_mesh(9 + fi)
+		batch.use_colors = true
+		batch.instance_count = shops[fi].size()
+		for index in batch.instance_count:
+			batch.set_instance_transform(index, shops[fi][index])
+			batch.set_instance_color(index, pigments[fi][index])
+		var child := MultiMeshInstance3D.new()
+		child.name = catalog.get_item_name(9 + fi)
+		child.multimesh = batch
+		child.material_override = faces
+		fittings.add_child(child)
+	for k: String in ["sign", "window"]:
 		if (parts[k] as Array).is_empty():
 			continue
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
+		mm.use_custom_data = k == "window"
 		mm.mesh = box
 		mm.instance_count = (parts[k] as Array).size()
 		for j in mm.instance_count:
 			mm.set_instance_transform(j, parts[k][j])
 			mm.set_instance_color(j, cols[k][j])
+			if k == "window":
+				mm.set_instance_custom_data(j, panes[j])
 		var mi := MultiMeshInstance3D.new()
 		mi.name = "Shop" + k.capitalize()
 		mi.multimesh = mm
 		if k == "window":
-			mi.material_override = _shop_glass()
+			var glass := _shop_glass()
+			glass.set_shader_parameter("night_light", 1.0 if night else 0.0)
+			mi.material_override = glass
 			track.add_child(mi)
 			continue
-		var m := StandardMaterial3D.new()
-		m.vertex_color_use_as_albedo = true
-		m.roughness = 0.7
 		if k == "sign":
-			m.emission_enabled = true               # lit sign boxes
-			m.emission = Color(0.25, 0.22, 0.18)
-		mi.material_override = m
+			var panel := ShaderMaterial.new()
+			panel.shader = load("res://game/assets/shaders/sign_box.gdshader")
+			panel.set_shader_parameter("night", night)
+			mi.material_override = panel
 		track.add_child(mi)
+	return shops
 
 
 const SIGN_MESHES := "res://game/assets/models/shop_signs.res"   ## tools/bake_sign_meshes.gd
@@ -501,6 +605,9 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary, 
 	mat.set_shader_parameter("packed_snow", 1.0 if float(theme["frost"]) > 0.0 else 0.0)
 	mat.set_shader_parameter("puddles", float(theme.get("puddles", 0.0)))
 	mat.set_shader_parameter("raining", bool(theme.get("rain", false)))
+	if float(theme.get("puddles", 0.0)) > 0.0:
+		mat.set_shader_parameter("reflection_sky", ph(theme["sky"]))
+		mat.set_shader_parameter("celestial", TrackTheme.sky_frame(theme))
 	mat.set_shader_parameter("cloud_shadow", _cloud_shadow(theme))
 	mat.set_shader_parameter("paint", float(theme.get("paint", 1.0)))
 	mat.set_shader_parameter("centre_line", float(theme.get("centre_line", 1.0)))
@@ -515,38 +622,31 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary, 
 
 
 static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
-	var steel := StandardMaterial3D.new()
-	steel.albedo_color = Color(0.64, 0.65, 0.67)
-	steel.metallic = 0.7
-	steel.roughness = 0.55
-	steel.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var concrete: bool = theme["rail"] == "concrete"
 	var night: bool = theme["fill_light"]
-	if concrete:
-		steel.albedo_texture = ph("concrete_pavement_diffuse_1k.jpg")
-		steel.uv1_triplanar = true
-		steel.uv1_scale = Vector3(0.4, 0.4, 0.4)
-		steel.albedo_color = Color(0.54, 0.6, 0.69) if night else Color(0.95, 0.95, 0.97)
-		steel.metallic = 0.0
-		steel.roughness = 0.9
-	else:
-		# Corrugated galvanised sheet, with a dark return under each fold.
-		steel.vertex_color_use_as_albedo = true
-		steel.roughness = 0.44
-		steel.metallic = 0.56
-	var rail_material: Material = steel
-	if concrete and bool(_def.get("circuit", false)):
-		var wall := ShaderMaterial.new()
-		wall.shader = load("res://game/assets/shaders/circuit_wall.gdshader")
-		wall.set_shader_parameter("concrete", steel.albedo_texture)
-		wall.set_shader_parameter("wet", bool(theme.get("rain", false)))
-		rail_material = wall
+	var circuit := concrete and bool(_def.get("circuit", false))
+	var rail_material := ShaderMaterial.new()
+	rail_material.shader = load("res://game/assets/shaders/circuit_wall.gdshader")
+	rail_material.set_shader_parameter("precast", concrete)
+	rail_material.set_shader_parameter("circuit", circuit)
+	rail_material.set_shader_parameter("to_sun", TrackTheme.sun_direction(theme))
+	rail_material.set_shader_parameter("daylight", RoadSun.available(theme))
+	rail_material.set_shader_parameter("night", night)
+	rail_material.set_shader_parameter("wet", bool(theme.get("rain", false)))
+	rail_material.set_shader_parameter("snow", float(theme["frost"]) > 0.0)
+	rail_material.set_shader_parameter("concrete", ph("concrete_pavement_diffuse_1k.jpg") if concrete else tex("dapple"))
+	if track.has_meta("road_sun"):
+		var road: ShaderMaterial = track.get_meta("road_material")
+		for field in ["shade_layout", "road_shade"]:
+			rail_material.set_shader_parameter(field, road.get_shader_parameter(field))
+	track.set_meta("rail_material", rail_material)
+	if circuit:
 		_catch_fence(track, path)
 	var post_xf: Array[Transform3D] = []
 	var refl_xf: Array[Transform3D] = []
-	# Cross-section, as [offset towards the road (m), height (m)]: corrugated W-beam, or a plain
-	# concrete barrier face with a chamfered top.
-	var profile: Array = [[0.0, 0.0], [0.0, 0.7], [0.07, 0.85], [0.14, 0.85]] if concrete else \
+	# Inward projection and height, in metres. Keep collision clearances
+	# and the open section under the formed steel beam unchanged.
+	var profile: Array = [[0.14, 0.0], [0.14, 0.135], [0.065, 0.33], [0.052, 0.815], [0.026, 0.85], [0.0, 0.85]] if concrete else \
 		[[0.0, 0.40], [0.055, 0.455], [0.0, 0.51], [0.03, 0.565], [0.0, 0.62], [0.055, 0.675], [0.0, 0.73]]
 	for side: float in [-1.0, 1.0]:
 		var st := SurfaceTool.new()
@@ -556,18 +656,15 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 			var base := path.positions[i] + path.right(i) * RAIL_OFFSET * side
 			var inward := -path.right(i) * side
 			for k in np:
-				if not concrete:
-					const FOLDS := [0.29, 0.57, 0.97, 0.43, 0.56, 1.0, 0.88]
-					var value: float = FOLDS[k]
-					st.set_color(Color(value * 0.93, value * 0.97, value))
-				st.set_uv(Vector2((path.distance_at(i) + path.uv_offset) * 0.5, float(k) / float(np - 1)))
+				st.set_uv(Vector2(path.distance_at(i) + path.uv_offset, float(profile[k][1])))
+				st.set_uv2(Vector2(path.distance_at(i), side * RAIL_OFFSET))
 				st.add_vertex(base + inward * float(profile[k][0]) + Vector3.UP * float(profile[k][1]))
 			if i % 2 == 0:
 				var basis := Basis(Vector3.UP, path.headings[i])
 				post_xf.append(Transform3D(basis, base + path.right(i) * 0.08 * side + Vector3.UP * 0.37))
 				if i % (4 if night else 6) == 0:
 					# At night mount the marker above the W beam, clear of the folded steel.
-					var marker := base + inward * 0.03 + Vector3.UP * 0.58
+					var marker := base + inward * (0.073 if concrete else 0.035) + Vector3.UP * 0.58
 					if night:
 						marker = base + inward * (0.07 if concrete else 0.0) + Vector3.UP * (0.91 if concrete else 0.79)
 					refl_xf.append(Transform3D(basis, marker))
@@ -719,14 +816,16 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	var stadium := circuit and bool((theme["bake"] as Dictionary).get("buildings", false))
 	var tint := Color(0.74, 0.88, 1.0) if stadium else Color(1.0, 0.71, 0.38)
 	var wet: WetLighting
-	if float(theme.get("puddles", 0.0)) > 0.0:
+	# The body and glass see the actual street lamps even on dry asphalt.
+	# Water, tyre spray and the wet surface sound still depend on rain.
+	if float(theme.get("puddles", 0.0)) > 0.0 or (lit and theme["bake"]["buildings"]):
 		wet = WetLighting.new(track.get_meta("road_material"), Vector3(tint.r, tint.g, tint.b), path.length if circuit else 0.0)
 		track.set_meta("wet_lighting", wet)
 	var poles: Array[Transform3D] = []
 	var heads: Array[Transform3D] = []
 	var pools: Array[Transform3D] = []
 	var k := 0
-	var i := 10
+	var i := FIRST_LAMP
 	while i < path.count() - 5:
 		if _in_tunnel(path, i):
 			i += int(theme["lamp_step"])
@@ -1229,6 +1328,7 @@ static func _tunnel(track: Node3D, path: TrackPath, s0: float, s1: float, theme:
 	# warm fill inside so the car is not a silhouette (three lamps cover the length)
 	for f: float in [0.2, 0.5, 0.8]:
 		var l := OmniLight3D.new()
+		l.light_cull_mask &= ~Grove.CANOPY_LAYER
 		var li := path.index_at(lerpf(s0, s1, f))
 		l.position = path.positions[li] + Vector3(0, 4.2, 0)
 		l.omni_range = (s1 - s0) * 0.26
@@ -1390,55 +1490,72 @@ static func _box(size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
 # ---------- baked scenery ----------
 static func _baked(track: Node3D, key: String, theme: Dictionary, path: TrackPath) -> void:
 	var dir := "res://game/assets/models/" + key + "_"
+	var city: StreetSurvey
+	if ResourceLoader.exists(dir + "street.res"):
+		city = load(dir + "street.res") as StreetSurvey
 	if ResourceLoader.exists(dir + "terrain.res"):
 		var mi := MeshInstance3D.new()
 		mi.name = "Terrain"
 		mi.mesh = load(dir + "terrain.res")
 		var tm := ShaderMaterial.new()
-		tm.shader = load("res://game/assets/shaders/terrain.gdshader")
-		tm.set_shader_parameter("grass_tex", ph(theme["grass_tex"]))
-		tm.set_shader_parameter("ground_tex", ph(theme["ground_tex"]))
-		var gt: Color = theme["green_tint"]
-		tm.set_shader_parameter("green_tint", Vector3(gt.r, gt.g, gt.b))
+		if city != null:
+			tm.shader = load("res://game/assets/shaders/paving.gdshader")
+			tm.set_shader_parameter("paving", ph(theme["ground_tex"]))
+			tm.set_shader_parameter("night", theme["fill_light"])
+		else:
+			tm.shader = load("res://game/assets/shaders/terrain.gdshader")
+			tm.set_shader_parameter("grass_tex", ph(theme["grass_tex"]))
+			tm.set_shader_parameter("ground_tex", ph(theme["ground_tex"]))
+			var gt: Color = theme["green_tint"]
+			tm.set_shader_parameter("green_tint", Vector3(gt.r, gt.g, gt.b))
+			tm.set_shader_parameter("cloud_shadow", _cloud_shadow(theme))
+			tm.set_shader_parameter("dry", float(theme.get("dry", 0.4)))
+			tm.set_shader_parameter("snow", 1.0 if float(theme["frost"]) > 0.0 else 0.0)
 		tm.set_shader_parameter("dapple", tex("dapple"))
-		tm.set_shader_parameter("cloud_shadow", _cloud_shadow(theme))
 		tm.set_shader_parameter("wet", bool(theme.get("rain", false)))
-		tm.set_shader_parameter("dry", float(theme.get("dry", 0.4)))
-		tm.set_shader_parameter("snow", 1.0 if float(theme["frost"]) > 0.0 else 0.0)
 		mi.material_override = tm
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(mi)
 		track.set_meta("terrain_material", tm)
 	else:
 		push_warning("terrain not baked for %s: run tools/bake_tracks.gd" % key)
-	var big := _cutout(ph("imp_jacaranda_tree.png"), 0.74, 0.38, theme)
-	big.set_shader_parameter("blossom", float(theme.get("blossom", 0.0)))
+	var catalog := load(Grove.LIBRARY) as MeshLibrary
+	var canopy := Grove.canopy(catalog, theme, tex("dapple"), _cloud_shadow(theme))
 	var small := _cutout(ph("imp_island_tree_02.png"), 0.74, 0.38, theme)
+	if track.has_meta("road_material"):
+		track.set_meta("shutter_materials", [canopy, small, track.get_meta("road_material")])
 	if ResourceLoader.exists(dir + "tufts.res"):
 		var verge := VergeGrass.new()
 		verge.setup(load(dir + "tufts.res") as TreeField, theme)
 		track.add_child(verge)
 	var fields: Array[TreeField] = []
-	for def: Array in [["trees", "Trees", big, true], ["trees_b", "TreesB", small, true], ["bushes", "Bushes", small, false]]:
+	for def: Array in [["trees", "Trees"], ["trees_b", "TreesB"]]:
 		if ResourceLoader.exists(dir + def[0] + ".res"):
-			var mmi := MultiMeshInstance3D.new()
-			mmi.name = def[1]
-			var field := load(dir + def[0] + ".res") as TreeField
-			if def[3]:
-				fields.append(field)
-			mmi.multimesh = field.to_multimesh()
-			mmi.material_override = def[2]
-			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if def[3] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			track.add_child(mmi)
+			var source := load(dir + def[0] + ".res") as TreeField
+			var field := Grove.survey(catalog, source, key, def[0] == "trees")
+			fields.append(field)
+			Grove.cells(track, field, def[1], canopy)
+	if ResourceLoader.exists(dir + "bushes.res"):
+		var mmi := MultiMeshInstance3D.new()
+		mmi.name = "Bushes"
+		mmi.multimesh = (load(dir + "bushes.res") as TreeField).to_multimesh()
+		mmi.material_override = small
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		track.add_child(mmi)
 	Landscape.build(track, path, theme, fields, key)
+	if track.has_meta("crown_map"):
+		var crowns: ImageTexture = track.get_meta("crown_map")
+		crowns.set_meta("leaves", canopy.get_shader_parameter("branch"))
+		crowns.set_meta("conifer", Grove.species(key, true) >= Grove.CEDAR)
 	if ResourceLoader.exists(dir + "buildings.res"):
-		var box := BoxMesh.new()
-		box.size = Vector3.ONE
 		var fm := ShaderMaterial.new()
 		fm.shader = load("res://game/assets/shaders/facade.gdshader")
 		fm.set_shader_parameter("lit_ratio", 0.63 if theme["fill_light"] else (0.36 if theme["lamps_lit"] else 0.1))
 		fm.set_shader_parameter("twilight", theme["twilight"])
 		fm.set_shader_parameter("to_sun", TrackTheme.sun_direction(theme))
+		fm.set_shader_parameter("deck", ph(theme.sky))
+		fm.set_shader_parameter("celestial", TrackTheme.sky_frame(theme))
+		fm.set_shader_parameter("sky_energy", theme.sky_energy)
 		fm.set_shader_parameter("night", theme["fill_light"])
 		fm.set_shader_parameter("wall_a", ph("concrete_tile_facade_diffuse_1k.jpg"))
 		fm.set_shader_parameter("wall_b", ph("rectangular_facade_tiles_02_diffuse_1k.jpg"))
@@ -1451,11 +1568,56 @@ static func _baked(track: Node3D, key: String, theme: Dictionary, path: TrackPat
 			fm.set_shader_parameter("tower_b_em", load(acg + "facade003_emission.jpg"))
 			fm.set_shader_parameter("tower_c", load(acg + "facade006_color.jpg"))
 			fm.set_shader_parameter("photo", 1.0)
-		var bm := MultiMeshInstance3D.new()
-		bm.name = "Buildings"
-		bm.multimesh = (load(dir + "buildings.res") as TreeField).to_multimesh(box)
-		bm.material_override = fm
-		track.add_child(bm)
+		var lots := load(dir + "buildings.res") as TreeField
+		if city != null:
+			city.install(track, theme, fm, canopy)
+			track.set_meta("facade_material", fm)
+			# Assemble a per-scene list. Never mutate a shared Resource,
+			# otherwise a reload or return leg would duplicate whole streets.
+			var full := TreeField.new()
+			full.transforms = lots.transforms + city.infill.transforms
+			full.colors = lots.colors + city.infill.colors
+			lots = full
+		_district(track, lots, fm)
+
+
+## Unit lots from the same survey as the shop placement and road shadows.
+## A second route direction changes the driver's approach, never the skyline.
+static func _district(track: Node3D, lots: TreeField, facade: ShaderMaterial) -> void:
+	var root := Node3D.new()
+	root.name = "Buildings"
+	track.add_child(root)
+	var library := load("res://game/assets/models/city_forms.res") as MeshLibrary
+	var groups: Array[PackedInt32Array] = []
+	groups.resize(library.get_item_list().size())
+	for k in lots.instance_count():
+		var height := lots.transforms[k * 12 + 4]
+		# The seed belongs to a lot, not to an angle, frame or camera.
+		var kind := 8
+		if height >= 8.0:
+			var tint := lots.colors[k]
+			kind = int((tint.r * 43.7 + tint.b * 87.1 + tint.g * 13.4)) % 4
+			if height >= 21.5:
+				kind += 4
+		groups[kind].append(k)
+	for kind in groups.size():
+		var members: PackedInt32Array = groups[kind]
+		if members.is_empty():
+			continue
+		var batch := MultiMesh.new()
+		batch.transform_format = MultiMesh.TRANSFORM_3D
+		batch.use_colors = true
+		batch.mesh = library.get_item_mesh(kind)
+		batch.instance_count = members.size()
+		for i in members.size():
+			var k := members[i]
+			batch.set_instance_transform(i, lots.transform_at(k))
+			batch.set_instance_color(i, lots.colors[k])
+		var block := MultiMeshInstance3D.new()
+		block.name = library.get_item_name(kind)
+		block.multimesh = batch
+		block.material_override = facade
+		root.add_child(block)
 
 
 ## Alpha-scissor foliage card material (no blending => no sorting, depth-tested, mobile friendly).

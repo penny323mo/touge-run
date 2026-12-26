@@ -124,3 +124,26 @@ func test_passing_tyres_need_relative_motion_and_real_range() -> void:
 	near(RivalSound.pass_gain(2.0, 0.0), 0, 0.001, "no rush when following at the same speed")
 	near(RivalSound.pass_gain(19.0, 15.0), 0, 0.001, "out of earshot")
 	check(RivalSound.pass_gain(10.0, 15.0) < quick and RivalSound.pass_gain(2.0, 5.0) < quick, "slower and further are softer")
+
+
+func test_traffic_stereo_and_valve_lifetime() -> void:
+	var pos := RivalSound.pass_pan(2.6, -2.0)
+	near(pos, -RivalSound.pass_pan(-2.6, 2.0), 0.0001, "mirror both travel directions")
+	check(pos > 0.6 and pos < 1.0 and RivalSound.pass_pan(2.6, -18.0) < pos * 0.4, "spread near the door, converge when distant")
+	var sound := RivalSound.new()
+	var root := (Engine.get_main_loop() as SceneTree).root
+	root.add_child(sound)
+	var rush := sound.get_node("Engine") as AudioStreamPlayer2D
+	var tail := sound.get_node("Release") as AudioStreamPlayer2D
+	check((rush.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "wake is continuous")
+	check((tail.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_DISABLED and tail.stream.get_length() < 0.35, "one short release")
+	sound.confirm_pass(-1, false, 1)
+	var x := tail.position.x
+	var pitch := tail.pitch_scale
+	sound.confirm_pass(1, true, 2)
+	check(x < tail.position.x and tail.pitch_scale > pitch and sound.clearance_count == 2, "side and timbre change with the pass")
+	sound.after_flag = true
+	sound.confirm_pass(1, true, 3)
+	sound.quiet()
+	check(sound.clearance_count == 2 and rush.volume_db <= -70.0 and not tail.playing, "no post-flag reward or residual noise")
+	sound.free()

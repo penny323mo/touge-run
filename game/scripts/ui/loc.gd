@@ -11,12 +11,12 @@ const NAME_ZH := "中文"
 const NAME_GAME_ZH := "山道疾走"
 
 ## Roadside advertising in the city: invented brands only (no real company, product or slogan).
-## [brand, line underneath, board colour, text colour]
+## [brand, line underneath, board colour, text colour]. Run tools/art/city/build.sh --write after edits.
 const AD_BOARDS: Array = [
 	["山道汽水", "TOUGE SODA  ·  冰凍先好飲", Color(0.05, 0.35, 0.75), Color(1, 1, 1)],
 	["疾走輪胎", "SHISSOU TYRES  ·  抓地靠我", Color(0.08, 0.08, 0.09), Color(1.0, 0.82, 0.1)],
 	["夜霧咖啡", "NIGHT MIST COFFEE  ·  24 小時", Color(0.3, 0.16, 0.08), Color(1.0, 0.93, 0.8)],
-	["峠茶餐廳", "PASS CAFE  ·  菠蘿包出爐", Color(0.78, 0.1, 0.08), Color(1, 1, 1)],
+	["山道冰室", "PASS CAFE  ·  菠蘿包出爐", Color(0.78, 0.1, 0.08), Color(1, 1, 1)],
 	["極速快遞", "KYOKUSOKU EXPRESS  ·  即日送達", Color(0.95, 0.6, 0.05), Color(0.08, 0.08, 0.09)],
 	["豆腐日日鮮", "FRESH TOFU DAILY  ·  山水製造", Color(0.92, 0.92, 0.88), Color(0.1, 0.3, 0.2)],
 	["霧谷電台", "FM 86.3  ·  深夜山道頻道", Color(0.35, 0.08, 0.45), Color(1.0, 0.9, 1.0)],
@@ -78,7 +78,7 @@ const ZH := {
 	"ENTRY": "入彎", "MINIMUM": "最低速", "EXIT": "出彎", "CORNER BEST": "單彎練習最佳",
 	"RACING LINE: ON": "輔助線：開", "RACING LINE: OFF": "輔助線：關",
 	"RACING LINE: ON  (TIME ATTACK)": "輔助線：開（計時賽）", "RACING LINE: OFF  (TIME ATTACK)": "輔助線：關（計時賽）",
-	"CORNER CUES ON": "入彎提示　開", "CORNER CUES OFF": "入彎提示　關",
+	"BEND + CAR CUES ON": "彎道／車流提示　開", "BEND + CAR CUES OFF": "彎道／車流提示　關",
 	"VS PERSONAL BEST  (km/h)": "與個人最佳比較  (km/h)",
 	"BRAKE TEST": "煞車對比試跑", "APPLY": "套用", "ENTRY SPEED": "入彎速度",
 	"GT  /  120 km/h  /  35 m radius": "GT  /  120 km/h 起步  /  彎道半徑 35 米",
@@ -173,7 +173,7 @@ const ZH := {
 	"SECTOR %d   %s": "第 %d 段   %s",
 	"PACE": "配速車", "GHOST": "幽靈車",
 	"GAS": "油門", "BRAKE": "煞車",
-	"TOUCH LAYOUT": "操作掣布局", "LEFT HAND": "左手油門", "RIGHT HAND": "右手油門",
+	"BUTTON TRANSPARENCY": "按鍵透明度", "TOUCH LAYOUT": "操作掣布局", "LEFT HAND": "左手油門", "RIGHT HAND": "右手油門",
 	"SIZE": "大小", "OPACITY": "不透明度", "TEST": "試按", "EDIT": "繼續調整",
 	"Drag a pedal to move": "拖動按鈕調整位置",
 	"Steer and press the pedals   /   %d touches": "試下同時轉向、加油、甩尾　／　已按住 %d 個掣",
@@ -192,6 +192,14 @@ const ZH := {
 	"QUALITY: AUTO": "畫質：自動", "QUALITY: LOW": "畫質：低",
 	"CONTROLS": "控制設定", "BACK": "返回",
 	"MODE:  TRAFFIC": "模式：車流（扒車）", "TRAFFIC": "車流",
+	"SUNSET TRAFFIC": "日落車流", "CLOSE PASS": "貼身超車",
+	"Close %d    best x%d": "貼身 %d    最佳連續 x%d",
+	"CLEAN": "連超", "CLEAN PASS": "乾淨超車", "CLEAN x%d": "乾淨連超 x%d", "GOAL": "達標",
+	"Close %d    NEW x%d    WAS x%d": "貼身 %d    新高 x%d    之前 x%d",
+	"PASS %d WITHOUT CONTACT": "連超 %d 架，避免碰撞", "MATCH %d CLEAN PASSES": "守住 %d 連超，避免碰撞",
+	"FIRST PB": "新紀錄", "PB +%d": "新高 +%d", "TIED PB": "追平最佳", "BEST x%d": "最佳 x%d",
+	"NEXT  %d CLEAN": "下場挑戰 %d 連超", "DEFEND  x%d": "下場守住 %d 連超",
+	"Passed %d    Hits %d": "超車 %d    碰撞 %d", "Close %d    x%d    PB x%d": "貼身 %d    連續 x%d    紀錄 x%d",
 	"OVERTAKE  %d": "扒車  %d", "CONTACT!": "撞車！",
 	"overtakes %d / %d     contacts %d": "扒車 %d / %d     碰撞 %d",
 	"STEERING: STICK": "轉向：搖桿", "STEERING: TILT": "轉向：傾側手機",
@@ -206,7 +214,7 @@ const ZH := {
 	"ONLINE ROOM": "網上房間", "ROOM %d": "房間 %d", "Empty: tap to open it": "空房：撳入去開房", "1 / 2  waiting: tap to join": "1 / 2 等緊人：撳入去加入",
 	"Full": "已滿", "Racing": "比賽中", "CHANGE CAR": "換車", "CHOOSE COURSE": "揀賽道", "READY": "準備", "CANCEL READY": "取消準備",
 	"NOT READY": "未準備", "  (HOST)": "（房主）", "  · YOU": " · 你", "DONE": "完成", "REVERSE": "逆行", "FORWARD": "順行",
-	"TIME: COURSE DEFAULT": "時間：賽道預設", "TIME: DAY": "時間：日間", "TIME: DUSK": "時間：黃昏", "TIME: NIGHT": "時間：夜間",
+	"TIME: COURSE DEFAULT": "時間：賽道預設", "TIME: DAY": "時間：日間", "TIME: DUSK": "時間：黃昏", "TIME: NIGHT": "時間：夜間", "TIME: DAWN": "時間：日出",
 	"WEATHER: CLEAR": "天氣：晴", "WEATHER: RAIN": "天氣：落雨", "WEATHER: SNOW": "天氣：落雪",
 	"ASSISTS: NORMAL (same for both)": "轉向輔助 5/10、甩尾輔助開、方向靈敏度中（兩人統一）", "AUTO GAS / AUTO BRAKE: OFF (same for both)": "自動油門／自動煞車：關（兩人統一）",
 	"Pick a room. The first one in is PLAYER 1 and chooses the course.": "揀一間房。先入嘅係玩家一（房主），由佢揀賽道同設定。",

@@ -166,3 +166,43 @@ func test_pedal_layout_drag_and_mirror() -> void:
 	var mirrored := layout.buttons_for(vp, Rect2())
 	check((mirrored[C.GAS].c as Vector2).is_equal_approx(Vector2(694, 480)), "mirrored custom position")
 	check(layout.scale_percent(0) == 100 and layout.opacity_percent(0) == 100, "original size and alpha")
+
+
+func test_touch_fade_changes_only_ink_even_at_maximum_transparency() -> void:
+	var pad := TouchControls.new()
+	if not pad.has_method("face_alpha"):
+		check(false, "missing master transparency for stick and all pedals")
+		pad.free()
+		return
+	var vp := Vector2(1579, 720)
+	var original := pad.pedals.buttons_for(vp, Rect2())
+	for key in [C.GAS, C.BRAKE, C.DRIFT, C.STICK, C.RESET, C.PAUSE]:
+		var previous := 1.01
+		for percent in range(0, 101, 5):
+			pad.set("fade", percent)
+			var ink: float = pad.call("face_alpha", key, false)
+			var active: float = pad.call("face_alpha", key, true)
+			check(ink >= 0.0 and ink < previous + 0.0001, "predictable visibility")
+			check(active >= ink and active >= 0.25, "visible press even while hidden")
+			previous = ink
+			if percent == 0:
+				check(is_equal_approx(ink, 1.0), "original appearance at zero %")
+			if percent == 100:
+				check(ink > 0.2 if key in [C.RESET, C.PAUSE] else ink == 0.0, "maximum fade retains navigation only")
+	check(pad.pedals.buttons_for(vp, Rect2()) == original, "unchanged hit regions")
+	pad.free()
+
+
+
+func test_pressed_icons_respect_the_existing_per_key_alpha_when_master_is_off() -> void:
+	var pad := TouchControls.new()
+	if not pad.has_method("mark_alpha"):
+		check(false, "no legacy icon policy")
+	else:
+		pad.fade = 0
+		for opacity in [.4, .55, .86, 1.0]:
+			check(is_equal_approx(float(pad.call("mark_alpha",opacity,1.0,true)),opacity), "legacy press contrast")
+		pad.fade = 100
+		check(is_equal_approx(float(pad.call("mark_alpha",.4,.32,true)),.78), "held feedback stays visible")
+		check(pad.call("mark_alpha",.4,0.0,false) == 0, "hidden until pressed")
+	pad.free()

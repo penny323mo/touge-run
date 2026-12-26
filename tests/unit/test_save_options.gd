@@ -157,3 +157,60 @@ func test_driver_liveries_preserve_existing_paint_and_results() -> void:
 	check(CarCatalog.paint_index("sedan") == 3 and CarCatalog.paint_index("coupe") == 0, "colours remain independent")
 	check(SaveService.best_ms("TRK-01", "coupe") == 83115, "personal record survives")
 	SaveService.wipe()
+
+
+func test_traffic_bests_survive_a_slower_clock_and_failed_write() -> void:
+	SaveService.wipe()
+	const KEY := "TRK-01-TRF"
+	var none := Vector2i.ZERO
+	SaveService.set_option("music", false)
+	SaveService.save_result(KEY, "gt", 90602, 52, [28000,61000], 90602)
+	check(SaveService.best_passes(KEY, "gt") == none, "earlier saves have no made-up streaks")
+	var first := SaveService.save_result(KEY, "gt", 93000, 14, [], 93000, null, {}, 0, Vector2i(5, 1))
+	check(first.ok and not first.time and SaveService.best_passes(KEY, "gt") == Vector2i(5, 1), "slower drive still establishes a clean personal best")
+	SaveService.save_result(KEY, "gt", 94000, 14, [], 94000, null, {}, 0, Vector2i(2, 2))
+	SaveService._loaded = false
+	SaveService._data = {}
+	check(SaveService.best_passes(KEY, "gt") == Vector2i(5, 2), "separate clean and close bests on disk")
+	check(SaveService.best_ms(KEY, "gt") == 90602 and SaveService.best_splits(KEY, "gt")[1] == 61000, "slow drive leaves reference sectors alone")
+	for k: String in ["TRK-01", "TRK-01-REV-TRF", "TRK-02-TRF"]:
+		check(SaveService.best_passes(k, "gt") == none, "different key " + k)
+	check(SaveService.best_passes(KEY, "tofu") == none, "car isolation")
+	SaveService.save_result(KEY, "gt", 0, 0, [], 0, null, {}, 0, Vector2i(9, 3))
+	SaveService.save_result("TRK-01", "gt", 79000, 0, [], 79000, null, {}, 0, Vector2i(9, 3))
+	check(SaveService.best_passes(KEY, "gt") == Vector2i(5, 2) and not SaveService._data.passes.has("TRK-01|gt"), "only positive traffic results can set a record")
+	var original := SaveService.PATH
+	SaveService.PATH += "/not-a-folder"
+	var failed := SaveService.save_result(KEY, "gt", 89000, 60, [27000,60000], 89000, null, {}, 0, Vector2i(6, 3))
+	SaveService.PATH = original
+	check(not failed.ok and SaveService.best_passes(KEY, "gt") == Vector2i(5, 2) and SaveService.best_ms(KEY, "gt") == 90602, "atomic failure")
+	var retry := SaveService.save_result(KEY, "gt", 89000, 60, [27000,60000], 89000, null, {}, 0, Vector2i(6, 3))
+	check(retry.ok and retry.time and SaveService.best_passes(KEY, "gt") == Vector2i(6, 3), "retry publishes the stored result together")
+	for invalid in [0, "str", null, {}, {"clean": 2, "close": 5}, {"clean": 3.25, "close": 1}, {"clean": -1, "close": 0}]:
+		SaveService._data.passes[KEY + "|gt"] = invalid
+		check(SaveService.best_passes(KEY, "gt") == none, "invalid data has no badge")
+	SaveService._data.passes = "broken"
+	SaveService.save_result(KEY, "gt", 95000, 60, [], 95000, null, {}, 0, Vector2i(4, 1))
+	check(SaveService.best_passes(KEY, "gt") == Vector2i(4, 1), "repair malformed section")
+	check(SaveService.clear_records() and SaveService.best_passes(KEY, "gt") == none and not SaveService.option("music", true), "clear includes both streaks and respects options")
+	SaveService.wipe()
+
+
+func test_legacy_per_pedal_transparency_and_independent_master() -> void:
+	SaveService.wipe()
+	check(TouchControls.saved_fade() == 40, "idle background visible by default")
+	SaveService.set_number("pedal_drift_alpha", 3)
+	check(TouchControls.saved_fade() == 0, "legacy adjusted layout stays at original contrast")
+	var layout := PedalLayout.new()
+	layout.load_saved()
+	SaveService.set_number(TouchControls.FADE_KEY, 65)
+	layout.sizes.y = 6
+	check(layout.save(), "local adjustment saves")
+	SaveService._loaded = false
+	layout.load_saved()
+	check(TouchControls.saved_fade() == 65 and layout.alphas.z == 3 and layout.sizes.y == 6, "master and old per-key trim are independent")
+	SaveService.wipe()
+	layout = PedalLayout.new()
+	layout.alphas.x = 1
+	check(layout.save() and TouchControls.saved_fade() == 40, "first new fine adjustment preserves effective master")
+	SaveService.wipe()

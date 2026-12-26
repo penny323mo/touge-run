@@ -39,6 +39,7 @@ var _crowns: Image
 var _crown_uv := Vector3.ZERO
 var _sun_offset := Vector2.ZERO
 var _sun_cast := 0.0
+var sun_cover := -1.0  ## negative when using the streaming canopy or real shadows
 var _shadow_mix := 0.0
 var _light_index := -1
 var _open_sky := 1.0
@@ -96,6 +97,11 @@ func _ready() -> void:
 ## there is direct sunlight and no real-time shadow map.
 func set_sun_shadow(direction: Vector3, opacity: float) -> void:
 	_sun_cast = opacity
+	if opacity <= 0.0:
+		# A quality change can replace baked light with real shadows mid-corner.
+		if _shadow_mix > 0.0:
+			_apply_sun_cover(0.0)
+		sun_cover = -1.0
 	_sun_offset = Vector2(direction.x, direction.z) * (7.5 / maxf(direction.y, 0.24))
 	if _contact != null:
 		_contact.set_shader_parameter("to_sun", direction)
@@ -114,6 +120,12 @@ func update_sky_reflection(inside: bool, dt: float) -> void:
 		coat.set_shader_parameter("open_sky", _open_sky)
 
 
+func set_street(texture: Texture2D, projection: Vector4) -> void:
+	for coat in _coats:
+		coat.set_shader_parameter("street_roofs", texture)
+		coat.set_shader_parameter("street_uv", projection)
+
+
 func set_canopy(texture: Texture2D, projection: Vector3) -> void:
 	_crowns = texture.get_meta("coverage") as Image if texture.has_meta("coverage") else null
 	_crown_uv = projection
@@ -123,13 +135,36 @@ func set_canopy(texture: Texture2D, projection: Vector3) -> void:
 	for coat in _coats:
 		coat.set_shader_parameter("crown_map", texture)
 		coat.set_shader_parameter("crown_uv", projection)
+		if texture.has_meta("leaves"):
+			coat.set_shader_parameter("crown", texture.get_meta("leaves"))
+			coat.set_shader_parameter("conifer", texture.get_meta("conifer"))
 
 
 ## The opaque paint receives the same projected tree shadow as the road and
 ## contact card. The clear coat still reflects open sky from other directions.
 func _shade_paint(dt: float) -> void:
-	if _crowns == null or _paint.is_empty() or (_sun_cast <= 0.0 and _shadow_mix == 0.0):
+	if (_crowns == null and sun_cover < 0.0) or (_sun_cast <= 0.0 and _shadow_mix == 0.0):
 		return
+	var cover := sun_cover if sun_cover >= 0.0 else _canopy_cover()
+	var target := cover * _open_sky * minf(1.0, _sun_cast * 2.3)
+	var amount := move_toward(_shadow_mix, target, dt * 8.0)
+	if absf(amount - _shadow_mix) < 0.012 and (amount == _shadow_mix or amount > 0.0):
+		return
+	_apply_sun_cover(amount)
+
+
+func _apply_sun_cover(amount: float) -> void:
+	_shadow_mix = amount
+	if _contact != null and sun_cover >= 0.0:
+		_contact.set_shader_parameter("car_cover", amount)
+	for coat in _coats:
+		coat.set_shader_parameter("sun_cover", amount)
+	for i in _paint.size():
+		_paint[i].albedo_color = _day_colours[i] * Color.WHITE.lerp(Color(0.59, 0.72, 0.90), amount)
+		_paint[i].roughness = _day_roughness[i] + 0.24 * amount
+
+
+func _canopy_cover() -> float:
 	var hit := Vector2(global_position.x, global_position.z) + _sun_offset
 	var uv := (hit - Vector2(_crown_uv.x, _crown_uv.y)) * _crown_uv.z
 	var size := _crowns.get_width()
@@ -138,15 +173,7 @@ func _shade_paint(dt: float) -> void:
 	var y := int(p.y)
 	var a := lerpf(_crowns.get_pixel(x, y).r, _crowns.get_pixel(x + 1, y).r, p.x - x)
 	var b := lerpf(_crowns.get_pixel(x, y + 1).r, _crowns.get_pixel(x + 1, y + 1).r, p.x - x)
-	var cover := smoothstep(0.07, 0.84, lerpf(a, b, p.y - y))
-	var target := cover * _open_sky * minf(1.0, _sun_cast * 2.3)
-	var amount := move_toward(_shadow_mix, target, dt * 10.0)
-	if absf(amount - _shadow_mix) < 0.012 and (amount == _shadow_mix or amount > 0.0):
-		return
-	_shadow_mix = amount
-	for i in _paint.size():
-		_paint[i].albedo_color = _day_colours[i] * Color.WHITE.lerp(Color(0.72, 0.8, 0.91), amount)
-		_paint[i].roughness = _day_roughness[i] + 0.24 * amount
+	return smoothstep(0.07, 0.84, lerpf(a, b, p.y - y))
 
 
 func set_shop_reflections(frontage: Texture2D, street: Vector2) -> void:

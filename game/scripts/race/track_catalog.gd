@@ -365,6 +365,7 @@ static func build_race_path(def: Dictionary, reverse: bool = false) -> TrackPath
 ## forward distances, so in reverse the tunnel was built away from its hill until 2026-11-17).
 static func reversed_def(def: Dictionary, length: float) -> Dictionary:
 	var d := def.duplicate()
+	d["reverse_sun"] = not def.get("reverse_sun", false)
 	var t: Array = []
 	for span: Array in def.get("tunnels", []):
 		t.append([length - float(span[1]), length - float(span[0])])

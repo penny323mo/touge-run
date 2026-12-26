@@ -11,6 +11,7 @@ var car_fx: CarFx
 var hud: Hud
 var touch_controls: TouchControls
 var _pedal_editor: PedalEditor
+var _fade_panel: TouchFadePanel
 var perf: PerformanceMonitor
 var web: WebBridge
 var build: Dictionary
@@ -34,6 +35,7 @@ var _rain: CPUParticles3D
 var _sheltered := false
 var _headlight: SpotLight3D
 var _wet_lighting: WetLighting
+var _wake: TrafficWake
 var _shop_lights: Texture2D
 var _quality_locked: bool = false
 var _phone_pacing := QualityLadder.new()
@@ -63,6 +65,7 @@ var _auto: PathDriver
 var _auto_hold: float = 0.0
 var _split_timer: float = 0.0
 var _traffic_notice_s := 0.0
+var _sun_map: RoadSun
 var _progress: float = 0.0
 var _progress_index: int = -1
 var drift_score: DriftScore = DriftScore.new()
@@ -252,6 +255,12 @@ func _ready() -> void:
 	if _wet_lighting != null and theme["lamps_lit"]:
 		_shop_lights = _wet_lighting.road.get_shader_parameter("shop_lights") as Texture2D
 		_set_shop_reflections(true)
+	if scenery != null and scenery.has_meta("road_sun"):
+		_sun_map = scenery.get_meta("road_sun")
+	if scenery != null and scenery.has_meta("street_roofs"):
+		car.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"))
+		if rival != null:
+			rival.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"))
 	if scenery != null and scenery.has_meta("crown_map"):
 		car.set_canopy(scenery.get_meta("crown_map"), scenery.get_meta("crown_uv"))
 		if rival != null:
@@ -278,6 +287,8 @@ func _ready() -> void:
 	camera.snap_to_target()
 	speed_fx = SpeedFx.new()
 	speed_fx.name = "SpeedFx"
+	if scenery != null and scenery.has_meta("shutter_materials"):
+		speed_fx.materials.assign(scenery.get_meta("shutter_materials"))
 	camera.add_child(speed_fx)
 	if bool(theme.get("petals", false)):
 		# cherry petals: the snowfall emitter, slower, pink and drifting sideways
@@ -301,8 +312,8 @@ func _ready() -> void:
 		_rain = rain
 		rain.name = "Rain"
 		rain.amount = 320 if is_phone else 480
-		rain.position = Vector3(0, 3.2, -8.5)
-		rain.emission_box_extents = Vector3(8.0, 2.0, 7.5)
+		rain.position = Vector3(0, 2.9, -11.5)
+		rain.emission_box_extents = Vector3(9.5, 2.5, 7.5)
 		rain.lifetime = 0.55
 		rain.preprocess = 0.55
 		rain.direction = Vector3(0.05, -1.0, 0.25)
@@ -311,13 +322,14 @@ func _ready() -> void:
 		rain.initial_velocity_max = 21.0
 		rain.particle_flag_align_y = true
 		var streak := QuadMesh.new()
-		streak.size = Vector2(0.038, 0.47)
+		streak.size = Vector2(0.031, 0.26)
 		rain.mesh = streak
 		rain.scale_amount_min = 0.8
 		rain.scale_amount_max = 1.2
-		var rain_mat := rain.material_override as StandardMaterial3D
-		rain_mat.albedo_color = Color(0.78, 0.86, 0.96, 0.48)
-		rain_mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		var rain_mat := ShaderMaterial.new()
+		rain_mat.shader = load("res://game/assets/shaders/rain.gdshader")
+		rain_mat.set_shader_parameter("night", theme["fill_light"])
+		rain.material_override = rain_mat
 		rain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		camera.add_child(rain)
 	if float(theme["frost"]) > 0.0:
@@ -386,6 +398,19 @@ func _ready() -> void:
 	touch_controls.touch = input_adapter.touch
 	ui.add_child(touch_controls)
 	hud.left_pedals = touch_controls.pedals.left
+	hud.fade_button.pressed.connect(func() -> void:
+		if is_instance_valid(_fade_panel):
+			return
+		hud.pause_panel.hide()
+		_fade_panel = TouchFadePanel.new()
+		_fade_panel.open_on(hud, web, touch_controls.snow_contrast)
+		hud.move_child(_fade_panel, hud.rotate_panel.get_index())
+		_fade_panel.closed.connect(func() -> void:
+			_fade_panel = null
+			touch_controls.fade = TouchControls.saved_fade()
+			touch_controls.queue_redraw()
+			hud.fade_button.text = TouchControls.visibility_label(touch_controls.fade)
+			hud.pause_panel.visible = _menu_open))
 	hud.layout_button.pressed.connect(func() -> void:
 		if is_instance_valid(_pedal_editor):
 			return
@@ -495,11 +520,31 @@ func _ready() -> void:
 		add_child(traffic)
 		_add_opponent_audio()
 		traffic.setup(track_path, track_path.length - 40.0, hash(String(track_def.get("id", "")) + ("r" if reverse else "f")), float(theme["grip"]))
+		traffic.set_lighting(track_def, _sun_map, TrackTheme.sun_direction(theme), _mobile_sun_cast(), theme["lamps_lit"])
+		if _wet_lighting != null and theme.get("rain", false):
+			_wake = TrafficWake.new()
+			_wake.prepare(_wet_lighting.road, theme["lamps_lit"])
+			traffic.add_child(_wake)
+		traffic.set_target(SaveService.best_passes(_key(), car_def["id"]))
+		hud.traffic = traffic
 		traffic.overtaken.connect(func(n: int) -> void:
+			_clear_traffic_notice()
+			hud.pass_side = traffic.pass_side
+			hud.pass_streak = traffic.clean_chain
+			_opponent_audio.confirm_pass(traffic.pass_side, traffic.close_chain > 0, traffic.clean_chain)
 			hud.traffic_notice = Loc.t("OVERTAKE  %d") % n
 			hud.traffic_contact = false
 			_traffic_notice_s = 1.6)
+		traffic.close_pass.connect(func(gap_m: float, chain: int) -> void:
+			hud.traffic_notice = Loc.t("CLOSE PASS")
+			hud.close_chain = chain
+			hud.close_gap_m = gap_m
+			_traffic_notice_s = Hud.CLOSE_NOTICE_S)
+		traffic.goal_reached.connect(func() -> void:
+			hud.pass_goal_left = Hud.GOAL_NOTICE_S)
 		traffic.bumped.connect(func(_n: int) -> void:
+			_clear_traffic_notice()
+			_opponent_audio.quiet()
 			hud.traffic_notice = Loc.t("CONTACT!")
 			hud.traffic_contact = true
 			_traffic_notice_s = 1.2
@@ -535,6 +580,11 @@ func _ready() -> void:
 			hud.flow = _flow
 		car.wall_hit.connect(func(_impact: float) -> void:
 			_wall_hit_pending = true
+			if traffic != null and director.phase == RaceDirector.Phase.RUNNING:
+				traffic.break_chain()
+				_opponent_audio.quiet()
+				if not hud.traffic_contact:
+					_clear_traffic_notice()
 			if series != null and director.phase == RaceDirector.Phase.RUNNING:
 				series.hits += 1)
 		if series == null:
@@ -613,6 +663,9 @@ func _warm_up() -> void:
 	for disc: MeshInstance3D in discs:
 		disc.show()
 	car_fx.prime_skid_material()
+	if _wake != null:
+		_wake.global_transform = car.global_transform
+		_wake.show()
 	# Link the translucent replay shader before GO, including on touch WebGL.
 	if ghost_node != null:
 		ghost_node.global_transform = car.global_transform
@@ -647,6 +700,8 @@ func _warm_up() -> void:
 	if ghost_node != null:
 		ghost_node.visible = false
 	car_fx.clear_marks()
+	if _wake != null:
+		_wake.clear()
 	for j in emitters.size():
 		var p := emitters[j] as CPUParticles3D
 		if not is_instance_valid(p):
@@ -671,11 +726,13 @@ func _warm_lights(mid: Vector3, span: float) -> void:
 	var points := find_children("*", "OmniLight3D", true, false).filter(active)
 	var spots := find_children("*", "SpotLight3D", true, false).filter(active)
 	var fill := OmniLight3D.new()
+	fill.light_cull_mask &= ~Grove.CANOPY_LAYER
 	fill.omni_range = span * 2.0
 	add_child(fill)
 	fill.global_position = mid + Vector3.UP * 5.0
 	if _headlight != null:
 		var beam := SpotLight3D.new()
+		beam.light_cull_mask &= ~Grove.CANOPY_LAYER
 		beam.spot_range = span * 2.0
 		beam.spot_angle = 65.0
 		beam.rotation.x = -PI * 0.5
@@ -714,20 +771,7 @@ func _build_environment() -> void:
 	var sky := Sky.new()
 	var panorama := TrackBuilder.ph(theme["sky"])
 	CarVisualBuilder.set_environment(theme, panorama)
-	if theme["twilight"] > 0.0 or theme["fill_light"]:
-		var sunset := ShaderMaterial.new()
-		sunset.shader = load("res://game/assets/shaders/sunset_sky.gdshader")
-		sunset.set_shader_parameter("panorama", panorama)
-		sunset.set_shader_parameter("energy", theme["sky_energy"])
-		sunset.set_shader_parameter("twilight", theme["twilight"])
-		sunset.set_shader_parameter("direct_sun", theme["golden_hour"])
-		sunset.set_shader_parameter("to_sun", TrackTheme.sun_direction(theme))
-		sky.sky_material = sunset
-	else:
-		var mat := PanoramaSkyMaterial.new()
-		mat.panorama = panorama
-		mat.energy_multiplier = float(theme["sky_energy"])
-		sky.sky_material = mat
+	sky.sky_material = TrackTheme.sky_material(theme, panorama)
 	sky.radiance_size = Sky.RADIANCE_SIZE_256
 	sky.process_mode = Sky.PROCESS_MODE_QUALITY
 	env.sky = sky
@@ -757,6 +801,8 @@ func _build_environment() -> void:
 	env.fog_enabled = true
 	env.fog_light_color = theme["fog_color"]
 	env.fog_density = float(theme["fog_density"])
+	if world_kind != "proving" and not GameConfig.rally and not theme.bake.buildings:
+		Landscape.apply_valley_air(env, theme)
 	env.fog_sky_affect = 0.32 if theme["fill_light"] else 0.08
 	# Haze lights up towards the sun (strongest with a low sun), as it does outdoors.
 	env.fog_sun_scatter = float(theme["sun_scatter"])
@@ -767,7 +813,7 @@ func _build_environment() -> void:
 	sun.rotation_degrees = theme["sun_euler"]
 	sun.light_energy = float(theme["sun_energy"])
 	sun.light_color = theme["sun_color"]
-	sun.light_specular = 0.48
+	sun.light_specular = 0.20 if theme["golden_hour"] and theme["bake"]["buildings"] else 0.48
 	shadows_on = bool(theme["shadows"])
 	sun.shadow_enabled = shadows_on
 	# Desktop: two cascades, so the shadows next to the car are crisp and distant ones still reach.
@@ -957,6 +1003,7 @@ func _add_car_lights() -> void:
 		var beam := SpotLight3D.new()
 		_headlight = beam
 		beam.name = "Headlight"
+		beam.light_cull_mask &= ~Grove.CANOPY_LAYER
 		beam.position = Vector3(0, 0.78, -1.7)
 		beam.rotation_degrees = Vector3(-4.0, 0, 0)
 		beam.spot_range = 88.0 if unlit_stage else 55.0
@@ -980,6 +1027,7 @@ func _add_car_lights() -> void:
 	if theme.get("fill_light", false):
 		var fill := OmniLight3D.new()
 		fill.name = "StreetFill"
+		fill.light_cull_mask &= ~Grove.CANOPY_LAYER
 		fill.position = Vector3(-2.4, 4.1, 4.0)
 		fill.omni_range = 11.5
 		fill.omni_attenuation = 0.8
@@ -990,16 +1038,22 @@ func _add_car_lights() -> void:
 		car.add_child(fill)
 
 
+func _mobile_sun_cast() -> float:
+	if shadows_on or not theme["shadows"] or theme.get("rain", false):
+		return 0.0
+	return clampf(float(theme["sun_energy"]) * 0.36, 0.0, 0.48)
+
+
 ## Real-time shadows are the first thing to go when the device cannot hold frame rate; the baked
 ## leaf-shadow dapple in the road / terrain shaders takes over so the road never looks flat.
 func set_shadows(on: bool) -> void:
 	shadows_on = on
 	sun.shadow_enabled = on
-	var cast := 0.0
-	if not on and theme["shadows"] and not theme.get("rain", false):
-		cast = clampf(float(theme["sun_energy"]) * 0.36, 0.0, 0.48)
+	var cast := _mobile_sun_cast()
 	var direction := TrackTheme.sun_direction(theme)
 	car.set_sun_shadow(direction, cast)
+	if traffic != null:
+		traffic.set_lighting(track_def, _sun_map, direction, cast, theme["lamps_lit"])
 	if rival != null:
 		rival.set_sun_shadow(direction, cast)
 	# Leaf shadows need a canopy and direct sun. Night headlights should illuminate clean asphalt.
@@ -1012,8 +1066,13 @@ func set_shadows(on: bool) -> void:
 	elif track != null:
 		if track.has_meta("road_material"):
 			(track.get_meta("road_material") as ShaderMaterial).set_shader_parameter("rail_cast", cast)
+		if track.has_meta("rail_material"):
+			(track.get_meta("rail_material") as ShaderMaterial).set_shader_parameter("cast_weight", cast)
+		if track.has_meta("facade_material"):
+			for key: String in ["facade_material", "terrain_material"]:
+				(track.get_meta(key) as ShaderMaterial).set_shader_parameter("baked_sun", not on)
 		for key: String in ["road_material", "terrain_material"]:
-			if track.has_meta(key):
+			if track.has_meta(key) and not (key == "terrain_material" and track.has_meta("street_roofs")):
 				(track.get_meta(key) as ShaderMaterial).set_shader_parameter("shade_strength", shade)
 
 
@@ -1110,13 +1169,14 @@ func _toggle_quality() -> void:
 	SaveService.set_option("quality_low", quality_low)
 
 
-## Decorative particles (wind streaks, snowfall). Tyre smoke and sparks stay: they are gameplay feedback.
+## Decorative motion and snowfall. Tyre smoke and sparks stay: they are gameplay feedback.
 func set_fx(on: bool) -> void:
 	fx_on = on
 	if speed_fx != null:
-		speed_fx.streaks_enabled = on
-	for node_path: String in ["Track/Ridgelines", "Track/Tufts"]:
-		var detail := get_node_or_null(node_path) as GeometryInstance3D
+		speed_fx.motion_enabled = on
+	# The single terrain surface closes the horizon even in low quality.
+	for node_path: String in ["Track/Tufts", "Track/Valley", "Track/SpanWires"]:
+		var detail := get_node_or_null(node_path) as Node3D
 		if detail != null:
 			detail.visible = on
 	if _wet_lighting != null:
@@ -1139,6 +1199,8 @@ func _update_precipitation(under_cover: bool) -> void:
 	if car_fx != null:
 		car_fx.in_tunnel = under_cover
 	var show_fx := fx_on and not under_cover
+	if not show_fx and _wake != null:
+		_wake.clear()
 	for emitter: CPUParticles3D in [_snowfall, _rain]:
 		if emitter != null:
 			emitter.emitting = show_fx
@@ -1285,6 +1347,18 @@ func _update_tilt(delta: float) -> void:
 	input_adapter.tilt_steer = lerpf(input_adapter.tilt_steer, want, 1.0 - exp(-22.0 * delta))
 
 
+func _clear_traffic_notice() -> void:
+	_traffic_notice_s = 0.0
+	hud.close_time_left = 0.0
+	hud.close_chain = 0
+	hud.close_gap_m = 0.0
+	hud.traffic_notice = ""
+	hud.pass_side = 0
+	hud.pass_streak = 0
+	hud.pass_goal_left = 0.0
+	hud.traffic_contact = false
+
+
 ## Put the car back on the centreline where it is, stopped, pointing down the road (+ time penalty).
 func recover_car() -> void:
 	if track_path == null or director == null:
@@ -1296,6 +1370,10 @@ func recover_car() -> void:
 	car.reset_to_spawn(TrackBuilder.spawn_transform(track_path, s))
 	camera.snap_to_target()
 	director.add_reset_penalty()
+	if traffic != null:
+		traffic.break_chain()
+		_opponent_audio.quiet()
+		_clear_traffic_notice()
 	if _flow != null:
 		_flow.break_chain()
 		car_fx.clear_exit()
@@ -1329,6 +1407,11 @@ func restart_run() -> void:
 			chase.reset()
 	if traffic != null:
 		traffic.reset()
+		if _wake != null:
+			_wake.clear()
+		traffic.set_target(SaveService.best_passes(_key(), car_def["id"]))
+		_opponent_audio.quiet()
+		_opponent_audio.clearance_count = 0
 	if car_fx != null:
 		car_fx.after_flag = false
 		car_fx.clear_marks()
@@ -1356,9 +1439,7 @@ func restart_run() -> void:
 	hud.results = {}
 	_split_text = ""
 	_split_timer = 0.0
-	_traffic_notice_s = 0.0
-	hud.traffic_notice = ""
-	hud.traffic_contact = false
+	_clear_traffic_notice()
 	hud.split_text = ""
 	hud.live_sector = 0
 	hud.split_delta_ms = Hud.NO_DELTA
@@ -1432,8 +1513,12 @@ func _pace_ms() -> int:
 
 func _on_finished(final_ms: int) -> void:
 	car_fx.after_flag = true
+	if _wake != null:
+		_wake.clear()
 	if _opponent_audio != null:
 		_opponent_audio.after_flag = true
+		if traffic != null:
+			_opponent_audio.quiet()
 	if series != null:
 		var won := true
 		if chase != null:
@@ -1541,9 +1626,9 @@ func _on_finished(final_ms: int) -> void:
 		hud.results["rally"] = {"distance_m": dist, "best_m": best_m, "new_best": false, "gates": rally.gates, "seed": stage.stage_seed, "look": RallyStage.LOOK_NAMES[track_def["theme"]]}
 		if hud.rally_target_m >= 0:
 			hud.results["rally"]["target_m"] = hud.rally_target_m
-	_save_finish()
 	if traffic != null:
-		hud.results["traffic"] = {"overtakes": traffic.overtakes, "hits": traffic.hits, "total": traffic.total()}
+		hud.results["traffic"] = traffic.result()
+	_save_finish()
 	if rival != null:
 		hud.results["versus"] = {"win": false, "gap_s": 0.0, "rival": rival_def["name"], "level": GameConfig.versus}
 		if chase != null:
@@ -1613,8 +1698,14 @@ func _save_finish() -> void:
 		var record_time := 0 if drift_run else int(r.final_ms)
 		var replay := ghost_rec if traffic == null and not drift_run else null
 		var streak := int(r.get("links", {}).get("run", 0))
+		var passes := Vector2i(r.traffic.clean, r.traffic.best) if r.has("traffic") else Vector2i.ZERO
 		var stored := SaveService.save_result(key, id, record_time, r.drift, r.splits, r.time_ms, replay,
-			_coach.samples if _coach != null else {}, streak)
+			_coach.samples if _coach != null else {}, streak, passes)
+		if r.has("traffic") and stored.ok:
+			var saved := SaveService.best_passes(key, id)
+			r.traffic.record = saved.x
+			r.traffic.record_close = saved.y
+			r.traffic.next = Traffic.next_target(saved.x, r.traffic.total)
 		if r.has("links"):
 			_link_record = SaveService.best_link(key, id)
 			r.links.new = stored.link
@@ -1722,12 +1813,32 @@ func _update_proximity(delta: float) -> void:
 		if rival.is_visible_in_tree() and not _opponent_audio.stale:
 			nearby.include(local * rival.global_position)
 		return
+	var show_water := _wake != null and fx_on and not _sheltered
+	var nearest_wet: Dictionary = {}
+	var gap := TrafficWake.FAR
 	var range_sq := RivalSound.PASS_RANGE_M * RivalSound.PASS_RANGE_M
 	var closest := Vector3.ZERO
+	var touched := false
 	var speed := -1.0
+	var s := track_path.distance_at(_progress_index)
+	# The visual fade spans just a few metres. Project between path samples
+	# so it does not flicker when the nearest road index changes beside a car.
+	var wet_s := s
+	if show_water:
+		wet_s += (car.global_position - track_path.positions[_progress_index]).dot(track_path.forward(_progress_index))
 	for entry: Dictionary in traffic.cars:
 		var vehicle := entry.node as Node3D
-		if not vehicle.is_visible_in_tree() or absf(float(entry.s) - track_path.distance_at(_progress_index)) > 24.0:
+		if not vehicle.is_visible_in_tree() or not traffic.in_play(float(entry.s)):
+			continue
+		var ahead := float(entry.s) - s
+		if ControlPrefs.corner_cues and _progress_index >= 0 and ahead > 0.0 and ahead < Proximity.LOOK_AHEAD + 6.0:
+			nearby.watch(camera, car, track_path, _progress_index, entry, ahead, director.finish_s)
+		if show_water:
+			var wet_gap := float(entry.s) - wet_s
+			if wet_gap > TrafficWake.BEHIND and wet_gap < gap and not TrackCatalog.in_tunnel(track_def, float(entry.s)):
+				nearest_wet = entry
+				gap = wet_gap
+		if absf(ahead) > 24.0:
 			continue
 		var offset := local * vehicle.global_position
 		if absf(offset.y) > Proximity.HEIGHT:
@@ -1736,11 +1847,14 @@ func _update_proximity(delta: float) -> void:
 		if offset.length_squared() < range_sq:
 			range_sq = offset.length_squared()
 			closest = offset
+			touched = bool(entry.touching)
 			speed = float(entry.v)
+	if show_water:
+		_wake.follow(nearest_wet, gap, delta)
 	if speed < 0.0:
-		_opponent_audio.quiet()
+		_opponent_audio.out_of_range()
 	else:
-		_opponent_audio.passing(delta, closest, speed)
+		_opponent_audio.passing(delta, closest, speed, touched)
 
 
 func _process(delta: float) -> void:
@@ -1767,9 +1881,10 @@ func _process(delta: float) -> void:
 	var notice_delta := 0.0 if get_tree().paused else delta
 	if _traffic_notice_s > 0.0:
 		_traffic_notice_s = 0.0 if finished else maxf(_traffic_notice_s - notice_delta, 0.0)
+		hud.close_time_left = _traffic_notice_s
+		hud.pass_goal_left = maxf(0.0, hud.pass_goal_left - notice_delta)
 		if _traffic_notice_s == 0.0:
-			hud.traffic_notice = ""
-			hud.traffic_contact = false
+			_clear_traffic_notice()
 	_split_timer = 0.0 if finished else maxf(_split_timer - notice_delta, 0.0)
 	if _split_timer == 0.0:
 		hud.live_sector = 0
@@ -1821,6 +1936,7 @@ func _process(delta: float) -> void:
 			"telemetry": car.telemetry.to_dict(),
 			"input": input_adapter.current.to_dict(),
 			"touch": {"fingers": input_adapter.touch.finger_count(), "desc": input_adapter.touch.debug_string(),
+				"transparency": touch_controls.fade, "fading": is_instance_valid(_fade_panel),
 				"left_pedals": touch_controls.pedals.left, "editing": is_instance_valid(_pedal_editor) and _pedal_editor.visible,
 				"test_fingers": _pedal_editor.preview.touch.finger_count() if is_instance_valid(_pedal_editor) else 0},
 			"paused": get_tree().paused or _menu_open,
@@ -1828,7 +1944,9 @@ func _process(delta: float) -> void:
 			"corner_exit": _flow.snapshot() if _flow != null else {},
 			"nearby": hud.nearby.snapshot(),
 			"tyre_fx": car_fx.debug_state() if car_fx != null else {},
-			"weather": {"rain": _rain != null and _rain.visible and _rain.emitting, "sheltered": _sheltered,
+			"weather": {"time": GameConfig.time_of_day, "rain": _rain != null and _rain.visible and _rain.emitting, "sheltered": _sheltered,
+				"street_mist": snappedf(_wake.strength, 0.01) if _wake != null else 0.0,
+				"street_tail": snappedf(_wake.glow, 0.01) if _wake != null else 0.0,
 				"lamp_sources": _wet_lighting.active if _wet_lighting != null else 0},
 			"quality": {"shadows": shadows_on, "fx": fx_on, "render_scale": get_viewport().scaling_3d_scale, "msaa": get_viewport().msaa_3d, "glow": world_env.glow_enabled},
 			"run": {"time_s": snappedf((director.final_ms() / 1000.0) if director != null else 0.0, 0.001), "finished": finished, "progress": snappedf(_progress, 0.0001)},
@@ -1849,7 +1967,15 @@ func _process(delta: float) -> void:
 			"rally": {"on": stage != null, "look": String(track_def["theme"]) if stage != null else "", "seed": stage.stage_seed if stage != null else 0, "time_left": snappedf(rally.time_left, 0.01) if rally != null else 0.0, "distance_m": snappedf(rally.distance_m, 0.1) if rally != null else 0.0,
 				"gates": rally.gates if rally != null else 0, "target_m": hud.rally_target_m, "split": hud.rally_split, "notice": hud.rally_notice, "over": rally != null and rally.over, "chunks_live": stage.chunks.size() if stage != null else 0, "chunks_built": stage.chunks_built if stage != null else 0,
 				"path_m": snappedf(track_path.length, 0.1) if stage != null else 0.0, "result": hud.results.get("rally", {})},
-			"traffic": {"on": traffic != null, "cars": traffic.total() if traffic != null else 0, "overtakes": traffic.overtakes if traffic != null else 0, "hits": traffic.hits if traffic != null else 0},
+			"traffic": {"on": traffic != null, "cars": traffic.total() if traffic != null else 0, "overtakes": traffic.overtakes if traffic != null else 0, "hits": traffic.hits if traffic != null else 0,
+				"clearances": _opponent_audio.clearance_count if traffic != null else 0,
+				"goal_notice": hud.pass_goal_left > 0.0,
+				"side": traffic.pass_side if traffic != null else 0,
+				"streak": traffic.clean_chain if traffic != null else 0, "clean": traffic.clean_best if traffic != null else 0,
+				"target": traffic.target if traffic != null else 0, "record": traffic.personal.x if traffic != null else 0,
+				"record_close": traffic.personal.y if traffic != null else 0, "result": hud.results.get("traffic", {}),
+				"close": traffic.close_total if traffic != null else 0, "chain": traffic.close_chain if traffic != null else 0,
+				"best": traffic.close_best if traffic != null else 0, "closing": snappedf(hud.nearby.closing_s, 0.01), "notice": hud.traffic_notice, "gap_m": snappedf(hud.close_gap_m, 0.01)},
 			"versus": {"on": rival != null, "level": GameConfig.versus, "rival": rival_def.get("id", ""), "gap_m": snappedf(rival_gap_m(), 0.1) if rival != null else 0.0,
 				"rival_kmh": snappedf(rival.state.speed() * 3.6, 0.1) if rival != null else 0.0, "rival_finish_s": rival_finish_s,
 				"rival_wall_hits": rival.telemetry.wall_hits if rival != null else 0, "rival_resets": rival.telemetry.resets if rival != null else 0,
@@ -1880,6 +2006,10 @@ func _update_run(delta: float) -> void:
 			_split_timer = 2.5
 			_play(_beep)
 		hud.lap_text = Loc.t("LAP %d / %d") % [lap, laps]
+	if _sun_map != null and not shadows_on:
+		car.sun_cover = _sun_map.vehicle(track_path, _progress_index, car.global_position)
+		if rival != null and rival_driver != null:
+			rival.sun_cover = _sun_map.vehicle(track_path, rival_driver.index, rival.global_position)
 	if _wet_lighting != null:
 		_wet_lighting.update(s, car, rival)
 	if _shop_lights != null and fx_on:
@@ -2107,6 +2237,9 @@ func go_to_menu() -> void:
 var _menu_open: bool = false
 
 func toggle_pause() -> void:
+	if is_instance_valid(_fade_panel):
+		_fade_panel.discard()
+		return
 	if is_instance_valid(_pedal_editor):
 		_pedal_editor.discard()
 		return
@@ -2130,8 +2263,10 @@ func set_paused(p: bool) -> void:
 			if net != null:
 				_net_wait_for_audio = true
 				_opponent_audio.stale = true
-	hud.pause_panel.visible = p and not hud.camera_panel.visible
+	hud.pause_panel.visible = p and not hud.camera_panel.visible and not is_instance_valid(_fade_panel)
 	if not p:
+		if is_instance_valid(_fade_panel):
+			_fade_panel.discard()
 		if is_instance_valid(_pedal_editor):
 			_pedal_editor.discard()
 		hud.camera_panel.discard()
@@ -2163,6 +2298,8 @@ func _on_layout_changed() -> void:
 	hud.rotate_panel.visible = portrait
 	if is_instance_valid(_pedal_editor):
 		_pedal_editor.visible = not portrait
+	if is_instance_valid(_fade_panel):
+		_fade_panel.visible = not portrait
 	if portrait and not get_tree().paused and not _menu_open:
 		set_paused(true)  # never keep driving behind the rotate overlay (AC-011)
 	var css := web.safe_area_css()

@@ -63,6 +63,8 @@ var _mode_buttons: Array[Button] = []
 var _level_buttons: Array[Button] = []
 var _paint_buttons: Array[Button] = []      ## colour swatches of the selected car (car page)
 const MAX_PAINTS := 5
+var _fade_button: Button
+var _fade_panel: TouchFadePanel
 var _set_buttons: Array[Button] = []
 var _music: AudioStreamPlayer
 var _font: Font
@@ -128,7 +130,7 @@ func _ready() -> void:
 		_on_start.call_deferred()
 		return
 	# An early race choice bypasses the map, showroom and its shader compilation.
-	if launch in ["quick", "daily"]:
+	if launch in ["quick", "daily", "sunset"]:
 		_launch_race.call_deferred(launch)
 		return
 	_launch_pending = launch == "pending"
@@ -190,6 +192,7 @@ func _ready() -> void:
 		_set_enlarged(true)
 		await RenderingServer.frame_post_draw
 	if _launch_pending:
+		_bay.set_landing(true)
 		web.launch_requested.connect(_take_launch, CONNECT_ONE_SHOT)
 		# Keep button positions stable while the live car replaces the first frame.
 		await RenderingServer.frame_post_draw
@@ -219,12 +222,13 @@ func _launch_race(action: String) -> void:
 		GameConfig.start_daily(GameConfig.today_in_macau())
 		_on_start()
 	else:
-		_quick_play()
+		_quick_play(action == "sunset")
 
 
 func _take_launch(action: String) -> void:
 	_launch_pending = false
-	if action in ["quick", "daily"]:
+	_bay.set_landing(false)
+	if action in ["quick", "daily", "sunset"]:
 		_launch_race(action)
 	else:
 		set_page(Page.SERIES if action == "series" else (Page.SETTINGS if action == "settings" else Page.MODE))
@@ -251,11 +255,9 @@ func _build_showroom() -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
-	var sm := PanoramaSkyMaterial.new()
-	sm.panorama = TrackBuilder.ph(theme["sky"])
-	sm.energy_multiplier = float(theme["sky_energy"])
-	CarVisualBuilder.set_environment(theme, sm.panorama)
-	sky.sky_material = sm
+	var panorama := TrackBuilder.ph(theme["sky"])
+	CarVisualBuilder.set_environment(theme, panorama)
+	sky.sky_material = TrackTheme.sky_material(theme, panorama)
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = float(theme["ambient_energy"]) * 0.8      # a little less fill than in the race: more shape on the parked car
@@ -324,7 +326,7 @@ func _build_showroom() -> void:
 func _aim_camera() -> void:
 	if _cam == null:
 		return
-	var a := -0.16 + sin(_swing) * 0.2 if _launch_pending else sin(_swing) * 0.5
+	var a := -0.15 + sin(_swing) * 0.15 if _launch_pending else sin(_swing) * 0.5
 	if _bay.visible:
 		# The roadside camera sweeps while browsing. Keep both lights in
 		# frame in the studio, independent of when the user opened it.
@@ -342,6 +344,9 @@ func _aim_camera() -> void:
 		# Centre the car in the left preview, including narrow and tall displays.
 		var margin := 0.0 if _orbit.enlarged else size.x - _orbit.size.x
 		_cam.h_offset = margin / maxf(_vp.size.y, 1.0) * tan(deg_to_rad(_cam.fov) * 0.5) * distance
+		return
+	if _launch_pending:
+		_cam.look_at_from_position(_spot + direction * 6.25 + Vector3.UP * 1.35, _spot + Vector3.UP * 0.47, Vector3.UP)
 		return
 	_cam.global_position = _spot + direction * 6.9 + Vector3.UP * 1.35
 	_cam.look_at(_spot + Vector3.UP * 0.6, Vector3.UP)
@@ -655,6 +660,15 @@ func _build_ui() -> void:
 	quick.focus_mode = Control.FOCUS_ALL
 	quick.pressed.connect(_quick_play)
 	_main_buttons.append(quick)
+	var sunset := _button(Loc.t("SUNSET TRAFFIC"), 32)
+	sunset.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sunset.focus_mode = Control.FOCUS_ALL
+	var gold := sunset.get_theme_stylebox("normal") as StyleBoxFlat
+	gold.bg_color = Color("32201cf7")
+	gold.border_color = AMBER
+	sunset.add_theme_color_override("font_color", Color("ffe8c2"))
+	sunset.pressed.connect(_launch_race.bind("sunset"))
+	_main_buttons.append(sunset)
 	for def: Array in [["CUSTOM RACE", Page.MODE], ["SETTINGS", Page.SETTINGS]]:
 		var mb := _button(Loc.t(def[0]), 34)
 		mb.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -695,6 +709,9 @@ func _build_ui() -> void:
 		web.remember_language(Loc.lang)
 		get_tree().reload_current_scene())
 	_lang_button.set_meta("key", "language")
+	_fade_button = _button("", 22)
+	_fade_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fade_button.pressed.connect(_open_fade)
 	_set_buttons.append(_lang_button)
 	for key: String in ["racing_line", "balanced", "easy", "steer_assist", "auto_brake",
 			"drift_assist", "auto_gas", "corner_cues", "corner_feedback", "steer_sense", "pedals",
@@ -752,7 +769,7 @@ func set_page(p: int) -> void:
 	page = clampi(p, Page.TITLE, Page.TRIAL)
 	_orbit.reset()
 	_bay.set_active(false, _turntable)
-	_turntable.basis = _road_frame.rotated(_road_frame.y, PARK_YAW)
+	_turntable.basis = _road_frame.rotated(_road_frame.y, -0.74 if _launch_pending else PARK_YAW)
 	_view_changed()
 	_compare.visible = page == Page.CAR
 	_trial.visible = page == Page.TRIAL
@@ -787,6 +804,7 @@ func set_page(p: int) -> void:
 	_refresh_paints()
 	for b: Button in _set_buttons:
 		b.visible = page == Page.SETTINGS
+	_fade_button.visible = page == Page.SETTINGS
 	_back.visible = page != Page.TITLE
 	_start.visible = page == Page.CAR or page == Page.COURSE
 	if page == Page.CAR:
@@ -907,7 +925,7 @@ func _build_lobby() -> void:
 
 
 static func time_label(t: String) -> String:
-	return Loc.t({"": "TIME: COURSE DEFAULT", "day": "TIME: DAY", "dusk": "TIME: DUSK", "night": "TIME: NIGHT"}[t])
+	return Loc.t({"": "TIME: COURSE DEFAULT", "day": "TIME: DAY", "dusk": "TIME: DUSK", "night": "TIME: NIGHT", "dawn": "TIME: DAWN"}[t])
 
 
 static func weather_label(w: String) -> String:
@@ -1317,7 +1335,24 @@ func _draw_line_icon(button: Button) -> void:
 		tip.y += 13.0
 
 
+func _open_fade() -> void:
+	if is_instance_valid(_fade_panel):
+		return
+	_disarm_clear()
+	for b: Button in _set_buttons:
+		b.hide()
+	_back.hide()
+	_fade_button.hide()
+	_fade_panel = TouchFadePanel.new()
+	_fade_panel.closed.connect(func() -> void:
+		_fade_panel = null
+		set_page(Page.SETTINGS))
+	_fade_panel.open_on(self, web)
+	queue_redraw()
+
+
 func _refresh_settings() -> void:
+	_fade_button.text = TouchControls.visibility_label(TouchControls.saved_fade())
 	_lang_button.text = Loc.t("LANGUAGE:  %s") % (Loc.NAME_ZH if Loc.lang != "en" else "English")
 	for b: Button in _set_buttons:
 		match String(b.get_meta("key", "")):
@@ -1337,7 +1372,7 @@ func _refresh_settings() -> void:
 			"corner_feedback":
 				b.text = Loc.t("CORNER FEEDBACK: ON" if ControlPrefs.corner_feedback else "CORNER FEEDBACK: OFF")
 			"corner_cues":
-				b.text = Loc.t("CORNER CUES ON" if ControlPrefs.corner_cues else "CORNER CUES OFF")
+				b.text = Loc.t("BEND + CAR CUES ON" if ControlPrefs.corner_cues else "BEND + CAR CUES OFF")
 			"pedals":
 				b.text = Loc.t("TOUCH LAYOUT")
 			"brake_test":
@@ -1460,7 +1495,7 @@ func _layout() -> void:
 		_place(_compare, Rect2(space * 0.5 - 12.0 - start_w, vp.y - 108, start_w, 80))
 		_compare.add_theme_font_size_override("font_size", fit_font_size(_font, _compare.text, start_w - 32, 28, 16))
 	_place(_start, Rect2(start_x, vp.y - 108, start_w, 80))
-	var main_h := minf(100.0, (size.y - 108.0 - 4 * 14.0) / 5)
+	var main_h := minf(100.0, (size.y - 108.0 - (_main_buttons.size() - 1) * 14.0) / _main_buttons.size())
 	_grid(_main_buttons, 1, Vector2(440.0, main_h), _grid_top(_main_buttons.size(), main_h))
 	var mode_rows := int(ceil(_mode_buttons.size() / 2.0))
 	var mode_h := clampf((size.y - 92.0 - 16.0 - 14.0 * (mode_rows - 1)) / mode_rows, 64.0, 96.0)
@@ -1521,6 +1556,9 @@ func _layout() -> void:
 	if _phone_studio():
 		back_h = 96.0
 	_place(_back, Rect2(vp.x - 28 - 150, 2, 150, back_h))
+	var fade_w := minf(392, vp.x * 0.40)
+	_place(_fade_button, Rect2(vp.x - 203 - fade_w, 2, fade_w, 74))
+	_fade_button.add_theme_font_size_override("font_size", fit_font_size(_font, _fade_button.text, fade_w - 40.0, 22, 14))
 	_place(_random_button, _track_rect(_tracks.size()))
 	_random_button.add_theme_font_size_override("font_size", fit_font_size(_font, _random_button.text, _track_rect(_tracks.size()).size.x - 16.0, 24, 12))
 	for sn: String in ["normal", "hover", "pressed", "disabled"]:      # the default right margin is for wide buttons
@@ -1536,10 +1574,12 @@ func _layout() -> void:
 		if _cam != null:
 			# car list on the right: the car moves left; upright title: clear of the signboard
 			_cam.h_offset = 1.5 if page == Page.CAR and _scene_fills() and not _orbit.enlarged else (-0.9 if page == Page.TITLE and ScreenFit.is_tall_canvas(vp) else 0.0)
+			var aspect := show.size.x / maxf(show.size.y, 1.0)
+			_cam.fov = ScreenFit.fov_for_aspect(38.0, aspect)
 			if _launch_pending:
-				_cam.h_offset = -1.48
-			var sr := show.size
-			_cam.fov = ScreenFit.fov_for_aspect(38.0, sr.x / maxf(sr.y, 1.0))
+				# Match the horizontal framing of the first frame on narrow tablets.
+				_cam.h_offset = -1.83
+				_cam.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(19.0)) * clampf(2.10 / maxf(aspect, 1.0), 1.0, 1.68)))
 	queue_redraw()
 	if _badges != null:
 		_badges.queue_redraw()
@@ -1819,14 +1859,14 @@ func _prefetch_beside(i: int) -> void:
 			ContentPacks.ensure(get_tree(), need)
 
 
-func _quick_play() -> void:
+func _quick_play(sunset: bool = false) -> void:
 	GameConfig.online = false
-	GameConfig.set_mode_index(0)
+	GameConfig.set_mode_index(Rival.LEVELS.size() + 1 if sunset else 0)
 	GameConfig.track_id = "TRK-01"
 	GameConfig.car_id = "gt"
 	GameConfig.reverse = false
 	GameConfig.long_course = false
-	GameConfig.time_of_day = ""
+	GameConfig.time_of_day = "dusk" if sunset else ""
 	GameConfig.weather = ""
 	GameConfig.query_applied = true
 	GameConfig.versus_restored = false   # custom mode is read from the save on return
@@ -1873,7 +1913,7 @@ func _leave_title() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _launch_pending:
+	if _launch_pending or is_instance_valid(_fade_panel):
 		return
 	if get_tree().root.has_node(LoadingOverlay.NODE_NAME):
 		return
@@ -1915,7 +1955,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # ---------- drawing ----------
 func _draw() -> void:
-	if _launch_pending:
+	if _launch_pending or is_instance_valid(_fade_panel):
 		return
 	if _orbit != null and _orbit.enlarged:
 		_draw_car_view()

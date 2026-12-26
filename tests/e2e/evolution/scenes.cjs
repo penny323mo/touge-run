@@ -5,6 +5,21 @@ const { webkit, devices } = require('playwright'),
 const [base, dir, ...only] = process.argv.slice(2)
 if (!['localhost', '127.0.0.1'].includes(new URL(process.argv[2]).hostname)) throw Error('Local game only')
 const scenes = {
+  // Matched rolling starts with the player stationary. Traffic moves from s=110.
+  gridSaloon: ['01', 'dusk', 'clear', 107, 0, '', 'hood'],
+  gridCompact: ['06', 'day', 'clear', 107, 0, '', 'hood'],
+  gridLift: ['14', 'day', 'clear', 104, 0, '', 'hood'],
+  gridNight: ['04', 'night', 'rain', 107, 0, '', 'hood'],
+  forestBank: ['02','day','clear',502,71],
+  forestBankAhead: ['02','day','clear',496,0,'','hood'],
+  forestLongBank: ['02L','day','clear',1370,71],
+  sakuraBank: ['08','day','clear',2166,71],
+  cedarBank: ['13','day','clear',1199,71],
+  backroad: ['01','dusk','clear',215],
+  reverse: ['01','dusk','clear',1620],
+  underSun: ['13','dusk','clear',643],
+  lookBack: ['01','dusk','clear',253,154],
+  boulevard: ['04','day','clear',90],
   straight: ['01', 'day', 'clear', 62],
   forest: ['02', 'day', 'clear', 160],
   approach: ['01', 'day', 'clear', 253],
@@ -64,12 +79,15 @@ const viewport = { width: 844, height: 390 }
         autohold: 45,
         ghost: 0,
       })
+      const grid = label.startsWith('grid')
+      if (grid) query.set('traffic', 1)
+      if (label === 'gridLift' || label === 'reverse') query.set('dir','rev')
       if (orbit) query.set('orbit', orbit)
       if (quality) query.set('quality', quality)
       if (view) query.set('view', view)
       await p.goto(base + '?' + query, { waitUntil: 'domcontentloaded', timeout: 45000 })
       // The last easing step can move the recorded FOV by 0.001 degrees.
-      const captureMinMs = process.env.SETTLED === '1' ? 5500 : 1750
+      const captureMinMs = grid ? 650 : process.env.SETTLED === '1' ? 5500 : 1750
       await p.waitForFunction(
         (minMs) => {
           let x = window.__tougeRun
@@ -96,6 +114,9 @@ const viewport = { width: 844, height: 390 }
           quality: x.quality,
           camera: x.camera,
           weather: x.weather,
+          traffic: x.traffic,
+          reverse: x.reverse,
+          phase: x.race.phase,
           load: x.perf,
           coach: x.coach,
           controls: x.controls,
@@ -109,6 +130,11 @@ const viewport = { width: 844, height: 390 }
       assert.equal(d.track, 'TRK-' + id)
       assert.equal(d.car, car)
       assert(d.ms < 45000 && d.kmh < 1)
+      if (grid) {
+        assert(d.traffic.on && d.traffic.cars > 0)
+        assert.equal(d.reverse, label === 'gridLift')
+        assert(d.ms <= 1150 && d.camera.hood)
+      }
       if (label === 'tunnel') assert(d.weather.sheltered)
       await p.screenshot({ path: path.join(dir, label + '.jpg'), quality: 98, scale: 'css' })
       if (process.env.CLOSEUP === '1' && orbit && process.env.FLEET === '1') {

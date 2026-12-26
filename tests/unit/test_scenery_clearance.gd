@@ -217,11 +217,473 @@ func test_backdrop_closes_at_the_seam_and_reuses_one_surface() -> void:
 		var mesh := Landscape.ranges(Vector3.ZERO, 1500.0, 0.8, 10, coast)
 		var rings := 1 if coast else 3
 		check(mesh.get_surface_count() == 1, "all ranges in one draw batch")
-		var indices: PackedInt32Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
-		check(indices.size() == Landscape.SEGMENTS * 6 * rings, "limited triangle count")
+		var data := mesh.surface_get_arrays(0)
+		var indices: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+		var positions: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+		var rows := floori(float(positions.size()) / (rings * Landscape.SEGMENTS))
+		check(rows >= 7 and rows <= 9, "model six to eight slopes between the horizon and crest")
+		check(indices.size() == Landscape.SEGMENTS * 6 * rings * (rows - 1), "limited triangle count")
+		if rows < 7:
+			continue
+		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+		var highest := -INF
+		var lowest := INF
 		for layer in rings:
-			var end := (layer + 1) * Landscape.SEGMENTS * 6
-			var start := layer * Landscape.SEGMENTS * 2
-			var last := start + (Landscape.SEGMENTS - 1) * 2
-			var seam := PackedInt32Array([last, start, last + 1, start, start + 1, last + 1])
-			check(indices.slice(end - 6, end) == seam, "both triangles join the last pair of vertices to the first")
+			var start := layer * Landscape.SEGMENTS * rows
+			var last := start + (Landscape.SEGMENTS - 1) * rows
+			var seam := (layer + 1) * Landscape.SEGMENTS * 6 * (rows - 1) - (rows - 1) * 6
+			for j in rows - 1:
+				var join := PackedInt32Array([last+j, start+j, last+j+1, start+j, start+j+1, last+j+1])
+				check(indices.slice(seam + j * 6, seam + j * 6 + 6) == join, "sealed between each pair of contours")
+			var left := 0
+			var right := 0
+			var rising := 0
+			for i in Landscape.SEGMENTS:
+				var a := start + i * rows
+				var base := positions[a]
+				var crest := positions[a + rows - 1]
+				var depth := Vector2(crest.x, crest.z).length() - Vector2(base.x, base.z).length()
+				highest = maxf(highest, crest.y)
+				lowest = minf(lowest, crest.y)
+				if depth > 170.0 and crest.y > base.y:
+					rising += 1
+				for row in range(1, rows - 1):
+					var n := normals[a + row]
+					var tangent := Vector3(-base.z, 0.0, base.x).normalized()
+					if n.y > 0.0 and n.dot(tangent) > 0.15:
+						left += 1
+					if n.y > 0.0 and n.dot(tangent) < -0.15:
+						right += 1
+			check(rising == Landscape.SEGMENTS, "all faces have horizontal depth, no vertical curtain")
+			check(mini(left, right) > 40, "lateral relief lights both sides of the foothills")
+		if coast:
+			check(highest > 15.0 and lowest < -15.0, "water shows between opposing headlands")
+
+
+func test_hillside_silhouette_is_not_a_stack_of_boxes() -> void:
+	var world := Node3D.new()
+	var bounds := AABB(Vector3(-440, -44, -475), Vector3(880, 110, 950))
+	Landscape._valley(world, bounds, TrackTheme.with_conditions("coast", "day", ""), 5471)
+	var district := world.get_node("Valley")
+	check(district.has_node("Quay"), "a physical shore below the waterfront")
+	var profiles := {}
+	var triangles := 0
+	var count := 0
+	for child: Node in district.get_children():
+		if not child is MultiMeshInstance3D:
+			continue
+		var batch: MultiMesh = child.multimesh
+		var m := batch.mesh
+		check(m is ArrayMesh and m.get_surface_count() == 1, "compact skyline profile")
+		var faces: PackedInt32Array = m.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
+		triangles += batch.instance_count * (faces.size() / 3)
+		count += batch.instance_count
+		var normals: PackedVector3Array = m.surface_get_arrays(0)[Mesh.ARRAY_NORMAL]
+		var levels := {}
+		var angled := false
+		for p: Vector3 in m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			levels[roundi(p.y * 1000.0)] = true
+		for n in normals:
+			if n.abs()[n.abs().max_axis_index()] < 0.98:
+				angled = true
+		check(levels.size() >= 4 and angled, "architectural silhouette including inclined or curved surfaces")
+		profiles[m.resource_name] = true
+	# The headless rendering server returns identity transforms for MultiMesh.
+	# Check the same input poses that feed set_instance_transform instead.
+	for group in Landscape.harbour_layout(bounds, 5471, 16.0):
+		for item: Dictionary in group:
+			var xf: Transform3D = item.pose
+			var p := xf.origin - bounds.get_center()
+			var clearance := Vector2(p.x, p.z).length() - xf.basis.x.length()
+			check(clearance > 0.5 * Vector2(bounds.size.x, bounds.size.z).length() + 150.0, "beyond the driving envelope")
+	check(profiles.size() >= 4 and profiles.size() <= 6, "several genuinely different skyline profiles")
+	check(count >= 45 and triangles <= 11500, "bounded horizon detail without a sparse skyline")
+	world.free()
+
+
+func test_districts_use_real_profiles_inside_each_surveyed_lot() -> void:
+	var examined := {}
+	for key: String in ["trk04", "trk04l", "trk10"]:
+		var field := load("res://game/assets/models/%s_buildings.res" % key) as TreeField
+		var world := Node3D.new()
+		var track := TrackCatalog.get_def(key.to_upper().insert(3, "-"))
+		TrackBuilder._baked(world, key, TrackTheme.with_conditions("city", "day", ""), TrackCatalog.build_path(track))
+		var district := world.get_node("Buildings")
+		var floors := 0
+		var towers := 0
+		var count := 0
+		for batch: Node in district.get_children():
+			if not batch is MultiMeshInstance3D:
+				continue
+			var mm: MultiMesh = batch.multimesh
+			count += mm.instance_count
+			check(mm.mesh is ArrayMesh and mm.mesh.get_surface_count() == 1, "one instanced surface per profile")
+			var kind := String(mm.mesh.resource_name)
+			if kind.begins_with("street_"):
+				floors += 1
+			if kind.begins_with("tower_"):
+				towers += 1
+			if examined.has(kind):
+				continue
+			examined[kind] = true
+			var data := mm.mesh.surface_get_arrays(0)
+			var vertices: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+			var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
+			var faces: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+			var inset := false
+			var soffit := false
+			var contained := true
+			for n in vertices.size():
+				var v := vertices[n].abs()
+				contained = contained and v[v.max_axis_index()] <= 0.501
+				inset = inset or (maxf(v.x, v.z) < 0.47 and absf(normals[n].y) < 0.5)
+				soffit = soffit or (normals[n].y < -0.9 and v.y < 0.48)
+			check(contained and inset and faces.size() >= 90, "visible relief inside footprint " + kind)
+			if kind.begins_with("street_"):
+				check(soffit, "underside visible at street level " + kind)
+		var survey := load("res://game/assets/models/%s_street.res" % key) as StreetSurvey
+		check(count == field.instance_count() + survey.infill.instance_count(), key + " every building and plant room accounted for")
+		check(floors >= 3 and towers >= 3, key + " multiple street and tower silhouettes without a box proxy")
+		world.free()
+
+
+func test_city_ground_contact_sun_and_reflectors_come_from_one_survey() -> void:
+	for key: String in ["trk04", "trk04l", "trk10"]:
+		var base := "res://game/assets/models/%s_" % key
+		if not ResourceLoader.exists(base + "street.res"):
+			check(false, "missing street survey " + key)
+			continue
+		var survey := load(base + "street.res")
+		var annex: TreeField = survey.infill
+		var buildings := load(base + "buildings.res") as TreeField
+		check(annex.instance_count() >= 40, "continuous side streets " + key)
+		var route := TrackCatalog.get_def(key.to_upper().insert(3, "-"))
+		var path := TrackCatalog.build_path(route)
+		var pavement: Image = survey.pavement
+		var roofs: Image = survey.roofs
+		check(pavement.get_size() == roofs.get_size() * 2 and pavement.get_height() < 4096, "survey dimensions")
+		var transform: Vector4 = survey.uv
+		var n := 0
+		var planted := 0
+		var morning := 0
+		var afternoon := 0
+		var contact := 0
+		for i in range(0, path.count(), 3):
+			for side: float in [-1.0, 1.0]:
+				var pt := path.positions[i] + path.right(i) * 7.5 * side
+				var texel := Vector2i(Vector2((pt.x-transform.x)*transform.z, (pt.z-transform.y)*transform.w) * Vector2(pavement.get_size()))
+				var f := pavement.get_pixelv(texel)
+				contact += int(f.r > 0.05)
+				afternoon += int(f.b > f.a + 0.1)
+				morning += int(f.a > f.b + 0.1)
+				n += 1
+		for j in annex.instance_count():
+			var p := annex.transform_at(j).origin
+			var uv := Vector2((p.x-transform.x)*transform.z, (p.z-transform.y)*transform.w)
+			var pixel := roofs.get_pixelv(Vector2i(uv * Vector2(roofs.get_size())))
+			planted += int(pixel.r * 200.0 > p.y)
+		check(contact > 0 and morning > 0 and afternoon > 0 and contact < n, key + " time-local shadows and contact")
+		check(planted == annex.instance_count(), "reflections cover infill footprints")
+		for weather: String in ["", "rain"]:
+			var world := Node3D.new()
+			var theme := TrackTheme.with_conditions("city", "dawn", weather)
+			TrackBuilder._road(world, path, 3.5, theme)
+			TrackBuilder._baked(world, key, theme, path)
+			var ground: ShaderMaterial = world.get_meta("terrain_material")
+			var road: ShaderMaterial = world.get_meta("road_material")
+			check(ground.get_shader_parameter("street_uv") == transform, "ground registered")
+			check(road.get_shader_parameter("street_uv") == transform, "road registered")
+			check(ground.get_shader_parameter("street_sun") == (3 if weather.is_empty() else 0), "no sunrise through cloud deck")
+			check(world.get_meta("street_roofs", null) != null and road.get_shader_parameter("street_roofs") == world.get_meta("street_roofs", null), "vehicle and road share height source")
+			var rendered := 0
+			for batch: MultiMeshInstance3D in world.get_node("Buildings").get_children():
+				rendered += batch.multimesh.instance_count
+			check(rendered == buildings.instance_count() + annex.instance_count(), "both layers drawn")
+			world.free()
+
+
+
+func test_steel_and_precast_sit_on_the_original_collision_edge_in_both_directions() -> void:
+	var saved := TrackBuilder._def
+	for key: String in ["TRK-02", "TRK-03", "TRK-04", "TRK-10"]:
+		var course := TrackCatalog.get_def(key)
+		TrackBuilder._def = course
+		for reverse in [false, true]:
+			var path := TrackCatalog.build_path(course, reverse)
+			var theme := TrackTheme.with_conditions(course.theme, "dawn", "")
+			var group := Node3D.new()
+			TrackBuilder._road(group, path, 3.5, theme, course)
+			var source := course.duplicate()
+			source["reverse_sun"] = reverse
+			RoadSun.install(group, source, path, theme)
+			TrackBuilder._rails(group, path, theme)
+			if not group.has_meta("rail_material"):
+				check(false, key + " missing rail light binding")
+				group.free()
+				continue
+			var mat: ShaderMaterial = group.get_meta("rail_material")
+			var road: ShaderMaterial = group.get_meta("road_material")
+			var solid: bool = theme.rail == "concrete"
+			check(mat.get_shader_parameter("road_shade") == road.get_shader_parameter("road_shade"), key + " one baked light map")
+			check(mat.get_shader_parameter("shade_layout") == road.get_shader_parameter("shade_layout"), key + " direction preserved")
+			check(mat.get_shader_parameter("to_sun") == TrackTheme.sun_direction(theme), key + " sun direction")
+			check(mat.get_shader_parameter("precast") == solid, key + " material type")
+			check(mat.get_shader_parameter("circuit") == course.get("circuit", false), key + " retain circuit markings")
+			var sides := 0
+			for child in group.get_children():
+				if not child is MeshInstance3D or child.material_override != mat:
+					continue
+				sides += 1
+				var a: Array = child.mesh.surface_get_arrays(0)
+				var vertices: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+				var uv: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
+				var step := vertices.size() / path.count()
+				var good := uv.size() == vertices.size()
+				# generate_normals() indexes triangles, reordering the first
+				# two stations. Verify every station by geometry and distance.
+				var histogram := PackedInt32Array()
+				histogram.resize(path.count())
+				for idx in uv.size():
+					var i := path.index_at(uv[idx].x)
+					histogram[i] += 1
+					var offset := vertices[idx] - path.positions[i]
+					var lateral := offset.dot(path.right(i))
+					good = good and is_equal_approx(uv[idx].x, path.distance_at(i)) and absf(uv[idx].y - lateral) < 0.16
+					good = good and absf(lateral) > 4.19 and absf(lateral) < 4.36 and offset.y <= 0.86 and offset.y >= -0.01
+					good = good and Vector2(offset.x, offset.z).length() < 4.36
+				good = good and histogram.count(step) == path.count()
+				check(good, key + " profile stays on the barrier outside the driving line")
+			check(sides == 2, "left and right in two draws")
+			group.free()
+	TrackBuilder._def = saved
+
+
+
+func test_each_frontage_has_one_fitted_shop_and_a_tinted_door() -> void:
+	var catalog := load("res://game/assets/models/city_forms.res") as MeshLibrary
+	if catalog == null or catalog.get_item_list().size() != 13:
+		check(false, "missing the four fitted shop meshes")
+		return
+	for slot in range(9, 13):
+		var mesh := catalog.get_item_mesh(slot)
+		var bounds := mesh.get_aabb()
+		check(bounds.size.z * 5.2 > 0.96 and bounds.size.x * 5.2 > 4.0, "physical canopy depth")
+		check(bounds.position.y >= -.5001 and bounds.size.y * 5.2 <= 3.56, "doorstep and canopy bounds")
+		check(bounds.end.z * 5.2 + .7 <= 1.55, "stays inside the walkway")
+	for key: String in ["TRK-04", "TRK-04L", "TRK-10"]:
+		var course := TrackCatalog.get_def(key)
+		for reverse in [false, true]:
+			var path := TrackCatalog.build_path(course, reverse)
+			var group := Node3D.new()
+			var theme := TrackTheme.with_conditions(course.theme, "night", "rain")
+			TrackBuilder._road(group, path, 3.5, theme, course)
+			TrackBuilder._shopfronts(group, path, TrackCatalog.file_key(course), true, reverse)
+			var signs := (group.get_node("ShopSign") as MultiMeshInstance3D).multimesh.instance_count
+			var windows := (group.get_node("ShopWindow") as MultiMeshInstance3D).multimesh
+			var count := 0
+			for item: MultiMeshInstance3D in group.get_node("ShopFittings").get_children():
+				count += item.multimesh.instance_count
+				check(item.multimesh.use_colors, "shopfront matches the light strip")
+			check(count == signs and count > 0, key + " one fitted frontage per sign")
+			check(windows.use_custom_data and windows.instance_count >= signs*2, "doors and window interiors in the same draw")
+			group.free()
+
+
+
+func test_field_geometry_preserves_every_living_tree_and_has_bent_lighting_surfaces() -> void:
+	var file := "res://game/assets/models/grove.res"
+	if not ResourceLoader.exists(file):
+		check(false, "missing grove geometry")
+		return
+	var grove := load(file) as MeshLibrary
+	var atlas := Image.new()
+	var png: PackedByteArray = grove.get_meta("atlas_png", PackedByteArray())
+	check(atlas.load_png_from_buffer(png) == OK and atlas.get_size() == Vector2i(1024, 512), "bounded single texture")
+	check(FileAccess.get_file_as_bytes(file).size() < 1048576, "web grove under one MiB")
+	check(grove.get_item_list().size() == 4, "canopy, understory, cedar, fir")
+	for id in grove.get_item_list():
+		var mesh := grove.get_item_mesh(id)
+		var arrays := mesh.surface_get_arrays(0)
+		var face: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var data: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV2]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var stem := 0
+		var branch := 0
+		var directions := {}
+		var too_low := 0
+		for i in vertices.size():
+			var p := vertices[i]
+			if data[i].x < .5:
+				stem += 1
+				branch += int(p.y > .32 and p.x*p.x + p.z*p.z > .044*.044)
+			else:
+				var n := normals[i]
+				directions[Vector3i((n*4).round())] = true
+				too_low += int(p.y < .10)
+		check(face.size() <= 1260 and face.size() > 210, "bounded tree complexity")
+		check(stem > 30 and branch > 5, "rooted, branching stem")
+		check(directions.size() >= 12 and too_low == 0, "distinct leaf directions and raised crown")
+	for key: String in ["trk01", "trk02", "trk03", "trk04", "trk13", "trk14"]:
+		var def := TrackCatalog.get_def(key.to_upper().insert(3, "-"))
+		var theme := TrackTheme.with_conditions(def.theme, "dawn", "")
+		var path := TrackCatalog.build_path(def)
+		var group := Node3D.new()
+		TrackBuilder._road(group, path, 3.5, theme, def)
+		TrackBuilder._baked(group, key, theme, path)
+		var target := 0
+		for kind in ["trees","trees_b"]:
+			var source := "res://game/assets/models/%s_%s.res" % [key, kind]
+			if ResourceLoader.exists(source):
+				target += (load(source) as TreeField).instance_count()
+		var actual := 0
+		var partitions := 0
+		for node in group.find_children("Stand_*", "MultiMeshInstance3D", true, false):
+			var mm: MultiMesh = node.multimesh
+			var name: String = mm.mesh.resource_name
+			if def.theme == "snow":
+				check(name in ["Fir", "Cedar"], "different geometry on snow")
+			check(mm.custom_aabb.size.x < 190.0 and mm.custom_aabb.size.z < 190.0, "local culling bounds")
+			var available: float = node.visibility_range_end - node.visibility_range_end_margin
+			check(available >= 391.0 + mm.custom_aabb.size.length()*.5, "no cell drops out before the final tree fades")
+			actual += mm.instance_count
+			partitions += 1
+		check(partitions > 1 and actual == target, key + " all surveyed trees exactly once")
+		group.free()
+
+
+func test_true_coast_and_alpine_horizons_only_on_their_own_courses() -> void:
+	for d: Dictionary in TrackCatalog.every():
+		var key := TrackCatalog.file_key(d)
+		var theme := TrackTheme.with_conditions(d.theme, "dawn", "")
+		var scene := Node3D.new()
+		Landscape.build(scene, TrackCatalog.build_path(d), theme, [], key)
+		var port := scene.has_node("Valley")
+		check(port == (d.theme == "coast"), key + " no skyline behind a green pass")
+		var ridge := scene.get_node_or_null("Ridgelines") as MeshInstance3D
+		if d.theme != "city":
+			check(ridge != null, key + " route must have its own relief")
+			if ridge:
+				var mat := ridge.material_override as ShaderMaterial
+				check(mat.get_shader_parameter("snow") == (d.theme == "snow"), key + " snow on alpine routes only")
+				var folds := mat.get_shader_parameter("folds") as Texture2D
+				check(folds != null and folds.get_size() == Vector2(208, 208), key + " surveyed flank normals")
+				if d.theme != "coast" and d.theme != "snow":
+					var short_name := key.trim_suffix("l")
+					var views: Dictionary = Landscape.VALLEYS
+					check(views.has(key) and views[key] == views.get(short_name), key + " same catchment in the extension")
+				var extent := 0.0
+				for vertex: Vector2 in ridge.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV2]:
+					extent = maxf(extent, vertex.x)
+				if not d.theme in ["coast", "snow"]:
+					check(extent > 0.052 and extent <= 0.188, key + " lower wooded relief, no ice spires")
+				elif d.theme == "snow":
+					check(extent > 0.22 and extent < 0.396, key + " irregular high alpine shelf")
+		scene.free()
+
+
+func test_city_light_reaches_the_actual_doors_but_not_the_race_line() -> void:
+	var total := 0
+	for id: String in ["TRK-04", "TRK-04L", "TRK-10"]:
+		var course := TrackCatalog.get_def(id)
+		var key := TrackCatalog.file_key(course)
+		var survey := load("res://game/assets/models/%s_street.res" % key)
+		var data: Variant = survey.get("spill_png")
+		if not data is PackedByteArray or data.is_empty():
+			check(false, "missing pavement lighting " + id)
+			continue
+		var spill := Image.new()
+		check(spill.load_png_from_buffer(data) == OK, "decode shop lighting")
+		var uv: Vector4 = survey.uv
+		var pitch := Vector2(uv.z, uv.w) * Vector2(spill.get_size())
+		check(spill.get_size() == survey.roofs.get_size(), "shared parcel grid")
+		var origin := Vector2(uv.x, uv.y)
+		for reverse in [false, true]:
+			var group := Node3D.new()
+			var path := TrackCatalog.build_path(course, reverse)
+			var theme := TrackTheme.with_conditions("city", "night", "rain")
+			TrackBuilder._road(group, path, 3.5, theme)
+			var kits := TrackBuilder._shopfronts(group, path, key, true, reverse)
+			TrackBuilder._baked(group, key, theme, path)
+			var ground: ShaderMaterial = group.get_meta("terrain_material")
+			var facade: ShaderMaterial = group.get_meta("facade_material")
+			check(ground.get_shader_parameter("shop_spill") != null, "shop spill bound on a wet night")
+			check(facade.get_shader_parameter("celestial") == TrackTheme.sky_frame(theme), "same sky frame on shop glass")
+			var dark := 0
+			var missed := 0
+			for kind in kits.size():
+				if not reverse:
+					total += kits[kind].size()
+				for pose: Transform3D in kits[kind]:
+					var p := pose.origin + pose.basis.z.normalized() * .54
+					var colour := spill.get_pixelv(Vector2i((Vector2(p.x,p.z) - origin) * pitch))
+					if colour.v < .12:
+						dark += 1
+					if (colour.b > colour.r) != (kind == 2):
+						missed += 1
+			check(dark == 0 and missed == 0, "%s unlit %d, wrong colour %d" % [id, dark, missed])
+			for p: Vector3 in path.positions:
+				if spill.get_pixelv(Vector2i((Vector2(p.x,p.z) - origin) * pitch)).v > 0.0:
+					check(false, "stray light on race line " + id)
+					break
+			group.free()
+		var day := Node3D.new()
+		var light := TrackTheme.with_conditions("city", "day", "")
+		TrackBuilder._baked(day, key, light, TrackCatalog.build_path(course))
+		check(day.get_meta("terrain_material").get_shader_parameter("shop_spill") == null, "no daytime lamp upload")
+		check(day.get_meta("terrain_material").get_shader_parameter("street_halo") == null, "no daytime lamp chart")
+		day.free()
+	check(total == 988, "all fitted shops surveyed once")
+
+
+func test_valley_fog_closes_the_gap_without_flattening_bad_weather() -> void:
+	for look: String in ["mountain", "snow", "forest", "coast"]:
+		for at: String in ["day", "night", "dawn", "dusk"]:
+			for weather: String in ["", "rain"]:
+				var theme := TrackTheme.with_conditions(look, at, weather)
+				var env := Environment.new()
+				env.fog_density = .014
+				Landscape.apply_valley_air(env, theme)
+				if theme.get("rain", false) or theme.fill_light or theme.sky == "sky_mist.jpg":
+					check(env.fog_mode == Environment.FOG_MODE_EXPONENTIAL and is_equal_approx(env.fog_density,.014), "preserve driving visibility")
+				else:
+					check(env.fog_mode == Environment.FOG_MODE_DEPTH and env.fog_depth_begin == 0.0, "same air from the road to the hills")
+					check(env.fog_depth_end >= 320.0 and env.fog_depth_end < 600.0 and env.fog_density < .5, "distant relief remains visible")
+
+
+func test_lanterns_reregister_on_reverse_and_stadium_runs() -> void:
+	var original := TrackBuilder._def
+	for id: String in ["TRK-04", "TRK-04L", "TRK-10"]:
+		var course := TrackCatalog.get_def(id)
+		for reverse in [false, true]:
+			var path := TrackCatalog.build_path(course, reverse)
+			TrackBuilder._def = TrackCatalog.reversed_def(course,path.length) if reverse else course
+			var theme := TrackTheme.with_conditions("city", "night", "")
+			var group := Node3D.new()
+			TrackBuilder._road(group, path, 3.5, theme)
+			TrackBuilder._lamps(group, path, theme)
+			TrackBuilder._baked(group, TrackCatalog.file_key(course), theme, path)
+			var lights: WetLighting = group.get_meta("wet_lighting")
+			var ground: ShaderMaterial = group.get_meta("terrain_material")
+			var facade: ShaderMaterial = group.get_meta("facade_material")
+			var canopy: ShaderMaterial = group.get_meta("shutter_materials")[0]
+			check(ground.get_shader_parameter("shop_spill") == canopy.get_shader_parameter("shop_spill"), "share the shop spill with the nearby leaves")
+			var map: Texture2D = ground.get_shader_parameter("street_halo")
+			if not map:
+				check(false, "no kerb lighting at night " + id)
+				group.free()
+				continue
+			check(map == facade.get_shader_parameter("street_halo") and map == canopy.get_shader_parameter("street_halo"), "one light field for all receivers")
+			check(map.get_width()*map.get_height() <= 320*1024, "bounded ground lighting")
+			var uv: Vector4 = group.get_meta("street_uv")
+			var survey := load("res://game/assets/models/%s_street.res" % TrackCatalog.file_key(course)) as StreetSurvey
+			var chart: Image = survey.lamp_chart(lights, Vector2i(map.get_width(),map.get_height()))
+			var reached := 0
+			for head: Vector3 in lights.lamps:
+				var coord := Vector2((head.x-uv.x)*uv.z,(head.z-uv.y)*uv.w)
+				if chart.get_pixelv(Vector2i(coord * Vector2(chart.get_size()))).r > .80:
+					reached += 1
+			check(chart.get_format() == Image.FORMAT_L8 and chart.get_pixel(0,0).r == 0, "distant parcels stay dark")
+			check(reached == lights.lamps.size() and reached > 20, "actual lamp centres remain bright")
+			group.free()
+	TrackBuilder._def = original

@@ -1,0 +1,713 @@
+{
+  "scenes": [
+    "night",
+    "white",
+    "rainflow",
+    "city",
+    "sunset",
+    "day"
+  ],
+  "complete": true,
+  "pairs": [
+    {
+      "scene": "night",
+      "before": {
+        "game": "2026-12-24T11:44:14Z",
+        "source": "refresh",
+        "scene": "night",
+        "query": "?track=TRK-04&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4648,
+        "avgFPS": 59.94,
+        "low1FPS": 43.56,
+        "mean": 16.68,
+        "median": 17,
+        "p95": 18,
+        "p99": 20,
+        "max": 75,
+        "over25": 4,
+        "over33": 2,
+        "over50": 1,
+        "links": 0,
+        "uploads": 2,
+        "go": 13393,
+        "draw": 257.014,
+        "samples": 73,
+        "stalls": [
+          {
+            "t": 912,
+            "length": 75,
+            "progress": 0.0132,
+            "near": {
+              "texImage2D": [],
+              "texSubImage2D": [],
+              "compileShader": [],
+              "linkProgram": []
+            }
+          }
+        ],
+        "time": 77634,
+        "miss": [
+          "pacing"
+        ],
+        "after": {
+          "frames": 97,
+          "avgFPS": 60.06,
+          "low1FPS": 47.62,
+          "mean": 16.65,
+          "median": 17,
+          "p95": 19,
+          "p99": 21,
+          "max": 21,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "after": {
+        "game": "2026-12-26T06:15:16Z",
+        "source": "final",
+        "scene": "night",
+        "query": "?track=TRK-04&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4668,
+        "avgFPS": 59.99,
+        "low1FPS": 47.52,
+        "mean": 16.67,
+        "median": 17,
+        "p95": 18,
+        "p99": 19,
+        "max": 32,
+        "over25": 5,
+        "over33": 0,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 15809,
+        "draw": 264.338,
+        "samples": 74,
+        "stalls": [],
+        "time": 77644,
+        "miss": [],
+        "after": {
+          "frames": 97,
+          "avgFPS": 60.1,
+          "low1FPS": 52.63,
+          "mean": 16.64,
+          "median": 17,
+          "p95": 18,
+          "p99": 19,
+          "max": 19,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "go_pct": 18.04,
+      "draw_pct": 2.85
+    },
+    {
+      "scene": "white",
+      "before": {
+        "game": "2026-12-24T11:44:14Z",
+        "source": "refresh",
+        "scene": "white",
+        "query": "?track=TRK-03&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4140,
+        "avgFPS": 60,
+        "low1FPS": 49.94,
+        "mean": 16.67,
+        "median": 17,
+        "p95": 18,
+        "p99": 19,
+        "max": 32,
+        "over25": 1,
+        "over33": 0,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 8416,
+        "draw": 238.538,
+        "samples": 65,
+        "stalls": [],
+        "time": 68956,
+        "miss": [],
+        "after": {
+          "frames": 96,
+          "avgFPS": 60,
+          "low1FPS": 52.63,
+          "mean": 16.67,
+          "median": 17,
+          "p95": 18,
+          "p99": 19,
+          "max": 19,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "after": {
+        "game": "2026-12-26T06:15:16Z",
+        "source": "final",
+        "scene": "white",
+        "query": "?track=TRK-03&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4135,
+        "avgFPS": 59.93,
+        "low1FPS": 42.47,
+        "mean": 16.69,
+        "median": 17,
+        "p95": 19,
+        "p99": 20,
+        "max": 34,
+        "over25": 10,
+        "over33": 2,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 8714,
+        "draw": 251.2,
+        "samples": 65,
+        "stalls": [],
+        "time": 68951,
+        "miss": [],
+        "after": {
+          "frames": 96,
+          "avgFPS": 60,
+          "low1FPS": 37.04,
+          "mean": 16.67,
+          "median": 17,
+          "p95": 19,
+          "p99": 27,
+          "max": 27,
+          "over25": 1,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "go_pct": 3.54,
+      "draw_pct": 5.31
+    },
+    {
+      "scene": "rainflow",
+      "before": {
+        "game": "2026-12-24T11:44:14Z",
+        "source": "refresh",
+        "scene": "rainflow",
+        "query": "?track=TRK-02&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=rain&traffic=1",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 5950,
+        "avgFPS": 59.88,
+        "low1FPS": 38.68,
+        "mean": 16.7,
+        "median": 17,
+        "p95": 19,
+        "p99": 21,
+        "max": 56,
+        "over25": 18,
+        "over33": 5,
+        "over50": 1,
+        "links": 0,
+        "uploads": 5,
+        "go": 8255,
+        "draw": 246.351,
+        "samples": 94,
+        "stalls": [
+          {
+            "t": 90433,
+            "length": 56,
+            "progress": 0.8955,
+            "near": {
+              "texImage2D": [],
+              "texSubImage2D": [],
+              "compileShader": [],
+              "linkProgram": []
+            }
+          }
+        ],
+        "time": 99539,
+        "miss": [
+          "low1",
+          "pacing"
+        ],
+        "after": {
+          "frames": 97,
+          "avgFPS": 60.21,
+          "low1FPS": 55.56,
+          "mean": 16.61,
+          "median": 17,
+          "p95": 18,
+          "p99": 18,
+          "max": 18,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "after": {
+        "game": "2026-12-26T06:15:16Z",
+        "source": "final",
+        "scene": "rainflow",
+        "query": "?track=TRK-02&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=rain&traffic=1",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 5966,
+        "avgFPS": 60,
+        "low1FPS": 49.3,
+        "mean": 16.67,
+        "median": 17,
+        "p95": 18,
+        "p99": 19,
+        "max": 25,
+        "over25": 0,
+        "over33": 0,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 8539,
+        "draw": 263.468,
+        "samples": 94,
+        "stalls": [],
+        "time": 99531,
+        "miss": [],
+        "after": {
+          "frames": 96,
+          "avgFPS": 60,
+          "low1FPS": 52.63,
+          "mean": 16.67,
+          "median": 17,
+          "p95": 18,
+          "p99": 19,
+          "max": 19,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "go_pct": 3.44,
+      "draw_pct": 6.95
+    },
+    {
+      "scene": "city",
+      "before": {
+        "game": "2026-12-24T11:44:14Z",
+        "source": "refresh",
+        "scene": "city",
+        "query": "?track=TRK-04&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4614,
+        "avgFPS": 59.93,
+        "low1FPS": 45.54,
+        "mean": 16.69,
+        "median": 17,
+        "p95": 18,
+        "p99": 20,
+        "max": 40,
+        "over25": 4,
+        "over33": 1,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 8185,
+        "draw": 253.164,
+        "samples": 73,
+        "stalls": [],
+        "time": 77177,
+        "miss": [],
+        "after": {
+          "frames": 97,
+          "avgFPS": 60.25,
+          "low1FPS": 52.63,
+          "mean": 16.6,
+          "median": 17,
+          "p95": 18,
+          "p99": 19,
+          "max": 19,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "after": {
+        "game": "2026-12-26T06:15:16Z",
+        "source": "final",
+        "scene": "city",
+        "query": "?track=TRK-04&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4633,
+        "avgFPS": 59.95,
+        "low1FPS": 46.31,
+        "mean": 16.68,
+        "median": 17,
+        "p95": 18,
+        "p99": 19,
+        "max": 36,
+        "over25": 5,
+        "over33": 1,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 8979,
+        "draw": 260.932,
+        "samples": 73,
+        "stalls": [],
+        "time": 77173,
+        "miss": [],
+        "after": {
+          "frames": 97,
+          "avgFPS": 60.1,
+          "low1FPS": 50,
+          "mean": 16.64,
+          "median": 17,
+          "p95": 18,
+          "p99": 20,
+          "max": 20,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "go_pct": 9.7,
+      "draw_pct": 3.07
+    },
+    {
+      "scene": "sunset",
+      "before": {
+        "game": "2026-12-24T11:44:14Z",
+        "source": "refresh",
+        "scene": "sunset",
+        "query": "?track=TRK-01&car=gt&auto=1&ghost=0&lang=zh&time=dusk&weather=clear",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4951,
+        "avgFPS": 59.95,
+        "low1FPS": 44.37,
+        "mean": 16.68,
+        "median": 17,
+        "p95": 18,
+        "p99": 19,
+        "max": 48,
+        "over25": 8,
+        "over33": 3,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 8603,
+        "draw": 241.423,
+        "samples": 78,
+        "stalls": [],
+        "time": 82642,
+        "miss": [],
+        "after": {
+          "frames": 96,
+          "avgFPS": 59.96,
+          "low1FPS": 52.63,
+          "mean": 16.68,
+          "median": 17,
+          "p95": 19,
+          "p99": 19,
+          "max": 19,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "after": {
+        "game": "2026-12-26T06:15:16Z",
+        "source": "final",
+        "scene": "sunset",
+        "query": "?track=TRK-01&car=gt&auto=1&ghost=0&lang=zh&time=dusk&weather=clear",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4957,
+        "avgFPS": 60,
+        "low1FPS": 48.73,
+        "mean": 16.67,
+        "median": 17,
+        "p95": 18,
+        "p99": 19,
+        "max": 31,
+        "over25": 4,
+        "over33": 0,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 6969,
+        "draw": 254.026,
+        "samples": 78,
+        "stalls": [],
+        "time": 82643,
+        "miss": [],
+        "after": {
+          "frames": 97,
+          "avgFPS": 60.06,
+          "low1FPS": 50,
+          "mean": 16.65,
+          "median": 17,
+          "p95": 18,
+          "p99": 20,
+          "max": 20,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "go_pct": -18.99,
+      "draw_pct": 5.22
+    },
+    {
+      "scene": "day",
+      "before": {
+        "game": "2026-12-24T11:44:14Z",
+        "source": "refresh",
+        "scene": "day",
+        "query": "?track=TRK-01&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4951,
+        "avgFPS": 59.97,
+        "low1FPS": 44.76,
+        "mean": 16.68,
+        "median": 17,
+        "p95": 18,
+        "p99": 20,
+        "max": 35,
+        "over25": 8,
+        "over33": 2,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 10590,
+        "draw": 241.667,
+        "samples": 78,
+        "stalls": [],
+        "time": 82631,
+        "miss": [],
+        "after": {
+          "frames": 97,
+          "avgFPS": 60.1,
+          "low1FPS": 50,
+          "mean": 16.64,
+          "median": 17,
+          "p95": 18,
+          "p99": 20,
+          "max": 20,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "after": {
+        "game": "2026-12-26T06:15:16Z",
+        "source": "final",
+        "scene": "day",
+        "query": "?track=TRK-01&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+        "browser": "27.2",
+        "first": {
+          "fx": true,
+          "glow": false,
+          "msaa": 0,
+          "render_scale": 0.557274460792542,
+          "shadows": false
+        },
+        "canvas": [
+          2532,
+          1170
+        ],
+        "frames": 4935,
+        "avgFPS": 59.81,
+        "low1FPS": 37.71,
+        "mean": 16.72,
+        "median": 17,
+        "p95": 19,
+        "p99": 21,
+        "max": 41,
+        "over25": 24,
+        "over33": 4,
+        "over50": 0,
+        "links": 0,
+        "uploads": 2,
+        "go": 7055,
+        "draw": 254.128,
+        "samples": 78,
+        "stalls": [],
+        "time": 82640,
+        "miss": [
+          "low1"
+        ],
+        "after": {
+          "frames": 97,
+          "avgFPS": 60.47,
+          "low1FPS": 40,
+          "mean": 16.54,
+          "median": 17,
+          "p95": 19,
+          "p99": 25,
+          "max": 25,
+          "over25": 0,
+          "over33": 0,
+          "over50": 0
+        }
+      },
+      "go_pct": -33.38,
+      "draw_pct": 5.16
+    }
+  ],
+  "go_median": [
+    8509.5,
+    8626.5,
+    1.37
+  ],
+  "draw_average": [
+    246.359,
+    258.015,
+    4.73
+  ],
+  "fps_median": [
+    59.945,
+    59.97,
+    0.04
+  ],
+  "low1_median": [
+    44.565,
+    46.915,
+    5.27
+  ],
+  "intervals": [
+    29254,
+    29294,
+    0.14
+  ],
+  "longest": [
+    75,
+    41,
+    -45.33
+  ],
+  "miss": [
+    [
+      "day",
+      [
+        "low1"
+      ]
+    ]
+  ],
+  "pass": false
+}

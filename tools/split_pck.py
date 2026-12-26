@@ -20,18 +20,20 @@ TRAFFIC = {'traffic_a', 'traffic_b', 'liftback', 'hatch'}
 # RallyStage uses these meshes for both the live showroom and endless stages.
 RALLY_TREES = re.compile(r'^game/assets/models/trk02_(trees|trees_b|bushes)\.res$')
 # Always move the exported .import and its compressed texture together.
-CITY = ('facade002_', 'facade003_', 'facade006_', 'brick_wall_006_', 'rectangular_facade_tiles_02_')
+CITY = ('city_roadside.', 'facade002_', 'facade003_', 'facade006_', 'brick_wall_006_', 'rectangular_facade_tiles_02_')
 SNOW = ('asphalt_snow_', 'snow_02_')
 
 
 def group(path, keep):
+    if path in ('game/assets/audio/traffic/wake.res', 'game/assets/audio/traffic/clear.res'):
+        return 'traffic'
     course = COURSE.match(path)
     if course and course[1] not in keep and not RALLY_TREES.match(path):
         return 'course_' + course[1]
     car = CAR.match(path) or MOTOR.match(path)
     if car:
         return 'traffic' if car[1] in TRAFFIC else 'car_' + car[1]
-    if path == 'game/assets/models/shop_signs.res':
+    if path in ('game/assets/models/shop_signs.res', 'game/assets/models/city_forms.res'):
         return 'city'
     if path.startswith(('.godot/imported/', 'game/assets/textures/')):
         name = os.path.basename(path)
@@ -86,6 +88,11 @@ def write(path, header, entries):
 def main():
     src, out, keep = sys.argv[1], sys.argv[2], set(sys.argv[3:])
     header, entries = read(src)
+    # Reject an accidental nested export before writing any pack. Filtering
+    # here would leave its imported textures under .godot/imported/.
+    for entry in entries:
+        if entry['path'].startswith('build/'):
+            raise SystemExit('Unexpected build output in game pack: ' + entry['path'])
     groups, base = {}, []
     for e in entries:
         name = group(e['path'], keep)

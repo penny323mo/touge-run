@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101416">
+<title>Touge Run　車流實錄 · 聲畫對照</title>
+<link rel="apple-touch-icon" href="__ICON__">
+<style>
+:root{color-scheme:dark;--bg:#101416;--fg:#f7f6f0;--sub:#b6c0c3;--edge:#394245;--mint:#7aedcb;--amber:#ffc267}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:1360px;margin:auto}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button{background:transparent;border:none;color:inherit;font:inherit;cursor:pointer;padding:0}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+header,.versions,.meta,.hero,.row,footer,.rail,footer nav,.links{display:flex;align-items:center}
+header{height:82px;gap:25px;border-bottom:1px solid var(--edge);margin-bottom:24px}
+.logo{font:italic 1000 clamp(21px,2.5vw,32px)/1 Arial,sans-serif;letter-spacing:-.065em;display:inline-flex;align-items:center}
+.logo b{color:#ff573f;margin-right:.17em}
+.issue,.meta,.mono,.num,.type{font:700 13px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;white-space:nowrap}
+.issue{padding-left:20px;border-left:1px solid #586265;color:var(--sub)}
+.issue strong{color:var(--mint);margin-right:9px}
+#race{margin-left:auto;display:inline-flex;align-items:center;gap:21px;justify-content:center;font-weight:800;background:#e23a29;padding:0 23px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+#race:hover{background:#fb4f38}
+#race span{font-size:20px}
+.hero{align-items:stretch;gap:clamp(20px,3.1vw,45px)}
+.player{flex:1;min-width:0}
+.screen{background:#050709;aspect-ratio:844/390;position:relative;isolation:isolate;overflow:hidden}
+.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#badge{position:absolute;top:2.5%;left:25%;border-radius:2px;z-index:2;font:bold clamp(11px,1.15vw,14px)/1.2 Arial;letter-spacing:.04em;padding:5px 9px;color:#061511;background:var(--mint);pointer-events:none}
+#badge.old{background:#dbe1e1;color:#121416}
+#waiting{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--sub);font-size:15px}
+#retry{border:1px solid var(--edge);border-radius:4px;padding:0 18px;color:var(--mint);font-weight:700}
+.row{margin-top:12px;gap:12px}
+.versions{gap:3px;background:#22292c;padding:3px;border:1px solid var(--edge);border-radius:6px}
+.versions button{min-width:112px;font-weight:750;color:#d1d7d9;font-size:15px;border-radius:3px}
+.versions button[aria-pressed=true]{background:var(--mint);color:#0e2822}
+#before[aria-pressed=true]{background:#dbe1e1;color:#121416}
+#play{margin-left:auto;font-size:15px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--amber);font-weight:800;padding:0 13px;background:#282821;border-radius:5px}
+#play svg{width:19px;height:19px}
+#play span:last-child{font:700 13px/1 ui-monospace,monospace;color:#ffe0a5}
+#play[aria-pressed=true] span:last-child{display:none}
+#play:hover{background:#373226}
+#error{margin:.5em 0;color:#fcac8a}
+article{flex:0 0 clamp(240px,24vw,334px);display:flex;flex-direction:column;justify-content:center}
+.meta{color:var(--mint);gap:10px;flex-wrap:wrap}
+.meta::before{content:"";width:27px;height:4px;transform:skew(-23deg);background:currentColor}
+h1{font-size:clamp(32px,3.5vw,50px);line-height:1.2;letter-spacing:-.035em;margin:12px 0 14px}
+#caption{margin:0;font-size:clamp(16px,1.42vw,20px);line-height:1.75}
+.audio{margin:20px 0 9px;display:flex;align-items:center;gap:9px;color:var(--amber);font-weight:650;font-size:14px}
+.audio svg{width:25px;height:16px}
+#time{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:.035em}
+.links{gap:22px;margin-top:9px}
+.links a,footer a{display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#d0d9dc}
+.links a:hover,footer a:hover,.logo:hover{color:var(--amber)}
+.rail{gap:clamp(8px,1.25vw,18px);margin-top:30px}
+.pick{flex:1;text-align:left;min-width:0;overflow:hidden;position:relative}
+.preview{overflow:hidden;display:block;aspect-ratio:2.86;background:#1b2224;position:relative}
+.preview img{width:100%;height:100%;object-fit:cover;display:block;object-position:center 60%;opacity:.72}
+.pick:hover img,.pick[aria-pressed=true] img{opacity:1}
+.pick[aria-pressed=true] .preview::after{content:"";position:absolute;inset:0;border:2px solid var(--mint);border-bottom-width:4px}
+.pick[aria-pressed=true]{color:var(--mint)}
+.pick>span:last-child{display:flex;align-items:center;gap:11px;padding:9px 1px;font-weight:750}
+.num{font-size:12px;opacity:.76}
+footer{border-top:1px solid var(--edge);margin-top:28px;padding:14px 0;gap:15px;justify-content:space-between;flex-wrap:wrap}
+footer p{color:var(--sub);font-size:14px;max-width:740px;margin:0}
+footer nav{gap:24px;flex-wrap:wrap}
+@media(min-width:1001px) and (max-height:820px) and (orientation:landscape){
+header{height:62px;margin-bottom:12px}
+.rail{margin-top:14px}
+.pick>span:last-child{padding-block:6px}
+}
+@media(max-width:1000px){
+header{height:64px;margin-bottom:18px}
+article{flex-basis:210px}
+.meta{font-size:12px}
+h1{margin:8px 0;font-size:30px}
+#caption{font-size:15px;line-height:1.65}
+.audio{font-size:13px;margin-top:11px}
+.links{gap:16px;margin:2px 0 0}
+.versions button{min-width:92px}
+}
+@media(max-width:790px),(orientation:portrait){
+header{gap:11px;height:68px;margin-bottom:16px}
+.issue{padding-left:11px;font-size:12px}
+.hero{display:block}
+article{padding-top:21px}
+#caption{max-width:38em;font-size:16px}
+.meta{font-size:13px}
+.audio{margin-top:13px}
+.links{margin-top:3px}
+.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+.pick>span:last-child{font-size:15px;gap:7px;padding:6px 0}
+.preview{aspect-ratio:2.38}
+footer{gap:4px;margin-top:20px}
+footer nav{gap:16px}
+}
+@media(max-width:590px){
+body{padding-inline:max(13px,env(safe-area-inset-left)) max(13px,env(safe-area-inset-right))}
+.issue{display:none}
+#race{font-size:14px;gap:8px;padding-inline:16px}
+.screen{margin-inline:-13px}
+.row{gap:6px}
+.versions{padding:2px}
+.versions button{min-width:80px;font-size:14px}
+#play{gap:6px;font-size:14px;padding-inline:10px}
+#play span:last-child{display:none}
+#badge{left:21%;font-size:10px;padding:3px 6px}
+}
+@media(max-width:354px){
+.versions button{min-width:68px;font-size:13px}
+#play{font-size:13px;padding-inline:8px}
+#race{padding-inline:12px}
+#time{letter-spacing:0}
+.num{display:none}
+}
+@media(orientation:landscape) and (max-height:500px){
+header{height:50px;margin-bottom:9px}
+#race{font-size:14px;gap:11px;padding-inline:16px}
+.hero{display:flex;gap:15px}
+article{flex-basis:clamp(180px,25vw,242px);padding:0}
+h1{font-size:25px;margin:5px 0}
+#caption{font-size:14px;line-height:1.55}
+.meta{font-size:11px}
+.audio{margin:8px 0 4px;font-size:12px}
+#time{font-size:11px;letter-spacing:0}
+.row{margin-top:5px}
+.versions{padding:1px}
+.versions button{font-size:14px;min-width:86px}
+.rail{display:flex;gap:10px;margin-top:14px}
+.pick>span:last-child{font-size:14px;padding:5px 0}
+.links{gap:15px}
+.links a{font-size:13px}
+.screen{margin-inline:0}
+#badge{font-size:10px;left:22%;padding:3px 6px}
+/* Leave room for the compare buttons when the browser chrome reduces landscape height. */
+.screen{max-height:calc(100dvh - 62px - env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:710px){
+.versions button{min-width:70px;font-size:13px}
+#play{font-size:13px}
+#play span:last-child,.num,.audio svg{display:none}
+#caption{font-size:13px}
+h1{font-size:22px}
+article{flex-basis:163px}
+.rail{gap:6px}
+.links{gap:10px}
+.links a{font-size:12px}
+}
+</style>
+
+</head>
+<body>
+<main>
+<header>
+ <a class="logo" href="./" aria-label="Touge Run 主頁"><b>TOUGE</b> RUN</a>
+ <span class="issue"><strong>R12</strong>車流實錄</span>
+ <a id="race" href="./">落場試跑 <span aria-hidden="true">↗</span></a>
+</header>
+<section class="hero" aria-label="實際遊戲畫面對照">
+ <div class="player">
+  <div class="screen">
+   <img id="still" width="1688" height="780" alt="遊戲定格">
+   <video id="film" controls playsinline preload="none" hidden aria-label="兩次五秒實錄，先舊版後新版，遊戲音效無旁白"></video>
+   <span id="badge" hidden>R12</span>
+   <div id="waiting">
+    <span id="notice" role="status">載入相片中…</span>
+    <button id="retry" hidden>重新載入相片</button>
+   </div>
+  </div>
+  <div class="row">
+   <div class="versions" role="group" aria-label="新舊版本">
+    <button id="before" aria-pressed="false">R11 舊版</button>
+    <button id="after" aria-pressed="true">R12 新版</button>
+   </div>
+   <button id="play" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 8h4l6-5v18l-6-5H2z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+    <span id="playText">播放對照</span><span>10 s</span>
+   </button>
+  </div>
+  <p id="error" role="alert" hidden>未能播放影片。可以重試，或者按「開啟影片」直接播放。</p>
+ </div>
+ <article>
+  <div class="meta" id="track"></div>
+  <h1 id="title" aria-live="polite">車流實錄</h1>
+  <p id="caption"></p>
+  <div class="audio">
+   <svg viewBox="0 0 27 16" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 6v4m5-8v12m5-9v6m5-11v16m5-13v10m4-7v4"/></svg>
+   先聽舊版，再聽新版 · 各 5 秒
+  </div>
+  <div id="time"></div>
+  <div class="links"><a href="./" id="full" target="_blank" rel="noopener">睇原圖 ↗</a><a href="./" id="download" target="_blank" rel="noopener">開啟影片 ↗</a></div>
+ </article>
+</section>
+<nav class="rail" id="scenes" aria-label="揀路段"></nav>
+<footer>
+ <p>四段都用紅色 CONCEPT GT 自動行駛，關掉音樂錄低原有聲效。按「落場試跑」就由你親自揸，乾淨連超同貼身連超會分開記錄。</p>
+ <nav aria-label="歷代實錄"><a href="sunset.html">R11 山道光影 ↗</a><a href="compare.html">R10 車款對照 ↗</a></nav>
+</footer>
+<noscript>請開啟 JavaScript 選擇路段及播放實錄。</noscript>
+</main>
+<script>
+'use strict'
+const scenes=__SCENES__
+const el=id=>document.getElementById(id)
+const video=el('film'), play=el('play'), pair=[], previews=[]
+let still=el('still'), current, version, ticket=0
+const picks=scenes.map(row=>{
+  const button=document.createElement('button')
+  button.className='pick'
+  button.dataset.scene=row.id
+  const thumb=document.createElement('span')
+  thumb.className='preview'
+  const img=new Image()
+  img.alt=''
+  img.fetchPriority='low'
+  previews.push(()=>{img.src=row.preview})
+  thumb.append(img)
+  const line=document.createElement('span')
+  const index=document.createElement('span')
+  index.className='num'
+  index.textContent=row.track
+  line.append(index,row.title)
+  button.append(thumb,line)
+  button.onclick=event=>{
+    select(row)
+    if(event.detail===0)el('after').focus({preventScroll:true})
+    revealPlayer()
+  }
+  el('scenes').append(button)
+  return button
+})
+function revealPlayer(){
+  const top=document.querySelector('.screen').getBoundingClientRect().top
+  const bottom=document.querySelector('.row').getBoundingClientRect().bottom
+  if(top>=0&&bottom<=innerHeight)return
+  // Keep the start link in view too when there is enough space for the header.
+  window.scrollTo(0,Math.max(0,scrollY+Math.min(top-4,bottom-innerHeight+4)))
+}
+function loadPreviews(){
+  for(const load of previews.splice(0))load()
+}
+function requestStill(side){
+  const image=new Image(1688,780)
+  image.fetchPriority='high'
+  image.alt=current.title+' · '+(side?'R12':'R11')+' 同一機位實拍'
+  image.onload=image.onerror=()=>{
+    if(pair[version]===image&&video.hidden)showStill()
+  }
+  pair[side]=image
+  image.src=current.images[side]
+}
+function showStill(){
+  // Switching the element itself prevents painting a previous download under a new label.
+  const image=pair[version]
+  const ready=image.complete&&image.naturalWidth>0
+  if(still!==image){
+    image.id='still'
+    still.replaceWith(image)
+    still=image
+  }
+  still.hidden=!ready
+  el('badge').hidden=!ready
+  el('waiting').hidden=ready
+  el('retry').hidden=!image.complete||ready
+  el('notice').textContent=image.complete&&!ready?'未能載入相片':'載入相片中…'
+  if(image.complete)loadPreviews()
+}
+function mark(side){
+  version=side
+  const stamp=side?'R12':'R11'
+  el('badge').textContent=stamp
+  el('badge').classList.toggle('old',side===0)
+  el('before').setAttribute('aria-pressed',String(side===0))
+  el('after').setAttribute('aria-pressed',String(side===1))
+  el('full').href=current.images[side]
+  if(video.hidden)showStill()
+}
+function photo(side){
+  ticket++
+  video.pause()
+  video.hidden=true
+  play.setAttribute('aria-pressed','false')
+  el('playText').textContent='播放對照'
+  mark(side)
+}
+function select(row){
+  current=row
+  version=-1
+  el('error').hidden=true
+  requestStill(1)
+  requestStill(0)
+  photo(1)
+  if(video.hasAttribute('src')){
+    video.removeAttribute('src')
+    video.load()
+  }
+  picks.forEach(p=>p.setAttribute('aria-pressed',String(p.dataset.scene===row.id)))
+  el('track').textContent='TRK–'+row.track+'   /   CONCEPT GT'
+  el('title').textContent=row.title
+  el('caption').textContent=row.note
+  el('time').textContent='定格　'+row.clock.map(ms=>(ms/1000).toFixed(3)+' 秒').join('  /  ')
+  el('download').href=row.movie
+  el('race').href=row.play
+  if(location.hash.slice(1)!==row.id)history.replaceState(null,'','#'+row.id)
+}
+function failure(){
+  if(video.hidden||!video.hasAttribute('src'))return
+  photo(1)
+  el('error').hidden=false
+}
+function align(){
+  const side=video.currentTime>=5?1:0
+  if(!video.hidden&&version!==side)mark(side)
+}
+function choose(side){
+  revealPlayer()
+  if(video.hidden){mark(side);return}
+  // Keep a corresponding moment visible across the cut, including while paused.
+  if(!video.readyState){photo(side);return}
+  video.currentTime=5*side+Math.min(4.95,video.ended?0:video.currentTime%5)
+  mark(side)
+}
+function start(){
+  revealPlayer()
+  if(!video.hidden){photo(version);return}
+  const attempt=++ticket
+  el('error').hidden=true
+  play.setAttribute('aria-pressed','true')
+  el('playText').textContent='返回相片'
+  video.poster=current.images[0]
+  video.hidden=false
+  still.hidden=true
+  el('waiting').hidden=true
+  el('badge').hidden=false
+  mark(0)
+  video.src=current.movie
+  video.play().catch(()=>{if(attempt===ticket)failure()})
+  function frame(){
+    if(attempt!==ticket)return
+    align()
+    video.requestVideoFrameCallback(frame)
+  }
+  if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(frame)
+}
+el('retry').onclick=()=>{
+  requestStill(version)
+  showStill()
+  el(version?'after':'before').focus({preventScroll:true})
+}
+el('before').onclick=()=>choose(0)
+el('after').onclick=()=>choose(1)
+play.onclick=start
+video.addEventListener('error',()=>{if(video.error)failure()})
+for(const action of ['seeked','timeupdate','play'])video.addEventListener(action,align)
+video.addEventListener('ended',()=>photo(1))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()})
+function fromHash(){select(scenes.find(row=>row.id===location.hash.slice(1))||scenes[0])}
+window.addEventListener('hashchange',()=>{fromHash();revealPlayer()})
+fromHash()
+setTimeout(loadPreviews,1200)
+</script>
+</body>
+</html>

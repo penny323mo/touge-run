@@ -69,15 +69,39 @@ static func best_link(track_id: String, car_id: String) -> int:
 	return int(value)
 
 
+## Both streaks belong to one traffic/car/direction record. A close
+## streak is always part of a clean streak. Old saves have no entry.
+static func best_passes(track_id: String, car_id: String) -> Vector2i:
+	_load()
+	var group: Variant = _data.get("passes")
+	if not group is Dictionary or not track_id.ends_with("-TRF"):
+		return Vector2i.ZERO
+	var entry: Variant = group.get(track_id + "|" + car_id)
+	if not entry is Dictionary:
+		return Vector2i.ZERO
+	for k: String in ["clean", "close"]:
+		var n: Variant = entry.get(k)
+		if not (n is int or n is float) or not is_finite(float(n)) or n < 0 or n > 2147483647 or n != int(n):
+			return Vector2i.ZERO
+	if entry.close > entry.clean:
+		return Vector2i.ZERO
+	return Vector2i(int(entry.clean), int(entry.close))
+
+
 ## Prepare an inactive replay first. The atomic JSON rename publishes the slot, time,
 ## splits and corner samples together. Old saves use the original filename (slot 0).
-static func save_result(track_id: String, car_id: String, ms: int, points: int, splits: Array = [], elapsed_ms: int = 0, replay: GhostRun = null, samples: Dictionary = {}, links: int = 0) -> Dictionary:
+static func save_result(track_id: String, car_id: String, ms: int, points: int, splits: Array = [], elapsed_ms: int = 0, replay: GhostRun = null, samples: Dictionary = {}, links: int = 0, passes := Vector2i.ZERO) -> Dictionary:
 	var prev := best_ms(track_id, car_id)
 	var faster := ms > 0 and (prev <= 0 or ms < prev)
 	var higher := points > best_drift(track_id, car_id)
 	var linked := ms > 0 and links > best_link(track_id, car_id)
 	var result := {"ok": true, "time": false, "drift": false, "link": false}
-	if not faster and not higher and not linked:
+	var previous := Vector2i.ZERO
+	var update_passes := false
+	if ms > 0 and track_id.ends_with("-TRF") and passes.x > 0 and passes.y >= 0 and passes.y <= passes.x:
+		previous = best_passes(track_id, car_id)
+		update_passes = passes.x > previous.x or passes.y > previous.y
+	if not faster and not higher and not linked and not update_passes:
 		return result
 	var next := _data.duplicate(true)
 	var key := track_id + "|" + car_id
@@ -96,6 +120,8 @@ static func save_result(track_id: String, car_id: String, ms: int, points: int, 
 		_put(next, "drift", key, points)
 	if linked:
 		_put(next, "links", key, links)
+	if update_passes:
+		_put(next, "passes", key, {"clean": maxi(previous.x, passes.x), "close": maxi(previous.y, passes.y)})
 	result.ok = _commit(next)
 	if faster and replay != null:
 		GhostRun.remove_slot(track_id, car_id, slot if result.ok else 1 - slot)
@@ -240,7 +266,7 @@ static func save_round(key: String, index: int, ms: int, car: String) -> bool:
 static func clear_records() -> bool:
 	_load()
 	var next := _data.duplicate(true)
-	for k: String in ["best", "drift", "splits", "elapsed", "corners", "replays", "links", "series"]:
+	for k: String in ["best", "drift", "splits", "elapsed", "corners", "replays", "links", "passes", "series"]:
 		next.erase(k)
 	var options: Dictionary = next.get("options", {})
 	options.erase("rally_best_m")

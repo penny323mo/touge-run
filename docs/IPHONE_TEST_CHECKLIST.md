@@ -1,5 +1,28 @@
 # 真機測試清單（T5）— iPhone 同 iPhone Duo
 
+## 2026-12-26　R12 車流與濕路
+
+狀態 **DEVICE_UNVERIFIED**。記低裝置、iOS、Safari 或主畫面、電量、低電量模式、音訊輸出、畫質及正式包版號。唔好清除舊存檔。選用安全舒適音量，保持靜音及音量設定由測試者決定。
+
+| 試法 | 應見結果、要記錄嘅例外 |
+|---|---|
+| [四段實錄](https://touge-run-five.vercel.app/pass.html) 橫直屏切換，播放、拖動、前後切換再按落場。分開用耳機及喇叭試一次 | 先舊後新，各五秒。聽到左邊雨夜車同右邊環道車嘅接近、遠離，確認音唔會蓋過引擎。進入手動駕駛，保留原本音樂選項 |
+| [雨夜市區](https://touge-run-five.vercel.app/?lang=zh&track=TRK-04&car=gt&time=night&weather=rain&traffic=1&ghost=0) 追近、並排、超越。試一次較闊走線，再試撞到前車 | 雨霧隨後輪，燈影貼住濕路。留位亦計乾淨連超。確實超過先確認，撞車唔當成功。計時、彎向、畫面中央同控制區無遮擋。記低提示機會及有幾多次辨認到正確方向 |
+| [市區日景](https://touge-run-five.vercel.app/?lang=zh&track=TRK-04&car=gt&time=day&weather=clear&traffic=0&ghost=0) 同雨夜各一場。用平時嘅車尾鏡頭行過第一個直路、右急彎及最後一段 | 左邊汽水樽、冰室菠蘿包同尾段綠色機油牌可辨認。唔應有方框缺字、切字、發白擋路或出現其他招牌邊線。記低最易認到同最難認到嘅位置 |
+| [日間山道](https://touge-run-five.vercel.app/?lang=zh&track=TRK-01&car=gt&time=day&weather=clear&traffic=1&ghost=0) 由舊存檔進入，完賽兩次、重試、返回主畫面再開 | 舊時間同輔助設定保留，兩種連超紀錄各自取高，當場計數歸零。若由 4 變 6，賽果顯示「新高 +2」。追平同未儲存都唔應顯示新高。記低玩家有冇主動再跑、能否講出下一個目標 |
+| [濕路山道](https://touge-run-five.vercel.app/?lang=zh&track=TRK-02&car=gt&time=day&weather=rain&traffic=1&ghost=0) 跑 20 分鐘，穿插開關特效、切背景、快速重開及換車 | 記時間點、電量及手機溫度感受，對比頭尾五分鐘。留意停頓、幀距、誤觸、聲效疊加、黑屏、頁面被系統重載。無量度工具嘅項目留空，唔估算 FPS 或溫度 |
+
+## 2026-12-24　R11 日落車流
+
+**UNVERIFIED**　以下只係真機驗收方法。先核對[正式站版本](https://touge-run-five.vercel.app/BUILD_MANIFEST.json) 及機型、iOS、低耗電狀態。保留現有存檔。由 Safari 同已加入主畫面嘅圖示各啟動一次，分開記錄。
+
+| 路段 | 操作 | 觀察 |
+|---|---|---|
+| [日落車流](https://touge-run-five.vercel.app/?lang=zh&track=TRK-01&car=gt&time=dusk&weather=clear&traffic=1) | 首頁按「日落車流」或用直達連結，轉橫屏再開，試提前變線，重試一場 | 轉向期間無偷跑。逆光時仍見路線同街車煞車燈。追近提示唔遮彎心或計時。接觸會斷連，乾淨超車唔影響圈速 |
+| [大環道](https://touge-run-five.vercel.app/?lang=zh&track=TRK-09&car=gt&time=day&weather=clear&traffic=1&ghost=0) | 直路加速，留意起跑後約五秒同跨圈位置，跑過終點 | 另一圈嘅隱藏車唔會推車。真實同路車仍有接觸。完場畫面無靜止車陣 |
+| [相簿](https://touge-run-five.vercel.app/sunset.html) | 直屏拖動、快速轉場、橫屏再拖，開影片再回相片，直接開跑 | 圖片載好先顯示對照，切換無殘影。片段係無聲實錄。轉去遊戲唔會跳錯賽道 |
+| 長玩 | 日落、雨夜交替，保持同一畫質同輔助，連續重試至少六場。測幀率時關閉錄影 | 記開始及尾段停頓位置、觸控反應、發熱、畫質變化、重載或黑屏。無儀器數據嘅項目分開記錄主觀感受 |
+
 ## 2026-12-20　EVO 1 真機驗收
 
 **UNVERIFIED**　執行環境未找到可測試嘅實體 iPhone。下面嘅正式站連結會跟目前發布版本，版本以 [正式站清單](https://touge-run-five.vercel.app/BUILD_MANIFEST.json) 為準。先記機型、iOS、Safari 或主畫面、低耗電狀態及有冇外接音訊。保留原有紀錄，唔需要清除設定或網站資料。

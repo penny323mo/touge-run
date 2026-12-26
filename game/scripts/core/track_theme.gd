@@ -33,8 +33,8 @@ static func get_theme(name: String) -> Dictionary:
 					"tufts": false, "noise_amp": 1.3, "far_rise": 46.0, "buildings": false}}, true)
 		"sunset":
 			# Mountain road in the last light: low orange sun, long shadows, warm haze.
-			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.94, "golden_hour": true, "twilight": 1.0, "sun_euler": Vector3(-9, 163, 0), "sun_energy": 1.65, "sun_color": Color(1.0, 0.73, 0.43),
-				"ambient_energy": 0.92, "sun_scatter": 0.34, "fog_color": Color(0.68, 0.54, 0.59), "fog_density": 0.0035,
+			t.merge({"sky": "sky_day.jpg", "sky_energy": 0.99, "golden_hour": true, "twilight": 1.0, "sun_euler": Vector3(-11.5, 173, 0), "sun_energy": 1.78, "sun_color": Color(1.0, 0.825, 0.59),
+				"ambient_energy": 0.90, "sun_scatter": 0.123, "fog_color": Color(0.699, 0.644, 0.60), "fog_density": 0.0037,
 				"road_tint": Color(1.02, 0.94, 0.88), "green_tint": Color(0.62, 0.66, 0.3), "foliage_tone": Color(1.0, 0.86, 0.66),
 				"bake": {"tree_count": 1400, "tree_lat_min": 8.5, "tree_big_ratio": 0.5, "bush_rows": [[5.9, 7.6, 0.6], [7.8, 10.5, 0.4]],
 					"tufts": true, "noise_amp": 1.0, "far_rise": 30.0, "buildings": false}}, true)
@@ -71,7 +71,7 @@ static func get_theme(name: String) -> Dictionary:
 		"rally_dusk":
 			# Rally stage in the last light: low orange sun through the trees, warm haze.
 			t = get_theme("rally")
-			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.94, "golden_hour": true, "twilight": 1.0, "sun_euler": Vector3(-9, 163, 0), "sun_energy": 1.65, "sun_color": Color(1.0, 0.73, 0.43),
+			t.merge({"sky": "sky_day.jpg", "sky_energy": 0.99, "golden_hour": true, "twilight": 1.0, "sun_euler": Vector3(-11.5, 173, 0), "sun_energy": 1.78, "sun_color": Color(1.0, 0.825, 0.59),
 				"ambient_energy": 0.92, "sun_scatter": 0.48, "fog_color": Color(0.74, 0.58, 0.5), "fog_density": 0.0055,
 				"road_tint": Color(1.04, 0.88, 0.72), "green_tint": Color(0.62, 0.66, 0.3), "foliage_tone": Color(1.0, 0.86, 0.66)}, true)
 		"rally_night":
@@ -89,11 +89,18 @@ static func get_theme(name: String) -> Dictionary:
 				"green_tint": Color(0.56, 0.76, 0.4), "foliage_tone": Color(1, 1, 1), "blossom": 1.0, "petals": true, "dry": 0.15,
 				"bake": {"tree_count": 2600, "tree_lat_min": 7.2, "tree_big_ratio": 0.85, "bush_rows": [[5.9, 7.6, 0.4]],
 					"tufts": true, "noise_amp": 1.0, "far_rise": 30.0, "buildings": false}}, true)
+		"dawn":
+			# Cool valley air under a rising key. Keep the light low enough
+			# to rake across the road from the opposite end of the pass.
+			t.merge({"sky": "sky_day.jpg", "sky_energy": 0.98, "golden_hour": true, "twilight": 0.86,
+				"sun_euler": Vector3(-8.5, -23.0, 0.0), "sun_color": Color(1.0, 0.738, 0.516), "sun_energy": 1.62,
+				"ambient_energy": 1.04, "ambient_color": Color(0.48, 0.585, 0.755), "headlight": true,
+				"fog_color": Color(0.69, 0.705, 0.806), "fog_density": 0.00335, "sun_scatter": 0.115}, true)
 		"city":
 			# Downtown street circuit at dusk: low warm sun, glass reflecting the sky, shop fronts lit.
-			t.merge({"sky": "sky_dusk.jpg", "sky_energy": 0.94, "golden_hour": true, "twilight": 1.0, "sun_euler": Vector3(-12, 113, 0), "sun_energy": 0.95, "sun_color": Color(1.0, 0.68, 0.45),
-				"shadows": true, "ambient_energy": 0.94, "ambient_color": Color(0.53, 0.58, 0.79), "fog_color": Color(0.63, 0.52, 0.63), "fog_density": 0.0041,
-				"road_tint": Color(0.72, 0.73, 0.78), "rough_scale": 0.52, "puddles": 0.42, "centre_color": Color(0.85, 0.85, 0.8), "centre_dash": 1.0,
+			t.merge({"sky": "sky_day.jpg", "sky_energy": 0.99, "golden_hour": true, "twilight": 1.0, "sun_euler": Vector3(-12, 177.5, 0), "sun_energy": 1.35, "sun_color": Color(1.0, 0.79, 0.56),
+				"shadows": true, "ambient_energy": 0.94, "ambient_color": Color(0.53, 0.61, 0.70), "fog_color": Color(0.68, 0.626, 0.566), "fog_density": 0.0038, "sun_scatter": 0.105,
+				"road_tint": Color(0.72, 0.73, 0.78), "rough_scale": 0.97, "puddles": 0.0, "centre_color": Color(0.85, 0.85, 0.8), "centre_dash": 1.0,
 				"grass_tex": "concrete_pavement_diffuse_1k.jpg", "ground_tex": "concrete_pavement_diffuse_1k.jpg", "green_tint": Color(0.8, 0.8, 0.82),
 				"foliage_tone": Color(0.85, 0.82, 0.7), "rail": "concrete", "dry": 0.0, "lamp_step": 14, "lamps_lit": true, "headlight": true,
 				"bake": {"tree_count": 0, "tree_lat_min": 9.0, "tree_big_ratio": 0.0, "bush_rows": [], "tufts": false,
@@ -103,17 +110,49 @@ static func get_theme(name: String) -> Dictionary:
 
 ## Time of day and weather are the player's choice, not the course's (Penny 2026-11-17). The course
 ## keeps its scenery (trees, ground, snow, sea, city); the light comes from a preset.
-const TIMES: Array[String] = ["", "day", "dusk", "night"]       ## "" = the course's own look
+const TIMES: Array[String] = ["", "day", "dusk", "night", "dawn"]       ## "" = the course's own look
 const WEATHERS: Array[String] = ["", "rain"]                   ## "" = clear
 const LIGHT_KEYS: Array[String] = ["sky", "sky_energy", "sun_euler", "sun_energy", "sun_color", "shadows", "ambient_energy",
 	"ambient_color", "exposure", "sun_scatter", "golden_hour", "twilight", "fog_color", "fog_density", "headlight", "fill_light", "fill_energy", "chevron_radius", "reflector_scale"]
 ## Theme each time preset borrows its light from, and the time each course theme is authored at.
-const LIGHT_PRESET := {"day": "mountain", "dusk": "sunset", "night": "night"}
+const LIGHT_PRESET := {"day": "mountain", "dusk": "sunset", "night": "night", "dawn": "dawn"}
 const NATIVE_TIME := {"sunset": "dusk", "night": "night", "city": "dusk", "rally_dusk": "dusk", "rally_night": "night"}
 ## Scenery colours are authored under their own light; these move them to another light (x mountain day).
 const TINT := {"day": [Color(1, 1, 1), Color(1, 1, 1), Color(1, 1, 1)],
+	"dawn": [Color(0.87, 0.93, 0.96), Color(0.87, 0.95, 1.04), Color(0.96, 0.96, 1.02)],
 	"dusk": [Color(1.0, 0.86, 0.66), Color(1.24, 0.89, 0.83), Color(1.02, 0.94, 0.88)],
 	"night": [Color(0.42, 0.5, 0.56), Color(0.8, 0.74, 1.17), Color(0.85, 0.87, 0.95)]}
+
+
+## Brightest cloud bank measured in each equirectangular source (turns, zenith to nadir).
+## Rotate the deck toward the light and line up clear days' photographic
+## sun with the key. Keep the unlit bank in place even for a low dawn sun.
+const SKY_BANK := {
+	"sky_day.jpg": Vector2(0.6005, 0.2360), "sky_overcast.jpg": Vector2(0.5933, 0.3724),
+	"sky_mist.jpg": Vector2(0.6143, 0.2479), "sky_dusk.jpg": Vector2(0.5908, 0.4022)
+}
+
+
+static func sky_frame(theme: Dictionary) -> Vector4:
+	var key := sun_direction(theme)
+	var source: Vector2 = SKY_BANK[theme.sky]
+	var clear: bool = theme.sky == "sky_day.jpg" and not theme.get("rain", false)
+	var tilt := acos(clampf(key.y, -1.0, 1.0)) - PI * source.y if clear else 0.0
+	var mode := 1.0 if clear else (-1.0 if theme.fill_light else 0.0)
+	return Vector4(source.x - atan2(key.x, -key.z) / TAU, cos(tilt), sin(tilt), mode)
+
+
+static func sky_material(theme: Dictionary, panorama: Texture2D) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	var frame := sky_frame(theme)
+	mat.shader = load("res://game/assets/shaders/sunset_sky.gdshader")
+	mat.set_shader_parameter("panorama", panorama)
+	mat.set_shader_parameter("energy", theme.sky_energy)
+	mat.set_shader_parameter("twilight", theme.twilight)
+	mat.set_shader_parameter("celestial", frame)
+	mat.set_shader_parameter("direct_sun", frame.w > 0.0)
+	mat.set_shader_parameter("to_sun", sun_direction(theme))
+	return mat
 
 
 ## Direction towards the light, matching DirectionalLight3D's local +Z.
@@ -125,7 +164,7 @@ static func native_time(theme_name: String) -> String:
 	return String(NATIVE_TIME.get(theme_name, "day"))
 
 
-## The theme as the player asked for it: time "" / day / dusk / night, weather "" / rain.
+## The theme as the player asked for it: time "" / day / dusk / night / dawn, weather "" / rain.
 static func with_conditions(theme_name: String, time: String, weather: String) -> Dictionary:
 	var t := get_theme(theme_name)
 	var native := native_time(theme_name)
@@ -169,7 +208,7 @@ static func with_conditions(theme_name: String, time: String, weather: String) -
 			# A cloud deck hides the disc, but the horizon still colours wet surfaces.
 			if t["golden_hour"]:
 				t["twilight"] = 0.66
-				t["fog_color"] = Color(0.63, 0.52, 0.62)
+				t["fog_color"] = Color(0.54, 0.61, 0.74) if time == "dawn" else Color(0.63, 0.52, 0.62)
 				t["ambient_color"] = Color(0.49, 0.55, 0.76)
 				t["ambient_energy"] = 0.91
 		t["sun_scatter"] = 0.0

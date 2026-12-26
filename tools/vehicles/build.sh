@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
-# Produce the seven original Touge Run cars. Without --write only compare
+# Build the garage, or just the three background vehicles. Without --write compare
 # geometry and material assignments with the existing distributable scenes.
 set -euo pipefail
+program=build
+models=(coupe muscle sedan hyper pod liner tofu)
+export TOUGE_TRAFFIC_ONLY=0
+if [[ "${1:-}" == --traffic ]]; then
+  shift
+  program=commuters
+  models=(traffic_a traffic_b liftback)
+  export TOUGE_TRAFFIC_ONLY=1
+fi
 if [[ $# -gt 1 || ( "$#" -eq 1 && "$1" != --write && "$1" != --check ) ]]; then
-  echo "usage: tools/vehicles/build.sh [--check | --write]" >&2
+  echo "usage: tools/vehicles/build.sh [--traffic] [--check | --write]" >&2
   exit 2
 fi
 /sbin/mount | /usr/bin/grep -Fq ' on /Volumes/Ext (' || { echo 'Ext 未掛載，停止工作。' >&2; exit 1; }
@@ -18,7 +27,7 @@ trap 'rm -rf -- "$batch"' EXIT
 export TMPDIR="$batch" CLANG_MODULE_CACHE_PATH="$batch/modules"
 export TOUGE_MESH_DIR="$batch" TOUGE_SCENE_DIR="$batch/scenes"
 mkdir -p "$TOUGE_SCENE_DIR"
-"${CXX:-clang++}" -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror tools/vehicles/build.cpp -o "$batch/vehicles"
+"${CXX:-clang++}" -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror "tools/vehicles/$program.cpp" -o "$batch/vehicles"
 "$batch/vehicles" "$batch"
 target=game/assets/models/cars
 if [[ "${1:-}" != --write ]]; then
@@ -29,11 +38,11 @@ fi
 ./tools/godot.sh --headless --path . --script tools/vehicles/pack.gd 2>&1 | tee "$batch/pack.log"
 if grep -Eq '^(SCRIPT )?ERROR' "$batch/pack.log"; then exit 1; fi
 if [[ "$TOUGE_CHECK_SCENES" == 1 ]]; then
-  echo 'Seven existing cars and their shadow meshes match the C++ generator.'
+  echo "${#models[@]} bodies and their shadow meshes match the C++ generator."
   exit 0
 fi
 files=()
-for id in coupe muscle sedan hyper pod liner tofu; do
+for id in "${models[@]}"; do
   for suffix in .scn _shadow.res; do
     file="$TOUGE_SCENE_DIR/$id$suffix"
     test -s "$file"

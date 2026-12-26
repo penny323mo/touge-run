@@ -1,0 +1,278 @@
+// Project the actual grove surfaces and surveyed architecture into a strip
+// on the road ribbon. No ray tracing or scene searches in the browser.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+namespace {
+constexpr int W = 64, H = 1024, Border = 4, Rows = H - 2 * Border;
+constexpr float Pitch = 0.16f, Cell = 5.f;
+
+struct Vec {
+    float x, y, z;
+    Vec operator+(Vec b) const { return {x + b.x, y + b.y, z + b.z}; }
+    Vec operator-(Vec b) const { return {x - b.x, y - b.y, z - b.z}; }
+    Vec operator*(float f) const { return {x * f, y * f, z * f}; }
+    float dot(Vec b) const { return x * b.x + y * b.y + z * b.z; }
+    Vec cross(Vec b) const { return {y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x}; }
+    Vec unit() const { return *this * (1.f / std::sqrt(dot(*this))); }
+};
+struct Sample { Vec centre, right; };
+struct Transform { Vec x, y, z, origin; };
+static_assert(sizeof(Transform) == 48 && sizeof(Sample) == 24);
+
+struct Input {
+    std::ifstream in;
+    explicit Input(const std::string &file) : in(file, std::ios::binary) {
+        in.exceptions(std::ios::badbit | std::ios::failbit);
+    }
+    template<class T> T read() {
+        T value{};
+        in.read(reinterpret_cast<char *>(&value), sizeof(T));
+        return value;
+    }
+};
+
+struct Texcoord { float u, v; };
+struct Branches {
+    std::vector<Vec> positions;
+    std::vector<Texcoord> uv;
+    std::vector<uint32_t> indices;
+};
+struct Canopy {
+    int width, height;
+    std::vector<uint8_t> rgba;
+    std::vector<Branches> models;
+    explicit Canopy(const std::string &file) {
+        Input in(file);
+        width = in.read<int>();
+        height = in.read<int>();
+        if(width != 1024 || height != 512)
+            throw std::runtime_error("Wrong foliage texture dimensions");
+        rgba.resize(width * height * 4);
+        in.in.read(reinterpret_cast<char*>(rgba.data()),rgba.size());
+        auto count = in.read<uint32_t>();
+        if(count != 4)throw std::runtime_error("Unexpected grove size");
+        models.resize(count);
+        for(auto &m: models) {
+            auto nv=in.read<uint32_t>(),ni=in.read<uint32_t>();
+            if(nv==0 || nv>2200 || ni>1260 || ni%3)
+                throw std::runtime_error("Invalid branch surface");
+            for(unsigned i=0;i<nv;i++)m.positions.push_back(in.read<Vec>());
+            for(unsigned i=0;i<nv;i++)m.uv.push_back(in.read<Texcoord>());
+            for(unsigned i=0;i<ni;i++) {
+                auto j=in.read<uint32_t>();
+                if(j>=nv)throw std::runtime_error("Invalid branch index");
+                m.indices.push_back(j);
+            }
+        }
+    }
+    bool covered(float u, float v) const {
+        int x=std::clamp(int(u*width),0,width-1), y=std::clamp(int(v*height),0,height-1);
+        return rgba[4*(y*width+x)+3] >= 79;
+    }
+};
+
+// A column of parallel rays becomes one cell in the plane normal to
+// the sun. Store the inverse of each projected quad once.
+struct Quad {
+    Vec top, across, down;
+    float ia, ib, ic, id;
+    bool blocks(Vec ray) const {
+        Vec p = ray - top;
+        const float u = p.x * ia + p.y * ib, v = p.x * ic + p.y * id;
+        if (u < 0 || u >= 1 || v < 0 || v >= 1 || p.z + 0.02f >= across.z * u + down.z * v)
+            return false;
+        return true;
+    }
+};
+
+using Key = uint64_t;
+Key key(int x, int y) { return (Key(uint32_t(x)) << 32) | uint32_t(y); }
+int cell(float x) { return int(std::floor(x / Cell)); }
+struct Sun {
+    Vec sun, right, up;
+    std::vector<Quad> quads;
+    std::unordered_map<Key, std::vector<size_t>> bins;
+    explicit Sun(Vec dir) : sun(dir), right(Vec{dir.z, 0, -dir.x}.unit()), up(dir.cross(right)) {}
+    Vec project(Vec p) const { return {right.dot(p), up.dot(p), sun.dot(p)}; }
+
+    void face(Vec a, Vec side, Vec height) {
+        a = project(a);
+        auto b = project(side), c = project(height);
+        float determinant = b.x * c.y - c.x * b.y;
+        if (std::abs(determinant) < 0.00001f)
+            return;
+        size_t index = quads.size();
+        quads.push_back({a, b, c, c.y / determinant, -c.x / determinant,
+                         -b.y / determinant, b.x / determinant});
+        auto lower = [](float o, float x, float y) { return cell(o + std::min(0.f,x) + std::min(0.f,y)); };
+        auto upper = [](float o, float x, float y) { return cell(o + std::max(0.f,x) + std::max(0.f,y)); };
+        for (int y = lower(a.y,b.y,c.y); y <= upper(a.y,b.y,c.y); ++y)
+            for (int x = lower(a.x,b.x,c.x); x <= upper(a.x,b.x,c.x); ++x)
+                bins[key(x,y)].push_back(index);
+    }
+
+    // Only allocate light-plane tiles near the actual driving surface.
+    // A 5 cm sample is finer than both the texture pitch and the pixel
+    // offsets in render(). This bounds memory independently of world area.
+    static constexpr int Side=100;
+    using Depth=std::array<float,Side*Side>;
+    std::unordered_map<Key,Depth> heights;
+    void reserve(const std::vector<Sample> &path) {
+        for(const auto &station:path) {
+            auto centre=project(station.centre);
+            for(int x=cell(centre.x-6.5f);x<=cell(centre.x+6.5f);++x)
+                for(int y=cell(centre.y-6.5f);y<=cell(centre.y+6.5f);++y) {
+                    auto pair=heights.try_emplace(key(x,y));
+                    if(pair.second)pair.first->second.fill(-1e7f);
+                }
+        }
+    }
+    void tree(const Transform &t, const Canopy &forest, const Branches &mesh) {
+        std::vector<Vec> positions;
+        positions.reserve(mesh.positions.size());
+        for(auto p:mesh.positions)positions.push_back(project(t.origin+t.x*p.x+t.y*p.y+t.z*p.z));
+        for(size_t i=0;i<mesh.indices.size();i+=3) {
+            auto a=mesh.indices[i], b=mesh.indices[i+1], c=mesh.indices[i+2];
+            auto p=positions[a], q=positions[b], r=positions[c];
+            auto e=q-p, f=r-p;
+            float determinant=e.x*f.y-e.y*f.x;
+            if(std::abs(determinant)<.00001f)continue;
+            float ix=f.y/determinant, iy=-f.x/determinant, jx=-e.y/determinant, jy=e.x/determinant;
+            auto u=mesh.uv[a], v=mesh.uv[b], w=mesh.uv[c];
+            float x0=std::min({p.x,q.x,r.x}), y0=std::min({p.y,q.y,r.y});
+            float x1=std::max({p.x,q.x,r.x}), y1=std::max({p.y,q.y,r.y});
+            for(int x=cell(x0);x<=cell(x1);++x)for(int y=cell(y0);y<=cell(y1);++y) {
+                auto tile=heights.find(key(x,y));
+                if(tile==heights.end())continue;
+                auto pos=[](float a,int origin){return std::clamp(int((a-origin*Cell)*(Side/Cell)),0,Side-1);};
+                int left=pos(x0,x),right_edge=pos(x1,x),top=pos(y0,y),bottom=pos(y1,y);
+                for(int ty=top;ty<=bottom;ty++) {
+                    float dy=y*Cell+(ty+.5f)*(Cell/Side)-p.y;
+                    for(int tx=left;tx<=right_edge;tx++) {
+                        float dx=x*Cell+(tx+.5f)*(Cell/Side)-p.x;
+                        float s=dx*ix+dy*iy, l=dx*jx+dy*jy;
+                        if(s<0 || l<0 || s+l>1)continue;
+                        float z=p.z+e.z*s+f.z*l;
+                        auto &d=tile->second[ty*Side+tx];
+                        if(z>d && forest.covered(u.u+(v.u-u.u)*s+(w.u-u.u)*l,u.v+(v.v-u.v)*s+(w.v-u.v)*l))d=z;
+                    }
+                }
+            }
+        }
+    }
+
+    void building(const Transform &t) {
+        // Three faces looking into the light cover the whole projected volume.
+        Vec corner = t.origin - (t.x + t.y + t.z) * .5f;
+        face(corner + (sun.dot(t.x) > 0 ? t.x : Vec{}), t.y, t.z);
+        face(corner + (sun.dot(t.y) > 0 ? t.y : Vec{}), t.x, t.z);
+        face(corner + (sun.dot(t.z) > 0 ? t.z : Vec{}), t.x, t.y);
+    }
+
+    bool blocked(Vec p) const {
+        int x=cell(p.x),y=cell(p.y);
+        auto k=key(x,y);
+        auto tile=heights.find(k);
+        if(tile!=heights.end()) {
+            int px=std::clamp(int((p.x-x*Cell)*(Side/Cell)),0,Side-1);
+            int py=std::clamp(int((p.y-y*Cell)*(Side/Cell)),0,Side-1);
+            if(tile->second[py*Side+px]>p.z+.02f)return true;
+        }
+        auto it = bins.find(k);
+        if (it != bins.end())
+            for (auto i : it->second)
+                if (quads[i].blocks(p))
+                    return true;
+        return false;
+    }
+};
+
+void render(const std::string &out, const Sun &light, const std::vector<Sample> &path, float length) {
+    const int blocks = int(std::ceil(length / (Pitch * Rows)));
+    const int width = blocks * W;
+    if (blocks < 1 || width > 4096 || path.size() < 2)
+        throw std::runtime_error("Unsupported route extent");
+    std::vector<uint8_t> tex(width * H);
+    int64_t coverage = 0;
+    for (int row = -Border; row < blocks * Rows + Border; ++row) {
+        float index = std::clamp((row + .5f) * Pitch / length, 0.f, 1.f) * (path.size() - 1);
+        size_t i = std::min(size_t(index), path.size() - 2);
+        float f = index - i;
+        Vec mid = light.project(path[i].centre * (1-f) + path[i+1].centre * f);
+        Vec side = light.project(path[i].right * (1-f) + path[i+1].right * f);
+        // Overlap the end of each strip for bilinear filtering and the two nearest mips.
+        const int first = std::max(0, (row - Border + Rows) / Rows - 1);
+        const int last = std::min(blocks - 1, (row + Border) / Rows);
+        for (int x = 0; x < W; ++x) {
+            Vec p = mid + side * ((x + .5f - W * .5f) * Pitch);
+            int hits = 0;
+            for (Vec delta : {Vec{.049f,.017f,0}, Vec{-.049f,-.017f,0},
+                              Vec{-.017f,.049f,0}, Vec{.017f,-.049f,0}})
+                hits += light.blocked(p + delta);
+            coverage += hits;
+            for (int block = first; block <= last; ++block) {
+                int y = row - block * Rows + Border;
+                tex.at(y * width + block * W + x) = uint8_t((hits * 255 + 2) / 4);
+            }
+        }
+    }
+    std::ofstream file(out, std::ios::binary);
+    file.exceptions(std::ios::badbit | std::ios::failbit);
+    file.write(reinterpret_cast<const char *>(tex.data()), tex.size());
+    std::cout << " " << int(coverage * 25 / (W * (blocks * Rows + 2 * Border))) << "%";
+}
+
+void bake(const std::string &folder, const std::string &key, const Canopy &forest) {
+    Input input(folder + "/" + key + ".course");
+    auto length = input.read<float>();
+    std::array<Vec,3> directions{input.read<Vec>(),input.read<Vec>(),input.read<Vec>()};
+    auto count = input.read<uint32_t>();
+    std::vector<Sample> path;
+    for (unsigned i = 0; i < count; ++i)
+        path.push_back(input.read<Sample>());
+    std::array<std::vector<Transform>,4> groups;
+    std::array<uint32_t,2> species{};
+    for (int k : {0,1,2,3}) {
+        count=input.read<uint32_t>();
+        if (count && k<2)species[k]=input.read<uint32_t>();
+        for(unsigned i=0;i<count;++i)groups[k].push_back(input.read<Transform>());
+    }
+    std::cout << key;
+    const std::array<std::string,3> times{"day","dusk","dawn"};
+    // Only the current projection is resident. City shops, trees and
+    // poles use exactly the same coordinate system as the four road taps.
+    for(size_t t=0;t<times.size();++t) {
+        Sun light(directions[t]);
+        light.reserve(path);
+        for (int k : {0,1,2,3})for(const auto &xf:groups[k]) {
+            if(k>=2)light.building(xf);
+            else light.tree(xf,forest,forest.models.at(species[k]));
+        }
+        render(folder+"/"+key+"_sun_"+times[t]+".raw",light,path,length);
+    }
+    std::cout << std::endl;
+}
+} // namespace
+
+int main(int argc, char **argv) {
+    if (argc < 3)
+        return 1;
+    try {
+        std::string folder = argv[1];
+        Canopy forest(folder + "/branches");
+        for (int i = 2; i < argc; ++i)
+            bake(folder, argv[i], forest);
+    } catch (const std::exception &e) {
+        std::cerr << e.what() << '\n';
+        return 1;
+    }
+}

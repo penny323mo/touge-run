@@ -32,6 +32,9 @@ JSON
 # Engine/data files get a unique name per build (g_<commit>_<time>.*) so they can be cached as
 # immutable without ever mixing versions; index.html (no-cache) is the only stable entry point.
 rm -rf "$OUT" && mkdir -p "$OUT"
+# Keep all sibling exports (including their generated textures) out of the
+# resource scan. The Web preset exports every imported resource.
+touch build/.gdignore
 ./tools/godot.sh --headless --path . --import > /dev/null 2>&1
 ./tools/godot.sh --headless --path . "--export-$MODE" "Web" "$OUT/$TAG.html" > build/export.log 2>&1 || { cat build/export.log >&2; exit 1; }
 grep -E "ERROR|WARNING|error" build/export.log || true

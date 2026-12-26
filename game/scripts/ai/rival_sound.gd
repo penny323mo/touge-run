@@ -5,7 +5,8 @@ extends Node
 ## and more predictable on phones than a 3D audio voice).
 
 const AUDIO := "res://game/assets/audio/engine_mid.res"   ## recorded loop (CarFx.ENG_MID_RPM)
-const PASS_AUDIO := "res://game/assets/audio/rubber.res"
+const PASS_AUDIO := "res://game/assets/audio/traffic/wake.res"
+const CLEAR_AUDIO := "res://game/assets/audio/traffic/clear.res"
 const PASS_RANGE_M := 18.0
 const FULL_M := 4.0       ## at / inside this distance the note is at full level
 const SILENT_M := 70.0    ## beyond this the rival cannot be heard
@@ -17,6 +18,8 @@ var listener: ArcadeCar
 var stale := false
 var after_flag := false
 var _engine: AudioStreamPlayer2D
+var _clear: AudioStreamPlayer2D
+var clearance_count := 0
 var _pan := 0.0
 var _rpm: float = 900.0
 
@@ -24,20 +27,27 @@ var _rpm: float = 900.0
 func _ready() -> void:
 	# This lightweight 2D voice is positioned around the viewport centre.
 	# Keep the manual distance model; the projected position only sets pan.
-	_engine = AudioStreamPlayer2D.new()
-	_engine.max_distance = 1000000.0
-	_engine.panning_strength = 1.0
-	_engine.position = get_viewport().get_visible_rect().size * 0.5
-	_engine.name = "Engine"
-	var file := AUDIO if rival != null else PASS_AUDIO
-	if ResourceLoader.exists(file):
-		_engine.stream = load(file)
+	_engine = _voice("Engine", AUDIO if rival != null else PASS_AUDIO)
+	if rival == null:
+		_clear = _voice("Release", CLEAR_AUDIO)
 	set_process(rival != null)
-	_engine.volume_db = -60.0
-	add_child(_engine)
 	# Headless runs have no audio device (see CarFx).
 	if _engine.stream != null and DisplayServer.get_name() != "headless":
 		_engine.play()
+
+
+func _voice(label: String, file: String) -> AudioStreamPlayer2D:
+	var player := AudioStreamPlayer2D.new()
+	player.name = label
+	player.max_distance = 1000000.0
+	# A short pass has less time than a sustained engine to register on a phone.
+	player.panning_strength = 1.0 if rival != null else 1.78
+	player.position = get_viewport().get_visible_rect().size * 0.5
+	player.volume_db = -60.0
+	if ResourceLoader.exists(file):
+		player.stream = load(file)
+	add_child(player)
+	return player
 
 
 func _process(delta: float) -> void:
@@ -61,6 +71,13 @@ func _process(delta: float) -> void:
 
 
 func quiet() -> void:
+	out_of_range()
+	if _clear != null and _clear.playing:
+		_clear.stop()
+
+
+## Dropping out of range mustn't cut off a clearance already earned.
+func out_of_range() -> void:
 	_engine.volume_db = -80.0
 	_pan = 0.0
 
@@ -71,21 +88,41 @@ func _pan_towards(lateral: float, dist: float, delta: float) -> void:
 	_engine.position = viewport_size * Vector2(0.5 + _pan * 0.5, 0.5)
 
 
-## One shared tyre voice for traffic. Relative speed sets the level, radial
-## speed sets the pitch. The tyre texture dies away at both ends of a pass.
-func passing(delta: float, offset: Vector3, speed: float) -> void:
+## A fixed pool for every traffic density. Compress the longitudinal axis
+## near the door so fast cars have time to travel through the stereo field.
+static func pass_pan(lateral: float, longitudinal: float) -> float:
+	return 0.86 * clampf(lateral / maxf(2.35, absf(longitudinal) * 0.64), -1.0, 1.0)
+
+
+func passing(delta: float, offset: Vector3, speed: float, touched := false) -> void:
 	var dist := offset.length()
 	var difference := listener.telemetry.forward_speed_mps - speed
 	var gain := pass_gain(dist, absf(difference))
-	_pan_towards(offset.x, dist, delta)
+	_pan = lerpf(_pan, pass_pan(offset.x, offset.z), 1.0 - exp(-20.0 * delta))
+	_engine.position = get_viewport().get_visible_rect().size * Vector2(0.5 + _pan * 0.5, 0.5)
 	var approach := -offset.z * difference / maxf(0.5, dist)
-	_engine.pitch_scale = clampf(1.2 + approach * 0.011, 0.85, 1.65)
+	_engine.pitch_scale = clampf(1.02 + approach * 0.014, 0.75, 1.36)
+	# Leave space for impacts and avoid a loud rush when following directly behind.
+	gain *= (0.24 if touched else lerpf(0.38, 1.0, smoothstep(0.0, 0.56, absf(_pan))))
 	_engine.volume_db = linear_to_db(maxf(gain, 0.0001))
+
+
+## Latch the side at crossover. By the time we clear the rear bumper,
+## the car can have vanished or the player can be turning the other way.
+func confirm_pass(side: int, tight: bool, streak: int) -> void:
+	if _clear == null or _clear.stream == null or after_flag or get_tree().paused:
+		return
+	_clear.position = get_viewport().get_visible_rect().size * Vector2(0.5 + 0.38 * signi(side), 0.5)
+	_clear.volume_db = -9.5 if tight else -12.0
+	_clear.pitch_scale = (1.04 if tight else 0.88) + 0.065 * clampi(streak - 1, 0, 3)
+	clearance_count += 1
+	if DisplayServer.get_name() != "headless":
+		_clear.play()
 
 
 static func pass_gain(distance_m: float, relative_mps: float) -> float:
 	var proximity := 1.0 - smoothstep(2.0, PASS_RANGE_M, distance_m)
-	return 0.38 * proximity * proximity * smoothstep(0.0, 13.0, relative_mps)
+	return 0.31 * proximity * proximity * smoothstep(0.0, 11.0, relative_mps)
 
 
 ## A slight centre bias avoids a sudden left/right flip on a close pass.
@@ -115,6 +152,9 @@ static func pitch_for(rpm: float, closing_mps: float) -> float:
 
 
 func _exit_tree() -> void:
+	if _clear != null:
+		_clear.stop()
+		_clear.stream = null
 	if _engine != null:
 		_engine.stop()
 		_engine.stream = null

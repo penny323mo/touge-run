@@ -1,20 +1,25 @@
 shader_type spatial;
 #include "tunnel_light.gdshaderinc"
+#include "street_profile.gdshaderinc"
+#include "horizon.gdshaderinc"
+uniform sampler2D reflection_sky : source_color, filter_linear_mipmap, repeat_enable;
 // Scanned asphalt (albedo / normal / roughness, CC0 Poly Haven "asphalt_02") + painted lines.
 // UV.x = lateral metres from the centre line, UV.y = metres along the road.
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rough_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D dapple : filter_linear_mipmap, repeat_enable;
+uniform float shutter_m = 0.0;
 uniform float half_width = 3.5;
 uniform float rail_offset = 4.35;
 uniform float post_spacing = 4.0;
 uniform float post_origin = 0.0;
 uniform bool solid_wall = false;
 uniform float rail_cast = 0.0;
+uniform sampler2D road_shade : filter_linear_mipmap, repeat_disable;
+uniform vec2 shade_layout = vec2(0.0);  // signed inverse width, forward length in metres
 varying vec2 light_slope;
-uniform sampler2D crown_map : filter_linear_mipmap, repeat_disable;
-uniform vec3 crown_uv = vec3(0.0);  // world XZ origin, then inverse size in metres
+#include "canopy_reflection.gdshaderinc"
 uniform vec3 to_sun = vec3(0.0, 1.0, 0.0);
 uniform float shade_strength = 0.0;     // baked leaf-shadow fallback when real-time shadows are off
 uniform float tile = 0.2;               // 1 / metres per texture repeat
@@ -41,6 +46,8 @@ uniform bool rain_detail = true;
 uniform vec3 tail_left;
 uniform vec3 tail_right;
 uniform bool braking = false;
+uniform vec4 traffic_left = vec4(0.0);  // xyz, intensity (0 when no local car)
+uniform vec3 traffic_right;
 varying vec3 wp;
 // Distance around the lap, remaining preview, speed warning, opacity.
 uniform vec4 guide = vec4(0.0);
@@ -73,7 +80,12 @@ void fragment() {
 	// Break up visible repetition: blend a second, differently scaled/offset sample by a slow mask.
 	vec2 uv2 = UV * tile * 0.61 + vec2(0.37, 0.19);
 	float pick = smoothstep(0.35, 0.65, texture(dapple, wp.xz * 0.006 + vec2(0.5, 0.2)).r);
-	vec3 tex = mix(texture(albedo_tex, uv).rgb, texture(albedo_tex, uv2).rgb, pick);
+	// Only filter the aggregate. Paint, guidance and markings keep full resolution.
+	vec2 dx = dFdx(uv);
+	vec2 dy = dFdy(uv);
+	float span = shutter_m * tile * (1.0 - smoothstep(6.0, 22.0, -VERTEX.z));
+	dy.y += sign(dy.y) * span * 0.61;
+	vec3 tex = mix(textureGrad(albedo_tex, uv, dx, dy).rgb, textureGrad(albedo_tex, uv2, dx * 0.61, dy * 0.61).rgb, pick);
 	float broad = texture(albedo_tex, UV * 0.017).g;
 	vec3 col = tex * albedo_tint * (0.62 + 0.5 * broad);
 	float lane = 1.0 - smoothstep(0.3, 1.0, abs(abs(x) - 1.7));
@@ -118,6 +130,22 @@ void fragment() {
 		shade = smoothstep(0.045, 0.72, cover) * (0.86 + 0.96 * smoothstep(0.15, 0.75, shade));
 	}
 	float shade_amount = shade * shade_strength;
+	// World-aligned crossed leaves and buildings, projected offline onto
+	// this exact grade. Keep filtering inside each strip's four-row apron.
+	float blocked = 0.0;
+	if (rail_cast > 0.0 && shade_layout.x != 0.0) {
+		float row = (shade_layout.x < 0.0 ? shade_layout.y - UV.y : UV.y) * 6.25;
+		row = clamp(row, 0.0, shade_layout.y * 6.25 - 0.001);
+		float tile_id = floor(row / 1016.0);
+		float column = tile_id * 64.0 + 32.0 + x * sign(shade_layout.x) * 6.25;
+		vec2 strip_uv = vec2(column * abs(shade_layout.x), (row - tile_id * 1016.0 + 4.0) / 1024.0);
+		float lod = clamp(log2(1.0 + end_aa * 48.0), 0.0, 2.0);
+		blocked = textureLod(road_shade, strip_uv, lod).r;
+		// A leaf extinguishes direct light, but cool diffuse skylight remains.
+		float penumbra = blocked * (1.0 - blocked);
+		blocked += penumbra * (grit - 0.50) * 1.45;
+		shade_amount = mix(0.41, 0.457, twilight) * blocked * (1.0 - 0.50 * packed_snow);
+	}
 	if (rail_cast > 0.0) {
 		// The 0.40–0.73 m W beam has an open lower section, interrupted
 		// only by its posts. Concrete barriers cast a solid shadow.
@@ -137,7 +165,11 @@ void fragment() {
 		shade_amount = max(shade_amount, rail * rail_cast);
 	}
 	shade_amount *= 1.0 - UV2.x;
-	col *= 1.0 - vec3(1.08, 0.94, 0.68) * shade_amount;
+	col *= 1.0 - vec3(1.14, 0.97, 0.68) * shade_amount;
+	// Keep the illuminated side distinct from the cooler ambient return.
+	if (shade_layout.x != 0.0) {
+		col *= mix(vec3(1.0), vec3(1.16, 1.13, 1.07), (1.0 - UV2.x) * (1.0 - packed_snow));
+	}
 	// Road and bank share a world-space cloud layer, independent of the chase camera.
 	if (cloud_shadow > 0.0) {
 		float cloud = texture(dapple, wp.xz * 0.0038 + TIME * vec2(0.002, -0.001)).r;
@@ -152,7 +184,7 @@ void fragment() {
 		float bounce = smoothstep(7.0, 22.0, range_m) * (1.0 - smoothstep(48.0, 92.0, range_m));
 		EMISSION = (vec3(0.28, 0.27, 0.24) * edge + centre_color * 0.12 * centre) * bounce;
 	}
-	NORMAL_MAP = mix(texture(normal_tex, uv).rgb, texture(normal_tex, uv2).rgb, pick);
+	NORMAL_MAP = mix(textureGrad(normal_tex, uv, dx, dy).rgb, textureGrad(normal_tex, uv2, dx * 0.61, dy * 0.61).rgb, pick);
 	// Fine aggregate still reads near the tyres. At a grazing angle soften it before it sparkles.
 	float facing = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
 	float grain = mix(0.15, 0.68, smoothstep(0.06, 0.45, facing)) * (1.0 - 0.35 * packed_snow);
@@ -175,23 +207,42 @@ void fragment() {
 		ROUGHNESS = mix(ROUGHNESS, 0.35, polished);
 		NORMAL_MAP_DEPTH *= 1.0 - 0.32 * polished;
 		SPECULAR += 0.18 * polished;
+		// The grazed glint travels with the view, not the centre line. The
+		// directional light handles the high preset with its real shadow map.
+		if (rail_cast > 0.0) {
+			vec3 view_ray = normalize(wp - CAMERA_POSITION_WORLD);
+			vec3 plane = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+			vec3 reflected = reflect(view_ray, plane);
+			float side_error = dot(reflected.xz, vec2(to_sun.z, -to_sun.x));
+			float slope_error = reflected.y - to_sun.y;
+			float band = 1.0 / (1.0 + side_error * side_error * 132.0 + slope_error * slope_error * 18.0);
+			float lit = (1.0 - smoothstep(0.02, 0.43, shade_amount)) * (1.0 - UV2.x);
+			float marking = max(edge, centre);
+			lit *= (1.0 - 0.8 * marking) * (solid_wall ? 0.42 : 0.8);
+			float fleck = clamp(0.13 + 0.94 * tex.g + 0.30 * grit, 0.0, 1.0);
+			EMISSION += vec3(1.0, 0.78, 0.46) * band * polished * fleck * lit
+				* smoothstep(0.58, 0.97, dot(reflected, to_sun)) * 0.84;
+		}
 	}
 	if (puddles > 0.0) {
 		float outside = (1.0 - UV2.x) * (1.0 - 0.83 * gutter);
 		ROUGHNESS = mix(ROUGHNESS, max(0.64, ROUGHNESS), UV2.x);
-		// Standing water collects in the wheel ruts and low patches: mirror-smooth, darker, and the
-		// asphalt grain disappears under it so the sky and shop lights reflect cleanly.
+		// The travelled line sheds water. Patched dips stay glossy longer than
+		// the exposed aggregate between them. Both follow the road in metres.
 		float low = texture(dapple, wp.xz * 0.021 + vec2(0.13, 0.71)).r * 0.65 + texture(dapple, wp.xz * 0.006).r * 0.35;
-		float water = smoothstep(1.0 - puddles, 1.0 - puddles + 0.12, low + 0.1 * lane) * (1.0 - max(edge, centre));
+		float cleared = tracks * (raining ? .94 : .61);
+		float basin = low + .045*lane + .078*verge - .236*cleared + (tex.g-.23)*.085;
+		float water = smoothstep(1.0 - puddles, 1.0 - puddles + 0.13, basin) * (1.0 - max(edge, centre));
 		water *= outside;
 		// damp rim around each puddle: darker, half-glossy asphalt
-		float damp = smoothstep(1.0 - puddles - 0.16, 1.0 - puddles + 0.02, low + 0.1 * lane) * (1.0 - water) * (1.0 - max(edge, centre));
+		float damp = smoothstep(1.0 - puddles - 0.16, 1.0 - puddles + 0.02, basin) * (1.0 - water) * (1.0 - max(edge, centre));
 		damp *= outside;
 		ALBEDO = mix(ALBEDO, ALBEDO * 0.83, damp);
 		ROUGHNESS = mix(ROUGHNESS, max(0.18, ROUGHNESS * 0.72), damp);
 		// Water is a dielectric. Keep the road visible under it even with a dark reflection sky.
 		ALBEDO *= 1.0 - 0.36 * water;
-		ROUGHNESS = mix(ROUGHNESS, 0.13, water);
+		ROUGHNESS = mix(ROUGHNESS, 0.155, water);
+		ROUGHNESS = mix(ROUGHNESS, max(0.49,ROUGHNESS), cleared*outside);
 		NORMAL_MAP_DEPTH = mix(grain, 0.08, water);
 		SPECULAR = mix(0.45, 0.58, water);
 		// A broad sky band and broken, narrower lights share the same water mask.
@@ -213,12 +264,23 @@ void fragment() {
 			ripple += (drops - 0.5) * 1.05;
 			sparkle *= 0.56 + 0.85 * drops;
 		}
-		float film = wet * sparkle * (1.0 - 0.72 * max(edge, centre));
-		vec3 sky = night_markings ? vec3(0.13, 0.23, 0.49) : vec3(0.26, 0.35, 0.49);
-		float solar = max(dot(tangent, to_sun), 0.0);
-		vec3 sunset = mix(vec3(0.34, 0.25, 0.44), vec3(1.0, 0.46, 0.18), solar * solar);
-		sky = mix(sky, sunset, twilight);
-		float glaze = mix(graze, 0.16 + 0.84 * graze, water);
+		float film = wet * sparkle * (1.0 - 0.72 * max(edge, centre)) * (1.0-.50*cleared);
+		vec3 mirrored = normalize(tangent + n*max(.01,slope + ripple*.126) + side*ripple*.063);
+		vec3 cloud = textureLod(reflection_sky, sky_uv(mirrored, to_sun), 4.5 - 1.89 * water).rgb;
+		vec3 sky = sky_radiance(cloud, mirrored, to_sun, twilight);
+		float visibility = 1.0;
+		vec3 enclosure = vec3(.046,.082,.066);
+		if (street_uv.z > 0.0) {
+			vec4 district = street_view(wp,mirrored);
+			visibility = district.x * (1.0-.76*district.w);
+			float evening = night_markings ? 1.0 : twilight;
+			float azimuth = max(dot(mirrored, to_sun), 0.0);
+			enclosure = street_return(district, wp + mirrored * district.z, evening, night_markings ? 0.0 : azimuth * azimuth);
+		} else if (crown_uv.z > 0.0) {
+			visibility = 1.0 - 0.92 * canopy_cover(wp, mirrored, 0.85);
+		}
+		sky = mix(enclosure,sky,visibility) * (night_markings ? .39 : .84);
+		float glaze = mix(graze, 0.18 + 0.82 * graze, water);
 		EMISSION += sky * glaze * film;
 		// Project the reflected view onto the local street walls. Near the
 		// verge the ray sees signs, further in it sees upper floors and sky.
@@ -252,6 +314,17 @@ void fragment() {
 				+ glint(tail_right - wp, n, tangent, side, slope, ripple, 0.23, 0.47);
 			shine += vec3(1.0, 0.018, 0.008) * rear * (braking ? 1.85 : 0.76);
 		}
+		// A real pair of rear lights, using the same wet film as our own.
+		// Bound their influence so the opposite leg of a hairpin stays dark.
+		if (traffic_left.w > 0.0 && rain_detail && raining) {
+			vec3 d = traffic_left.xyz - wp;
+			float r2 = dot(d, d);
+			if (r2 < 144.0) {
+				float red = glint(d, n, tangent, side, slope, ripple, 0.25, 0.51)
+					+ glint(traffic_right - wp, n, tangent, side, slope, ripple, 0.25, 0.51);
+				shine += vec3(1.0, 0.027, 0.009) * red * traffic_left.w * (1.0 - smoothstep(36.0, 144.0, r2));
+			}
+		}
 		EMISSION += shine * film;
 	}
 	// Dry concrete under cover. The broad sheen follows the paired ceiling
@@ -264,6 +337,14 @@ void fragment() {
 		wash += TUBE_COOL * (0.05 + 0.21 * verge);
 		EMISSION += wash * stone * UV2.x * (1.0 - 0.75 * max(edge, centre));
 	}
+	// Cut the shader's unshadowed direct highlight in the same place.
+	SPECULAR *= 1.0 - min(0.93, 2.25 * shade_amount);
+	if (golden_hour && solid_wall) {
+		// Preserve enough headroom for the broken centre paint in the canyon.
+		SPECULAR *= 0.38;
+		ROUGHNESS = max(ROUGHNESS, 0.41);
+	}
+	ROUGHNESS = mix(ROUGHNESS, max(ROUGHNESS, 0.78), blocked * (1.0 - UV2.x));
 	// World-anchored chevrons use the road's own depth, slopes and surface.
 	// No extra draw pass, texture reads or scrolling geometry.
 	if (guide.w > 0.0 && line_sample.y > 0.0) {

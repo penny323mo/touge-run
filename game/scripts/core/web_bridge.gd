@@ -104,6 +104,28 @@ func remember_language(lang: String) -> void:
 		JavaScriptBridge.eval("try { localStorage.setItem('touge-language', %s) } catch (_) {}" % JSON.stringify(lang), true)
 
 
+# Godot writes user:// through an asynchronous filesystem on the web. Cache
+# only this small display choice synchronously so that even an immediate reload
+# can recover the last successful Apply. Never mirror the save or ghost data.
+static var _touch_fade := -1
+
+
+static func touch_fade(fallback: int) -> int:
+	if not OS.has_feature("web"):
+		return fallback
+	if _touch_fade < 0:
+		var saved: Variant = JavaScriptBridge.eval("(() => { try { return localStorage.getItem('touge-touch-fade') } catch (_) { return null } })()", true)
+		if saved is String and saved.is_valid_int() and int(saved) >= 0 and int(saved) <= 100:
+			_touch_fade = int(saved)
+	return _touch_fade if _touch_fade >= 0 else fallback
+
+
+static func remember_touch_fade(value: int) -> void:
+	if OS.has_feature("web"):
+		_touch_fade = clampi(value, 0, 100)
+		JavaScriptBridge.eval("try { localStorage.setItem('touge-touch-fade', '%d') } catch (_) { try { localStorage.removeItem('touge-touch-fade') } catch (_) {} }" % _touch_fade, true)
+
+
 static func finish_launch() -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.__tougeStartup && window.__tougeStartup.close()", true)

@@ -29,6 +29,10 @@ func load_saved() -> void:
 
 func save() -> bool:
 	var values := {"pedals_left": left}
+	# Commit the old effective master with the first layout edit. Otherwise
+	# customising one pedal would trigger legacy migration on the next run.
+	if SaveService.number(TouchControls.FADE_KEY, -1) == -1:
+		values[TouchControls.FADE_KEY] = TouchControls.saved_fade()
 	for i in PEDALS.size():
 		var key := "pedal_%s_" % KEYS[i]
 		values[key + "size"] = sizes[i]

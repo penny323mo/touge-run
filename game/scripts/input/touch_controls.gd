@@ -12,6 +12,9 @@ const STICK_DEADZONE := 0.07
 const STICK_CURVE := 1.35  ## > 1 = finer control near the centre
 
 var touch: TouchState
+const FADE_KEY := "touch_transparency"
+const DEFAULT_FADE := 40
+var fade := DEFAULT_FADE
 var snow_contrast := false
 var pedals := PedalLayout.new()
 var preview := false
@@ -42,6 +45,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_font = ThemeDB.fallback_font
 	pedals.load_saved()
+	fade = saved_fade()
 	visible = preview or DisplayServer.is_touchscreen_available()   # keyboard-only desktops get a clean screen
 	get_viewport().size_changed.connect(_resize)
 	_layout()
@@ -179,6 +183,37 @@ const ACCENT := {
 }
 
 
+static func saved_fade() -> int:
+	# Migrating an already dimmed pedal layout must not dim it a second time.
+	var saved := WebBridge.touch_fade(SaveService.number(FADE_KEY, -1))
+	if saved == -1:
+		for key: String in PedalLayout.KEYS:
+			if SaveService.number("pedal_%s_alpha" % key, 10) < 10:
+				return 0
+		return DEFAULT_FADE
+	return clampi(saved, 0, 100)
+
+
+static func visibility_label(percent: int) -> String:
+	return "%s   %d%%" % [Loc.t("BUTTON TRANSPARENCY"), percent]
+
+
+func face_alpha(ctl: int, down: bool) -> float:
+	var ink := clampf(1.0 - fade * 0.01, 0.0, 1.0)
+	if ctl in TouchState.EDGE_CONTROLS:
+		return maxf(ink, 0.5)
+	return maxf(ink, 0.32) if down else ink
+
+
+func mark_alpha(local: float, strength: float, held: bool) -> float:
+	# At zero master transparency retain every original pedal's contrast.
+	# Gradually reveal a held icon as its unpressed surface disappears.
+	var mark := local * sqrt(strength)
+	if held:
+		mark = maxf(mark, lerpf(minf(local, .78), .78, smoothstep(0.0, 70.0, float(fade))))
+	return mark
+
+
 func _draw() -> void:
 	if touch == null or suppressed:
 		return
@@ -188,24 +223,31 @@ func _draw() -> void:
 		var down := touch.is_down(c)
 		var acc: Color = ACCENT[c]
 		var i := PedalLayout.PEDALS.find(c)
-		var a := pedals.opacity_percent(i) / 100.0 if i >= 0 else 1.0
+		var global := face_alpha(c, down)
+		if global <= 0.0:
+			continue
+		var local := pedals.opacity_percent(i) / 100.0 if i >= 0 else 1.0
+		var a := local * global
+		var mark := mark_alpha(local, global, down)
 		# The visual face moves inside the same hit circle. Keep the pressed
 		# fill and the icon change readable even when colour is hard to see.
 		var face := rad * (0.94 if down else 1.0)
-		var rim := Color(acc, (1.0 if down else 0.84) * a)
-		var keyline := Color(0.02, 0.04, 0.07, (0.80 if snow_contrast else 0.54) * a)
-		draw_circle(centre, rad + (5.0 if snow_contrast else 3.0), keyline)
+		var rim := Color(acc, (1.0 if down else 0.84) * mark)
 		var ink := Color(0.026, 0.069, 0.115, (0.57 if i >= 0 else 0.62) * a)
 		if down:
 			ink = Color(acc, 0.82 * a)
 		elif i >= 0:
 			ink = Color(ink.lerp(acc, 0.105), ink.a)
+		# Two overlapping fills otherwise hide more scenery than requested.
+		# Scale their combined opacity linearly, including on the snow course.
+		var key_alpha := (0.80 if snow_contrast else 0.54) * local * (global - ink.a) / (1.0 - ink.a)
+		draw_circle(centre, rad + (5.0 if snow_contrast else 3.0), Color(0.02, 0.04, 0.07, key_alpha))
 		draw_circle(centre, face, ink)
-		draw_arc(centre, face, 0.0, TAU, 56, Color(rim, a * (0.85 if i < 0 else 0.63)), 2.3, true)
+		draw_arc(centre, face, 0.0, TAU, 56, Color(rim, mark * (0.85 if i < 0 else 0.63)), 2.3, true)
 		if i >= 0:
 			draw_arc(centre, face - 3.0, -2.39, -0.75, 22, rim, 6.0 if down else 4.2, true)
 			draw_arc(centre, face - 3.0, 0.94, 2.20, 18, rim, 4.0, true)
-		var fg := Color(0.018, 0.045, 0.068, a) if down else Color(1, 1, 1, a)
+		var fg := Color(0.018, 0.045, 0.068, mark) if down and a > 0.5 else Color(1, 1, 1, mark)
 		_draw_icon(c, centre, face, fg)
 	_draw_stick()
 
@@ -252,22 +294,25 @@ func _draw_stick() -> void:
 	var active := _stick_finger != -1
 	var origin := _stick_origin if active else _stick_home
 	var knob := _stick_knob if active else _stick_home
-	var a := 1.0 if active or snow_contrast else 0.82
+	var strength := face_alpha(Ctl.STICK, active)
+	if strength <= 0.0:
+		return
+	var a := (1.0 if active or snow_contrast else 0.82) * sqrt(strength)
 	var r := _stick_radius
-	draw_circle(origin, r + (5.0 if snow_contrast else 2.0), Color(0.016, 0.042, 0.074, 0.70 * a))
+	draw_circle(origin, r + (5.0 if snow_contrast else 2.0), Color(0.016, 0.042, 0.074, 0.70 * a * sqrt(strength)))
 	draw_arc(origin, r, 0.0, TAU, 48, Color(0.8, 0.91, 1, 0.68 * a), 2.5, true)
 	var amount := (knob.x - origin.x) / r
 	for j in range(-4, 5):
 		var v := Vector2.UP.rotated(j * 0.235)
 		var hot := j != 0 and signf(amount) == signf(j) and absf(amount) * 4.0 >= absf(j) - 0.5
-		var mark := Color("58efcf") if hot else Color(0.86, 0.93, 1, 0.48 * a)
+		var mark := Color(Color("58efcf"), a) if hot else Color(0.86, 0.93, 1, 0.48 * a)
 		draw_line(origin + v * r * (0.75 if j == 0 else 0.81), origin + v * r * 0.91, mark, 4.0, true)
 	for side: float in [-1.0, 1.0]:
 		var c := origin + Vector2(side * r * 0.73, 0)
 		var s := r * 0.118
-		var tint := Color("63f5cd") if amount * side > 0.08 else Color(1, 1, 1, 0.84 * a)
+		var tint := Color(Color("63f5cd"), a) if amount * side > 0.08 else Color(1, 1, 1, 0.84 * a)
 		draw_polyline(PackedVector2Array([c + Vector2(-side*s*0.4, -s), c + Vector2(side*s*0.48, 0), c + Vector2(-side*s*0.4, s)]), tint, 4.0, true)
 	if active:
-		draw_line(origin, knob, Color("60e5cc99"), 9, true)
-	draw_circle(knob, r * 0.44, Color("c5f7eede") if active else Color("c0d7ed38"))
+		draw_line(origin, knob, Color(Color("60e5cc"), 0.6 * a), 9, true)
+	draw_circle(knob, r * 0.44, Color(Color("c5f7ee"), 0.87 * a) if active else Color(Color("c0d7ed"), 0.22 * strength))
 	draw_arc(knob, r * 0.44, 0.0, TAU, 40, Color(0.89, 0.96, 1.0, 0.95 * a), 3.0, true)

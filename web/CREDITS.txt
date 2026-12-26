@@ -12,6 +12,13 @@ Textures, sky panorama and tree sources: Poly Haven — CC0 1.0 — https://poly
   forrest_ground_01, leafy_grass, rectangular_facade_tiles_02, snow_02,
   kloofendal_48d_partly_cloudy_puresky, kloofendal_misty_morning_puresky, kloofendal_overcast_puresky,
   qwantani_dusk_2_puresky, jacaranda_tree, island_tree_02
+  Map services and data available from U.S. Geological Survey, National Geospatial Program.
+  Elevation contours are adapted from n49w122 (2025-08-13) for fictional routes, without USGS endorsement.
+  Cliff Side by James Ray Cock, Jenelle van Heerden and Dario Barresi, https://polyhaven.com/a/cliff_side
+  Rock Face 04 by Dimitrios Savva, https://polyhaven.com/a/rock_face_04
+  CC0, relief and weathering masks for the ridgelines
+  Fir Tree 01, branch and bark textures by Rob Tuytel and Rico Cilliers
+  https://polyhaven.com/a/fir_tree_01 (CC0), used in the original roadside grove
 
 Engine: Godot Engine 4.7.2 — MIT — https://godotengine.org/license
 Sport Coupe, Street Sedan, V8 Muscle, Hyper GT, Aero Pod, Streamliner and Tofu Hatch use original Touge Run geometry.

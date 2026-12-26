@@ -385,3 +385,330 @@
 | REMAINING ISSUES | iPhone 實體硬件、主畫面、長玩熱度及玩家偏好未驗。無更改或使用真實玩家資料 |
 | NEXT PRIORITY | 有實機時照 [T5](../../IPHONE_TEST_CHECKLIST.md) 進行首啟動、連跑、觸控同聲音驗收 |
 | VERDICT | PARTIAL PASS |
+
+## R11-0　2026-12-24　DISCOVER → PLAN
+
+源碼 23eaf7d，正式包 cbc0c86e。實際玩兩隻遊戲，記錄手機預設畫質、日落逆光、路旁細節及時速變化。先核對 94 項發行清單，獨立保存快速試玩、油門及煞車錄影、13 組固定鏡頭，無改動玩家內容。第一輪並行截圖超時，獨立重試全部成功。完整圈另列。狀態 PARTIAL PASS，未驗證嘅真機觀感保留 UNVERIFIED。下一輪先實作 V25–26。
+
+### R11a–d　手機追車視角及街面　2026-12-24
+
+| 欄位 | 實際結果 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11a–d · IMPLEMENT → VERIFY · 23eaf7d 隔離試作，未發布 |
+| OBJECTIVE | 低陽受地形遮擋，近處有速度參照，中遠景有層次，城市逐間店有空間 |
+| ACTUAL IMPROVEMENTS | 按樹卡透明度和大廈位置離線投影，天空加入現有雲層，側光連動車身，電桿、護坡及盤山樓群。刪除鏡頭前白色飛線，改按車速取樣近處材質，低檔及穩定鏡頭關閉。 |
+| BEFORE / AFTER EVIDENCE | r11/base、trial-a、trial-b、trial-c、trial-d。山路 90 m、253 m，市區 72 m、65 m。study/showcase 與 trial-d/showcase 為兩版夜街側視角。探索圖於 GO 後約 1.8 秒，正式驗收用 5.5 秒。 |
+| TEST RESULTS / PERFORMANCE COMPARISON | R11a 初輪單元通過，C/D 各鏡頭無瀏覽器錯誤。90 m 山路繪圖 239 → 243，市區 267 → 267。P9 尚未完成，無效能結論。原版夜圈有 62 ms 單幀，重跑最大 26 ms，兩份保留。 |
+| QUALITY SCORE CHANGES | 暫不重評，等最終版本 |
+| REGRESSIONS / REMAINING ISSUES | A 版夕陽過曝，B–C 修正。C 版多間店受到牆身遮擋，D 按各店實際牆線修正。需補反向、長圈、觸控、前景動態及真機。 |
+| NEXT PRIORITY / VERDICT | G11 車流。PARTIAL PASS |
+
+### R11e–m　2026-12-24　車流、首頁及追近判斷
+
+| 項目 | 收據 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11e–m · VERIFY → REVIEW · 基於 23eaf7d，測試匯出 e301c6e2。原正式站 cbc0c86e |
+| OBJECTIVE | 令新玩家即刻接觸車流，令車尾有足夠線索辨認速度同可用空間，首頁交接連貫 |
+| ACTUAL IMPROVEMENTS | 加日落車流，乾淨貼身可連續計數。三部普通車由 C++ 重建，變速會轉輪、減速著燈、按明暗及隧道變化。快速追近時由小型提示幫玩家辨認距離，保留原有盲區，唔推車唔煞車。用同一個實時車房嘅首幀，交接後仍然緩慢運鏡。 |
+| BEFORE / AFTER EVIDENCE | r11/trial-f/traffic/run-event1.jpg → trial-k/traffic/run-event1.jpg，約 6.85 s。trial-h/home → trial-k/landing/*.jpg 及 wide-handover.webm。trial-k/closing/before-5950.jpg → trial-m/closing/chase-5950.jpg，同為 6,049 ms。 |
+| TEST RESULTS | 240 個單元，包括 21 條路、1,054 支電桿、16,604 個外露坡位。TRK-02 變線 7/7 無撞、2 次貼身、651 個減速樣本均著燈。追尾前 1.90 s 出現提示。48 組出彎重試通過。WebKit 追車、車頭及暫停恢復分開驗。 |
+| PERFORMANCE COMPARISON | 車流包 2,483,148 → 508,920 bytes，單車 4,772–4,852 個三角形，428 個投影三角形。唔用可見幾何量推斷幀率。新版全圈數據未齊。 |
+| QUALITY SCORE CHANGES | 自評街車 51 → 73。車燈、車輪及車色可分辨，仍然只有三個車身，未驗玩家重玩行為。 |
+| REGRESSIONS | R11h 手機直向裁走車頭，R11i 平板遮擋，R11k 已修。R11l 原生跨輪測試發現型別解析失敗，修正後再驗。中文缺字、驗證過早假設 4.5 秒未追近，已按實拍同字庫調整。失敗檔案分開保留。 |
+| REMAINING ISSUES / NEXT PRIORITY / VERDICT | 等待固定版完整回歸、效能、同來源升級、獨立覆核及發布讀回。真機未驗。PARTIAL PASS |
+
+## R11n　2026-12-24
+
+| 項目 | 收據 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11n · VERIFY → REVIEW → ITERATE · 23eaf7d 上嘅隔離改動。遊戲 d8477f38，舊正式包 cbc0c86e |
+| OBJECTIVE | 消除森林牆頂穿樹，令車流、護坡、氣氛及進場改動喺實際畫面同操作上有證據 |
+| ACTUAL IMPROVEMENTS | 保留同一棵樹嘅位置及影，喺 TRK-02 約 506 m 兩邊漸低護坡。加 23 組本機原圖對照、6 組手機滑動對照同原速行駛實錄 |
+| BEFORE / AFTER EVIDENCE | [23 組原圖](../../../evidence/web/evolution-20261224/r11/all-scenes.html) · [穿牆](../../../evidence/web/evolution-20261224/r11/candidate1/banks/forestBank.jpg) → [修正](../../../evidence/web/evolution-20261224/r11/candidate/banks/forestBank.jpg) · [追近](../../../evidence/web/evolution-20261224/r11/candidate/closing/chase-5950.jpg) → [連續兩次](../../../evidence/web/evolution-20261224/r11/candidate/sunset/run-clear2.jpg) |
+| TEST RESULTS | C++ 7 架玩家車、3 架街車、21 條賽道太陽遮罩重建對照通過。T0、240 項單元、15 項場景、50 項路線、24 組擦欄、48 組出彎同其餘 T2 全數通過，無引擎錯誤。獨立檢查後補嘅 V27 由 239/240 到 240/240，16 條有護坡路線都符合基點限制。沿中線實跑兩個有效成績 93,046 / 93,190 ms，重新載入及重試正確保留前一場。 |
+| PERFORMANCE COMPARISON | 基本包 22,769,884 → 23,018,240 bytes。WebKit 煞車測試舊 59.41 → 29.13 → 51.74，新 60.40 → 29.61 → 51.00 km/h，取樣偏差 8–25 ms，唔解讀為性能改變。完整圈另列 |
+| QUALITY SCORE CHANGES | 視覺 SELF-REVIEW，上輪街車 73 維持。護坡只修正局部穿插，無獨立加分 |
+| REGRESSIONS | 雨夜與黃昏兩組車流初次取樣偏差超出限制，保留原圖後首輪補拍都符合。直屏轉橫唔會自己起跑，測試改成等候遙測就緒並實按「繼續」。匯入測試產生 4 份圖片索引，打包器拒收，移出隔離索引後 45 個遊戲檔案完全符合原校驗。上下對照片第一次超出檔案限制，第二次保留所有幀重新編碼 |
+| REMAINING ISSUES / NEXT PRIORITY / VERDICT | 連續重試、跑圈表現、揀線對照、正式包同升級測試仍需完成。PARTIAL PASS |
+
+## R11o　由行車選線發現終點假障礙　2026-12-24
+
+| 項目 | 觀察 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11o · VERIFY → REVIEW → ITERATE · 23eaf7d 上嘅隔離修改，第一個完整封裝 2ff951f6，遊戲 d8477f38。未發布此包 |
+| OBJECTIVE | 檢查超車回饋、揀線回報、圖庫、首載同連玩穩定性 |
+| ACTUAL IMPROVEMENTS | 日間 TRK-01 同一輔助及油門策略，調整入彎及避車目標後，乾淨超越 1 → 5，接觸 9 → 1，有效時間 93.046 → 92.095 s。兩個較早嘅走法有 5 及 3 次接觸，保留失敗。自動測試駕駛提前知道車流行程 |
+| BEFORE / AFTER EVIDENCE | [選線、實錄及成績](../../../evidence/web/evolution-20261224/r11/notes/traffic.md) · [兩頁舊圖庫及開車](../../../evidence/web/evolution-20261224/r11/album-4/links/readback.json) · [19 組相片](../../../evidence/web/evolution-20261224/r11/album-4/history/result.json) |
+| TEST RESULTS | G11b 及 V30–31 本機通過。[獨立覆核](../../../evidence/web/evolution-20261224/r11/qa/review-2.md) 指出舊相片頁仍欠實際上車驗證，補回 05 同 07 之後通過。WebKit 舊版更新到 2ff951f6 保留設定及新車流包 |
+| PERFORMANCE COMPARISON | [每版七場](../../../evidence/web/evolution-20261224/r11/notes/pace.md) 由起步至衝線，導航至 GO 中位 8,977 → 9,107 ms。新包最大 Draw 增幅 1.72%，車流 -15.80%。新包雨夜 63 ms、城市黃昏 99 ms 各一次，無同期着色器連結，舊包雨夜 62 ms 一次。第二次雨夜 26 → 27 ms 最慢一幀。錯峰試跑可能受負載差異影響，無改善結論。[連跑及輸入](../../../evidence/web/evolution-20261224/r11/notes/resources.md) |
+| QUALITY SCORE CHANGES / REGRESSIONS | 揀線測試證實有得選擇，未做真人評分。實跑重現 [已過線街車疊埋](../../../evidence/web/evolution-20261224/r11/candidate/player/valid-hits9.jpg) 同錯誤警告，屬原有終點車位上限同新預警互動。目前版本取消發布 |
+| REMAINING ISSUES / NEXT PRIORITY / VERDICT | 繼續 G13、V32，同時段交替跑圈及正式站驗證。PARTIAL PASS |
+
+## R11p–q　終點同環道車流　2026-12-24
+
+| 項目 | 觀察 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11p–q · VERIFY → REVIEW → ITERATE · 23eaf7d 加工作區修改。遊戲由 d8477f38 經 0611aef1、fbdd9676 到 f49ecbeb |
+| OBJECTIVE | 消除假障礙、衝線之後先會撞到嘅警告同跨圈接觸，保留真正追尾及起終點附近碰撞 |
+| ACTUAL IMPROVEMENTS | 普通車過線後繼續駛離。預計接觸遲過完場時唔顯示紅黃框。解決另一圈已隱藏嘅車仍然可以撞到玩家。TRK-09 正逆向分別 10、13 次隱藏碰撞降至 0、0。保留原有車數、可見距離同正常接觸 |
+| BEFORE / AFTER EVIDENCE | [靜止車陣](../../../evidence/web/evolution-20261224/r11/candidate/player/valid-hits9.jpg) → [已通過終點](../../../evidence/web/evolution-20261224/r11/release/player/valid-approach-996.jpg) · [預警前後抽樣](../../../evidence/web/evolution-20261224/r11/notes/finish.md) · [同一起跑五秒原速對照](../../../evidence/web/evolution-20261224/r11/qa/ring/compare.mp4) · [修正前後速度](../../../evidence/web/evolution-20261224/r11/notes/ring.md) |
+| TEST RESULTS | G13、G13b、G14 先失敗後修正。[獨立覆核終點](../../../evidence/web/evolution-20261224/r11/qa/review-3.md) · [獨立覆核環道](../../../evidence/web/evolution-20261224/r11/qa/review-4.md)。固定物理步長七場全程共 62 次接觸均有在場車輛。WebKit 約 4.93 秒舊版 84、新版 131 km/h。一樣位置及操作，碰撞後行車路徑會分開 |
+| PERFORMANCE COMPARISON | 基礎包 22,769,884 → 23,019,008 bytes，+1.09%。上面係車速，無用嚟判斷幀率。最終版 P9 另錄 |
+| QUALITY SCORE CHANGES | 車流接觸可信度屬功能判準，合格先交付。無用車速換算主觀分數 |
+| REGRESSIONS | 0611aef1 仍然有過早警告。跨圈問題可喺 G13b 版本重現。G14 初次測試跳過全列街車而重設連擊，保留失敗並改成單車重現，再用全場驗證。逆向環道總接觸 15 → 17，無聲稱所有碰撞減少 |
+| REMAINING ISSUES | 固定步長、瀏覽器模擬同獨立覆核都唔能夠推算真機反應 |
+| NEXT PRIORITY | 保留 f49ecbeb。以此包重建原速、同鏡頭證據及車流實跑 |
+| VERDICT | PASS |
+
+## R11r　最終相簿　2026-12-24
+
+| 項目 | 觀察 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11r · VERIFY → REVIEW → ITERATE · 23eaf7d 工作區。f49ecbeb 同一遊戲，對照頁封裝 f7634d00 → 41e34a23 |
+| OBJECTIVE | 首個畫面即時有新舊對照，保留影片、完整相片同舊車款入口 |
+| ACTUAL IMPROVEMENTS | 打開時先載入兩張睇緊嘅圖。圖片無回應時有重試提示，舊請求遲到唔會覆蓋最新選擇。拖動前後無另發遊戲大檔、影片請求 |
+| BEFORE / AFTER EVIDENCE | [首次 Chromium 橫屏失敗](../../../evidence/web/evolution-20261224/r11/album-5/touch/qa.log) · [舊版請求順序](../../../evidence/web/evolution-20261224/r11/qa/v33/red/log) → [修正後觸控](../../../evidence/web/evolution-20261224/r11/album-6/touch/results.json) · [慢線重試](../../../evidence/web/evolution-20261224/r11/qa/v33/slow/qa.log) · [手機相簿實拍](../../../evidence/web/evolution-20261224/r11/album-6/album/wide-open.jpg) |
+| TEST RESULTS | [23 組同場對比](../../../evidence/web/evolution-20261224/r11/release-scenes.html) 全數核對，另有六組可拖動對照，兩段實拍影片。[本機舊版更新](../../../evidence/web/evolution-20261224/r11/album-6/reload/update.json) 保留自訂設定。05、07 實際進入車房再開車。六尺寸、兩引擎觸控、轉向、19 組舊圖庫及[獨立封裝覆核](../../../evidence/web/evolution-20261224/r11/qa/review-5.md) 通過 |
+| PERFORMANCE COMPARISON | 先到達嘅相異圖由新主圖及第二場縮圖，改成同一對主圖。刻意延誤單張圖時兩邊約 12.1 秒提供重試。遊戲 45 個檔案無變更，無宣稱載入或幀率變快 |
+| QUALITY SCORE CHANGES | 只就功能判準評定。真機接受度未評分 |
+| REGRESSIONS | 首版 Chromium 844 × 390 等候 30 秒仍未顯示對照圖。只確認主圖請求排後及當次伺服器未收到第七個 JPG，未證實底層中斷原因 |
+| REMAINING ISSUES | 正式站同本機屬獨立驗收 |
+| NEXT PRIORITY | 完整場次、效能、更新及正式站核對 |
+| VERDICT | PASS |
+
+### R11s　轉波及提示字形
+
+| 項目 | 結論 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11s，P10 診斷及 HUD 覆核。23eaf7d 工作副本，f49ecbeb → 421f311a |
+| OBJECTIVE | 移走第一次轉波同貼身提示觸發嘅重複貼圖上載，保持字形同位置 |
+| ACTUAL IMPROVEMENTS | 預備階段逐粒畫置中波檔數字，車流模式預備貼身距離及連擊。無更改車輛物理、分數或畫質 |
+| BEFORE / AFTER EVIDENCE | [舊版重現](../../../evidence/web/evolution-20261224/r11s/notes/old-launch.log) · [單項及完整修正](../../../evidence/web/evolution-20261224/r11s/notes/launch.md) · [R 至五波全圖](../../../evidence/web/evolution-20261224/r11s/qa/dial/index.html) |
+| TEST RESULTS | WebKit 27.2。黃昏中英文、晴天山路、雨夜市區、日落車流五個實際場景。獨立 [Sol 覆核](../../../evidence/web/evolution-20261224/r11s/qa/review-hud.md) 後按收到嘅提醒補拍舊、新共 12 張用鍵盤駕駛嘅原圖。六個字形遮罩各有不同，兩版之間 [差異均為零](../../../evidence/web/evolution-20261224/r11s/qa/dial/verify.log)。儀表所在連結喺 320、390、1280 px 均可讀 |
+| PERFORMANCE COMPARISON | 所有診斷開頭 4.8 秒各由三次降至零。九架車一段 27.2 秒共 16 → 0 次，減少嘅 WebGL 上載參數資料量 12.5 MiB。兩次實際撞車各一次、0.87 m 同 0.46 m 兩次貼身、最高連續兩次 |
+| QUALITY SCORE CHANGES | 波檔顯示保持原樣，無調高畫面或手感分數 |
+| REGRESSIONS / REMAINING ISSUES | [首輪 14 場實測](../../../evidence/web/evolution-20261224/r11s/notes/release-pace-initial.md) 仍有啟動及幀時間超標。唔用診斷或擷取畫面嘅影片代替實時效能 |
+| NEXT PRIORITY | 量度完整圈、成績保留、連續換場同發布套件 |
+| VERDICT | PASS（P10 指定上載及畫面）。整體發行另列 |
+
+### R11s　遊戲內容同存檔　2026-12-24
+
+| 項目 | 結果 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11s · VERIFY → REVIEW　基底 23eaf7d 工作樹，遊戲 421f311a，封裝 c7444fb2 |
+| OBJECTIVE | 玩家可以喺山道提早揀位、判斷前車動向，衝線同跨圈唔受隱藏車影響。實際跑成績後重開保留原有紀錄 |
+| ACTUAL IMPROVEMENTS | 三款街車有獨立輪圈、尾燈同車影，近距追尾提示跟相對速度。21 條路線有日光及黃昏遮蔭。落旗前多餘提示、車陣同環道隱藏撞車有針對修正。P10 預載修正後以同一遊戲匯出重驗 |
+| BEFORE / AFTER EVIDENCE | [23 組原圖](../../../evidence/web/evolution-20261224/r11s/release-scenes.html) · [上 R10、下 R11s 行車對照](../../../evidence/web/evolution-20261224/r11s/final-release/web/sunset/b0aff7174bff59617679.mp4) · [貼身連續兩次](../../../evidence/web/evolution-20261224/r11s/final-release/web/sunset/d663ca590286bc54eb3f.mp4) · [R11p 與 R11s 跨圈](../../../evidence/web/evolution-20261224/r11s/qa/ring/compare.mp4) |
+| TEST RESULTS | [同版改走線](../../../evidence/web/evolution-20261224/r11s/notes/traffic-final.md) 93.352 → 91.397 秒，乾淨超越 1 → 5、接觸 7 → 2，三次貼身。沿中線另一次重試 93.817 秒。同場[終點取樣](../../../evidence/web/evolution-20261224/r11s/notes/finish.md)無最後 1% 追近誤報。[舊版完賽、新版再跑、單彎再重開](../../../evidence/web/evolution-20261224/r11s/notes/carry.md)保留 89.416 秒、四連彎及影子車 895 個取樣。[原生回歸](../../../evidence/web/evolution-20261224/r11s/notes/native.md)無引擎錯誤 |
+| PERFORMANCE COMPARISON | [基礎包](../../../evidence/web/evolution-20261224/r11s/notes/package.md) +249,364 bytes，車流包 −1,974,228 bytes，各路線包合計 +4,846,028 bytes。檔案總量同實際載入量分開。幀時間及連續換場獨立評定 |
+| QUALITY SCORE CHANGES | [十六項自評](CURRENT_STATE.md)沿用 R11r，R11s 無另外加分。光影 55 → 77、空間 57 → 75、整體完成度 65 → 74。測試操作預知車流位置，唔代表玩家手感及重玩率 |
+| REGRESSIONS | [舊行車缺陷同逐版修正](../../../evidence/web/evolution-20261224/r11/README.md)。本機未見新紀錄遺失。影子車核對載入狀態及數量，未逐點比較。首次效能超標另列 |
+| REMAINING ISSUES | 真手機開場、長時間溫度、手指延遲、主觀音效及玩家留存 UNVERIFIED |
+| NEXT PRIORITY | 連續換場、完整圈比較及發布覆核 |
+| VERDICT | PASS |
+
+### R11s　開場、車房及連玩
+
+| 項目 | 結果 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11s · VERIFY　23eaf7d 工作樹，遊戲 421f311a，封裝 c7444fb2 |
+| OBJECTIVE | 驗清楚入場交接有無閃黑及變向，燈房同自選賽事保留正確車輛，連續行駛唔需要重載 |
+| ACTUAL IMPROVEMENTS | 讓封面同遊戲中嘅紅色 GT 保持方向、大小、光向。實際入場後可切返日光，獨立確認舊車控制仍正常 |
+| BEFORE / AFTER EVIDENCE | [R10 首頁](../../../evidence/web/evolution-20261224/r11s/base/first/home.jpg) → [現時首幀](../../../evidence/web/evolution-20261224/r11s/final/landing/wide-1.jpg) · [即時 3D](../../../evidence/web/evolution-20261224/r11s/final/landing/wide-2.jpg) · [原速交接](../../../evidence/web/evolution-20261224/r11s/final/landing/wide-handover.webm) |
+| TEST RESULTS | [七個尺寸、八個車位、四款車燈房切換](../../../evidence/web/evolution-20261224/r11s/notes/garage.md)。錄影由快試掣同車身出現後起計，180 幀無閃黑。兩版分別用新分頁跑 TRK-01 至 03，每條路即場重試，共十二場，全部完成，無錯誤或繪圖環境失效 |
+| PERFORMANCE COMPARISON | [P6](../../../evidence/web/evolution-20261224/r11s/notes/release-resources.md) 兩版各按油門 10 次，亮燈中位 19.35 → 19.20 ms。結算後實體佔用按場次配對，renderer、GPU 進程差額中位 +19.5 MiB、+16.5 MiB。各自重試達到覆查條件均為 0/3。未宣稱效能提升 |
+| QUALITY SCORE CHANGES | R11r 自評分數不變 |
+| REGRESSIONS | 第六場 renderer 實體佔用 671 → 741 MiB，+70 MiB、+10.4%，未同時超出兩個條件。保留所有進程讀數，[記憶體換出係全機統計](../../../evidence/web/evolution-20261224/r11s/notes/continuous.md) |
+| REMAINING ISSUES | P6 觀察涵蓋兩次各約八分鐘。唔能夠排除更長時間或手機嘅問題 |
+| NEXT PRIORITY | 交替次序再驗 WebKit，分辨重現路段同偶發停頓 |
+| VERDICT | PASS |
+
+### R11s　行車途中上載與整場停頓
+
+| 項目 | 結果 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11s · VERIFY → REVIEW　23eaf7d 工作樹，遊戲 421f311a，封裝 c7444fb2 |
+| OBJECTIVE | 查明換波時上載是否減少，行車及起步有無穩定惡化，完整保留異常場次 |
+| ACTUAL IMPROVEMENTS | [頭 4.8 秒](../../../evidence/web/evolution-20261224/r11s/notes/road-uploads.md)每場三次上載減至零，22 對全部一致。完整圈 TRK-01 / 04 由 12–16 次減至 2 次，TRK-02 車流由 10 減至 5 次。無因此更改畫質、檔位規則或剎車 |
+| BEFORE / AFTER EVIDENCE | [逐場原始資料](../../../evidence/web/evolution-20261224/r11s/notes/release-pace.md) · [互動幀時間](../../../evidence/web/evolution-20261224/r11s/frame-time.html) · [起步各段](../../../evidence/web/evolution-20261224/r11s/notes/boot-stages.md) · [首輪七對](../../../evidence/web/evolution-20261224/r11s/frame-time-initial.html)。圖表手機 WebKit、320 及 1280 像素 Chromium [操作驗證](../../../evidence/web/evolution-20261224/r11s/notes/chart-ui.log) |
+| TEST RESULTS | WebKit 27.2、844 × 390、DPR 3，全新分頁正常時鐘領航，22 對各自完場，213,605 個幀間距。R10 共 17/22 場達四項，R11s 共 19/22 場，若計埋無超過 50 ms 嘅幀則分別 12 同 14 場。無遊玩中新增着色器連結或改變顯示比例 |
+| PERFORMANCE COMPARISON | [四組獨立結果](../../../evidence/web/evolution-20261224/r11s/notes/cohorts.md)。日夜四場導航至 GO 中位差首輪 +56.6%，反序 +12.4%，較低負載組 −9.0%。最後五對 R10 最慢 56 ms，新版 30 ms。全機負載中途有改變，唔作載入或整體效能提升結論 |
+| QUALITY SCORE CHANGES | 不變。技術量度唔轉換成玩家分數 |
+| REGRESSIONS | 首輪新版 48 幀超過 50 ms，最長 1,891 ms。其後各組分別 3、3、0 幀。初次日間同雨夜[過線前](../../../evidence/web/evolution-20261224/r11s/notes/finish-timing.md)亦錄到 252 及 70 ms。R11s 仍有 3/22 場未達幀率或分位數要求 |
+| REMAINING ISSUES | [市區起步兩次超標](../../../evidence/web/evolution-20261224/r11s/notes/street-start.md)其後三次同一時段最大 19、19、18 ms。日間 83.84% [其後五次](../../../evidence/web/evolution-20261224/r11s/notes/stalls-retest.md)同位置未再超標。原始異常仍未能確認根因，T5 未有裝置 |
+| NEXT PRIORITY | 以未更改嘅發行包做獨立審核，驗證更新前後實際網址、設定、指定車流路線及相簿 |
+| VERDICT | PARTIAL PASS |
+
+### R11t　2026-12-25　公開相簿對時與覆核
+
+| 項目 | 結果 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11t · REVIEW → ITERATE → VERIFY　Git 23eaf7d 工作樹，遊戲 421f311a，發行包 c7444fb2 → 7aeb6c8d |
+| OBJECTIVE | 全部六組相片嘅畫面鐘及遙測差各自 ≤60 ms。保留其餘畫面、實錄、開賽及更新功能 |
+| ACTUAL IMPROVEMENTS | 補上定點相片時差檢查，重拍兩張舊版畫面。城中黃昏畫面鐘差 126 → 15 ms，雨夜街景 159 → 34 ms |
+| BEFORE / AFTER EVIDENCE | [相同遊戲、位置、畫質、鏡頭及兩組原圖](../../../evidence/web/evolution-20261224/r11s/notes/six-photos.md) · [原本失敗](../../../evidence/web/evolution-20261224/r11s/qa/review-release.md) → [新一輪獨立覆核](../../../evidence/web/evolution-20261224/r11s/qa/review-release-t.md) |
+| TEST RESULTS | [封裝器](../../../evidence/web/evolution-20261224/r11s/v30b/checks/timing.log)拒絕兩張舊圖，重拍後六組各自通過。106/109 項位元組相同，其餘兩張圖及一個比較頁。[六尺寸相簿](../../../evidence/web/evolution-20261224/r11s/album-8/album/qa.log)、[延誤、重試及轉場](../../../evidence/web/evolution-20261224/r11s/album-8/delay/qa.log)、[觸控、轉向、重載及開賽](../../../evidence/web/evolution-20261224/r11s/notes/web-bundle.md)通過 |
+| PERFORMANCE COMPARISON | 新包增加 259 bytes。45 項遊戲檔、兩段錄影完全相同。[兩段輸出影像重驗](../../../evidence/web/evolution-20261224/r11s/v30b/checks/ssim.log)。全場幀距沿用同一遊戲 421f311a 嘅資料 |
+| QUALITY SCORE CHANGES | 同場對照嘅時間偏差減少。未因此加遊戲分數 |
+| REGRESSIONS | c7444fb2 未發布，改用 7aeb6c8d。[原先用另一版目標嘅分頁](../../../evidence/web/evolution-20261224/r11s/v30b/first/reload/update.json)同[上次中斷前嘅分頁](../../../evidence/web/evolution-20261224/r11s/v30b/first/pre-interruption/reload/update.json)只到舊版暫停，均不計作更新成功 |
+| REMAINING ISSUES | 保留已知 P9 風險，[未識別 iPhone](../../../evidence/web/evolution-20261224/r11s/notes/physical-25.log) |
+| NEXT PRIORITY | 正式站同分頁重載、日落車流、環道、相簿及公開檔案讀回 |
+| VERDICT | PASS |
+
+### R11t　2026-12-25　正式發布及資料讀回
+
+| 項目 | 結果 |
+|---|---|
+| ROUND / CURRENT PHASE / CURRENT COMMIT | R11t · VERIFY → REVIEW。Git 基底 23eaf7d 加工作樹變更，遊戲 421f311a，正式發行包 7aeb6c8d |
+| OBJECTIVE | 確認玩家打開舊分頁、手機橫直轉向、從相簿開車同經過大環道都實際運行同一包 |
+| ACTUAL IMPROVEMENTS | 正式站已用新光照、街車、追近提示及日落車流。貼身超車有距離同連擊，終點顯示最佳連續次數。大環道之前撞到另一圈隱藏車嘅位置，實測 4.933 秒 131.79 km/h，零接觸，之後成功貼身超車 0.37 m |
+| BEFORE / AFTER EVIDENCE | [舊正式包](../../../evidence/web/evolution-20261224/r11s/live/before.log) → [新正式包](../../../evidence/web/evolution-20261224/r11s/live/after.log) · [相同路線、真實遊戲實錄](https://touge-run-five.vercel.app/sunset.html) · [跨圈對照](../../../evidence/web/evolution-20261224/r11s/notes/ring-live.md) · [正式站車流完賽畫面](../../../evidence/web/evolution-20261224/r11s/live/flag/after/traffic-finish.jpg) |
+| TEST RESULTS | [版本及公開回應](../../../evidence/web/evolution-20261224/r11s/notes/web-live.md)核對 110 份內容，歷史七車影片只查長度，伺服器設定不公開。相同分頁重載車款、轉向 4、煞車 1 及關閉輔助線保持。[日落車流、橫直屏、05、07 及 GT、歷史相簿](../../../evidence/web/evolution-20261224/r11s/notes/launch-live.md)實際操作通過 |
+| PERFORMANCE COMPARISON | [正式網址九車全程](../../../evidence/web/evolution-20261224/r11s/notes/official-traffic.md)各一場 6,750 幀間距，平均 60.00 → 60.00 FPS，1% Low 51.01 → 50.71，最長 22 → 29 ms，P95 / P99 同為 18 / 19 ms。兩場均無超過 50 ms。頭 4.8 秒上載 3 → 0，全場 13 → 5。首載 11.768 → 10.293 秒，無推論載入速度或整體效能有改善 |
+| QUALITY SCORE CHANGES | [R11 自評](CURRENT_STATE.md)光影 55 → 77、空間 57 → 75、整體 65 → 74。最後封裝及線上核對無另加分，未經真人盲評 |
+| REGRESSIONS | 19 組歷史相簿首次測試被本機網址限制拒絕。另用正式站專用程式跑相同操作後通過。整理文件時兩份驗收資料曾被意外覆寫，已由 Git 原文及成功寫入記錄逐段復原，加入最後段落之前重新得到原有 45 份文件 1,226 個連結，無遺失。發行包不含內部文檔 |
+| REMAINING ISSUES | 保留 P9 首輪四場導航至起步 +56.6%、最長 1,891 ms 嘅不確定性。Mac WebKit 不能推斷 iPhone 發熱及手感。真人重玩意願、聲音偏好仍未驗證 |
+| NEXT PRIORITY | [T5 實體裝置](../../IPHONE_TEST_CHECKLIST.md)先集中日間開局、市區黃昏起步、快速重開及長時間熱力。取得裝置數據前，保留畫質及現有輔助調校 |
+| VERDICT | PARTIAL PASS |
+
+## R12 • 2026-12-25 • DISCOVER / AUDIT / SPECIFY / PLAN
+
+基準 23eaf7d + R11t，遊戲 421f311a，封裝 7aeb6c8d。目標係聽到街車方位同追上自己嘅連超成績。已完成全程實際控制、重載同三段有聲基準，未改遊戲。六次超越零碰撞，1:31.420，重載保留時間。四次貼身並排時左右差 0.23–0.51 dB。效能分開測試。無宣稱分數變化，回歸未驗，下一步 A12、G12、V34、P12 同發布複核。[原始記錄](../../../evidence/web/evolution-20261225/r12/base/) • UNVERIFIED
+
+### R12a　VERIFY / ITERATE　23eaf7d + c03502be
+
+目標係可分辨嘅通過聲同可重試嘅車流挑戰。頭版 [原聲比對](../../../evidence/web/evolution-20261225/r12/qa/correlation.log) 四次成功確認正確方向，接觸冇對應訊號。黃色貼身同綠色安全超車用同一個位置。首版撞車顯示 x0 旁邊仍有三格，已改為獨立達標剔號。實際有效輸入[原本 91.420 秒](../../../evidence/web/evolution-20261225/r12/base/steer/valid-finish.jpg)，[今次 91.446 秒](../../../evidence/web/evolution-20261225/r12/test2/steer/valid-finish.jpg)六次超車、零碰撞、最高貼身三連，[重載](../../../evidence/web/evolution-20261225/r12/test2/steer/goal.jpg)可以追六連。該兩次操作有差異，唔作快慢推論。246 單元同整場車流整合驗證通過。改前獨立全程 59.99 FPS，1% low 48.09，p95 19、p99 20、最長 26 ms。候選版計時同整體分數未定。原本中斷嘅批次只保留已到達嘅檢查。下一個優先 W12、最終全程同回歸。PARTIAL PASS
+
+### R12b 試車
+
+129af8be 候選包。T0、T1 246、T2 場景 16、路線及車款 50，其他整合、邊欄 24、出彎 48，均通過。正常操作取得 91.926 秒及連超 6 架。另一次完成 93.897 秒，貼身連超由 1 進步至 3，最快時間及乾淨連超仍保留。四次貼身並排嘅 700–4500 Hz 聲道差方向全對，中位絕對差 2.72 dB。呢啲係錄音量度，未經真機試聽。初次雨夜錄音結尾太短，最後一段事後對照缺 0.5 秒，保留原檔並延長錄製。近車水霧需要再修整。狀態 PARTIAL PASS。
+
+### R12c–e　2026-12-26　車流、出彎同濕地
+
+| 項目 | 已觀察到嘅結果 |
+|---|---|
+| ROUND / CURRENT PHASE | R12c–e，實作、實跑、獨立覆核後修正及重測 |
+| CURRENT COMMIT / VERSION | Git 基底 23eaf7d 工作樹，既有 R11t 421f311a，R12 遊戲 6d621f65。當時未發布 |
+| OBJECTIVE | 讓願意留空間嘅玩家都可以挑戰連超，聽到接近方向，睇得到前車點樣影響濕路。維持原本操控同計時 |
+| ACTUAL IMPROVEMENTS | 實際交錯後清離先計，同一架車最多一次。分開兩類最佳，今場目標有細剔號。跟後輪同剎車嘅水霧及燈影，近車聲像、成功後嘅原創洩壓聲。未能寫入時修正假金牌，保留重試 |
+| BEFORE / AFTER EVIDENCE | [前後對照、四段有聲實錄](../../../evidence/web/evolution-20261225/r12/notes/sound.md) · [舊檔、重試及三場紀錄](../../../evidence/web/evolution-20261225/r12/notes/driving.md) · [未能儲存前後](../../../evidence/web/evolution-20261225/r12/review/second.md) |
+| TEST RESULTS | [完整回歸](../../../evidence/web/evolution-20261225/r12/qa/whole.log) 通過，含 250 個單元、16 個場景、50 組賽道及車款、車流整合、24 組護欄、48 組出彎，T2 引擎錯誤 0。原版做 91.333 秒，新版做 90.849 秒後下一場慢 0.650 秒，仍將兩類最高紀錄分別提升至 6 同 4。重載保留三項最佳。屬腳本操作瀏覽器測試 |
+| PERFORMANCE COMPARISON | 原版日落車流首輪 59.99 FPS，1% low 48.09。P12 交替配對未完，無效能提升結論。C++ 只用作離線生成。車流包多 72,392 bytes，基本包多 16,216 bytes |
+| QUALITY SCORE CHANGES | 製作人自評，駕駛決策 67 → 70，UI 79 → 81，光影 77 → 79。詳見 [現況](CURRENT_STATE.md)。無將音量、測試數量或主觀印象當作真人評分 |
+| REGRESSIONS | 首版水霧太規則，已重畫。初審發現遠距車可能被錯計，另有舊版存檔寫入失敗顯示假金牌，已逐項實測及修正。第三場存檔測試曾經逾時，保留原場次，第二次跑足三場通過。兩次中途中斷嘅原生套件唔計成功，重新由頭完整執行 |
+| REMAINING ISSUES | 手機外放及耳機聽感、長時發熱、真人重玩動機未驗。早期舊包 R11t 嘅長幀紀錄保留。正式網址當時仍係舊版 |
+| NEXT PRIORITY | 完整配對幀時間、同一快取重載、有效試跑入口及正式版核對 |
+| VERDICT | PARTIAL PASS |
+
+### R12e　正常時鐘八對場次及雨天覆查
+
+| 項目 | 結果 |
+|---|---|
+| ROUND / CURRENT PHASE | R12e / VERIFY、REVIEW |
+| CURRENT COMMIT / VERSION | 23eaf7d 工作樹，官方 R11t 7aeb6c8d 對本機 6d621f65 |
+| OBJECTIVE | 分開驗主畫面、完整行車、第一架街車水霧同完場轉場 |
+| ACTUAL IMPROVEMENTS | 保持畫質及所有路段跑完。無證據支持 FPS 提升 |
+| BEFORE / AFTER EVIDENCE | [首組原定八對](../../../evidence/web/evolution-20261225/r12/notes/pacing.md) · [加驗四對](../../../evidence/web/evolution-20261225/r12/notes/repeat.md) · [水霧及完場對時](../../../evidence/web/evolution-20261225/r12/notes/approach.md) |
+| TEST RESULTS | 首組新版 6/8、舊版 5/8 逐場達標。加驗兩版各 2/4。無 WebGL 程式連結或中途降畫質 |
+| PERFORMANCE COMPARISON | 首組平均 FPS 中位數約 60 → 60，1% Low 中位 46.00 → 45.17，起步 7.306 → 7.811 秒。加驗新版水霧出現範圍最長 20、19 ms，日雨完場前一秒 34、23 ms |
+| QUALITY SCORE CHANGES | 無。視覺評分唔抵銷幀時間問題 |
+| REGRESSIONS | 首組 R12 雨夜反序 1% Low 38.40，低於 40。加驗雨夜車流最長一幀 72 ms，於 GO 後 6.400 秒。七場車流都多兩次首次達標附近上載，與該長幀並不同時 |
+| REMAINING ISSUES | 未能解釋散落唔同時段嘅長幀，真機未驗 |
+| NEXT PRIORITY | P12d 控制組，P12e 字形同 G12c 賽果，另用 P12f 了解回呼時間 |
+| VERDICT | FAIL |
+
+### R12f–g　相簿、有效試跑入口同離線實錄
+
+| 項目 | 結果 |
+|---|---|
+| ROUND / CURRENT PHASE | R12f–g / IMPLEMENT、VERIFY、SELF-REVIEW |
+| CURRENT COMMIT / VERSION | 23eaf7d 上嘅 R12g，遊戲 6d621f65，相簿包 2ec46a73，本機 |
+| OBJECTIVE | 俾玩家用手機睇到同一彎位嘅前後實錄，聽到左右方向，跟住自己開車試 |
+| ACTUAL IMPROVEMENTS | 優先下載指定路段兩張相。弱網切換唔再錯配版本，斷線可以即時見到重試掣。橫屏換相及播放後完整顯示播放器，細桌面亦睇到四個路名 |
+| BEFORE / AFTER EVIDENCE | [前後畫面、下載量同真正遊戲入口](../../../evidence/web/evolution-20261225/r12/notes/album.md) · [可播放嘅實錄同 14 對完整路線幀圖](../../../evidence/web/evolution-20261225/r12/notes/owner.html) |
+| TEST RESULTS | 兩個引擎各 8 個尺寸。四條入口啟動指定天氣、街車及有效玩法，均加速到 68 km/h 以上再暫停。同一瀏覽器 R11t 升級重載成功。4 個尺寸驗本機實錄手記 |
+| PERFORMANCE COMPARISON | 首次相片量少 44.30–50.63%，冇加入主頁請求。遊戲檔案與 R12e 完全相同。P12d 無車流雨夜四次覆查，舊版兩次、新版一次出現長幀。[逐次時間](../../../evidence/web/evolution-20261225/r12/notes/control-window.md) |
+| QUALITY SCORE CHANGES | 無新增分數，觸控可見部分用實際視窗同檔案量衡量 |
+| REGRESSIONS | 第一次矮桌面試驗要先捲動畫面，收窄留白後通過。手記原檢查誤報本機 blob，改為攔截外部網絡並逐項核對檔案，重測通過 |
+| REMAINING ISSUES | 相簿本身通過。遊戲整體效能未達標，真機及聽感未驗，本機未部署 |
+| NEXT PRIORITY | R12h 首次達標、英文甩尾得分上載及完賽連超差距 |
+| VERDICT | PARTIAL PASS |
+
+### R12h–i　兩個首次提示、賽果同市區地標
+
+| 項目 | 結果 |
+|---|---|
+| ROUND / CURRENT PHASE | R12h–i · VERIFY / SELF-REVIEW，後續整場比較另列 |
+| CURRENT COMMIT / VERSION | 23eaf7d 上嘅本機匯出 4e1b66f2 |
+| OBJECTIVE | 避免達標同英文甩尾得分第一次出現時額外上載貼圖。賽果講清進步幅度，市區同一條路各段有自己嘅記認 |
+| ACTUAL IMPROVEMENTS | 繁中達標同英文加分已經喺起步前準備。上次連超 4 今場 6，賽果由重複今場次數改成「新高 +2」。八款自繪招牌同四字直排咖啡店名，沿道路移位最多一個取樣點 |
+| BEFORE / AFTER EVIDENCE | [逐項測量](../../../evidence/web/evolution-20261225/r12h/notes/glyph.md) · [舊](../../../evidence/web/evolution-20261225/r12h/qa/cards-before/zh-4-844-390/saved.png) / [新賽果](../../../evidence/web/evolution-20261225/r12h/qa/cards/zh-4-844-390/saved.png) · [市區 144 張實拍](../../../evidence/web/evolution-20261225/r12h/notes/streets.html) |
+| TEST RESULTS | 254 項單元。兩個語言、六個定點片段零次貼圖上載。四場 WebKit 日間同雨夜市區由起跑到終點。74 塊牌原有 31 面入牆，修正後 0。獨立比較頁在兩個瀏覽器各五個尺寸檢查相片切換 |
+| PERFORMANCE COMPARISON | 市區包淨增 214,472 bytes，低於 256 KiB 預算。主包同其他分包無新圖。定點 GL 資料唔代表全場效能 |
+| QUALITY SCORE CHANGES | 呢輪無玩家盲測同主觀加分。對照視認範圍、讀數、網格同上載次數 |
+| REGRESSIONS | 首版圖案泛白，支柱調位後仍受燈頭遮擋。單改背光同支架後再調整左右位置，路燈中心遮牌由 10 個位置減至 0，限交錯街燈。比較頁曾換相後只見按鈕，已補測及修正 |
+| REMAINING ISSUES | 部分角度仍會被樹冠、轉彎指示短暫遮住。燈心投影唔包括雙邊射燈。視覺接受度、iPhone 散熱及音訊未驗 |
+| NEXT PRIORITY | 整場效能與資源、有效舊檔重賽、最終聲畫配對、獨立審核及發布核對 |
+| VERDICT | **PARTIAL PASS** |
+
+### R13a　2026-12-26　按鍵透明度與城市近景
+
+| 項目 | 結果 |
+| --- | --- |
+| ROUND | R13a U40、V37a/b、V38a、V39a/c/d/e |
+| CURRENT PHASE | IMPLEMENT → VERIFY → REVIEW → ITERATE |
+| CURRENT COMMIT / VERSION | 23eaf7db 加待驗工作樹。基線 R12h 4e1b66f2、正式 R11t 7aeb6c8d。按鍵測試 03:33:14 UTC，街道試跑 adc1a60b 03:44:29 UTC |
+| OBJECTIVE | 清走遮住彎位嘅按鍵底色，保留盲按範圍。建立有真實進深同地面遮光嘅街道。 |
+| ACTUAL IMPROVEMENTS | 透明度 0–100% 每 5% 一級，試按、預覽、取消同儲存。同一場景以隱藏鍵作背景，70% 時油門區 RGB 平均差距係原本 34.2%，軚盤 36.4%。三指輸入原值 -1 / 1 / true。四款實體舖面、九款建築形體、共享路面同護欄日照、行人路遮光同街區反光。 |
+| BEFORE / AFTER EVIDENCE | [按鍵比較](../../../evidence/web/evolution-20261226/r13/notes/controls.html) · [參考分鏡](../../../evidence/web/evolution-20261226/r13/notes/frame-study.md) · [街景基線](../../../evidence/web/evolution-20261226/r13/ref/frames/street-9600.jpg) · [新舖面](../../../evidence/web/evolution-20261226/r13/market/frames/street-9600.jpg)。行車拍攝係鄰近時間，非逐幀同步對照。 |
+| TEST RESULTS | 兩個瀏覽器同新舊儲存。[獨立覆核](../../../evidence/web/evolution-20261226/r13/notes/review-u40.md)後修正失焦及舊踏板亮度。三路線雙向共 74 塊路牌，再驗 988 間舖位置及外框。 |
+| PERFORMANCE COMPARISON | [全程初測](../../../evidence/web/evolution-20261226/r13/pilot/drive.log)。晴天 60 對 60 FPS，P99 19 對 19 ms。雨夜舊 59.97、新 60，P99 19 對 20 ms。最慢舊 64、新 24 ms。新雨夜開頁至起步 18.668 秒，慢 9.462 秒。只限早期候選一對各景，額外[進場驗證](../../../evidence/web/evolution-20261226/r13/qa/warmshop/trace.json)唔當全圈。 |
+| QUALITY SCORE CHANGES | 玩家原評 70 分。新版未有人手盲測，UNVERIFIED。 |
+| REGRESSIONS | 快速重載還原舊值已重現及修復。第一輪商店外框重疊 84 個，修正站距、內彎闊度及招牌避讓後 0 個。地面及屋頂圖以無損壓縮由 3.5 MiB 減到 1,379,521 bytes。 |
+| REMAINING ISSUES | 首次雨夜預熱波動、實機熱力同玩家驗收。森林新形體進行中。 |
+| NEXT PRIORITY | V38b 樹木、山脊、雪景，V38c 天光反射，同版全程 P13、舊版入場及重賽驗證。 |
+| VERDICT | **PARTIAL PASS** |
+
+### R13b　中期目視複檢
+
+- V38b 工具實測找到兩個枝尖過低，第一輪針葉樹嘅雪跟貼圖直線走，斜角有白色條紋。收短最低外枝，按葉叢在枝架上嘅高度、枝梢長度同分枝方向重新計雪。原模型、第二版、第三版診斷相片分別在 r13/qa/limbs1、limbs2、limbs3。重新算齊 63 組路面光照，r13/qa/sun-fir-pass 264/264。診斷相片只驗模型。遊戲整圈驗證進行中。
+- r13/branches/frames/hills-19150.jpg 同 snow-4140.jpg 仍見到山腳方柱、大塊冇坡度嘅遠景、直紋枝梢。確認另有一個顯示山腳城市嘅獨立舊系統。呢部分另訂驗收再改，保留實際遊戲舊景。
+
+### R13c　山峰、天際線同林相首輪退回
+
+實際版本 04:16:47Z 嘅 r13/lift/frames/hills-19150、dusk-19150、coast-13600、snow-16500 顯示山體過尖、非雪地有亮白尖峰、港灣似漂浮。雖然山體原有兩排頂點已換成八段坡面，形狀測試由四項失敗變成通過，目視仍判 FAIL。按 Owner 指出嘅違和感改為按植被同地勢分流，清走不合地景嘅元素。
+
+### R13d　按地區分離地景，重新核對反射
+
+- 12 條林木同花季賽道只用低山，三條雪地保留高山，三條海岸用港灣，市區三條照用街區。TRK‑01 實際遊戲 04:25Z 至 04:29Z，非雪地白峰同地平線上嘅舊高樓消失。第一次除雪後仍有水平條紋，按測試著色逐層找出葉片遮罩干擾，移除後再驗。
+- 保守淨空檢查連透明枝葉同風擺計，原先 992 棵有機會侵入欄杆之間 3.4 米淨空。離線限制靠近路邊嘅冠幅，根部不變。21 條路、36,729 棵再驗為零。重算林冠同街道 63 張道路日照圖。
+- V41a 初驗 266/267。修好方位、當日光源同雨天後另遇 shader 變數重名，已修復。原先按緯度拉近光源令低雲變成白線，退回，改成旋轉迎光側雲層。Godot 原生 SKY_COORDS 與精確方位對比誤差保留。實際遊戲鏡頭同反射材質改用同一方向。七種環境、八個方向驗證。V41b 移除玻璃獨立窗格。WebKit 04:59:32Z 版本八組實際路段 94 張，完整比賽效能另驗。
+- V41c 森林既有低山平滑。全路線每 2% 取實際位置同朝向，兩個方向測試可讀地貌，對照日間下坡、日落正面同彎心揀定山口。首輪朝向改好，山腰仍然平滑。下一步以同一份高程計細坡向，加入共用資源嘅 350 KiB 上限不變。
+
+### R13e　山腰空氣透視
+
+V41c 改用同一地形高程取細部坡向，連港口同岩材共 352,175 B。第一次行車發現暗色山峰懸空，見 r13/slopes。分層重現後統一遠山同近坡深度霧。r13/air 實際 TRK-01 綠林 13.747 秒、黃昏 13.859 秒、TRK-14 雪地 13.610 秒均見地形交接，無先前斷層。手機尺寸 WebKit，並非實物 iPhone。
+
+### R13f　店舖、頭燈同夜間街景
+
+TRK-04 喺 20.9% 固定鏡頭逐項熄燈。發現頭燈同時照白上層拱門。樓面同舖位改用有近光截止角嘅材質，車道照明照舊。門前使用同 988 間舖對正嘅色光，運行時只為開燈街區解碼。頭兩次資料準備中止，因為 headless 從 MultiMesh 讀回單位矩陣。改用生成實例時嘅輸入座標，三賽道同反向再次核對。初驗 268/269，修改後 269/269。實際 WebKit 候選 lamplit 行車在同一個彎 18.324 → 18.390 秒，兩次都係 48 km/h。路燈旁邊嘅樹仍然太暗，V42c 增加按方向同場館計算嘅燈光距離。單元 269/270 → 270/270，再以同一份店面圖照到附近樹木，仍要以最後版重驗。
+
+P13 早期完整跑圈（唔係最終版）每幀 mean draw calls 晴天市區 253.2 → 256.7，雨夜 257.7 → 261.3。雪地 239.4 → 261.3（+9.15%），森林日雨車流 246.1 → 272.3（+10.65%）同反序 247.1 → 272.2（+10.16%），均高過 8%。保留樣本，唔當達標。
+
+### P13b　05:34:23 UTC　候選 22e07d7b
+
+21 條賽道實際分區最大外框 156 m 格為 179.22 m，168 m 格超出上限。156 m 方案由 2,133 組變成 1,287 組共 36,729 棵。新測試首次因型別推斷失敗未能載入，指定可見距離 float 後已通過 270/270。按每組實際半徑連緩衝保留原淡出距離。八對完整 WebKit 實測由雨中車流開始，測試期間唔錄影。
+
+### P13c　雨夜樹影首次進入車燈範圍
+
+先試 22e07d7b 雨夜，出現 316、285 ms。WebGL 再跑對照顯示 Grove 首次遇到兩種燈光組合而編譯，樹本身用獨立程式讀陽光、路燈同舖面照明，毋須引擎額外計點燈同聚光燈。將樹分層，同時修正預熱同遊戲實際光源嘅遮罩，T2 包含實際相機、光源、樹冠檢查。重新建立 41bdedb9。第一場 TRK-04 雨夜全程冇途中編譯，最慢一幀由正式版 40 至候選 34 ms。首輪日雨車流未過，交 P13d 再查。
+
+### 41bdedb9　匯出檢查
+
+P13c 原本去除樹木第一次遇到車燈嘅連結，但拆包發現同一 clone 較早用嚟比較嘅另一個 Web 輸出被 Godot 當作源素材；約 1.5 MB 額外輸入。唔將本包作為發行版。保留當時完整圈同結果，猶其係日雨 52 ms、晴天街 55 ms、黃昏 95 ms，未證明同包大小有關。未開始嘅追加場次移到乾淨版本，會重做全部比較。
+
+### R13 正式候選　2026-12-26
+
+Owner 要求封版合併。遊戲鎖定 b2b5caba，發布組合 d2f7709c。保留現有四個實錄頁，新相簿草稿同遠樹細節實驗唔隨版。Godot 匯出時嘅基底係 23eaf7d 加當時 230 份來源變更。先核對檔案再合併，唔為改版本字串重匯遊戲。45 個遊戲檔案同候選逐一相符，77 份舊媒體逐一相符，歷史頁只換此版圖示路徑。
+
+清理匯出後主包 25,742,200 → 24,235,348 B。六組新舊 WebKit 完整賽事，預先指定嘅市區晴、雨夜、日落同山林日雨車流過關。附加雪地過關但 1% low 下跌，山路日間 37.71 FPS 低過預算。候選全六場無超出 50 ms，無途中 shader 連結。保留原始失敗，無以平均值取代。WebKit 手機尺寸模擬，真機同 Owner 體驗未驗。

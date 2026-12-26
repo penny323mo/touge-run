@@ -19,3 +19,9 @@ func test_impact_trauma_is_bounded() -> void:
 	check(SpeedFx.trauma_for(0.5) >= 0.15, "light scrape still felt")
 	near(SpeedFx.trauma_for(100.0), 1.0, 0.001, "capped")
 	check(SpeedFx.trauma_for(7.0) < SpeedFx.trauma_for(12.0), "harder hit shakes more")
+
+
+func test_shutter_is_bounded_and_independent_of_refresh_rate() -> void:
+	check(SpeedFx.shutter_for(0.0) == 0.0 and SpeedFx.shutter_for(8.0) == 0.0, "clear at low speed")
+	check(is_equal_approx(SpeedFx.shutter_for(25.0), 0.25), "one hundredth of a second travel")
+	check(is_equal_approx(SpeedFx.shutter_for(105.0), 0.43), "high speed bound")

@@ -3,6 +3,9 @@ extends SceneTree
 ## one-shell, four-wheel scene format. No procedural work in the Web game.
 const FOLDER := "res://game/assets/models/cars/"
 const CARS := ["coupe", "muscle", "sedan", "hyper", "pod", "liner", "tofu"]
+const TRAFFIC := ["traffic_a", "traffic_b", "liftback"]
+var street := OS.get_environment("TOUGE_TRAFFIC_ONLY") == "1"
+var models: Array = TRAFFIC if street else CARS
 var checking := OS.get_environment("TOUGE_CHECK_SCENES") == "1"
 var folder := FOLDER if checking else OS.get_environment("TOUGE_SCENE_DIR")
 var materials := {}
@@ -19,7 +22,7 @@ func _initialize() -> void:
 		push_error("TOUGE_SCENE_DIR must be an existing staging directory")
 		quit(1)
 		return
-	for id: String in CARS:
+	for id: String in models:
 		_pack(src.path_join(id + ".meshbin"))
 		if failed:
 			break
@@ -75,7 +78,7 @@ func _matches(scene_path: String, caster_path: String, body: Node3D, caster: Mes
 	if saved == null or not _same_mesh(caster, load(caster_path) as Mesh):
 		return false
 	var actual := saved.instantiate() as Node3D
-	var ok: bool = actual.get_child_count() == 5 and actual.get_meta("coachwork", 0) == 1
+	var ok: bool = actual.get_meta("street", false) == street and actual.get_child_count() == 5 and actual.get_meta("coachwork", 0) == 1
 	ok = ok and actual.get_meta("wheel_radius", 0.0) == body.get_meta("wheel_radius")
 	ok = ok and actual.has_meta("race_film") == body.has_meta("race_film")
 	if body.has_meta("race_film"):
@@ -99,7 +102,7 @@ func _pack(path: String) -> void:
 		failed = true
 		return
 	var id := f.get_pascal_string()
-	if not id in CARS or path.get_file() != id + ".meshbin":
+	if not id in models or path.get_file() != id + ".meshbin":
 		push_error("Unexpected vehicle")
 		failed = true
 		return
@@ -111,7 +114,11 @@ func _pack(path: String) -> void:
 	materials.clear()
 	var triangles := 0
 	var shadow: Mesh
-	var parts := ["Body", "FL", "FR", "RL", "RR", "Caster", "Popups" if id == "tofu" else "RaceFilm"]
+	var parts := ["Body", "FL", "FR", "RL", "RR", "Caster"]
+	if street:
+		root_car.set_meta("street", true)
+	else:
+		parts.append("Popups" if id == "tofu" else "RaceFilm")
 	for name_expected: String in parts:
 		var part := _read_mesh(f)
 		if part.name != name_expected or part.mesh.get_surface_count() < 1:
@@ -133,6 +140,8 @@ func _pack(path: String) -> void:
 			triangles += int(part.mesh.get_faces().size() / 3)
 			root_car.add_child(part)
 			part.owner = root_car
+	if street and (triangles > 6500 or shadow.get_faces().size() > 800 * 3):
+		failed = true
 	if f.get_position() != f.get_length() or triangles > 90000:
 		failed = true
 	f.close()

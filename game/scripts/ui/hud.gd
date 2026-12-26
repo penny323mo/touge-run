@@ -29,6 +29,7 @@ var steer_sense_button: Button
 var easy_button: Button
 var controls_back_button: Button
 var layout_button := Button.new()
+var fade_button := Button.new()
 var left_pedals := false
 var controls_status: Label
 var best_ms: int = 0
@@ -45,8 +46,17 @@ var split_text: String = ""
 const NO_DELTA := 2147483647
 var live_sector := 0   ## The active timed gate below the map.
 var checkpoint_clock := false   ## Cumulative CP clock in local contests, individual S times in solo.
+var traffic: Traffic
 var traffic_notice := ""
+var pass_streak := 0
+const GOAL_NOTICE_S := 1.45
+var pass_goal_left := 0.0
+var pass_side := 0
 var traffic_contact := false
+const CLOSE_NOTICE_S := 1.85
+var close_time_left := 0.0
+var close_chain := 0
+var close_gap_m := 0.0
 var split_delta_ms: int = NO_DELTA
 var results: Dictionary = {}: set = _set_results
 var results_panel: ColorRect
@@ -135,7 +145,11 @@ func _ready() -> void:
 	_place(debug_label, Control.PRESET_CENTER_TOP, Rect2(-280, 150, 560, 40))
 
 	pause_panel = _overlay(Loc.t("PAUSED"))
-	(pause_panel.get_child(0) as Label).position.y -= 96
+	_place(pause_panel.get_child(0), Control.PRESET_CENTER, Rect2(-330, -214, 278, 82))
+	fade_button.text = TouchControls.visibility_label(TouchControls.saved_fade())
+	fade_button.add_theme_font_size_override("font_size", 21)
+	pause_panel.add_child(fade_button)
+	_place(fade_button, Control.PRESET_CENTER, Rect2(-38, -214, 368, 82))
 	resume_button = Button.new()
 	resume_button.text = Loc.t("RESUME")
 	resume_button.add_theme_font_size_override("font_size", 40)
@@ -394,9 +408,17 @@ func _draw() -> void:
 		elif not traffic_notice.is_empty() and not pause_panel.visible and countdown == 0:
 			var y := readout_baseline(vp, safe_left, safe_right) if touch_layout else 44.0
 			var at := Vector2(vp.x * 0.5, y)
-			var colour := Color("ff9474") if traffic_contact else Color("69e6ae")
-			draw_rect(Rect2(at - Vector2(102, 29), Vector2(204, 42)), Color("10151deb"))
-			_panel_line(traffic_notice, at - Vector2(96, 0), 192, colour, 26, HORIZONTAL_ALIGNMENT_CENTER)
+			if traffic_contact or traffic == null:
+				draw_rect(Rect2(at - Vector2(102, 29), Vector2(204, 42)), Color("10151deb"))
+				_panel_line(traffic_notice, at - Vector2(96, 0), 192, Color("ff9474"), 26, HORIZONTAL_ALIGNMENT_CENTER)
+			else:
+				_draw_pass(_pass_origin(vp, y))
+		elif traffic != null and traffic.target > 0 and countdown == 0 and not go_flash and not pause_panel.visible and _time_s < 3.7:
+			var at := _pass_origin(vp, readout_baseline(vp, safe_left, safe_right) if touch_layout else 34.0)
+			var defending := traffic.target == traffic.personal.x
+			var goal := Loc.t("MATCH %d CLEAN PASSES" if defending else "PASS %d WITHOUT CONTACT") % traffic.target
+			_plate(Rect2(at - Vector2(167, 29), Vector2(334, 43)), Color("0c1623ed"), false)
+			_panel_line(goal, at - Vector2(156, 0), 312, Color("80f5d6"), 24, HORIZONTAL_ALIGNMENT_CENTER)
 		elif (not is_nan(rally_left_s) or not is_nan(drift_left_s)) and countdown == 0:
 			var low := rally_left_s < RallyRules.LOW_S
 			var rtxt := Loc.t("TIME  %.1f     %.2f km") % [rally_left_s, rally_distance_m / 1000.0]
@@ -536,6 +558,62 @@ static func cue_rect(vp: Vector2, touch: bool, left: float, right: float) -> Rec
 	return Rect2(x, y, WIDTH, 70)
 
 
+func _pass_origin(vp: Vector2, y: float) -> Vector2:
+	var x := vp.x * 0.5
+	if touch_layout and y < 100.0:
+		x = clampf(x, safe_left + 450.0, vp.x - safe_right - 635.0)
+	return Vector2(x, y)
+
+
+## The little pair of cars shows the side of the completed pass, not an
+## instruction to steer. Leave the whole road, split clock and brake cue free.
+func _draw_pass(at: Vector2) -> void:
+	var tight := close_chain > 0
+	var elapsed := (CLOSE_NOTICE_S if tight else 1.6) - close_time_left
+	var enter := smoothstep(0.0, 0.33, elapsed)
+	var alpha := smoothstep(0.0, 0.20, close_time_left)
+	var ink := Color("ffbf54" if tight else "67efc8", alpha)
+	var dark := Color("0b1723", alpha * 0.96)
+	draw_set_transform(at, 0.0)
+	_plate(Rect2(-166, -29, 332, 43), dark, false)
+	draw_rect(Rect2(-166, 11, 261 * enter, 3), ink)
+	var side := pass_side
+	if side != 0:
+		for lane in [-1, 1]:
+			var mine: bool = lane != side
+			var centre := Vector2(-136 + lane * 9, -8 + (8 - 16 * enter) * (1 if mine else -1))
+			var paint := ink if mine else Color("b2c2d0", alpha)
+			draw_rect(Rect2(centre - Vector2(6, 11), Vector2(12, 22)), paint)
+			draw_rect(Rect2(centre - Vector2(5, 6), Vector2(10, 5)), dark)
+			draw_rect(Rect2(centre + Vector2(-5, 5), Vector2(10, 3)), dark)
+	_plate(Rect2(99, -29, 67, 43), ink, false)
+	_panel_line(Loc.t("CLOSE PASS" if tight else "CLEAN PASS"), Vector2(-109, 0), 118, Color(1,1,1,alpha), 24)
+	var tally := "%.2f m" % close_gap_m if tight else "#%d" % traffic.overtakes
+	_panel_line(tally, Vector2(10, 0), 80, ink, 22, HORIZONTAL_ALIGNMENT_RIGHT)
+	_panel_line("x%d" % (close_chain if tight else pass_streak), Vector2(102, 2), 60, Color("101921", alpha), 28, HORIZONTAL_ALIGNMENT_CENTER)
+	draw_set_transform(Vector2.ZERO)
+
+
+## Banked progress survives a mistake. The number always shows the live streak.
+func _draw_pass_meter() -> void:
+	var earned := traffic.clean_best >= traffic.target
+	var ink := Color("67efc8" if traffic.clean_chain >= traffic.target else "d4e2ef")
+	var value := "x%d" % traffic.clean_chain if earned else "%d/%d" % [traffic.clean_chain, traffic.target]
+	var fresh := earned and pass_goal_left > 0.0
+	if fresh:
+		_plate(Rect2(93, 1, 197, 33), ink, false)
+		ink = Color("091b20")
+	_panel_line(Loc.t("GOAL" if fresh else "CLEAN") + "  " + value, Vector2(92, 27), 153, ink, 24, HORIZONTAL_ALIGNMENT_RIGHT)
+	# A check means the goal is banked. The separate number is always live.
+	if earned:
+		var green := Color("091b20" if fresh else "67efc8")
+		draw_line(Vector2(256, 18), Vector2(264, 26), green, 5.0)
+		draw_line(Vector2(262, 26), Vector2(280, 8), green, 5.0)
+	else:
+		draw_rect(Rect2(256, 8, 25, 20), Color("46505d"))
+		draw_rect(Rect2(261, 12, 15, 12), Color("111b25"))
+
+
 func _draw_cue(plate: Rect2) -> void:
 	var left := bool(corner_cue.left)
 	var turn := Loc.t("LEFT" if left else "RIGHT")
@@ -579,6 +657,8 @@ func _draw_map_stats(at: Vector2) -> void:
 ## The point faces the other car and moves aft as the car drops back.
 ## The chevron gets a second edge only when the two bodies are very close.
 func _draw_nearby(vp: Vector2) -> void:
+	if nearby.closing_s > 0.0:
+		_draw_closing(vp)
 	for side in range(-1, 2):
 		var relative := nearby.at(side)
 		if relative == Vector2.ZERO:
@@ -604,6 +684,25 @@ func _draw_nearby(vp: Vector2) -> void:
 		if close > 0.1:
 			var tail := back - dir * 10
 			draw_polyline(PackedVector2Array([tail + edge, anchor, tail - edge]), Color(1, 0.94, 0.75, close * alpha), 4, true)
+
+
+## Two short corners frame the actual car, from the chase or hood camera.
+## Leave its brake lamps, the lane markings and the player's car unobstructed.
+func _draw_closing(vp: Vector2) -> void:
+	var centre := nearby.closing_at
+	var radius := maxf(nearby.half_span, 14.0) + 8.0
+	if centre.y < vp.y * 0.25 or centre.y > vp.y * 0.76 or absf(centre.x - vp.x * 0.5) + radius > vp.x * 0.38:
+		return
+	var urgency := 1.0 - smoothstep(0.63, 1.37, nearby.closing_s)
+	var alpha := smoothstep(0.05, 0.24, nearby.closing_s) * (1.0 - smoothstep(1.48, Proximity.WATCH_S, nearby.closing_s))
+	var ink := Color("ffdb78").lerp(Color("ff5936"), urgency)
+	ink.a = alpha
+	var length := clampf(radius * 0.53, 14.0, 24.0)
+	for side: float in [-1.0, 1.0]:
+		var foot := centre + Vector2(side * radius, length * 0.55)
+		var corner := PackedVector2Array([foot + Vector2(0, -length), foot - Vector2(0, 3), foot - Vector2(side * 3, 0), foot - Vector2(side * length * 0.66, 0)])
+		draw_polyline(corner, Color(0.02, 0.015, 0.01, alpha * 0.85), 8.0, true)
+		draw_polyline(corner, ink, 4.5, true)
 
 
 ## The outside of the instrument cluster is free of brake advice and the road.
@@ -705,14 +804,29 @@ func prime_race_text(include_finish: bool, contest := false) -> void:
 func _prime_drive_glyphs() -> void:
 	var digits := "0123456789"
 	var at := Vector2(4, 90)
+	# The glyph cache includes subpixel placement. Prime the very same centred
+	# digit as the dial, otherwise each first upshift uploads the entire atlas.
+	for gear: String in ["1", "2", "3", "4", "5", "R"]:
+		_draw_gear(gear)
+	draw_string(_font, at, digits + " km/h", HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
+	if _prime_contest and GameConfig.traffic:
+		draw_string(_font, at, Loc.t("CLEAN") + Loc.t("GOAL") + " x/" + digits, HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
+		draw_string(_font, at, Loc.t("PASS %d WITHOUT CONTACT") + Loc.t("MATCH %d CLEAN PASSES"), HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
+		draw_string(_font, at, digits + ". m#", HORIZONTAL_ALIGNMENT_LEFT, -1, 22)
+		for label: String in ["CLOSE PASS", "CLEAN PASS"]:
+			_panel_line(Loc.t(label), at, 118, Color.WHITE, 24)
+		for chain in range(1, 10):
+			_panel_line("x%d" % chain, at, 60, Color.WHITE, 28, HORIZONTAL_ALIGNMENT_CENTER)
 	# Outlines use a separate atlas. Match the touch dial, clock, drift and ghost read-outs.
 	if touch_layout:
 		draw_string(_font, at, digits, HORIZONTAL_ALIGNMENT_LEFT, -1, 70)
-		draw_string(_font, at, "12345R", HORIZONTAL_ALIGNMENT_LEFT, -1, 43)
 		draw_string(_font, at, digits + "'\"", HORIZONTAL_ALIGNMENT_LEFT, -1, 53)
 		_text(digits + "+-." + Loc.t("PACE") + Loc.t("BEST"), at, 22, Color.WHITE)
 	draw_string(_font, at, digits + "+-." + Loc.t("PACE") + Loc.t("BEST"), HORIZONTAL_ALIGNMENT_LEFT, -1, 25)
-	_text(digits + "+" + Loc.t("DRIFT"), at, 40, Color.WHITE)
+	# Prime the stand-alone banked score, including its outline. Joining it to the
+	# English label re-uploads both glyph atlases on the first drift.
+	_text("+" + digits, at, 40, Color.WHITE)
+	_text(Loc.t("DRIFT"), at, 40, Color.WHITE)
 	_text(Loc.t("CLOSE!  x1.6"), at, 24, Color.WHITE)
 	_text(Loc.t("BOOST!") + Loc.t("CHAIN LOST"), at, 30, Color.WHITE)
 	draw_string(_font, at, Loc.t("CLEAN EXIT") + Loc.t("DRIFT EXIT") + Loc.t("LINKED EXIT"), HORIZONTAL_ALIGNMENT_LEFT, -1, 27)
@@ -760,6 +874,11 @@ func _prime_result_glyphs() -> void:
 	if _prime_contest:
 		# Reuse the 26 px, non-outlined clock digits on both timed gates.
 		draw_string(_font, Vector2(4, 90), "CP12" + Loc.t("OVERTAKE  %d") + Loc.t("CONTACT!"), HORIZONTAL_ALIGNMENT_LEFT, -1, 26)
+		if GameConfig.traffic:
+			for text: String in ["FIRST PB", "PB +%d", "TIED PB", "BEST x%d", "NEXT  %d CLEAN", "DEFEND  x%d",
+					"Close %d    best x%d", "Close %d    NEW x%d    WAS x%d", "Close %d    x%d    PB x%d"]:
+				labels += Loc.t(text)
+			draw_string(_font, Vector2(4, 90), Loc.t("CLEAN x%d") + Loc.t("Passed %d    Hits %d"), HORIZONTAL_ALIGNMENT_LEFT, -1, 26)
 		labels += title_text + Loc.t("battle over - not recorded")
 		for text: String in ["on its tail %.1f s", "under pressure %.1f s", "overtakes %d / %d     contacts %d"]:
 			labels += Loc.t(text)
@@ -848,6 +967,29 @@ static func battle_detail(vs: Dictionary) -> String:
 	return Loc.t("beat %s by %.2f s" if vs.win else "%s was %.2f s ahead") % [vs.rival, vs.gap_s]
 
 
+static func clean_report(tr: Dictionary) -> String:
+	if tr.get("record", 0) <= 0:
+		return ""
+	if tr.clean < tr.record:
+		return Loc.t("BEST x%d") % tr.record
+	if tr.previous == 0:
+		return Loc.t("FIRST PB")
+	if tr.clean == tr.previous:
+		return Loc.t("TIED PB")
+	return Loc.t("PB +%d") % (tr.clean - tr.previous)
+
+
+static func close_report(tr: Dictionary) -> String:
+	if not tr.has("close"):
+		return ""
+	if tr.has("record_close"):
+		if tr.best > tr.previous_close and tr.previous_close > 0:
+			return Loc.t("Close %d    NEW x%d    WAS x%d") % [tr.close, tr.best, tr.previous_close]
+		if tr.record_close > tr.best:
+			return Loc.t("Close %d    x%d    PB x%d") % [tr.close, tr.best, tr.record_close]
+	return Loc.t("Close %d    best x%d") % [tr.close, tr.best]
+
+
 func _draw_contest_line(c: Vector2, vs: Dictionary, accent: Color) -> void:
 	var summary := ""
 	var aside := ""
@@ -857,15 +999,27 @@ func _draw_contest_line(c: Vector2, vs: Dictionary, accent: Color) -> void:
 			aside = Loc.t("under pressure %.1f s" if vs.get("lead", false) else "on its tail %.1f s") % float(vs.tail_s)
 	else:
 		var tr: Dictionary = results.traffic
-		summary = Loc.t("overtakes %d / %d     contacts %d") % [tr.overtakes, tr.total, tr.hits]
+		summary = Loc.t("Passed %d    Hits %d") % [tr.overtakes, tr.hits]
+		aside = close_report(tr)
 		if tr.hits > 0:
 			accent = Color("ffca70")
 	var left := c.x - 376
 	draw_rect(Rect2(left, c.y + 31, 752, 44), Color("1d2d3b"))
 	draw_rect(Rect2(left, c.y + 31, 5, 44), accent)
-	_panel_line(summary, Vector2(left + 16, c.y + 62), 720 if aside.is_empty() else 457, accent, 26)
+	var divide := 331 if vs.is_empty() else 477
+	_panel_line(summary, Vector2(left + 16, c.y + 62), 720 if aside.is_empty() else divide - 20, accent, 26)
 	if not aside.is_empty():
-		_panel_line(aside, Vector2(left + 477, c.y + 61), 259, Color.WHITE, 22, HORIZONTAL_ALIGNMENT_RIGHT)
+		_panel_line(aside, Vector2(left + divide, c.y + 61), 736 - divide, Color.WHITE, 22, HORIZONTAL_ALIGNMENT_RIGHT)
+
+
+## The fallback in a timed contest is a storage status or a personal time.
+## A medal target belongs to timed solo runs. It is never a save receipt.
+func contest_note() -> String:
+	if results.get("save_failed", false):
+		return Loc.t("NOT SAVED")
+	if results.get("new_record", false):
+		return Loc.t("NEW RECORD")
+	return Loc.t("BEST  ") + SaveService.format_ms(results.get("best_ms", 0))
 
 
 func _draw_sectors(c: Vector2) -> void:
@@ -914,7 +1068,7 @@ func _draw_sectors(c: Vector2) -> void:
 		status = Loc.t("battle over - not recorded" if lost_contact(vs) else "practice start - not recorded")
 	elif medal > 0:
 		status = Loc.t("%s MEDAL") % Loc.t(Medals.NAMES[medal])
-		if Medals.upgraded(prev, results.final_ms, pace):
+		if not results.get("save_failed", false) and Medals.upgraded(prev, results.final_ms, pace):
 			status += "   " + Loc.t("NEW!")
 		ink = Medals.COLORS[medal]
 		var pop := Medals.pop_scale((Time.get_ticks_msec() - _results_at_ms) * 0.001)
@@ -931,9 +1085,19 @@ func _draw_sectors(c: Vector2) -> void:
 			line = Loc.t("FASTER BY  %.3f s") % (-goal.gap / 1000.0) if goal.gap < 0 else Loc.t("MATCHED BEST")
 		_panel_line(line, Vector2(left, c.y - 29), 355, gain if goal.gap <= 0 else Color.WHITE, 26)
 		_panel_line(Loc.t("TARGET   %s") % SaveService.format_ms(goal.target), Vector2(left, c.y + 10), 193 if pen > 0 else 350, muted)
+	elif valid and results.has("traffic") and results.traffic.has("record") and results.traffic.target > 0:
+		var tr: Dictionary = results.traffic
+		var achieved: bool = tr.clean >= tr.target
+		var accent := Color("67efc8") if achieved else Color("ffca70")
+		_plate(Rect2(left + 5, c.y - 58, 343, 39), Color("133332" if achieved else "32291f"), false)
+		_panel_line(Loc.t("CLEAN x%d") % tr.clean, Vector2(left + 15, c.y - 29), 185, accent, 26)
+		_panel_line(clean_report(tr),
+			Vector2(left + 202, c.y - 30), 133, Color.WHITE, 22, HORIZONTAL_ALIGNMENT_RIGHT)
+		var label := Loc.t("DEFEND  x%d" if tr.next == tr.record else "NEXT  %d CLEAN") % tr.next
+		_panel_line(label, Vector2(left, c.y + 10), 204 if pen > 0 else 349, accent, 22)
 	elif valid and contest:
-		var personal := Loc.t("NEW RECORD") if record else Loc.t("BEST  ") + SaveService.format_ms(results.get("best_ms", 0))
-		_panel_line(personal, Vector2(left, c.y - 24), 355, gain if record else Color.WHITE, 26)
+		var colour_note := loss if results.get("save_failed", false) else (gain if record else Color.WHITE)
+		_panel_line(contest_note(), Vector2(left, c.y - 24), 355, colour_note, 26)
 	elif valid:
 		_panel_line(Loc.t("FIRST RUN") if pace <= 0 else Loc.t("GOLD"), Vector2(left, c.y - 24), 355, ink, 26)
 	if pen > 0:
@@ -1181,7 +1345,10 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 		detail = Loc.t("DISTANCE  %d m") % int(rally_distance_m)
 		progress = rally_distance_m / rally_target_m if rally_target_m > 0 else 1.0
 	var show_gap := _timer_gap_visible()
-	_panel_line(label, Vector2(19, 27), 75 if show_gap else 273, Color("e1edf8"), 23)
+	var passes := traffic != null and traffic.target > 0 and results.is_empty() and not show_gap
+	if passes:
+		_draw_pass_meter()
+	_panel_line(label, Vector2(19, 27), 75 if show_gap or passes else 273, Color("e1edf8"), 23)
 	if show_gap:
 		var tint := Color("69e6ae") if ghost_gap_s >= 0.0 else Color("ff9474")
 		_panel_line(_ghost_text(), Vector2(99, 27), 188, tint, 25, HORIZONTAL_ALIGNMENT_RIGHT)
@@ -1257,6 +1424,10 @@ func _draw_minimap(r: Rect2) -> void:
 	draw_circle(c, 3.0, Color.WHITE)
 
 
+func _draw_gear(value: String) -> void:
+	_panel_line(value, Vector2(156, 80), 50, Color("0a1623"), 43, HORIZONTAL_ALIGNMENT_CENTER)
+
+
 ## The gearbox, rev bar and speed form one peripheral read. The number stays
 ## in place through shifts, including high-contrast and reverse conditions.
 func _draw_cluster(at: Vector2, k: float) -> void:
@@ -1273,7 +1444,7 @@ func _draw_cluster(at: Vector2, k: float) -> void:
 		_plate(Rect2(12 + 13.4 * i, 10, 10.0, 12.0), shade, false)
 	var in_gear := Color("ff6047") if redline else Color("ffc14f")
 	_plate(Rect2(155, 35, 52, 59), in_gear, false)
-	_panel_line(_gear_text, Vector2(156, 80), 50, Color("0a1623"), 43, HORIZONTAL_ALIGNMENT_CENTER)
+	_draw_gear(_gear_text)
 	_panel_line("km/h", Vector2(20, 107), 110, Color("bcd3e6"), 21, HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_set_transform_matrix(Transform2D(Vector2(k, 0), Vector2(-0.105 * k, k), at))
 	draw_string(_font, Vector2(17, 84), str(roundi(_speed_kmh)), HORIZONTAL_ALIGNMENT_RIGHT, 128, 70, Color.WHITE)
@@ -1412,7 +1583,7 @@ func refresh_controls(tilt_state: String) -> void:
 	steer_assist_button.show_level(Loc.t("STEER ASSIST"), ControlPrefs.steer_level)
 	drift_assist_button.text = Loc.t("DRIFT ASSIST: ON" if ControlPrefs.drift_assist else "DRIFT ASSIST: OFF")
 	steer_sense_button.text = Loc.t("STEERING SENSITIVITY: %s" % ControlPrefs.SENSE_NAMES[ControlPrefs.steer_sense])
-	cues_button.text = Loc.t("CORNER CUES ON" if ControlPrefs.corner_cues else "CORNER CUES OFF")
+	cues_button.text = Loc.t("BEND + CAR CUES ON" if ControlPrefs.corner_cues else "BEND + CAR CUES OFF")
 	controls_status.text = Loc.t(ControlPrefs.status_text(tilt_state))
 
 

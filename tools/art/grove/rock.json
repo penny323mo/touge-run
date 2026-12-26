@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "cliff_side",
+    "source": "https://polyhaven.com/a/cliff_side",
+    "license": "CC0-1.0",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cliff_side/cliff_side_diff_1k.jpg",
+    "sha256": "5c6858541108fc34e5726ecf4d8d942d6301155c489e7341619260f2909570c5",
+    "size": 859756,
+    "authors": {
+      "James Ray Cock": "Photography",
+      "Jenelle van Heerden": "Processing",
+      "Dario Barresi": "Photography"
+    }
+  },
+  {
+    "asset": "rock_face_04",
+    "source": "https://polyhaven.com/a/rock_face_04",
+    "license": "CC0-1.0",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_04/rock_face_04_diff_1k.jpg",
+    "sha256": "c6be671d52946f04a270ba721b0dc5b00a3cd0ad88bd812c205fadcf642b1a75",
+    "size": 954689,
+    "authors": {
+      "Dimitrios Savva": "All"
+    }
+  }
+]

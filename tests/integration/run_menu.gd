@@ -68,8 +68,8 @@ func _run() -> void:
 	title_touch.pressed = false
 	menu.call("_input", title_touch)
 	await process_frame
-	_check(int(menu.get("page")) == P.MAIN and _vis(mains) == 5 and _vis(tracks) + _vis(cars) + _vis(modes) + _vis(sets) == 0, "main menu offers quick play, custom race, settings, daily rally and series")
-	(mains[4] as Button).pressed.emit()
+	_check(int(menu.get("page")) == P.MAIN and _vis(mains) == 6 and _vis(tracks) + _vis(cars) + _vis(modes) + _vis(sets) == 0, "main menu offers quick play, sunset traffic, custom race, settings, daily rally and series")
+	(mains[5] as Button).pressed.emit()
 	var board: SeriesBoard = menu.get("_series")
 	_check(int(menu.get("page")) == P.SERIES and board.visible and board.routes.size() == 3, "three preview routes on the challenge board")
 	board.tabs[1].pressed.emit()
@@ -79,7 +79,7 @@ func _run() -> void:
 	back.pressed.emit()
 	_check(int(menu.get("page")) == P.MAIN and not board.visible, "back from series returns to the main menu")
 	# settings
-	(mains[2] as Button).pressed.emit()
+	(mains[3] as Button).pressed.emit()
 	_check(int(menu.get("page")) == P.SETTINGS and _vis(sets) == sets.size() and sets.size() == 18 and _vis(mains) == 0, "settings page (%d options)" % sets.size())
 	var normal := sets.filter(func(b: Button) -> bool: return b.get_meta("key", "") == "balanced")
 	var feedback := sets.filter(func(b: Button) -> bool: return b.get_meta("key", "") == "corner_feedback")
@@ -107,6 +107,14 @@ func _run() -> void:
 		_check(not SaveService.option("racing_line", true) and ControlPrefs.corner_cues and on_text != line[0].text, "racing line toggles independently of the speed board")
 		line[0].pressed.emit()
 		_check(SaveService.option("racing_line", false) and line[0].text == on_text, "restore the line from settings")
+	var fade: Button = menu.get("_fade_button")
+	_check(fade.visible and fade.text.contains("40%") and not fade.get_rect().intersects(back.get_rect()), "button transparency directly in settings")
+	fade.pressed.emit()
+	var master: TouchFadePanel = menu.get_node("TouchFadePanel")
+	master.increase.pressed.emit()
+	_check(not fade.visible and _vis(sets) == 0 and not back.visible and master.preview.fade == 45, "adjust over the actual menu scene")
+	master.cancel.pressed.emit()
+	_check(fade.visible and TouchControls.saved_fade() == 40 and _vis(sets) == sets.size(), "cancel restores settings grid")
 	var preview_key := ControlPrefs.brake_level
 	menu.call("_toggle_setting", "pedals")
 	var editor: PedalEditor = menu.get_node("PedalEditor")
@@ -138,7 +146,7 @@ func _run() -> void:
 	back.pressed.emit()
 	_check(int(menu.get("page")) == P.MAIN, "BACK from settings -> main menu")
 	# mode
-	(mains[1] as Button).pressed.emit()
+	(mains[2] as Button).pressed.emit()
 	_check(int(menu.get("page")) == P.MODE and _vis(modes) == 8 and modes.size() == MenuScript.MODE_MENU.size(), "mode page lists the 8 kinds of game (racing the computer is one entry; online battle is the 8th)")
 	for i in modes.size():
 		var b := modes[i] as Button
@@ -216,9 +224,15 @@ func _run() -> void:
 	_check(menu.get("starts") == 1 and GameConfig.track_id == "TRK-01" and GameConfig.car_id == "gt", "quick play starts the bundled mountain pass and CONCEPT GT")
 	_check(GameConfig.mode_index() == 0 and not GameConfig.online and not GameConfig.reverse and not GameConfig.long_course and GameConfig.time_of_day == "" and GameConfig.weather == "", "quick play clears the previous race conditions")
 	_check(not GameConfig.versus_restored and SaveService.number("versus", 0) == saved_mode and ControlPrefs.easy(), "quick play preserves the saved custom mode and driving assists")
-	(mains[3] as Button).pressed.emit()
+	(mains[4] as Button).pressed.emit()
 	var day := GameConfig.today_in_macau()
 	_check(menu.get("starts") == 2 and GameConfig.rally and GameConfig.daily_date == day and GameConfig.rally_seed == int(day.replace("-", "")), "daily button starts today's fixed challenge")
+	(mains[1] as Button).pressed.emit()
+	_check(menu.get("starts") == 3 and GameConfig.traffic and GameConfig.time_of_day == "dusk" and GameConfig.weather.is_empty(), "sunset launches a dry traffic run")
+	_check(not GameConfig.rally and GameConfig.daily_date.is_empty() and GameConfig.track_id == "TRK-01" and GameConfig.car_id == "gt", "sunset clears daily options")
+	_check(not GameConfig.versus_restored and SaveService.number("versus", 0) == saved_mode, "sunset does not overwrite the saved custom mode")
+	(mains[0] as Button).pressed.emit()
+	_check(not GameConfig.traffic and GameConfig.time_of_day.is_empty(), "subsequent quick play clears traffic and dusk")
 	menu.queue_redraw()
 	await process_frame
 	SaveService.wipe()

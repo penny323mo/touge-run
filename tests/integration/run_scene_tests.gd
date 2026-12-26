@@ -33,9 +33,11 @@ func _run() -> void:
 	await _case("pause_and_interrupt_release_input", _t_pause)
 	await _case("controls_panel_options", _t_controls)
 	await _case("chase_camera_preview_and_storage", _t_camera)
+	await _case("touch_fade_preview_and_save", _t_fade)
 	await _case("touch_layout_multitouch_and_storage", _t_pedals)
 	await _case("wet_circuit_lamps_follow_car_and_wrap", _t_lamps)
 	await _case("tunnel_weather_and_quality", _t_shelter)
+	await _case("traffic_spray_tracks_the_car_and_weather", _t_spray)
 	await _case("lighting_warmup_restores_the_race", _t_warmup)
 
 	print("\nT2 SUMMARY: %d PASS / %d RUN / %d FAIL" % [results.size() - failed, results.size(), failed])
@@ -408,6 +410,51 @@ func _press_three(target: Control, tc: TouchControls) -> void:
 	target.call("_input", drag)
 
 
+func _t_fade(ctx: Dictionary) -> void:
+	var hud: Hud = main.get("hud")
+	var tc: TouchControls = main.get("touch_controls")
+	var before := tc.fade
+	main.call("set_paused", true)
+	hud.fade_button.pressed.emit()
+	await process_frame
+	var panel: TouchFadePanel = main.get("_fade_panel")
+	panel.slider.value = 100
+	_press_three(panel, panel.preview)
+	_check(ctx, panel.preview.touch.finger_count() == 3 and tc.touch.finger_count() == 0 and panel.preview.fade == 100, "private preview takes three fingers at full transparency")
+	panel.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+	_check(ctx, panel.preview.touch.finger_count() == 0 and panel.get("_fingers").is_empty(), "native focus loss clears held preview contacts")
+	_check(ctx, panel.preview.fade == 100 and tc.fade == before, "losing focus preserves the draft without applying it")
+	panel.cancel.pressed.emit()
+	await process_frame
+	_check(ctx, hud.pause_panel.visible and tc.fade == before and TouchControls.saved_fade() == before, "cancel returns to pause without changing the live controls")
+	hud.fade_button.pressed.emit()
+	await process_frame
+	panel = main.get("_fade_panel")
+	panel.slider.value = 100
+	var path := SaveService.PATH
+	SaveService.PATH = path + "/blocked"
+	panel.apply.pressed.emit()
+	SaveService.PATH = path
+	_check(ctx, panel.visible and tc.fade == before and TouchControls.saved_fade() == before, "retry after failed save retains both draft and current layout")
+	panel.apply.pressed.emit()
+	await process_frame
+	SaveService._loaded = false
+	_check(ctx, tc.fade == 100 and TouchControls.saved_fade() == 100 and hud.pause_panel.visible, "apply persists and returns to pause")
+	main.call("set_paused", false)
+	await process_frame
+	_press_three(tc, tc)
+	_check(ctx, tc.touch.finger_count() == 3 and tc.touch.is_down(TouchState.Ctl.GAS) and tc.touch.is_down(TouchState.Ctl.DRIFT) and tc.touch.steer_value() < -0.8, "invisible controls remain playable")
+	tc.clear_input()
+	main.call("set_paused", true)
+	hud.fade_button.pressed.emit()
+	await process_frame
+	panel = main.get("_fade_panel")
+	panel.slider.value = before
+	panel.apply.pressed.emit()
+	main.call("set_paused", false)
+	await process_frame
+
+
 func _t_pedals(ctx: Dictionary) -> void:
 	var hud: Hud = main.get("hud")
 	var tc: TouchControls = main.get("touch_controls")
@@ -458,8 +505,8 @@ func _t_pedals(ctx: Dictionary) -> void:
 	main.call("set_paused", false)
 
 
-func _rain_scene(id: String) -> Node3D:
-	GameConfig.set_mode_index(0)
+func _rain_scene(id: String, mode := 0) -> Node3D:
+	GameConfig.set_mode_index(mode)
 	GameConfig.track_id = id
 	GameConfig.car_id = "gt"
 	GameConfig.time_of_day = "night"
@@ -470,8 +517,24 @@ func _rain_scene(id: String) -> Node3D:
 	return race
 
 
+func _check_grove_lights(ctx: Dictionary, race: Node3D) -> void:
+	var stands := race.find_children("Stand_*","MultiMeshInstance3D",true,false)
+	var camera: Camera3D = race.get("camera")
+	_check(ctx, stands.size() > 0 and (camera.cull_mask & Grove.CANOPY_LAYER) != 0, "racing camera retains unshaded trees")
+	for stand: MultiMeshInstance3D in stands:
+		_check(ctx, stand.layers == Grove.CANOPY_LAYER, "no stand opts back into local lights")
+	var found := 0
+	for source: Light3D in race.find_children("*","Light3D",true,false):
+		if source is OmniLight3D or source is SpotLight3D:
+			found += 1
+			_check(ctx, (source.light_cull_mask & Grove.CANOPY_LAYER) == 0, "no unused foliage lighting variant at " + str(source.name))
+			_check(ctx, (source.light_cull_mask & 1) != 0, "normal lamps still reach road and car")
+	_check(ctx, found >= 2, "actual headlight and fill")
+
+
 func _t_lamps(ctx: Dictionary) -> void:
 	var race := _rain_scene("TRK-10")
+	_check_grove_lights(ctx, race)
 	var player: ArcadeCar = race.get("car")
 	var wet: WetLighting = race.get("_wet_lighting")
 	var fixture := (race.get_node("Track/LampHeads") as MultiMeshInstance3D).multimesh
@@ -533,6 +596,7 @@ func _t_lamps(ctx: Dictionary) -> void:
 
 func _t_shelter(ctx: Dictionary) -> void:
 	var race := _rain_scene("TRK-13")
+	_check_grove_lights(ctx, race)
 	var player: ArcadeCar = race.get("car")
 	var path: TrackPath = race.get("track_path")
 	var rain: CPUParticles3D = race.get("_rain")
@@ -567,6 +631,70 @@ func _t_shelter(ctx: Dictionary) -> void:
 		race.call("set_fx", true)
 		_check(ctx, rain.visible == outside and fx.spray_enabled == outside, "effects restored respect cover at %d m" % s)
 	race.queue_free()
+	await process_frame
+
+
+func _t_spray(ctx: Dictionary) -> void:
+	var scene := _rain_scene("TRK-13", 4)
+	var wake := scene.get("_wake") as TrafficWake
+	var traffic := scene.get("traffic") as Traffic
+	_check(ctx, wake != null and traffic != null, "rain traffic has one pair of wakes")
+	if wake == null or traffic == null:
+		scene.queue_free()
+		await process_frame
+		return
+	var driver := scene.get("car") as ArcadeCar
+	var path := traffic.path
+	var race := scene.get("director") as RaceDirector
+	race.phase = RaceDirector.Phase.RUNNING
+	var first: Dictionary = traffic.cars.front()
+	for item: Dictionary in traffic.cars:
+		item.node.hide()
+	var body := first.node as TrafficBody
+	body.show()
+	driver.reset_to_spawn(TrackBuilder.spawn_transform(path, 552.0))
+	scene.set("_progress_index", path.index_at(552.0))
+	first.s = 562.0
+	first.v = 14.0
+	body.global_transform = traffic._xf(first.s, first.lat)
+	scene.call("_update_proximity", 0.016)
+	_check(ctx, wake.visible and wake.strength > 0.9 and wake.glow > 0.7, "spray and light travel with the near visible car")
+	var idle := wake.glow
+	var axle: Vector4 = wake.mist.get_shader_parameter("axle")
+	_check(ctx, axle.x > 0.55 and axle.x < 1.05 and axle.y > 3.0 and axle.y < 6.0, "trails start on the rear axle")
+	var left: Vector4 = wake.road.get_shader_parameter("traffic_left")
+	var right: Vector3 = wake.road.get_shader_parameter("traffic_right")
+	var across := Vector3(left.x, left.y, left.z).distance_to(right)
+	_check(ctx, absf(across - float(first.width) * 0.7) < 0.005, "reflection separation follows car width")
+	body.present(0.1, 14.0, true, true, false, null, first.s, first.lat)
+	scene.call("_update_proximity", 0.016)
+	_check(ctx, wake.glow > idle * 2.0, "braking feeds the asphalt without adding lights")
+	first.v = 1.0
+	scene.call("_update_proximity", 0.016)
+	_check(ctx, not wake.visible and wake.glow > 0, "stopped car keeps tail lights but no spray")
+	first.v = 14.0
+	body.hide()
+	scene.call("_update_proximity", 0.016)
+	_check(ctx, not wake.visible and wake.glow == 0, "hidden car leaves neither effect")
+	body.show()
+	first.s = 593.0
+	scene.call("_update_proximity", 0.016)
+	_check(ctx, not wake.visible and wake.glow == 0, "the front car has already entered the tunnel")
+	first.s = 562.0
+	scene.call("_update_proximity", 0.016)
+	scene.call("set_fx", false)
+	_check(ctx, not wake.visible and wake.glow == 0.0, "immediate cleanup at low quality")
+	scene.call("set_fx", true)
+	scene.call("_update_proximity", 0.016)
+	_check(ctx, wake.visible, "restored without restarting the race")
+	scene.call("_update_precipitation", true)
+	scene.call("_update_proximity", 0.016)
+	_check(ctx, not wake.visible and wake.glow == 0, "no wake from inside tunnel")
+	scene.call("_update_precipitation", false)
+	scene.call("_update_proximity", 0.016)
+	scene.call("restart_run")
+	_check(ctx, not wake.visible and wake.glow == 0 and wake.road.get_shader_parameter("traffic_left") == Vector4.ZERO, "restart clears road and plume")
+	scene.queue_free()
 	await process_frame
 
 

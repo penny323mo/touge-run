@@ -1,7 +1,16 @@
 shader_type spatial;
-// City building facade for box instances: scanned wall material (CC0), window grid with frames and
-// sills, sky-reflecting glass, some lit rooms, storefront + signage band at street level.
-// Instance colour: r = window proportions seed, g = style (3 wall materials or glass tower), b = lighting seed.
+#include "street_beam.gdshaderinc"
+#include "street_profile.gdshaderinc"
+#include "shop_light.gdshaderinc"
+#include "horizon.gdshaderinc"
+uniform sampler2D deck : source_color, filter_linear_mipmap, repeat_enable;
+uniform float sky_energy = 1.0;
+uniform sampler2D street_light : filter_linear, repeat_disable;
+uniform int street_sun = 0;
+uniform bool baked_sun = false;
+// Instanced arcade, balcony, bay, tower and roof assemblies. UV2 contains
+// the finish index and the local ambient occlusion of the authored surface.
+// Per-lot RGB varies the finish, paint and occupied rooms.
 uniform sampler2D wall_a : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // concrete tiles
 uniform sampler2D wall_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // facade tiles
 uniform sampler2D wall_c : source_color, filter_linear_mipmap_anisotropic, repeat_enable;   // brick
@@ -19,135 +28,205 @@ uniform vec3 to_sun;
 uniform bool night = false;
 varying vec3 wp;
 varying vec3 wn;
-varying float base_y;
+varying float height_m;
+varying float width_m;
+varying float rise;
+
 void vertex() {
+	// A shopfront always meets its first slab at 4.5 m over the street,
+	// even when the storeys above use very different floor heights.
+	height_m = length(MODEL_MATRIX[1].xyz);
+	width_m = 0.5 * (length(MODEL_MATRIX[0].xyz) + length(MODEL_MATRIX[2].xyz));
+	float h = VERTEX.y + 0.5;
+	if (height_m >= 8.0 && height_m < 21.5) {
+		float cornice = 5.1 / height_m;
+		h = min(h / 0.30, 1.0) * cornice + max(0.0, h - 0.30) * (1.0 - cornice) / 0.70;
+		VERTEX.y = h - 0.5;
+	}
+	rise = h * height_m;
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	wn = normalize(mat3(MODEL_MATRIX) * NORMAL);
-	base_y = (MODEL_MATRIX * vec4(0.0, -0.5, 0.0, 1.0)).y;
+	wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 float hash(vec2 p) {
-	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+	vec3 h = fract(p.xyx * vec3(.1031,.1030,.0973));
+	h += dot(h,h.yzx+33.33);
+	return fract((h.x+h.y)*h.z);
+}
+float opening(vec2 p, vec2 radius, vec2 aa) {
+	vec2 mask = 1.0 - smoothstep(radius-aa, radius+aa, abs(p));
+	return mask.x*mask.y;
 }
 void fragment() {
+	// Surface code and self-occlusion come from the modelling tool. Each
+	// balcony soffit, rail, column and window has its own normal and depth.
+	float face = round(UV2.x);
+	float ao = UV2.y;
 	vec3 n = normalize(wn);
-	float roof = step(0.5, abs(n.y));
-	float along = abs(n.x) > abs(n.z) ? wp.z : wp.x;
-	float hy = wp.y - base_y;
-	float style = COLOR.g;
-	float glass_tower = step(0.78, style);
-	// wall material
-	vec2 wuv = vec2(along, wp.y) * 0.22;
-	vec3 wall = style < 0.3 ? texture(wall_a, wuv).rgb : (style < 0.55 ? texture(wall_b, wuv).rgb : texture(wall_c, wuv * 1.3).rgb);
-	wall *= 0.7 + 0.5 * COLOR.b;
-	// Weathering: rain streaks running down from the parapet, soot near the pavement, so a wall is
-	// not one evenly lit sheet of texture.
-	float streak = hash(vec2(floor(along * 2.3), COLOR.b * 17.0));
-	wall *= 1.0 - 0.22 * streak * smoothstep(0.0, 14.0, hy) * step(0.55, streak);
-	wall *= mix(0.62, 1.0, smoothstep(0.0, 3.2, hy));
-	wall = mix(wall, vec3(0.045, 0.05, 0.058), glass_tower);          // mullions / spandrels on towers
-	// street level
-	float ground_h = 4.4;
-	float street = 1.0 - step(ground_h, hy);
-	// window grid above street level
-	vec2 cell_size = mix(vec2(2.5 + COLOR.r * 1.3, 3.2), vec2(1.7, 3.5), glass_tower);
-	vec2 guv = vec2(along, hy - ground_h) / cell_size;
-	vec2 cell = floor(guv);
-	vec2 f = fract(guv);
-	vec2 lo = mix(vec2(0.17, 0.26), vec2(0.04, 0.07), glass_tower);
-	vec2 hi = mix(vec2(0.83, 0.84), vec2(0.96, 0.93), glass_tower);
-	float win = step(lo.x, f.x) * step(f.x, hi.x) * step(lo.y, f.y) * step(f.y, hi.y) * (1.0 - street);
-	float frame = (step(lo.x - 0.03, f.x) * step(f.x, hi.x + 0.03) * step(lo.y - 0.04, f.y) * step(f.y, hi.y + 0.03)) * (1.0 - street) - win;
-	float sill = step(f.y, 0.045) * (1.0 - street) * (1.0 - glass_tower);
-	float h = hash(cell + COLOR.rb * 91.0);
-	float lit = step(1.0 - lit_ratio, h);
-	// storefront: big panes, mostly lit, signage band on top
-	vec2 suv = vec2(along / 4.2, hy / ground_h);
-	vec2 sf = fract(suv);
-	float pane = step(0.06, sf.x) * step(sf.x, 0.94) * step(0.1, sf.y) * step(sf.y, 0.72) * street;
-	float sign_band = step(0.78, sf.y) * step(sf.y, 0.97) * step(0.08, sf.x) * step(sf.x, 0.92) * street;
-	float sh = hash(floor(suv) + COLOR.gb * 37.0);
-	float shop_lit = step(0.3, sh);
-	float sign_on = step(0.45, fract(sh * 5.7));
-	vec3 sign_col = 0.5 + 0.5 * cos(6.2831 * (fract(sh * 3.3) + vec3(0.0, 0.33, 0.67)));
-
-	// shop front detail: entrance door, awning strip under the sign, kick plate, mullion
-	float door_shop = step(0.55, fract(sh * 9.1));
-	float door = step(0.38, sf.x) * step(sf.x, 0.62) * step(0.0, sf.y) * step(sf.y, 0.62) * street * door_shop;
-	float door_frame = door * (1.0 - step(0.405, sf.x) * step(sf.x, 0.595) * step(sf.y, 0.585) * (1.0 - step(0.492, sf.x) * step(sf.x, 0.508)));
-	float mullion = pane * (1.0 - door) * step(abs(fract(sf.x * 2.0 + 0.5) - 0.5), 0.02);
-	float awning = step(0.72, sf.y) * step(sf.y, 0.78) * step(0.04, sf.x) * step(sf.x, 0.96) * street;
-	// signage: a row of blocky 3x5 "characters" so the band reads as lettering, not a colour swatch
-	vec2 sg = vec2((sf.x - 0.08) / 0.84, (sf.y - 0.78) / 0.19);
-	float nchar = 4.0 + floor(fract(sh * 17.3) * 5.0);
-	float cx = sg.x * (nchar + 1.0) - 0.5;
-	float ci = floor(cx);
-	vec2 gp = vec2((fract(cx) - 0.14) / 0.72, (sg.y - 0.24) / 0.52);
-	float in_glyph = step(0.0, gp.x) * step(gp.x, 1.0) * step(0.0, gp.y) * step(gp.y, 1.0) * step(0.0, ci) * step(ci, nchar - 1.0);
-	vec2 px = floor(vec2(gp.x * 3.0, gp.y * 5.0));
-	float mx = min(px.x, 2.0 - px.x);                                   // mirrored columns: looks like letterforms
-	float bit = step(0.42, hash(vec2(ci * 5.0 + mx, px.y) + sh * 53.0));
-	bit = max(bit, step(px.x, 0.5) * step(0.3, hash(vec2(ci, sh * 7.0))));   // most glyphs get a full stem
-	float glyph = 0.0 * in_glyph * bit;      // the blocky pseudo-lettering read as a retro game: plain light boxes now, real lettering is on the ad boards
-	float sign_dark = 0.0 * sh;                       // dark board with neon letters, or lit box with dark letters
-	float sign_edge = sign_band * (1.0 - step(0.03, sg.x) * step(sg.x, 0.97) * step(0.1, sg.y) * step(sg.y, 0.9));
-
-	float glass = max(win, pane * (1.0 - door_frame)) * (1.0 - roof);
-	vec3 alb = wall;
-	alb = mix(alb, wall * 0.55, clamp(frame, 0.0, 1.0));
-	alb = mix(alb, wall * 0.7, sill);
-	alb *= 1.0 - 0.25 * (1.0 - street) * (1.0 - glass_tower) * (1.0 - smoothstep(0.0, 0.16, f.y - 0.045)) * step(0.045, f.y);   // shadow under each sill line
-	alb = mix(alb, wall * 0.8, street * (1.0 - pane));
-	alb = mix(alb, vec3(0.04, 0.055, 0.075), glass);
-	alb = mix(alb, vec3(0.06, 0.06, 0.065), max(door_frame, mullion));
-	alb = mix(alb, sign_col * 0.22 + 0.03, awning);
-	alb = mix(alb, mix(sign_col * 0.5, vec3(0.03), sign_dark), sign_band);
-	alb = mix(alb, vec3(0.75), sign_edge * (1.0 - sign_dark));
-	alb = mix(alb, vec3(0.1, 0.1, 0.105), roof);
-	// towers: the photographed facade above street level
-	float tower = glass_tower * photo * (1.0 - street) * (1.0 - roof);
-	vec2 tuv = vec2(along, hy - ground_h) / 27.0 + COLOR.rb * 7.0;
-	float pick = fract(COLOR.r * 3.7 + COLOR.b * 1.3);
-	vec3 tcol = pick < 0.4 ? texture(tower_a, tuv).rgb : (pick < 0.75 ? texture(tower_b, tuv).rgb : texture(tower_c, tuv).rgb);
-	vec3 tem = pick < 0.4 ? texture(tower_a_em, tuv).rgb : (pick < 0.75 ? texture(tower_b_em, tuv).rgb : vec3(0.0));
-	alb = mix(alb, tcol * (0.75 + 0.35 * COLOR.b), tower);
-	ALBEDO = alb;
-	glass *= 1.0 - max(mullion, awning);
-	glass = mix(glass, 0.85, tower);
-	ROUGHNESS = mix(0.88, 0.07, glass);
-	METALLIC = glass * 0.82;
-	SPECULAR = 0.5;
-	vec3 warm = mix(vec3(1.0, 0.78, 0.46), vec3(0.72, 0.86, 1.0), step(0.82, fract(h * 7.3)));
-	// interiors: brighter near the ceiling, a darker "furniture" band low down, so lit rooms are not flat cards
-	float room = mix(0.45, 1.0, smoothstep(lo.y, hi.y, f.y)) * (0.75 + 0.25 * step(0.5, fract(h * 13.0 + f.x)));
-	vec3 em = win * lit * warm * room * (0.4 + 0.75 * fract(h * 3.1));
-	// blinds / curtains drawn part of the way down in some lit rooms
-	em *= 1.0 - 0.7 * step(0.6, fract(h * 23.0)) * step(mix(lo.y, hi.y, 0.35 + 0.5 * fract(h * 41.0)), f.y);
-	// shop interior: ceiling light strip, shelf rows with stock, darker floor
-	float shelf = 0.8 + 0.2 * smoothstep(0.3, 0.4, fract(sf.y * 5.0));
-	float stock = 0.92 + 0.08 * sin(sf.x * 40.0 + sh * 20.0);      // soft variation, not pixel blocks
-	float ceiling = smoothstep(0.6, 0.7, sf.y) * 0.6;
-	float shop_grad = mix(0.4, 1.0, smoothstep(0.1, 0.6, sf.y)) * shelf * stock + ceiling;
-	vec3 shop_tone = mix(vec3(1.0, 0.82, 0.58), vec3(0.8, 0.9, 1.0), step(0.7, fract(sh * 4.3)));
-	em += pane * (1.0 - max(door_frame, mullion)) * shop_lit * shop_tone * 0.5 * shop_grad;
-	vec3 neon = sign_col * sign_col * 1.6 + 0.08;
-	em += sign_band * sign_on * mix(sign_col * 0.55 * (1.0 - glyph), neon * glyph * 1.5, sign_dark);
-	em = mix(em, tem * vec3(1.0, 0.86, 0.66) * 1.3, tower);
-	// The lower floors of a street canyon receive cool bounced light.
-	// Upper floors and glass facing the open sunset pick up its warm band.
-	float open = smoothstep(2.5, 24.0, hy);
-	float facing = max(dot(n, to_sun), 0.0);
-	float sunlit = twilight * facing * (0.17 + 0.83 * open);
-	if (night || twilight > 0.0) {
-		vec3 shade = night ? vec3(0.59, 0.73, 1.09) : vec3(0.64, 0.77, 1.04);
-		ALBEDO *= mix(shade, vec3(1.13, 0.93, 0.76), sunlit);
-		vec3 bounce = night ? vec3(0.026, 0.049, 0.115) : vec3(0.055, 0.084, 0.16);
-		em += bounce * (0.46 + 0.54 * open) * (1.0 - glass * 0.52);
-		em += vec3(0.5, 0.195, 0.065) * sunlit * (0.26 + 0.74 * glass);
+	vec3 eye = CAMERA_POSITION_WORLD - wp;
+	float dist = length(eye);
+	vec3 ray = normalize(eye);
+	vec3 reflection = reflect(-ray,n);
+	float rim = 1.0 - abs(dot(ray,n));
+	float high = smoothstep(2.5,28.0,wp.y);
+	float key = max(0.0, dot(n,to_sun));
+	float side = max(0.0, dot(reflection,to_sun));
+	float band = 1.0 / (1.0 + 18.0*(1.0-side));
+	vec3 sky = vec3(0.0);
+	if (face <= 2.0 || face == 8.0 || face == 9.0) {
+		vec3 deck_rgb = textureLod(deck,sky_uv(reflection,to_sun),2.0).rgb;
+		vec3 air = sky_radiance(deck_rgb, reflection, to_sun, twilight) * sky_energy;
+		// From the ground a window reflects the street opposite. At
+		// grazing angles the reflected ray clears the opposite roof.
+		float open_air = smoothstep(-.025,.26,reflection.y+.081*high);
+		vec3 opposite = mix(vec3(.15,.19,.235),vec3(.292,.21,.16),twilight);
+		if(night) opposite = vec3(.082,.119,.195);
+		sky=mix(opposite,air,open_air) + (night ? vec3(0.) : vec3(.16,.12,.071)*band*open_air);
 	}
-	// Distant office lights should sit in the haze rather than glitter
-	// at full contrast behind the next junction. Leave the road untouched.
-	float far_block = smoothstep(34.0, 156.0, length(wp - CAMERA_POSITION_WORLD));
-	vec3 air = mix(vec3(0.11, 0.16, 0.26), vec3(0.36, 0.17, 0.15), twilight);
-	em = mix(em, air, far_block * (night ? 0.42 : 0.32));
-	EMISSION = em * (1.0 - roof);
+	float day = night ? 0.0 : 1.0;
+	vec2 wallcoord = vec2(dot(wp.xz,vec2(n.z,-n.x)),wp.y)*.205;
+	float hue = COLOR.g;
+	vec3 stucco = mix(vec3(.67,.65,.55),vec3(.94,.82,.58),COLOR.r);
+	if(hue < .32) stucco = mix(vec3(.40,.53,.56),vec3(.57,.69,.65),COLOR.b);
+	else if(hue < .54) stucco = mix(vec3(.65,.39,.32),vec3(.93,.67,.51),COLOR.r);
+	vec3 stone = texture(wall_a,wallcoord).rgb;
+	float grain = clamp(.7 + stone.g*.73,.73,1.15);
+	vec3 mat = stucco*grain;
+	vec3 glow = vec3(0.0);
+	float glass = 0.0;
+	float metal = 0.0;
+	if(face==0.0) {
+		// A return wall can be as close as the actual shop window. Give it
+		// a plinth, individual bays, deep pilasters and an occupied lobby.
+		vec2 uv=vec2(UV.x,wp.y/5.1);
+		vec2 cell=fract(uv)-.5;
+		vec2 aa=clamp(fwidth(uv)*.56,vec2(.001),vec2(.27));
+		float pick=hash(floor(uv)+COLOR.rb*33.0);
+		float u=dot(ray.xz,vec2(n.z,-n.x));
+		vec2 projected=vec2(uv.x,wp.y*.24)-vec2(u,ray.y)*.48/(.28+abs(dot(n,ray)));
+		vec2 beyond=fract(projected)-.5;
+		float entrance=opening(cell+vec2(0.0,.092),vec2(.426,.322),aa);
+		float pier=1.0-smoothstep(.039-aa.x,.062+aa.x,abs(abs(cell.x)-.443));
+		float head=1.0-smoothstep(.012-aa.y,.026+aa.y,abs(cell.y-.305));
+		float lobby=opening(beyond,vec2(.353,.328),aa);
+		float fin=1.0-smoothstep(.006-aa.x,.023+aa.x,abs(abs(cell.x)-.139));
+		float bar=1.0-smoothstep(.008-aa.y,.027+aa.y,abs(cell.y-.097));
+		float detail=1.0-smoothstep(27.0,74.0,dist);
+		glass=entrance*(1.0-max(fin,bar)*detail);
+		vec3 facing=texture(wall_b,wallcoord*.879).rgb;
+		vec3 plinth=mix(vec3(.182,.163,.138),stucco,.44)*(.43+.71*grain);
+		mat=mix(facing*.83,plinth,clamp(.26+pier*.69+head*.61,0.0,1.0));
+		mat*=.73+.27*smoothstep(-.5,-.27,cell.y);
+		float illum=step(.375,pick);
+		vec3 room=mix(vec3(.21,.34,.49),vec3(.91,.603,.344),illum);
+		// A separate plane behind the mullions. Two downlights wash
+		// the back wall. Ribs stop below the clerestory.
+		float alcove=1.0-smoothstep(.0,.23,abs(abs(beyond.x)-.19));
+		float wash=alcove*smoothstep(-.35,.28,beyond.y);
+		float ribs=opening(vec2(fract(projected.x*5.)-.5,beyond.y+.073),vec2(.064,.259),aa*vec2(5.,1.));
+		float counter=opening(vec2(beyond.x,beyond.y+.22),vec2(.254,.073),aa);
+		float ceiling=opening(beyond-vec2(0,.222),vec2(.293,.022),aa);
+		vec3 back=room*(.17+.42*lobby+.34*wash)*(1.0-.42*ribs*detail-.64*counter);
+		back*=mix(.29,1.0,smoothstep(.14,.39,pick));
+		mat=mix(mat,vec3(.054,.083,.107),glass);
+		glow=(back*(.51+.62*lit_ratio)+room*ceiling*detail*.86+sky*(.19+.35*rim*rim))*glass;
+	} else if(face<=2.0 || face==8.0) {
+		vec2 f=fract(UV);
+		vec2 aa=clamp(fwidth(UV)*.52,vec2(.002),vec2(.24));
+		vec2 address=floor(UV)+COLOR.rb*61.0;
+		float seed=hash(address);
+		float lit=step(1.0-lit_ratio,seed);
+		vec3 warm=mix(vec3(1.0,.72,.38),vec3(.62,.83,1.0),step(.68,fract(seed*41.0)));
+		vec2 opening_size = face==8.0 ? vec2(.487,.346) : vec2(.35,.384);
+		vec2 offset = f-vec2(.5,.5);
+		float sill = opening(offset,opening_size+vec2(.043,.038),aa);
+		float aperture = opening(offset,opening_size,aa);
+		float mullion=1.0-smoothstep(.007-aa.x,.022+aa.x,abs(offset.x));
+		float header=1.0-smoothstep(.008-aa.y,.023+aa.y,abs(offset.y-.188));
+		float frame=max(mullion,header);
+		glass=aperture*(1.0-frame);
+		vec2 inside=f+vec2(dot(ray.xz,vec2(n.z,-n.x)),-ray.y)*.19;
+		float rear=opening(inside-.5,vec2(.34,.345),aa);
+		float shade=smoothstep(.66,.94,inside.y);
+		float fittings=1.0-.48*step(.74,fract(seed*9.0))*smoothstep(.4,.71,f.y);
+		float room=(.21+.32*rear+.34*shade)*fittings;
+		if(face==1.0) mat=texture(wall_c,wallcoord*1.33).rgb*1.03;
+		if(face==8.0) mat=vec3(.19,.26,.29)*grain;
+		// Short contact gradients stay local to the lintel. The floor above
+		// really occludes the bay when passing below it.
+		mat *= (.66+.34*smoothstep(.03,.32,1.0-f.y))*(.84+.16*COLOR.b);
+		mat=mix(mat,vec3(.095,.091,.082),sill);
+		mat=mix(mat,vec3(.062,.092,.115)*(.64+room),glass);
+		glow=(sky*(.15+.27*rim*rim+.103*high)+warm*lit*room*(.94-day*.59))*glass;
+	} else if(face==9.0) {
+		vec2 coord=vec2(UV.x*width_m,rise)/27.0 + COLOR.rb*5.0;
+		float pick=fract(COLOR.r*3.7+COLOR.b*1.3);
+		if (pick<.4) {
+			mat=texture(tower_a,coord).rgb;
+			glow=texture(tower_a_em,coord).rgb;
+		} else if (pick<.75) {
+			mat=texture(tower_b,coord).rgb;
+			glow=texture(tower_b_em,coord).rgb;
+		} else {
+			mat=texture(tower_c,coord).rgb;
+		}
+		mat=mix(stucco*grain,mat*(.63+.38*COLOR.b),photo);
+		float pane=smoothstep(.055,.23,mat.b);
+		glass=.34+.5*pane;
+		// The photographic atlas repeats. Dim groups of offices across
+		// neighbouring floors using fixed world height and lot colour.
+		float occupied = hash(vec2(floor(rise/3.375),floor(COLOR.r*177.)));
+		glow *= lit_ratio * (.48 + .59*smoothstep(.25,.8,occupied));
+		glow += sky*glass*(.08+.25*high+.15*rim*rim);
+	} else if(face==3.0) {
+		mat=vec3(.875,.824,.68)*grain;
+	} else if(face==4.0) {
+		mat=stone*1.17;
+	} else if(face==5.0) {
+		mat=vec3(.13,.25,.24)*grain;
+		metal=.42;
+	} else if(face==6.0 || face==15.0) {
+		mat=(face==6.0?vec3(.063,.085,.101):vec3(.30,.34,.37))*grain;
+		metal=.54;
+	} else if(face==10.0) {
+		mat=vec3(.19,.19,.188)*grain;
+	} else if(face==11.0 || face==13.0) {
+		float vent=fract((face==11.0?wp.y:UV.x*width_m*.36)*4.0);
+		float slat=mix(.4+.6*smoothstep(.27,.47,vent),.72,smoothstep(30.0,90.0,dist));
+		mat=(face==11.0?vec3(.29,.318,.33):vec3(.14,.235,.225))*slat;
+		metal=.27;
+	} else if(face==12.0) {
+		mat=mix(vec3(.062,.219,.22),vec3(.55,.26,.105),step(.44,hue))*grain;
+	} else if(face==14.0) {
+		mat=vec3(.52,.218,.135)*(.73+.21*grain+.09*cos(UV.x*186.0));
+	} else if(face==16.0) {
+		mat=vec3(.29,.30,.31);
+		glow=vec3(.99,.78,.49)*lit_ratio*.82;
+	}
+	// The ground floors receive less open sky. Warm sun reaches the tops,
+	// cool bounce separates the undersides from the dark interiors.
+	float under=1.0-smoothstep(1.0,11.0,wp.y);
+	float cavity=ao*(1.0-.17*under);
+	vec3 tint = mix(vec3(.81,.89,1.0),vec3(1.07,1.0,.925),key);
+	vec3 fill = mix(vec3(.079,.097,.128),vec3(.141,.101,.079),twilight);
+	if(night) fill = vec3(.114,.153,.227);
+	// Less sky reaches the base of a building facing another block.
+	// At distance, preserve the upper storeys as separate silhouettes.
+	if (street_uv.z > 0.0) {
+		vec2 outward = wp.xz + n.xz * 3.2;
+		vec4 terrain = texture(street_light, parcel_uv(outward));
+		float shelter = street_sun == 1 ? terrain.g : (street_sun == 2 ? terrain.b : terrain.a);
+		float foot = 1.0 - smoothstep(.05,2.7,wp.y);
+		float self = 1.0 - smoothstep(-.15,1.05,wp.y);
+		float shade = baked_sun && street_sun > 0 ? shelter * (1.0-smoothstep(1.0,21.0,wp.y)) : 0.0;
+		cavity *= (1.0 - .33*foot - .31*self) * (1.0-.39*shade);
+		glow *= (1.0-.37*shade*day)*(1.0-.3*self);
+		if (lamp_return.r > 0.0 && wp.y < 8.1) {
+			glow += lamp_wash(parcel_uv(wp.xz),wp.y) * mat * (.84-.48*glass);
+		}
+	}
+	ALBEDO=mat*tint*cavity;
+	ROUGHNESS=mix(.87,.22,glass)-metal*.33;
+	METALLIC=.15*glass+metal;
+	SPECULAR=.34;
+	EMISSION=(glow+fill*mat*(.87-.42*max(n.y,0.0))*(.46+day*.54))*ao;
 }

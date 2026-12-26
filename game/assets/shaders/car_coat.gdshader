@@ -6,11 +6,13 @@ render_mode blend_add, unshaded, depth_draw_never, cull_back, fog_disabled;
 
 uniform sampler2D sky : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D crown : filter_linear_mipmap, repeat_disable;
-uniform sampler2D crown_map : filter_linear_mipmap, repeat_disable;
-uniform vec3 crown_uv = vec3(0.0);  // world XZ origin, then inverse size in metres
+#include "canopy_reflection.gdshaderinc"
 uniform float canopy = 0.0;
+uniform bool conifer = false;
 uniform float open_sky = 1.0;
+uniform float sun_cover = 0.0;
 #include "horizon.gdshaderinc"
+#include "street_profile.gdshaderinc"
 #include "tunnel_light.gdshaderinc"
 uniform vec4 road_anchor = vec4(0.0); // centreline XYZ and metres along the street or tunnel
 uniform vec2 road_right = vec2(1.0, 0.0);
@@ -57,51 +59,49 @@ void fragment() {
 	}
 	float ndv = clamp(dot(n, v), 0.0, 1.0);
 	vec3 r = reflect(-v, n);
-	vec2 uv = vec2(atan(r.x, -r.z) / TAU + 0.5, acos(clamp(r.y, -1.0, 1.0)) / PI);
-	vec3 env = pow(textureLod(sky, uv, blur).rgb, vec3(contrast));
-	// Approximate the roadside with the same crown silhouette as the scenery. Parallax
-	// comes from world position, so it stops when parked. Mips soften the leaves on paint.
+	vec2 uv = sky_uv(r, to_sun);
+	vec3 env = sky_radiance(textureLod(sky, uv, blur).rgb, r, to_sun, twilight);
+	env = pow(max(env, vec3(0.0)), vec3(contrast));
+	// The roof opening, sun and passing trees belong to the world.
 	vec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	float azimuth = uv.x * 10.0 + dot(world.xz, vec2(0.046, 0.061));
-	float rim = smoothstep(0.015, 0.19, r.y);
-	if (canopy > 0.0) {
-		vec2 card = vec2(fract(azimuth), clamp(0.79 - r.y * 0.92, 0.0, 1.0));
-		float leaves = textureLod(crown, card, 3.4 + blur).a;
-		float cover = canopy;
+	float rim = smoothstep(0.005, 0.15, r.y);
+	vec3 below = surround * 0.50;
+	vec3 urban = vec3(0.0);
+	if (street_uv.z > 0.0) {
+		vec4 district = street_view(world, r);
+		vec3 hit = world + r * district.z;
+		float night = 1.0 - smoothstep(0.34, 0.72, energy);
+		float evening = max(twilight, night);
+		float sunward = max(dot(r, to_sun), 0.0);
+		below = street_return(district, hit, evening, sunward * sunward * (1.0 - night));
+		rim *= district.x * (1.0 - 0.88 * district.w);
+		float wall = (1.0 - district.x) * smoothstep(-0.025, 0.12, r.y);
+		urban = below * wall * (0.35 + 0.55 * night);
+	} else if (canopy > 0.0) {
 		if (crown_uv.z > 0.0) {
-			// Project the ray onto the average crown height. An opening now
-			// reveals the sky even on a densely wooded course.
-			vec2 hit = world.xz + r.xz * (8.5 / max(r.y, 0.24));
-			cover = textureLod(crown_map, (hit - crown_uv.xy) * crown_uv.z, blur * 0.32).r;
-			cover = mix(canopy * 0.25, 1.0, smoothstep(0.03, 0.86, cover));
+			float cover = canopy_cover(world, r, blur * 0.36);
+			// The coarse survey gives the opening, while its own branch
+			// texture breaks the edge. Mirror the central leafy part of
+			// the atlas in world metres to avoid a cut at each repetition.
+			vec2 hit = world.xz + r.xz * (8.4 / max(r.y, 0.23));
+			vec2 folded = abs(fract(mat2(vec2(0.038, 0.057), vec2(-0.057, 0.038)) * hit) * 2.0 - 1.0);
+			vec2 leaf_uv = vec2((conifer ? 0.089 : 0.456) + folded.x * 0.196, 0.19 + folded.y * 0.63);
+			float leaf = textureLod(crown, leaf_uv, 1.92 + 0.92 * blur + 1.58 * (1.0 - clamp(r.y, 0.0, 1.0))).a;
+			float growth = smoothstep(conifer ? 0.24 : 0.15, conifer ? 0.73 : 0.61, leaf);
+			float silhouette = smoothstep(0.05, 0.95, cover * (0.49 + 0.86 * growth));
+			rim *= 1.0 - 0.96 * silhouette;
+			below *= 0.60 + 0.72 * (1.0 - silhouette);
+		} else {
+			// The procedural rally road and the showroom have no survey.
+			float azimuth = uv.x * 10.0 + dot(world.xz, vec2(0.046, 0.061));
+			vec2 card = vec2(fract(azimuth), clamp(0.79 - r.y * 0.92, 0.0, 1.0));
+			float leaves = textureLod(crown, card, 3.4 + blur).a;
+			rim *= 1.0 - canopy * smoothstep(0.05, 0.78, leaves);
 		}
-		rim *= 1.0 - cover * (0.12 + 0.88 * smoothstep(0.05, 0.78, leaves));
-	} else {
-		// City blocks cut a harder skyline than trees.
-		float roof = 0.22 + 0.18 * cos(floor(azimuth) * 2.51327);
-		rim *= smoothstep(roof, roof + 0.08, r.y);
 	}
-	if (twilight > 0.0 || energy < 0.6) {
-		env = horizon_light(env, r, to_sun, twilight);
-	}
-	// A bright sky and a darker treeline separate the curved shoulders from
-	// the side panels, without lifting the diffuse colour in the shade.
-	env = mix(surround * 0.5, env * (1.0 + 0.22 * rim), rim);
+	env = mix(below, env * (1.0 + 0.16 * rim), rim);
 	env = mix(ground_col, env, smoothstep(-0.16, -0.015, r.y));
 	float fres = f0 + (1.0 - f0) * pow(1.0 - ndv, 3.5);
-	// The same skyline mask cuts the reflected office lights off at the roof.
-	// Filter in angle space so window rows soften across curved body panels.
-	vec3 urban = vec3(0.0);
-	if (canopy <= 0.0 && (energy < 0.6 || twilight > 0.0)) {
-		vec2 cell = vec2(azimuth * 5.0, r.y * 14.0);
-		vec2 pane = abs(fract(cell) - 0.5);
-		vec2 bars = 1.0 - smoothstep(vec2(0.18), vec2(0.43), pane);
-		float lit = smoothstep(0.4, 0.64, fract(dot(floor(cell), vec2(0.37, 0.73))));
-		float mask = (1.0 - rim) * smoothstep(0.0, 0.14, r.y);
-		float windows = mix(bars.x * bars.y * lit, 0.16, smoothstep(0.18, 0.75, length(fwidth(cell))));
-		vec3 office = mix(vec3(0.39, 0.63, 1.0), vec3(1.0, 0.58, 0.24), lit);
-		urban = mask * (vec3(0.06, 0.1, 0.21) + office * 0.8 * windows);
-	}
 	// The shaded base material already gets the sun and lamps. An extra unshadowed
 	// highlight here used to shine straight through trees and tunnel ceilings.
 	// At low light the upper glass still catches a narrow, cool sky reflection.
@@ -109,6 +109,8 @@ void fragment() {
 	// A soft strip of open sky at the shoulder of each panel, cut by the skyline.
 	float belt = (1.0 - smoothstep(0.04, 0.26, abs(r.y - 0.32))) * rim;
 	vec3 edge = mix(vec3(0.23, 0.39, 0.7), vec3(1.0, 0.51, 0.24), twilight * max(dot(r, to_sun), 0.0));
+	// Preserve the blue sky in shadow while the warm shoulder fades.
+	edge *= 1.0 - sun_cover * vec3(0.56, 0.39, 0.16);
 	vec3 radiance = (env * energy + urban + vec3(0.09, 0.17, 0.32) * skylight + belt * edge * 0.46) * fres * strength;
 	// Diffuse skylight returned by the lacquer's coloured base. Keep it
 	// on upright, shaded panels; glass and dark trim carry no pigment.
@@ -194,15 +196,7 @@ void fragment() {
 			float sign_band = 1.0 - smoothstep(0.4, 1.6 + 0.4 * blur, abs(h - 3.95));
 			float display = 1.0 - smoothstep(0.65, 1.75, abs(h - 1.4));
 			vec3 neon = shop.rgb * 1.65 + vec3(0.12, 0.15, 0.22);
-			// Above the fascia, the same street projection picks up lit
-			// upper floors. Average unresolved windows on curved panels.
-			vec2 grid = vec2(along / 3.2, (h - 4.4) / 3.2);
-			vec2 pane = abs(fract(grid) - 0.5);
-			float window = (1.0 - smoothstep(0.18, 0.36, pane.x)) * (1.0 - smoothstep(0.16, 0.32, pane.y));
-			window = mix(window, 0.25, smoothstep(0.2, 0.85, length(fwidth(grid))));
-			float floors = smoothstep(4.4, 6.0, h) * (1.0 - smoothstep(13.0, 24.0, h));
-			vec3 office = mix(vec3(0.18, 0.32, 0.6), vec3(0.76, 0.48, 0.23), shop.r);
-			vec3 spill = neon * sign_band + vec3(0.28, 0.34, 0.45) * display + office * window * floors;
+			vec3 spill = neon * sign_band + vec3(0.28, 0.34, 0.45) * display;
 			radiance += spill * visible * (0.24 + 0.78 * fres) * strength;
 			// Diffuse light reaches a door even when its mirror direction
 			// points at the road. Only the shop facing this panel contributes.

@@ -5,7 +5,9 @@ uniform vec2 wheel_centre = vec2(0.635, 0.535);
 uniform vec2 footprint = vec2(0.16, 0.14);
 uniform vec3 to_sun = vec3(0.0, 1.0, 0.0);
 uniform float cast_strength = 0.0;
+uniform float car_cover = -1.0;
 uniform float open_sky = 1.0;
+uniform float runout_fade = 0.0;
 uniform sampler2D crown_map : filter_linear_mipmap, repeat_disable;
 uniform vec3 crown_uv = vec3(0.0);
 varying vec2 local;
@@ -24,7 +26,9 @@ void vertex() {
 		VERTEX.xy += step(vec2(0.0), VERTEX.xy * offset) * offset;
 		cast = offset / extent;
 		sunlight *= smoothstep(0.0, 0.16, sun.z);
-		if (crown_uv.z > 0.0) {
+		if (car_cover >= 0.0) {
+			sunlight *= 1.0 - 0.92 * car_cover;
+		} else if (crown_uv.z > 0.0) {
 			vec2 hit = MODEL_MATRIX[3].xz + to_sun.xz * (7.5 / max(to_sun.y, 0.24));
 			float cover = textureLod(crown_map, (hit - crown_uv.xy) * crown_uv.z, 0.5).r;
 			sunlight *= 1.0 - 0.9 * smoothstep(0.07, 0.84, cover);
@@ -53,5 +57,5 @@ void fragment() {
 	vec2 corner = max(abs(local - cast * u) - outline + 0.16, vec2(0.0));
 	float shadow = sunlight * (1.0 - smoothstep(0.075, 0.26 + 0.065 * u, length(corner)));
 	ALBEDO = vec3(0.038, 0.055, 0.105) * (1.0 - ao);
-	ALPHA = max(ao, shadow);
+	ALPHA = max(ao, shadow) * (1.0 - runout_fade);
 }

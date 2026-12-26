@@ -14,12 +14,18 @@ const viewport = { width: 844, height: 390 }
 const tracks = {
   day: ['01', 'day', 'clear'],
   night: ['04', 'night', 'rain'],
+  city: ['04', 'day', 'clear'],
+  white: ['03', 'day', 'clear'],
+  dawn: ['01', 'dawn', 'clear'],
   cedar: ['13', 'night', 'rain'],
   fog: ['07', 'dusk', 'rain'],
   lead: ['01', 'dusk', 'clear', 'chase=2'],
   chase: ['01', 'day', 'clear', 'chase=1'],
   duel: ['01', 'dusk', 'clear', 'vs=2'],
   traffic: ['02', 'day', 'clear', 'traffic=1'],
+  sunflow: ['01', 'dusk', 'clear', 'traffic=1'],
+  rainflow: ['02', 'day', 'rain', 'traffic=1'],
+  darkflow: ['04', 'night', 'rain', 'traffic=1'],
   sunset: ['01', 'dusk', 'clear'],
   coast: ['06', 'dusk', 'clear'],
   classicDusk: ['05', 'dusk', 'clear'],
@@ -237,9 +243,17 @@ async function one(browser, scene) {
   }
   if (tag === 'lead' || tag === 'chase')
     assert(d.versus.on && d.versus.chase.on && d.versus.chase.lead === (tag === 'lead'))
-  if (tag === 'traffic') {
+  if (['traffic', 'sunflow', 'rainflow', 'darkflow'].includes(tag)) {
     assert(d.traffic.on && d.traffic.cars > 0)
     assert(legacy || d.nearby.length > 0)
+    if (engine === 'webkit' && car === 'gt' && d.traffic.goal_notice !== undefined) {
+      // The standard GT drives past the first target in a fresh context. Results
+      // glyphs can be uploaded before FINISHED reaches the telemetry bridge.
+      assert(d.traffic.target > 0 && d.traffic.clean >= d.traffic.target, 'no clean pass target reached')
+      const end = d.dt.reduce((total, interval) => total + interval, 0) - 500
+      for (const method of ['texImage2D', 'texSubImage2D', 'compileShader', 'linkProgram'])
+        assert.deepEqual(d.trace[method].filter((ms) => ms < end), [], method + ' while driving ' + tag)
+    }
   }
   assert.equal(d.race.phase, 'FINISHED')
   assert.equal(d.track, 'TRK-' + id)
