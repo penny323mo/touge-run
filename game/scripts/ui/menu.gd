@@ -99,7 +99,7 @@ var _launch_pending := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_font = ThemeDB.fallback_font
-	_tracks = TrackCatalog.all()
+	_tracks = TrackCatalog.selectable()
 	_cars = CarCatalog.all()
 	add_child(web)
 	Loc.lang = Loc.resolve(web.query_param("lang"), SaveService.option("lang_en", false))
@@ -130,7 +130,7 @@ func _ready() -> void:
 		_on_start.call_deferred()
 		return
 	# An early race choice bypasses the map, showroom and its shader compilation.
-	if launch in ["quick", "daily", "sunset"]:
+	if launch in ["quick", "daily", "sunset", "macau"]:
 		_launch_race.call_deferred(launch)
 		return
 	_launch_pending = launch == "pending"
@@ -222,13 +222,13 @@ func _launch_race(action: String) -> void:
 		GameConfig.start_daily(GameConfig.today_in_macau())
 		_on_start()
 	else:
-		_quick_play(action == "sunset")
+		_quick_play(action == "sunset", action == "macau")
 
 
 func _take_launch(action: String) -> void:
 	_launch_pending = false
 	_bay.set_landing(false)
-	if action in ["quick", "daily", "sunset"]:
+	if action in ["quick", "daily", "sunset", "macau"]:
 		_launch_race(action)
 	else:
 		set_page(Page.SERIES if action == "series" else (Page.SETTINGS if action == "settings" else Page.MODE))
@@ -625,6 +625,8 @@ func _build_ui() -> void:
 	_build_car_view()
 	for i in _tracks.size():
 		var b := _button(Loc.t(_tracks[i]["name"]), 24)
+		if _tracks[i].get("guia", false):
+			b.add_theme_color_override("font_color", AMBER)
 		b.pressed.connect(_select_track.bind(i))
 		_track_buttons.append(b)
 	for i in _cars.size():
@@ -1286,7 +1288,7 @@ func _toggle_setting(key: String, level: int = 0) -> void:
 			if _music != null:
 				_music.stream_paused = not on
 		"quality":
-			SaveService.set_option("quality_low", not SaveService.option("quality_low", false))
+			SaveService.set_quality_low(not SaveService.option("quality_low", false))
 		"balanced":
 			ControlPrefs.set_balanced()
 		"easy":
@@ -1368,7 +1370,7 @@ func _refresh_settings() -> void:
 			"auto_gas":
 				b.text = Loc.t("AUTO GAS: ON" if ControlPrefs.auto_gas else "AUTO GAS: OFF")
 			"racing_line":
-				b.text = Loc.t("RACING LINE: ON  (TIME ATTACK)" if ControlPrefs.racing_line else "RACING LINE: OFF  (TIME ATTACK)")
+				b.text = Loc.t("RACING LINE: ON" if ControlPrefs.racing_line else "RACING LINE: OFF")
 			"corner_feedback":
 				b.text = Loc.t("CORNER FEEDBACK: ON" if ControlPrefs.corner_feedback else "CORNER FEEDBACK: OFF")
 			"corner_cues":
@@ -1859,14 +1861,14 @@ func _prefetch_beside(i: int) -> void:
 			ContentPacks.ensure(get_tree(), need)
 
 
-func _quick_play(sunset: bool = false) -> void:
+func _quick_play(sunset: bool = false, macau: bool = false) -> void:
 	GameConfig.online = false
 	GameConfig.set_mode_index(Rival.LEVELS.size() + 1 if sunset else 0)
-	GameConfig.track_id = "TRK-01"
+	GameConfig.track_id = TrackCatalog.MACAU.id if macau else "TRK-01"
 	GameConfig.car_id = "gt"
 	GameConfig.reverse = false
 	GameConfig.long_course = false
-	GameConfig.time_of_day = "dusk" if sunset else ""
+	GameConfig.time_of_day = "day" if macau else ("dusk" if sunset else "")
 	GameConfig.weather = ""
 	GameConfig.query_applied = true
 	GameConfig.versus_restored = false   # custom mode is read from the save on return
@@ -2052,7 +2054,8 @@ func _draw_course_card(col_w: float) -> void:
 		draw_circle(pts[pts.size() - 1], 5.0, ACCENT)
 	var tx := map.end.x + 16
 	_text("%.2f km" % (_track_len / 1000.0), Vector2(tx, ty + 28), 26, Color.WHITE)
-	_text(Loc.t("%d corners") % _corners, Vector2(tx, ty + 56), 18, Color(1, 1, 1, 0.75))
+	var detail := "7 - 14 m" if _tracks[_track_i].get("guia", false) else Loc.t("%d corners") % _corners
+	_text(detail, Vector2(tx, ty + 56), 18, Color(1, 1, 1, 0.75))
 	var blurb := Loc.t(String(_tracks[_track_i]["blurb"]))
 	_text(blurb, Vector2(tx, ty + 84), fit_font_size(_font, blurb, 28.0 + col_w - tx, 15, 10), Color(1, 1, 1, 0.6))
 	var run_key := TrackCatalog.run_key(_course(_track_i), GameConfig.reverse)

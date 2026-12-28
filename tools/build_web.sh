@@ -49,7 +49,7 @@ AFTER=$(stat -f%z "$OUT/$TAG.pck")
 sed -i '' "s/\"$TAG.pck\":$BEFORE/\"$TAG.pck\":$AFTER/" "$OUT/index.html"
 grep -q "\"$TAG.pck\":$AFTER" "$OUT/index.html" || echo "WARNING: pck size in index.html not updated"
 python3 tools/prepare_web.py "$OUT" "$TAG"
-cp web/touge_shell.css web/touge_shell.js web/CREDITS.txt "$OUT/"
+cp web/touge_shell.css web/touge_shell.js web/CREDITS.txt web/guia.json "$OUT/"
 # Record an immutable game-only receipt first. After a capture, run
 # tools/package_comparison.py --game build/web <approved-gallery> <new-output>.
 # A later build must never inherit the previous render's photographs.

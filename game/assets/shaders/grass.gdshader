@@ -13,10 +13,10 @@ void vertex() {
 	NORMAL = vec3(0.0, 1.0, 0.0);
 }
 void fragment() {
-	vec3 straw = mix(vec3(0.085, 0.17, 0.04), vec3(0.42, 0.36, 0.12), UV.x * UV.x);
-	ALBEDO = straw * mix(0.28, 1.27, UV.y) * COLOR.rgb * (night ? vec3(1.0) : tone);
+	vec3 straw = mix(vec3(0.17, 0.26, 0.07), vec3(0.43, 0.41, 0.17), UV.x * UV.x);
+	ALBEDO = straw * mix(0.61, 1.22, UV.y) * COLOR.rgb * (night ? vec3(1.0) : tone);
 	// Thin blades transmit skylight even when facing away from the sun.
-	EMISSION = straw * tone * UV.y * (night ? 0.02 : 0.29);
+	EMISSION = straw * tone * (night ? 0.02 * UV.y : mix(0.63, 0.91, UV.y));
 	ROUGHNESS = 0.97;
 	SPECULAR = 0.02;
 }

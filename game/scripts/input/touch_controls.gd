@@ -13,7 +13,7 @@ const STICK_CURVE := 1.35  ## > 1 = finer control near the centre
 
 var touch: TouchState
 const FADE_KEY := "touch_transparency"
-const DEFAULT_FADE := 40
+const DEFAULT_FADE := 75
 var fade := DEFAULT_FADE
 var snow_contrast := false
 var pedals := PedalLayout.new()
@@ -202,15 +202,18 @@ func face_alpha(ctl: int, down: bool) -> float:
 	var ink := clampf(1.0 - fade * 0.01, 0.0, 1.0)
 	if ctl in TouchState.EDGE_CONTROLS:
 		return maxf(ink, 0.5)
-	return maxf(ink, 0.32) if down else ink
+	# Fade the large discs faster than their outlines, including for saved
+	# slider positions. A held pedal should still reveal the road beneath it.
+	var fill := ink * (0.5 + 0.5 * ink)
+	return maxf(fill, 0.10) if down else fill
 
 
 func mark_alpha(local: float, strength: float, held: bool) -> float:
 	# At zero master transparency retain every original pedal's contrast.
-	# Gradually reveal a held icon as its unpressed surface disappears.
+	# Leave a light press cue as the fill disappears, even at 100%.
 	var mark := local * sqrt(strength)
 	if held:
-		mark = maxf(mark, lerpf(minf(local, .78), .78, smoothstep(0.0, 70.0, float(fade))))
+		mark = maxf(mark, lerpf(local, .36, fade * .01))
 	return mark
 
 
@@ -239,7 +242,7 @@ func _draw() -> void:
 		elif i >= 0:
 			ink = Color(ink.lerp(acc, 0.105), ink.a)
 		# Two overlapping fills otherwise hide more scenery than requested.
-		# Scale their combined opacity linearly, including on the snow course.
+		# Match their combined opacity to the chosen fill, including on snow.
 		var key_alpha := (0.80 if snow_contrast else 0.54) * local * (global - ink.a) / (1.0 - ink.a)
 		draw_circle(centre, rad + (5.0 if snow_contrast else 3.0), Color(0.02, 0.04, 0.07, key_alpha))
 		draw_circle(centre, face, ink)

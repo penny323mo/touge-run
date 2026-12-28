@@ -183,6 +183,14 @@ static func set_options(values: Dictionary) -> bool:
 	return _commit(next)
 
 
+## Both settings screens reset a remembered downgrade when Auto is reselected.
+static func set_quality_low(low: bool) -> bool:
+	var values := {"quality_low": low}
+	if not low:
+		values[QualityLadder.AUTO_KEY] = 0
+	return set_options(values)
+
+
 static func set_option(key: String, value: bool) -> bool:
 	return set_options({key: value})
 

@@ -84,20 +84,23 @@ func _add_chunk() -> void:
 	node.name = "Chunk%d" % chunks_built
 	add_child(node)
 	var hw := TrackCatalog.ROAD_WIDTH * 0.5
-	TrackBuilder._road(node, cp, hw, theme)
+	TrackBuilder._road(node, cp, hw, theme, DEF)
 	TrackBuilder._rails(node, cp, theme)
 	TrackBuilder._collision(node, cp, false)
-	TrackBuilder._chevrons(node, cp, float(theme.get("chevron_radius", 40.0)))
+	var signs := TrackBuilder.SignVerge.new()
+	TrackBuilder._chevrons(node, cp, float(theme.get("chevron_radius", 40.0)), {}, signs)
 	# One shared road / terrain material for the whole stage (the shadow fallback is switched on it).
 	var road := node.get_node("Road") as MeshInstance3D
 	if not _mats.has("road"):
 		_mats["road"] = road.material_override
+		# Keep the guide on the shared material as old chunks are retired.
+		set_meta("road_material", road.material_override)
 	road.material_override = _mats["road"]
-	_scenery(node, cp, chunks_built)
+	_scenery(node, cp, chunks_built, signs)
 	if first:
 		TrackBuilder._gantry(node, cp, 30.0, "start", "START  起點")
 	else:
-		TrackBuilder._gantry(node, cp, 1.0, "checkpoint", "CHECKPOINT  檢查站")
+		TrackBuilder._gantry(node, cp, 1.0, "checkpoint", "CHECKPOINT  檢查站", signs)
 		gates.append(path.count() - 1)
 		gate_sections.append(float(chunks[chunks.size() - 1]["s1"]) - float(chunks[chunks.size() - 1]["s0"]) if not chunks.is_empty() else _last_len)
 	_last_len = cp.length
@@ -142,7 +145,7 @@ func _ground_y(c: Vector3, p: Vector3, lat: float, side: float) -> float:
 	return c.y - 0.06 + f * (side * tilt * (lat - 4.7) + bumps)
 
 
-func _scenery(node: Node3D, cp: TrackPath, index: int) -> void:
+func _scenery(node: Node3D, cp: TrackPath, index: int, signs: TrackBuilder.SignVerge) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([stage_seed, index])
 	var st := SurfaceTool.new()
@@ -186,7 +189,8 @@ func _scenery(node: Node3D, cp: TrackPath, index: int) -> void:
 				var yaw := Basis(Vector3.UP, rng.randf() * TAU)
 				var tint := _leaf_tint(rng)
 				if lat < 8.5:
-					bush.append(Transform3D(yaw.scaled(Vector3.ONE * rng.randf_range(0.75, 1.05)), p))
+					var shrub := Transform3D(yaw.scaled(Vector3.ONE * rng.randf_range(0.75, 1.05)), p)
+					bush.append(signs.trim(shrub))
 					(cols["bush"] as Array[Color]).append(tint)
 				elif lat > 15.0 and rng.randf() < 0.6:        # big crowns stay back: they must not hang over the road
 					big.append(Transform3D(yaw.scaled(Vector3.ONE * rng.randf_range(0.42, 0.72)), p))

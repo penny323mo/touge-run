@@ -31,7 +31,7 @@ func _run() -> void:
 	var path: TrackPath = main.get("track_path")
 	var dir: RaceDirector = main.get("director")
 	var hud: Hud = main.get("hud")
-	_check(not hud.line_button.visible and main.get("_line_road") == null, "drift attack keeps the road clear")
+	_check(hud.line_button.visible and main.get("_line_road") != null, "drift attack offers the shared racing line")
 	var score: DriftScore = main.get("drift_score")
 	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
 	var pace := Medals.pace_ms("TRK-01")

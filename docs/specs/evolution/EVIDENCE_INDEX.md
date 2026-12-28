@@ -240,3 +240,21 @@
 - [交付範圍同實測](../../../evidence/web/evolution-20261226/r13/notes/owner.md)，包含舊正式版對發布候選嘅畫面、六組全程量度、未驗項目。
 - [六組 WebKit 成對結果](../../../evidence/web/evolution-20261226/r13/qa/pacing-night-white-rainflow-city-sunset-day.json)，按場分列。保留日間山路未達標紀錄。
 - [正式包裝步驟](../../../evidence/web/evolution-20261226/r13/recipe/release-cut.py)。輸入為已封存遊戲同 R12 實錄，需本地證據庫，Git 唔包含 WebAssembly 匯出同測試用瀏覽器資料。
+
+### R14–15　2026-12-27　b4bacc86
+
+[驗收及量度](../../../evidence/web/evolution-20261227/edges/README.md) · [21 條路前後對照](../../../evidence/web/evolution-20261227/edges/routes.html) · [正式站實測](../../../evidence/web/evolution-20261227/edges/line/verified.json) · [交付檔案核對](../../../evidence/web/evolution-20261227/edges/line/live.json)
+
+### R16　2026-12-27　d3046ddf
+
+[視線改善及效能限制](../../../evidence/web/evolution-20261227/sight/README.md) · [22 組對照及錄影](../../../evidence/web/evolution-20261227/sight/release/compare.html) · [正式站驗證](../../../evidence/web/evolution-20261227/sight/release/live.json)
+
+東望洋研究獨立於發行版本。[互動圖](../../../evidence/web/evolution-20261227/sight/guia/map.html) · [資料來源](../../../evidence/web/evolution-20261227/sight/guia/README.md) · [驗證](../../../evidence/web/evolution-20261227/sight/guia/validation.txt) · [資料包](../../../evidence/web/evolution-20261227/sight/macau-guia-research.zip)
+
+### R17　東望洋特別賽　2026-12-28
+
+[路線幾何及資料來源](../../../evidence/web/evolution-20261227/macau/README.md) · [各段高低圖、實際機位及兩組前後對照](../../../evidence/web/evolution-20261227/macau/東望洋路段實景.html) · [四段行車片](../../../evidence/web/evolution-20261227/macau/release/macau.mp4) · [全圈取樣](../../../evidence/web/evolution-20261227/macau/release/test/sections.csv) · [正反向計時與進度](../../../evidence/web/evolution-20261227/macau/release/test/guiarun.log) · [完整場次及長幀](../../../evidence/web/evolution-20261227/macau/pace.md)
+
+[正式站檔案核對](../../../evidence/web/evolution-20261227/macau/release/live.json) · [正式首頁入場及重賽](../../../evidence/web/evolution-20261227/macau/release/public/launcher.json) · [上斜](../../../evidence/web/evolution-20261227/macau/release/public/climb-phone.png) · [髮夾彎](../../../evidence/web/evolution-20261227/macau/release/public/melco-phone.png) · [落斜路基](../../../evidence/web/evolution-20261227/macau/release/public/arm-phone.png)
+
+- R18　[來源、主線驗證及正式站回讀](../../../evidence/web/evolution-20261227/macau/r18/README.md) · [23 組前後對照](../../../evidence/web/evolution-20261227/macau/r18/街景對照.html) · [七段試車合輯](../../../evidence/web/evolution-20261227/macau/r18/drive.mp4)

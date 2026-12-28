@@ -103,7 +103,7 @@ static func wipe(run_key: String, car_id: String) -> void:
 
 static func wipe_all() -> int:
 	var n := 0
-	for def: Dictionary in TrackCatalog.every():
+	for def: Dictionary in TrackCatalog.every() + [TrackCatalog.MACAU]:
 		for rev: bool in [false, true]:
 			var key := TrackCatalog.run_key(def, rev)
 			for car: Dictionary in CarCatalog.all():

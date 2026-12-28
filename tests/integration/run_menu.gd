@@ -94,27 +94,27 @@ func _run() -> void:
 	_check(ControlPrefs.corner_feedback != previous and ControlPrefs.balanced(), "exit effects independent of assistance")
 	feedback[0].pressed.emit()
 	var line := sets.filter(func(b: Button) -> bool: return b.get_meta("key", "") == "racing_line")
-	_check(line.size() == 1, "dedicated time trial line setting")
+	_check(line.size() == 1, "shared racing line setting")
 	if line.size() == 1:
 		var on_text: String = line[0].text
 		_check(line[0] == sets[1] and is_equal_approx(line[0].position.y, sets[0].position.y), "racing line is directly beside language in the first row")
-		_check(on_text == "輔助線：開（計時賽）" and line[0].text == Loc.t("RACING LINE: ON  (TIME ATTACK)"), "identify the line, scope and active state")
+		_check(on_text == "輔助線：開" and line[0].text == Loc.t("RACING LINE: ON"), "identify the global line and active state")
 		var levels := Vector2i(ControlPrefs.steer_level, ControlPrefs.brake_level)
 		line[0].pressed.emit()
 		ControlPrefs.load_saved(true)
-		_check(line[0].text == "輔助線：關（計時賽）" and not ControlPrefs.racing_line, "show the saved off state")
+		_check(line[0].text == "輔助線：關" and not ControlPrefs.racing_line, "show the saved off state")
 		_check(Vector2i(ControlPrefs.steer_level, ControlPrefs.brake_level) == levels, "line does not change steering or braking")
 		_check(not SaveService.option("racing_line", true) and ControlPrefs.corner_cues and on_text != line[0].text, "racing line toggles independently of the speed board")
 		line[0].pressed.emit()
 		_check(SaveService.option("racing_line", false) and line[0].text == on_text, "restore the line from settings")
 	var fade: Button = menu.get("_fade_button")
-	_check(fade.visible and fade.text.contains("40%") and not fade.get_rect().intersects(back.get_rect()), "button transparency directly in settings")
+	_check(fade.visible and fade.text.contains("75%") and not fade.get_rect().intersects(back.get_rect()), "button transparency directly in settings")
 	fade.pressed.emit()
 	var master: TouchFadePanel = menu.get_node("TouchFadePanel")
 	master.increase.pressed.emit()
-	_check(not fade.visible and _vis(sets) == 0 and not back.visible and master.preview.fade == 45, "adjust over the actual menu scene")
+	_check(not fade.visible and _vis(sets) == 0 and not back.visible and master.preview.fade == 80, "adjust over the actual menu scene")
 	master.cancel.pressed.emit()
-	_check(fade.visible and TouchControls.saved_fade() == 40 and _vis(sets) == sets.size(), "cancel restores settings grid")
+	_check(fade.visible and TouchControls.saved_fade() == 75 and _vis(sets) == sets.size(), "cancel restores settings grid")
 	var preview_key := ControlPrefs.brake_level
 	menu.call("_toggle_setting", "pedals")
 	var editor: PedalEditor = menu.get_node("PedalEditor")
@@ -136,6 +136,11 @@ func _run() -> void:
 				b.pressed.emit()
 	_check(not SaveService.option("music", true) and SaveService.option("quality_low", false) and ControlPrefs.easy() and ControlPrefs.tilt and SaveService.number("brake_level_10", -1) == 10, "settings toggles are applied and saved")
 	for b: Button in sets:
+		if b.get_meta("key", "") == "quality":
+			SaveService.set_number(QualityLadder.AUTO_KEY, 4)
+			b.pressed.emit()
+			_check(not SaveService.option("quality_low", true) and SaveService.number(QualityLadder.AUTO_KEY, -1) == 0, "menu Auto clears a saved phone fallback")
+			b.pressed.emit()
 		if b is AssistStepper:
 			var row := b as AssistStepper
 			row.decrease.pressed.emit()
@@ -184,7 +189,7 @@ func _run() -> void:
 			_check(not cell.intersects((cells[j] as Button).get_rect()), "course buttons %d and %d have separate touch targets" % [j, i])
 	for i in tracks.size():
 		(tracks[i] as Button).pressed.emit()
-		var def: Dictionary = TrackCatalog.all()[i]
+		var def: Dictionary = TrackCatalog.selectable()[i]
 		_check(GameConfig.track_id == def["id"] and Loc.ZH.has(def["name"]) and Loc.ZH.has(def["blurb"]), "course %s is selectable and translated" % def["id"])
 	(tracks[0] as Button).pressed.emit()
 	_check(GameConfig.car_id == String(CarCatalog.all()[1]["id"]), "the chosen car is kept")

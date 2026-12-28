@@ -4,6 +4,9 @@
   font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   color: white; isolation: isolate; background: #0c1018;
 }
+#launch .guia-credit { position:absolute; bottom: max(2px, env(safe-area-inset-bottom));
+  right: max(5vw, calc(16px + env(safe-area-inset-right))); color:#e8e9ec; text-decoration:none;
+  font: 500 clamp(9px, 2.45vh, 12px)/1.2 -apple-system, Helvetica, sans-serif; text-shadow:0 1px 3px #040611; }
 #launch .launch-art, #launch::before { position: absolute; inset: 0; z-index: -2; }
 #launch .launch-art { background: url("__SHOWROOM__") center right / cover no-repeat; }
 #launch::before {
@@ -42,11 +45,20 @@
   flex: none;
 }
 #launch [data-launch=sunset]::after { margin-left: auto; }
+#launch [data-launch=macau] {
+  color: #14191f; background: #ffbb2f; box-shadow: inset 6px 0 #fff2ac;
+}
+#launch [data-launch=macau]::after { color: #14191f; }
 @media (aspect-ratio > 5/4) {
-  #launch [data-launch=sunset] {
+  #launch [data-launch=macau], #launch [data-launch=sunset] {
     position: absolute; bottom: max(5vh, calc(7px + env(safe-area-inset-bottom)));
     right: max(5vw, calc(16px + env(safe-area-inset-right))); padding: 0 1.5em;
     min-width: min(35vw, 315px); height: clamp(42px, 12vh, 65px);
+  }
+}
+@media (aspect-ratio > 5/4) {
+  #launch [data-launch=macau] {
+    bottom: calc(max(5vh, 7px + env(safe-area-inset-bottom)) + clamp(42px, 12vh, 65px) + 8px);
   }
 }
 #launch button:focus-visible, #launch button:active, #launch button[aria-pressed=true] {

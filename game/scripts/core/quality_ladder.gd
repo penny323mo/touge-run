@@ -3,6 +3,7 @@ extends RefCounted
 ## Which visual feature to give up next when the device cannot hold frame rate. Pure decision logic;
 ## main.gd applies the step. Order = least noticeable loss first.
 
+const AUTO_KEY := "auto_quality_steps"
 const STEPS := ["shadows", "msaa_glow", "fx", "scale"]
 ## A step is taken only while the median FPS is below its threshold.
 const BELOW_FPS := {"shadows": 40.0, "msaa_glow": 34.0, "fx": 30.0, "scale": 28.0}
@@ -19,8 +20,13 @@ static func next_step(median_fps: float, active: Dictionary) -> String:
 
 # WebKit's backing buffer includes devicePixelRatio. Budget only the 3D pass,
 # leaving the HUD and the touch coordinate system at native resolution.
-static func phone_scale(pixels: Vector2i, low: bool) -> float:
-	var budget := 520000.0 if low else 920000.0
+# Steps 0/1 keep MSAA. Step 2 returns to the previous standard load.
+# Older saves used both steps 3 and 4 for the low-effects tier.
+const PHONE_PIXELS := [3000000.0, 1800000.0, 920000.0, 520000.0, 520000.0]
+
+
+static func phone_scale(pixels: Vector2i, low: bool, step: int = 0) -> float:
+	var budget: float = PHONE_PIXELS[-1] if low else PHONE_PIXELS[step]
 	var area := maxi(pixels.x * pixels.y, 1)
 	return minf(0.75 if low else 1.0, sqrt(budget / area))
 

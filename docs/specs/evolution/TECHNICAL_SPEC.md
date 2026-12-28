@@ -269,3 +269,7 @@ P12c 同 P12d 以相同畫質、瀏覽器同正常時鐘覆查，頭 10.8 秒附
 參閱 [Godot Mesh LOD](https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html#using-mesh-lod-with-multimesh-and-particles)、[4.7 GLES3 場景](https://github.com/godotengine/godot/blob/4.7/drivers/gles3/rasterizer_scene_gles3.cpp#L1303-L1320)、[按邊長選擇索引](https://github.com/godotengine/godot/blob/4.7/drivers/gles3/storage/mesh_storage.h#L358-L376)同 [ArrayMesh](https://docs.godotengine.org/en/stable/classes/class_arraymesh.html#class-arraymesh-method-add-surface-from-arrays)。距離以組別 AABB 最近表面計，視角及解析度已納入。C++ 產生另一組索引選取現有環上頂點，唔複製材質或者變更新場景，保留實際彎折嘅主樹冠。以 Godot 原生及 WebKit 兩邊真實計數作決定。
 
 P13g 測量修正。引擎 4.7 GLES3 [一般提交同 LOD 分支](https://github.com/godotengine/godot/blob/4.7/drivers/gles3/rasterizer_scene_gles3.cpp#L1315-L1339)之中，前者統計有乘實例數，後者只加選中索引轉出嘅面數。兩版直接比較該欄會嚴重誇大收益。正式驗證要另開 WebKit 行程，逐幀加總 drawElementsInstanced 等實際提交嘅三角面數 × instanceCount，辨認冠層 shader 並驗證用嘅索引長度，完整賽事 2 對。儀器開銷不混入原本無輔助量度嘅幀率。Geometry 只計提交嘅圖元，唔等同實際遮擋之後嘅像素成本。
+
+### R17　米制路線、路寬及城市資源
+
+TRK-15 使用 3,049 個閉合前等距取樣，平面長度獨立於縱坡。路面、護欄、撞欄距離及反向變換共用半路闊。只在計時路徑加入緩衝，避免重畫起點。地面網格用所有重疊路臂取低值，擋牆填補外側。專用地形、街廓、地標、分時陰影、樹群及地面分類由獨立封包載入。道路、參考車同啟動程式保留在主包。[輸入同重建次序](../../../tools/guia/README.md)。

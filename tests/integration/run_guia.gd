@@ -1,0 +1,82 @@
+extends SceneTree
+## Real fixed-step drives. Only run in a disposable profile, as for run_race_flow.
+var errors := 0
+
+
+func check(ok: bool, detail: String) -> void:
+	if not ok:
+		errors += 1
+		push_error(detail)
+
+
+func _initialize() -> void:
+	if OS.get_environment("GUIA_TEST_PROFILE") != "isolated":
+		push_error("Set up a disposable user:// profile before testing")
+		quit(2)
+		return
+	run()
+
+
+func run() -> void:
+	var def := TrackCatalog.get_def("TRK-15")
+	check(def == TrackCatalog.MACAU, "special course lookup")
+	check(TrackCatalog.selectable().count(def) == 1 and not TrackCatalog.every().has(def), "daily selection stays stable")
+	for rev in [false, true]:
+		var lap := TrackCatalog.build_path(def, rev)
+		var path := TrackCatalog.build_race_path(def, rev)
+		check(absf(lap.length - 6097.0062) < 0.02 and lap.positions[0] == lap.positions[-1], "lap geometry")
+		check(lap.widths.size() == lap.count() and path.widths.size() == path.count(), "width samples")
+		check(lap.positions[11] == path.positions[path.count() - 21], "finish crosses the grid")
+		var fail := 0
+		for i in lap.count()-1:
+			if not (lap.rail(i) >= 3.499 and lap.rail(i) <= 7.001 and lap.positions[i].distance_to(lap.positions[i+1]) < 2.1):
+				fail += 1
+			for side: int in [-1, 1]:
+				var edge := lap.positions[i] + lap.right(i) * side * (lap.rail(i) - .9)
+				if absi(i - lap.nearest_index(edge, i)) > 1:
+					fail += 1
+		check(fail == 0, "samples or arm jumps %d" % fail)
+		for id: String in ["gt", "tofu"]:
+			await drive(rev, id)
+	print("GUIA errors ", errors)
+	quit(1 if errors else 0)
+
+
+func drive(rev: bool, id: String) -> void:
+	GameConfig.track_id = "TRK-15"
+	GameConfig.reverse = rev
+	GameConfig.car_id = id
+	GameConfig.time_of_day = "day"
+	GameConfig.set_mode_index(0)
+	var main: Node3D = load("res://game/scenes/boot/main.tscn").instantiate()
+	root.add_child(main)
+	await physics_frame
+	var path: TrackPath = main.get("track_path")
+	var car: ArcadeCar = main.get("car")
+	var director: RaceDirector = main.get("director")
+	var driver := PathDriver.new(path)
+	driver.index = path.nearest_index(car.global_position)
+	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
+	var worst := 0
+	var min_clear := INF
+	for step in 60 * 350:
+		if director.phase == RaceDirector.Phase.FINISHED:
+			break
+		var prev := driver.index
+		main.call("_on_frame", driver.drive(car))
+		worst = maxi(worst, absi(driver.index - prev))
+		var lateral := absf((car.global_position - path.positions[driver.index]).dot(path.right(driver.index)))
+		min_clear = minf(min_clear, path.rail(driver.index) - lateral - car.spec.width * .5)
+		await physics_frame
+		await process_frame
+	var key := TrackCatalog.run_key(TrackCatalog.MACAU, rev)
+	print("RUN ", key, " ", id, " time ", director.final_ms(), " valid ", director.valid, " splits ", director.splits_ms,
+		" hits ", car.telemetry.wall_hits, " resets ", director.resets, " max step ", worst, " min lateral margin ", min_clear)
+	check(director.phase == RaceDirector.Phase.FINISHED and director.valid and director.splits_ms.size() == 2, "complete lap")
+	check(director.resets == 0 and car.telemetry.wall_hits == 0 and worst <= 2, "contact or discontinuity")
+	check(SaveService.best_ms(key, id) > 0 and SaveService.best_ms(key, id) <= director.final_ms(), "saved best")
+	main.call("restart_run")
+	check(director.next_checkpoint == 0 and director.splits_ms.is_empty() and director.timed_progress() == 0, "restart checkpoints")
+	check(int(main.get("_progress_index")) == 11 and director.finish_s > 6118.0, "restart full distance")
+	main.queue_free()
+	await process_frame

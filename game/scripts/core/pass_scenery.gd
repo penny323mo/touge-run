@@ -3,7 +3,8 @@ extends RefCounted
 ## Roadside scale cues on the landward verge. All distances are measured in
 ## the original course direction, even if today's race starts at the far end.
 
-const POST_X := -5.18
+# Keep the feeder outside the sign strip in both directions, including wet races.
+const POST_X := -6.12
 const WIRE_HEIGHT := 8.4
 const CROSS_ARMS := [-0.92, 0.0, 0.92]
 

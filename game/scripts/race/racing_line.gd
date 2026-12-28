@@ -47,6 +47,10 @@ static func profile(path: TrackPath, circuit: bool) -> PackedVector2Array:
 			weights[at] += weight
 	for j in n + 1:
 		points[j].x /= maxf(1.0, weights[j])
+		# A rally chunk starts with a short straight. Start its guide at
+		# zero to meet the previous chunk, then fade in before the turn.
+		if path.uv_offset > 0.0 and j * step < EXIT:
+			points[j].y *= smoothstep(0.0, EXIT, j * step)
 	if circuit:
 		points[n] = points[0]
 	return points

@@ -74,7 +74,11 @@ void vertex() {
 	light_slope = vec2(dot(TANGENT, to_sun), dot(along, to_sun)) / max(0.13, dot(NORMAL, to_sun));
 	line_sample = vec2((COLOR.r - 0.5) * 4.0, COLOR.g);
 }
+uniform bool variable_width = false;
 void fragment() {
+	float barrier = variable_width ? UV2.y : rail_offset;
+	float painted = variable_width ? barrier - 0.24 : half_width;
+
 	float x = UV.x;
 	vec2 uv = UV * tile;
 	// Break up visible repetition: blend a second, differently scaled/offset sample by a slow mask.
@@ -91,8 +95,8 @@ void fragment() {
 	float lane = 1.0 - smoothstep(0.3, 1.0, abs(abs(x) - 1.7));
 	col *= 1.0 - mix(0.13, 0.23, packed_snow) * lane;                                        // rubbered-in tyre lanes
 	// Dust and old oil collect where nobody drives: along both edges and in a faint strip mid-lane.
-	float gutter = smoothstep(half_width - 0.018, half_width + 0.018, abs(x));
-	float verge = smoothstep(half_width - 1.15, half_width - 0.1, abs(x));
+	float gutter = smoothstep(painted - 0.018, painted + 0.018, abs(x));
+	float verge = smoothstep(painted - 1.15, painted - 0.1, abs(x));
 	float grit = texture(dapple, wp.xz * 0.05 + vec2(0.61, 0.27)).r;
 	col = mix(col, col * vec3(0.74, 0.71, 0.66), verge * (0.45 + 0.4 * grit));
 	// Aggregate in the two polished wheel paths, broken by the albedo.
@@ -102,10 +106,16 @@ void fragment() {
 	float wear = 0.64 + 0.95 * tex.g;                                  // paint wears where the stone shows
 	// Filter both stripes in pixel space. Fixed-width edges crawl as the horizon approaches.
 	float aa = clamp(0.55 * fwidth(x), 0.018, 0.24);
-	float edge = (1.0 - smoothstep(0.085 - aa, 0.085 + aa, abs(abs(x) - (half_width - 0.28)))) * clamp(wear, 0.0, 1.0);
+	float edge = (1.0 - smoothstep(0.085 - aa, 0.085 + aa, abs(abs(x) - (painted - 0.28)))) * clamp(wear, 0.0, 1.0);
 	float end_aa = clamp(fwidth(UV.y) / 18.0, 0.002, 0.25);
 	float dash = mix(1.0, 1.0 - smoothstep(0.2 - end_aa, 0.2 + end_aa, abs(fract(UV.y / 9.0 + 0.3) - 0.5)), centre_dash);
 	float centre = (1.0 - smoothstep(0.09 - aa, 0.09 + aa, abs(x))) * clamp(wear, 0.0, 1.0) * dash * paint * centre_line;
+	if (variable_width) {
+		float lanes = smoothstep(5.15, 6.1, barrier);
+		float lane = 1.0-smoothstep(.079-aa,.079+aa,abs(abs(x)-barrier*.48));
+		centre = mix(centre, lane * dash * paint * min(wear,1.0), lanes);
+		edge = max(edge, smoothstep(5.0, 5.8, barrier) * (1.0-smoothstep(.062-aa,.062+aa,abs(abs(x)-barrier+.76))));
+	}
 	edge *= paint;
 	col = mix(col, vec3(0.84, 0.84, 0.79), edge * 0.94);
 	col = mix(col, centre_color, centre * 0.9);
@@ -114,9 +124,9 @@ void fragment() {
 	float seam = abs(mod(UV.y - post_origin + 0.5 * post_spacing, post_spacing) - 0.5 * post_spacing);
 	float joint = 1.0 - smoothstep(0.012, 0.034 + min(0.21, end_aa * 10.0), seam);
 	float near_detail = 1.0 - smoothstep(0.012, 0.055, end_aa);
-	float lip = abs(abs(x) - half_width - 0.045);
+	float lip = abs(abs(x) - painted - 0.045);
 	float drain = 1.0 - smoothstep(0.006, 0.052 + aa * 0.75, lip);
-	float rail_dist = abs(abs(x) - rail_offset);
+	float rail_dist = abs(abs(x) - barrier);
 	float contact = 1.0 - smoothstep(0.0, solid_wall ? 0.35 : 0.20, rail_dist);
 	float post = 1.0 - smoothstep(0.025, 0.24 + aa, length(vec2(rail_dist, seam)));
 	vec3 slab = albedo_tint * (0.155 + 0.53 * tex.g + 0.058 * grit) * vec3(0.97, 0.94, 0.89);
@@ -137,7 +147,7 @@ void fragment() {
 		float row = (shade_layout.x < 0.0 ? shade_layout.y - UV.y : UV.y) * 6.25;
 		row = clamp(row, 0.0, shade_layout.y * 6.25 - 0.001);
 		float tile_id = floor(row / 1016.0);
-		float column = tile_id * 64.0 + 32.0 + x * sign(shade_layout.x) * 6.25;
+		float column = tile_id * 64.0 + 32.0 + clamp(x * sign(shade_layout.x) * 6.25, -31.0, 31.0);
 		vec2 strip_uv = vec2(column * abs(shade_layout.x), (row - tile_id * 1016.0 + 4.0) / 1024.0);
 		float lod = clamp(log2(1.0 + end_aa * 48.0), 0.0, 2.0);
 		blocked = textureLod(road_shade, strip_uv, lod).r;
@@ -150,7 +160,7 @@ void fragment() {
 		// The 0.40–0.73 m W beam has an open lower section, interrupted
 		// only by its posts. Concrete barriers cast a solid shadow.
 		float across = abs(light_slope.x);
-		float dist = rail_offset - sign(light_slope.x) * x;
+		float dist = barrier - sign(light_slope.x) * x;
 		float penumbra = aa + 0.027 + 0.012 * across;
 		float high = (solid_wall ? 0.85 : 0.73) * across;
 		float low = solid_wall ? 0.0 : 0.40 * across;

@@ -34,3 +34,11 @@ Sounds (OpenGameArt; edited: mono, 22.05 kHz, crossfaded into seamless loops by 
 "Car Engine Loop 96kHz, 4s" by qubodup - https://opengameart.org/content/car-engine-loop-96khz-4s - CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 "Car tire squeal skid loop" by audible-edge (Tom Haigh), submitted by qubodup - https://opengameart.org/content/car-tire-squeal-skid-loop - CC BY 3.0.
 "racing car engine sound loops" by domasx2 - https://opengameart.org/content/racing-car-engine-sound-loops - CC0.
+
+MACAU GUIA · Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Road and building database under ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/ · download /guia.json
+Race width, elevation and trackside facilities are design estimates. Unofficial reconstruction.
+
+Surrounding relief only. Elevation is filtered to suppress roof spikes and blend into the road cut.
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf

@@ -35,7 +35,12 @@ func test_phone_pixels_follow_backing_size_and_rotation() -> void:
 	for px: Vector2i in [Vector2i(2532, 1170), Vector2i(1170, 2532), Vector2i(2796, 1290), Vector2i(2048, 2732)]:
 		var normal := QualityLadder.phone_scale(px, false)
 		var low := QualityLadder.phone_scale(px, true)
-		check(px.x * px.y * normal * normal <= 920001.0, "Auto 3D pixel budget")
+		var area := px.x * px.y
+		check(absf(area * normal * normal - minf(area, 3000000.0)) < 2.0, "Auto resolves up to three megapixels")
+		for tier in [1, 2]:
+			var scale := QualityLadder.phone_scale(px, false, tier)
+			var expected := 1800000.0 if tier == 1 else 920000.0
+			check(absf(area * scale * scale - expected) < 2.0, "intermediate pixel budget survives rotation")
 		check(px.x * px.y * low * low <= 520001.0 and low < normal, "Low 3D pixel budget")
 	check(QualityLadder.phone_scale(Vector2i(844, 390), false) == 1.0, "small buffers are never upscaled")
 	check(QualityLadder.phone_scale(Vector2i.ZERO, false) == 1.0, "layout before first size")

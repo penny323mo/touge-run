@@ -183,10 +183,15 @@ func test_touch_fade_changes_only_ink_even_at_maximum_transparency() -> void:
 			var ink: float = pad.call("face_alpha", key, false)
 			var active: float = pad.call("face_alpha", key, true)
 			check(ink >= 0.0 and ink < previous + 0.0001, "predictable visibility")
-			check(active >= ink and active >= 0.25, "visible press even while hidden")
+			check(active >= ink and active >= 0.10, "visible press even while hidden")
 			previous = ink
 			if percent == 0:
 				check(is_equal_approx(ink, 1.0), "original appearance at zero %")
+			if key not in [C.RESET, C.PAUSE]:
+				if percent == 40:
+					check(ink < 0.5, "existing mid-range settings also reveal more road")
+				if percent == 75:
+					check(ink <= 0.17 and active <= 0.17, "default keeps the road clear even on throttle")
 			if percent == 100:
 				check(ink > 0.2 if key in [C.RESET, C.PAUSE] else ink == 0.0, "maximum fade retains navigation only")
 	check(pad.pedals.buttons_for(vp, Rect2()) == original, "unchanged hit regions")
@@ -203,6 +208,7 @@ func test_pressed_icons_respect_the_existing_per_key_alpha_when_master_is_off() 
 		for opacity in [.4, .55, .86, 1.0]:
 			check(is_equal_approx(float(pad.call("mark_alpha",opacity,1.0,true)),opacity), "legacy press contrast")
 		pad.fade = 100
-		check(is_equal_approx(float(pad.call("mark_alpha",.4,.32,true)),.78), "held feedback stays visible")
+		check(is_equal_approx(float(pad.call("mark_alpha",.4,.10,true)),.36), "held feedback stays visible without a solid icon")
+		check(pad.face_alpha(C.GAS, true) <= .11, "maximum transparency keeps the pressed fill faint")
 		check(pad.call("mark_alpha",.4,0.0,false) == 0, "hidden until pressed")
 	pad.free()

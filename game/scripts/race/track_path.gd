@@ -5,6 +5,7 @@ extends RefCounted
 ## grade = rise/run (negative = downhill). Sampled every DS metres.
 ## Conventions match CarState: heading + = left (CCW from above), forward = (-sin h, 0, -cos h).
 
+const DEFAULT_RAIL := 4.35
 const DS := 2.0
 const GRADE_SMOOTH_HALF_WINDOW := 10  ## samples (±20 m) — rounds off crests and dips
 
@@ -12,6 +13,7 @@ var positions: PackedVector3Array = PackedVector3Array()
 var headings: PackedFloat32Array = PackedFloat32Array()
 var curvature: PackedFloat32Array = PackedFloat32Array()  ## 1/m, + = left
 var segment_index: PackedInt32Array = PackedInt32Array()
+var widths := PackedFloat32Array()  ## Optional centre-to-rail distances in metres.
 var length: float = 0.0
 var segments: Array = []
 var uv_offset: float = 0.0   ## m added to the along-road texture coordinate (a rally chunk continues the stage's)
@@ -69,6 +71,29 @@ static func from_segments(segs: Array, start: Vector3 = Vector3.ZERO, start_head
 	return p
 
 
+func rail(i: int) -> float:
+	return widths[i] if not widths.is_empty() else DEFAULT_RAIL
+
+
+## Add the grid lead and finish run-out to the timed path only. The road,
+## walls and scenery still close at sample zero without duplicated geometry.
+func for_race(laps: int) -> TrackPath:
+	if widths.is_empty():
+		return repeated(laps)
+	var p := TrackPath.new()
+	var extra := index_at(22.0 + 40.0)
+	var last := (count() - 1) * laps + extra
+	for j in last + 1:
+		var i := j % (count() - 1)
+		p.positions.append(positions[i])
+		p.headings.append(headings[i])
+		p.curvature.append(curvature[i])
+		p.widths.append(widths[i])
+		p.segment_index.append(segment_index[i])
+	p.length = length * laps + distance_at(extra)
+	return p
+
+
 ## Same road driven the other way: start and finish swap, lefts become rights, climbs become descents.
 func reversed() -> TrackPath:
 	var p := TrackPath.new()
@@ -78,6 +103,8 @@ func reversed() -> TrackPath:
 		p.positions.append(positions[i])
 		p.headings.append(headings[i] + PI)
 		p.curvature.append(-curvature[i])
+		if not widths.is_empty():
+			p.widths.append(widths[i])
 		p.segment_index.append(segment_index[i])
 	return p
 
@@ -116,6 +143,7 @@ func append_from(next: TrackPath) -> void:
 
 func clear() -> void:
 	positions.clear()
+	widths.clear()
 	headings.clear()
 	curvature.clear()
 	segment_index.clear()

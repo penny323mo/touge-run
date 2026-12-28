@@ -67,12 +67,20 @@ void vertex() {
 }
 
 void fragment() {
-	// A single two-level sample for the moving silhouette. Do not change
-	// coverage as a function of angle, even underneath a branch.
+	// At glancing angles a coarse mip can average an entire spray with
+	// adjacent bark. Keep its silhouette inside the original atlas tile.
 	float speed = clamp(shutter_m * 7.3 / max(4.5,-VERTEX.z),.0,1.4);
-	vec4 texel = texture(branch, UV, speed);
+	vec4 texel = texture(branch, UV, speed - .12);
 	float leaf = step(.5,UV2.x);
 	float needle = step(1.5,UV2.x);
+	vec2 local = vec2(UV.x * (1024.0 / 384.0) - (1.0 - needle), UV.y) * 2.0 - 1.0;
+	float rim = dot(local, local);
+	// Fade thin slivers before their coarse mip becomes a solid wedge.
+	vec2 dx = dFdx(local), dy = dFdy(local);
+	float area = abs(dx.x * dy.y - dx.y * dy.x);
+	float aspect = area / max(dot(dx, dx) + dot(dy, dy), .000001);
+	float coverage = texel.a * (1.0 - smoothstep(.62, .97, rim));
+	coverage *= smoothstep(.047, .2, aspect);
 	float grey = dot(texel.rgb,vec3(.299,.572,.129));
 	vec3 base = mix(texel.rgb,vec3(grey),.11);
 	vec3 bark = base*vec3(1.49,1.224,.934) + vec3(.063,.061,.071);
@@ -92,7 +100,9 @@ void fragment() {
 		vec3 ice = mix(vec3(.514,.639,.747),vec3(.927,.957,.988),smoothstep(.38,.84,deposit+.133*spray));
 		colour = mix(colour*vec3(.673,.832,.89), ice, cover*leaf*.97);
 	}
-	vec3 result = colour * light * mix(.97,tip,leaf) + accent * (.23+grey);
+	// Backlit broad leaves still receive skylight through the canopy.
+	vec3 skylight = vec3(.034,.051,.041) * leaf * (1.0 - needle) * (night ? 0.0 : .83 - twilight*.38);
+	vec3 result = (colour + skylight) * light * mix(.97,tip,leaf) + accent * (.23+grey);
 	if(cloud_shadow>.0) {
 		float cloud = texture(dapple,place.xz*.0038+TIME*vec2(.002,-.001)).r;
 		result *= 1.-vec3(1.,.91,.74)*smoothstep(.34,.68,cloud)*cloud_shadow;
@@ -100,6 +110,6 @@ void fragment() {
 	if (rain) result *= vec3(.754,.854,.911);
 	if (night) result += vec3(.011,.023,.042)*leaf*tip;
 	ALBEDO = result;
-	ALPHA = mix(1.,texel.a,leaf)*fade;
+	ALPHA = mix(1.,coverage,leaf)*fade;
 	ALPHA_SCISSOR_THRESHOLD = .31;
 }

@@ -12,6 +12,7 @@ uniform bool night = false;
 uniform bool precast = false;
 uniform bool circuit = false;
 uniform bool wet = false;
+uniform bool guia = false;
 uniform bool snow = false;
 
 float gap(float position, float period) {
@@ -37,7 +38,7 @@ void fragment() {
 	if (cast_weight > 0.0 && shade_layout.x != 0.0) {
 		float row = clamp(shade_layout.x < 0.0 ? shade_layout.y - UV2.x : UV2.x, 0.0, shade_layout.y-.001) * 6.25;
 		float tile = floor(row / 1016.0);
-		vec2 loc = vec2((tile*64.0 + 32.0 + UV2.y*sign(shade_layout.x)*6.25)*abs(shade_layout.x),
+		vec2 loc = vec2((tile*64.0 + 32.0 + clamp(UV2.y*sign(shade_layout.x)*6.25, -31.0, 31.0))*abs(shade_layout.x),
 			(row-tile*1016.0 + 4.0)/1024.0);
 		shade = textureLod(road_shade,loc,clamp(log2(1.0+dx*6.25),0.0,2.0)).r;
 	}
@@ -62,7 +63,12 @@ void fragment() {
 		scuff *= smoothstep(.29,.56,grit*.55+pores*.72) * visible;
 		vec3 base = vec3(.465,.452,.428) * (.57+.98*pores+.15*grit);
 		float stripe = smoothstep(.128,.149,h)*(1.0-smoothstep(.69,.705,h));
-		if (circuit) {
+		if (guia) {
+			float yellow = smoothstep(-dx, dx, sin(s * PI * .44));
+			vec3 paint = mix(vec3(.026,.029,.032), vec3(.98,.602,.024), yellow);
+			base = paint * (.72 + .46 * pores) * (.78 + .33 * low);
+			base *= 1.0 - .51 * line_aa(gap(h - .10, .25), .014, dy);
+		} else if (circuit) {
 			float red = smoothstep(-dx,dx,sin(s*PI*.25));
 			base = mix(base,mix(vec3(.86,.025,.018),vec3(.88,.9,.93),red)*(.32+pores*.96),stripe);
 		} else {

@@ -129,6 +129,49 @@ func test_chevrons_face_the_approach_in_both_directions() -> void:
 	note("snow descent forward / reverse: %d / %d boards; long midnight forward / reverse: %d / %d" % [counts["TRK-14"], counts["TRK-14-REV"], counts["TRK-07L"], counts["TRK-07L-REV"]])
 
 
+func test_panel_clearance_in_both_directions() -> void:
+	var panels := 0
+	for course: Dictionary in TrackCatalog.every():
+		var canonical := TrackCatalog.build_path(course)
+		var poles := PackedVector3Array()
+		for j: int in PassScenery.posts(course, canonical):
+			poles.append(PassScenery.anchor(canonical, j).origin)
+		for rev: bool in [false, true]:
+			var path := canonical.reversed() if rev else canonical
+			var def := TrackCatalog.reversed_def(course, path.length) if rev else course
+			var radius := TrackBuilder.chevron_radius(TrackTheme.get_theme(course.theme))
+			var track := Node3D.new()
+			var signs := TrackBuilder.SignVerge.new()
+			TrackBuilder._chevrons(track, path, radius, def, signs)
+			var mesh := (track.get_node("Chevrons") as MultiMeshInstance3D).multimesh.mesh as QuadMesh
+			var clear := true
+			for group: Array in TrackBuilder.chevron_places(path, radius, def).values():
+				for board: Transform3D in group:
+					panels += 1
+					var i := path.nearest_index(board.origin)
+					var lateral := absf((board.origin - path.positions[i]).dot(path.right(i)))
+					var extent := absf(path.right(i).dot(board.basis.x)) * mesh.size.x * 0.5
+					clear = clear and lateral - extent > TrackBuilder.RAIL_OFFSET and lateral + extent < 5.72
+					clear = clear and signs.clearance(board.origin) < 0.001
+			for pole: Vector3 in poles:
+				clear = clear and signs.clearance(pole) > mesh.size.x * 0.5 + 0.16
+			check(clear, "%s signs clear rail, bank and feeder shafts" % TrackCatalog.run_key(course, rev))
+			track.free()
+	note("%d direction panels, forward and reverse" % panels)
+
+
+func test_sign_verge_preserves_roots_and_distant_plants() -> void:
+	var signs := TrackBuilder.SignVerge.new()
+	var board := Transform3D(Basis(Vector3.UP, PI / 2), Vector3(-6.1, 1.75, -0.1))
+	signs.reserve(board)
+	var bush := Transform3D(Basis(Vector3.UP, 0.4), Vector3(0.4, 0.0, 0.2))
+	var short := signs.trim(bush)
+	check(short.origin == bush.origin and short.basis.y.length() < 0.4, "low cover at the same root across grid boundaries")
+	for offset: Vector3 in [Vector3.UP * 10.0, Vector3.BACK * 6.0, Vector3.LEFT * 14.0]:
+		var remote := bush.translated(offset)
+		check(signs.trim(remote) == remote, "another level, distant verge or behind the panel stays intact")
+
+
 func test_chevrons_stand_on_the_outside() -> void:
 	var bad: Array = []
 	var n := 0
@@ -142,7 +185,7 @@ func test_chevrons_stand_on_the_outside() -> void:
 				n += 1
 				# outside, and the arrows toward the inside (the board faces back across the road, so
 				# the shader's dir is mirrored: checked on screen 2026-11-23, a left-hander's board on
-				# the right reads "<<" with dir +1)
+				# the right reads "<" with dir +1)
 				# the local turn, from the road's own direction either side of the board
 				var turn_left := path.forward(maxi(i - 3, 0)).cross(path.forward(mini(i + 3, path.count() - 1))).y > 0.0
 				if signf(lat) != (1.0 if turn_left else -1.0) or dir != signf(lat):

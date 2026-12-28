@@ -3,7 +3,8 @@ extends RefCounted
 ## Runtime construction of a track from its TrackPath (cheap ribbons + collision), plus the
 ## offline-baked terrain/trees (tools/bake_trk01.gd). World units = metres.
 
-const RAIL_OFFSET := 4.35        ## m from centreline
+const RAIL_OFFSET := TrackPath.DEFAULT_RAIL        ## m from centreline
+const SIGN_OFFSET := RAIL_OFFSET + 0.69
 const SHOULDER_OUT := 4.7
 const COLLISION_HALF_WIDTH := 5.2
 const TEX_DIR := "res://game/assets/textures/"
@@ -48,20 +49,23 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	RoadSun.install(track, def, path, theme)
 	_rails(track, path, theme)
 	var circuit := bool(def.get("circuit", false))
-	if circuit:
+	if circuit and path.widths.is_empty():
 		_kerbs(track, path, hw)
 	_collision(track, path, not circuit)
-	_lamps(track, path, theme)
-	if bool((theme["bake"] as Dictionary).get("buildings", false)):
+	# Reserve a clear view of the actual signs for this run, including wet and reverse routes.
+	var verge := SignVerge.new()
+	_chevrons(track, path, chevron_radius(theme), def, verge)
+	_brake_boards(track, path, verge)
+	_lamps(track, path, theme, verge)
+	if not path.widths.is_empty():
+		GuiaScenery.install(track, path, theme, def)
+	elif bool((theme["bake"] as Dictionary).get("buildings", false)):
 		_street_furniture(track, path, int(theme["lamp_step"]), circuit)
 		_shopfronts(track, path, TrackCatalog.file_key(def), theme["fill_light"], def.get("reverse_sun", false))
-	# Lower grip makes medium-radius bends worth marking too.
-	_chevrons(track, path, chevron_radius(theme), def)
-	_brake_boards(track, path)
-	if not bool((theme["bake"] as Dictionary).get("buildings", false)):
+	else:
 		_landmarks(track, path)
 	if float(theme["frost"]) > 0.0:
-		_snow_poles(track, path)
+		_snow_poles(track, path, verge)
 	for t: Array in def.get("tunnels", []):
 		_tunnel(track, path, float(t[0]), float(t[1]), theme)
 	# Where the race director puts the line and the sector splits (RaceDirector.start: finish 40 m
@@ -69,7 +73,7 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	var laps := int(def.get("laps", 1))
 	var race_len := path.length * laps
 	var start_s := 22.0
-	var finish_s := race_len - FINISH_BEFORE_END_M
+	var finish_s := race_len - FINISH_BEFORE_END_M if path.widths.is_empty() else race_len + start_s
 	if circuit:
 		_gantry(track, path, fposmod(finish_s, path.length), "finish", "START / FINISH  起終點")
 	else:
@@ -77,8 +81,10 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 		_gantry(track, path, finish_s, "finish", "FINISH  終點")
 	for k in range(1, 3):
 		var cs := start_s + (finish_s - start_s) * k / 3.0
-		_gantry(track, path, fposmod(cs, path.length), "checkpoint", "CHECKPOINT  檢查站")
-	_baked(track, TrackCatalog.file_key(def), theme, path)
+		_gantry(track, path, fposmod(cs, path.length), "checkpoint", "CHECKPOINT  檢查站", verge)
+	if not path.widths.is_empty():
+		return
+	_baked(track, TrackCatalog.file_key(def), theme, path, verge)
 	PassScenery.install(track, path, def, theme)
 	if float(theme.get("sea", 0.0)) > 0.0:
 		_sea(track, path, theme)
@@ -564,6 +570,10 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 			# Interpolate the wet/dry transition at the portal per vertex. A wet
 			# approach remains visible from the dry interior and vice versa.
 			st.set_uv2(Vector2(1.0 if TrackCatalog.in_tunnel(course, s, -3.0) else 0.0, tunnel_metres(path, course, i)))
+		if uv_metres and not path.widths.is_empty():
+			lat_b = path.rail(i) + 0.15
+			lat_a = -lat_b
+			st.set_uv2(Vector2(0.0, path.rail(i)))
 		# right edge first: clockwise from above = Godot front face
 		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
 		st.set_normal(normal)
@@ -586,6 +596,7 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary, 
 	mat.shader = load("res://game/assets/shaders/road.gdshader")
 	mat.set_shader_parameter("half_width", hw)
 	mat.set_shader_parameter("rail_offset", RAIL_OFFSET)
+	mat.set_shader_parameter("variable_width", not path.widths.is_empty())
 	mat.set_shader_parameter("post_spacing", 2.0 * TrackPath.DS)
 	mat.set_shader_parameter("post_origin", path.uv_offset)
 	mat.set_shader_parameter("solid_wall", theme["rail"] == "concrete")
@@ -629,6 +640,7 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	rail_material.shader = load("res://game/assets/shaders/circuit_wall.gdshader")
 	rail_material.set_shader_parameter("precast", concrete)
 	rail_material.set_shader_parameter("circuit", circuit)
+	rail_material.set_shader_parameter("guia", not path.widths.is_empty())
 	rail_material.set_shader_parameter("to_sun", TrackTheme.sun_direction(theme))
 	rail_material.set_shader_parameter("daylight", RoadSun.available(theme))
 	rail_material.set_shader_parameter("night", night)
@@ -648,16 +660,22 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	# and the open section under the formed steel beam unchanged.
 	var profile: Array = [[0.14, 0.0], [0.14, 0.135], [0.065, 0.33], [0.052, 0.815], [0.026, 0.85], [0.0, 0.85]] if concrete else \
 		[[0.0, 0.40], [0.055, 0.455], [0.0, 0.51], [0.03, 0.565], [0.0, 0.62], [0.055, 0.675], [0.0, 0.73]]
+	if not path.widths.is_empty():
+		profile = [[0.0, 0.0], [0.075, 0.1]]
+		for beam in 3:
+			var y := 0.1 + 0.25 * beam
+			profile.append_array([[0.125, y + 0.06], [0.065, y + 0.125], [0.125, y + 0.19], [0.075, y + 0.25]])
+		profile.append([0.0, 0.85])
 	for side: float in [-1.0, 1.0]:
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		var np := profile.size()
 		for i in path.count():
-			var base := path.positions[i] + path.right(i) * RAIL_OFFSET * side
+			var base := path.positions[i] + path.right(i) * path.rail(i) * side
 			var inward := -path.right(i) * side
 			for k in np:
 				st.set_uv(Vector2(path.distance_at(i) + path.uv_offset, float(profile[k][1])))
-				st.set_uv2(Vector2(path.distance_at(i), side * RAIL_OFFSET))
+				st.set_uv2(Vector2(path.distance_at(i), side * path.rail(i)))
 				st.add_vertex(base + inward * float(profile[k][0]) + Vector3.UP * float(profile[k][1]))
 			if i % 2 == 0:
 				var basis := Basis(Vector3.UP, path.headings[i])
@@ -710,10 +728,17 @@ static func _catch_fence(track: Node3D, path: TrackPath) -> void:
 		var start := 0 if side < 0.0 else 2 * path.count()
 		for i in path.count():
 			var outward := path.right(i) * side
-			var base := path.positions[i] + outward * (RAIL_OFFSET + 0.14) + Vector3.UP * 0.81
+			var base := path.positions[i] + outward * (path.rail(i) + 0.14) + Vector3.UP * 0.81
 			for height in 2:
 				st.set_uv(Vector2(path.distance_at(i), height))
 				st.add_vertex(base + (Vector3.UP * 1.9 + outward * 0.17) * height)
+			# Both arms share the low inside divider at Melco. Keep the
+			# outside screen and the approach to either arm fenced.
+			if not path.widths.is_empty():
+				var reverse := bool(_def.get("reverse_sun", false))
+				var along := path.length - path.distance_at(i) if reverse else path.distance_at(i)
+				if side == (-1.0 if reverse else 1.0) and along > 4568.0 and along < 4620.0:
+					continue
 			if i > 0:
 				var b := start + 2 * i
 				for idx: int in [b - 2, b - 1, b, b, b - 1, b + 1]:
@@ -777,15 +802,15 @@ static func _collision(track: Node3D, path: TrackPath, caps: bool = true) -> voi
 		var r0 := path.right(i)
 		var r1 := path.right(i + 1)
 		# drivable surface
-		var a := c0 - r0 * COLLISION_HALF_WIDTH
-		var b := c0 + r0 * COLLISION_HALF_WIDTH
-		var c := c1 - r1 * COLLISION_HALF_WIDTH
-		var d := c1 + r1 * COLLISION_HALF_WIDTH
+		var a := c0 - r0 * (path.rail(i) + 0.85)
+		var b := c0 + r0 * (path.rail(i) + 0.85)
+		var c := c1 - r1 * (path.rail(i + 1) + 0.85)
+		var d := c1 + r1 * (path.rail(i + 1) + 0.85)
 		faces.append_array([a, c, b, b, c, d])
 		# rail walls (both sides), from below the road to 2.2 m
 		for side: float in [-1.0, 1.0]:
-			var w0 := c0 + r0 * RAIL_OFFSET * side
-			var w1 := c1 + r1 * RAIL_OFFSET * side
+			var w0 := c0 + r0 * path.rail(i) * side
+			var w1 := c1 + r1 * path.rail(i + 1) * side
 			var lo := Vector3.DOWN * 0.6
 			var hi := Vector3.UP * 2.2
 			faces.append_array([w0 + lo, w0 + hi, w1 + lo, w1 + lo, w0 + hi, w1 + hi])
@@ -810,7 +835,7 @@ static func _cloud_shadow(theme: Dictionary) -> float:
 	return 0.16 if theme["golden_hour"] else 0.28
 
 
-static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
+static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: SignVerge = null) -> void:
 	var lit: bool = theme["lamps_lit"]
 	var circuit := bool(_def.get("circuit", false))
 	var stadium := circuit and bool((theme["bake"] as Dictionary).get("buildings", false))
@@ -836,8 +861,16 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 		# its staggered, sodium-coloured street lights.
 		for j in (2 if stadium else 1):
 			var side := -1.0 if (k + j) % 2 == 0 else 1.0
-			var base := path.positions[i] + r * 5.0 * side
+			var base := path.positions[i] + r * (path.rail(i) + 0.65) * side
 			var source := base - r * side * 0.85 + Vector3.UP * 6.4
+			if signs != null and signs.clearance(base) < 1.0:
+				# Move only the shaft. An arm in the same steel batch keeps the
+				# lamp and its reflection in the original position over the lane.
+				var offset := r * side * 1.05
+				var arm := basis * Basis(Vector3.FORWARD, PI * 0.5)
+				arm = arm.scaled_local(Vector3(0.75, offset.length() / 6.6, 0.75))
+				poles.append(Transform3D(arm, base + offset * 0.5 + Vector3.UP * 6.4))
+				base += offset
 			poles.append(Transform3D(basis, base + Vector3.UP * 3.2))
 			heads.append(Transform3D(basis, source))
 			if lit and wet != null:
@@ -904,9 +937,63 @@ static func chevron_radius(theme: Dictionary) -> float:
 	return maxf(float(theme.get("chevron_radius", 0.0)), 64.0 / maxf(float(theme["grip"]), 0.72))
 
 
-static func _chevrons(track: Node3D, path: TrackPath, max_radius: float, def: Dictionary = {}) -> void:
+## Reserve the panel and the first metres of its approach at construction time.
+## Index by world position so a neighbouring hairpin and reversed runs work too.
+class SignVerge:
+	const CELL := 6.0
+	const REACH := 8.0
+	const MARGIN := 4.0
+	var cells := {}
+
+	func reserve(board: Transform3D) -> void:
+		var a := board.origin
+		var b := a + board.basis.z * REACH
+		# Expand at insertion so each roadside instance looks up only one cell.
+		var lo := (a.min(b) - Vector3.ONE * MARGIN) / CELL
+		var hi := (a.max(b) + Vector3.ONE * MARGIN) / CELL
+		for x in range(floori(lo.x), floori(hi.x) + 1):
+			for z in range(floori(lo.z), floori(hi.z) + 1):
+				var key := Vector2i(x, z)
+				if not cells.has(key):
+					cells[key] = [] as Array[Transform3D]
+				cells[key].append(board)
+
+	func clearance(pos: Vector3) -> float:
+		var key := Vector2i(floori(pos.x / CELL), floori(pos.z / CELL))
+		var nearest := INF
+		if cells.has(key):
+			for board: Transform3D in cells[key]:
+				var d := pos - board.origin
+				if absf(d.y) >= MARGIN:
+					continue
+				d.y = 0.0
+				var along := clampf(d.dot(board.basis.z), 0.0, REACH)
+				nearest = minf(nearest, (d - board.basis.z * along).length())
+		return nearest
+
+	func trim(xf: Transform3D) -> Transform3D:
+		# Both shrub sets use the same 4.334 m crossed cards. Taper their spread
+		# towards the panel, retaining the roots, original proportions and low cover.
+		var limit := maxf(0.34, (clearance(xf.origin) - 0.80) / 2.17)
+		var spread := xf.basis.x.length()
+		if spread > limit:
+			xf.basis = xf.basis.scaled(Vector3.ONE * (limit / spread))
+		return xf
+
+	func bushes(field: TreeField) -> MultiMesh:
+		var mm := field.to_multimesh()
+		for i in field.instance_count():
+			var xf := field.transform_at(i)
+			var clipped := trim(xf)
+			if clipped != xf:
+				mm.set_instance_transform(i, clipped)
+		return mm
+
+
+static func _chevrons(track: Node3D, path: TrackPath, max_radius: float, def: Dictionary = {}, signs: SignVerge = null) -> void:
 	var quad := QuadMesh.new()
-	quad.size = Vector2(2.6, 0.75)
+	# Fit one complete arrow between the rail and the stone face, even head-on.
+	quad.size = Vector2(1.28, 1.08)
 	var groups := chevron_places(path, max_radius, def)
 	var posts: Array[Transform3D] = []
 	for dir: float in groups:
@@ -919,10 +1006,12 @@ static func _chevrons(track: Node3D, path: TrackPath, max_radius: float, def: Di
 		cm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF     # a flat board on the rail
 		track.add_child(cm)
 		for xf: Transform3D in groups[dir]:
-			posts.append(Transform3D(Basis.IDENTITY, xf.origin - Vector3.UP * 0.8))
+			if signs != null:
+				signs.reserve(xf)
+			posts.append(xf.translated_local(Vector3(0.0, -1.06, -0.08)))
 	if not posts.is_empty():
 		var pole := BoxMesh.new()
-		pole.size = Vector3(0.09, 1.15, 0.09)
+		pole.size = Vector3(0.09, 1.42, 0.09)
 		var mounts := _multimesh("ChevronPosts", pole, posts, _flat(Color(0.44, 0.46, 0.47)))
 		mounts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(mounts)
@@ -947,7 +1036,7 @@ static func chevron_places(path: TrackPath, max_radius: float, def: Dictionary =
 		last_s = s
 		last_segment = segment
 		var outer := signf(k)
-		var pos := path.positions[i] + path.right(i) * (RAIL_OFFSET + 1.5) * outer + Vector3.UP * 1.35
+		var pos := path.positions[i] + path.right(i) * (path.rail(i) + 0.69) * outer + Vector3.UP * 1.75
 		# The front of a QuadMesh is +Z. Aim it at the incoming lane, including on reverse runs.
 		var toward := path.positions[path.index_at(s - 35.0)] - pos
 		var basis := Basis(Vector3.UP, atan2(toward.x, toward.z))
@@ -985,7 +1074,7 @@ static func brake_board_side(path: TrackPath, ci: int) -> float:
 
 ## Countdown boards before every tight corner (150 / 100 / 50 m), on the side of the coming corner's
 ## outside, facing the driver: the second run, the player knows where to brake (review 2026-11-18).
-static func _brake_boards(track: Node3D, path: TrackPath) -> void:
+static func _brake_boards(track: Node3D, path: TrackPath, signs: SignVerge) -> void:
 	var node := Node3D.new()
 	node.name = "BrakeBoards"
 	track.add_child(node)
@@ -1009,13 +1098,15 @@ static func _brake_boards(track: Node3D, path: TrackPath) -> void:
 			var i := path.index_at(path.distance_at(ci) - float(m))
 			if i <= 0 or _in_tunnel(path, i):
 				continue
-			var base := path.positions[i] + path.right(i) * (RAIL_OFFSET + 0.55) * outer
+			var base := path.positions[i] + path.right(i) * (path.rail(i) + 0.69) * outer
 			var basis := Basis(Vector3.UP, path.headings[i])     # faces the oncoming driver
-			posts.append(Transform3D(basis, base + Vector3.UP * 0.7))
-			boards.append(Transform3D(basis, base + Vector3.UP * 1.75))
+			posts.append(Transform3D(basis, base + Vector3.UP * 0.7 - basis.z * 0.09))
+			var panel := Transform3D(basis, base + Vector3.UP * 1.75)
+			boards.append(panel)
+			signs.reserve(panel)
 			if not numbers.has(m):
 				numbers[m] = [] as Array[Transform3D]
-			(numbers[m] as Array[Transform3D]).append(Transform3D(basis, base + Vector3.UP * 1.75 + basis.z * 0.035))
+			(numbers[m] as Array[Transform3D]).append(panel.translated(basis.z * 0.035))
 	if not boards.is_empty():
 		node.add_child(_multimesh("Boards", board, boards, white))
 		node.add_child(_multimesh("Posts", post, posts, grey))
@@ -1160,7 +1251,7 @@ static func _landmarks(track: Node3D, path: TrackPath) -> void:
 
 ## Snow courses: tall delineator poles along both edges (red and white bands, as on real snow roads,
 ## so the edge can be seen when it is under snow).
-static func _snow_poles(track: Node3D, path: TrackPath) -> void:
+static func _snow_poles(track: Node3D, path: TrackPath, signs: SignVerge) -> void:
 	var pole := CylinderMesh.new()
 	pole.top_radius = 0.035
 	pole.bottom_radius = 0.035
@@ -1187,7 +1278,9 @@ static func _snow_poles(track: Node3D, path: TrackPath) -> void:
 	while i < path.count() - 2:
 		if not _in_tunnel(path, i):
 			for side: float in [-1.0, 1.0]:
-				xf.append(Transform3D(Basis.IDENTITY, path.positions[i] + path.right(i) * side * (RAIL_OFFSET + 0.35) + Vector3.UP * 1.2))
+				var base := path.positions[i] + path.right(i) * side * (RAIL_OFFSET + 0.35)
+				if signs.clearance(base) >= 1.0:
+					xf.append(Transform3D(Basis.IDENTITY, base + Vector3.UP * 1.2))
 		i += 12                                       # every 24 m
 	track.add_child(_multimesh("SnowPoles", pole, xf, mat))
 
@@ -1384,7 +1477,7 @@ const FINISH_BEFORE_END_M := 40.0       ## RaceDirector.start puts the finish th
 
 ## Arch over the road. kind: "start" (red), "checkpoint" (blue, slimmer, no chequers) or "finish"
 ## (chequered, taller, flags either side and a chequered line painted across the road).
-static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, label: String) -> void:
+static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, label: String, signs: SignVerge = null) -> void:
 	var t := path.transform_at(s)
 	var g := Node3D.new()
 	g.name = "Gantry_" + kind
@@ -1398,7 +1491,15 @@ static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, labe
 	var h := 7.0 if finish else (5.2 if cp else 6.0)
 	var band_h := 1.5 if finish else (0.75 if cp else 0.95)
 	var colour := Color(0.9, 0.15, 0.1) if kind == "start" else (Color(0.1, 0.42, 0.9) if cp else Color(0.95, 0.95, 0.95))
-	for x: float in [-4.9, 4.9]:
+	# Keep the split fixed. Span the sign as well if its approach crosses a leg.
+	var leg := maxf(4.9, path.rail(path.index_at(s)) + 0.55)
+	if signs != null:
+		for side: float in [-1.0, 1.0]:
+			if signs.clearance(g.transform * Vector3(side * leg, 0, 0)) < 1.0:
+				leg = maxf(leg, 6.2)
+				break
+	var width := leg * 2.0 + 0.3
+	for x: float in [-leg, leg]:
 		g.add_child(_box(Vector3(0.35 if finish else 0.3, h, 0.35 if finish else 0.3), Vector3(x, h * 0.5, 0), dark))
 	var ban: Material
 	if cp:
@@ -1417,13 +1518,13 @@ static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, labe
 	for face_z: float in [-0.13, 0.13]:            # one quad per side so the banner reads from both directions
 		var q := MeshInstance3D.new()
 		var qm := QuadMesh.new()
-		qm.size = Vector2(10.1, band_h)
+		qm.size = Vector2(width, band_h)
 		q.mesh = qm
 		q.material_override = ban
 		q.position = Vector3(0, by, face_z)
 		g.add_child(q)
-	g.add_child(_box(Vector3(10.1, band_h - 0.05, 0.22), Vector3(0, by, 0), dark))
-	g.add_child(_box(Vector3(10.1, 0.12, 0.3), Vector3(0, h + 0.05, 0), dark))
+	g.add_child(_box(Vector3(width, band_h - 0.05, 0.22), Vector3(0, by, 0), dark))
+	g.add_child(_box(Vector3(width, 0.12, 0.3), Vector3(0, h + 0.05, 0), dark))
 	# name plate above the banner, readable from the approach
 	var plate_h := 0.9 if finish else 0.7
 	var plate_col := Color(0.04, 0.04, 0.05) if finish else colour.darkened(0.25)
@@ -1445,7 +1546,7 @@ static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, labe
 		# chequered line across the road and a chequered flag board on each side
 		var line := MeshInstance3D.new()
 		var lm := QuadMesh.new()
-		lm.size = Vector2(TrackCatalog.ROAD_WIDTH, 1.6)
+		lm.size = Vector2(TrackCatalog.ROAD_WIDTH if path.widths.is_empty() else 2.0 * path.rail(path.index_at(s)), 1.6)
 		line.mesh = lm
 		var lmat := ShaderMaterial.new()
 		lmat.shader = load("res://game/assets/shaders/checker.gdshader")
@@ -1458,7 +1559,7 @@ static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, labe
 		line.position = Vector3(0, 0.03, 0)
 		g.add_child(line)
 		# flags fly from masts on the arch's two top corners, clear of the roadside bushes
-		for x: float in [-4.9, 4.9]:
+		for x: float in [-leg, leg]:
 			g.add_child(_box(Vector3(0.12, 3.4, 0.12), Vector3(x, h + 1.7, 0), dark))
 			for face_z: float in [-0.04, 0.04]:
 				var f := MeshInstance3D.new()
@@ -1488,7 +1589,7 @@ static func _box(size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
 
 
 # ---------- baked scenery ----------
-static func _baked(track: Node3D, key: String, theme: Dictionary, path: TrackPath) -> void:
+static func _baked(track: Node3D, key: String, theme: Dictionary, path: TrackPath, signs: SignVerge = null) -> void:
 	var dir := "res://game/assets/models/" + key + "_"
 	var city: StreetSurvey
 	if ResourceLoader.exists(dir + "street.res"):
@@ -1538,7 +1639,8 @@ static func _baked(track: Node3D, key: String, theme: Dictionary, path: TrackPat
 	if ResourceLoader.exists(dir + "bushes.res"):
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = "Bushes"
-		mmi.multimesh = (load(dir + "bushes.res") as TreeField).to_multimesh()
+		var field := load(dir + "bushes.res") as TreeField
+		mmi.multimesh = signs.bushes(field) if signs != null else field.to_multimesh()
 		mmi.material_override = small
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(mmi)

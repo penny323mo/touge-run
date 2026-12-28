@@ -44,20 +44,20 @@ struct Form {
             if(!ring && i<sides)link(start+i,sides+1);
         }
     }
-    void fan(Point from,Point mid,Point tip,Point across,float width,float tilt,float light,bool needles) {
+    void fan(Point from,Point mid,Point tip,Point across,float width,float tilt,float light) {
         auto start=uint32_t(vertices.size());
         auto side=(across+Up*tilt).unit();
         for(int row=0;row<3;row++){
             Point point=row==0?from:(row==1?mid:tip);
             float spread=(row==0?.47f:(row==1?1.f:.778f))*width*.5f;
             for(int sign:{-1,1}) {
-                float x=(needles?0:Tile)+(sign<0?2.f:Tile-2.f);
+                float x=sign<0?2.f:Tile-2.f;
                 float y=(Height-2.f)-row*(Height-4.f)*.5f;
                 Point p=point+side*(spread*sign);
                 p.y=std::max(.111f,p.y);
-                Point outward={p.x,needles?.158f:(.162f+p.y-.58f),p.z};
+                Point outward={p.x,.158f,p.z};
                 Point n=(outward.unit()+side*(sign*.22f)+Up*(row*.068f)).unit();
-                vertices.push_back({p,n,x/Width,y/Height,needles?2.f:1.f,
+                vertices.push_back({p,n,x/Width,y/Height,2.f,
                     light*(.59f+row*.216f+sign*.031f)});
             }
             if(row<2)link(start+uint32_t(row*2),2);
@@ -101,7 +101,7 @@ struct Form {
                 Point tip=from+out*r+at(.009f-fall)+side*pick(-.027f,.027f);
                 if(j%3==0 && tier<4)stick(from,bend,.006f,.0024f,3,.64f);
                 float tilt=pick(-.59f,.61f);
-                fan(from,bend,tip,side,r*pick(.965f,1.29f),tilt,.85f+f*.18f,true);
+                fan(from,bend,tip,side,r*pick(.965f,1.29f),tilt,.85f+f*.18f);
                 auto top=bend+at(pick(-.025f,.022f));
                 auto end=tip-out*(r*.083f)+at(-pick(.045f,.096f));
                 end.y=std::max(.112f,end.y);
@@ -110,12 +110,33 @@ struct Form {
         }
         for(int i=0;i<4;i++) {
             auto dir=radial(i*1.57f);
-            fan(core(.762f),core(.912f)+dir*.055f,core(.998f)+dir*.018f,radial(i*1.57f+PI*.5f),.14f,.19f,.78f,true);
+            fan(core(.762f),core(.912f)+dir*.055f,core(.998f)+dir*.018f,radial(i*1.57f+PI*.5f),.14f,.19f,.78f);
         }
     }
 
+    // Each fork carries several overlapping clusters at different heights
+    // and angles. Use a continuous UV patch per cluster: creases across a
+    // partially visible alpha mask read as straight, cut-off edges.
+    void tuft(Point centre,float angle,float width,float height,float rake,float light) {
+        auto start=uint32_t(vertices.size());
+        Point out=radial(angle),side=radial(angle+PI*.5f);
+        Point axis=(Up+out*rake+side*pick(-.39f,.36f)).unit();
+        float mirror=pick(0,1)<.5f?-1.f:1.f;
+        for(int j:{-1,1}) {
+            for(int top=0;top<=1;top++) {
+                Point offset=side*(width*.5f*j)+axis*((top-.5f)*height);
+                Point p=centre+offset;
+                Point n=(out*.26f+offset*(.83f/width)+p-at(.365f)).unit();
+                float u=Tile*(1.5f+mirror*.49f*j);
+                vertices.push_back({p,n,u/Width,top?.01f:.99f,1.f,
+                    light*(top?1.12f:.83f)});
+            }
+        }
+        link(start,2);
+    }
+
     void crown(bool small) {
-        float w=small?.0285f:.021f;
+        float w=small?.023f:.018f;
         auto a=radial(pick(0,6.28f));
         auto b=at(.222f)+a*.023f,c=at(.424f)+a*.011f;
         auto d=at(.682f)+a*.062f;
@@ -128,34 +149,40 @@ struct Form {
             bool middle=i==limbs;
             float turn=i*2.399963f+.169f;
             Point dir=radial(turn);
-            Point from= i%2==0?c:b;
-            float height=pick(.544f,.795f)+(small?.029f:0);
-            float reach=pick(.212f,.341f)*(small?.81f:1.f);
-            auto bend=dir*(reach*.51f)+at(.446f+pick(-.064f,.052f));
+            Point from=b+(c-b)*(.15f+.138f*i);
+            float height=pick(.51f,.686f)+.016f*i+(small?.038f:0);
+            float reach=pick(.191f,.344f)*(small?.83f:1.f);
+            auto bend=dir*(reach*.65f)+at(from.y+(height-from.y)*pick(.49f,.68f));
             auto centre=dir*reach+at(height);
             if(middle) {
-                centre=d+at(.083f);
+                centre=d+at(.112f);
                 stick(d,centre,.007f,.002f,4,.71f);
             } else {
-                Point joint=(from+bend)*.5f+radial(turn+1.575f)*pick(-.059f,.061f);
-                joint.y-=.026f;
+                Point joint=(from+bend)*.5f+radial(turn+1.575f)*pick(-.023f,.024f);
+                joint.y+=.019f;
                 stick(from,joint,w*.63f,w*.483f,4,.65f);
                 stick(joint,bend,w*.483f,w*.355f,3,.75f);
                 stick(bend,centre,w*.355f,.0034f,3,.71f);
-                stick(bend,centre+radial(turn+1.1f)*.095f-at(.028f),w*.267f,.0016f,3,.71f);
+                auto fork=centre+radial(turn+1.1f)*.104f-at(.048f);
+                stick(bend,fork,w*.267f,.0016f,3,.71f);
+                stick(fork,fork+dir*.085f+at(.056f),.002f,.0007f,3,.76f);
+            }
+            // Three upright boughs overlap at the fork. Shorter groups
+            // at different elevations break up the perimeter and bridge
+            // neighbouring forks without sealing the gaps under the crown.
+            float size=(small?.36f:.436f)*pick(.87f,1.09f);
+            for(int j=0;j<3;j++) {
+                float a=turn+j*2.0944f+pick(-.23f,.23f);
+                tuft(centre+radial(a)*(.108f*size),a,size,size*pick(.69f,.91f),
+                     pick(-.46f,.49f),middle?1.12f:.93f);
             }
             for(int j=0;j<7;j++) {
-                float angle=turn+(float(j)*.8976f)+pick(-.2f,.2f);
-                Point out=radial(angle),side=radial(angle+PI*.5f);
-                float radius=(small?.186f:.239f)*pick(.75f,1.29f);
-                float rise=middle?pick(.106f,.26f):pick(-.12f,.109f);
-                if(j==1||j==4)rise=middle?rise*.66f:-.144f;
-                auto tip=centre+out*radius+at(rise);
-                if(!middle && j==2)tip=tip+at(.112f);
-                auto base=centre-out*.081f-at(.026f);
-                auto shoulder=(base+tip)*.5f+at(pick(.016f,.12f));
-                fan(base,shoulder,tip,side,(small?.293f:.353f)*pick(.84f,1.31f),
-                    pick(-.90f,.89f),pick(.88f,1.26f),false);
+                float a=turn+j*.8976f+pick(-.53f,.53f);
+                auto bud=centre+radial(a)*(size*pick(.236f,.482f));
+                bud.y+=size*pick(-.26f,.194f);
+                float span=size*pick(.41f,.75f);
+                tuft(bud,a+pick(-.87f,.83f),span,span*pick(.69f,1.02f),
+                     pick(-.52f,.62f),pick(.94f,1.13f));
             }
         }
     }

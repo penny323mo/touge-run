@@ -24,6 +24,8 @@ const AD_BOARDS: Array = [
 ]
 
 const ZH := {
+	"MACAU GUIA": "澳門東望洋",
+	"Special race · 1 lap": "特別賽 · 1 圈",
 	"360° VIEW": "360° 睇車",
 	"ROAD": "山路", "STUDIO": "燈房",
 	"LAMPS UP": "頭燈　開", "LAMPS DOWN": "頭燈　關",
@@ -77,7 +79,6 @@ const ZH := {
 	"LEFT": "左彎", "RIGHT": "右彎", "TIGHT LEFT": "左急彎", "TIGHT RIGHT": "右急彎", "LIFT": "收油",
 	"ENTRY": "入彎", "MINIMUM": "最低速", "EXIT": "出彎", "CORNER BEST": "單彎練習最佳",
 	"RACING LINE: ON": "輔助線：開", "RACING LINE: OFF": "輔助線：關",
-	"RACING LINE: ON  (TIME ATTACK)": "輔助線：開（計時賽）", "RACING LINE: OFF  (TIME ATTACK)": "輔助線：關（計時賽）",
 	"BEND + CAR CUES ON": "彎道／車流提示　開", "BEND + CAR CUES OFF": "彎道／車流提示　關",
 	"VS PERSONAL BEST  (km/h)": "與個人最佳比較  (km/h)",
 	"BRAKE TEST": "煞車對比試跑", "APPLY": "套用", "ENTRY SPEED": "入彎速度",

@@ -79,10 +79,10 @@ async function replay(browser) {
   }
   try {
     await road('lang=zh&track=TRK-04&time=dawn')
-    assert.equal((await read('initial')).touch.transparency, 40)
+    assert.equal((await read('initial')).touch.transparency, 75)
     await panel()
     const t0 = (await read('open')).ms
-    await drag(380, 637)
+    await drag(526, 637)
     await read('full')
     const gas = { id: 7, x: 771, y: 312 }
     await touch('touchStart', gas)

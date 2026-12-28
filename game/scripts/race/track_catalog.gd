@@ -318,7 +318,37 @@ static func all() -> Array:
 	]
 
 
-## Every course that can be raced: the listed ones plus the LONG version of each course that has one
+## The special course has its own geodata bake. Keep the standard rotation
+## stable for daily challenges, the procedural course oven and existing saves.
+const MACAU := {"id": "TRK-15", "name": "MACAU GUIA", "theme": "city", "segments": [],
+	"start_y": 3.0, "circuit": true, "laps": 1, "guia": true, "blurb": "Special race · 1 lap"}
+
+
+static func selectable() -> Array:
+	return all() + [MACAU]
+
+
+static var _guia: TrackPath
+
+
+static func _guia_lap() -> TrackPath:
+	if _guia == null:
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://game/resources/guia.json"))
+		var p := TrackPath.new()
+		p.length = data.length
+		var samples: Array = data.samples
+		for i in samples.size() + 1:
+			var pt: Array = samples[i % samples.size()]
+			p.positions.append(Vector3(pt[0], pt[1], pt[2]))
+			p.widths.append(pt[3])
+			p.headings.append(pt[4])
+			p.curvature.append(pt[5])
+			p.segment_index.append(0)
+		_guia = p
+	return _guia
+
+
+## Standard courses: the listed ones plus the LONG version of each course that has one
 ## (id + "L": the same road carried on by TrackLong.EXT; own records, own baked scenery).
 static var _every: Array = []
 
@@ -342,6 +372,8 @@ static func variant(id: String, long_course: bool) -> String:
 
 
 static func get_def(id: String) -> Dictionary:
+	if id == MACAU.id:
+		return MACAU
 	for d: Dictionary in every():
 		if d["id"] == id:
 			return d
@@ -358,7 +390,7 @@ static func in_tunnel(def: Dictionary, s: float, margin: float = 0.0) -> bool:
 
 ## The road as it is raced: a circuit's lap repeated "laps" times (the scenery is built from one lap).
 static func build_race_path(def: Dictionary, reverse: bool = false) -> TrackPath:
-	return build_path(def, reverse).repeated(int(def.get("laps", 1)))
+	return build_path(def, reverse).for_race(int(def.get("laps", 1)))
 
 
 ## The course driven finish -> start: tunnel spans re-measured from the other end (they were left in
@@ -374,7 +406,7 @@ static func reversed_def(def: Dictionary, length: float) -> Dictionary:
 
 
 static func build_path(def: Dictionary, reverse: bool = false) -> TrackPath:
-	var p := TrackPath.from_segments(def["segments"], Vector3(0, float(def["start_y"]), 0), 0.0)
+	var p := _guia_lap() if def.get("guia", false) else TrackPath.from_segments(def["segments"], Vector3(0, float(def["start_y"]), 0), 0.0)
 	return p.reversed() if reverse else p
 
 

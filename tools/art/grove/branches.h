@@ -99,8 +99,11 @@ struct Atlas {
             float u=(x+.5f)/Tile,v=(y+.5f)/Height;
             float xx=u*2.f-1.f,yy=v*2.f-1.f;
             float d=std::hypot(xx*(1+.22f*yy),yy);
-            float k=std::sin(19.f*u+32.f*v)*.043f+.047f*std::cos(41.f*u-9.f*v);
-            if(d>1.f+k)continue;
+            // Keep connected groups of shoots along an irregular edge. The
+            // finer notches survive at close range, the larger gaps at speed.
+            float edge=.805f+.122f*std::sin(19.f*u+32.f*v)+.111f*std::cos(41.f*u-9.f*v)
+                      +.068f*std::sin(88.f*u-57.f*v)+.05f*std::cos(96.f*v+64.f*u);
+            if(d>edge || std::max(std::abs(xx),std::abs(yy))>.956f)continue;
             Pixel p=tree.sample(.5f*(.019f+u*.94f),.128f+.489f*v);
             if(p.a<18)continue;
             float l=1.21f+.24f*(1-v);

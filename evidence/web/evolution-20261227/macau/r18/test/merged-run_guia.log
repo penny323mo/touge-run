@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+8095e6de.dirty","built_utc":"2026-12-28T09:11:32Z","commit":"8095e6dea1fe37427109c00606a9232dbfbc9644","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_8095e6de_1798449092361152000/","version":"0.1.0-m0"}
+[timing] frame 1: 436 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 451 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15 gt time 208266 valid true splits [59199, 139950] hits 0 resets 0 max step 1 min lateral margin 1.15120521068573
+[TougeRun] boot {"build_id":"0.1.0-m0+8095e6de.dirty","built_utc":"2026-12-28T09:11:32Z","commit":"8095e6dea1fe37427109c00606a9232dbfbc9644","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_8095e6de_1798449092361152000/","version":"0.1.0-m0"}
+[timing] frame 1: 256 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 259 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15 tofu time 211233 valid true splits [60166, 141933] hits 0 resets 0 max step 1 min lateral margin 1.58561161518097
+[TougeRun] boot {"build_id":"0.1.0-m0+8095e6de.dirty","built_utc":"2026-12-28T09:11:32Z","commit":"8095e6dea1fe37427109c00606a9232dbfbc9644","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_8095e6de_1798449092361152000/","version":"0.1.0-m0"}
+[timing] frame 1: 277 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 278 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15-REV gt time 208383 valid true splits [71766, 152466] hits 0 resets 0 max step 1 min lateral margin 1.32967427253723
+[TougeRun] boot {"build_id":"0.1.0-m0+8095e6de.dirty","built_utc":"2026-12-28T09:11:32Z","commit":"8095e6dea1fe37427109c00606a9232dbfbc9644","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_8095e6de_1798449092361152000/","version":"0.1.0-m0"}
+[timing] frame 1: 238 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 240 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15-REV tofu time 210966 valid true splits [72899, 154533] hits 0 resets 0 max step 1 min lateral margin 1.67726508140564
+GUIA errors 0

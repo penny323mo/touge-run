@@ -39,6 +39,7 @@ var _wake: TrafficWake
 var _shop_lights: Texture2D
 var _quality_locked: bool = false
 var _phone_pacing := QualityLadder.new()
+var _phone_step := 0
 const SKY_YAW_DEG := 0.0
 const GHOST_ALPHA := 0.55
 var director: RaceDirector          ## null on the proving ground (no track)
@@ -154,9 +155,11 @@ func _ready() -> void:
 		track_def["theme"] = RallyStage.look_for(GameConfig.rally_seed)
 	car_def = CarCatalog.get_def(GameConfig.car_id)
 	is_phone = OS.has_feature("web_ios") or OS.has_feature("web_android") or DisplayServer.is_touchscreen_available()
-	# Set the pixel budget before warm-up. The root viewport survives scene changes.
-	get_viewport().msaa_3d = Viewport.MSAA_DISABLED if is_phone else Viewport.MSAA_4X
-	get_viewport().scaling_3d_scale = QualityLadder.phone_scale(DisplayServer.window_get_size(), false) if is_phone else 1.0
+	# The root viewport survives scene changes. Select the saved phone tier
+	# below before warm-up, without allocating an intermediate MSAA target.
+	if not is_phone:
+		get_viewport().msaa_3d = Viewport.MSAA_4X
+		get_viewport().scaling_3d_scale = 1.0
 	if world_kind == "proving":
 		theme = TrackTheme.get_theme("mountain")
 	elif GameConfig.rally:
@@ -186,7 +189,7 @@ func _ready() -> void:
 		TrackBuilder.build(self, lap_path, track_def, theme)
 		if get_node("Track").has_meta("wet_lighting"):
 			_wet_lighting = get_node("Track").get_meta("wet_lighting")
-		track_path = lap_path.repeated(int(track_def.get("laps", 1)))      # circuits: the same road, lap after lap
+		track_path = lap_path.for_race(int(track_def.get("laps", 1)))      # circuits: the same road, lap after lap
 		lap_length = lap_path.length
 		spawn = TrackBuilder.spawn_transform(track_path)
 		var q_vs := web.query_param("vs") if _first_query else ""
@@ -593,13 +596,16 @@ func _ready() -> void:
 		if series == null and not versus and traffic == null and stage == null and not drift_run:
 			_link_record = SaveService.best_link(_key(), car_def["id"])
 			_coach = CornerCoach.new(track_path, track_path.distance_at(track_path.nearest_index(_spawn.origin)), track_path.length - 40.0)
+			_show_ghost = web.query_param("ghost") != "0"
+		# Local opponents, events and rally all use the same visual help.
+		# Only a live multiplayer session enforces shared driving rules.
+		if net == null:
 			_line_road = get_node("Track").get_meta("road_material")
 			hud.enable_line_control(_tilt_state)
 			hud.line_button.pressed.connect(func() -> void:
 				ControlPrefs.racing_line = not ControlPrefs.racing_line
 				SaveService.set_option("racing_line", ControlPrefs.racing_line)
 				_apply_controls(false))
-			_show_ghost = web.query_param("ghost") != "0"
 		if _show_ghost:
 			ghost_play = GhostRun.load_run(_key(), car_def["id"])
 			if ghost_play == null:
@@ -678,6 +684,14 @@ func _warm_up() -> void:
 		was_on.append((e as CPUParticles3D).emitting)
 		e.process_mode = Node.PROCESS_MODE_ALWAYS
 		(e as CPUParticles3D).emitting = true
+	# The overview is farther than the normal cull range of the hillside
+	# cuts. Draw their material here so its first bend never links on GO.
+	var cut: MultiMeshInstance3D
+	var cut_range := 0.0
+	if track_def.get("guia", false):
+		cut = get_node("Track").get_meta("guia_cut")
+		cut_range = cut.visibility_range_end
+		cut.visibility_range_end = 0.0
 	# First draw the actual course. In the compatibility renderer, a moving
 	# headlight and a point light can each select a different shader variant.
 	for k in 2:
@@ -690,6 +704,8 @@ func _warm_up() -> void:
 		set_shadows(false)
 		await get_tree().process_frame
 		set_shadows(true)
+	if cut != null:
+		cut.visibility_range_end = cut_range
 	camera.global_transform = cam_xf
 	camera.far = cam_far
 	camera.fov = cam_fov
@@ -1086,10 +1102,16 @@ func _auto_quality(stats: Dictionary, delta: float) -> void:
 			_phone_pacing.reset()
 			return
 		if _phone_pacing.sample_phone(delta):
-			# Apply the fallback once, avoiding repeated buffer changes while driving.
-			_phone_fallback()
-			SaveService.set_number(AUTO_QUALITY_KEY, QualityLadder.STEPS.size())
-			print("[TougeRun] quality: phone fallback")
+			# Drop resolution first, then multisampling, then weather effects.
+			# A smaller screen may already fit the second pixel budget.
+			var step := _phone_step + 1
+			if step == 1 and QualityLadder.phone_scale(DisplayServer.window_get_size(), false, 1) == 1.0:
+				step = 2
+			if step >= 3:
+				step = QualityLadder.STEPS.size()
+			_set_phone_tier(step)
+			SaveService.set_number(QualityLadder.AUTO_KEY, step)
+			print("[TougeRun] quality: phone step %d" % step)
 		return
 	if float(stats.get("window_s", 0.0)) < 6.0:
 		return
@@ -1103,12 +1125,10 @@ func _auto_quality(stats: Dictionary, delta: float) -> void:
 	_drop_quality(step)
 	# Remembered (this device, every later race): each step re-compiles shaders or re-allocates
 	# buffers, a 1-2 s freeze on a phone, so it must not happen again mid-race in every run.
-	SaveService.set_number(AUTO_QUALITY_KEY, QualityLadder.STEPS.find(step) + 1)
+	SaveService.set_number(QualityLadder.AUTO_KEY, QualityLadder.STEPS.find(step) + 1)
 	perf.reset()
 	print("[TougeRun] quality: %s off (median fps %.0f)" % [step, fps])
 
-
-const AUTO_QUALITY_KEY := "auto_quality_steps"   ## how many ladder steps this device needed (saved)
 
 func _drop_quality(step: String) -> void:
 	match step:
@@ -1123,21 +1143,27 @@ func _drop_quality(step: String) -> void:
 			get_viewport().scaling_3d_scale = 0.75
 
 
-func _phone_fallback() -> void:
-	set_shadows(false)
-	set_fx(false)
-	get_viewport().scaling_3d_scale = QualityLadder.phone_scale(DisplayServer.window_get_size(), true)
+func _set_phone_tier(step: int) -> void:
+	_phone_pacing.reset()
+	_phone_step = step
+	if step > 0 and shadows_on:
+		set_shadows(false)
+	if fx_on != (step < 3):
+		set_fx(step < 3)
+	get_viewport().msaa_3d = Viewport.MSAA_2X if step < 2 else Viewport.MSAA_DISABLED
+	_update_phone_scale()
+
+
+func _update_phone_scale() -> void:
+	get_viewport().scaling_3d_scale = QualityLadder.phone_scale(DisplayServer.window_get_size(), not fx_on, _phone_step)
 
 
 ## Before the first frame: the ladder steps this device needed in earlier races.
 func _apply_saved_quality() -> void:
-	var n := clampi(SaveService.number(AUTO_QUALITY_KEY, 0), 0, QualityLadder.STEPS.size())
+	var n := clampi(SaveService.number(QualityLadder.AUTO_KEY, 0), 0, QualityLadder.STEPS.size())
 	if is_phone:
 		# Previous saves used the third and fourth steps for FX and resolution.
-		if n >= 3:
-			_phone_fallback()
-		elif n > 0:
-			set_shadows(false)
+		_set_phone_tier(n)
 		return
 	for k in n:
 		_drop_quality(QualityLadder.STEPS[k])
@@ -1149,12 +1175,14 @@ func _apply_saved_quality() -> void:
 ## Auto restores the device's starting budget and resumes monitoring.
 func set_quality_low(low: bool) -> void:
 	quality_low = low
-	_phone_pacing.reset()
 	set_shadows(not low and not is_phone and bool(theme["shadows"]))
-	get_viewport().msaa_3d = Viewport.MSAA_DISABLED if low or is_phone else Viewport.MSAA_4X
 	world_env.glow_enabled = not low and not is_phone
 	set_fx(not low)
-	get_viewport().scaling_3d_scale = QualityLadder.phone_scale(DisplayServer.window_get_size(), low) if is_phone else (0.75 if low else 1.0)
+	if is_phone:
+		_set_phone_tier(QualityLadder.STEPS.size() if low else 0)
+	else:
+		get_viewport().msaa_3d = Viewport.MSAA_DISABLED if low else Viewport.MSAA_4X
+		get_viewport().scaling_3d_scale = 0.75 if low else 1.0
 	_quality_locked = low
 	if perf != null:
 		perf.reset()
@@ -1164,9 +1192,7 @@ func set_quality_low(low: bool) -> void:
 
 func _toggle_quality() -> void:
 	set_quality_low(not quality_low)
-	if not quality_low:
-		SaveService.set_number(AUTO_QUALITY_KEY, 0)     # AUTO again: start from full quality
-	SaveService.set_option("quality_low", quality_low)
+	SaveService.set_quality_low(quality_low)
 
 
 ## Decorative motion and snowfall. Tyre smoke and sparks stay: they are gameplay feedback.
@@ -1775,7 +1801,7 @@ func _can_share_daily() -> bool:
 var _drive_marked := false
 
 
-## Only time attacks and their drills have a line. It cannot affect inputs,
+## The line is independent of coaching. It cannot affect inputs,
 ## tyre grip, passing traffic, opponents or record eligibility.
 func _update_advice(delta: float) -> void:
 	hud.corner_cue = {}
@@ -2054,7 +2080,7 @@ func _update_run(delta: float) -> void:
 		var t := car.telemetry
 		var lat := absf((car.global_position - track_path.positions[_progress_index]).dot(track_path.right(_progress_index)))
 		drift_score.update(delta, t.drift_state == "DRIFTING", t.slip_angle_deg, t.speed_kmh, _wall_hit_pending or car.scraping_wall(),
-			TrackBuilder.RAIL_OFFSET - lat - car.spec.width * 0.5)
+			track_path.rail(_progress_index) - lat - car.spec.width * 0.5)
 		if drift_run:
 			var left := DriftRules.limit_s(_pace_ms()) - director.elapsed
 			hud.drift_left_s = maxf(left, 0.0)
@@ -2291,7 +2317,7 @@ func _notification(what: int) -> void:
 func _on_layout_changed() -> void:
 	ScreenFit.apply(get_tree())
 	if is_phone:
-		get_viewport().scaling_3d_scale = QualityLadder.phone_scale(DisplayServer.window_get_size(), not fx_on)
+		_update_phone_scale()
 	if hud == null:
 		return
 	var portrait := web.is_portrait() if web.enabled else false

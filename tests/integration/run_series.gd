@@ -35,6 +35,7 @@ func _run() -> void:
 			var car: ArcadeCar = game.get("car")
 			var director: RaceDirector = game.get("director")
 			var hud: Hud = game.get("hud")
+			_check(hud.line_button.visible and game.get("_line_road") != null and game.get("_coach") == null, "shared line, no time attack coach")
 			var path: TrackPath = game.get("track_path")
 			_check(run.group == group and run.index == stage, "correct group and round")
 			_check(game.get("track_def").id == run.rule.track and game.get("reverse") == run.rule.reverse, "scheduled course and direction")

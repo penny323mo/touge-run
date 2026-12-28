@@ -55,6 +55,7 @@ func _run() -> void:
 	GameConfig.online_nonce = 42
 	SaveService.set_number("steer_level_10", 8)
 	SaveService.set_number("brake_level_10", 3)
+	SaveService.set_option("racing_line", true)
 	ControlPrefs.load_saved(true)
 	var main: Node3D = (load("res://game/scenes/boot/main.tscn") as PackedScene).instantiate()
 	root.add_child(main)
@@ -63,6 +64,8 @@ func _run() -> void:
 	var rival: ArcadeCar = main.get("rival")
 	var path: TrackPath = main.get("track_path")
 	var dir: RaceDirector = main.get("director")
+	_check(main.get("_line_road") == null and not (main.get("hud") as Hud).line_button.visible, "no racing line in a network battle")
+	_check(ControlPrefs.racing_line and SaveService.option("racing_line", false), "online preserves the solo line preference")
 	_check(rival != null and (main.get("rival_def") as Dictionary).get("id", "") == "pod", "the other car is PLAYER 2's own (pod)")
 	_check(ControlPrefs.steer_level == 5 and ControlPrefs.brake_level == 0 and not ControlPrefs.auto_gas, "...but online both race with the normal driving help")
 	_check(is_equal_approx(car.spec.assist_strength, 0.071), "the car carries the normal assist (%.2f)" % car.spec.assist_strength)

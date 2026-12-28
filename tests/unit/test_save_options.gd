@@ -198,7 +198,7 @@ func test_traffic_bests_survive_a_slower_clock_and_failed_write() -> void:
 
 func test_legacy_per_pedal_transparency_and_independent_master() -> void:
 	SaveService.wipe()
-	check(TouchControls.saved_fade() == 40, "idle background visible by default")
+	check(TouchControls.saved_fade() == 75, "idle background visible by default")
 	SaveService.set_number("pedal_drift_alpha", 3)
 	check(TouchControls.saved_fade() == 0, "legacy adjusted layout stays at original contrast")
 	var layout := PedalLayout.new()
@@ -212,5 +212,5 @@ func test_legacy_per_pedal_transparency_and_independent_master() -> void:
 	SaveService.wipe()
 	layout = PedalLayout.new()
 	layout.alphas.x = 1
-	check(layout.save() and TouchControls.saved_fade() == 40, "first new fine adjustment preserves effective master")
+	check(layout.save() and TouchControls.saved_fade() == 75, "first new fine adjustment preserves effective master")
 	SaveService.wipe()

@@ -42,6 +42,8 @@ func _run() -> void:
 		return
 	_check(main.get("rival") == null and main.get("traffic") == null and main.get("ghost_play") == null and not bool(main.get("reverse")), "no rival, traffic, ghost or reverse in the rally")
 	_check(path.length >= RallyStage.AHEAD_M and stage.chunks.size() >= 1, "road is laid ahead before the start (%.0f m, %d chunks)" % [path.length, stage.chunks.size()])
+	var material: ShaderMaterial = main.get("_line_road")
+	_check(material != null and hud.line_button.visible, "rally offers the shared racing line")
 	var first_positions := path.positions.slice(0, 200)
 
 	# 1. drive: the stage keeps coming, old chunks go, checkpoints pay out
@@ -53,6 +55,7 @@ func _run() -> void:
 	var min_ahead := INF
 	var min_left := INF
 	var fell := false
+	var guided_after_gate := false
 	while t < 170.0 and dir.phase != RaceDirector.Phase.FINISHED:
 		feed.call(driver.drive(car))
 		await physics_frame
@@ -60,10 +63,24 @@ func _run() -> void:
 		t += 1.0 / 60.0
 		max_live = maxi(max_live, stage.chunks.size())
 		if dir.phase == RaceDirector.Phase.RUNNING:
+			if rules.gates >= 2 and material != null:
+				var window: Vector4 = main.get("_line_window")
+				guided_after_gate = guided_after_gate or (window.x > 500.0 and window.w > 0.0 and material.get_shader_parameter("guide") == window)
 			min_ahead = minf(min_ahead, path.length - path.distance_at(driver.index))
 			min_left = minf(min_left, rules.time_left)
 		fell = fell or car.global_position.y < path.positions[driver.index].y - 3.0
 	_check(dir.phase == RaceDirector.Phase.RUNNING, "a tidy drive is still going after %.0f s (clock %.1f s)" % [t, rules.time_left])
+	_check(guided_after_gate, "line uses absolute stage distance across multiple sections")
+	for chunk: Dictionary in stage.chunks:
+		var mesh := chunk.node.get_node("Road") as MeshInstance3D
+		var samples: PackedColorArray = mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+		_check(mesh.material_override == material and not samples.is_empty(), "streamed rally road carries guide data")
+		if not samples.is_empty():
+			_check(samples[0].g == 0.0 and samples[-1].g == 0.0, "line fades at straights on both sides of a join")
+			var visible := false
+			for sample in samples:
+				visible = visible or (sample.g > .8 and absf(sample.r - .5) > .05)
+			_check(visible, "streamed bends carry visible lateral guidance")
 	_check(rules.distance_m > 3000.0, "covered well over 3 km (%.0f m)" % rules.distance_m)
 	_check(stage.chunks_built >= 9 and max_live <= 6, "chunks are added ahead and removed behind (%d built, at most %d alive)" % [stage.chunks_built, max_live])
 	_check(min_ahead > 300.0, "always plenty of road in front (least %.0f m)" % min_ahead)
@@ -202,6 +219,7 @@ func _look_run(seed_value: int, look: String) -> Node3D:
 	var t := 0.0
 	var min_left := INF
 	var fell := false
+	var guided_after_gate := false
 	while t < 100.0 and dir.phase != RaceDirector.Phase.FINISHED:
 		main.call("_on_frame", driver.drive(car))
 		await physics_frame
