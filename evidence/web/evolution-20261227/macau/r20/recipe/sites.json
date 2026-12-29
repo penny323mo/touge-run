@@ -1,0 +1,86 @@
+{
+ "start": [
+  "15",
+  22,
+  "day",
+  "clear",
+  ""
+ ],
+ "arrival": [
+  "15",
+  5880,
+  "day",
+  "clear",
+  ""
+ ],
+ "pit": [
+  "15",
+  5960,
+  "day",
+  "clear",
+  ""
+ ],
+ "main": [
+  "15",
+  6045,
+  "day",
+  "clear",
+  ""
+ ],
+ "dusk": [
+  "15",
+  22,
+  "dusk",
+  "clear",
+  ""
+ ],
+ "rain": [
+  "15",
+  22,
+  "night",
+  "rain",
+  ""
+ ],
+ "left": [
+  "15",
+  6005,
+  "day",
+  "clear",
+  "&orbit=52"
+ ],
+ "right": [
+  "15",
+  6050,
+  "day",
+  "clear",
+  "&orbit=-55"
+ ],
+ "end": [
+  "15",
+  109,
+  "day",
+  "clear",
+  ""
+ ],
+ "rev": [
+  "15",
+  35,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "maria": [
+  "15",
+  4300,
+  "day",
+  "clear",
+  ""
+ ],
+ "hairpin": [
+  "15",
+  4574,
+  "day",
+  "clear",
+  ""
+ ]
+}

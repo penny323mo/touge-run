@@ -86,7 +86,11 @@ func _prepare(subtitle: String) -> void:
 		mx = mx.max(point)
 	var span := mx - mn
 	var centre := (mx + mn) * 0.5
-	_elevation = Loc.t("ELEVATION  %+d m") % roundi(road.positions[-1].y - road.positions[0].y)
+	# Guia closes on itself. Show the crest-to-low range instead of a zero net climb.
+	if track.get("guia", false):
+		_elevation = (Loc.t("ELEVATION  %+d m") % roundi(span.y)).replace("+", "")
+	else:
+		_elevation = Loc.t("ELEVATION  %+d m") % roundi(road.positions[-1].y - road.positions[0].y)
 	for i in road.count():
 		if i % 4 != 0 and i != road.count() - 1:
 			continue

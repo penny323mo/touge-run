@@ -57,11 +57,20 @@ func drive(rev: bool, id: String) -> void:
 	var driver := PathDriver.new(path)
 	driver.index = path.nearest_index(car.global_position)
 	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))
+	var lights := main.get_node("Track/GridLights") as MultiMeshInstance3D
+	var stages: Array[int] = []
+	check(lights.multimesh.visible_instance_count == 2, "initial lights")
+	var lens := lights.transform.origin
+	check(lens.distance_to(path.transform_at(76.0).origin) < .05, "signal is ahead on this direction")
 	var worst := 0
 	var min_clear := INF
 	for step in 60 * 350:
 		if director.phase == RaceDirector.Phase.FINISHED:
 			break
+		var seconds := director.countdown_number()
+		if stages.is_empty() or stages.back() != seconds:
+			stages.append(seconds)
+			check(lights.multimesh.visible_instance_count == [0,6,4,2][seconds], "countdown %d" % seconds)
 		var prev := driver.index
 		main.call("_on_frame", driver.drive(car))
 		worst = maxi(worst, absi(driver.index - prev))
@@ -75,7 +84,17 @@ func drive(rev: bool, id: String) -> void:
 	check(director.phase == RaceDirector.Phase.FINISHED and director.valid and director.splits_ms.size() == 2, "complete lap")
 	check(director.resets == 0 and car.telemetry.wall_hits == 0 and worst <= 2, "contact or discontinuity")
 	check(SaveService.best_ms(key, id) > 0 and SaveService.best_ms(key, id) <= director.final_ms(), "saved best")
+	check(stages == [3,2,1,0], "all start stages")
+	check(lights.multimesh.visible_instance_count == 0, "lights out at finish")
 	main.call("restart_run")
+	check(lights.multimesh.visible_instance_count == 2, "restart lights")
+	main.call("set_paused",true)
+	var remaining := director.countdown_left
+	for tick in 65:
+		await process_frame
+	check(director.countdown_left == remaining and lights.multimesh.visible_instance_count == 2, "paused start")
+	main.call("set_paused",false)
+	print("GRID ", stages, " restart ",lights.multimesh.visible_instance_count)
 	check(director.next_checkpoint == 0 and director.splits_ms.is_empty() and director.timed_progress() == 0, "restart checkpoints")
 	check(int(main.get("_progress_index")) == 11 and director.finish_s > 6118.0, "restart full distance")
 	main.queue_free()

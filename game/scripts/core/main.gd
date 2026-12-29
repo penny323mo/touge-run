@@ -620,6 +620,7 @@ func _ready() -> void:
 		var s0 := track_path.distance_at(_progress_index)
 		_run_counts = not s_param.is_valid_float() and s0 < 60.0
 		director.start(track_path.length, s0, _run_counts)      # (3rd argument: countdown, skipped for dev starts)
+		GuiaScenery.set_grid_lights(get_node_or_null("Track"), director.countdown_number())
 		_run_counts = _run_counts and _auto == null      # the test autopilot (?auto=1) never sets records
 		director.valid = director.valid and _run_counts
 		if _first_query and _coach != null and _run_counts and s_param.is_empty() and not web.query_param("beat").is_empty():
@@ -1479,6 +1480,7 @@ func restart_run() -> void:
 	_run_counts = _auto == null and not _practising
 	hud.friend_lap = null if _practising else _friend_lap
 	director.start(track_path.length, track_path.distance_at(_progress_index), true)
+	GuiaScenery.set_grid_lights(get_node_or_null("Track"), director.countdown_number())
 	if _practising:
 		director.checkpoints.clear()
 		director.finish_s = _practice.finish_s
@@ -1495,6 +1497,7 @@ func restart_run() -> void:
 
 
 func _on_countdown_tick(number: int) -> void:
+	GuiaScenery.set_grid_lights(get_node_or_null("Track"), number)
 	_play(_go if number == 0 else _beep)
 	if number == 0:
 		car_fx.launch()
