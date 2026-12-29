@@ -7,8 +7,8 @@
   "godot": "4.7.2.stable.official.ed1daf0bf",
   "export_mode": "release",
   "preset": "Web (single-thread, Compatibility/WebGL2)",
-  "build_sha256": "e1edaaed536a4295e6cd4f413adaf5bd83fb84be40ca1622decc7c2a4ea6311c",
-  "total_bytes": 173459148,
+  "build_sha256": "e48c0d9c2ca013f0c0e97ad5a13ac8b28383db3fc49a1fcac9781d86ce33e3d7",
+  "total_bytes": 173460128,
   "files": [
     {
       "path": ".nojekyll",
@@ -417,8 +417,8 @@
     },
     {
       "path": "touge_shell.js",
-      "sha256": "e6c7fe7ca9d83fcb092d6c09a7626aa9cd0510daefd9e5f767361aaedc441c83",
-      "bytes": 12281
+      "sha256": "39a943a37c6e28603686723ad72a0541de6ddb84efbfc45cf0a6aa76d1c7355d",
+      "bytes": 13261
     },
     {
       "path": "views/018ad5b1232630b97789.jpg",
@@ -651,7 +651,7 @@
       "bytes": 181413
     }
   ],
-  "game_sha256": "ccf5cc0aabd7b44c1714911aad30df4e61d98c12c362a0cf143c4b571ac65ad7",
+  "game_sha256": "88328609ca353951b5378871639a9763092faa10c9025f59e4220a40dee5a2df",
   "archive_sha256": "7aeb6c8db2f92fdb7018dbd659d487df7ff69477cc1b31207720310300fea3da",
   "historical_gallery_sha256": "906c7bf072194fd0683f4511c40bf3ba32ddba0ff52f348930226ece300e8526"
 }

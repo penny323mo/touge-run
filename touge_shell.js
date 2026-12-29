@@ -7,6 +7,25 @@
     m.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
   }
   fixViewport();
+  // Fetch already decodes compressed packs. Godot's HTTPRequest otherwise
+  // tries to decompress them again or trusts the compressed byte count.
+  var fetchOriginal = window.fetch;
+  var packRoot = new URL('packs/', location.href).href;
+  window.fetch = function (input, options) {
+    var pending = fetchOriginal.call(window, input, options);
+    var target = input instanceof Request ? input.url : input;
+    if (typeof target !== 'string' || !target.startsWith(packRoot)) return pending;
+    var url = new URL(target);
+    if (!url.href.startsWith(packRoot) || !url.pathname.endsWith('.pck')) return pending;
+    return pending.then(function (response) {
+      if (response.status !== 200 || !response.headers.has('content-encoding')) return response;
+      var headers = new Headers(response.headers);
+      headers.delete('content-encoding');
+      headers.delete('content-length');
+      return new Response(response.body, {status: 200, headers: headers});
+    });
+  };
+
   // An invited preview can carry its deployment-scoped invitation in the fragment.
   // Keep game links free of other URL parameters (debug starts, car overrides, etc.).
   window.__tougeShareDaily = function (day, text, title, copyLabel, closeLabel, metres, splits, splitLabel) {
