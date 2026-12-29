@@ -52,7 +52,9 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	_road_support(track, path)
 	_fortress(track, theme.lamps_lit)
 	_grid(track, path)
-	_furniture(track, path.reversed() if def.get("reverse_sun", false) else path)
+	var forward := path.reversed() if def.get("reverse_sun", false) else path
+	_furniture(track, forward)
+	_lisboa(track, forward)
 
 
 static func _piece(groups: Dictionary, paint: int, frame: Transform3D, p: Vector3, size: Vector3, tilt: float = 0.0) -> void:
@@ -338,3 +340,76 @@ static func set_grid_lights(track: Node, seconds: int) -> void:
 	var lights := track.get_node_or_null("GridLights") as MultiMeshInstance3D
 	if lights:
 		lights.multimesh.visible_instance_count = (4-seconds)*2 if seconds in [1,2,3] else 0
+
+
+# Anchor both edges to the actual variable road width. Interpolate the
+# sampled edges, not the centre tangent, so stripes meet on the tight apex.
+static func _lisboa_edge(path: TrackPath, metres: float, side: float, inset: float) -> Vector3:
+	var sample := metres / path.length * (path.count()-1)
+	var i := floori(sample)
+	var a := path.positions[i] + path.right(i)*side*(path.rail(i)-inset)
+	var b := path.positions[i+1] + path.right(i+1)*side*(path.rail(i+1)-inset)
+	return a.lerp(b, sample-i)
+
+
+static func _paint_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, paint: Color) -> void:
+	st.set_color(paint)
+	var normal := (b-a).cross(c-a).normalized()
+	st.set_normal(-normal if normal.y < -.5 else normal)
+	for p in [a,b,c,c,b,d]:
+		st.add_vertex(p)
+
+
+static func _lisboa(track: Node3D, path: TrackPath) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var white := Color("dedad1")
+	var red := Color("ad2026")
+	var yellow := Color("eeb632")
+	var up := Vector3.UP
+	# Oblique outer barrier bands. Short subdivisions follow the guardrail
+	# arc and the lip leaves the existing catch fence in place.
+	for j in 92:
+		var s := 1815.0+j
+		var shade := red if j%2 else white
+		for part in 4:
+			var a := s+part*.25
+			var b := a+.25
+			_paint_quad(st, _lisboa_edge(path,a,-1,.17), _lisboa_edge(path,b,-1,.17),
+				_lisboa_edge(path,a+.56,-1,.17)+up*.87, _lisboa_edge(path,b+.56,-1,.17)+up*.87, shade)
+			_paint_quad(st, _lisboa_edge(path,a+.56,-1,.17)+up*.87, _lisboa_edge(path,b+.56,-1,.17)+up*.87,
+				_lisboa_edge(path,a+.56,-1,-.09)+up*.87, _lisboa_edge(path,b+.56,-1,-.09)+up*.87, shade)
+	# Flat paint inside the turn. No change to wheel contact or collision.
+	for j in 72:
+		var s := 1819.0+j
+		var width := .55*smoothstep(0,10,j)*(1.0-smoothstep(62,72,j))
+		var next := .55*smoothstep(0,10,j+1)*(1.0-smoothstep(62,72,j+1))
+		_paint_quad(st,_lisboa_edge(path,s,1,.21)+up*.025,_lisboa_edge(path,s+1,1,.21)+up*.025,
+			_lisboa_edge(path,s,1,.21+width)+up*.025,_lisboa_edge(path,s+1,1,.21+next)+up*.025,white if j%2 else red)
+		_paint_quad(st,_lisboa_edge(path,s,1,.19+width)+up*.034,_lisboa_edge(path,s+1,1,.19+next)+up*.034,
+			_lisboa_edge(path,s,1,.29+width)+up*.034,_lisboa_edge(path,s+1,1,.29+next)+up*.034,yellow)
+	var paint := TrackBuilder._flat(Color.WHITE)
+	paint.vertex_color_use_as_albedo = true
+	paint.vertex_color_is_srgb = true
+	paint.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var markings := MeshInstance3D.new()
+	markings.name = "LisboaMarkings"
+	markings.mesh = st.commit()
+	markings.material_override = paint
+	markings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	markings.visibility_range_end = 320
+	track.add_child(markings)
+	# Same origin, row pitch and aisle intervals as the baked Lisboa stand.
+	var poses: Array[Transform3D] = []
+	var colours: Array[Color] = []
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 151835
+	for bay in 12:
+		for row in 12:
+			for col in 10:
+				if (bay%3 == 0 and col < 2) or rng.randf() < .23: continue
+				var pos := Vector3(-642.61+bay*7+col*.69,5.18+row*.477,-286.8+row*.75)
+				var turn := Basis(Vector3.UP,-PI*.5+rng.randf_range(-.39,.39))
+				poses.append(Transform3D(turn.scaled(Vector3(1,rng.randf_range(.85,1.15),1)),pos))
+				colours.append(FAN_COLOURS[rng.randi_range(0,FAN_COLOURS.size()-1)].darkened(.12+row*.019))
+	_crowd_section(track,_spectator_mesh(),poses,colours)

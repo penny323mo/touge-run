@@ -1,0 +1,3 @@
+Base 24365024 -> 24368128 unchanged 367 old packs 31 changes ['game/resources/settings/build_info.gen.json', 'game/scripts/core/guia_scenery.gdc', 'game/scripts/core/track_builder.gdc']
+GAME ccf5cc0aabd7b44c1714911aad30df4e61d98c12c362a0cf143c4b571ac65ad7 47
+RELEASE_OK 5fb867701c442f238ee36c6ffcace4bec76cdee9a278d86df5555f34a8060d02 128 173460436 47 game files unchanged, 77 archive media unchanged, 4 archive pages retained with current icon URLs

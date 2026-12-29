@@ -24,6 +24,16 @@ func run() -> void:
 	for rev in [false, true]:
 		var lap := TrackCatalog.build_path(def, rev)
 		var path := TrackCatalog.build_race_path(def, rev)
+		var race_def := TrackCatalog.reversed_def(def, lap.length) if rev else def
+		var distances: Array[int] = []
+		for corner in TrackBuilder.brake_corners(lap):
+			if not TrackBuilder._lisboa_approach(lap,corner.x,race_def):
+				continue
+			for metres in TrackBuilder.BRAKE_BOARDS_M:
+				if metres <= corner.y:
+					distances.append(metres)
+		check(distances == ([100,50] if rev else [150,100,50]), "Lisboa braking approach")
+		print("LISBOA reverse ",rev," distances ",distances)
 		check(absf(lap.length - 6097.0062) < 0.02 and lap.positions[0] == lap.positions[-1], "lap geometry")
 		check(lap.widths.size() == lap.count() and path.widths.size() == path.count(), "width samples")
 		check(lap.positions[11] == path.positions[path.count() - 21], "finish crosses the grid")
@@ -54,6 +64,14 @@ func drive(rev: bool, id: String) -> void:
 	var path: TrackPath = main.get("track_path")
 	var car: ArcadeCar = main.get("car")
 	var director: RaceDirector = main.get("director")
+	var paint := main.get_node("Track/LisboaMarkings") as MeshInstance3D
+	var bounds := paint.get_aabb()
+	# for_race appends 62 m of run-out. Anchor the visual check to the
+	# forward lap independently of the car's direction and timing path.
+	var lap := TrackCatalog.build_path(TrackCatalog.MACAU)
+	var apex := lap.positions[lap.index_at(1850.0)]
+	check(bounds.grow(.5).has_point(apex), "Lisboa markings anchored at apex")
+	check(paint.get_child_count() == 0 and bounds.size.length() < 110.0, "local decorative mesh only")
 	var driver := PathDriver.new(path)
 	driver.index = path.nearest_index(car.global_position)
 	(main.get("input_adapter") as InputAdapter).frame_ready.disconnect(Callable(main, "_on_frame"))

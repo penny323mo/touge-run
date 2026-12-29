@@ -1072,6 +1072,16 @@ static func brake_board_side(path: TrackPath, ci: int) -> float:
 	return -1.0 if goes > 0.0 else 1.0
 
 
+static func _lisboa_approach(path: TrackPath, ci: int, def: Dictionary) -> bool:
+	if not def.get("guia", false):
+		return false
+	# Mirror only the lookup. Board distances still follow the incoming lane.
+	var s := path.distance_at(ci)
+	if def.get("reverse_sun", false):
+		s = path.length - s
+	return s >= 1828.0 and s <= 1875.0
+
+
 ## Countdown boards before every tight corner (150 / 100 / 50 m), on the side of the coming corner's
 ## outside, facing the driver: the second run, the player knows where to brake (review 2026-11-18).
 static func _brake_boards(track: Node3D, path: TrackPath, signs: SignVerge) -> void:
@@ -1092,6 +1102,7 @@ static func _brake_boards(track: Node3D, path: TrackPath, signs: SignVerge) -> v
 	for bc: Vector2i in brake_corners(path):
 		var ci := bc.x
 		var outer := brake_board_side(path, ci)
+		var lisboa := _lisboa_approach(path, ci, _def)
 		for m: int in BRAKE_BOARDS_M:
 			if m > bc.y or path.distance_at(ci) - float(m) < 40.0:
 				continue                              # only on the straight before this corner
@@ -1100,8 +1111,14 @@ static func _brake_boards(track: Node3D, path: TrackPath, signs: SignVerge) -> v
 				continue
 			var base := path.positions[i] + path.right(i) * (path.rail(i) + 0.69) * outer
 			var basis := Basis(Vector3.UP, path.headings[i])     # faces the oncoming driver
-			posts.append(Transform3D(basis, base + Vector3.UP * 0.7 - basis.z * 0.09))
+			var pole_height := 3.4 if lisboa else 1.4
+			var pole := basis.scaled_local(Vector3(1, pole_height/1.4, 1))
+			posts.append(Transform3D(pole, base + Vector3.UP * pole_height*.5 - basis.z * .09))
 			var panel := Transform3D(basis, base + Vector3.UP * 1.75)
+			if lisboa:
+				# Over the 2.71 m catch fence. Extend away from the track.
+				panel.origin = base + Vector3.UP*3.64 + basis.x*outer*.57
+				panel.basis = basis.scaled_local(Vector3(1.85,1.85,1))
 			boards.append(panel)
 			signs.reserve(panel)
 			if not numbers.has(m):

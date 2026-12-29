@@ -262,3 +262,5 @@
 - R19　[實施、參考及正式站驗證](../../../evidence/web/evolution-20261227/macau/r19/README.md) · [16 組新舊畫面](../../../evidence/web/evolution-20261227/macau/r19/街景對照.html) · [27 秒試車](../../../evidence/web/evolution-20261227/macau/r19/drive.mp4)
 
 - R20　[實施及驗證](../../../evidence/web/evolution-20261227/macau/r20/README.md) · [倒數及 12 組新舊畫面](../../../evidence/web/evolution-20261227/macau/r20/街景對照.html) · [27 秒試車](../../../evidence/web/evolution-20261227/macau/r20/drive.mp4)
+
+- [R21 葡京彎 · 規格、12 組對照、試車影片及全圈數據](../../../evidence/web/evolution-20261227/macau/r21/README.md) · SELF-REVIEW，正式站受阻。
