@@ -1,0 +1,54 @@
+/* TougeRun web shell additions (loaded via export html/head_include). */
+html, body { margin: 0; padding: 0; overflow: hidden; background: #000;
+  overscroll-behavior: none; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+#canvas { touch-action: none; }
+#touge-safe-probe { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
+  padding-top: env(safe-area-inset-top); padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); }
+
+/* The inline launcher owns cold-start progress and recovery. */
+#status { display: none !important; }
+#touge-share-dialog { max-width: min(90vw, 32rem); color: white; background: #18191d; border: 1px solid #888; font: 600 1rem system-ui; padding: 1rem; }
+#touge-share-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+#touge-share-dialog input { display: block; box-sizing: border-box; width: 100%; margin: .75rem 0; padding: .6rem; font: inherit; }
+#touge-share-dialog button { min-height: 44px; margin-right: .5rem; padding: .4rem .8rem; font: inherit; }
+
+#touge-share-dialog label:has(input[type=checkbox]) { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin-bottom: .5rem; }
+#touge-share-dialog input[type=checkbox] { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: #ff503a; }
+
+
+/* Treat the invitation as a continuation of the finish card. */
+#touge-share-dialog.lap-invite {
+  width: min(86vw, 30rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1rem 1.25rem;
+  background: #10151d;
+  border: 0;
+  border-top: 4px solid #df2b21;
+  box-sizing: border-box;
+  overflow: auto;
+  color: #acbfce;
+}
+#touge-share-dialog.lap-invite p { margin: 0 0 .65rem; color: #ffdc76; font-size: 1.1rem; }
+#touge-share-dialog.lap-invite input[readonly] {
+  border: 1px solid #3e5367;
+  background: #192633;
+  color: #ecf7ff;
+  margin: .45rem 0;
+  border-radius: 4px;
+}
+#touge-share-dialog.lap-invite input[type=checkbox] { accent-color: #54e5c6; }
+#touge-share-dialog.lap-invite button {
+  border: 0;
+  border-bottom: 3px solid #394e61;
+  border-radius: 3px;
+  background: #203246;
+  color: white;
+  cursor: pointer;
+  font-size: .93rem;
+  margin: .2rem .4rem .2rem 0;
+}
+#touge-share-dialog.lap-invite button:first-of-type { background: #c7271b; border-color: #ffbd46; }
+#touge-share-dialog.lap-invite button:focus-visible { outline: 2px solid #59e7c9; }

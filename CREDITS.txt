@@ -1,0 +1,44 @@
+Touge Run — third-party credits
+
+Car model: "Car Concept" by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH.
+  Licensed under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+  Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+  Changes: rescaled; logo/plate and tyre sidewall textures removed; interior hidden; materials re-authored.
+  The Touge Run app icon is an illustration based on the in-game Car Concept.
+  The license excludes logos and trademarks; none are used.
+
+Textures, sky panorama and tree sources: Poly Haven — CC0 1.0 — https://polyhaven.com/license
+  asphalt_02, asphalt_snow, brick_wall_006, concrete_pavement, concrete_tile_facade, forest_floor,
+  forrest_ground_01, leafy_grass, rectangular_facade_tiles_02, snow_02,
+  kloofendal_48d_partly_cloudy_puresky, kloofendal_misty_morning_puresky, kloofendal_overcast_puresky,
+  qwantani_dusk_2_puresky, jacaranda_tree, island_tree_02
+  Map services and data available from U.S. Geological Survey, National Geospatial Program.
+  Elevation contours are adapted from n49w122 (2025-08-13) for fictional routes, without USGS endorsement.
+  Cliff Side by James Ray Cock, Jenelle van Heerden and Dario Barresi, https://polyhaven.com/a/cliff_side
+  Rock Face 04 by Dimitrios Savva, https://polyhaven.com/a/rock_face_04
+  CC0, relief and weathering masks for the ridgelines
+  Fir Tree 01, branch and bark textures by Rob Tuytel and Rico Cilliers
+  https://polyhaven.com/a/fir_tree_01 (CC0), used in the original roadside grove
+
+Engine: Godot Engine 4.7.2 — MIT — https://godotengine.org/license
+Sport Coupe, Street Sedan, V8 Muscle, Hyper GT, Aero Pod, Streamliner and Tofu Hatch use original Touge Run geometry.
+Some traffic models and wheels use modified Quaternius geometry (CC0).
+UI font: Noto Sans TC (subset) — SIL Open Font License 1.1 — https://openfontlicense.org
+Music and additional sound effects were synthesized for this game. Recorded engine and tyre sources are credited below.
+
+Earlier Tofu Hatch model and historical comparison footage: "Toyota AE86" by IvOfficial - https://poly.pizza/m/ZEFWmOPSgh - CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Modified: reoriented and rescaled, maker lettering removed, body repainted, door lettering added.
+Earlier versions used concept cars by Unity Fan (CC0). Facade textures by ambientCG (CC0).
+
+Sounds (OpenGameArt; edited: mono, 22.05 kHz, crossfaded into seamless loops by tools/audio/prep_recordings.py):
+"Car Engine Loop 96kHz, 4s" by qubodup - https://opengameart.org/content/car-engine-loop-96khz-4s - CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+"Car tire squeal skid loop" by audible-edge (Tom Haigh), submitted by qubodup - https://opengameart.org/content/car-tire-squeal-skid-loop - CC BY 3.0.
+"racing car engine sound loops" by domasx2 - https://opengameart.org/content/racing-car-engine-sound-loops - CC0.
+
+MACAU GUIA · Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Road and building database under ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/ · download /guia.json
+Race width, elevation and trackside facilities are design estimates. Unofficial reconstruction.
+
+Surrounding relief only. Elevation is filtered to suppress roof spikes and blend into the road cut.
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf

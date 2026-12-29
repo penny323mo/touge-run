@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101315">
+<title>Touge Run　R11　日落車流 · 山道實拍</title>
+<link rel="apple-touch-icon" href="g_c2ad6536_1798537522332864000.apple-touch-icon.png">
+<link rel="preload" as="image" href="sunset/6f685786075495887039.jpg">
+<style>
+:root{color-scheme:dark;--night:#101315;--panel:#1a1e21;--rule:#373d40;--ink:#f7f5ef;--amber:#ffc069;--quiet:#b4bdc0;--red:#ed442d}
+*{box-sizing:border-box}
+html{background:var(--night);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+body{margin:0;padding:max(0px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+main{max-width:1380px;margin:auto}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;cursor:pointer}
+button{color:inherit;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+a:focus-visible,button:focus-visible,.panel:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+a:hover,button:hover{color:var(--amber)}
+[hidden]{display:none!important}
+header,.rail,.details,.meta,.footer,.media-links,.raw{display:flex;align-items:center}
+header{height:84px;gap:clamp(18px,3vw,44px);border-bottom:1px solid var(--rule);margin-bottom:24px}
+.logo{font:italic 1000 clamp(20px,2.2vw,32px)/1 Arial,sans-serif;letter-spacing:-.06em;white-space:nowrap}
+.logo b{color:#ff533e}
+.series{font-size:14px;font-weight:700;letter-spacing:.15em;color:var(--quiet)}
+#toggle,.start,.raw a,.footer a{display:inline-flex;align-items:center;min-height:44px;justify-content:center}
+#toggle{margin-left:auto;font-size:15px;font-weight:650;gap:9px}
+#toggle::before{content:"";width:0;height:0;border-block:6px solid transparent;border-left:10px solid var(--amber)}
+#toggle[aria-pressed=true]::before{width:12px;height:12px;border:solid var(--amber);border-width:0 2px}
+.start{gap:12px;font-weight:800;padding:0 24px;background:var(--red);clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.start:hover{background:#ff5639;color:white}
+.start span{font:700 23px/1 Arial}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(225px,22.4vw,305px);gap:clamp(18px,2.2vw,36px)}
+.show{min-width:0}
+.panel{position:relative;aspect-ratio:844/390;overflow:hidden;background:#181a1c;border-radius:5px;--cut:31%;isolation:isolate}
+#photo,#photo img,#movie,#busy{display:block;width:100%;height:100%;position:absolute;inset:0}
+#photo img{pointer-events:none;user-select:none}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.bar{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;box-shadow:0 0 5px #0008}
+.bar::after{content:"‹　›";position:absolute;top:48%;transform:translate(-53%,-50%);width:42px;height:34px;text-align:center;line-height:32px;background:#131719ed;border:1.5px solid white;color:white;border-radius:22px;font-weight:900}
+#split{margin:0;position:absolute;inset:0;opacity:0;display:block;width:100%;height:100%;touch-action:pan-y}
+#split::-webkit-slider-thumb{width:1px;appearance:none}
+#busy{background:var(--panel);color:var(--quiet);display:grid;place-items:center;font-size:15px}
+.rail{justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);margin-bottom:18px}
+.rail button{font-size:14px;font-weight:700;min-height:44px;min-width:52px}
+.rail button[aria-pressed=true]{color:var(--amber)}
+.rail button:disabled{opacity:.55;cursor:default}
+#both{color:var(--quiet);font-weight:450}
+#both:before,#both:after{color:var(--amber);margin:0 6px}
+#both:before{content:"←"}
+#both:after{content:"→"}
+.details,.meta,.footer{justify-content:space-between;gap:16px}
+.details{align-items:flex-start}
+.meta{font:650 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.11em;color:var(--amber);justify-content:flex-start;margin-bottom:5px}
+h1{margin:0;font-size:clamp(24px,2.15vw,33px);line-height:1.2;letter-spacing:.015em}
+p{color:var(--quiet);margin:7px 0 0;line-height:1.55;font-size:15px;max-width:48em}
+.raw{gap:15px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.raw a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#667276}
+#motion{display:flex;gap:9px;align-items:center;min-height:46px;margin:12px 0 0;border-top:1px solid var(--rule);color:var(--amber);font-size:14px;font-weight:700;width:fit-content}
+#motion span{font-size:13px;color:var(--quiet);font-weight:450}
+#motion:hover span{color:inherit}
+#choices{display:grid;align-content:start;gap:8px}
+.pick{display:grid;grid-template-columns:37% 1fr;align-items:center;text-align:left;gap:14px;border:1px solid transparent;min-height:56px;background:var(--panel);border-radius:4px;overflow:hidden;position:relative}
+.pick img{width:100%;height:100%;object-fit:cover;opacity:.78;min-height:0}
+.pick .title{font-weight:700;min-width:0;font-size:clamp(14px,1.28vw,18px);white-space:nowrap}
+.pick small{display:block;color:var(--quiet);font:500 11px/1.55 ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.pick[aria-current=true]{border-color:var(--amber);background:#30261d}
+.pick[aria-current=true] :is(small,.title){color:var(--amber)}
+.pick[aria-current=true] img{opacity:1}
+.footer{margin-top:24px;border-top:1px solid var(--rule);padding-top:10px;font-size:13px;color:var(--quiet);flex-wrap:wrap;gap:4px 18px}
+.media-links{gap:18px}
+@media(max-width:960px){
+ header{height:64px;margin-bottom:15px;gap:18px}
+ .series{display:none}
+ .grid{grid-template-columns:minmax(0,1fr) 188px;gap:15px}
+ .pick{gap:9px;min-height:49px}
+ .pick small{font-size:10px}
+ .details{flex-wrap:wrap;gap:0}
+ #choices{gap:6px}
+ .rail{margin-bottom:12px}
+ .footer{margin-top:16px}
+}
+@media(max-width:724px),(max-aspect-ratio:6/5){
+ .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ #choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .details{align-items:baseline}
+ .pick{gap:10px}
+ .footer{justify-content:flex-start}
+}
+@media(max-width:535px){
+ body{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ header{gap:12px}
+ .logo{font-size:19px}
+ #toggle{font-size:13px;gap:5px}
+ .start{font-size:14px;padding:0 14px;gap:4px;min-height:41px}
+ #choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pick{min-height:51px;gap:9px}
+ .rail button,.raw a,.footer{font-size:13px}
+ .raw{margin-top:2px}
+ .meta{font-size:11px}
+ p{font-size:14px}
+ .footer{gap:2px}
+ .media-links{gap:17px}
+ .bar::after{font-size:14px;width:32px;height:28px;line-height:25px}
+}
+@media(max-width:355px){header{gap:7px}.logo{font-size:17px}#toggle::before,.start span{display:none}.start{padding-inline:12px}.pick{gap:6px}.pick .title{font-size:13px}}
+@media(orientation:landscape) and (max-height:540px){
+ body{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ header{height:48px;margin-bottom:8px}
+ .start{min-height:37px}
+ .grid{grid-template-columns:minmax(0,1fr) clamp(132px,20.8vw,225px);gap:12px}
+ #choices{grid-template-columns:1fr;gap:5px}
+ .pick{min-height:clamp(36px,10.8vh,50px);gap:7px}
+ .pick .title{font-size:14px}
+ .pick small{font-size:10px}
+ .rail button{min-height:40px}
+}
+@media(prefers-reduced-motion:no-preference){button,a{transition:color .14s,background .14s,border-color .14s}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a href="./" class="logo" aria-label="Touge Run 主頁"><b>TOUGE</b> RUN</a>
+ <span class="series">山道疾走　／　實拍比較</span>
+ <button id="toggle" aria-pressed="false">行車實錄</button>
+ <a class="start" id="race" href="./?lang=zh&amp;track=TRK-01&amp;car=gt&amp;time=dusk&amp;weather=clear&amp;traffic=1">日落開跑 <span aria-hidden="true">↗</span></a>
+</header>
+<div class="grid">
+ <section class="show" aria-labelledby="legend">
+  <div class="panel">
+   <div id="photo">
+    <img id="new" alt="R11 新版實拍" width="844" height="390">
+    <img id="old" alt="R10 舊版實拍" width="844" height="390">
+    <span class="bar"></span>
+    <input type="range" min="0" max="100" value="31" id="split" aria-label="左右拖動比較，向左顯示更多新版">
+   </div>
+   <video id="movie" playsinline controls preload="none" hidden aria-label="日落車流實際行車畫面"></video>
+   <div id="busy" role="status">載入實拍畫面</div>
+  </div>
+  <div class="rail">
+   <button id="before">R10 舊版</button><button id="both">拉動比較</button><button id="after">R11 新版</button>
+  </div>
+  <div class="details">
+   <div aria-live="polite">
+    <div class="meta" id="track"></div>
+    <h1 id="legend">日落車流</h1>
+    <p id="caption"></p>
+   </div>
+   <div class="raw"><a id="original" target="_blank" rel="noopener">舊版原圖 ↗</a><a id="current" target="_blank" rel="noopener">新版原圖 ↗</a></div>
+  </div>
+  <a id="motion" href="sunset/b0aff7174bff59617679.mp4" target="_blank" rel="noopener">▶ 10 秒行車對照 <span>上 R10 · 下 R11　↗</span></a>
+ </section>
+ <nav id="choices" aria-label="比較場景"></nav>
+</div>
+<a href="pass.html" style="display:inline-flex;align-items:center;min-height:46px;color:var(--amber)">聽 R12 車流聲畫對照 ↗</a><footer class="footer">
+ <span>WebKit 手機模擬 · 844 × 390 · 遊戲引擎實拍</span>
+ <nav class="media-links" aria-label="R10 實錄"><a href="compare.html">R10 車款比較 ↗</a><a href="drive.html">七車行駛實錄 ↗</a></nav>
+</footer>
+<noscript>請開啟 JavaScript 使用實拍比較。</noscript>
+</main>
+<script>
+const data = {"views":[{"id":"summit","title":"山道斜陽","text":"路旁嘅樹蔭落到路面，望遠啲可以見到有層次嘅山脊。","track":"TRK-01","metres":90,"files":["sunset/237698244f98eaf8d582.jpg","sunset/6f685786075495887039.jpg"],"ms":[5631,5601],"fov":[58,58]},{"id":"backroad","title":"山城遠景","text":"順住電線行，留意樹同遠處樓群之間嘅距離。","track":"TRK-01","metres":215,"files":["sunset/bee82a074d53b8fafe75.jpg","sunset/8113b19c32785f107b90.jpg"],"ms":[5649,5630],"fov":[58,58]},{"id":"straight","title":"晴天山路","text":"同一段路轉返日光，睇清護坡、路邊同陰影入面嘅白線。","track":"TRK-01","metres":62,"files":["sunset/1454e06675ce9a6657e9.jpg","sunset/788fa5a2571cf3107822.jpg"],"ms":[5639,5600],"fov":[58,58]},{"id":"downtown","title":"城中黃昏","text":"兩旁店舖分開咗招牌、櫥窗同室內燈。低角度陽光由樓隙之間照入街。","track":"TRK-04","metres":72,"files":["sunset/2752ff87f137b1cb1af1.jpg","sunset/8d620e6d674743a55e32.jpg"],"ms":[5537,5553],"fov":[58,58]},{"id":"showcase","title":"雨夜街景","text":"轉到側後方睇車窗、店舖同濕路反光，雨夜冇疊加日照。","track":"TRK-04","metres":65,"files":["sunset/6fc7a7aa9a3707fc6c8c.jpg","sunset/fb2d186637f63dacd883.jpg"],"ms":[5666,5699],"fov":[58,58]},{"id":"gridSaloon","title":"街車近鏡","text":"兩次都用車頭視角。右邊架車換咗車身、輪圈同燈組。","track":"TRK-01","metres":107,"files":["sunset/d4c7b8d8eeff28441a8c.jpg","sunset/a86e849b4298b244b3c1.jpg"],"ms":[819,829],"fov":[65.2743,65.2743]}],"film":{"source":"sunset/d663ca590286bc54eb3f.mp4","seconds":27.6},"before":"cbc0c86e9b9c11d0e3466b0ca4b7195aa539a6801ed158473847e231c5e1cca7","after":"421f311a56b49270ab67959532cf3e92e5fb127c63e2efd50c596b8adc9ccc33"}
+const el = id => document.getElementById(id)
+const rows = data.views, choices = el('choices'), split = el('split'), video = el('movie')
+let current = 0, selection = 0, playing = false
+function setCut(v) {
+ const value = Math.min(100,Math.max(0,Number(v)))
+ split.value = value
+ split.setAttribute('aria-valuetext','舊版 '+value+'%，新版 '+(100-value)+'%')
+ document.querySelector('.panel').style.setProperty('--cut',value+'%')
+ document.querySelector('.bar').hidden = value===0 || value===100
+ el('before').setAttribute('aria-pressed',value===100)
+ el('after').setAttribute('aria-pressed',value===0)
+ el('both').setAttribute('aria-pressed',value>0 && value<100)
+}
+function describe(i) {
+ const row=rows[i]
+ el('legend').textContent=row.title
+ el('track').textContent=String(i+1).padStart(2,'0')+' / 06　·　'+row.track+'　'+row.metres+' m'
+ el('caption').textContent=row.text
+}
+function showVideo(on) {
+ playing=on
+ el('toggle').textContent=on?'實拍比較':'行車實錄'
+ el('toggle').setAttribute('aria-pressed',on)
+ video.hidden=!on
+ el('photo').hidden=on
+ document.querySelector('.rail').hidden=on
+ document.querySelector('.raw').hidden=on
+ if(on){
+   ++selection
+   el('busy').hidden=true
+   for (const btn of choices.children) btn.removeAttribute('aria-current')
+   el('track').textContent='TRK-01　/　'+data.film.seconds+' s　·　原速無聲'
+   el('legend').textContent='日落車流'
+   el('caption').textContent='內置試車手連續行車。追近前車時提示由黃轉紅。接觸會斷連，之後連續兩次貼身超車會見到 ×2。'
+   if(!video.getAttribute('src')) video.src=data.film.source
+   video.play().catch(()=>{})
+ }else{
+   video.pause()
+ }
+}
+function imageReady(url) {
+ return new Promise((resolve,reject)=>{
+   const img=new Image()
+   const deadline=setTimeout(()=>{
+     img.removeAttribute('src')
+     reject(new Error('Comparison image timed out'))
+   },12000)
+   img.onload=()=>{ clearTimeout(deadline); resolve(img) }
+   img.onerror=e=>{ clearTimeout(deadline); reject(e) }
+   img.fetchPriority='high'
+   img.src=url
+ })
+}
+async function select(i) {
+ showVideo(false)
+ const turn=++selection, row=rows[i]
+ current=i
+ el('busy').textContent='載入實拍畫面'
+ el('busy').hidden=false
+ el('photo').hidden=true
+ split.disabled=true
+ document.querySelector('.raw').hidden=true
+ for (const [j,btn] of [...choices.children].entries()) btn.setAttribute('aria-current',i===j)
+ describe(i)
+ try{
+   const [a,b]=await Promise.all(row.files.map(imageReady))
+   if (turn!==selection) return
+   el('old').src=el('original').href=a.src
+   el('new').src=el('current').href=b.src
+   el('old').alt=row.title+'　R10 舊版'
+   el('new').alt=row.title+'　R11 新版'
+   el('busy').hidden=true
+   el('photo').hidden=false
+   split.disabled=false
+   document.querySelector('.raw').hidden=false
+   setCut(31)
+   // Both halves are visible. Let the other five previews load in the background.
+   for(const thumb of choices.querySelectorAll('img[data-src]')){
+     thumb.src=thumb.dataset.src
+     thumb.removeAttribute('data-src')
+   }
+ }catch(e){
+   if(turn===selection) el('busy').textContent='未能載入，撳場景再試。'
+ }
+}
+rows.forEach((row,i)=>{
+ const button=document.createElement('button')
+ button.className='pick'
+ button.dataset.scene=row.id
+ const thumb=document.createElement('img')
+ thumb.alt=''
+ thumb.fetchPriority='low'
+ thumb.dataset.src=row.files[1]
+ thumb.width=112
+ thumb.height=52
+ const title=document.createElement('span')
+ title.className='title'
+ const code=document.createElement('small')
+ code.textContent='0'+(i+1)+'  /  '+row.track
+ title.append(code,document.createTextNode(row.title))
+ button.append(thumb,title)
+ button.onclick=()=>select(i)
+ choices.append(button)
+})
+el('toggle').onclick=()=>playing?select(current):showVideo(true)
+el('before').onclick=()=>setCut(100)
+el('after').onclick=()=>setCut(0)
+el('both').onclick=()=>setCut(50)
+split.oninput=()=>setCut(split.value)
+video.onerror=()=>{ if(playing) el('caption').textContent='播唔到片段，仍然可以睇返各場景原圖。' }
+select(0)
+</script>
+</body>
+</html>

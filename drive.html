@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1015">
+<link rel="icon" href="g_c2ad6536_1798537522332864000.icon.png">
+<link rel="apple-touch-icon" href="g_c2ad6536_1798537522332864000.apple-touch-icon.png">
+<title>Touge Run　R10　七車行駛實錄</title>
+<style>
+:root { color-scheme:dark; --ink:#0b1015; --text:#f6f7f8; --faint:#b6c0ca; --edge:#32404a; --amber:#ffc04d; --red:#de3026 }
+* { box-sizing:border-box }
+body { margin:0; background:var(--ink); color:var(--text); font:16px/1.45 -apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif }
+[hidden] { display:none!important }
+a,button { font:inherit; font-weight:670; cursor:pointer; text-decoration:none; color:inherit; touch-action:manipulation }
+a:hover,.pick:hover { color:var(--amber) }
+a:focus-visible,button:focus-visible { outline:3px solid white; outline-offset:3px }
+main { max-width:1160px; margin:auto; padding:0 max(env(safe-area-inset-right),22px) max(env(safe-area-inset-bottom),26px) max(env(safe-area-inset-left),22px) }
+header,.legend,.meta,.foot { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { border-bottom:1px solid var(--edge); min-height:72px; margin-bottom:24px }
+header a { min-height:44px; display:flex; align-items:center; font-size:15px }
+.brand { font:italic 950 21px/1.2 Arial,sans-serif; letter-spacing:-.8px }
+.brand::before { content:""; transform:skewX(-16deg); height:23px; width:7px; margin:0 21px 0 3px; background:var(--red); box-shadow:10px 0 var(--amber) }
+.back { color:var(--faint) }
+.split { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(332px,1fr); gap:clamp(24px,4vw,56px); align-items:center }
+figure,p,h1 { margin:0 }
+.screen { position:relative; border-radius:7px; overflow:hidden; background:#050709; aspect-ratio:844/784 }
+video { width:100%; height:100%; object-fit:contain; display:block; background:#060809 }
+#trigger { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; justify-content:center; min-height:46px; border:none; border-radius:5px; padding:0 19px; color:var(--ink); background:var(--amber); letter-spacing:.3px; box-shadow:0 3px 21px #000b; white-space:nowrap }
+#trigger::before { content:""; width:0; height:0; border-left:12px solid currentColor; border-top:7px solid transparent; border-bottom:7px solid transparent; margin-right:11px }
+.legend { font-size:14px; color:var(--faint); margin-top:11px }
+.legend strong { color:var(--amber) }
+.details { min-width:0 }
+.meta { line-height:1.35; color:var(--amber); font-size:13px; font-weight:740; letter-spacing:1.7px; font-variant-numeric:tabular-nums }
+#count { color:var(--faint) }
+h1 { font:italic 940 clamp(29px,3.5vw,48px)/1.12 "Arial Narrow",Arial,sans-serif; letter-spacing:-1.6px; margin:12px 0 6px; overflow-wrap:anywhere }
+#setting { color:var(--faint); font-size:15px; font-weight:600 }
+nav { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:7px; margin-block:26px 15px }
+.pick { grid-column:span 3; background:#162029; border:1px solid var(--edge); border-radius:5px; min-height:48px; font:800 13px/1.1 Arial,sans-serif; letter-spacing:.3px; color:#e6eaef; padding:4px 0 }
+.pick:nth-last-child(-n+3) { grid-column:span 4 }
+.pick[aria-pressed=true] { color:var(--amber); border-color:var(--amber); background:#2a231d }
+#drive { display:flex; justify-content:center; align-items:center; background:var(--red); color:white; border-radius:5px; min-height:52px; font-weight:800 }
+#drive:hover { background:#f04034 }
+.foot { margin-top:6px; flex-wrap:wrap; font-size:14px; color:#e9edf2 }
+.foot a,.foot button { background:none; padding:0; border:0; min-height:44px; display:flex; align-items:center }
+.foot button { color:var(--amber) }
+.note,#info,#error { font-size:14px; line-height:1.6; color:var(--faint) }
+.note { border-top:1px solid var(--edge); padding-top:14px; margin-top:7px }
+#info { margin-top:4px; font-size:13px }
+#error { color:#ffd3a8; margin-top:10px }
+@media(max-width:820px) and (orientation:portrait), (max-width:640px) {
+ main { max-width:630px; padding-inline:max(env(safe-area-inset-left),14px) max(env(safe-area-inset-right),14px) }
+ header { min-height:54px; margin-bottom:13px }
+ .brand { font-size:18px }
+ .split { display:flex; flex-direction:column; align-items:stretch; gap:17px }
+ .legend { font-size:13px; margin-top:7px }
+ h1 { margin:5px 0 3px; font-size:30px; letter-spacing:-1px }
+ #setting { font-size:14px }
+ nav { margin:14px 0 10px; gap:5px }
+ .pick { min-height:44px; font-size:12px }
+ #drive { min-height:46px }
+}
+@media(min-width:641px) and (orientation:landscape) and (max-height:560px) {
+ main { max-width:1020px; padding-inline:max(env(safe-area-inset-left),14px) max(env(safe-area-inset-right),14px) }
+ header { min-height:45px; margin:0 0 8px }
+ .brand { font-size:17px }
+ .split { grid-template-columns:minmax(0,1fr) minmax(260px,.97fr); gap:18px; align-items:start }
+ figure { width:100%; max-width:max(210px,calc((100dvh - 83px)*1.0765)); justify-self:center }
+ .legend { margin-top:4px; font-size:12px; gap:4px }
+ h1 { font-size:27px; margin:3px 0; letter-spacing:-1px }
+ #setting,.meta { font-size:13px }
+ nav { margin:10px 0; gap:4px }
+ .pick { min-height:42px; font-size:12px }
+ #drive { min-height:44px; font-size:15px }
+ .foot { font-size:13px; margin:0 }
+ .note,#info { font-size:12px }
+ .note { margin-top:1px; padding-top:6px }
+}
+</style>
+</head>
+<body>
+<main>
+ <header><a class="brand" href="sunset.html">R10 實錄 · 睇新版 ↗</a><a class="back" id="back" href="compare.html">‹　車款對照</a></header>
+ <div class="split">
+  <figure>
+   <div class="screen">
+    <video id="clip" preload="none" playsinline aria-label="兩次獨立行車，上格改動前，下格升級後，聲音來自下格"></video>
+    <button id="trigger" type="button">播放實錄</button>
+   </div>
+   <figcaption class="legend"><span>上格　改動前</span><strong>下格　升級後連原聲</strong></figcaption>
+   <p id="error" role="alert" hidden></p>
+  </figure>
+  <section class="details" aria-label="選擇試駕車款">
+   <div class="meta"><span>R10 行駛實錄</span><span id="count"></span></div>
+   <h1 id="name"></h1>
+   <p id="setting"></p>
+   <nav id="choices" aria-label="揀車睇行駛片段"></nav>
+   <a id="drive">入車房　360° 睇車　↗</a>
+   <div class="foot">
+    <a id="photo">睇同款車嘅相片</a>
+    <button id="restart" type="button">由頭播七架車　▶</button>
+   </div>
+   <p class="note">同款車、同一段路、相同天氣同鏡位。遊戲領航分兩次行駛，動作同計時會有少許差異。收音用下格嘅遊戲原聲。</p>
+   <p id="info"></p>
+  </section>
+ </div>
+ <noscript>請開啟 JavaScript 揀車及播放。<a href="compare.html">返回相片</a></noscript>
+</main>
+<script>
+'use strict'
+const source = {"cars":[{"id":"muscle","title":"V8 MUSCLE","track":"TRK-01","time":"日間","rain":false,"poster":"views/45c4c56ebdcef4266d37.jpg"},{"id":"coupe","title":"SPORT COUPE","track":"TRK-06","time":"黃昏","rain":false,"poster":"views/7ca7afdcf07860f4a060.jpg"},{"id":"sedan","title":"STREET SEDAN","track":"TRK-02","time":"日間","rain":false,"poster":"views/96d7b0b148eb1c70f903.jpg"},{"id":"hyper","title":"HYPER GT","track":"TRK-01","time":"日間","rain":false,"poster":"views/bb6d0584f8d3bf524fc7.jpg"},{"id":"pod","title":"AERO POD","track":"TRK-04","time":"黃昏","rain":false,"poster":"views/826fd6063f50807b4150.jpg"},{"id":"tofu","title":"TOFU HATCH","track":"TRK-05","time":"黃昏","rain":false,"poster":"views/b39ff9041110ee072afa.jpg"},{"id":"liner","title":"STREAMLINER","track":"TRK-13","time":"夜間","rain":true,"poster":"views/6053b3048678e6de53fa.jpg"}],"src":"views/fb0b1d8a1d264101bde0.mp4","bytes":10308950,"seconds":4.4}
+const el = key => document.getElementById(key)
+const v = el('clip')
+const list = source.cars
+const view = new URLSearchParams(location.search).get('view') === 'front' ? 'front' : 'side'
+let selected = -1
+let pending = null
+let copy = null
+let loading = false
+const pickIndex = () => Math.max(0, list.findIndex(c => c.id === location.hash.slice(1)))
+const buttons = list.map((item, i) => {
+ const b = document.createElement('button')
+ b.type = 'button'
+ b.className = 'pick'
+ b.textContent = item.id.toUpperCase()
+ b.setAttribute('aria-label',item.title)
+ b.onclick = () => {
+   show(i)
+   if (v.hasAttribute('src') && !v.error && !loading) play(i)
+ }
+ el('choices').append(b)
+ return b
+})
+function show(i) {
+ if (selected === i) return
+ selected = i
+ const car = list[i]
+ buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)))
+ el('name').textContent = car.title
+ el('count').textContent = '片段 '+String(i + 1).padStart(2, '0')+'　/　'+String(list.length).padStart(2, '0')
+ el('setting').textContent = car.track+'　·　'+car.time+'　·　'+(car.rain ? '雨天' : '晴天')
+ el('photo').href = el('back').href = 'compare.html#fleet-'+car.id+'-'+view
+ el('drive').href = './?garage='+car.id
+ if (!v.hasAttribute('src') || v.error) v.poster = car.poster
+ if (location.protocol !== 'file:') history.replaceState(null, '', '#'+car.id)
+}
+function failed() {
+ el('trigger').disabled = false
+ v.controls = false
+ el('error').textContent = '暫時播唔到影片。可以重新播放，或者揀相片同車房。'
+ el('error').hidden = false
+ el('trigger').hidden = false
+ el('trigger').textContent = '重新播放'
+}
+function seek() {
+ if (pending === null || v.readyState < 1) return
+ v.currentTime = pending * source.seconds + 0.003
+}
+function play(i) {
+ show(i)
+ if (loading) return
+ pending = i
+ el('error').hidden = true
+ el('trigger').hidden = true
+ v.controls = true
+ if (!v.hasAttribute('src') || v.error) v.src = copy || source.src
+ seek()
+ v.play().catch(e => { if (e.name !== 'AbortError') failed() })
+}
+function sync() {
+ if (pending !== null || v.seeking || v.error || v.readyState < 2) return
+ show(Math.min(list.length-1,Math.floor((v.currentTime + .00001) / source.seconds)))
+}
+// A 200-only host can advertise a zero-length seekable window even when
+// Chromium has buffered several seconds. Stop before it plays the wrong car.
+// The normal byte-range path never requests or retains a full in-memory copy.
+async function loadWholeClip() {
+ if (loading) return
+ loading = true
+ v.pause()
+ v.controls = false
+ v.removeAttribute('src')
+ v.load()
+ const trigger = el('trigger')
+ trigger.disabled = true
+ trigger.textContent = '載入實錄…'
+ trigger.hidden = false
+ try {
+   const response = await fetch(source.src)
+   if (!response.ok) throw Error()
+   const data = await response.blob()
+   if (data.size !== source.bytes) throw Error()
+   copy = URL.createObjectURL(data)
+   trigger.textContent = '播放實錄'
+ } catch {
+   failed()
+ } finally {
+   trigger.disabled = false
+   loading = false
+ }
+ if (copy && !document.hidden) play(selected)
+}
+v.onloadedmetadata = () => {
+ if (!copy && v.seekable.length === 1 && v.seekable.end(0) === 0 && location.protocol !== 'file:') {
+   loadWholeClip()
+   return
+ }
+ seek()
+}
+v.onseeked = () => {
+ if (pending !== null && Math.abs(v.currentTime - pending * source.seconds) < .5) pending = null
+ sync()
+}
+// A native timeupdate can lag the next chapter by a quarter second.
+// Sample only while playing. The DOM changes once per car.
+let tick = 0
+function follow() {
+ tick = 0
+ if (v.paused || v.ended || v.error) return
+ sync()
+ tick = requestAnimationFrame(follow)
+}
+v.onplaying = () => {
+ if (pending !== null && Math.abs(v.currentTime - pending * source.seconds) < .5) pending = null
+ if (!tick) follow()
+}
+v.ontimeupdate = sync
+v.onpause = () => { cancelAnimationFrame(tick); tick=0; sync() }
+v.onerror = failed
+v.onended = () => { pending = null; sync() }
+el('restart').onclick = () => play(0)
+el('trigger').onclick = () => play(selected)
+el('info').textContent = '每架 '+source.seconds+' 秒，共 '+(list.length*source.seconds).toFixed(1)+' 秒。按播放先載入約 '+(source.bytes/1000000).toFixed(1)+' MB。'
+document.addEventListener('visibilitychange', () => { if (document.hidden) v.pause() })
+window.addEventListener('pagehide', event => {
+ v.pause()
+ if (copy && !event.persisted) URL.revokeObjectURL(copy)
+})
+window.addEventListener('hashchange', () => {
+ const i = pickIndex()
+ if (v.hasAttribute('src') && !v.error && !loading) play(i)
+ else show(i)
+})
+show(pickIndex())
+</script>
+</body>
+</html>

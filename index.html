@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Touge Run</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #090a0b;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="g_c2ad6536_1798537522332864000.icon.png" />
+<link rel="apple-touch-icon" href="g_c2ad6536_1798537522332864000.apple-touch-icon.png"/>
+<link rel="stylesheet" href="touge_shell.css"><script src="touge_shell.js"></script>
+	<style>#launch {
+  --unit: min(1vh, .65vw);
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center;
+  font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color: white; isolation: isolate; background: #0c1018;
+}
+#launch .guia-credit { position:absolute; bottom: max(2px, env(safe-area-inset-bottom));
+  right: max(5vw, calc(16px + env(safe-area-inset-right))); color:#e8e9ec; text-decoration:none;
+  font: 500 clamp(9px, 2.45vh, 12px)/1.2 -apple-system, Helvetica, sans-serif; text-shadow:0 1px 3px #040611; }
+#launch .launch-art, #launch::before { position: absolute; inset: 0; z-index: -2; }
+#launch .launch-art { background: url("showroom_d90d31935b2c9bff.jpg") center right / cover no-repeat; }
+#launch::before {
+  content: ""; z-index: -1;
+  background: linear-gradient(90deg, #060a13f5, #0b101ad9 27%, #1016233d 53%, transparent 75%),
+    linear-gradient(0deg, #080c15a6, transparent 36%);
+}
+@media (min-aspect-ratio: 5/4) {
+  #launch.live { background: transparent; }
+  #launch.live .launch-art { opacity: 0; transition: opacity .4s; }
+}
+.launch-body { margin-left: max(6.4vw, calc(16px + env(safe-area-inset-left))); width: min(35vw, 460px); }
+#launch h1 { font: italic 1000 clamp(26px, calc(10 * var(--unit)), 66px)/1 Arial, sans-serif;
+  letter-spacing: -.062em; margin: 0; white-space: nowrap; }
+#launch h1 span { color: #ff4935; }
+.launch-name { font-size: clamp(13px, calc(3.8 * var(--unit)), 21px); letter-spacing: .52em;
+  margin: 1.5vh 0 3.2vh; display: flex; align-items: center; gap: 12px; }
+.launch-name::after { content: ""; background: #ffad27; width: 42px; height: 3px; transform: skewX(-20deg); }
+.launch-actions { display: grid; gap: clamp(5px, 1.25vh, 12px); }
+#launch button { cursor: pointer; border: none; color: #fff; background: #1a2230ec;
+  font: inherit; font-size: clamp(14px, calc(4.65 * var(--unit)), 23px); text-align: left;
+  padding: 0 9%; height: clamp(36px, 11vh, 68px); box-shadow: inset 5px 0 #ffffff42;
+  clip-path: polygon(2.8% 0, 100% 0, 97.2% 100%, 0 100%); touch-action: manipulation; }
+#launch button::after { content: "›"; float: right; font: 700 1.22em/.9 Arial, sans-serif; color: #ffb233; }
+#launch [data-launch=quick], #launch #launch-retry { background: #da231b; box-shadow: inset 0 -3px #ffae27; }
+#launch [data-launch=sunset] {
+  --disc: clamp(20px, 6vh, 34px);
+  background: linear-gradient(100deg, #391e1a 0%, #161e2bf7 85%);
+  box-shadow: inset 4px 0 #ffb135, inset 0 0 0 1px #ffc67273;
+  color: #ffe8c2; display: flex; align-items: center; gap: 12px;
+}
+#launch [data-launch=sunset]::before {
+  content: ""; width: var(--disc); height: var(--disc); border-radius: 50%;
+  background: linear-gradient(#ffe18b 5%, #ff9534 52%, transparent 52% 59%, #ff7823 59% 68%,
+    transparent 68% 75%, #fa5227 75% 82%, transparent 82% 89%, #e24b25 89%);
+  flex: none;
+}
+#launch [data-launch=sunset]::after { margin-left: auto; }
+#launch [data-launch=macau] {
+  color: #14191f; background: #ffbb2f; box-shadow: inset 6px 0 #fff2ac;
+}
+#launch [data-launch=macau]::after { color: #14191f; }
+@media (aspect-ratio > 5/4) {
+  #launch [data-launch=macau], #launch [data-launch=sunset] {
+    position: absolute; bottom: max(5vh, calc(7px + env(safe-area-inset-bottom)));
+    right: max(5vw, calc(16px + env(safe-area-inset-right))); padding: 0 1.5em;
+    min-width: min(35vw, 315px); height: clamp(42px, 12vh, 65px);
+  }
+}
+@media (aspect-ratio > 5/4) {
+  #launch [data-launch=macau] {
+    bottom: calc(max(5vh, 7px + env(safe-area-inset-bottom)) + clamp(42px, 12vh, 65px) + 8px);
+  }
+}
+#launch button:focus-visible, #launch button:active, #launch button[aria-pressed=true] {
+  background: #f0442b; box-shadow: inset 0 -4px #ffc759; }
+#launch button[aria-pressed=false] { opacity: .66; }
+.launch-status { height: 32px; margin: 3vh 2% 0; font-size: clamp(11px, calc(3.2 * var(--unit)), 15px); }
+.launch-status div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.launch-status output { color: #ffc352; font-variant-numeric: tabular-nums; }
+#launch progress { display: block; width: 100%; height: 4px; margin: 8px 0 0; border: none; background: #ffffff40; accent-color: #ffac23; }
+#launch progress::-webkit-progress-bar { background: #ffffff40; }
+#launch progress::-webkit-progress-value { background: #ffac23; }
+#launch.ready progress, #launch.failed progress, #launch.direct .launch-actions, #launch.failed .launch-actions { display: none; }
+#launch.failed .launch-status { height: auto; }
+#launch #launch-retry { width: 100%; margin-top: 14px; }
+#launch.ready .launch-status { color: #ffbe4d; }
+@media (max-aspect-ratio: 5/4) {
+  #launch { --unit: min(1vh, 1vw); align-items: flex-end; }
+  #launch .launch-art {
+    height: min(80vw, 45vh);
+    background-size: clamp(100%, 98vh, 210%) auto;
+    background-position: 86% center;
+  }
+  #launch::before { background: linear-gradient(0deg, #080c14 43%, transparent 74%); }
+  .launch-body { width: min(80vw, 400px); margin: 0 auto max(3vh, env(safe-area-inset-bottom)); }
+  #launch h1 { font-size: min(11vw, 6vh); }
+  .launch-name { margin: 1vh 0 2.4vh; }
+  #launch button { height: clamp(36px, 6.1vh, 62px); }
+  #launch [data-launch=sunset] { --disc: 1.35em; }
+  .launch-status { margin-top: 2.4vh; }
+}
+@media (max-height: 340px) and (orientation: landscape) {
+  .launch-name { margin: 4px 0 9px; }
+  .launch-status { margin-top: 8px; height: 22px; }
+  #launch button { height: 11vh; }
+}
+</style>
+</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="g_c2ad6536_1798537522332864000.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<!-- Render before the engine script. The exporter inlines the launcher, even on a cold cache. -->
+<section id="launch" aria-label="Touge Run">
+  <div class="launch-art"></div>
+  <a class="guia-credit" href="CREDITS.txt" target="_blank" rel="noopener">Macau · © OpenStreetMap contributors</a>
+  <div class="launch-body">
+    <h1><span>TOUGE</span> RUN</h1>
+    <div class="launch-name">山道疾走</div>
+    <div class="launch-actions">
+      <button type="button" data-launch="quick" data-en="QUICK PLAY" data-zh="快速試玩">快速試玩</button>
+      <button type="button" data-launch="macau" data-en="MACAU · GUIA" data-zh="澳門特別賽 · 東望洋">澳門特別賽 · 東望洋</button>
+      <button type="button" data-launch="sunset" data-en="SUNSET TRAFFIC" data-zh="日落車流">日落車流</button>
+      <button type="button" data-launch="mode" data-en="CUSTOM RACE" data-zh="自選模式">自選模式</button>
+      <button type="button" data-launch="series" data-en="WEEKLY &amp; CUPS" data-zh="週賽、駕照與盃賽">週賽、駕照與盃賽</button>
+      <button type="button" data-launch="daily" data-en="DAILY RALLY" data-zh="每日拉力挑戰">每日拉力挑戰</button>
+      <button type="button" data-launch="settings" data-en="SETTINGS" data-zh="設定">設定</button>
+    </div>
+    <div class="launch-status">
+      <div><span role="status"></span><output></output></div>
+      <progress aria-label="Loading"></progress>
+      <button id="launch-retry" type="button" hidden data-en="RETRY" data-zh="重新載入">重新載入</button>
+    </div>
+  </div>
+</section>
+<script>(function () {
+  'use strict';
+  const root = document.getElementById('launch');
+  const status = root.querySelector('[role=status]');
+  const output = root.querySelector('output');
+  const progress = root.querySelector('progress');
+  const retry = root.querySelector('#launch-retry');
+  const buttons = Array.from(root.querySelectorAll('[data-launch]'));
+  const query = new URLSearchParams(location.search);
+  const direct = ['track', 'car', 'dir', 's', 'daily', 'garage'].some(key => query.get(key)) ||
+    ['traffic', 'rally'].some(key => query.get(key) === '1');
+  const marks = {};
+  const text = (zh, en) => english ? en : zh;
+  const mark = key => {
+    if (!(key in marks)) {
+      marks[key] = Math.round(performance.now());
+      performance.mark('touge-' + key);
+      if (key === 'garage' && !failed) {
+        status.textContent = text('準備車房', 'Preparing garage');
+        progress.removeAttribute('value');
+        output.textContent = '360°';
+      }
+    }
+  };
+  let english = query.get('lang') === 'en';
+  let choice = '', claimed = false, failed = false;
+  try {
+    if (!query.has('lang')) english = localStorage.getItem('touge-language') === 'en';
+  } catch (_) { /* Storage can be disabled. */ }
+  function labels() {
+    root.lang = english ? 'en' : 'zh-HK';
+    root.querySelectorAll('button').forEach(button => {
+      button.textContent = text(button.dataset.zh, button.dataset.en);
+    });
+  }
+  function select(button) {
+    if (failed || direct || claimed) return;
+    choice = button.dataset.launch;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    status.textContent = text('準備中', 'Preparing') + ' · ' + button.textContent;
+    mark('selected');
+    if (marks.engine !== undefined) window.dispatchEvent(new Event('touge-launch'));
+  }
+  function keyboard(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (root.contains(event.target) && event.target.tagName === 'BUTTON') return;
+    event.preventDefault();
+    if (!event.repeat) (failed ? retry : buttons[0]).click();
+  }
+  let stall;
+  let downloaded = 0;
+  function watchDownload() {
+    clearTimeout(stall);
+    stall = setTimeout(fail, 30000);
+  }
+  function fail() {
+    if (!root.isConnected || failed) return;
+    clearTimeout(stall);
+    failed = true;
+    root.classList.add('failed');
+    output.textContent = '';
+    status.textContent = text('未能載入遊戲，請檢查網絡後再試。', 'Could not load. Check your connection and retry.');
+    retry.hidden = false;
+    mark('failed');
+  }
+  function close() {
+    if (!root.isConnected || failed) return;
+    clearTimeout(stall);
+    document.removeEventListener('keydown', keyboard, true);
+    root.remove();
+    document.getElementById('canvas').focus();
+  }
+  labels();
+  root.classList.toggle('direct', direct);
+  buttons.forEach(button => button.addEventListener('click', () => select(button)));
+  document.addEventListener('keydown', keyboard, true);
+  retry.addEventListener('click', () => {
+    try { sessionStorage.setItem('touge-retry', choice); } catch (_) {}
+    location.reload();
+  });
+  status.textContent = text('載入遊戲', 'Loading');
+  try {
+    const saved = sessionStorage.getItem('touge-retry');
+    sessionStorage.removeItem('touge-retry');
+    const previous = buttons.find(b => b.dataset.launch === saved);
+    if (previous) select(previous);
+  } catch (_) {}
+  window.__tougeStartup = {
+    marks, mark, fail, close,
+    progress(current, total) {
+      if (failed || marks.engine !== undefined) return;
+      if (current > downloaded) {
+        downloaded = current;
+        watchDownload();
+      }
+      if (!total) return;
+      progress.max = total;
+      progress.value = current;
+      output.textContent = Math.min(100, Math.floor(current * 100 / total)) + '%';
+      if (current >= total && !choice) status.textContent = text('啟動引擎', 'Starting engine');
+    },
+    take(lang) {
+      if (claimed) return '';
+      if (lang) {
+        // A stalled transfer may finish before the player presses Retry.
+        failed = false;
+        root.classList.remove('failed');
+        retry.hidden = true;
+        english = lang === 'en';
+        labels();
+        clearTimeout(stall);
+        mark('engine');
+      }
+      if (!choice && !direct) return 'pending';
+      claimed = true;
+      return choice;
+    },
+    ready() {
+      if (failed || claimed) return;
+      mark('showroom');
+      root.classList.add('ready');
+      root.classList.add('live');
+      output.textContent = '';
+      status.textContent = text('準備就緒', 'Ready');
+    }
+  };
+  watchDownload();
+  if (!direct) mark('menu');
+}());
+
+window.__tougeStartup.sizes = {"car_coupe":1194716,"car_hyper":1183468,"car_liner":1222988,"car_muscle":1151664,"car_pod":1215860,"car_sedan":1213388,"car_tofu":473244,"city":4348916,"course_trk01l":2271748,"course_trk02":894292,"course_trk02l":2615988,"course_trk03":1019004,"course_trk03l":2127048,"course_trk04":582752,"course_trk04l":1555388,"course_trk05":1038776,"course_trk05l":2257124,"course_trk06":1097048,"course_trk06l":2044052,"course_trk07":994968,"course_trk07l":2426564,"course_trk08":2232952,"course_trk09":1021976,"course_trk10":765536,"course_trk11":1076440,"course_trk12":987448,"course_trk13":1179032,"course_trk14":1074764,"course_trk15":7345124,"snow":1399348,"traffic":581312};</script>
+<script src="g_c2ad6536_1798537522332864000.js" onerror="window.__tougeStartup.fail()"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"g_c2ad6536_1798537522332864000","experimentalVK":false,"fileSizes":{"g_c2ad6536_1798537522332864000.pck":24368128,"g_c2ad6536_1798537522332864000.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = typeof Engine !== "undefined" && new Engine(GODOT_CONFIG);
+
+(function () {
+	if (!engine) { window.__tougeStartup.fail(); return; }
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		window.__tougeStartup.fail();
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				window.__tougeStartup.progress(current, total);
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+

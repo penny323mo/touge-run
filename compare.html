@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<link rel="icon" href="g_c2ad6536_1798537522332864000.icon.png">
+<link rel="apple-touch-icon" href="g_c2ad6536_1798537522332864000.apple-touch-icon.png">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1015">
+<title>Touge Run　R10　車身與光影實拍比較</title>
+<style>
+:root{color-scheme:dark;--ink:#0b1015;--line:#303a42;--muted:#a8b4bf;--red:#de3026;--amber:#ffc04d;--paper:#f6f7f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif}
+button,select,a{font:inherit;color:inherit;cursor:pointer}
+button,select{border:1px solid var(--line);border-radius:4px;background:#182127;min-height:44px;padding:8px 16px;font-weight:650}
+a{text-underline-offset:4px}
+button:is(:hover,:focus-visible),select:is(:hover,:focus-visible){border-color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+main,#sheet{margin:auto;max-width:1300px;padding:0 max(env(safe-area-inset-right),24px) 40px max(env(safe-area-inset-left),24px)}
+header,.row,nav,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.brand{position:relative;display:inline-flex;align-items:center;gap:12px;font:italic 950 23px/1.2 "Arial Narrow",Arial,sans-serif;letter-spacing:-.8px}
+.brand:before{content:"";width:8px;height:25px;transform:skewX(-16deg);background:var(--red);box-shadow:11px 0 var(--amber);margin-right:10px}
+header a,.go{display:flex;align-items:center;justify-content:center;font-size:15px;gap:20px;text-decoration:none;font-weight:700}
+header a,.sub{color:var(--muted)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3.3vw,44px);letter-spacing:-.035em;line-height:1.21}
+nav{margin:20px 0;justify-content:space-between}
+nav button{background:none;border:0;border-radius:0;color:var(--muted);padding:6px 6px 10px}
+nav button[aria-pressed=true]{border-bottom:3px solid var(--red);color:white}
+#choose{appearance:none;-webkit-appearance:none;max-width:100%;height:44px;padding:6px 40px 6px 13px;
+ background:linear-gradient(45deg,transparent 50%,var(--amber) 50%) right 20px center / 6px 6px no-repeat,
+ linear-gradient(135deg,var(--amber) 50%,transparent 50%) right 14px center / 6px 6px no-repeat,#182127}
+#previous,#next{min-width:44px}
+#views,.angles{gap:6px}
+#zoom{min-width:94px;background:transparent;color:var(--muted);font-size:14px}
+#zoom[aria-pressed=true]{border-color:#677787;color:var(--paper)}
+.frame.focused img{transform-origin:var(--cx) var(--cy);transform:scale(var(--scale))}
+#views button{font-size:15px;font-weight:550;padding-inline:14px}
+#views button[aria-pressed=true],#toggle[aria-pressed=true]{color:var(--ink);background:var(--amber);border-color:var(--amber)}
+.heading{justify-content:space-between;align-items:flex-end;margin:24px 0 15px}
+.micro{color:var(--amber);font:bold 12px/1.6 ui-monospace,Menlo,monospace;letter-spacing:1.8px}
+.frame{--split:50%;display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;isolation:isolate}
+figure{margin:0;position:relative;min-width:0;overflow:hidden;background:#151d25}
+figure img{display:block;width:100%;height:auto;aspect-ratio:844/390;object-fit:cover}
+figcaption{position:absolute;bottom:11px;left:11px;background:#111821ea;padding:4px 11px;border-left:4px solid var(--muted);font-weight:700;font-size:13px;line-height:1.45}
+figure.new figcaption{border-color:var(--amber);right:11px;left:auto}
+.frame .wipe{display:none}
+.frame.wiping{display:block}
+.frame.wiping .new{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+.frame.wiping .wipe{display:block}
+#line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none;box-shadow:0 0 12px #0008}
+#line:after{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);content:"‹  ›";white-space:pre;line-height:42px;text-align:center;width:42px;background:#f5f7f9;color:#101417;border-radius:50%;box-shadow:0 2px 14px #0009;font:bold 24px/42px Arial}
+input[type=range]{z-index:2;position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:.001;cursor:ew-resize;touch-action:pan-y}
+.frame:focus-within{outline:3px solid var(--amber)}
+.tools{margin:15px 0 20px;justify-content:space-between}
+.go{border-radius:4px;color:white;background:#cf271e;min-height:48px;padding:10px 22px;border-bottom:3px solid var(--amber)}
+.reason{font-size:clamp(16px,1.7vw,22px);line-height:1.5}
+.sub{font-size:14px;margin-top:7px}
+.detail{padding:15px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.detail .row{justify-content:space-between}
+.sources{display:flex;gap:17px;flex-wrap:wrap}
+.detail p{margin-top:9px}
+#sheet{display:none}
+.sheet main{display:none}
+.sheet #sheet{display:block;max-width:none;padding:24px 30px 30px}
+.print-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.print-row figure{aspect-ratio:2.72}
+.print-row img{height:100%;object-fit:cover;object-position:center}
+.print-row .crop img{width:163%;height:163%;position:absolute;left:-31.5%;top:-31.5%;object-fit:cover}
+.print-heading{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}
+.print-heading b{font-size:22px;font-style:italic}
+.print-heading span{font-size:16px;color:var(--muted)}
+.sheet .brand{margin-bottom:12px}
+.sheet .micro{float:right;font-size:15px}
+.sheet h1{font-size:32px}
+.sheet figcaption{font-size:16px}
+@media(max-width:760px){
+ main{padding-left:max(env(safe-area-inset-left),14px);padding-right:max(env(safe-area-inset-right),14px)}
+ header{padding:12px 0}.brand{font-size:19px}nav{margin:10px 0;gap:8px}nav .row{gap:9px}
+ #zoom{min-width:78px;padding:6px 9px}#choose{width:100%}.heading{margin:14px 0 12px;gap:12px}#views button{padding:6px 12px}
+ .frame{grid-template-columns:1fr;gap:5px}figcaption{font-size:12px;bottom:7px;left:7px}figure.new figcaption{right:7px}
+ .tools{gap:9px;margin:12px 0}.tools button{font-size:14px;padding:7px 12px}.tools .row{gap:7px}
+ .go{font-size:14px;padding:8px 14px;min-height:44px;gap:12px}.detail .row{gap:9px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ header{display:none}main{padding-top:5px}nav{margin:4px 0}nav #choose{width:auto}
+ .heading{margin:4px 0 7px;align-items:center}.heading .micro{display:none}h1{font-size:24px}
+ .frame:not(.wiping){grid-template-columns:1fr 1fr}.tools{margin:9px 0}
+ .frame.wiping{max-width:max(260px,calc((100vh - 174px) * 2.16));margin:auto}
+ @supports(height:100dvh){.frame.wiping{max-width:max(260px,calc((100dvh - 174px) * 2.16))}}
+}
+</style>
+</head>
+<body>
+<main>
+ <header><a class="brand" href="sunset.html">R10 實錄 · 睇新版 ↗</a><a id="home" href="./">進入遊戲 ↗</a></header>
+ <nav aria-label="實拍分類">
+  <div class="row"><button data-type="fleet" aria-pressed="true">車款對照</button><button data-type="scenes" aria-pressed="false">光影與賽道</button></div>
+  <select aria-label="揀選車款或場景" id="choose"></select>
+ </nav>
+ <div class="heading row">
+  <div aria-live="polite"><p class="micro" id="conditions"></p><h1 id="title"></h1></div>
+  <div class="row angles">
+   <div id="views" class="row" role="group" aria-label="車身角度"></div>
+   <button id="zoom" aria-pressed="true" aria-label="兩邊同時放大車身">2× 車身</button>
+  </div>
+ </div>
+ <section class="frame" aria-label="同一場景改動前後">
+  <figure><img id="a" alt="改動前遊戲截圖"><figcaption>改動前</figcaption></figure>
+  <figure class="new"><img id="b" alt="升級後遊戲截圖"><figcaption>R10 升級後</figcaption></figure>
+  <input class="wipe" id="split" type="range" min="0" max="100" value="50" aria-label="調整新舊畫面分隔位置">
+  <span class="wipe" id="line"></span>
+ </section>
+ <div class="tools">
+  <div class="row"><button id="previous" aria-label="上一組">‹</button><button id="toggle" aria-pressed="false">拉動比較</button><button id="next" aria-label="下一組">›</button></div>
+  <a id="drive" class="go">360° 睇車　↗</a>
+ </div>
+ <div class="detail">
+  <div class="row"><p class="reason" id="reason" style="color:white"></p>
+   <div class="sources"><a id="watch" style="color:var(--amber);font-size:14px;line-height:44px" href="drive.html">▶ 行駛實錄</a><a id="original">原圖 · 改動前</a><a id="current">原圖 · 升級後</a></div>
+  </div>
+  <p id="notes"></p>
+  <p id="hashes"></p><a href="sunset.html" style="display:inline-block;line-height:44px;color:var(--amber)">睇 R11 山道同車流 ↗</a>
+ </div>
+</main>
+<div id="sheet"></div>
+<script>
+'use strict'
+const data = {"hashes":["abed0f645743583bae03e0797226795024f766ac991c3fd0d5e174a9974fe7c4","fa916039b39659e3aecc8b6f70a4a315da27fc5d76cd1cd3622b8b6e83bb053b"],"rows":[{"id":"fleet-muscle-side","car":"muscle","track":"TRK-01","metres":62,"angle":40,"time":[1900,1948],"draws":[184,174],"sha256":["1910b32fa58f1fb04cead0ab31121749e2a47d2b02a90e625bc860f31e4ac9cd","21c864ac634257270372ec082ff4fccfc9bc54329ac22c277ee6bd2b09975c03"],"title":"V8 MUSCLE","reason":"加長車頭、四圓燈、寬車肩同四出尾喉。","view":"斜後","group":"fleet","files":["views/1910b32fa58f1fb04cea.jpg","views/21c864ac634257270372.jpg"]},{"id":"fleet-muscle-front","car":"muscle","track":"TRK-01","metres":62,"angle":139,"time":[1932,1875],"draws":[181,171],"sha256":["0f98e71782702548c38af7e4634cf99e814ad2ea38c147629c2942b1cfbbfbe9","418922700c5d40642fd67cf35bf55f7ef34a6776b9665e2b0a4824da0ec428fa"],"title":"V8 MUSCLE","reason":"加長車頭、四圓燈、寬車肩同四出尾喉。","view":"斜前","group":"fleet","files":["views/0f98e71782702548c38a.jpg","views/418922700c5d40642fd6.jpg"]},{"id":"fleet-coupe-side","car":"coupe","track":"TRK-01","metres":62,"angle":40,"time":[1881,1923],"draws":[181,174],"sha256":["ff41f1f5fcfa04993ceeb52d74ac9e46c7877d1adb1371fe958059f3a5fc9029","99c7a2bdb9e59ac43a866c8c718760f272d624dab89b312ba003d174cd32fe2e"],"title":"SPORT COUPE","reason":"雙門快背、四圓尾燈、翼子板出風口同上翹尾唇。","view":"斜後","group":"fleet","files":["views/ff41f1f5fcfa04993cee.jpg","views/99c7a2bdb9e59ac43a86.jpg"]},{"id":"fleet-coupe-front","car":"coupe","track":"TRK-01","metres":62,"angle":139,"time":[1909,1932],"draws":[178,171],"sha256":["bba03cd261e168772c6ed262e6e5d3d01acba0757fd9aecf6b8c70d27c27d0a5","e735b32a2137c5a20630c90fc8204c2d7b45c070face7673170cac8599cd2633"],"title":"SPORT COUPE","reason":"雙門快背、四圓尾燈、翼子板出風口同上翹尾唇。","view":"斜前","group":"fleet","files":["views/bba03cd261e168772c6e.jpg","views/e735b32a2137c5a20630.jpg"]},{"id":"fleet-hyper-side","car":"hyper","track":"TRK-01","metres":62,"angle":40,"time":[1916,1947],"draws":[185,174],"sha256":["ba77a3a5be19541df2a8c12aa357dc70506d204886adc5021d5dda23d7075495","d8aed47f15a6d35d5a43c3cab9a91b9f3cfadcf857150102987fa5656c73478e"],"title":"HYPER GT","reason":"低車頭、側入風口、引擎蓋散熱片同雙支架尾翼。","view":"斜後","group":"fleet","files":["views/ba77a3a5be19541df2a8.jpg","views/d8aed47f15a6d35d5a43.jpg"]},{"id":"fleet-hyper-front","car":"hyper","track":"TRK-01","metres":62,"angle":139,"time":[1922,1925],"draws":[182,171],"sha256":["ec5e6c2d50bd3b39e8505cde2a10ba41e17d1ccea19daa6105f556c89f438f12","a8cca8cdbcdccb7f36462c5837eb5f93bffd91e3087ff1085eda0acb1102d416"],"title":"HYPER GT","reason":"低車頭、側入風口、引擎蓋散熱片同雙支架尾翼。","view":"斜前","group":"fleet","files":["views/ec5e6c2d50bd3b39e850.jpg","views/a8cca8cdbcdccb7f3646.jpg"]},{"id":"fleet-sedan-side","car":"sedan","track":"TRK-01","metres":62,"angle":40,"time":[1892,1947],"draws":[193,174],"sha256":["938a5a8ab50f24b79f873c3cf29bbb12a8a4a0650f4eab0f8d56106d0375fde4","acd518ceaebd9cd590c8ed0120d4970a62f87d87183239741b850bbbf79ab5f2"],"title":"STREET SEDAN","reason":"四門三廂、古銅輪圈，燈組向車側延伸。","view":"斜後","group":"fleet","files":["views/938a5a8ab50f24b79f87.jpg","views/acd518ceaebd9cd590c8.jpg"]},{"id":"fleet-sedan-front","car":"sedan","track":"TRK-01","metres":62,"angle":139,"time":[1914,1851],"draws":[190,171],"sha256":["4b68bdde68d4dac52d3405089c5b238e40ade20e976f88cf5f4fb1b063cc6fae","cd9088ebe079cb5e5fdab0ad969f7aac6a5d0bfc0d48f598e085188a3e3229b5"],"title":"STREET SEDAN","reason":"四門三廂、古銅輪圈，燈組向車側延伸。","view":"斜前","group":"fleet","files":["views/4b68bdde68d4dac52d34.jpg","views/cd9088ebe079cb5e5fda.jpg"]},{"id":"fleet-pod-side","car":"pod","track":"TRK-01","metres":62,"angle":40,"time":[1894,1938],"draws":[182,174],"sha256":["b53de493e2419544591b607fd7b9c87403c92b27add853193aba54a2156da2fb","82117d3cd762403439d70f2d0bcff283bdbe0609031e20950493309e42d19588"],"title":"AERO POD","reason":"收短車頂同後窗，換成三門斜背、低身入風口同雙支架尾翼。","view":"斜後","group":"fleet","files":["views/b53de493e2419544591b.jpg","views/82117d3cd762403439d7.jpg"]},{"id":"fleet-pod-front","car":"pod","track":"TRK-01","metres":62,"angle":139,"time":[1916,1914],"draws":[179,171],"sha256":["c1b5ac103b5cef91162e48c1a9626f0b57fa2ca7fcf551b6608323b396eb4b4d","8d8f372d96d1d0507869b19c693d82640a44251a7b45986fc5a09776ad1d3e8d"],"title":"AERO POD","reason":"收短車頂同後窗，換成三門斜背、低身入風口同雙支架尾翼。","view":"斜前","group":"fleet","files":["views/c1b5ac103b5cef91162e.jpg","views/8d8f372d96d1d0507869.jpg"]},{"id":"fleet-liner-side","car":"liner","track":"TRK-01","metres":62,"angle":40,"time":[1932,1906],"draws":[175,174],"sha256":["4ec715e4ef079b0a1195fb65388d48d4896b164ff41cea1b059b819b977c8b1a","4f5dbddecd8a209d48f394229ee2c22a9654106be79128de254fbcaeb4275e3d"],"title":"STREAMLINER","reason":"修長低頂、密輻輪圈同貫穿式尾燈。","view":"斜後","group":"fleet","files":["views/4ec715e4ef079b0a1195.jpg","views/4f5dbddecd8a209d48f3.jpg"]},{"id":"fleet-liner-front","car":"liner","track":"TRK-01","metres":62,"angle":139,"time":[1909,1892],"draws":[172,171],"sha256":["54015e7b515c991ea2c1e7d326ad38e38b91ff62d23675bfdd3e7ea69289fbc9","187d351242ff30af458b98630f34c7070068a658e0236abc255d931fcf7b06be"],"title":"STREAMLINER","reason":"修長低頂、密輻輪圈同貫穿式尾燈。","view":"斜前","group":"fleet","files":["views/54015e7b515c991ea2c1.jpg","views/187d351242ff30af458b.jpg"]},{"id":"fleet-tofu-side","car":"tofu","track":"TRK-01","metres":62,"angle":40,"time":[1916,1916],"draws":[188,179],"sha256":["018ad5b1232630b977895f5629568617ade89592f476938b17e1c1c574d43ebd","ffdb661d927ca68d6320baff0e8afe3b50e32966cee86d5d0a67ebbcabe2ebdb"],"title":"TOFU HATCH","reason":"自家製黑白三門斜背、深色八輻輪圈。入 360° 車房，撳「頭燈」試揭燈。","view":"斜後","group":"fleet","files":["views/018ad5b1232630b97789.jpg","views/ffdb661d927ca68d6320.jpg"]},{"id":"fleet-tofu-front","car":"tofu","track":"TRK-01","metres":62,"angle":139,"time":[1939,1870],"draws":[185,176],"sha256":["5c2e49d4030d581b533ef7b4faa35d88a0877dbcf72401d3dfb0e358c2651210","44860c9a83002a0d6dc24b0badf76b81706cc89cfc0a0e1bc8b5f2e32d5fcef1"],"title":"TOFU HATCH","reason":"自家製黑白三門斜背、深色八輻輪圈。入 360° 車房，撳「頭燈」試揭燈。","view":"斜前","group":"fleet","files":["views/5c2e49d4030d581b533e.jpg","views/44860c9a83002a0d6dc2.jpg"]},{"id":"scenes-straight","car":"gt","track":"TRK-01","metres":62,"angle":0,"time":[1893,1897],"draws":[239,244],"sha256":["d36bebd15f0fe17f0e586eaff2b1ccedca707c6ada3c6237d6e299d0aa15302a","925821932e024e499a2ba31272e0e7370b3e81caf8464174127d52d1cabd3b3c"],"title":"日光山脊","reason":"後窗映住天空，車尾肩線同牌座由暗位分開。","view":"賽道","group":"scenes","files":["views/d36bebd15f0fe17f0e58.jpg","views/925821932e024e499a2b.jpg"]},{"id":"scenes-forest","car":"gt","track":"TRK-02","metres":160,"angle":0,"time":[1931,1883],"draws":[230,235],"sha256":["b88d2ca520ccd077af0cd1a1f03344eb2e3555412477b4e18276f576dd6cf74a","559cc8eb24ba257f44e4b649c1df1edb699e279db50bbb3b35e9a54281ec5db7"],"title":"樹蔭","reason":"留意樹冠遮住反光嘅位置，同埋路面明暗交界。","view":"賽道","group":"scenes","files":["views/b88d2ca520ccd077af0c.jpg","views/559cc8eb24ba257f44e4.jpg"]},{"id":"scenes-summit","car":"gt","track":"TRK-01","metres":90,"angle":0,"time":[1848,1917],"draws":[234,239],"sha256":["bb29f6e55feafba1ff0b8e6d43b7356e98befba95b54cda828601c91e0ac0bb7","be1f10afc46b6e2ce8143a90468ab2c04dfc1c52adc51580d294dbeebcd40c8f"],"title":"黃昏","reason":"暖色天空同陰影交界，車窗同金屬反光各有層次。","view":"賽道","group":"scenes","files":["views/bb29f6e55feafba1ff0b.jpg","views/be1f10afc46b6e2ce814.jpg"]},{"id":"scenes-showcase","car":"gt","track":"TRK-04","metres":65,"angle":36,"time":[1833,1833],"draws":[224,229],"sha256":["e3e4a41da51fa8675b9cab9921e8d58671edb056a06dbcb47f3e8e20c1ee8027","e81c5b39c82e3dcf64d44ca381a54332c47c13a156224a0a704afcb7712c5c6e"],"title":"雨夜街燈","reason":"斜後方望車肩、濕路反光同街燈。","view":"賽道","group":"scenes","files":["views/e3e4a41da51fa8675b9c.jpg","views/e81c5b39c82e3dcf64d4.jpg"]},{"id":"scenes-tunnel","car":"gt","track":"TRK-13","metres":643,"angle":0,"time":[1933,1830],"draws":[224,229],"sha256":["504ae808b34ccddabcfa6e3d758df13dca078edda12c2b76a2510a972cac879e","5bcc5ffcaf3065db9cec95f269c919792808e2c18a8168c3a6f2f0cda74af9e3"],"title":"隧道","reason":"入隧道後，玻璃收起室外日光，車燈仍然可見。","view":"賽道","group":"scenes","files":["views/504ae808b34ccddabcfa.jpg","views/5bcc5ffcaf3065db9cec.jpg"]}]}
+const byId = id => document.getElementById(id)
+const params = new URLSearchParams(location.search)
+const base = './'
+const select = byId('choose')
+// Match the numbers on the garage turntable, even in albums that omit cars.
+const garageSlot = { gt:'01', coupe:'02', muscle:'03', sedan:'04', tofu:'05', hyper:'06', pod:'07', liner:'08' }
+const frame = document.querySelector('.frame')
+const typeButtons = [...document.querySelectorAll('[data-type]')]
+let active = data.rows.find(r => r.id === location.hash.slice(1)) || data.rows[0]
+
+let zoomed = true
+function focusCar() {
+ const fleet=active.group==='fleet'
+ const factor=active.angle===90 ? 1.4 : 2
+ const control=byId('zoom')
+ control.hidden=!fleet
+ control.setAttribute('aria-pressed',zoomed)
+ control.textContent=zoomed ? factor+'× 車身' : '1× 全圖'
+ frame.classList.toggle('focused',fleet&&zoomed)
+ frame.style.setProperty('--scale',factor)
+ frame.style.setProperty('--cx',active.angle===40?'44%':active.angle===139?'56%':'50%')
+ frame.style.setProperty('--cy',active.angle===0?'96%':'56%')
+}
+byId('zoom').onclick=()=>{
+ zoomed=!zoomed
+ focusCar()
+}
+function view(row) {
+ active = row
+ focusCar()
+ const group = row.group
+ typeButtons.forEach(b => b.setAttribute('aria-pressed',b.dataset.type===group))
+ const list = data.rows.filter(r => r.group === group)
+ const names = new Map(list.map(r=>[r.title, r.car]))
+ select.replaceChildren(...Array.from(names, ([name,car],i)=>{
+   const number = group==='fleet' ? garageSlot[car] : String(i+1).padStart(2,'0')
+   return new Option(number+'　'+name,name)
+ }))
+ select.value = row.title
+ byId('title').textContent = row.title
+ byId('conditions').textContent = row.track+'　/　'+row.metres+' M　/　'+row.angle+'°'
+ const views = group==='fleet'?list.filter(r=>r.car===row.car):[]
+ byId('views').replaceChildren(...views.map(v=>{
+   const b=document.createElement('button')
+   b.textContent=v.view
+   b.setAttribute('aria-pressed',row.id===v.id)
+   b.addEventListener('click',()=>view(v))
+   return b
+ }))
+ byId('a').src=byId('original').href=row.files[0]
+ byId('b').src=byId('current').href=row.files[1]
+ byId('a').alt=row.title+' '+row.view+'改動前遊戲原圖'
+ byId('b').alt=row.title+' '+row.view+'升級後遊戲原圖'
+ byId('reason').textContent=row.reason
+ byId('notes').textContent='同一車款、路段、鏡頭、天氣及畫質，車速 0 km/h。兩次取樣相差 '+Math.abs(row.time[1]-row.time[0])+' ms。雲層、雨點、計時器會隨時間移動。'
+ byId('hashes').textContent='WebKit　844 × 390　·　'+data.hashes.map(x=>x.slice(0,8)).join(' → ')+'　·　遊戲實拍，手機畫面模擬'
+ byId('drive').href=base+'?garage='+row.car
+ byId('home').href=base
+ byId('watch').hidden=group!=='fleet'
+ byId('watch').parentNode.style.alignItems='center'
+ byId('watch').href='drive.html?view='+(row.angle===139?'front':'side')+'#'+row.car
+ if(location.protocol!=='file:')history.replaceState(null,'','#'+row.id)
+}
+function pick(title) {
+ const opts=data.rows.filter(r=>r.group===active.group&&r.title===title)
+ view(opts.find(r=>r.view===active.view)||opts[0])
+}
+function step(n) {
+ const index = (select.selectedIndex+n+select.length)%select.length
+ pick(select.options[index].value)
+}
+typeButtons.forEach(b=>b.addEventListener('click',()=>view(data.rows.find(r=>r.group===b.dataset.type))))
+select.addEventListener('change',()=>pick(select.value))
+byId('previous').onclick=()=>step(-1)
+byId('next').onclick=()=>step(1)
+byId('toggle').onclick=()=>{
+ const on=frame.classList.toggle('wiping')
+ byId('toggle').textContent=on?'並排比較':'拉動比較'
+ byId('toggle').setAttribute('aria-pressed',on)
+ byId('split').value=50
+ frame.style.setProperty('--split','50%')
+}
+byId('split').oninput=e=>frame.style.setProperty('--split',e.target.value+'%')
+view(active)
+if(params.has('sheet')){
+ const kind=params.get('sheet')
+ document.body.classList.add('sheet')
+ const holder=byId('sheet')
+ holder.innerHTML='<span class="micro">WEBGL　/　844 × 390</span><div class="brand">TOUGE RUN　/　R10</div><h1></h1><p class="sub"></p>'
+ const fleet=kind!=='lights'
+ holder.querySelector('h1').textContent=fleet?'七款車身　／　遊戲實拍':'車身光影　／　遊戲實拍'
+ holder.querySelector('p').textContent=fleet?'TRK-01　·　62 米定點　·　同一角度，兩邊等比例放大':'同一車款、天氣、地點及鏡頭　·　兩邊等比例裁切'
+ const rows=data.rows.filter(r=>fleet?r.group==='fleet'&&r.view===(kind==='front'?'斜前':'斜後')&&r.car!=='gt':['scenes-straight','scenes-forest','scenes-summit','scenes-showcase','scenes-tunnel'].includes(r.id))
+ for(const r of rows) {
+  const header=document.createElement('div')
+  header.className='print-heading'
+  const name=document.createElement('b')
+  name.textContent=r.title
+  const sub=document.createElement('span')
+  sub.textContent=r.track+'　/　'+r.angle+'°　·　'+Math.abs(r.time[0]-r.time[1])+' ms 取樣差'
+  header.append(name,sub)
+  const pair=frame.cloneNode(true)
+  pair.className='print-row'
+  pair.querySelectorAll('.wipe').forEach(w=>w.remove())
+  pair.querySelectorAll('img').forEach((img,i)=>{
+   img.removeAttribute('id')
+   img.src=r.files[i]
+   if(fleet)img.parentElement.classList.add('crop')
+  })
+  holder.append(header,pair)
+ }
+}
+</script>
+</body>
+</html>

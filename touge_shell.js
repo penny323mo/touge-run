@@ -1,0 +1,255 @@
+// TougeRun web shell additions (loaded via export html/head_include, before the engine).
+(function () {
+  // Allow content under the notch so safe-area insets are meaningful; block pinch/double-tap zoom.
+  function fixViewport() {
+    var m = document.querySelector('meta[name="viewport"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'viewport'; document.head.appendChild(m); }
+    m.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+  }
+  fixViewport();
+  // An invited preview can carry its deployment-scoped invitation in the fragment.
+  // Keep game links free of other URL parameters (debug starts, car overrides, etc.).
+  window.__tougeShareDaily = function (day, text, title, copyLabel, closeLabel, metres, splits, splitLabel) {
+    var url = new URL(location.pathname, location.origin);
+    url.searchParams.set('daily', day);
+    if (Number.isSafeInteger(metres) && metres >= 0 && metres <= 999999999) {
+      url.searchParams.set('target', String(metres));
+    }
+    var invite = new URLSearchParams(location.hash.slice(1)).get('invite');
+    if (location.hostname.endsWith('.vercel.app') && invite && /^[a-zA-Z0-9_-]{16,128}$/.test(invite)) {
+      url.searchParams.set('_vercel_share', invite);
+      url.hash = 'invite=' + invite;
+    }
+    offerLink(url, text, title, copyLabel, closeLabel, splits, splitLabel, 'splits');
+  };
+
+  // Start from a clean route. Never forward debugging options, invitation
+  // parameters, a friend's previous result, a token or a private fragment.
+  window.__tougeShareLap = function (route, text, title, copyLabel, closeLabel, gates, gatesLabel) {
+    var lap = JSON.parse(route);
+    var url = new URL(location.pathname, location.origin);
+    url.searchParams.set('track', lap.track);
+    url.searchParams.set('car', lap.car);
+    if (lap.reverse) url.searchParams.set('dir', 'rev');
+    if (lap.time) url.searchParams.set('time', lap.time);
+    if (lap.weather) url.searchParams.set('weather', lap.weather);
+    url.searchParams.set('beat', String(lap.ms));
+    offerLink(url, text, title, copyLabel, closeLabel, gates, gatesLabel, 'gates');
+  };
+
+  function offerLink(url, text, title, copyLabel, closeLabel, splits, splitLabel, key) {
+    var lap = key === 'gates';
+    var payload = { title: title, text: text, url: url.href };
+    function showLink() {
+      if (document.querySelector('#touge-share-dialog')) { return; }
+      var dialog = document.createElement('dialog');
+      dialog.id = 'touge-share-dialog';
+      dialog.setAttribute('aria-label', title);
+      if (lap) {
+        dialog.className = 'lap-invite';
+        var route = document.createElement('p');
+        route.textContent = text;
+        dialog.appendChild(route);
+      }
+      var label = document.createElement('label');
+      label.textContent = title;
+      var input = document.createElement('input');
+      input.value = url.href;
+      input.readOnly = true;
+      label.appendChild(input);
+      dialog.appendChild(label);
+      if (splits) {
+        var option = document.createElement('label');
+        var checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.onchange = function () {
+          if (checkbox.checked) { url.searchParams.set(key, splits); }
+          else { url.searchParams.delete(key); }
+          payload.url = input.value = url.href;
+        };
+        option.append(checkbox, splitLabel);
+        dialog.appendChild(option);
+      }
+      function action(caption, fn) {
+        var button = document.createElement('button');
+        button.textContent = caption;
+        button.onclick = fn;
+        dialog.appendChild(button);
+      }
+      if (navigator.share) {
+        action(title, function () {
+          navigator.share(payload).then(function () { dialog.close(); }).catch(function () { input.select(); });
+        });
+      }
+      action(copyLabel, function () {
+        input.select();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(lap ? url.href : text + '\n' + url.href).then(function () { dialog.close(); }).catch(function () { input.select(); });
+        }
+      });
+      action(closeLabel, function () { dialog.close(); });
+      dialog.onclose = function () { dialog.remove(); };
+      document.body.appendChild(dialog);
+      dialog.showModal();
+      input.select();
+    }
+    if (!lap && !splits && navigator.share && navigator.userActivation && navigator.userActivation.isActive) {
+      navigator.share(payload).catch(function (error) { if (error.name !== 'AbortError') { showLink(); } });
+    } else { showLink(); }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    fixViewport();
+    var p = document.createElement('div');
+    p.id = 'touge-safe-probe';
+    document.body.appendChild(p);
+  });
+  window.__tougeSafeArea = function () {
+    var p = document.getElementById('touge-safe-probe');
+    var cs = p ? getComputedStyle(p) : null;
+    var f = function (k) { return cs ? parseFloat(cs[k]) || 0 : 0; };
+    return { top: f('paddingTop'), right: f('paddingRight'), bottom: f('paddingBottom'), left: f('paddingLeft'),
+             innerWidth: window.innerWidth, innerHeight: window.innerHeight, dpr: window.devicePixelRatio };
+  };
+  // iOS Safari: suppress gesture zoom and long-press menus that would steal touches mid-drive.
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) {
+    document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  // Tilt steering: latest gravity reading from the motion sensor, in device axes. iOS only hands it
+  // out after DeviceMotionEvent.requestPermission() is called inside a real tap, and the game's own
+  // buttons fire outside the DOM event, so the request is made here on the next touchend / click.
+  var tilt = { state: 'off', ax: 0, ay: 0, want: false, asked: false, timer: 0 };
+  function onMotion(e) {
+    var a = e.accelerationIncludingGravity;
+    if (!a || a.x === null || a.y === null) { return; }
+    tilt.ax = a.x; tilt.ay = a.y; tilt.state = 'on';
+  }
+  function startTilt() {
+    window.addEventListener('devicemotion', onMotion);
+    if (tilt.state !== 'on') { tilt.state = 'waiting'; }
+    clearTimeout(tilt.timer);
+    tilt.timer = setTimeout(function () { if (tilt.want && tilt.state === 'waiting') { tilt.state = 'nosensor'; } }, 2500);
+  }
+  function askTilt() {
+    if (!tilt.want || tilt.asked || tilt.state === 'on' || tilt.state === 'denied') { return; }
+    if (typeof DeviceMotionEvent === 'undefined') { tilt.state = 'unsupported'; return; }
+    tilt.asked = true;
+    if (typeof DeviceMotionEvent.requestPermission === 'function') {
+      DeviceMotionEvent.requestPermission().then(function (r) {
+        if (r === 'granted') { startTilt(); } else { tilt.state = 'denied'; }
+      }).catch(function () { tilt.asked = false; tilt.state = 'needs_tap'; });
+    } else {
+      startTilt();
+    }
+  }
+  ['touchend', 'click'].forEach(function (t) { document.addEventListener(t, askTilt, true); });
+  window.__tougeTilt = {
+    enable: function () {
+      if (tilt.want) { return; }
+      tilt.want = true;
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        tilt.state = 'needs_tap';        // asked on the next tap
+      } else {
+        askTilt();
+      }
+    },
+    disable: function () {
+      tilt.want = false; tilt.asked = false; tilt.state = 'off'; tilt.ax = 0; tilt.ay = 0;
+      clearTimeout(tilt.timer);
+      window.removeEventListener('devicemotion', onMotion);
+    },
+    packed: function () {
+      return tilt.state + ',' + tilt.ax + ',' + tilt.ay + ',' + (window.innerWidth >= window.innerHeight ? 1 : 0);
+    }
+  };
+
+  // Online rooms (two players): a dumb message pipe; the room rules live in the game (NetRoom).
+  // Several named channels at once (the room page listens to every room slot). Transport: Supabase
+  // Realtime broadcast when TOUGE_NET is configured (cross-device), otherwise a BroadcastChannel
+  // (tabs of the same browser: local testing). Messages are short JSON strings.
+  // Supabase Realtime (broadcast only: no tables, no accounts). The publishable key is public by design.
+  // Project shared with Penny's other Supabase project (free plan: two projects); channels are "touge-*".
+  var TOUGE_NET = { url: 'https://djbhipofzbonxfqriovi.supabase.co', key: 'sb_publishable_DX7aNwHHI7tb6RUiWWe0qg_qPzuLcld' };
+  if (/[?&]net=local\b/.test(location.search)) { TOUGE_NET = { url: '', key: '' }; }   // dev: same-browser tabs only
+  var SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  var chans = {};            // name -> { inbox, state, bc, ch, bye }
+  var client = null;
+  var sbState = 'idle';      // idle | loading | ready | error
+  var sbWaiting = [];
+  function clean(name) { return String(name).replace(/[^0-9A-Za-z_-]/g, '').slice(0, 24); }
+  function push(c, m) { if (typeof m === 'string' && m.length < 2000 && c.inbox.length < 500) { c.inbox.push(m); } }
+  function withSupabase(done) {
+    if (sbState === 'ready') { done(); return; }
+    sbWaiting.push(done);
+    if (sbState === 'loading') { return; }
+    sbState = 'loading';
+    var sc = document.createElement('script');
+    sc.src = SUPABASE_JS; sc.async = true;
+    sc.onload = function () {
+      if (!window.supabase || !window.supabase.createClient) { sbState = 'error'; return; }
+      client = window.supabase.createClient(TOUGE_NET.url, TOUGE_NET.key, { auth: { persistSession: false } });
+      sbState = 'ready';
+      var w = sbWaiting; sbWaiting = [];
+      w.forEach(function (f) { f(); });
+    };
+    sc.onerror = function () { sbState = 'error'; };
+    document.head.appendChild(sc);
+  }
+  function closeChan(c) {
+    if (c.bc) { c.bc.close(); c.bc = null; }
+    if (c.ch && client) { client.removeChannel(c.ch); c.ch = null; }
+    c.state = 'closed';
+  }
+  window.__tougeNet = {
+    open: function (name) {
+      name = clean(name);
+      if (chans[name]) { closeChan(chans[name]); }
+      var c = { inbox: [], state: 'closed', bc: null, ch: null, bye: '' };
+      chans[name] = c;
+      if (TOUGE_NET.url && TOUGE_NET.key) {
+        c.state = 'connecting';
+        withSupabase(function () {
+          if (chans[name] !== c) { return; }
+          c.ch = client.channel('touge-' + name, { config: { broadcast: { self: false, ack: false } } });
+          c.ch.on('broadcast', { event: 'm' }, function (e) { if (e && e.payload) { push(c, e.payload.d); } });
+          c.ch.subscribe(function (st) {
+            if (st === 'SUBSCRIBED') { c.state = 'open'; }
+            else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { c.state = 'error'; }
+          });
+        });
+        setTimeout(function () { if (sbState === 'error' || sbState === 'loading') { c.state = 'error'; } }, 12000);
+      } else if (typeof BroadcastChannel !== 'undefined') {
+        c.bc = new BroadcastChannel('touge-' + name);
+        c.bc.onmessage = function (e) { push(c, e.data); };
+        c.state = 'open';
+      } else {
+        c.state = 'error';
+      }
+    },
+    send: function (name, msg) {
+      var c = chans[clean(name)];
+      if (!c || c.state !== 'open') { return; }
+      if (c.bc) { c.bc.postMessage(msg); }
+      else if (c.ch) { c.ch.send({ type: 'broadcast', event: 'm', payload: { d: msg } }); }
+    },
+    setBye: function (name, msg) { var c = chans[clean(name)]; if (c) { c.bye = msg; } },
+    drain: function (name) {
+      var c = chans[clean(name)];
+      if (!c) { return '[]'; }
+      var a = c.inbox; c.inbox = []; return JSON.stringify(a);
+    },
+    status: function (name) {
+      var c = chans[clean(name)];
+      return (c ? c.state : 'closed') + (TOUGE_NET.url ? '' : ':local');
+    },
+    close: function (name) {
+      var c = chans[clean(name)];
+      if (c) { closeChan(c); delete chans[clean(name)]; }
+    }
+  };
+  window.addEventListener('pagehide', function (event) {
+    if (event.persisted) { return; }
+    Object.keys(chans).forEach(function (k) { var c = chans[k]; if (c.state === 'open' && c.bye) { window.__tougeNet.send(k, c.bye); } });
+  });
+})();
