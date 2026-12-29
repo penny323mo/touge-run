@@ -1,0 +1,53 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+6cbd5a05.dirty","built_utc":"2026-12-29T06:29:40Z","commit":"6cbd5a0533537fa8316f456c522e10e45b73586f","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_6cbd5a05_1798525780630093000/","version":"0.1.0-m0"}
+[timing] frame 1: 69 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 81 ms after _ready start, - ms after START, this frame 16 ms
+PASS  boot_settles_on_ground
+      · pos (0.0, 0.002326, 40.0) on_ground true
+PASS  straight_line_acceleration
+      · after 5 s: 133.0 km/h, moved 103.1 m, airborne frames 0, x drift 0.000
+PASS  reset_returns_to_spawn
+PASS  wall_collision_no_tunnel_no_launch_not_stuck
+      · impact ≈61 km/h, min x -6.55, max y 0.01, hits 1, speed after 1.7 km/h
+      · reversed 9.9 m away from wall
+PASS  wall_brush_vs_impact
+      · straight, 1 m clear: 100 km/h entry, 99.94 after 1 tick, 99.12 after another 0.25 s, 0 wall frames, 0 hits
+      · straight, 5 cm clear: 100 km/h entry, 99.94 after 1 tick, 99.12 after another 0.25 s, 0 wall frames, 0 hits
+      · drift, 1 m clear: 100 km/h entry, 99.88 after 1 tick, 98.41 after another 0.25 s, 0 wall frames, 0 hits
+      · drift, rear corner brush: 100 km/h entry, 99.30 after 1 tick, 97.97 after another 0.25 s, 1 wall frames, 1 hits
+      · shallow rub: 100 km/h entry, 99.94 after 1 tick, 98.89 after another 0.25 s, 2 wall frames, 1 hits
+      · 10 degree glance: 100 km/h entry, 89.30 after 1 tick, 88.40 after another 0.25 s, 1 wall frames, 1 hits
+      · 45 degree impact: 100 km/h entry, 43.17 after 1 tick, 19.56 after another 0.25 s, 4 wall frames, 1 hits
+      · straight after reset: 100 km/h entry, 99.94 after 1 tick, 99.12 after another 0.25 s, 0 wall frames, 0 hits
+PASS  hill_up_and_down_stays_on_road
+      · z end 155.4, max y 3.87 (plateau 3.68), min y -0.00, airborne frames 0, speed 159 km/h
+PASS  drift_in_engine_physics
+      · states ["INITIATING", "DRIFTING", "RECOVERY", "GRIP"], max slip 17.3°, final GRIP, 132 km/h
+      · exit boost: seen=true, 118 -> 144 km/h in the next second
+PASS  wheels_are_straight_and_do_not_wobble
+      · max axle deviation while rolling straight for 3 s: 0.020 deg
+      · front-left axle while steering: 17.2 deg (shown steer 17.2 deg)
+[TougeRun] interrupted: blur
+PASS  pause_and_interrupt_release_input
+PASS  controls_panel_options
+PASS  chase_camera_preview_and_storage
+PASS  touch_fade_preview_and_save
+[TougeRun] interrupted: blur
+[TougeRun] interrupted: blur
+PASS  touch_layout_multitouch_and_storage
+[TougeRun] boot {"build_id":"0.1.0-m0+6cbd5a05.dirty","built_utc":"2026-12-29T06:29:40Z","commit":"6cbd5a0533537fa8316f456c522e10e45b73586f","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_6cbd5a05_1798525780630093000/","version":"0.1.0-m0"}
+[timing] frame 1: 152 ms after _ready start, - ms after START, this frame 16 ms
+PASS  wet_circuit_lamps_follow_car_and_wrap
+[TougeRun] boot {"build_id":"0.1.0-m0+6cbd5a05.dirty","built_utc":"2026-12-29T06:29:40Z","commit":"6cbd5a0533537fa8316f456c522e10e45b73586f","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_6cbd5a05_1798525780630093000/","version":"0.1.0-m0"}
+[timing] frame 1: 70 ms after _ready start, - ms after START, this frame 16 ms
+PASS  tunnel_weather_and_quality
+[TougeRun] boot {"build_id":"0.1.0-m0+6cbd5a05.dirty","built_utc":"2026-12-29T06:29:40Z","commit":"6cbd5a0533537fa8316f456c522e10e45b73586f","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_6cbd5a05_1798525780630093000/","version":"0.1.0-m0"}
+[timing] frame 1: 72 ms after _ready start, - ms after START, this frame 16 ms
+PASS  traffic_spray_tracks_the_car_and_weather
+[TougeRun] boot {"build_id":"0.1.0-m0+6cbd5a05.dirty","built_utc":"2026-12-29T06:29:40Z","commit":"6cbd5a0533537fa8316f456c522e10e45b73586f","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_6cbd5a05_1798525780630093000/","version":"0.1.0-m0"}
+[timing] frame 1: 66 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 67 ms after _ready start, - ms after START, this frame 16 ms
+PASS  lighting_warmup_restores_the_race
+
+T2 SUMMARY: 17 PASS / 17 RUN / 0 FAIL

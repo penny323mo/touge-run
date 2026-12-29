@@ -106,6 +106,14 @@ func _district(lots: Array) -> void:
 		var seed_id := int(lot[0])
 		var base: float = lot[1]
 		var h: float = lot[2]
+		if seed_id == 1309653202:
+			_cosmopolitan(st, ring, base+h)
+			continue
+		# Tiny waterside service footprints. The generic height fallback
+		# had turned these two into apartment towers on the dam.
+		if seed_id in [646174083,696302669] and lot[3] == "unknown":
+			_shore_service(st,ring,base)
+			continue
 		if seed_id == 330914496:
 			_trade_centre(st,ring,base+h)
 			continue
@@ -149,6 +157,10 @@ func _district(lots: Array) -> void:
 		shore.begin(Mesh.PRIMITIVE_TRIANGLES)
 		_waterfront(shore,k)
 		cells[Vector2i(100,k)] = shore
+	var stand := SurfaceTool.new()
+	stand.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_reservoir_stand(stand)
+	cells[Vector2i(101,0)] = stand
 	var library := MeshLibrary.new()
 	for st: SurfaceTool in cells.values():
 		var id := library.get_last_unused_item_id()
@@ -554,3 +566,178 @@ func _post_tower(st: SurfaceTool) -> void:
 				_rib(st,a+u*1.3,b-u*1.3,n,y,y+1.4,.41,cream)
 			for off in [2.0,a.distance_to(b)-4.2]:
 				_rib(st,a+u*off,a+u*(off+2.2),n,29,87.6,.83,jade)
+
+
+# Trust Cosmopolitan. Way 1309653202 sits over the wider podium of
+# 646638409. Follow the sloping street edge rather than extruding a box.
+func _cosmopolitan(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
+	var stone := Color("c7c7be")
+	var reveal := Color("262d36")
+	var frame := Color("777d84")
+	var podium := PackedVector2Array([Vector2(965.86,-1358.29),Vector2(987.11,-1348.4),
+		Vector2(997.33,-1340.91),Vector2(1021.75,-1322.97),Vector2(1035.63,-1316.43),
+		Vector2(1045.13,-1314.3),Vector2(1060.69,-1349.96),Vector2(975.93,-1382.39)])
+	podium.reverse()
+	_block(st,podium,-2,25.68,Color("4d5661"))
+	_block(st,ring,25.68,roof,reveal)
+	for i in ring.size():
+		var a := ring[i]
+		var b := ring[(i+1)%ring.size()]
+		var length := a.distance_to(b)
+		var u := a.direction_to(b)
+		var n := Vector2(u.y,-u.x)
+		if length < 4.0 or n.y < .1:
+			continue
+		# Full-height light surrounds and dark recessed service bays.
+		var spans := maxi(1,roundi(length/14.0))
+		for bay in spans:
+			var left := a.lerp(b,float(bay)/spans)
+			var right := a.lerp(b,float(bay+1)/spans)
+			var depth := .48 if bay%2 else 1.16
+			var top := roof if bay%2 else roof+1.35
+			var pane := Color("263c50") if bay%2 else Color("40576b")
+			_rib(st,left+u*.38,right-u*.85,n,25.7,top-.46,depth,pane)
+			_rib(st,left,left+u*.54,n,25.68,top,depth+.45,stone)
+			_rib(st,right-u*1.04,right-u*.78,n,25.68,top,depth+.36,frame)
+			_rib(st,left,right,n,top-.64,top,depth+.46,stone)
+			for j in 13:
+				var y := 25.7+j*(top-26.34)/13.0
+				# Lower panes reflect the dark slope. Group adjacent blinds by flat.
+				for k in 6:
+					var key := (j*53 + i*7 + bay*31 + (k>>1)*17)%19
+					var tint := pane.lightened(.016*j+.018*(key%5))
+					if key < 4:
+						tint = Color("858889") if key == 1 else Color("263542")
+					var start := left.lerp(right,k/6.0)+u*(.55 if k == 0 else .1)
+					var end := left.lerp(right,(k+1)/6.0)-u*(1.05 if k == 5 else .02)
+					if (end-start).dot(u) > .1:
+						_rib(st,start+n*depth,end+n*depth,n,y+.82,y+(top-26.34)/13.0,.055,tint)
+				_rib(st,left+u*.54,right-u*1.04,n,y,y+.68,depth+.21,frame)
+				_rib(st,left+u*.54,right-u*1.04,n,y+.68,y+.82,depth+.25,reveal)
+			for j in range(1,6):
+				var post := left.lerp(right,j/6.0)
+				_rib(st,post,post+u*.095,n,25.7,top-.64,depth+.075,reveal)
+	for i in podium.size():
+		var a := podium[i]
+		var b := podium[(i+1)%podium.size()]
+		var u := a.direction_to(b)
+		var n := Vector2(u.y,-u.x)
+		if n.y < 0: continue
+		_rib(st,a,b,n,24.92,25.74,.32,stone)
+		for j in int(a.distance_to(b)/1.6):
+			var v := a+u*(j*1.6)
+			_rib(st,v,v+u*1.46,n,12,24.91,.19,frame if j%3 == 0 else reveal)
+
+
+# The reservoir stand is uncovered. Its two banks follow the outside of
+# the last right-hander, ending short of the pit footbridge at 5930 m.
+func _reservoir_stand(st: SurfaceTool) -> void:
+	var steel := Color("596268")
+	var trim := Color("dfae31")
+	var riser := Color("818689")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5816
+	var cloth := [Color("203045"),Color("c2c6bb"),Color("86503b"),Color("4a6778"),
+		Color("e2aa2a"),Color("262330"),Color("a12c27"),Color("456559")]
+	for index in range(2908,2962,3):
+		if index == 2926: continue
+		var v: Array = road[index]
+		var w: Array = road[index+3]
+		var na := Vector2(cos(v[4]),-sin(v[4]))
+		var nb := Vector2(cos(w[4]),-sin(w[4]))
+		var a: Vector2 = Vector2(v[0],v[2])+na*(v[3]+1.45)
+		var b: Vector2 = Vector2(w[0],w[2])+nb*(w[3]+1.45)
+		var u := a.direction_to(b)
+		var n := Vector2(-u.y,u.x)
+		var aisle := index%12 == 1
+		_rib(st,a+n*.1,b+n*.1,-n,1.7,5.38,.12,steel)
+		_rib(st,a,b,-n,4.15,5.33,.12,trim)
+		_rib(st,a-n*.08,b-n*.08,n,6.32,6.39,.09,steel)
+		for k in 4:
+			var post := a.lerp(b,k*.25)
+			_rib(st,post-n*.08,post+u*.055-n*.08,n,5.3,6.36,.09,steel)
+		for row in 11:
+			var h := 5.38+row*.49
+			# Adjacent sectors share radial ends, including on the curve.
+			var l := a+na*(row*.84)
+			var r := b+nb*(row*.84)
+			_block(st,PackedVector2Array([l,r,r+nb*.84,l+na*.84]),h-.54,h,riser)
+			if row%2 == 0:
+				for side in 2:
+					var leg := (l+na*.28) if side == 0 else (r+nb*.28-u*.12)
+					_rib(st,leg,leg+u*.12,n,1.65,h-.45,.14,steel)
+					var exposed := index in [2908,2929] if side == 0 else index in [2923,2959]
+					if exposed:
+						_rib(st,leg,leg+u*.12,n,h-.54,h+.82,.11,steel)
+					if row < 10:
+						var crossbar := na if side == 0 else nb
+						_rib(st,leg,leg+crossbar*1.69,u,4.38,4.52,.13,steel)
+						if exposed:
+							_rib(st,leg,leg+crossbar*1.69,u,h+.79,h+.88,.085,steel)
+				_rib(st,l+na*.26,r+nb*.26,n,h-.78,h-.53,.18,steel)
+			var start := l+u*(1.1 if aisle else .12)
+			_rib(st,start+n*.25,r-u*.08+n*.25,n,h,h+.29,.5,Color("31564f"))
+			if aisle:
+				_rib(st,l,l+u*.96,n,h,h+.23,.42,trim)
+			var count := int(start.distance_to(r)/.67)
+			for k in count:
+				if rng.randf() < .24: continue
+				var p := start.lerp(r,(k+.5)/count)+n*.32
+				var shirt: Color = cloth[rng.randi_range(0,cloth.size()-1)]
+				var shoulder := h+rng.randf_range(.71,.94)
+				_spectator(st,p,u,n,h+.28,shoulder,shirt,rng)
+		_rib(st,a+na*9.25,b+nb*9.25,n,10.24,11.23,.12,steel)
+
+# A few metres above the line of sight. Use a tapered silhouette with
+# sloping shoulders and a separate head instead of stacking seat boxes.
+func _spectator(st: SurfaceTool, p: Vector2, u: Vector2, n: Vector2, base: float, shoulder: float, shirt: Color, rng: RandomNumberGenerator) -> void:
+	var lean := rng.randf_range(-.067,.067)
+	var skin := Color("cd9979").darkened(rng.randf_range(.0,.36))
+	var cap := shirt.lightened(.18) if rng.randf() < .33 else Color("282327")
+	var levels := [base,shoulder-.105,shoulder,shoulder+.15,shoulder+.218]
+	var radius := [.175,.258,.102,.119,.065]
+	var shades := [shirt.darkened(.18),shirt,skin,cap]
+	var previous := PackedVector3Array()
+	st.set_uv(Vector2.ZERO)
+	for j in levels.size():
+		var center := p+u*lean*minf(1,j*.5)+n*(.15-j*.028)
+		var ring := PackedVector3Array()
+		for k in 5:
+			var az := TAU*k/5.0
+			var v: Vector2 = center+(u*sin(az)+n*cos(az)*(.7 if j < 2 else 1.0))*radius[j]
+			ring.append(Vector3(v.x,levels[j],v.y))
+		if j:
+			st.set_color(shades[j-1])
+			for k in 5:
+				var next := (k+1)%5
+				var face := (previous[next]-previous[k]).cross(ring[k]-previous[k]).normalized()
+				st.set_normal(face)
+				for v in [previous[k],ring[k],previous[next],ring[k],ring[next],previous[next]]:
+					st.add_vertex(v)
+		previous = ring
+	st.set_normal(Vector3.UP)
+	for i in [0,2,1,0,3,2,0,4,3]:
+		st.add_vertex(previous[i])
+
+# Low service shelters are estimates. Keep the windowless concrete below
+# road-light glare, with the vent band in shadow under the coping.
+func _shore_service(st: SurfaceTool, ring: PackedVector2Array, base: float) -> void:
+	var concrete := Color("565958")
+	var metal := Color("263035")
+	_block(st,ring,base-3,base+2.88,concrete)
+	_block(st,ring,base+2.88,base+3.74,metal)
+	_block(st,ring,base+3.74,base+3.95,concrete)
+	for i in ring.size():
+		var a := ring[i]
+		var b := ring[(i+1)%ring.size()]
+		var u := a.direction_to(b)
+		var n := Vector2(u.y,-u.x)
+		_rib(st,a,b,n,base+3.74,base+3.95,.23,concrete)
+		_rib(st,a,a+u*.14,n,base,base+3.74,.12,concrete)
+		for j in 3:
+			var y := base+3.05+j*.22
+			_rib(st,a,b,n,y,y+.06,.09,Color("444c50"))
+		if a.distance_to(b)>4.0:
+			var mid := (a+b)*.5
+			_rib(st,mid-u*.84,mid+u*.84,n,base,base+2.6,.05,metal)
+			_rib(st,mid-u*.035,mid+u*.035,n,base,base+2.6,.08,concrete)

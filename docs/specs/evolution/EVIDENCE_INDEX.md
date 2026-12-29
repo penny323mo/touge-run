@@ -258,3 +258,5 @@
 [正式站檔案核對](../../../evidence/web/evolution-20261227/macau/release/live.json) · [正式首頁入場及重賽](../../../evidence/web/evolution-20261227/macau/release/public/launcher.json) · [上斜](../../../evidence/web/evolution-20261227/macau/release/public/climb-phone.png) · [髮夾彎](../../../evidence/web/evolution-20261227/macau/release/public/melco-phone.png) · [落斜路基](../../../evidence/web/evolution-20261227/macau/release/public/arm-phone.png)
 
 - R18　[來源、主線驗證及正式站回讀](../../../evidence/web/evolution-20261227/macau/r18/README.md) · [23 組前後對照](../../../evidence/web/evolution-20261227/macau/r18/街景對照.html) · [七段試車合輯](../../../evidence/web/evolution-20261227/macau/r18/drive.mp4)
+
+- R19　[實施、參考及正式站驗證](../../../evidence/web/evolution-20261227/macau/r19/README.md) · [16 組新舊畫面](../../../evidence/web/evolution-20261227/macau/r19/街景對照.html) · [27 秒試車](../../../evidence/web/evolution-20261227/macau/r19/drive.mp4)
