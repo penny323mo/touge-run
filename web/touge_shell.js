@@ -13,9 +13,7 @@
   var packRoot = new URL('packs/', location.href).href;
   window.fetch = function (input, options) {
     var pending = fetchOriginal.call(window, input, options);
-    var target = input instanceof Request ? input.url : input;
-    if (typeof target !== 'string' || !target.startsWith(packRoot)) return pending;
-    var url = new URL(target);
+    var url = new URL(input instanceof Request ? input.url : input, location.href);
     if (!url.href.startsWith(packRoot) || !url.pathname.endsWith('.pck')) return pending;
     return pending.then(function (response) {
       if (response.status !== 200 || !response.headers.has('content-encoding')) return response;

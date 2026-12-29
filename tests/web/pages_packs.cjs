@@ -15,7 +15,7 @@ vm.runInNewContext(shell.slice(start, end), {window, location:{href}, URL, Reque
   reply = new Response('GDPC', {headers:{'content-encoding':'gzip','content-length':'24'}})
   for (const other of [url.replace('city.pck','packs.json'),url.replace('example.test','other.test')])
     assert.equal(await window.fetch(other),reply)
-  const pack = await window.fetch(url)
+  const pack = await window.fetch(url.replace("example.test","example.test:443"))
   assert.equal(await pack.text(),'GDPC')
   for (const h of ['content-length','content-encoding']) assert(!pack.headers.has(h))
   reply = new Response('GDPC')
