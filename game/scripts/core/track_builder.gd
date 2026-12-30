@@ -564,7 +564,15 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 		var normal := r.cross(path.forward(i)).normalized()
 		if not line.is_empty():
 			# Both edges carry the same guide sample. UV2.x remains the tunnel mask.
-			st.set_color(Color(0.5 + line[i].x * 0.25, line[i].y, 0.0))
+			var corner_load := 0.0
+			if not path.widths.is_empty():
+				# Smooth old rubber over the turn-in and braking zone. These
+				# three points are in road metres, independent of the camera.
+				var lap := path.count()-1
+				var attack := absf(path.curvature[(i+12)%lap]) * .71
+				var exit_load := absf(path.curvature[posmod(i-4,lap)]) * .58
+				corner_load = smoothstep(.006,.042,maxf(absf(path.curvature[i]),maxf(attack,exit_load)))
+			st.set_color(Color(0.5 + line[i].x * 0.25, line[i].y, corner_load))
 		var s := path.distance_at(i) + path.uv_offset
 		if uv_metres and course.has("tunnels"):
 			# Interpolate the wet/dry transition at the portal per vertex. A wet
@@ -597,8 +605,10 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary, 
 	mat.set_shader_parameter("half_width", hw)
 	mat.set_shader_parameter("rail_offset", RAIL_OFFSET)
 	mat.set_shader_parameter("variable_width", not path.widths.is_empty())
-	mat.set_shader_parameter("post_spacing", 2.0 * TrackPath.DS)
-	mat.set_shader_parameter("post_origin", path.uv_offset)
+	var pitch := TrackPath.DS if path.widths.is_empty() else path.distance_at(1)
+	var from_other_end := not path.widths.is_empty() and bool(course.get("reverse_sun", false))
+	mat.set_shader_parameter("post_spacing", 2.0 * pitch)
+	mat.set_shader_parameter("post_origin", path.uv_offset + (path.length if from_other_end else 0.0))
 	mat.set_shader_parameter("solid_wall", theme["rail"] == "concrete")
 	if course.get("circuit", false):
 		mat.set_shader_parameter("guide_lap", path.length)
@@ -652,7 +662,7 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 		for field in ["shade_layout", "road_shade"]:
 			rail_material.set_shader_parameter(field, road.get_shader_parameter(field))
 	track.set_meta("rail_material", rail_material)
-	if circuit:
+	if circuit and path.widths.is_empty():
 		_catch_fence(track, path)
 	var post_xf: Array[Transform3D] = []
 	var refl_xf: Array[Transform3D] = []
@@ -673,8 +683,11 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 		for i in path.count():
 			var base := path.positions[i] + path.right(i) * path.rail(i) * side
 			var inward := -path.right(i) * side
+			var station := path.distance_at(i)
+			if not path.widths.is_empty() and _def.get("reverse_sun",false):
+				station = path.length-station
 			for k in np:
-				st.set_uv(Vector2(path.distance_at(i) + path.uv_offset, float(profile[k][1])))
+				st.set_uv(Vector2(station + path.uv_offset, float(profile[k][1])))
 				st.set_uv2(Vector2(path.distance_at(i), side * path.rail(i)))
 				st.add_vertex(base + inward * float(profile[k][0]) + Vector3.UP * float(profile[k][1]))
 			if i % 2 == 0:
@@ -732,13 +745,6 @@ static func _catch_fence(track: Node3D, path: TrackPath) -> void:
 			for height in 2:
 				st.set_uv(Vector2(path.distance_at(i), height))
 				st.add_vertex(base + (Vector3.UP * 1.9 + outward * 0.17) * height)
-			# Both arms share the low inside divider at Melco. Keep the
-			# outside screen and the approach to either arm fenced.
-			if not path.widths.is_empty():
-				var reverse := bool(_def.get("reverse_sun", false))
-				var along := path.length - path.distance_at(i) if reverse else path.distance_at(i)
-				if side == (-1.0 if reverse else 1.0) and along > 4568.0 and along < 4620.0:
-					continue
 			if i > 0:
 				var b := start + 2 * i
 				for idx: int in [b - 2, b - 1, b, b, b - 1, b + 1]:
@@ -863,7 +869,8 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: Sig
 			var side := -1.0 if (k + j) % 2 == 0 else 1.0
 			var base := path.positions[i] + r * (path.rail(i) + 0.65) * side
 			var source := base - r * side * 0.85 + Vector3.UP * 6.4
-			if signs != null and signs.clearance(base) < 1.0:
+			var check_at := base + Vector3.UP*1.45 if not path.widths.is_empty() else base
+			if signs != null and signs.clearance(check_at) < 1.0:
 				# Move only the shaft. An arm in the same steel batch keeps the
 				# lamp and its reflection in the original position over the lane.
 				var offset := r * side * 1.05
@@ -990,11 +997,18 @@ class SignVerge:
 		return mm
 
 
+# Bottom edge leaves clearance above the inward return of the Macau screen.
+const GUIA_PANEL_BOTTOM := 3.50
+
+
 static func _chevrons(track: Node3D, path: TrackPath, max_radius: float, def: Dictionary = {}, signs: SignVerge = null) -> void:
 	var quad := QuadMesh.new()
 	# Fit one complete arrow between the rail and the stone face, even head-on.
 	quad.size = Vector2(1.28, 1.08)
 	var groups := chevron_places(path, max_radius, def)
+	var elevated := not path.widths.is_empty()
+	var height := GUIA_PANEL_BOTTOM + .08 if elevated else 1.42
+	var centre_gap := GUIA_PANEL_BOTTOM + quad.size.y*.5 - height*.5 if elevated else 1.06
 	var posts: Array[Transform3D] = []
 	for dir: float in groups:
 		if groups[dir].is_empty():
@@ -1008,10 +1022,10 @@ static func _chevrons(track: Node3D, path: TrackPath, max_radius: float, def: Di
 		for xf: Transform3D in groups[dir]:
 			if signs != null:
 				signs.reserve(xf)
-			posts.append(xf.translated_local(Vector3(0.0, -1.06, -0.08)))
+			posts.append(xf.translated_local(Vector3(0.0, -centre_gap, -0.08)))
 	if not posts.is_empty():
 		var pole := BoxMesh.new()
-		pole.size = Vector3(0.09, 1.42, 0.09)
+		pole.size = Vector3(0.09, height, 0.09)
 		var mounts := _multimesh("ChevronPosts", pole, posts, _flat(Color(0.44, 0.46, 0.47)))
 		mounts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(mounts)
@@ -1036,7 +1050,8 @@ static func chevron_places(path: TrackPath, max_radius: float, def: Dictionary =
 		last_s = s
 		last_segment = segment
 		var outer := signf(k)
-		var pos := path.positions[i] + path.right(i) * (path.rail(i) + 0.69) * outer + Vector3.UP * 1.75
+		var lift := 1.75 if path.widths.is_empty() else GUIA_PANEL_BOTTOM + .54
+		var pos := path.positions[i] + path.right(i) * (path.rail(i) + 0.69) * outer + Vector3.UP * lift
 		# The front of a QuadMesh is +Z. Aim it at the incoming lane, including on reverse runs.
 		var toward := path.positions[path.index_at(s - 35.0)] - pos
 		var basis := Basis(Vector3.UP, atan2(toward.x, toward.z))
@@ -1111,14 +1126,16 @@ static func _brake_boards(track: Node3D, path: TrackPath, signs: SignVerge) -> v
 				continue
 			var base := path.positions[i] + path.right(i) * (path.rail(i) + 0.69) * outer
 			var basis := Basis(Vector3.UP, path.headings[i])     # faces the oncoming driver
-			var pole_height := 3.4 if lisboa else 1.4
+			var pole_height := 1.4 if path.widths.is_empty() else GUIA_PANEL_BOTTOM + .15
 			var pole := basis.scaled_local(Vector3(1, pole_height/1.4, 1))
 			posts.append(Transform3D(pole, base + Vector3.UP * pole_height*.5 - basis.z * .09))
 			var panel := Transform3D(basis, base + Vector3.UP * 1.75)
-			if lisboa:
-				# Over the 2.71 m catch fence. Extend away from the track.
-				panel.origin = base + Vector3.UP*3.64 + basis.x*outer*.57
-				panel.basis = basis.scaled_local(Vector3(1.85,1.85,1))
+			if not path.widths.is_empty():
+				var scale := 1.85 if lisboa else 1.0
+				panel.origin = base + Vector3.UP * (GUIA_PANEL_BOTTOM + .45*scale)
+				if lisboa:
+					panel.origin += basis.x*outer*.57
+					panel.basis = basis.scaled_local(Vector3(scale,scale,1))
 			boards.append(panel)
 			signs.reserve(panel)
 			if not numbers.has(m):
@@ -1560,21 +1577,25 @@ static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, labe
 		l.rotation.y = 0.0 if side > 0.0 else PI       # +Z face meets the approaching driver; -Z face is seen in the mirror / reverse
 		g.add_child(l)
 	if finish:
-		# chequered line across the road and a chequered flag board on each side
-		var line := MeshInstance3D.new()
-		var lm := QuadMesh.new()
-		lm.size = Vector2(TrackCatalog.ROAD_WIDTH if path.widths.is_empty() else 2.0 * path.rail(path.index_at(s)), 1.6)
-		line.mesh = lm
-		var lmat := ShaderMaterial.new()
-		lmat.shader = load("res://game/assets/shaders/checker.gdshader")
-		lmat.set_shader_parameter("stripe_h", 0.0)
-		lmat.set_shader_parameter("cells", Vector2(14.0, 3.0))
-		line.material_override = lmat
-		var fmat := lmat.duplicate() as ShaderMaterial
+		var fmat := ShaderMaterial.new()
+		fmat.shader = load("res://game/assets/shaders/checker.gdshader")
+		fmat.set_shader_parameter("stripe_h", 0.0)
 		fmat.set_shader_parameter("cells", Vector2(7.0, 5.0))
-		line.rotation.x = -PI * 0.5
-		line.position = Vector3(0, 0.03, 0)
-		g.add_child(line)
+		if path.widths.is_empty():
+			var line := MeshInstance3D.new()
+			var lm := QuadMesh.new()
+			lm.size = Vector2(TrackCatalog.ROAD_WIDTH, 1.6)
+			line.mesh = lm
+			var lmat := fmat.duplicate() as ShaderMaterial
+			lmat.set_shader_parameter("cells", Vector2(14.0, 3.0))
+			line.material_override = lmat
+			line.rotation.x = -PI * 0.5
+			line.position = Vector3(0, 0.03, 0)
+			g.add_child(line)
+		else:
+			# On the street circuit the grid is paint, including in reverse.
+			var road: ShaderMaterial = track.get_meta("road_material")
+			road.set_shader_parameter("grid_metres", s)
 		# flags fly from masts on the arch's two top corners, clear of the roadside bushes
 		for x: float in [-leg, leg]:
 			g.add_child(_box(Vector3(0.12, 3.4, 0.12), Vector3(x, h + 1.7, 0), dark))

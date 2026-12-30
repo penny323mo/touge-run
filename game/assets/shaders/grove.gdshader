@@ -4,6 +4,8 @@ render_mode unshaded, cull_disabled;
 // and the dusting use separate responses to sun and overcast skylight.
 #include "shop_light.gdshaderinc"
 uniform sampler2D shop_spill : filter_linear, repeat_disable;
+uniform sampler2D land_height : filter_linear, repeat_disable;
+uniform bool hill_lamps = false;
 uniform vec4 halo_uv = vec4(0.);
 uniform sampler2D branch : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D dapple : filter_linear_mipmap, repeat_enable;
@@ -57,9 +59,14 @@ void vertex() {
 	if (night) light = vec3(.12,.17,.297)*(.81+.43*hemi);
 	if (halo_uv.z > 0.0) {
 		vec2 parcel = (place.xz - halo_uv.xy) * halo_uv.zw;
-		vec3 pool = lamp_wash(parcel, place.y);
-		vec3 display = textureLod(shop_spill,parcel,0.0).rgb;
-		pool += display * (night ? 1.2 : .32) * (1.0-smoothstep(2.5,7.0,place.y));
+		// On the hillside the lamps are measured above the local pavement.
+		float above = place.y;
+		if (hill_lamps) above -= textureLod(land_height,parcel,0.).b*127.5;
+		vec3 pool = lamp_wash(parcel, above);
+		if (!hill_lamps) {
+			vec3 display = textureLod(shop_spill,parcel,0.0).rgb;
+			pool += display * (night ? 1.2 : .32) * (1.0-smoothstep(2.5,7.0,above));
+		}
 		// A light at the kerb reaches leaves from underneath the crown.
 		light += pool * (1.06 + 1.02*(1.0-hemi));
 		accent += pool * (.076+.23*tip) * (.59+.41*leaf);

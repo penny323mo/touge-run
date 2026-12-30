@@ -261,9 +261,9 @@ func _ready() -> void:
 	if scenery != null and scenery.has_meta("road_sun"):
 		_sun_map = scenery.get_meta("road_sun")
 	if scenery != null and scenery.has_meta("street_roofs"):
-		car.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"))
+		car.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"), scenery.has_meta("guia_light"))
 		if rival != null:
-			rival.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"))
+			rival.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"), scenery.has_meta("guia_light"))
 	if scenery != null and scenery.has_meta("crown_map"):
 		car.set_canopy(scenery.get_meta("crown_map"), scenery.get_meta("crown_uv"))
 		if rival != null:
@@ -685,14 +685,19 @@ func _warm_up() -> void:
 		was_on.append((e as CPUParticles3D).emitting)
 		e.process_mode = Node.PROCESS_MODE_ALWAYS
 		(e as CPUParticles3D).emitting = true
-	# The overview is farther than the normal cull range of the hillside
-	# cuts. Draw their material here so its first bend never links on GO.
-	var cut: MultiMeshInstance3D
-	var cut_range := 0.0
+	# The overview is beyond the normal range of the cuts and the city.
+	# Include one real batch of each material for the headlight variants.
+	var distant: Dictionary = {}
 	if track_def.get("guia", false):
-		cut = get_node("Track").get_meta("guia_cut")
-		cut_range = cut.visibility_range_end
-		cut.visibility_range_end = 0.0
+		var track := get_node("Track")
+		# Spectators use per-instance colours and animation data. Even with
+		# the same shader, the pit boxes do not warm their WebGL program.
+		for batch: GeometryInstance3D in [
+			track.get_meta("guia_cut"), track.get_meta("guia_facade"),
+			track.get_meta("guia_crowd"), track.get_node("LisboaMarkings")
+		]:
+			distant[batch] = batch.visibility_range_end
+			batch.visibility_range_end = 0.0
 	# First draw the actual course. In the compatibility renderer, a moving
 	# headlight and a point light can each select a different shader variant.
 	for k in 2:
@@ -705,8 +710,8 @@ func _warm_up() -> void:
 		set_shadows(false)
 		await get_tree().process_frame
 		set_shadows(true)
-	if cut != null:
-		cut.visibility_range_end = cut_range
+	for batch: GeometryInstance3D in distant:
+		batch.visibility_range_end = distant[batch]
 	camera.global_transform = cam_xf
 	camera.far = cam_far
 	camera.fov = cam_fov

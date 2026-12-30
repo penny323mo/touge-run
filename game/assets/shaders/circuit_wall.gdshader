@@ -64,10 +64,18 @@ void fragment() {
 		vec3 base = vec3(.465,.452,.428) * (.57+.98*pores+.15*grit);
 		float stripe = smoothstep(.128,.149,h)*(1.0-smoothstep(.69,.705,h));
 		if (guia) {
-			float yellow = smoothstep(-dx, dx, sin(s * PI * .44));
-			vec3 paint = mix(vec3(.026,.029,.032), vec3(.98,.602,.024), yellow);
-			base = paint * (.72 + .46 * pores) * (.78 + .33 * low);
-			base *= 1.0 - .51 * line_aa(gap(h - .10, .25), .014, dy);
+			// Folded steel in three runs, bolted through the troughs. Filter
+			// the black-yellow blocks down to their mean in the distance.
+			float yellow = smoothstep(-dx, dx, sin(s * PI * .39));
+			vec3 paint = mix(vec3(.052,.056,.064),vec3(.98,.654,.043),yellow);
+			float fold = gap(h - .10,.25);
+			float splice = line_aa(joint,.026,dx)*visible;
+			float stud = line_aa(length(vec2(joint-.089, .125-fold)),.024,max(dx,dy))*spot;
+			float nick = line_aa(abs(fold-.061),.008,dy)*visible*smoothstep(.38,.65,pores+.34*grit);
+			base = paint * (.69+.41*pores+.12*grit) * (.78+.33*low);
+			base *= 1.0 - .46*line_aa(fold,.011,dy) - .14*splice;
+			base = mix(base,vec3(.42,.43,.414),.43*nick+.63*stud);
+			socket = 0.0;
 		} else if (circuit) {
 			float red = smoothstep(-dx,dx,sin(s*PI*.25));
 			base = mix(base,mix(vec3(.86,.025,.018),vec3(.88,.9,.93),red)*(.32+pores*.96),stripe);
@@ -80,9 +88,13 @@ void fragment() {
 		base *= 1.0-.63*seam+.21*rim-.64*socket-.45*scuff;
 		stone = base * (wet ? .73 : 1.0);
 		EMISSION = stone * (night ? vec3(.044,.052,.062) : vec3(.148,.162,.187));
-		ROUGHNESS = wet ? .43 : .79;
-		SPECULAR = wet ? .39 : .21;
-		METALLIC = 0.0;
+		ROUGHNESS = guia ? (wet ? .31 : .55) : (wet ? .43 : .79);
+		SPECULAR = guia ? .32 : (wet ? .39 : .21);
+		METALLIC = guia ? .075 : 0.0;
+		if (guia) {
+			float roll = smoothstep(-.57,.18,ray.y) * (.25+.75*low);
+			EMISSION += vec3(.82,.9,1.)*roll*(night?.014:.027)*(1.-.66*shade);
+		}
 	} else {
 		float join = line_aa(joint,.013,dx)*visible;
 		float overlap = line_aa(abs(joint-.033),.015,dx)*visible;

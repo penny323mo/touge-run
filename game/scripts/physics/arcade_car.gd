@@ -120,10 +120,11 @@ func update_sky_reflection(inside: bool, dt: float) -> void:
 		coat.set_shader_parameter("open_sky", _open_sky)
 
 
-func set_street(texture: Texture2D, projection: Vector4) -> void:
+func set_street(texture: Texture2D, projection: Vector4, terrain: bool = false) -> void:
 	for coat in _coats:
 		coat.set_shader_parameter("street_roofs", texture)
 		coat.set_shader_parameter("street_uv", projection)
+		coat.set_shader_parameter("street_relief", terrain)
 
 
 func set_canopy(texture: Texture2D, projection: Vector3) -> void:

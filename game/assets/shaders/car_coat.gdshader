@@ -68,15 +68,19 @@ void fragment() {
 	vec3 below = surround * 0.50;
 	vec3 urban = vec3(0.0);
 	if (street_uv.z > 0.0) {
-		vec4 district = street_view(world, r);
+		float datum;
+		vec4 district = street_view(world,r,datum);
 		vec3 hit = world + r * district.z;
+		hit.y -= datum;
 		float night = 1.0 - smoothstep(0.34, 0.72, energy);
 		float evening = max(twilight, night);
 		float sunward = max(dot(r, to_sun), 0.0);
 		below = street_return(district, hit, evening, sunward * sunward * (1.0 - night));
 		rim *= district.x * (1.0 - 0.88 * district.w);
 		float wall = (1.0 - district.x) * smoothstep(-0.025, 0.12, r.y);
-		urban = below * wall * (0.35 + 0.55 * night);
+		// A dark window reflects the broad street silhouette, not a
+		// luminous wall with a hard skyline at night.
+		urban = below * wall * (street_relief ? .41-.09*night : .35+.55*night);
 	} else if (canopy > 0.0) {
 		if (crown_uv.z > 0.0) {
 			float cover = canopy_cover(world, r, blur * 0.36);
@@ -152,6 +156,15 @@ void fragment() {
 		vec3 tint = mix(vec3(0.53, 0.72, 1.0), vec3(1.0, 0.57, 0.33), twilight);
 		radiance += (0.075 * roll + 0.17 * lip) * env * tint * energy;
 		radiance += pigment * (0.21 * diffuse + 0.38 * lip * face) * (0.48 + 0.52 * energy);
+		// Bounce from the road reaches the aft panel between the
+		// spoiler and diffuser. Grazing normals pick up a neutral return
+		// through the clear layer, while the red or blue base stays visible.
+		float shoulder_line = smoothstep(-.4,.28,n.y) * (1.0-smoothstep(.31,.73,n.y));
+		float sheet = smoothstep(.38,.62,panel.y) * (1.0-smoothstep(.98,1.19,panel.y));
+		float fill = (.23+.77*energy)*(.64+.36*shade)*(.98-.48*sun_cover);
+		float sweep = 1.0-smoothstep(.0,.24+width,abs(r.y+.22));
+		radiance += pigment*sheet*face*fill*(.115+.19*shoulder_line+.21*sweep);
+		radiance += vec3(.064,.067,.073)*sheet*fill*(.18+.82*sweep)*upright;
 	}
 	// The coachbuilt panels have their own geometry. Use the actual
 	// horizon for long highlights and cool the glass at glancing angles.

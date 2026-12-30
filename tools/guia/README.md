@@ -42,3 +42,36 @@ export GUIA_FONT="$PWD/../_toolchain/assets_src/fonts/NotoSansTC-wght.ttf"
 ```
 
 [R18 對位來源、實際畫面及限制](../../evidence/web/evolution-20261227/macau/r18/README.md)
+
+### 街區光照同倒影
+
+只更新已收錄嘅澳門幾何時，先執行上面嘅區域烘焙。樹木按路寬同坡度修整橫向枝葉，再次烘焙唔會重複收窄。以下指令要喺同一隔離工作副本、已掛載外置卷及設定外置暫存後執行。只需 C++17 編譯器、Python 3 同項目嘅 Godot。更改東望洋嘅地形、樹木、街區、地標、看台、太陽方向之後，重跑呢步。
+
+```zsh
+(
+  set -eu
+  : "${TMPDIR:?Set an external temporary directory first}"
+  export GUIA_LIGHT_DIR="$(mktemp -d "$TMPDIR/guia-light.XXXXXXXX")"
+  clang++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic -Werror tools/guia/light_field.cpp -o "$GUIA_LIGHT_DIR/field"
+  python3 tools/guia/check_light.py "$GUIA_LIGHT_DIR/field"
+  ./tools/godot.sh --headless --path . --script tools/guia/light_field.gd
+  (cd "$GUIA_LIGHT_DIR" && ./field)
+  ./tools/godot.sh --headless --path . --script tools/guia/light_field.gd -- --pack
+  rm "$GUIA_LIGHT_DIR"/{field,geometry.bin,roofs.rgba,pavement.rgba}
+  rmdir "$GUIA_LIGHT_DIR"
+)
+```
+
+`trk15_light.res` 儲存兩份 1536 × 896 RGBA 圖，每格 1.5 米。第一份記樓頂高度、立面顏色索引、地面高度同樹冠覆蓋。第二份記遮蔽同日間、日落、日出三個方向嘅影界高度。以同一個世界座標取樣，正跑同逆跑共用。兩圖解碼後合計 10.5 MiB。開燈時會按該方向燈柱另外計算一張 768 × 448 R8 圖。坡道上下層重疊、玻璃後面嘅室內、細過一格嘅物件只屬近似。瀝青陰影繼續用原有道路圖，車窗及雨地以高度圖估算反射，未做完整場景光線追蹤。
+
+### 地形及護網
+
+由 R22 起，完整地形烘焙會先喺整個網格生成法線，再將原來三角形按中心位置分成 504 米見方嘅區域。輸出仍為 trk15_terrain.res，類型改為 MeshLibrary。每個區域共用地面材質，按相機視野裁剪。圖中嘅頂點位置使用世界座標，唔可以另加區域偏移或者逐區重新計算法線。光照工具把全體區域讀成同一層地面。驗證時將 REFERENCE_TERRAIN 設為 R21 原始 ArrayMesh 嘅外置絕對路徑，於隔離副本執行以下檢查。
+
+~~~zsh
+qa="$PWD/evidence/web/evolution-20261230/r22/recipe"
+./tools/godot.sh --headless --path . --script "$qa/check_ground.gd"
+./tools/godot.sh --headless --path . --script "$qa/boards.gd"
+~~~
+
+彎頂護網用正向路線放置，倒轉行車保持相同位置。兩段路臂相接嘅 4,568 至 4,620 米保留原本缺口。鋼柱獨立於碰撞面，每兩個樣本一支。距離牌同箭嘴安裝高度以牌底計算，並以該側護欄嘅道路高程為基準。全新重建時要同步發布主程式同版本化嘅賽道內容包。

@@ -52,7 +52,7 @@ varying vec3 wp;
 // Distance around the lap, remaining preview, speed warning, opacity.
 uniform vec4 guide = vec4(0.0);
 uniform float guide_lap = 0.0;
-varying vec2 line_sample;
+varying vec3 line_sample;
 
 // Reflect an area light in the local road plane. Cross-slope roughness gives
 // the ribbon its width, longitudinal roughness stretches it towards the eye.
@@ -72,9 +72,10 @@ void vertex() {
 	// tangent and track distance come from the same samples as the rails.
 	vec3 along = cross(NORMAL, TANGENT);
 	light_slope = vec2(dot(TANGENT, to_sun), dot(along, to_sun)) / max(0.13, dot(NORMAL, to_sun));
-	line_sample = vec2((COLOR.r - 0.5) * 4.0, COLOR.g);
+	line_sample = vec3((COLOR.r - 0.5) * 4.0, COLOR.gb);
 }
 uniform bool variable_width = false;
+uniform float grid_metres = -10.0;
 void fragment() {
 	float barrier = variable_width ? UV2.y : rail_offset;
 	float painted = variable_width ? barrier - 0.24 : half_width;
@@ -119,6 +120,40 @@ void fragment() {
 	edge *= paint;
 	col = mix(col, vec3(0.84, 0.84, 0.79), edge * 0.94);
 	col = mix(col, centre_color, centre * 0.9);
+	float rubber = 0.0;
+	if (variable_width) {
+		// A few tenths of a metre of scatter around the actual path. Brake
+		// marks feather into a wider polished arc at the apex. These persist
+		// when the optional driving guide is switched off.
+		vec2 tyre_uv = vec2(x*.31,UV.y*.008);
+		float patch = texture(dapple,tyre_uv).r;
+		float turn = line_sample.z;
+		float racing = line_sample.x * mix(1.,min(1.82,(barrier-1.46)/1.55),turn);
+		float arc = x-racing + .28*(patch-.5);
+		float wheel = abs(abs(arc)-.81);
+		float mark = 1.0-smoothstep(.034,.19+aa,wheel);
+		float rubber_lane = 1.0-smoothstep(.16,.87+aa,wheel);
+		float old_line = abs(abs(arc+.68-.35*turn)-.83);
+		float scrub = 1.-smoothstep(.022,.094+aa,old_line);
+		float trail = .52*mark*smoothstep(.29,.69,patch)+.42*scrub*turn;
+		rubber = line_sample.y * (.54 + .46*grit) * (.16+.84*turn) * (.55*rubber_lane + trail);
+		col *= 1.0 - min(.49,rubber*.66);
+		tracks = max(tracks,rubber);
+		// Three rows of half-metre squares on the timed line. Filter to
+		// their mean at grazing angles, including on the approach to lap 2.
+		vec2 grid = vec2(x,UV.y-grid_metres)*2.0;
+		vec2 footprint = max(fwidth(grid),vec2(.008));
+		vec2 band = abs(fract(grid*.5)-.5);
+		vec2 side = smoothstep(vec2(.25)-.25*footprint,vec2(.25)+.25*footprint,band);
+		float even = mix(side.x,1.0-side.x,side.y);
+		even = mix(even,.5,smoothstep(.45,1.3,max(footprint.x,footprint.y)));
+		float extent = min(1.75,footprint.y*.50);
+		float line = (1.0-smoothstep(1.5-extent,1.5+extent,abs(grid.y))) * (1.0-verge*.76);
+		vec3 chalk = mix(vec3(.033,.036,.041),vec3(.83,.815,.76),even);
+		float pigment = clamp(.59 + tex.g*1.47 + .18*grit - .22*tracks, .5, .96);
+		col = mix(col,chalk*(.76 + .68*tex.g),line*pigment);
+		edge = max(edge,line*even*pigment);
+	}
 	// The gutter is continuous in track metres. Cast the same shadow over
 	// both surfaces so a guard rail never looks pasted on the verge.
 	float seam = abs(mod(UV.y - post_origin + 0.5 * post_spacing, post_spacing) - 0.5 * post_spacing);
@@ -172,6 +207,20 @@ void fragment() {
 		float rod = (1.0 - smoothstep(0.025, 0.095 + aa, spacing)) * near_detail;
 		rod *= smoothstep(-0.04, 0.04, h) * (1.0 - smoothstep(0.66, 0.8, h));
 		float rail = max(strip, solid_wall ? 0.0 : rod) * smoothstep(0.02, 0.21, across);
+		if (variable_width) {
+			// The steel posts stand 20 cm outside the rail. Their shadows
+			// end at the elbow and meet the upper tension wire.
+			float z = (dist + .20) / max(.09,across);
+			float station = UV.y - post_origin + light_slope.y*z;
+			float gap = abs(mod(station+.5*post_spacing,post_spacing)-.5*post_spacing);
+			float delta = clamp(aa + end_aa + .023,.03,.23);
+			float pole = (1.-smoothstep(.018,.047+delta,gap)) * min(1.,.073/delta);
+			float cable = (1.-smoothstep(.008,.034+delta,abs(z-2.94))) * .38;
+			float top = 1.-smoothstep(2.94,3.05,z);
+			float side = sign(light_slope.x) * (post_origin>1. ? -1. : 1.);
+			bool divider = side>0. && abs(station)>4568. && abs(station)<4620.;
+			if (!divider) rail = max(rail,max(pole*top,cable)*.72*near_detail*smoothstep(.04,.28,across));
+		}
 		shade_amount = max(shade_amount, rail * rail_cast);
 	}
 	shade_amount *= 1.0 - UV2.x;
@@ -200,7 +249,7 @@ void fragment() {
 	float grain = mix(0.15, 0.68, smoothstep(0.06, 0.45, facing)) * (1.0 - 0.35 * packed_snow);
 	NORMAL_MAP_DEPTH = grain;
 	ROUGHNESS = clamp(mix(texture(rough_tex, uv).r, texture(rough_tex, uv2).r, pick) * 0.95 + 0.25 * max(edge, centre), 0.0, 1.0);
-	ROUGHNESS *= rough_scale;
+	ROUGHNESS *= rough_scale * (1.0-.17*rubber);
 	// Worn asphalt shines at a low angle (the bright band you see down a sunlit road); the dusty
 	// verge stays dull.
 	float graze = pow(1.0 - facing, 3.0);
@@ -281,11 +330,12 @@ void fragment() {
 		float visibility = 1.0;
 		vec3 enclosure = vec3(.046,.082,.066);
 		if (street_uv.z > 0.0) {
-			vec4 district = street_view(wp,mirrored);
+			float datum;
+			vec4 district = street_view(wp,mirrored,datum);
 			visibility = district.x * (1.0-.76*district.w);
 			float evening = night_markings ? 1.0 : twilight;
 			float azimuth = max(dot(mirrored, to_sun), 0.0);
-			enclosure = street_return(district, wp + mirrored * district.z, evening, night_markings ? 0.0 : azimuth * azimuth);
+			enclosure = street_return(district, wp + mirrored * district.z - vec3(0.,datum,0.), evening, night_markings ? 0.0 : azimuth * azimuth);
 		} else if (crown_uv.z > 0.0) {
 			visibility = 1.0 - 0.92 * canopy_cover(wp, mirrored, 0.85);
 		}

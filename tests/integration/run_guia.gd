@@ -64,11 +64,39 @@ func drive(rev: bool, id: String) -> void:
 	var path: TrackPath = main.get("track_path")
 	var car: ArcadeCar = main.get("car")
 	var director: RaceDirector = main.get("director")
+	var track := main.get_node("Track")
+	var crowd := track.get_meta("guia_crowd", false) as MultiMeshInstance3D
+	check(crowd != null and crowd.multimesh.use_custom_data and crowd.multimesh.use_colors
+		and crowd.multimesh.instance_count > 0 and crowd.visibility_range_end == 255.0,
+		"warm one real animated crowd batch without extending its draw distance")
+	check(track.has_meta("street_roofs"), "Guia reflection map installed")
+	if track.has_meta("street_roofs"):
+		var field: Vector4 = track.get_meta("street_uv")
+		var roofs: Texture2D = track.get_meta("street_roofs")
+		var road: ShaderMaterial = track.get_meta("road_material")
+		check(absf(float(road.get_shader_parameter("grid_metres"))-22.0) < .001, "painted grid at the timer")
+		check(road.get_shader_parameter("street_roofs") == roofs, "wet road samples city geometry")
+		check(road.get_shader_parameter("street_uv") == field, "wet road projection")
+		check(road.get_shader_parameter("street_relief") == true, "reflect hillside relative to local ground")
+		var coats: Array = car.get("_coats")
+		check(not coats.is_empty(), "car has reflection receivers")
+		for coat: ShaderMaterial in coats:
+			check(coat.get_shader_parameter("street_roofs") == roofs, "car uses road skyline")
+			check(coat.get_shader_parameter("street_uv") == field, "car uses road coordinates")
+			check(coat.get_shader_parameter("street_relief") == true, "car matches hillside")
+		for point: Vector3 in path.positions:
+			var uv := (Vector2(point.x,point.z) - Vector2(field.x,field.y)) * Vector2(field.z,field.w)
+			if not Rect2(.03,.05,.94,.90).has_point(uv):
+				check(false, "skyline covers road and both verges")
+				break
 	var paint := main.get_node("Track/LisboaMarkings") as MeshInstance3D
+	var finish := paint.material_override as ShaderMaterial
+	check(finish != null and finish.get_shader_parameter("city_roofs") == track.get_meta("street_roofs"), "paint receives same district light")
 	var bounds := paint.get_aabb()
 	# for_race appends 62 m of run-out. Anchor the visual check to the
 	# forward lap independently of the car's direction and timing path.
 	var lap := TrackCatalog.build_path(TrackCatalog.MACAU)
+	check_screen(track, lap)
 	var apex := lap.positions[lap.index_at(1850.0)]
 	check(bounds.grow(.5).has_point(apex), "Lisboa markings anchored at apex")
 	check(paint.get_child_count() == 0 and bounds.size.length() < 110.0, "local decorative mesh only")
@@ -117,3 +145,33 @@ func drive(rev: bool, id: String) -> void:
 	check(int(main.get("_progress_index")) == 11 and director.finish_s > 6118.0, "restart full distance")
 	main.queue_free()
 	await process_frame
+
+
+func check_screen(track: Node, lap: TrackPath) -> void:
+	# Physical fence positions use the same forward survey for both runs.
+	var screen := track.get_node("CatchFence") as MeshInstance3D
+	var net := screen.mesh.surface_get_arrays(0)
+	var net_points: PackedVector3Array = net[Mesh.ARRAY_VERTEX]
+	var net_indices: PackedInt32Array = net[Mesh.ARRAY_INDEX]
+	var stations: PackedVector2Array = net[Mesh.ARRAY_TEX_UV]
+	var frame_count := 0
+	for frame: MultiMeshInstance3D in track.find_children("GuiaFence*","MultiMeshInstance3D",false,false):
+		frame_count += frame.multimesh.instance_count
+	var gaps := 0
+	for vertex: int in net_indices:
+		if vertex >= 3*lap.count() and stations[vertex].x > 4568.0 and stations[vertex].x < 4620.0:
+			gaps += 1
+	check(gaps == 0 and frame_count > 2900, "open Melco divider and steel post batches")
+	check(net_points.size() == lap.count()*6, "two three-point safety screens")
+	var miss := 0
+	for i in lap.count():
+		for side in 2:
+			var start := (side*lap.count()+i)*3
+			var toward := lap.right(i) * (-1.0 if side==0 else 1.0)
+			var foot := net_points[start]-lap.positions[i]
+			var elbow := net_points[start+1]-lap.positions[i]
+			var lip := net_points[start+2]-lap.positions[i]
+			if absf(foot.dot(toward)-lap.rail(i)-.16) > .01 or absf(elbow.y-2.94) > .01 or absf(lip.y-3.27) > .01 or lip.dot(toward)<lap.rail(i)-.11:
+				miss += 1
+	check(miss == 0, "outward supports, inward return, consistent grade and centre clearance")
+	print("SCREEN posts ",frame_count," gap intrusions ",gaps," section errors ",miss)

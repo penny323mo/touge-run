@@ -64,7 +64,55 @@ func _terrain(grid: Dictionary) -> void:
 			for idx: int in [b - cols - 1, b - cols, b, b - cols - 1, b, b - 1]:
 				st.add_index(idx)
 	st.generate_normals()
-	save_data(st.commit(), "terrain")
+	# Generate smooth normals on the continuous survey first. Cell edges
+	# reuse these normals, the original colours and the same triangles.
+	save_data(terrain_cells(st.commit()), "terrain")
+
+
+## Partition at bake time. Godot can reject terrain outside the camera
+## frustum without removing a distant hill or generating a seam at runtime.
+static func terrain_cells(grid: ArrayMesh) -> MeshLibrary:
+	const CELL := 504.0  # 72 seven-metre survey squares
+	var arrays := grid.surface_get_arrays(0)
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	var order: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var origin := grid.get_aabb().position
+	var groups := {}
+	for i in range(0, order.size(), 3):
+		var middle := (vertices[order[i]] + vertices[order[i+1]] + vertices[order[i+2]]) / 3.0 - origin
+		var key := Vector2i(floori(middle.x / CELL), floori(middle.z / CELL))
+		if not groups.has(key):
+			groups[key] = PackedInt32Array()
+		for k in 3:
+			groups[key].append(order[i+k])
+	var cells := MeshLibrary.new()
+	for key: Vector2i in groups:
+		var remap := {}
+		var points := PackedVector3Array()
+		var dirs := PackedVector3Array()
+		var tints := PackedColorArray()
+		var ids := PackedInt32Array()
+		for old: int in groups[key]:
+			if not remap.has(old):
+				remap[old] = points.size()
+				points.append(vertices[old])
+				dirs.append(normals[old])
+				tints.append(colours[old])
+			ids.append(remap[old])
+		var tile := ArrayMesh.new()
+		var data := []
+		data.resize(Mesh.ARRAY_MAX)
+		data[Mesh.ARRAY_VERTEX] = points
+		data[Mesh.ARRAY_NORMAL] = dirs
+		data[Mesh.ARRAY_COLOR] = tints
+		data[Mesh.ARRAY_INDEX] = ids
+		tile.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)
+		var id := cells.get_last_unused_item_id()
+		cells.create_item(id)
+		cells.set_item_mesh(id, tile)
+	return cells
 
 
 func _landmarks(models: Array) -> void:
@@ -345,7 +393,56 @@ func _clear_frontage(old: TreeField) -> void:
 			keep.transforms.append_array(old.transforms.slice(i*12,i*12+12))
 			keep.colors.append(old.colors[i])
 	print("Trees removed from apron: ", old.instance_count()-keep.instance_count())
+	_trim_verge(keep)
 	save_data(keep,"woods")
+
+
+# On the inside of a hairpin a tree can start a storey below the road.
+# Project its actual crown into the road frame and trim ONLY the span
+# perpendicular to the traffic. Keep the anchor, height and canopy along
+# the road. The 32 cm buffer includes the wind bend in grove.gdshader.
+func _trim_verge(field: TreeField) -> void:
+	var path := TrackCatalog.build_path(TrackCatalog.MACAU)
+	var mesh := (load(Grove.LIBRARY) as MeshLibrary).get_item_mesh(Grove.CROWN) as ArrayMesh
+	var vertices := PackedVector3Array()
+	for i in mesh.get_surface_count():
+		vertices.append_array(mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX])
+	var trimmed := 0
+	for i in field.instance_count():
+		var xf := field.transform_at(i)
+		var at := path.nearest_index(xf.origin)
+		var along := path.forward(at)
+		var side := path.right(at)
+		var base := xf.origin - path.positions[at]
+		side *= signf(base.dot(side))
+		var width := base.dot(side) - path.rail(at)
+		if width > maxf(xf.basis.x.length(),xf.basis.z.length())*.78 + 1.0:
+			continue
+		var scale := 1.0
+		for v in vertices:
+			var arm := xf.basis*v
+			var reach := -arm.dot(side)
+			if reach < width - 1.0 or reach < .1:
+				continue
+			var j := posmod(at + roundi((arm+base).dot(along)/TrackPath.DS),path.count()-1)
+			var local := xf.origin - path.positions[j]
+			if local.y+arm.y < -1.0 or local.y+arm.y > 5.0:
+				continue
+			var n := path.right(j)*signf(local.dot(path.right(j)))
+			var effect := reach*side.dot(n)
+			if effect < .1:
+				continue
+			var available := (local+arm+side*reach).dot(n)-path.rail(j)-.32
+			scale = minf(scale,clampf(available/effect,.30,1.0))
+		if scale > .999:
+			continue
+		trimmed += 1
+		for axis in 3:
+			var col := xf.basis[axis]
+			col -= side*(side.dot(col)*(1.0-scale))
+			field.transforms[12*i+axis*3] = col.x
+			field.transforms[12*i+axis*3+2] = col.z
+	print("Low crowns shortened across the road: ",trimmed)
 
 
 func _works_name(st: SurfaceTool, a: Vector2, b: Vector2, n: Vector2) -> void:
@@ -363,7 +460,12 @@ func _letter(st: SurfaceTool, mid: Vector2, n: Vector2, y: float, offset: float,
 	if font.load_dynamic_font(source) != OK:
 		failed = true
 		return
-	var mesh := TrackBuilder.sign_text_mesh(text,font)
+	# The variable font defaults to its thinnest master. At a phone's
+	# field of view those hairlines disappear between adjacent pixels.
+	var lettering := FontVariation.new()
+	lettering.base_font = font
+	lettering.variation_opentype = {0x77676874: 750} # wght
+	var mesh := TrackBuilder.sign_text_mesh(text,lettering)
 	mesh.curve_step = 2.0
 	var data := mesh.get_mesh_arrays()
 	var normal := Vector3(n.x,0,n.y)
@@ -435,19 +537,111 @@ func _school(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
 		_rib(st,v,v+tangent*.62,normal,2.5,8.5,1.02,rose)
 
 
+# Temporary structure visible from the racing line, based on the 2023
+# trackside view. Steel tubes have physical depth and sit below the roof.
+func _tube(st: SurfaceTool, a: Vector3, b: Vector3, radius: float, tint: Color) -> void:
+	var u := (b-a).normalized()
+	var right := u.cross(Vector3.UP if absf(u.y)<.95 else Vector3.RIGHT).normalized()
+	var up := right.cross(u)
+	var ring := [right,up,-right,-up]
+	st.set_color(tint)
+	st.set_uv(Vector2.ZERO)
+	for k in 4:
+		var x: Vector3 = ring[k]*radius
+		var y: Vector3 = ring[(k+1)%4]*radius
+		st.set_normal((x+y).normalized())
+		for p: Vector3 in [a+x,b+x,a+y,b+x,b+y,a+y]:
+			st.add_vertex(p)
+
+
 func _lisboa(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
-	# New Kin Yip podium across from the temporary Lisboa seating.
-	_block(st,ring,-3,roof,Color("164669"))
+	# New Kin Yip. Follow the mapped rounded corner instead of widening
+	# the building into the turn. The ribbons use original race graphics.
+	var steel := Color("45464a")
+	var silver := Color("b6bec0")
+	var glass := Color("174760")
+	glass.a = .95
+	var brass := Color("caa66b")
+	var window := Color("15232c")
+	var shop := Color("254457")
+	shop.a = .927
+	var fascia := Color("193e39")
+	var gold := Color("d5a239")
+	var cream := Color("e6dbc1")
+	_block(st,ring,-3,roof,window)
 	for i in ring.size():
 		var a := ring[i]
 		var b := ring[(i+1)%ring.size()]
-		var n := Vector2(b.y-a.y,a.x-b.x).normalized()
-		_rib(st,a,b,n,2.1,8.2,.34,Color("752427"))
-		_rib(st,a,b,n,8.2,9.7,.61,Color("b4a585"))
-		for y in [10,13,16,19,22]:
-			_rib(st,a,b,n,y,y+.18,.17,Color("b4c9ca"))
-	# Seats face the straight from the outside of the right turn.
+		var u := (b-a).normalized()
+		var n := Vector2(u.y,-u.x)
+		var span := a.distance_to(b)
+		# The front and western return are visible on either side of the apex.
+		var trackside := n.y > .34 or n.x < -.55
+		var count := maxi(1,roundi(span/2.28))
+		_rib(st,a,b,n,12.46,roof,.24,glass)
+		_rib(st,a,b,n,11.38,12.49,.89,fascia)
+		for h: float in [12.47,15.03,17.53,20.02,roof-.18]:
+			_rib(st,a,b,n,h,h+.105,.32,silver)
+		for j in count:
+			var left := a.lerp(b,float(j)/count)
+			_rib(st,left,left+u*.063,n,12.52,roof,.32,steel)
+			if not trackside:
+				continue
+			# Return glass, transom, stone plinth and brass door pulls.
+			var end := a.lerp(b,float(j+1)/count)
+			_rib(st,left,end,n,2.38,5.9,.104,shop)
+			_rib(st,left,end,n,2.34,2.84,.22,steel)
+			_rib(st,left,end,n,5.24,5.32,.175,brass)
+			_rib(st,left,left+u*.088,n,2.34,7.3,.19,silver)
+			if span > 12.0 and j%2:
+				var mid := left.lerp(end,.5)
+				_rib(st,mid-u*.026,mid+u*.026,n,2.84,5.27,.16,steel)
+				for side: float in [-1.,1.]:
+					var handle := mid+u*side*.104
+					_rib(st,handle-u*.023,handle+u*.023,n,3.52,4.45,.24,brass)
+			if j%2 == 0:
+				# Freestanding columns and caps in front of the recessed shops.
+				var foot := left+n*1.04+u*.27
+				for k in 8:
+					var q := foot+Vector2.from_angle(k*TAU/8)*.31
+					var r := foot+Vector2.from_angle((k+1)*TAU/8)*.31
+					_rib(st,q,r,((q+r)*.5-foot).normalized(),2.29,11.41,.02,silver)
+				_rib(st,left-u*.18+n*.55,left+u*.72+n*.55,n,6.62,6.95,1.0,brass)
+		if not trackside:
+			continue
+		_rib(st,a,b,n,6.94,10.26,1.48,cream)
+		_rib(st,a,b,n,6.79,6.94,1.64,steel)
+		_rib(st,a,b,n,10.26,10.43,1.6,brass)
+		_rib(st,a,b,n,5.96,6.34,.47,Color("423d35"))
+		_rib(st,a,b,n,5.87,5.96,.48,brass)
+		_rib(st,a,b,n,10.51,11.38,.085,shop)
+		var near_corner := n.y > .55
+		if span > 12:
+			# Wide painted bands, not a downloaded advertising panel.
+			var sign := a.lerp(b,.48)
+			var ink := Color("1e3343")
+			var title := "澳 門   東 望 洋" if near_corner else "G U I A    /    M A C A U"
+			_letter(st,sign,n,8.63,1.51,title,ink,2.5,2.35)
+			_letter(st,sign,n,11.91,.94,"新 建 業 商 業 中 心",gold,1.46,1.31)
+			for end: int in [0,1]:
+				var start := a if end==0 else b-u*5.0
+				_rib(st,start+n*1.47,start+u*5.0+n*1.47,n,6.97,10.24,.035,gold)
+				for col in 6:
+					for row in 4:
+						if (row+col)%2 == 0:
+							var q := start+u*(col+row*.16)*.74+n*1.50
+							_rib(st,q,q+u*.74,n,6.97+row*.816,7.786+row*.816,.04,ink)
+			if near_corner:
+				var entrance := a.lerp(b,.32)
+				for side: float in [-1.,1.]:
+					var edge := entrance+u*side*2.62
+					_rib(st,edge-u*.44,edge+u*.44,n,2.53,6.98,1.67,Color("99221d"))
+				_rib(st,entrance-u*3.07,entrance+u*3.07,n,6.,6.97,1.67,Color("99221d"))
+				_letter(st,entrance,n,6.49,1.69,"新 建 業",cream,1.24,1.02)
+	# Tiered seating, a sunlit fabric canopy, front girder and triangular webs.
 	var south := Vector2(0,1)
+	var fabric := Color("f3aa37")
+	fabric.a = .98
 	for j in 12:
 		var a := Vector2(-643+j*7,-287)
 		var b := a+Vector2(7,0)
@@ -456,9 +650,22 @@ func _lisboa(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
 			var y := 4.9+.477*row
 			_rib(st,r,r+Vector2(7,0),south,2.0,y,.75,Color("555b5a"))
 			_rib(st,r,r+Vector2(7,0),south,y,y+.29,.39,Color("527938"))
-		_rib(st,a,b,south,14.1,14.43,10.3,Color("dc9d28"))
-		_rib(st,a+south*9,a+south*9+Vector2(.17,0),south,2,14.2,.2,Color("484f52"))
-		_rib(st,a,a+Vector2(.13,0),south,13.82,14.13,10.28,Color("6a5941"))
+		_rib(st,a,b,south,14.1,14.25,10.3,fabric)
+		_rib(st,a+south*9,a+south*9+Vector2(.17,0),south,2,14.2,.2,steel)
+		var base := Vector3(a.x,14.,a.y)
+		for y: float in [0.,-.6]:
+			_tube(st,base+Vector3(0,y,0),base+Vector3(0,y,10),.064,steel)
+			_tube(st,base+Vector3(0,y,0),base+Vector3(7,y,0),.055,steel)
+		for k in 5:
+			_tube(st,base+Vector3(.02,-.08,k*2+.87),base+Vector3(7,-.08,k*2+.87),.036,steel)
+		for k in 10:
+			_tube(st,base+Vector3(0,-.6*(k%2),k),base+Vector3(0,-.6*((k+1)%2),k+1),.048,steel)
+			_tube(st,base+Vector3(k*.7,-.6*(k%2),0),base+Vector3((k+1)*.7,-.6*((k+1)%2),0),.041,steel)
+		for y: float in [4.94,5.68]:
+			_tube(st,Vector3(a.x,y,-287.12),Vector3(b.x,y,-287.12),.039,silver)
+		for k in 5:
+			var post := Vector3(a.x+k*1.4,4.89,-287.12)
+			_tube(st,post,post+Vector3.UP*.79,.039,steel)
 
 
 func _hill(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
