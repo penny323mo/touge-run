@@ -10,6 +10,7 @@ var touch_layout: bool = false: set = _set_touch_layout
 var pause_panel: ColorRect
 var rotate_panel: ColorRect
 var resume_button: Button
+var practice_switch := Button.new()
 var menu_button: Button
 var restart_button: Button
 var music_button: Button
@@ -155,6 +156,10 @@ func _ready() -> void:
 	resume_button.add_theme_font_size_override("font_size", 40)
 	pause_panel.add_child(resume_button)
 	_place(resume_button, Control.PRESET_CENTER, Rect2(-160, -116, 320, 96))
+	practice_switch.add_theme_font_size_override("font_size", 24)
+	practice_switch.hide()
+	pause_panel.add_child(practice_switch)
+	_place(practice_switch, Control.PRESET_CENTER, Rect2(10, -116, 320, 96))
 	restart_button = Button.new()
 	restart_button.text = Loc.t("RESTART")
 	restart_button.add_theme_font_size_override("font_size", 30)
@@ -253,7 +258,26 @@ func _ready() -> void:
 		for c: Node in panel.get_children():
 			if c is Button:
 				UiStyle.plate(c as Button, c == resume_button or c == retry_button or c == controls_back_button)
+	practice_switch.add_theme_color_override("font_color", UiStyle.AMBER)
 	get_viewport().size_changed.connect(queue_redraw)
+
+
+## Only reserve the second slot after a real corner. Switches out of
+## an active run require a distinct confirmation. Resume stays primary.
+func offer_switch(bend: SectorPractice, practising: bool, confirming := false) -> void:
+	var show_offer := practising or bend != null
+	practice_switch.visible = show_offer
+	_place(resume_button, Control.PRESET_CENTER, Rect2(-330 if show_offer else -160, -116, 320, 96))
+	if not show_offer:
+		return
+	if confirming:
+		var prompt := Loc.t("LEAVE PRACTICE?" if practising else "LEAVE THIS RUN?")
+		var action := Loc.t("RETURN TO GRID" if practising else "TAP AGAIN TO PRACTISE")
+		practice_switch.text = prompt + "\n" + action
+	elif practising:
+		practice_switch.text = Loc.t("FULL RACE")
+	else:
+		practice_switch.text = Loc.t("PRACTISE  %s") % bend.label()
 
 
 func offer_practice(sector: SectorPractice, bend: SectorPractice) -> void:
@@ -1267,7 +1291,8 @@ func _draw_results(vp: Vector2) -> void:
 			if before.has(keys[i]) and now.has(keys[i]):
 				var delta := int(now[keys[i]]) - int(before[keys[i]])
 				_centred("%+d km/h" % delta, Vector2(x, c.y - 12), 21, Color.WHITE)
-		_centred(Loc.t("VS PERSONAL BEST  (km/h)") if not before.is_empty() else "km/h", c + Vector2(0, 33), 19, Color(0.75,0.78,0.84))
+		var comparison := Loc.t("VS LAST PASS  (km/h)" if results.get("last_pass", false) else "VS PERSONAL BEST  (km/h)")
+		_centred(comparison if not before.is_empty() else "km/h", c + Vector2(0, 33), 19, Color(0.75,0.78,0.84))
 		_centred(Loc.t("CORNER BEST") + "   " + SaveService.format_ms(results.best_ms), c + Vector2(0, 85), 26, Color.WHITE)
 		return
 	if results.has("practice"):

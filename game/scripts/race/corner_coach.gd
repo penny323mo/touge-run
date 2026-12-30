@@ -8,6 +8,8 @@ var samples: Dictionary = {}
 var _next := 0
 var _entry: Dictionary = {}
 var _last_s := 0.0
+var _first_recent := 0
+const EXIT_WINDOW_M := 120.0
 
 
 func _init(path: TrackPath, grid_s: float, finish_s: float) -> void:
@@ -38,17 +40,19 @@ func reset(launch: float) -> void:
 	_entry = {}
 	while _next < bends.size() and bends[_next].start_s < launch:
 		_next += 1
+	_first_recent = _next
 
 
 func observe(s: float, time_ms: int, speed_kmh: float, contact := false) -> void:
 	var previous := _last_s
 	_last_s = s
-	if _next >= bends.size():
-		return
 	if absf(s - previous) > RaceDirector.MAX_STEP_M:
 		_entry = {}
 		while _next < bends.size() and bends[_next].finish_s <= s:
 			_next += 1
+		_first_recent = _next
+		return
+	if _next >= bends.size():
 		return
 	var bend := bends[_next]
 	var speed := roundi(speed_kmh)
@@ -65,6 +69,39 @@ func observe(s: float, time_ms: int, speed_kmh: float, contact := false) -> void
 			samples[str(bend.corner)] = _entry
 		_entry = {}
 		_next += 1
+
+
+## The pause shortcut is a snapshot. Never change existing map numbers,
+## the finish coach's recommendations or the save key for a small bend.
+## Only scan on pause, and only back to the end of the exit window.
+func recent_bend(path: TrackPath, gates: PackedFloat32Array) -> SectorPractice:
+	var latest := _next if not _entry.is_empty() else _next - 1
+	for i in range(latest, _first_recent - 1, -1):
+		var bend := bends[i]
+		if _last_s > bend.finish_s + EXIT_WINDOW_M:
+			break
+		var recorded: Dictionary = samples.get(str(bend.corner), {})
+		if _last_s < bend.start_s or (i != _next and recorded.is_empty()):
+			continue
+		var begin := path.index_at(bend.start_s)
+		var end := path.index_at(bend.finish_s)
+		if end - begin < 6:
+			continue
+		var radians := 0.0
+		for k in range(begin, end):
+			radians += absf(path.curvature[k]) * path.distance_at(1)
+		if rad_to_deg(radians) < CornerFlow.MIN_ANGLE:
+			continue
+		var pick := SectorPractice.new()
+		pick.corner = bend.corner
+		pick.left = bend.left
+		pick.start_s = bend.start_s
+		pick.finish_s = bend.finish_s
+		pick.sector = 1 + gates.bsearch(bend.start_s, false)
+		pick.speeds = recorded.duplicate()
+		pick.last_pass = not recorded.is_empty()
+		return pick
+	return null
 
 
 ## A measured loss beats a scrape, then favour the recommended sector.

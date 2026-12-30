@@ -1,12 +1,13 @@
 class_name SectorPractice
 extends RefCounted
-## Practice covers the exact gates of a completed time attack. Splits are cumulative race time.
+## Practice covers the timing gates of a sector or a single bend. Splits are cumulative race time.
 
 var sector: int
 var corner := 0
 var left := false
 var contact := false
 var speeds: Dictionary = {}
+var last_pass := false  ## Comparison source for a just-completed bend, independent of the full-lap ghost.
 var start_s: float
 var finish_s: float
 var loss_ms: int = 0

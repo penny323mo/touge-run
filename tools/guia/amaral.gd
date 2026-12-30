@@ -101,7 +101,7 @@ func _plinth(ring: PackedVector2Array,base: float,roof: float,style: int) -> voi
 				for v: float in [-.28,.28]:
 					_rib(middle+u*v,middle+u*(v+.04),base+1.07,base+2.23,.29,BRONZE)
 			if street and i%2==0:
-				_beam(middle+n*1.04,middle+n*1.61,first-.23,first-.13,.21,.04,LIGHT)
+				_lamp(middle+n*1.04,middle+n*1.61,first-.23,first-.13,.21,.04)
 			for k in steps:
 				var y := first+k*pitch+.57
 				var off := n*(.12+.07*(k%2))

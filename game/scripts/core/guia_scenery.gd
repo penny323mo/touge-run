@@ -28,7 +28,8 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 		track.add_child(cell)
 	var shell := ShaderMaterial.new()
 	shell.shader = load("res://game/assets/shaders/guia.gdshader")
-	shell.set_shader_parameter("arcade_light", ImageTexture.create_from_image(load(PREFIX+"arcades.res") as Image))
+	var chart := "porches.res" if theme.fill_light else "arcades.res"
+	shell.set_shader_parameter("arcade_light", ImageTexture.create_from_image(load(PREFIX+chart) as Image))
 	shell.set_shader_parameter("aggregate", TrackBuilder.ph("asphalt_02_rough_1k.jpg"))
 	shell.set_shader_parameter("to_sun", TrackTheme.sun_direction(theme))
 	shell.set_shader_parameter("lit", theme.lamps_lit)

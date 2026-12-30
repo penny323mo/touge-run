@@ -214,7 +214,7 @@ func _star_lobby(origin: Vector2,u: Vector2,n: Vector2) -> void:
 		_beam(p-n*.2,p-n*20.18,8.958,8.958,.038,.04,NICKEL)
 		for j in 6:
 			var centre_light := p-n*(1.26+j*3.26)
-			_beam(centre_light-u*.14,centre_light+u*.14,8.922,8.922,.29,.073,LIGHT)
+			_lamp(centre_light-u*.14,centre_light+u*.14,8.922,8.922,.29,.073,DOWNLIGHT)
 	# A low, continuous floor joins the street surface and the lobby.
 	var stone := origin-n*2.27
 	_beam(stone-u*29.51,stone+u*29.51,1.73,1.73,5.17,.84,TRAVERTINE)
@@ -374,7 +374,7 @@ func _star_lane(origin: Vector2,u: Vector2,n: Vector2) -> void:
 		_rib(p,p+n*.13,2.55,8.92,.48,NICKEL)
 		_rib(p,p+n*4.15,6.35,6.55,.46,CHAMPAGNE)
 		var light := p-u*1.43+n*2.07
-		_beam(light-n*.79,light+n*.79,8.77,8.77,.23,.089,LIGHT)
+		_lamp(light-n*.79,light+n*.79,8.77,8.77,.23,.089)
 		if i%2==0:
 			_pillar(p-u*1.43,2.39,8.92,.36,NICKEL,8)
 	# End piers of the two overhanging bronze volumes. Broad bands of
@@ -457,7 +457,7 @@ func _landmark_lobby(c: Vector2) -> void:
 		_beam(display-x*.91,display+x*.91,3.32,3.32,.89,.074,CHAMPAGNE)
 		_beam(display-x*.82,display+x*.82,4.71,4.71,.146,.1,LIGHT if i%3 else WARM)
 		var light := jamb+n*3.53
-		_beam(light-x*.47,light+x*.47,6.74,6.74,.211,.094,LIGHT)
+		_lamp(light-x*.47,light+x*.47,6.74,6.74,.211,.094)
 	for side: float in [-1.,1.]:
 		var post := c+x*side*9.32+n*2.56
 		_pillar(post,2.42,6.98,.63,col,12)
@@ -537,7 +537,7 @@ func _salon(door: Vector2,u: Vector2,n: Vector2) -> void:
 	_beam(ceiling-u*6.1,ceiling+u*6.1,7.48,7.48,2.49,.152,quartz)
 	for i in 11:
 		var lamp := ceiling+u*(i-5)*1.03
-		_beam(lamp-u*.12,lamp+u*.12,7.44,7.44,.272,.061,LIGHT)
+		_lamp(lamp-u*.12,lamp+u*.12,7.44,7.44,.272,.061)
 	for side: float in [-1.,1.]:
 		var pier := door+u*side*5.95
 		_beam(pier-n*.14,pier+n*2.18,4.34,4.34,.57,3.48,gold)
@@ -639,7 +639,7 @@ func _span(a: Vector2,b: Vector2,ya: float,yb: float,width: float, lamps: bool) 
 				var f := (j+.5)/3.
 				var pos := a.lerp(b,f)+t*(w-.47)
 				var y := lerpf(ya,yb,f)
-				_beam(pos-u*.68,pos+u*.68,y-.075,y-.075,.19,.092,LIGHT)
+				_lamp(pos-u*.68,pos+u*.68,y-.075,y-.075,.19,.092)
 
 
 func _pier(p: Vector2, u: Vector2, y: float, w: float) -> void:
@@ -672,7 +672,7 @@ func _overpass(x: float) -> void:
 		var cap := p-Vector2(2.61*sign_x,0)
 		writer._tube(st,_xyz(p,deck+1.55),_xyz(p,deck+7),.115,METAL)
 		writer._tube(st,_xyz(p,deck+7),_xyz(cap,deck+7.52),.087,METAL)
-		_beam(cap-Vector2(.48,0),cap+Vector2(.48,0),deck+7.38,deck+7.38,.51,.165,LIGHT)
+		_lamp(cap-Vector2(.48,0),cap+Vector2(.48,0),deck+7.38,deck+7.38,.51,.165)
 
 
 func _viaduct() -> void:
@@ -943,7 +943,7 @@ func _landmark(ring: PackedVector2Array) -> void:
 	for j in range(-4,5):
 		var p := centre+Vector2(j*1.58,1.19)
 		_rib(p+Vector2(.057,0),p-Vector2(.057,0),2.53,6.22,.38,BRONZE)
-		_beam(p+Vector2(.38,.64),p+Vector2(.95,.64),6.79,6.79,.17,.09,LIGHT)
+		_lamp(p+Vector2(.38,.64),p+Vector2(.95,.64),6.79,6.79,.17,.09)
 	_rib(centre+Vector2(7.47,1.18),centre+Vector2(-7.47,1.18),5.78,6.24,.51,Color("46392d"))
 	# Rounded corners and a folded brass fan with stepped ends.
 	var c := centre+Vector2(0,3.91)
@@ -1369,8 +1369,10 @@ func _starworld(ring: PackedVector2Array) -> void:
 		if x%2==0:
 			_rib(p+n*1.79,p+u*.044+n*1.79,9.52,11.83,.044,DARK)
 		if x>2 and x<35 and x%2:
+			# Recess the housing into the coffer. The diffuser must
+			# sit below the 8.99 m soffit, clear of the first row.
 			var light := p-n*1.4
-			_beam(light-u*.125,light+u*.125,9.04,9.04,.31,.091,LIGHT)
+			_lamp(light-u*.125,light+u*.125,8.91,8.91,.31,.091,DOWNLIGHT)
 	for z in 6:
 		var h := 12.31+z*2.6
 		_rib(screen+n*1.707,end+n*1.707,h,h+.024,.025,steel)
@@ -1429,6 +1431,11 @@ func _starworld(ring: PackedVector2Array) -> void:
 	for i in 22:
 		var p := side_start.lerp(side_end,i/22.)
 		var q := side_start.lerp(side_end,(i+1)/22.)
+		# The covered east pavement runs around to the front doors.
+		# Two louvres per bay sit behind the outside lip of the slab.
+		for j in 2:
+			var lamp := p.lerp(q,.25+.5*j)+u*1.76
+			_lamp(lamp+n*.37,lamp-n*.37,8.79,8.79,.26,.104,DOWNLIGHT)
 		if i<4:
 			continue
 		_rib(p,q,2.39,2.73,.82,BRONZE)
@@ -1441,9 +1448,6 @@ func _starworld(ring: PackedVector2Array) -> void:
 			var column := p+u*2.44
 			_beam(column,column-n*.68,2.42,2.42,.71,6.55,Color("8b8179"))
 			_beam(column,column-n*.68,8.42,8.42,1.09,.41,GOLD)
-		for j in 2:
-			var lamp := p.lerp(q,.25+.5*j)+u*1.61
-			_beam(lamp,lamp-n*.47,8.79,8.79,.21,.08,LIGHT)
 	_raised_letters(face-n*47.1+u*1.32,u,10.64,30.9,2.61,.38,"StarWorld Casino",amber)
 	var return_sign := mid+u*29.72
 	_rib(return_sign+n*10.55,return_sign-n*9.,9.33,12.16,1.08,fascia)
@@ -1508,7 +1512,7 @@ func _lisboa_arcade() -> void:
 			_rib(a,b,14.96,15.08,2.02,CHAMPAGNE)
 			for k in 6:
 				var centre_lamp := a.lerp(b,(k+.5)/6.)+n*1.47
-				_beam(centre_lamp-u*.089,centre_lamp+u*.089,9.31,9.31,.135,.051,LIGHT)
+				_lamp(centre_lamp-u*.089,centre_lamp+u*.089,9.31,9.31,.135,.051)
 			_rib(a,b,9.37,9.48,1.92,GOLD)
 			_rib(a,b,10.73,14.08,1.44,olive if i%3 else golden)
 			_rib(a,b,14.09,15.36,1.92,brass)

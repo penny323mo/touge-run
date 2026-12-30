@@ -193,6 +193,15 @@ func _run() -> void:
 	_check(not hud.results_panel.visible, "results hidden after retry")
 	_check(SaveService.best_ms("TRK-02", "gt") > 0, "record survives a retry")
 
+	# An older session left Auto at its lowest resolution. Raising the
+	# budget mid-race would reallocate the viewport in front of the player.
+	main.set("is_phone", true)
+	main.call("set_quality_low", false)
+	SaveService.set_number(QualityLadder.AUTO_KEY, 4)
+	main.call("_apply_saved_quality")
+	var low_scale := vp.scaling_3d_scale
+	_check(not main.get("_quality_locked") and not main.get("fx_on"), "cached Auto tier is distinct from manual Low")
+
 	# 5. ghost: the record run was saved and replays from GO on the next attempt
 	var ghost: GhostRun = main.get("ghost_play")
 	_check(ghost != null and ghost.count() > 100, "record run kept as the ghost (%d samples)" % (ghost.count() if ghost != null else 0))
@@ -251,10 +260,13 @@ func _run() -> void:
 	_check(differences.size() == 3 and second_split == SaveService.format_ms(again.times[1])
 		and second_gap == differences[1], "live S2 time and gap match the independent result row")
 	_check(again.get("practice", -1) == (main.get("_practice") as SectorPractice).sector, "marked row and practice launch agree")
+	_check(main.get("_phone_step") == 4 and is_equal_approx(vp.scaling_3d_scale, low_scale), "the flag never changes render targets")
+	_check(SaveService.number(QualityLadder.AUTO_KEY, -1) == 2, "one stable full race earns one higher tier for the next start")
 	var reference := SaveService.best_ms("TRK-02", "gt")
 	var snapshot := SaveService.corners("TRK-02", "gt").duplicate(true)
 	var ghost_bytes := FileAccess.get_file_as_bytes(GhostRun.path_for("TRK-02", "gt"))
 	hud.corner_action.pressed.emit()
+	_check(main.get("_phone_step") == 2 and main.get("fx_on") and vp.scaling_3d_scale > low_scale, "the next start uses the recovered resolution")
 	var bend: SectorPractice = main.get("_practice")
 	var first_pos := car.global_position
 	for attempt in 3:
@@ -283,6 +295,46 @@ func _run() -> void:
 		_check(not hud.results.get("previous", {}).is_empty() and hud.results.get("best_ms", 0) > 0, "practice compares with a personal run")
 	_check(reference == SaveService.best_ms("TRK-02", "gt") and snapshot == SaveService.corners("TRK-02", "gt") and ghost_bytes == FileAccess.get_file_as_bytes(GhostRun.path_for("TRK-02", "gt")), "three drills preserve the lap, sectors and replay")
 	hud.next_button.pressed.emit()
+	_check(SaveService.number(QualityLadder.AUTO_KEY, -1) == 2, "practice does not change the quality budget")
+	main.set("is_phone", false)
+	main.call("set_quality_low", false)
+	SaveService.set_number(QualityLadder.AUTO_KEY, 0)
+	# The in-race shortcut must use the saved lap's timing and ghost, even
+	# after a slower restart. It cannot replace the full record with a drill.
+	d2.index = int(main.get("_progress_index"))
+	for tick in 2100:
+		feed.call(d2.drive(car))
+		await physics_frame
+		await process_frame
+		if (main.get("_coach") as CornerCoach).samples.has("1"):
+			break
+	main.call("toggle_pause")
+	var quick: SectorPractice = main.get("_recent_bend")
+	var pb: Dictionary = snapshot.get("1", {})
+	_check(paused and dir.valid and quick != null and quick.corner == 1 and not pb.is_empty(), "T1 from a new attempt with an existing record")
+	if quick != null and not pb.is_empty():
+		var last := quick.speeds.duplicate()
+		var personal := SaveService.corners(quick.record_key("TRK-02"), "gt")
+		hud.practice_switch.pressed.emit()
+		hud.practice_switch.pressed.emit()
+		_check(not paused and not dir.valid and quick.reference_start_ms == int(pb.begin) and quick.reference_ms == int(pb.ms), "time and offset come from the fastest complete lap")
+		_check(float(main.call("_ghost_time")) < 0.0, "no ghost before the start gate")
+		d2.index = int(main.get("_progress_index"))
+		var synced := false
+		for tick in 2400:
+			feed.call(d2.drive(car))
+			await physics_frame
+			await process_frame
+			if dir.phase == RaceDirector.Phase.RUNNING and dir.timing_gate < 0.0:
+				synced = is_equal_approx(float(main.call("_ghost_time")), int(pb.begin) / 1000.0 + dir.elapsed)
+			if dir.phase == RaceDirector.Phase.FINISHED:
+				break
+		_check(synced and dir.phase == RaceDirector.Phase.FINISHED, "ghost starts at the recorded T1 offset")
+		_check(hud.results.get("reference_ms", 0) == int(pb.ms) and hud.results.get("previous", {}) == (last if personal.is_empty() else personal), "lap timing and speed source retain independent origins")
+		_check(reference == SaveService.best_ms("TRK-02", "gt") and snapshot == SaveService.corners("TRK-02", "gt") and ghost_bytes == FileAccess.get_file_as_bytes(GhostRun.path_for("TRK-02", "gt")), "pause drill preserves lap data and ghost bytes")
+		hud.next_button.pressed.emit()
+	elif paused:
+		hud.resume_button.pressed.emit()
 	# 7. the browser test autopilot (?auto=1) never writes records (review 2026-11-18)
 	main.set("_auto", PathDriver.new(path))
 	main.call("restart_run")

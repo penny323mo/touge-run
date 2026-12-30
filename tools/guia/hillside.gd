@@ -103,7 +103,7 @@ func _emergency(ring: PackedVector2Array) -> void:
 			if i>=4 and i<=11:
 				_rib(column-u*.052,column+u*.052,y,y+3.18,.23,MINT)
 		var lamp := p+n*3.08+u*1.2
-		_beam(lamp-u*.86,lamp+u*.86,slab-1.01,slab-1.01,.14,.086,LIGHT)
+		_lamp(lamp-u*.86,lamp+u*.86,slab-1.01,slab-1.01,.14,.086)
 	# Glazed stair and lift bays interrupt the white ceramic wings.
 	for i in 9:
 		var p := a.lerp(b,i/9.)

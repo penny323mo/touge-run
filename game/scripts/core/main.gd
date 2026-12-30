@@ -40,6 +40,8 @@ var _shop_lights: Texture2D
 var _quality_locked: bool = false
 var _phone_pacing := QualityLadder.new()
 var _phone_step := 0
+var _phone_dropped := false
+var _phone_recover := false
 const SKY_YAW_DEG := 0.0
 const GHOST_ALPHA := 0.55
 var director: RaceDirector          ## null on the proving ground (no track)
@@ -59,6 +61,8 @@ var _line_road: ShaderMaterial
 var _line_window := Vector4.ZERO
 var _show_ghost := false
 var _practising := false
+var _recent_bend: SectorPractice
+var _confirm_switch := false
 var _race_title := ""
 var _friend_lap: LapChallenge
 var _first_query: bool = false
@@ -366,8 +370,13 @@ func _ready() -> void:
 	var high := web.query_param("quality") == "high"
 	if is_phone:
 		set_shadows(high and bool(theme["shadows"]))
-	elif high:
-		_quality_locked = true
+	else:
+		# Desktop can stay at its initial tier for the whole race. Bind
+		# the city's static light to the car and rail before the first draw.
+		if _sun_map != null and track_def.get("guia", false):
+			set_shadows(shadows_on)
+		if high:
+			_quality_locked = true
 	if web.query_param("shadows") == "0":
 		set_shadows(false)
 		_quality_locked = not is_phone
@@ -425,6 +434,11 @@ func _ready() -> void:
 			touch_controls._resize()
 			hud.left_pedals = touch_controls.pedals.left))
 	hud.resume_button.pressed.connect(func() -> void: set_paused(false))
+	hud.practice_switch.pressed.connect(_request_practice_switch)
+	for option in hud.pause_panel.get_children():
+		if option is Button and option != hud.practice_switch:
+			option.pressed.connect(_cancel_practice_switch)
+	hud.rotate_panel.visibility_changed.connect(_cancel_practice_switch)
 	hud.menu_button.pressed.connect(go_to_menu)
 	_music = _sfx("music")
 	_music.volume_db = -19.0
@@ -1079,7 +1093,11 @@ func _uses_road_sun() -> bool:
 
 
 func _mobile_sun_cast() -> float:
-	if shadows_on or not theme["shadows"] or theme.get("rain", false):
+	return 0.0 if shadows_on else _sun_occlusion_weight()
+
+
+func _sun_occlusion_weight() -> float:
+	if not theme["shadows"] or theme.get("rain", false):
 		return 0.0
 	return clampf(float(theme["sun_energy"]) * 0.36, 0.0, 0.48)
 
@@ -1110,7 +1128,10 @@ func set_shadows(on: bool) -> void:
 		if track.has_meta("road_material"):
 			(track.get_meta("road_material") as ShaderMaterial).set_shader_parameter("rail_cast", cast)
 		if track.has_meta("rail_material"):
-			(track.get_meta("rail_material") as ShaderMaterial).set_shader_parameter("cast_weight", cast)
+			# The barrier receives the same static city cover as the road.
+			# Its own shadow on the road is already drawn in real-time.
+			var cover := _sun_occlusion_weight() if city_cover else cast
+			(track.get_meta("rail_material") as ShaderMaterial).set_shader_parameter("cast_weight", cover)
 		if track.has_meta("facade_material"):
 			for key: String in ["facade_material", "terrain_material"]:
 				(track.get_meta(key) as ShaderMaterial).set_shader_parameter("baked_sun", not on)
@@ -1123,12 +1144,14 @@ func _auto_quality(stats: Dictionary, delta: float) -> void:
 	if _quality_locked:
 		return
 	if is_phone:
-		if not fx_on:
-			return
 		if get_tree().paused or _menu_open or (director != null and director.phase != RaceDirector.Phase.RUNNING):
 			_phone_pacing.reset()
 			return
-		if _phone_pacing.sample_phone(delta):
+		# Keep measuring saved low tiers. Stationary frames still count
+		# for overload protection, never as headroom for the next grid.
+		var moving := _phone_step > 0 and car.state.speed() >= 3.0
+		if _phone_pacing.sample_phone(delta, moving) and fx_on:
+			_phone_dropped = true
 			# Even a small display benefits from resolving two samples
 			# instead of four before turning off coverage altogether.
 			var step := _phone_step + 1
@@ -1153,6 +1176,17 @@ func _auto_quality(stats: Dictionary, delta: float) -> void:
 	SaveService.set_number(QualityLadder.AUTO_KEY, QualityLadder.STEPS.find(step) + 1)
 	perf.reset()
 	print("[TougeRun] quality: %s off (median fps %.0f)" % [step, fps])
+
+
+func _remember_phone_recovery() -> void:
+	if not is_phone or _quality_locked or _phone_step == 0 or _phone_dropped:
+		return
+	if _coach == null or _practising or _auto != null or not _run_counts or not director.valid \
+			or _friend_lap != null or not GameConfig.daily_date.is_empty() or hud.results.get("save_failed", false):
+		return
+	var tier := _phone_pacing.next_grid_tier(_phone_step)
+	if tier < _phone_step and SaveService.number(QualityLadder.AUTO_KEY, 0) == _phone_step:
+		_phone_recover = SaveService.set_number(QualityLadder.AUTO_KEY, tier)
 
 
 func _drop_quality(step: String) -> void:
@@ -1199,6 +1233,7 @@ func _apply_saved_quality() -> void:
 ## Player choice in the pause menu. Low = every step of the ladder at once, and it stays there;
 ## Auto restores the device's starting budget and resumes monitoring.
 func set_quality_low(low: bool) -> void:
+	_phone_recover = false
 	quality_low = low
 	set_shadows(not low and not is_phone and bool(theme["shadows"]))
 	world_env.glow_enabled = not low and not is_phone
@@ -1441,6 +1476,12 @@ func restart_run() -> void:
 	if director == null:
 		car.reset_to_spawn()
 		return
+	if is_phone:
+		_phone_pacing.reset()
+		_phone_dropped = false
+		if _phone_recover and not _quality_locked:
+			_apply_saved_quality()
+		_phone_recover = false
 	if stage != null:
 		stage.rebuild()                       # the same stage again from the start line
 		rally.reset()
@@ -1591,6 +1632,7 @@ func _on_finished(final_ms: int) -> void:
 			hud.results["corner"] = _practice.label()
 			hud.results["speeds"] = _coach.samples.get(str(_practice.corner), {})
 			hud.results["previous"] = _practice.speeds
+			hud.results["last_pass"] = _practice.last_pass
 		_save_finish()
 		return
 	if net != null:
@@ -1682,6 +1724,7 @@ func _on_finished(final_ms: int) -> void:
 	if traffic != null:
 		hud.results["traffic"] = traffic.result()
 	_save_finish()
+	_remember_phone_recovery()
 	if rival != null:
 		hud.results["versus"] = {"win": false, "gap_s": 0.0, "rival": rival_def["name"], "level": GameConfig.versus}
 		if chase != null:
@@ -1737,8 +1780,15 @@ func _save_finish() -> void:
 			var speeds: Dictionary = r.get("speeds", {})
 			var saved := SaveService.save_result(key, id, r.final_ms, 0, [], 0, null, speeds)
 			ok = saved.ok
-			if saved.time and _practice.corner > 0:
-				_practice.speeds = speeds
+			if _practice.corner > 0 and not speeds.is_empty():
+				if saved.time:
+					_practice.speeds = speeds
+					_practice.last_pass = false
+				elif not ok and (_practice.last_pass or _practice.speeds.is_empty()):
+					# Repeat may skip the offered disk retry. Keep the last
+					# measured pass in memory without claiming a new record.
+					_practice.speeds = speeds
+					_practice.last_pass = true
 		best_ms = SaveService.best_ms(key, id)
 		r.best_ms = best_ms
 	elif stage != null:
@@ -1920,8 +1970,10 @@ func _process(delta: float) -> void:
 	touch_controls.suppressed = get_tree().paused or _menu_open or hud.results_panel.visible or hud.rotate_panel.visible
 	_update_tilt(delta)
 	var stats := perf.stats()
-	_update_run(delta)
+	# RaceDirector emits finished synchronously from _update_run. Include
+	# this render interval before deciding the next grid's saved quality.
 	_auto_quality(stats, delta)
+	_update_run(delta)
 	hud.best_ms = best_ms
 	var finished := director != null and director.phase == RaceDirector.Phase.FINISHED
 	hud.new_record = new_record and finished
@@ -2011,6 +2063,7 @@ func _process(delta: float) -> void:
 				"best_link": _link_record, "feedback": ControlPrefs.corner_feedback,
 				"line": _line_road != null and ControlPrefs.racing_line, "line_pressure": snappedf(_line_window.z, 0.01),
 				"practice": _practising, "corner": hud.results.get("corner", ""), "save_failed": hud.results.get("save_failed", false),
+				"pause_bend": _recent_bend.corner if _recent_bend != null else 0, "confirm_switch": _confirm_switch,
 				"share": _can_share_daily()},
 			"drift": {"total": drift_score.total, "chain": int(drift_score.chain), "mult": drift_score.multiplier(), "best_chain": drift_score.best_chain},
 			"controls": {"tilt": ControlPrefs.tilt, "tilt_state": _tilt_state, "tilt_level": ControlPrefs.tilt_level, "tilt_steer": snappedf(input_adapter.tilt_steer, 0.001),
@@ -2227,18 +2280,61 @@ func _on_result_action() -> void:
 		net.room.choose("round" if net.room.continuing() else "cup")
 		return
 	if _practice != null and hud.results_panel.visible:
-		if _practice.corner > 0:
-			var previous := SaveService.corners(_practice.record_key(_key()), car_def["id"])
-			if not previous.is_empty():
-				_practice.speeds = previous
-		_race_title = hud.title_text
-		_practising = true
-		restart_run()
+		_start_practice(_practice)
 	elif _can_share_daily():
 		var metres := int(hud.results["rally"]["distance_m"])
 		var caption := Loc.t("I drove %d m in the Touge Run daily rally. Your turn!") % metres
 		var shell := JavaScriptBridge.get_interface("window")
 		shell.__tougeShareDaily(GameConfig.daily_date, caption, Loc.t("SHARE CHALLENGE"), Loc.t("COPY LINK"), Loc.t("CLOSE"), metres, rally.share_splits(), Loc.t("Include checkpoint times"))
+
+
+func _start_practice(drill: SectorPractice) -> void:
+	_practice = drill
+	if drill.corner > 0:
+		var previous := SaveService.corners(drill.record_key(_key()), car_def["id"])
+		if not previous.is_empty():
+			drill.speeds = previous
+			drill.last_pass = false
+	_race_title = hud.title_text
+	_practising = true
+	restart_run()
+
+
+func _can_practise_now() -> bool:
+	# Only the unopposed time trial creates a coach. An invitation
+	# supplies its own sector targets and must keep its original gates.
+	return _coach != null and not _practising and _auto == null and _run_counts \
+		and net == null and rival == null and _friend_lap == null and GameConfig.daily_date.is_empty() \
+		and director != null and director.valid and director.phase == RaceDirector.Phase.RUNNING
+
+
+func _cancel_practice_switch() -> void:
+	if _confirm_switch:
+		_confirm_switch = false
+		hud.offer_switch(_recent_bend, _practising)
+
+
+func _request_practice_switch() -> void:
+	if not _menu_open or not hud.practice_switch.is_visible_in_tree() or hud.controls_panel.visible \
+			or hud.rotate_panel.visible or is_instance_valid(_pedal_editor):
+		return
+	if not _practising and (_recent_bend == null or not _can_practise_now()):
+		return
+	if not _confirm_switch:
+		_confirm_switch = true
+		hud.offer_switch(_recent_bend, _practising, true)
+	elif _practising:
+		next_course()
+	else:
+		# Only a saved full run can align the ghost. A recent partial
+		# attempt can supply speeds, never an invented reference clock.
+		var saved: Dictionary = SaveService.corners(_key(), car_def["id"]).get(str(_recent_bend.corner), {})
+		if not saved.is_empty():
+			_recent_bend.reference_ms = int(saved.get("ms", 0))
+			_recent_bend.reference_start_ms = int(saved.get("begin", 0))
+			if _recent_bend.speeds.is_empty():
+				_recent_bend.speeds = saved
+		_start_practice(_recent_bend)
 
 
 func next_course() -> void:
@@ -2309,6 +2405,11 @@ func set_paused(p: bool) -> void:
 	# with no input) and the clock keeps going.
 	get_tree().paused = p and net == null
 	_menu_open = p
+	if p and is_phone:
+		_phone_pacing.reset()
+	_confirm_switch = false
+	_recent_bend = _coach.recent_bend(track_path, director.checkpoints) if p and _can_practise_now() else null
+	hud.offer_switch(_recent_bend, p and _practising)
 	if p:
 		hud.nearby.clear()
 		if _opponent_audio != null:

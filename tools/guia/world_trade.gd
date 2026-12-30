@@ -253,7 +253,7 @@ func _hall(c: Vector2,u: Vector2,n: Vector2,base: float) -> void:
 		_rib(p-u*.041,p+u*.041,floor_y,head,.17,STEEL)
 		if j%2==0:
 			var lamp := p+n*3.25
-			_beam(lamp-u*.28,lamp+u*.28,head-.21,head-.21,.26,.059,LIGHT)
+			_lamp(lamp-u*.28,lamp+u*.28,head-.21,head-.21,.26,.059)
 	for side: float in [-1.,1.]:
 		var gate := c+u*side*1.78
 		_beam(gate,gate-n*4.19,base+.03,base+.03,.27,4.06,MULLION)
@@ -329,7 +329,7 @@ func _annex(ring: PackedVector2Array,east: Vector2,rear: Vector2,u: Vector2,n: V
 		_rib(a-n*1.57,b-n*1.57,base+.17,base+.39,.12,MULLION)
 		var centre := a.lerp(b,.54)
 		_rib(centre-n*1.67,centre+u*.083-n*1.67,base+.21,base+3.72,.17,MULLION)
-		_beam(centre-u*.21-n*.59,centre+u*.21-n*.59,base+3.7,base+3.7,.24,.064,LIGHT)
+		_lamp(centre-u*.21-n*.59,centre+u*.21-n*.59,base+3.7,base+3.7,.24,.064)
 		if j%2==0:
 			for side: float in [-1.,1.]:
 				var rail := centre+u*side*.16-n*1.42

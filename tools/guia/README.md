@@ -75,3 +75,24 @@ qa="$PWD/evidence/web/evolution-20261230/r22/recipe"
 ~~~
 
 彎頂護網用正向路線放置，倒轉行車保持相同位置。兩段路臂相接嘅 4,568 至 4,620 米保留原本缺口。鋼柱獨立於碰撞面，每兩個樣本一支。距離牌同箭嘴安裝高度以牌底計算，並以該側護欄嘅道路高程為基準。全新重建時要同步發布主程式同版本化嘅賽道內容包。
+
+### 入口、車道與天橋底
+
+完成街區模型後，以區內實際三角面重建次要 UV 及光照圖。每個平面按自己方向尋找天空、日照同簷底光源。影子遮擋來自同區幾何，東望洋逆向共用。天空遮擋佔第一通道。日間用餘下三個通道記錄正午、黃昏及清晨，夜間用獨立雙通道圖記錄天空同燈具。兩圖都係 1536 × 1536，遊戲按時段載入其中一幅。一般燈盤、光束較集中的射燈與招牌分開標記。只有真正朝下的燈面會投光，最遠 12 米。
+
+以下程序重建地圖資源。要純粹核對現有匯出結果，可省略第一條執行 arcades.gd 的指令，只保留帶有 --check 的那條。完成後再重建區域光照和道路投影。
+
+```zsh
+(
+  set -eu
+  : "${TMPDIR:?Set an external temporary directory first}"
+  export GUIA_LIGHT_DIR="$(mktemp -d "$TMPDIR/guia-porch.XXXXXXXX")"
+  clang++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic -Werror tools/guia/arcades.cpp -o "$GUIA_LIGHT_DIR/arcades"
+  ./tools/godot.sh --headless --path . --script tools/guia/arcades.gd
+  ./tools/godot.sh --headless --path . --script tools/guia/arcades.gd -- --check
+  rm "$GUIA_LIGHT_DIR"/{arcades,plates.bin,panels.bin}
+  rmdir "$GUIA_LIGHT_DIR"
+)
+```
+
+核對時須得到 0 個 UV 有變的分區以及兩幅圖逐像素相同。原始資料檔不可當作遊戲資源發佈。入口通道另外執行 tests/integration/check_guia_frontage.gd 驗證，護欄和車身的日照開關見 tests/integration/run_guia.gd。

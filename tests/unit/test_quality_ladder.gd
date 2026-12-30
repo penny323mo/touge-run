@@ -76,3 +76,38 @@ func test_phone_repeated_hitches_even_with_a_fast_median() -> void:
 	ladder.reset()
 	for i in 160:
 		check(not ladder.sample_phone(1.0 / 60.0), "no stale samples after reset")
+
+
+func test_phone_recovery_needs_uninterrupted_driving() -> void:
+	var ladder := QualityLadder.new()
+	for i in 1780:
+		ladder.sample_phone(1.0 / 60.0)
+	check(ladder.next_grid_tier(4) == 4, "less than thirty seconds cannot promote")
+	for i in 100:
+		ladder.sample_phone(1.0 / 60.0)
+	for tier: int in [0, 1, 2, 3, 4]:
+		check(ladder.next_grid_tier(tier) == [0, 0, 1, 2, 2][tier], "one tier from %d" % tier)
+	ladder.sample_phone(0.041)
+	check(ladder.next_grid_tier(2) == 2, "late frame just before the flag")
+	ladder.reset()
+	for i in 2500:
+		ladder.sample_phone(1.0 / 60.0, i != 1600)
+	check(ladder.next_grid_tier(2) == 2, "stopped car breaks the driving streak")
+	for i in 2200:
+		ladder.sample_phone(1.0 / 60.0)
+	check(ladder.next_grid_tier(1) == 0, "later steady driving can qualify again")
+	ladder.reset()
+	check(ladder.next_grid_tier(1) == 1, "pause discards the streak")
+	for i in 2600:
+		ladder.sample_phone(1.0 / 55.0)
+	check(ladder.next_grid_tier(1) == 1, "a steady 55 is still below budget")
+
+
+func test_recovery_checks_the_unfinished_window_at_the_flag() -> void:
+	for end_fps in [45.0, 55.0, 58.0, 60.0]:
+		var ladder := QualityLadder.new()
+		for i in 1820:
+			ladder.sample_phone(1.0 / 60.0)
+		for i in int(end_fps):
+			ladder.sample_phone(1.0 / end_fps)
+		check(ladder.next_grid_tier(2) == (1 if end_fps >= 57 else 2), "final second at %d fps" % end_fps)

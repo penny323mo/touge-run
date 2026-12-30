@@ -284,7 +284,7 @@ func _museum() -> void:
 		for k in 3:
 			var q := p+u*(.78+3.14*k)+n*2.2
 			_beam(q,q+n*.81,32.43,32.62,.66,.15,SHUTTER)
-			_beam(q+n*.34,q+n*.8,32.43,32.54,.54,.08,LIGHT)
+			_lamp(q+n*.34,q+n*.8,32.43,32.54,.54,.08)
 	for j in 5:
 		_rib(a+u*21.87,a,16.,23.61-j*.175,5.43+j*.423,STONE)
 	_beam(a-u*.61+n*7.79,b+n*8.16,14.66,15.83,2.31,7.89,PALE)
@@ -377,7 +377,7 @@ func _small_lamp(p: Vector3,towards: Vector3) -> void:
 	var end := Vector2(arm.x,arm.z)
 	var start := end-Vector2(towards.x,towards.z)*.86
 	_beam(start,end,arm.y-.07,arm.y-.07,.42,.18,SHUTTER)
-	_beam(start,end,arm.y-.12,arm.y-.12,.34,.067,LIGHT)
+	_lamp(start,end,arm.y-.12,arm.y-.12,.34,.067)
 
 
 func _ramp(line: Array,half: float,bridge: bool,walk := false) -> void:

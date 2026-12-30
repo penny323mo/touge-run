@@ -9,6 +9,7 @@ const BRONZE := Color("a17a44")
 const GOLD := Color("e6b347")
 const WARM := Color("ffcd77", .82)
 const LIGHT := Color("fff2c7", .818)
+const DOWNLIGHT := Color("ffe2ad", .818)
 const BLUE := Color("97f6ff", .819)
 const ROOM := Color("213d50")
 const GLASS := Color("1b3445", .95)
@@ -35,7 +36,7 @@ func _quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, paint: Color) -> void
 
 # A closed soffit, top and flanks along a graded span. Shared cross
 # sections at each joint avoid daylight between sloping deck segments.
-func _beam(a: Vector2, b: Vector2, ya: float, yb: float, width: float, height: float, paint: Color) -> void:
+func _beam(a: Vector2, b: Vector2, ya: float, yb: float, width: float, height: float, paint: Color, fixture := false) -> void:
 	var u := a.direction_to(b)
 	var n := Vector2(-u.y,u.x) * width * .5
 	var p := _xyz(a+n,ya)
@@ -43,12 +44,27 @@ func _beam(a: Vector2, b: Vector2, ya: float, yb: float, width: float, height: f
 	var r := _xyz(b-n,yb)
 	var s := _xyz(a-n,ya)
 	var h := Vector3.UP*height
-	_quad(p,q,r,s,paint.darkened(.23))
+	# Mark only the underside of actual fixtures for the offline light
+	# transport. Letters, lit windows and lit trim have no downward beam.
+	var lower := paint.darkened(.23)
+	if fixture:
+		lower.a = .552 if paint == DOWNLIGHT else .572
+	_quad(p,q,r,s,lower)
 	_quad(s+h,r+h,q+h,p+h,paint)
 	_quad(p+h,q+h,q,p,paint)
 	_quad(r+h,s+h,s,r,paint)
 	_quad(s+h,p+h,p,s,paint)
 	_quad(q+h,r+h,r,q,paint)
+
+
+# Only dedicated luminaires feed the light bake. Signs, indicator
+# boxes and fountain trim may share LIGHT without lighting the floor.
+func _lamp(a: Vector2, b: Vector2, ya: float, yb: float, width: float, height: float, paint := LIGHT) -> void:
+	_beam(a,b,ya,yb,width,height,paint,true)
+
+
+func _ceiling_panel(c: Vector2,w: float,d: float,lo: float,hi: float) -> void:
+	_lamp(c-Vector2(w*.5,0),c+Vector2(w*.5,0),lo,lo,d,hi-lo)
 
 
 func _rib(a: Vector2,b: Vector2,lo: float,hi: float,depth: float,paint: Color) -> void:

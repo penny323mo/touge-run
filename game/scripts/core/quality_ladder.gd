@@ -43,6 +43,8 @@ var _seconds := 0.0
 var _frames := 0
 var _late := 0
 var _under_load := false
+var _moving := true
+var _smooth_windows := 0
 
 
 func reset() -> void:
@@ -50,9 +52,24 @@ func reset() -> void:
 	_frames = 0
 	_late = 0
 	_under_load = false
+	_moving = true
+	_smooth_windows = 0
 
 
-func sample_phone(delta: float) -> bool:
+## Twenty complete moving windows must end at the flag. Never change
+## the render target as a reward while the player is steering.
+func next_grid_tier(current: int) -> int:
+	if current <= 0 or _smooth_windows < 20 or not _moving or _late > 0:
+		return current
+	# The finish can arrive partway through the next window. A slow
+	# final stretch still counts even if no single frame reached 40 ms.
+	if _seconds > 0.0 and _frames / _seconds < 57.0:
+		return current
+	return 2 if current >= 3 else current - 1
+
+
+func sample_phone(delta: float, moving := true) -> bool:
+	_moving = _moving and moving
 	_seconds += minf(delta, 0.15)
 	_frames += 1
 	if delta >= 0.040:
@@ -63,6 +80,10 @@ func sample_phone(delta: float) -> bool:
 	var slow := fps < 40.0 or _late * 10 >= _frames
 	# One severe window, or two consecutive uneven windows. Ignore one-off hitches.
 	var drop := fps < 27.0 or (slow and _under_load)
-	reset()
+	_smooth_windows = _smooth_windows + 1 if _moving and fps >= 57.0 and _late == 0 else 0
+	_seconds = 0.0
+	_frames = 0
+	_late = 0
+	_moving = true
 	_under_load = slow
 	return drop

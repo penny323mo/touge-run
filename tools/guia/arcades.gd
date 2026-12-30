@@ -1,7 +1,7 @@
 extends SceneTree
-## Offline lighting for the lower storeys and covered streets. The C++
-## baker uses world metres. Only secondary UVs and a filtered RGBA texture
-## go into the course pack. Never write anything if validation fails.
+## Offline lighting for the lower storeys and covered streets.
+## Day and night share UVs and use one filtered texture at a time.
+## Day carries sky and three sun masks, night carries sky and lamp energy.
 const PREFIX := "res://game/assets/models/trk15_"
 const DIM := 1536
 var directory := OS.get_environment("GUIA_LIGHT_DIR")
@@ -71,6 +71,10 @@ func _finish(district: MeshLibrary,check_only: bool) -> bool:
 	if pixels.size()!=DIM*DIM*4:
 		return false
 	var atlas := Image.create_from_data(DIM,DIM,false,Image.FORMAT_RGBA8,pixels)
+	var evening := stream.get_buffer(DIM*DIM*2)
+	if evening.size()!=DIM*DIM*2:
+		return false
+	var lamps := Image.create_from_data(DIM,DIM,false,Image.FORMAT_RG8,evening)
 	var changed := 0
 	for id in district.get_item_list():
 		var count := stream.get_32()
@@ -120,14 +124,18 @@ func _finish(district: MeshLibrary,check_only: bool) -> bool:
 	if stream.get_position()!=stream.get_length():
 		return false
 	stream.close()
-	var target := PREFIX+"arcades.res"
-	var same := false
-	if ResourceLoader.exists(target):
-		var old := load(target) as Image
-		same=old!=null and old.get_size()==atlas.get_size() and old.get_data()==pixels
-	print("Arcade light, changed cells ",changed,", atlas match ",same)
+	var maps := {"arcades":atlas, "porches":lamps}
+	var different: Array[String] = []
+	for key: String in maps:
+		var target := PREFIX+key+".res"
+		var old := load(target) as Image if ResourceLoader.exists(target) else null
+		var image: Image = maps[key]
+		if not old or old.get_format()!=image.get_format() or old.get_size()!=image.get_size() or old.get_data()!=image.get_data():
+			different.append(key)
+	print("Arcade light, changed cells ",changed,", atlas match ",different.is_empty(),", changed maps ",different)
 	if check_only:
-		return changed==0 and same
-	if not same and ResourceSaver.save(atlas,target,ResourceSaver.FLAG_COMPRESS)!=OK:
-		return false
+		return changed==0 and different.is_empty()
+	for key in different:
+		if ResourceSaver.save(maps[key],PREFIX+key+".res",ResourceSaver.FLAG_COMPRESS)!=OK:
+			return false
 	return changed==0 or ResourceSaver.save(district,PREFIX+"district.res",ResourceSaver.FLAG_COMPRESS)==OK

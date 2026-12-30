@@ -108,7 +108,7 @@ void fragment() {
 	vec3 normal = mat3(INV_VIEW_MATRIX)*n;
 	vec3 eye = mat3(INV_VIEW_MATRIX)*VIEW;
 	bool limestone = !landmark && COLOR.a > .782 && COLOR.a <= .805;
-	bool lettering = !landmark && COLOR.a > .805 && COLOR.a < .835;
+	bool lettering = !landmark && ((COLOR.a > .805 && COLOR.a < .835) || (COLOR.a>.545 && COLOR.a<.58));
 	bool room = !landmark && COLOR.a >= .835 && COLOR.a < .88;
 	bool relief = !landmark && COLOR.a >= .88 && COLOR.a <= .91;
 	// Vertex alpha is packed as UNORM8. The untagged housing starts at .77.
@@ -193,10 +193,14 @@ void fragment() {
 	bool charted = !landmark && UV2.x>.0001;
 	float ambient = 1.;
 	float sunlit = 1.;
+	float fixture = 0.;
 	if (charted) {
 		vec4 visibility = textureLod(arcade_light,UV2,0.);
 		ambient = visibility.r;
-		float beam = dot(visibility.gba,sun_channel);
+		// At night the second component contains the light received from
+		// actual, unoccluded ceiling fixtures. There is no directional sun.
+		fixture = night ? visibility.g : 0.;
+		float beam = night ? 0. : dot(visibility.gba,sun_channel);
 		float direct = dot(sun_channel,vec3(1.));
 		sunlit = 1. - direct + beam;
 		// A clouded sky has no directional footprint. Shaded walls retain
@@ -265,9 +269,10 @@ void fragment() {
 		vec3 evening = mix(vec3(.115,.072,.027),vec3(.041,.068,.135),smoothstep(4.,12.,height));
 		EMISSION += wall*evening*(1.-soffit)*frontage;
 		if (dressed || canopy || tiled) {
-			float pool = ambient*(.052+.093*soffit) + .085*(1.-ambient);
-			EMISSION += finish*vec3(1.,.87,.72)*pool;
+			float bounce = .045 + ambient*(.018+.093*soffit);
+			EMISSION += finish*vec3(1.,.87,.72)*bounce;
 		}
+		EMISSION += finish*vec3(.435,.381,.316)*fixture*(.73+.27*ambient);
 	}
 	if (!night && (limestone || relief || lettering)) {
 		vec3 sandy = vec3(.32,.225,.128);

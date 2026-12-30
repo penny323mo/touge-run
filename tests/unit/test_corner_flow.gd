@@ -88,3 +88,56 @@ func test_link_goals_stop_at_the_last_reachable_group() -> void:
 	check(f.available(0, f.turns[1].clear) == 1, "crossing the flag is not an extra award")
 	check(CornerFlow.next_link(0, 2) == 2 and CornerFlow.next_link(2, 2) == 0, "short course has an achievable goal")
 	check(CornerFlow.next_link(2, 9) == 3 and CornerFlow.next_link(6, 9) == 7, "three, then one extra group")
+
+
+func test_bend_drill_is_a_real_recent_turn() -> void:
+	var gates := PackedFloat32Array([121.,330.])
+	var track := TrackPath.from_segments([["S",110.,0.],["L",42.,80.,0.],["S",32.,0.],
+			["R",100.,9.,0.],["S",210.,0.],["R",65.,52.,0.],["S",170.,0.]])
+	var coach := CornerCoach.new(track,22.,track.length-40.)
+	check(coach.recent_bend(track,gates)==null,"grid has no practice target")
+	for i in range(track.index_at(22.),track.count()):
+		var s := track.distance_at(i)
+		coach.observe(s,100*i,84.+float(i%6))
+		if i in [track.index_at(134.),track.index_at(223.),track.index_at(342.),track.index_at(467.)]:
+			var turn := coach.recent_bend(track,gates)
+			if i==track.index_at(342.):
+				check(turn==null,"old turn expires on the long straight")
+			elif i==track.index_at(467.):
+				check(turn!=null and turn.corner==3 and turn.sector==3 and not turn.left,"right-hand entry supersedes the old turn, original numbering")
+			else:
+				check(turn!=null and turn.corner==1 and turn.sector==1 and turn.left,"use entry gate, not the current sector or a nine degree kink")
+				check(turn!=coach.bends[0] and coach.bends[0].sector==0,"pause preview never edits the finish recommendation")
+				check(turn!=null and turn.speeds.is_empty()==(i==track.index_at(134.)),"no fake minimum, exit or time from an incomplete turn")
+	coach.reset(22.)
+	coach.observe(146.,7300,101.)
+	check(coach.recent_bend(track,gates)==null,"teleport over entry is never an observed turn")
+	coach.reset(22.)
+	for i in range(track.index_at(22.),track.index_at(180.)):
+		coach.observe(track.distance_at(i),100*i,84.)
+	coach.observe(244.,8200,28.)
+	check(coach.recent_bend(track,gates)==null,"do not revive a sample across a progress jump")
+	coach.reset(22.)
+	check(coach.recent_bend(track,gates)==null,"no stale offer after restart")
+
+
+func test_recent_bend_guia_does_not_renumber_the_measured_corners() -> void:
+	for backwards in [false,true]:
+		var path := TrackCatalog.build_path(TrackCatalog.MACAU,backwards)
+		var coach := CornerCoach.new(path,22.,path.length-40.)
+		var gates := PackedFloat32Array([2000.,4000.])
+		var seen := {}
+		for i in range(path.index_at(22.),path.count()):
+			var s := path.distance_at(i)
+			coach.observe(s,72*i,121.)
+			if i%3!=0:
+				continue
+			var turn := coach.recent_bend(path,gates)
+			if turn==null:
+				continue
+			seen[turn.corner]=true
+			check(turn.start_s<=s and s<=turn.finish_s+120. and turn.start_s==coach.bends[turn.corner-1].start_s,"same course coordinate and original number")
+			check(turn.left==(path.curvature[path.index_at(turn.start_s)]>0.),"correct travel direction")
+		check(seen.size()>=18 and seen.size()<coach.bends.size(),"each direction includes meaningful turns, not every short sample")
+		if not backwards:
+			check(seen.has(3) and not seen.has(8),"Lisboa is T3 and the small post-hill change is not a useful turn")

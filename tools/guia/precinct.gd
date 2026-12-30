@@ -338,7 +338,7 @@ func _lobby(g: float,deck: float) -> void:
 		var n := Vector3(sin(a),cos(a),0.)
 		var side := Vector3(n.y,-n.x,0.)
 		var tip := centre+n*(.433 if i%2 else .394)
-		_quad(centre+n*.16-side*.057,centre+n*.16+side*.057,tip+side*.012,tip-side*.012,LIGHT)
+		_quad(centre+n*.16-side*.057,centre+n*.16+side*.057,tip+side*.012,tip-side*.012,Color("98763e",.592))
 		var inner := centre+Vector3.BACK*.014
 		var end := inner+n*.224
 		_quad(inner-side*.012,end-side*.033,end+side*.033,inner+side*.012,Color("254732",.652))
@@ -363,7 +363,7 @@ func _court_roof(deck: float,upper: float) -> void:
 			var p := Vector2(x+side*1.88,-315.28)
 			if i:
 				_box(p,.23,.23,deck-.135,deck-.068,PORTAL)
-				_box(p,.165,.17,deck-.157,deck-.121,LIGHT)
+				_ceiling_panel(p,.165,.17,deck-.157,deck-.121)
 	var c := Vector2(CENTRE,-313.24)
 	_box(c+Vector2(0.,-2.18),10.62,5.32,deck+.136,deck+.27,GLAZE)
 	for k in range(-5,6):
@@ -414,7 +414,7 @@ func _fixture(p: Vector2,y: float) -> void:
 		for j in [-1.,0.,1.]:
 			var q := p+Vector2(i*.525,j*.64)
 			_box(q,.422,.41,y-.19,y-.064,STAINLESS)
-			_box(q,.361,.343,y-.215,y-.186,LIGHT)
+			_ceiling_panel(q,.361,.343,y-.215,y-.186)
 
 
 func _apron(g: float) -> void:

@@ -121,7 +121,7 @@ func _shop_row(a: Vector2,b: Vector2,y: float,depth: float,colours: Array,stone:
 		if j<colours.size() and not (foyer and j in [3,4]):
 			_window(p-n*depth,p+u*step-n*depth,y,stone,colours[j])
 			var light := p+u*step*.5-n*(depth*.49)
-			_beam(light-u*.64,light+u*.64,y+4.79,y+4.79,.24,.084,LIGHT)
+			_lamp(light-u*.64,light+u*.64,y+4.79,y+4.79,.24,.084)
 		if foyer and j==4:
 			continue
 		p-=n*.51
@@ -321,7 +321,7 @@ func _marina(ring: PackedVector2Array,y: float,hi: float) -> void:
 		var column := p+Vector2(1.12,0)
 		_box(column,.64,.69,y+.24,y+4.89,RENDER)
 		_box(column,.71,.76,y+.30,y+1.66,PUMP_RED)
-		_box(p,2.29,1.21,y+4.73,y+4.88,LIGHT)
+		_ceiling_panel(p,2.29,1.21,y+4.73,y+4.88)
 		for side: float in [-1.,1.]:
 			var fuel := p+Vector2(.55*side,-.52)
 			var loop := fuel+Vector2(.44*side,0)
@@ -565,7 +565,7 @@ func _station_floor(y: float) -> void:
 			_box(face,.143,.086,y+.87,y+1.42,DARK_ALLOY)
 			_box(face-Vector2(0,.052),.076,.072,y+1.04,y+1.33,PUMP_RED if k==0 else JADE if k==1 else GUNMETAL_PUMP)
 		_box(p-Vector2(0,.52),1.01,.064,y+1.46,y+1.63,SIGN_LAMP)
-		_box(p-Vector2(0,3.59),2.07,.31,y+4.76,y+4.87,LIGHT)
+		_ceiling_panel(p-Vector2(0,3.59),2.07,.31,y+4.76,y+4.87)
 
 
 # Looking past the blue bank fascia towards the inner shops. The
