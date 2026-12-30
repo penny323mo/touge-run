@@ -108,7 +108,10 @@ def active_runtime(previous, manifest):
     folder = f"packs/{tag}/"
     index = read(previous/folder/"packs.json")
     require(index and all(re.fullmatch(r"[a-z0-9_]+", name) for name in index), "Invalid pack inventory")
-    paths = engine | {folder+"packs.json"} | {folder+name+".pck" for name in index}
+    # The inline launch CSS may outlive a change to the showroom image.
+    covers = set(re.findall(r"showroom_[0-9a-f]{16}\.jpg", entry))
+    require(len(covers) == 1, "Unknown previous launch image")
+    paths = engine | covers | {folder+"packs.json"} | {folder+name+".pck" for name in index}
     rows = [row for row in manifest["files"] if row["path"] in paths]
     require(len(rows) == len(paths), "Missing files for an open game")
     return tag, rows

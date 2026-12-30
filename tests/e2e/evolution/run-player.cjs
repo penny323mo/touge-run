@@ -9,10 +9,11 @@ const [base, dir, choice, courseFile] = process.argv.slice(2)
 const capture = require('./capture.cjs')
 const invite = choice === 'send' || choice === 'receive'
 const weekly = choice === 'weekly'
+const guia = choice === 'guia'
 const traffic = choice === 'traffic'
 const contest = traffic || choice === 'duel'
-const before = weekly || invite || contest ? null : choice
-const record = before || weekly || invite || contest
+const before = guia ? courseFile : weekly || invite || contest ? null : choice
+const record = !guia && (before || weekly || invite || contest)
 const events = []
 const guides = weekly ? JSON.parse(fs.readFileSync(courseFile, 'utf8')) : {}
 assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname))
@@ -115,7 +116,7 @@ const clamp = (x, min, max) => Math.max(min, Math.min(max, x)),
     )
   const open = async () => {
     const query =
-      '?lang=zh&track=TRK-01&time=day&weather=clear&car=gt' +
+      '?lang=zh&track=' + (guia ? 'TRK-15' : 'TRK-01') + '&time=day&weather=clear&car=gt' +
       (traffic ? '&traffic=1' : contest ? '&vs=2' : '')
     await p.goto(served + query, {
       waitUntil: 'domcontentloaded',
@@ -125,6 +126,13 @@ const clamp = (x, min, max) => Math.max(min, Math.min(max, x)),
   }
   const drive = async (label) => {
     const start = await state()
+    if (guia) {
+      assert.equal(start.track, 'TRK-15')
+      assert(start.race.valid && !start.race.splits.length && !start.coach.practice)
+      // Closed loop. Look ahead across the timing line without snapping back to sample 0.
+      const { samples } = JSON.parse(fs.readFileSync('game/resources/guia.json', 'utf8'))
+      road = samples.concat(samples.slice(0, 64)).map(([x, , z, , h, k]) => ({ x, z, h, k }))
+    }
     let last = start
     if (contest)
       assert((traffic ? start.traffic.on : start.versus.on) && start.race.valid && !start.race.splits.length)
@@ -153,7 +161,7 @@ const clamp = (x, min, max) => Math.max(min, Math.min(max, x)),
       peak = 0,
       steer0 = 0,
       reset = 0
-    for (let step = 0; step < 800; step++) {
+    for (let step = 0; step < (guia ? 3200 : 800); step++) {
       await p.waitForFunction(
         ({ time, prev }) => {
           const { race, telemetry } = window.__tougeRun
@@ -541,7 +549,26 @@ const clamp = (x, min, max) => Math.max(min, Math.min(max, x)),
     }
     assert.equal(reload.best_ms, finish.best_ms)
     assert.equal(reload.ghost.pace, false)
-    if (before) {
+    if (guia) {
+      assert.equal(reload.track, finish.track)
+      assert.equal(reload.car, finish.car)
+      assert.deepEqual(reload.controls, finish.controls)
+      assert(reload.ghost.samples > 0)
+      assert.equal(reload.ghost.samples, finish.ghost.samples)
+      if (before) {
+        assert.notEqual(reload.build.built_utc, finish.build.built_utc)
+        const next = await drive('updated')
+        assert(next.race.valid && next.race.splits.length === 2)
+        assert.equal(next.best_ms, Math.min(finish.best_ms, next.race.final_ms))
+        await p.waitForTimeout(1850)
+        await open()
+        const restored = await state()
+        assert.equal(restored.best_ms, next.best_ms)
+        assert.equal(restored.ghost.samples, next.ghost.samples)
+        assert.deepEqual(restored.controls, reload.controls)
+        fs.writeFileSync(path.join(dir, 'restored.json'), JSON.stringify(restored, null, 2))
+      }
+    } else if (before) {
       assert.notDeepEqual(finish.build, reload.build)
       assert.equal(finish.ghost.samples, reload.ghost.samples)
       assert.equal(reload.coach.best_link, 0)
