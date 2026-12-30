@@ -1781,14 +1781,17 @@ func _save_finish() -> void:
 			var saved := SaveService.save_result(key, id, r.final_ms, 0, [], 0, null, speeds)
 			ok = saved.ok
 			if _practice.corner > 0 and not speeds.is_empty():
-				if saved.time:
-					_practice.speeds = speeds
-					_practice.last_pass = false
-				elif not ok and (_practice.last_pass or _practice.speeds.is_empty()):
-					# Repeat may skip the offered disk retry. Keep the last
-					# measured pass in memory without claiming a new record.
+				if not ok:
+					# Compare the next attempt to this pass, even if an older
+					# best survives on disk. Do not change its time or replay.
 					_practice.speeds = speeds
 					_practice.last_pass = true
+				elif saved.time or _practice.last_pass:
+					# A slower repeat can leave the previous record untouched.
+					var best := SaveService.corners(key, id)
+					if not best.is_empty():
+						_practice.speeds = best
+						_practice.last_pass = false
 		best_ms = SaveService.best_ms(key, id)
 		r.best_ms = best_ms
 	elif stage != null:

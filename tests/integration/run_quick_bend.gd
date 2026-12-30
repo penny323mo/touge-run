@@ -135,13 +135,39 @@ func run() -> void:
 	check(ui.retry_save.is_visible_in_tree() and ui.results.save_failed and not unsaved.is_empty(), "write failure is presented")
 	check(SaveService.best_ms(recent.record_key(key), "gt") == 0, "failed write sets no record")
 	ui.retry_button.pressed.emit()
+	var normal_pace := driver.max_speed
+	driver.max_speed = 11.0
 	await drive_to(INF, 1800)
+	driver.max_speed = normal_pace
 	check(ui.results.get("last_pass", false) and ui.results.get("previous", {}) == unsaved, "compare with the unsaved pass on repeat")
 	check(SaveService.best_ms(recent.record_key(key), "gt") == clock.final_ms(), "only the practice best is recorded")
 	print("QUICK ", key, " T", recent.corner, " launch ", launch, " gates ", recent.start_s, " ", recent.finish_s, " full attempt ", speeds, " practice ", ui.results.get("speeds", {}), " time ", clock.final_ms())
+	# With a slower PB already on disk, lose a faster write. The speed
+	# comparison on the next attempt uses that pass, but the clock and
+	# saved sample still belong to the slower PB until a commit succeeds.
+	var previous_ms := clock.final_ms()
+	var on_disk := SaveService.corners(recent.record_key(key), "gt").duplicate(true)
+	ui.retry_button.pressed.emit()
+	SaveService.PATH += "/unwritable"
+	await drive_to(INF, 1800)
+	SaveService.PATH = original_path
+	check(ui.results.save_failed and clock.final_ms() < previous_ms, "faster pass could not save")
+	check(not ui.results.get("last_pass", true) and ui.results.get("previous", {}) == on_disk, "retry uses the best practice sample")
+	var faster: Dictionary = ui.results.get("speeds", {}).duplicate()
+	check(faster != on_disk and not faster.is_empty(), "different real corner speeds")
+	check(SaveService.corners(recent.record_key(key), "gt") == on_disk and ui.results.best_ms == previous_ms, "old PB remains intact")
+	ui.retry_button.pressed.emit()
+	driver.max_speed = 9.0
+	await drive_to(INF, 1800)
+	driver.max_speed = normal_pace
+	check(clock.final_ms() > previous_ms and not ui.results.save_failed, "next lap is slower than saved best")
+	check(ui.results.get("last_pass", false) and ui.results.get("previous", {}) == faster, "faster unsaved speeds take priority for one comparison")
+	check(SaveService.corners(recent.record_key(key), "gt") == on_disk, "no accidental promotion of the failed record")
 	ui.retry_button.pressed.emit()
 	await drive_to(INF, 1800)
-	check(not ui.results.get("last_pass", true) and not ui.results.get("previous", {}).is_empty(), "retry uses the best practice sample")
+	check(not ui.results.get("last_pass", true) and ui.results.get("previous", {}) == on_disk, "return to the stored speed comparison")
+	check(ui.results.best_ms == clock.final_ms() and clock.final_ms() < previous_ms, "a later success can still beat the previous best")
+	print("PB retained ", previous_ms, " failed ", faster, " new best ", clock.final_ms())
 	ui.retry_button.pressed.emit()
 	await drive_to(recent.start_s - 26.0, 1200)
 	pause_here()

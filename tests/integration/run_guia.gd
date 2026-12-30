@@ -46,9 +46,12 @@ func run() -> void:
 				if absi(i - lap.nearest_index(edge, i)) > 1:
 					fail += 1
 		check(fail == 0, "samples or arm jumps %d" % fail)
-		await check_night(rev)
 		for id: String in ["gt", "tofu"]:
 			await drive(rev, id)
+	# Keep the first day run on a cold scene. A throwaway night launch
+	# here would advance the simulation clock before the baseline drive.
+	for rev in [false, true]:
+		await check_night(rev)
 	print("GUIA errors ", errors)
 	quit(1 if errors else 0)
 
