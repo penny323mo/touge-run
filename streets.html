@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1014">
+<title>東望洋街景對照 · Touge Run</title>
+<link rel="icon" href="g_f3c11c28_1798623212947575000.icon.png">
+<link rel="apple-touch-icon" href="g_f3c11c28_1798623212947575000.apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--ink:#f5f5ef;--light:#bcc4ce;--cut:16%;--gold:#ffc254;--line:#30363d;--panel:#191f25}
+*{box-sizing:border-box}
+html{background:#0c1014;color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+body{margin:0;padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px,env(safe-area-inset-left))}
+main{max-width:1160px;margin:auto}
+a,button,select{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+a,button,.picker{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button{border:0;background:transparent;padding:6px 12px}
+button:hover,a:hover,.picker:hover{color:var(--gold)}
+:focus-visible,.picker:focus-within,.frame:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,p,figure{margin:0}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+header,.row,.location,.modes,footer,.actions,.context,.tray,.playhead,.tools,.brand{display:flex;align-items:center}
+header,.location,footer,.context,.tray,.playhead{justify-content:space-between}
+header{padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.brand{gap:8px;font:italic 1000 20px/1 Arial,sans-serif;letter-spacing:-1px;white-space:nowrap}
+.brand b{font-weight:inherit}.brand svg{width:31px;height:25px;fill:var(--gold)}
+.brand small{font:600 14px/1.4 system-ui;color:var(--light);border-left:1px solid #535a61;padding-left:18px;margin-left:10px;letter-spacing:.01em}
+.actions,.tools{gap:7px}
+.actions{font-weight:700;font-size:14px;white-space:nowrap}
+#locale{font-size:14px;min-width:44px;color:var(--light)}
+#locale:hover{color:var(--ink)}
+#watchTop{padding-inline:15px}
+.get{background:var(--gold);color:#11151a!important;border-radius:4px;padding:9px 16px;font-weight:800}
+.get:hover{background:#ffda90}
+.location{margin:12px 0;gap:15px}
+.row{gap:18px}
+.track{width:82px;height:76px;overflow:visible}
+.mono,.clock,.position{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:.035em;font-variant-numeric:tabular-nums}
+.mono{color:var(--light)}
+.position{color:var(--gold);display:flex;gap:10px;align-items:center}
+.position span+span:before{content:"/";color:#73808d;margin-right:10px}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.25;letter-spacing:-.035em;margin-top:4px}
+.tools button,.picker{min-width:45px;border:1px solid #434b54;border-radius:4px}
+.tools button{font-size:23px;line-height:1}
+.picker{position:relative;font-size:15px;font-weight:640;padding:6px 14px;gap:14px}
+.picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.picker option{background:var(--panel);color:var(--ink)}
+.frame{aspect-ratio:844/390;width:100%;position:relative;isolation:isolate;overflow:hidden;background:#151a20}
+.frame img,.frame input,.divider,#status,#clip{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.frame img{object-fit:contain;user-select:none;-webkit-user-drag:none}
+#clip{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.frame.zoom{touch-action:none;cursor:grab}
+.frame.zoom:active{cursor:grabbing}
+.frame.zoom img{width:200%;height:200%;left:var(--x);top:var(--y)}
+.frame.zoom input{pointer-events:none}
+.divider{left:var(--cut);width:2px;background:white;transform:translateX(-1px);box-shadow:0 0 6px #0007;pointer-events:none}
+.divider svg{position:absolute;top:56%;left:50%;width:38px;height:38px;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 4px #0008)}
+.frame input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#status{display:grid;place-items:center;background:#161b20;padding:25px;text-align:center}
+.tray{gap:12px;flex-wrap:wrap;padding:9px 0}
+.modes{border:1px solid #40474e;border-radius:4px}
+.modes button{font-size:14px;padding:7px 18px;font-weight:700}
+.modes [aria-pressed=true]{background:var(--ink);color:#12181e;border-radius:3px}
+.originals{display:flex;align-items:center;gap:18px;font-size:14px;color:var(--light)}
+.context{gap:20px;border-top:1px solid var(--line);padding:11px 0 25px}
+#note{color:var(--light);font-size:15px;max-width:620px}
+#jump,#sample{font-size:15px;font-weight:750;white-space:nowrap}
+#jump{background:var(--panel);border:1px solid #48515a;border-radius:4px}
+#sample{color:var(--gold);padding:0 5px}
+#watch{border-top:1px solid #444b52;padding-top:20px;scroll-margin:0}
+.playhead{gap:10px;margin-bottom:15px}
+h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.035em;line-height:1.3}
+.playhead p{margin-top:5px}
+.result{text-align:right;font:700 24px/1.3 ui-monospace,monospace}
+.result .mono{display:block;color:var(--gold)}
+video{display:block;aspect-ratio:16/9;max-height:72svh;width:100%;object-fit:contain;background:black}
+#chapters{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px 0}
+#chapters button{display:block;text-align:left;border-top:2px solid #40464d;font-size:15px;padding:7px 4px 5px}
+#chapters button[aria-current=true]{color:var(--gold);border-color:currentColor}
+#chapters time{display:block;color:var(--light);margin-bottom:2px}
+#chapters button[aria-current=true] time{color:inherit}
+#details,#remarks{color:var(--light);font-size:14px}
+#remarks{font-size:13px}
+#links{display:flex;gap:23px;align-items:center;flex-wrap:wrap;font-size:15px;margin-top:12px}
+#links a:first-child{color:var(--gold);font-weight:750}
+footer{gap:4px;align-items:flex-start;flex-wrap:wrap;border-top:1px solid var(--line);margin:16px 0;padding:16px 0 5px}
+#credit{min-height:32px;color:var(--light);font-size:12px;text-decoration:underline}
+#builds{font-size:11px;line-height:1.7;letter-spacing:0}
+@media(max-width:810px){
+ body{padding-inline:max(15px,env(safe-area-inset-left)) max(15px,env(safe-area-inset-right))}
+ .brand small{display:none}.brand{font-size:17px;gap:6px}.brand svg{width:26px}
+ .row{gap:12px}.actions{gap:3px}header{padding:7px 0}
+ .track{width:64px;height:60px}.location{gap:6px;margin:13px 0}
+ #watchTop,.get{padding-inline:11px}
+ .context{align-items:flex-start;flex-direction:column;gap:9px;padding-bottom:19px}
+ #chapters{grid-template-columns:repeat(4,1fr)}
+ .modes button{padding-inline:12px}
+ #links{gap:4px 17px;font-size:14px}
+}
+@media(max-width:620px){
+ .actions{font-size:13px}.brand svg{display:none}
+ #locale{min-width:38px;padding:4px;font-size:13px}
+ .brand{font-size:15px}.get{display:grid;grid-template-columns:auto auto;gap:1px 7px;padding:5px 11px;line-height:1.12;align-content:center}
+ .get svg{width:17px;grid-row:1/3}.get .size{font-size:11px;font-weight:650;opacity:.79}
+ .picker{white-space:nowrap}
+ #watchTop{padding-inline:7px}.wide{display:none}
+ .position{gap:6px;font-size:11px}.position span+span:before{margin-right:6px}
+ .location{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .location .row{grid-column:1/-1;grid-row:1}.track{width:65px}
+ .tools{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:6px;margin-top:3px}
+ .picker{flex:1;justify-content:space-between;border-color:var(--line);background:var(--panel);font-size:14px;padding:6px 12px}
+ .tools button{min-width:48px}
+ .tray{display:grid;grid-template-columns:1fr;gap:1px;padding:11px 0 0}
+ .modes button{flex:1;padding:6px 4px;font-size:14px}
+ .originals{justify-content:space-between;gap:8px;font-size:13px}
+ #jump,#sample{font-size:14px}
+ #note{font-size:14px}
+ .frame,video{margin-inline:-15px;width:calc(100% + 30px)}
+ .divider svg{width:30px;height:30px}
+ .context .row{justify-content:space-between;width:100%;gap:6px;flex-wrap:wrap}
+ .result{font-size:18px}.playhead .mono{font-size:11px}
+ #details,.mono{font-size:13px}#chapters button{font-size:13px;padding-inline:2px}
+ #watch{padding-top:15px}
+}
+@media(max-width:365px){
+ .brand svg{display:block;width:28px}.brand b{display:none}.get{gap:1px 5px}.picker{padding-inline:9px;gap:6px}
+ #jump{padding-inline:7px}.context .row{gap:4px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ .frame{max-width:100%;width:min(100%,190svh);margin-inline:auto}
+ .location{margin:6px 0}.track{width:52px;height:48px}h1{font-size:23px}
+ .tray{padding:7px 0}video{height:96svh;max-height:none;width:100%;margin:0}
+ header{padding:4px 0}
+}
+#compare{scroll-margin-top:8px}
+.lenses,.detail,.bar{display:flex;align-items:center}
+.lenses{gap:3px;padding:3px;border-radius:7px;background:var(--panel)}
+.lenses button{gap:9px;color:var(--light);font-size:14px;font-weight:700;min-height:40px;padding:6px 13px;white-space:nowrap}
+.lenses [aria-pressed=true]{color:var(--ink);background:#333c45;border-radius:4px}
+.lenses .mono{color:inherit;opacity:.8}
+.lenses [aria-pressed=true] .mono{color:var(--gold);opacity:1}
+.detail{gap:16px;justify-content:space-between}
+#expand{border:1px solid #47525c;border-radius:4px;white-space:nowrap;font-size:14px}
+#expand svg{width:18px;height:18px}
+#method{color:var(--light);font-size:13px;margin-top:4px}
+#method strong{color:var(--gold)}
+#note{color:var(--ink)}
+#frame.ground{aspect-ratio:1;width:min(100%,78svh);margin-inline:auto}
+dialog{color:var(--ink);border:0}
+dialog::backdrop{background:#080a0d}
+dialog[open]{
+ display:flex;flex-direction:column;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ background:#080a0d;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;overflow:hidden
+}
+html:has(dialog[open]){overflow:hidden}
+.bar{flex:none;gap:7px;width:min(100%,1260px);margin:0 auto;padding:5px 10px 5px 16px}
+.bar strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.bar button{min-width:44px;font-size:22px;line-height:1.05;padding:7px}
+.bar button:last-child{border-left:1px solid var(--line)}
+#zoom{font:700 15px/1 ui-monospace,monospace;border-radius:5px;border:1px solid #47525c}
+#zoom[aria-pressed=true]{background:var(--gold);color:#0c1014;border-color:var(--gold)}
+dialog figure{display:flex;flex-direction:column;min-height:0;flex:1}
+dialog .well{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
+dialog .well #frame{height:auto;width:min(100cqw,216.4103cqh);margin:0}
+dialog .well #frame.ground{width:min(100cqw,100cqh)}
+dialog .tray{flex:none;display:flex;justify-content:center;padding:6px 0}
+dialog .detail{display:none}
+dialog .modes{width:min(92%,500px)}
+dialog .modes button{flex:1}
+@media(max-width:1060px){
+ .location{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .location .row{grid-column:1/-1}.lenses button{padding-inline:10px}
+ .tools{justify-content:flex-end}
+ .location .track{height:55px;width:60px}
+ .originals{gap:10px}.detail{gap:10px}
+}
+@media(max-width:840px){
+ .tray{gap:5px}.tray .modes{flex:1;min-width:285px}.tray .modes button{flex:1;padding:6px}
+ .tray .detail{flex:1}.originals{flex:1;justify-content:space-between;gap:7px}
+ #expand .wide{display:none}
+}
+@media(max-width:710px){
+ .tray{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media(max-width:620px){
+ .location,.location .row{gap:6px}.location{grid-template-columns:1fr;margin:10px 0}
+ .lenses,.tools{grid-column:1/-1}.lenses{grid-row:2}.tools{grid-row:3;margin-top:0}
+ .lenses button{flex:1}
+ .tray .modes{min-width:0}.tray .modes button{font-size:13px}
+ .originals .mono{font-size:11px}
+ .detail{gap:9px}
+ #frame.ground{width:calc(100% + 30px);margin-inline:-15px}
+ #expand{min-width:44px;padding:6px}#method{font-size:12px}
+ .bar{padding-inline:10px;gap:2px}.bar strong{font-size:14px}
+}
+@media(max-width:350px){
+ .originals{font-size:12px}.originals .mono{font-size:10px}.lenses button{gap:4px;padding-inline:7px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ .location{display:flex;gap:8px;flex-wrap:wrap}.track{display:none}
+ .lenses button{font-size:13px;padding:3px 7px;gap:5px}
+ .tools button{padding:2px;min-width:44px}.picker{gap:7px;padding-inline:8px}
+ .bar{padding-block:0}.bar strong{font-size:14px}dialog .tray{padding:0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="./" aria-label="Touge Run"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M0 25 15 3h8L8 25zm12 0L27 3h13l-5 7h-6l-3 4h6l-4 6h-6l-3 5z"/></svg><b>TOUGE RUN</b><small data-en="Guia street views">東望洋街景對照</small></a>
+  <div class="actions">
+    <button id="locale" lang="en">EN</button>
+    <a id="watchTop" href="#watch"><span aria-hidden="true">▶</span><span data-en="Full lap">睇全圈</span></a>
+    <a class="get" href="macau-streets.mp4" download="Touge-Run-Macau-Streets.mp4"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span data-en="Save MP4">下載 MP4</span><span class="size">94.5 MB</span></a>
+  </div>
+</header>
+<section id="compare">
+  <div class="location">
+    <div class="row">
+      <svg class="track" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <polyline stroke="#68717c" stroke-width="6"/>
+        <polyline stroke="#ffc254" stroke-width="6"/>
+        <circle r="8" fill="#ffb83b" stroke="#090c0f" stroke-width="4"/>
+      </svg>
+      <div aria-live="polite">
+        <div class="position"><span>GUIA</span><span id="metres"></span><span id="weather"></span></div>
+        <h1 id="title"></h1>
+      </div>
+    </div>
+    <div class="lenses" role="group">
+      <button id="driver"><span data-en="Driving view">駕駛視角</span><span class="mono"></span></button>
+      <button id="ground"><span data-en="Street level">地面仰視</span><span class="mono"></span></button>
+    </div>
+    <div class="tools">
+      <label class="picker">
+        <span data-en="Location">揀路段</span><span id="number" class="mono"></span><span aria-hidden="true">▾</span>
+        <select id="places"></select>
+      </label>
+      <button id="back">←</button><button id="next">→</button>
+    </div>
+  </div>
+  <div id="mount">
+  <figure>
+    <div class="well"><div id="frame" class="frame">
+      <img id="after" draggable="false" alt=""><div id="clip"><img id="before" draggable="false" alt=""></div>
+      <div class="divider" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fafafa"/><path d="M16 14l-6 6 6 6m8 0 6-6-6-6" fill="none" stroke="#17191c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <input type="range" min="0" max="100" value="16">
+      <div role="status" id="status">載入實拍圖…</div>
+    </div></div>
+    <figcaption class="tray">
+      <div class="modes" role="group">
+        <button data-cut="100" data-en="Before · R23">舊版 R23</button>
+        <button data-cut="50" data-en="Compare">拖動對照</button>
+        <button data-cut="0" data-en="After · R24">新版 R24</button>
+      </div>
+      <div class="detail">
+      <div class="originals">
+        <a id="left" data-en="↖ R23 original">↖ R23 原圖</a>
+        <span class="mono" id="pixels"></span>
+        <a id="right" data-en="R24 original ↗">R24 原圖 ↗</a>
+      </div>
+      <button id="expand" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+          <path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/>
+        </svg>
+        <span class="wide" data-en="Enlarge">放大</span>
+      </button>
+      </div>
+    </figcaption>
+  </figure>
+  </div>
+  <div class="context">
+    <div><p id="note"></p><div id="method"></div></div>
+    <div class="row">
+      <button id="jump"><span aria-hidden="true">▶</span><span data-en="Sunset lap">黃昏正圈</span><time class="clock"></time></button>
+      <a id="sample"></a>
+    </div>
+  </div>
+</section>
+<section id="watch">
+  <div class="playhead">
+    <div><h2 data-en="Guia at sunset">東望洋・晴天黃昏</h2><p class="mono" id="duration"></p></div>
+    <div class="result"><span class="mono">CONCEPT GT</span><span id="lap"></span></div>
+  </div>
+  <video controls playsinline preload="none" src="macau-streets.mp4" poster="macau-streets.jpg"></video>
+  <nav id="chapters"></nav>
+  <p id="details" data-en="An uncut in-game lap with original engine audio, driven by the game’s auto driver. This lap and practice starts do not count towards player records.">遊戲自動車手由倒數跑到衝線，保留引擎原聲。呢圈同分段試跑都唔計入玩家紀錄。</p>
+  <div id="links">
+    <a id="drive" href="./?lang=zh&amp;track=TRK-15&amp;car=gt&amp;time=dusk&amp;weather=clear" data-en="Drive a sunset lap ↗">親自跑黃昏全圈 ↗</a>
+    <a href="#compare" data-en="Back to comparison ↑">返上去對照 ↑</a>
+    <a href="lap.html" data-en="Previous full lap ↗">上版全圈影片 ↗</a>
+    <a href="mandarin.html" data-en="Mandarin Bend ↗">東方彎對照 ↗</a>
+  </div>
+</section>
+<footer>
+  <p id="remarks" data-en="Driving views come from stationary starts in mobile WebKit simulation. Raindrops and crowd movement may differ. Street views use separate in-game cameras. Images are lossless. Driving links open the current game.">駕駛圖係 WebKit 手機模擬嘅定點實拍，雨點同觀眾動作會略有差異。地面圖另用遊戲內固定鏡頭拍攝。全部對照圖均用無損格式，試跑連結會開啟最新遊戲。</p>
+  <div id="builds" class="mono"></div>
+  <a id="credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+</footer>
+</main>
+<dialog id="viewer" aria-labelledby="viewTitle">
+  <div class="bar">
+    <strong id="viewTitle"></strong>
+    <button id="zoom" aria-pressed="false">2×</button><button id="prevView">←</button><button id="nextView">→</button><button id="close" autofocus>×</button>
+  </div>
+</dialog>
+<script id="street-data" type="application/json">{"views":[{"key":"waldo909","metres":909,"name":["華都酒店","Waldo Hotel"],"note":["右邊金色招牌下方，留意深色玻璃同入口兩邊嘅柱列。","Look right, below the gold sign, for dark glazing and columns framing the entrance."],"query":"?lang=zh&track=TRK-15&car=gt&s=909&time=day&weather=clear&ghost=0","at":26.073,"point":[100.6,136.6],"photos":["streets/c8eb935c0c6efdf61c03.webp","streets/6fca1d053b6b1af95c20.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"police1124","metres":1124,"name":["世界貿易中心","World Trade Center"],"note":["望左邊紅色高樓，入口退入兩排玻璃後面，門前有一排花盆。","Look left for the inset glass entrance below the red tower and the row of planters by the drive."],"query":"?lang=zh&track=TRK-15&car=gt&s=1124&time=day&weather=clear&ghost=0","at":32.474,"point":[85.4,151.1],"photos":["streets/4e922b11e982fb8f2dd5.webp","streets/5949d000a58528476464.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"police1204","metres":1204,"name":["司警局前地","Judiciary Police"],"note":["右邊白車泊喺護欄後面。轉去地面視角，睇清楚車道同大堂相隔幾遠。","Look right behind the barrier for parked vans. Switch to street level to see the drive up to the lobby."],"query":"?lang=zh&track=TRK-15&car=gt&s=1204&time=day&weather=clear&ghost=0","at":34.608,"point":[77.9,154.1],"photos":["streets/3a7d45a256a7c45b0255.webp","streets/ae6f9220a47b16e54fe7.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"policeBlue","metres":1204,"name":["司警局夜景","Police forecourt at night"],"note":["同一個車位轉到夜晚，睇右邊街燈照到幾遠，簷底有幾深。","At the same starting position after dark, compare the streetlights with the recessed entrance on the right."],"query":"?lang=zh&track=TRK-15&car=gt&s=1204&time=night&weather=clear&ghost=0","at":34.608,"point":[77.9,154.1],"photos":["streets/d52439d68ddb390ade35.webp","streets/03f0dd77fc7437336cac.webp"],"engine":"27.2","hour":"night","reverse":false},{"key":"policeBack","metres":1219,"name":["司警局反向","Police forecourt in reverse"],"note":["反方向望返去，泊車位喺左邊。黃昏影片會沿正賽方向經過。","Facing the other way, the parked vans are now on the left. The sunset lap follows the race direction."],"query":"?lang=zh&track=TRK-15&car=gt&s=4878&time=day&weather=clear&ghost=0&dir=rev","at":34.875,"point":[76.4,154.8],"photos":["streets/dae82838d14c9223b95f.webp","streets/702339c526dfab0ecf4f.webp"],"engine":"27.2","hour":"day","reverse":true},{"key":"twin","metres":1308,"name":["宋玉生廣場雙橋","Alameda flyovers"],"note":["沿直路望前，睇兩道橋嘅高度同橋底落喺路面嘅影。","Look down the straight at the height of each flyover and the shadows beneath them."],"query":"?lang=zh&track=TRK-15&car=gt&s=1308&time=day&weather=clear&ghost=0","at":37.007,"point":[68.1,158.1],"photos":["streets/425f9304122131e33544.webp","streets/b3ca8d333fa67eda7bb3.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"parkHo1387","metres":1387,"name":["何賢公園","Ho Yin Garden"],"note":["右邊白色入口藏喺樹冠後面，再向前就見到橫跨路面嘅天橋。","Look right for the white entrance behind the trees, then ahead at the bridge across the road."],"query":"?lang=zh&track=TRK-15&car=gt&s=1387&time=day&weather=clear&ghost=0","at":38.875,"point":[60.6,161.2],"photos":["streets/ac87b9ba900bb0ebc321.webp","streets/702e2c82217cec84e832.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"nightLand","metres":1440,"name":["置地雨夜","Landmark in the rain"],"note":["沿右邊門廊燈光，望返落濕路面嘅倒影。","Follow the portico lights on the right down to the wet road."],"query":"?lang=zh&track=TRK-15&car=gt&s=1440&time=night&weather=rain&ghost=0","at":40.208,"point":[55.7,163.2],"photos":["streets/d7161bb3477f258e7ca7.webp","streets/601d79f2b3b52bbffd60.webp"],"engine":"27.2","hour":"night","reverse":false},{"key":"land1462","metres":1462,"name":["置地酒店","Landmark Hotel"],"note":["右邊紅色招牌下面係入口，招牌上方嘅金色直條分隔兩翼。","On the right, look below the red sign for the entrance and above it for the gold fins."],"query":"?lang=zh&track=TRK-15&car=gt&s=1462&time=day&weather=clear&ghost=0","at":40.742,"point":[53.7,164.0],"photos":["streets/1422fd849b7365081518.webp","streets/0a163adf64fc9f7e3e6f.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"portico","metres":1555,"name":["星際酒店","StarWorld Hotel"],"note":["左邊藍綠色玻璃沿轉角摺入去，棕櫚樹後面係門廊。","On the left, blue-green glass wraps around the corner above the palm-lined entrance."],"query":"?lang=zh&track=TRK-15&car=gt&s=1555&time=day&weather=clear&ghost=0","at":42.875,"point":[44.9,167.6],"photos":["streets/aadb519d3fee869c3875.webp","streets/7962d4f797094d4fb592.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"starPodMoon","metres":1558,"name":["星際夜景","StarWorld at night"],"note":["留意左邊藍色燈幕同金字。切換地面視角可以睇埋樓頂。","Find the blue screen and gold lettering on the left. Switch to street level to see the skyline too."],"query":"?lang=zh&track=TRK-15&car=gt&s=1558&time=night&weather=clear&ghost=0","at":42.875,"point":[44.7,167.7],"photos":["streets/65fe319ee14775087b7b.webp","streets/14bfeecab58a106212eb.webp"],"engine":"27.2","hour":"night","reverse":false},{"key":"rotate","metres":1849,"name":["葡京彎","Lisboa Bend"],"note":["沿紅白護欄望出去，葡京酒店嘅弧形外牆喺彎外。","Follow the red and white barrier around to the curved hotel frontage on the outside of the turn."],"query":"?lang=zh&track=TRK-15&car=gt&s=1849&time=day&weather=clear&ghost=0","at":51.409,"point":[17.2,178.3],"photos":["streets/38097be670dc39f55e43.webp","streets/02396ef4bd55a99e3fe9.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"wards","metres":2464,"name":["山頂醫院","Hilltop hospital"],"note":["左邊嘅有蓋通道沿斜路轉彎，前面兩旁樹冠收窄。","The covered walk on the left follows the bend as the trees draw in over the climb."],"query":"?lang=zh&track=TRK-15&car=gt&s=2464&time=day&weather=clear&ghost=0","at":72.474,"point":[36.4,128.1],"photos":["streets/5e6c5f26646b23c6bfd3.webp","streets/8b04f80c96b9e20e08c9.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"brow","metres":2681,"name":["松山路口","Guia hillside"],"note":["東望洋酒店同黃色洋樓之間有條上山支路，賽道沿護欄向右轉。","A side street climbs between Hotel Guia and the yellow villa. The circuit bends right."],"query":"?lang=zh&track=TRK-15&car=gt&s=2681&time=day&weather=clear&ghost=0","at":82.875,"point":[48.6,112.3],"photos":["streets/a2e4574763a7b581b3bf.webp","streets/2b0912dbb0359842e415.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"one","metres":3155,"name":["松山山腰","Guia mid-slope"],"note":["左邊住宅貼住斜路，右邊圍網後面係山坡。","The apartments run close to the road. The hillside rises beyond the fence on the right."],"query":"?lang=zh&track=TRK-15&car=gt&s=3155&time=day&weather=clear&ghost=0","at":102.072,"point":[82.5,97.7],"photos":["streets/c7a2cef3ce0ea06abed5.webp","streets/6d7cac275d517aab6e10.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"terracesB","metres":3622,"name":["碧瑤閣","Baguio Court"],"note":["左邊住宅循山勢排列，右邊越過護欄就望到水塘。","The residential blocks follow the hillside on the left. The reservoir opens up on the right."],"query":"?lang=zh&track=TRK-15&car=gt&s=3622&time=day&weather=clear&ghost=0","at":121.271,"point":[107.1,64.7],"photos":["streets/6e1926b1a1d999536fa8.webp","streets/6f66a7d170315fd3c7fd.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"fork","metres":3814,"name":["海景花園","Cacilhas descent"],"note":["沿左邊住宅落斜，望右邊水塘馬路嘅分岔同高低差。","Follow the flats downhill and look across to the split levels of Reservoir Road on the right."],"query":"?lang=zh&track=TRK-15&car=gt&s=3814&time=day&weather=clear&ghost=0","at":128.47,"point":[104.2,46.0],"photos":["streets/64e5001a25352d33198b.webp","streets/b68f533e67d262f2e1e7.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"hoikok","metres":3886,"name":["濠江中學","Hou Kong Middle School"],"note":["出彎見到校舍側翼，留意左邊粉紅牆身、走廊同白色窗框。","The school comes into view on the left. Look for the pink walls, corridors and white window frames."],"query":"?lang=zh&track=TRK-15&car=gt&s=3886&time=day&weather=clear&ghost=0","at":132.205,"point":[100.9,40.1],"photos":["streets/a28fe1aa1dc164e3d122.webp","streets/f2d3b4e50ddd382bc66c.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"mosqueGate3984","metres":3984,"name":["清真寺入口","Mosque entrance"],"note":["右邊樹下有一道綠門，對面係沿斜路排開嘅住宅。","A green gate sits under the trees on the right, across the road from the apartments."],"query":"?lang=zh&track=TRK-15&car=gt&s=3984&time=day&weather=clear&ghost=0","at":135.938,"point":[105.4,31.2],"photos":["streets/2e9a0e3a1af9a85748e6.webp","streets/aa1a27b6ab600eee38ab.webp"],"engine":"27.2","hour":"day","reverse":false},{"key":"postOffice","metres":4416,"name":["螺絲山往髮夾彎","Towards the Melco hairpin"],"note":["臨近髮夾彎，右邊樓宇貼近護欄，左邊變成擋土牆。","Before the hairpin, the buildings close in on the right and a retaining wall runs along the left."],"query":"?lang=zh&track=TRK-15&car=gt&s=4416&time=day&weather=clear&ghost=0","at":154.604,"point":[124.6,18.7],"photos":["streets/c03e4b5f7d66051daaf5.webp","streets/469dd0d59a71f4490916.webp"],"engine":"27.2","hour":"day","reverse":false}],"angles":[{"key":"day-waldo","anchor":"waldo909","name":["華都立面","Waldo frontage"],"note":["大堂入口退入金字招牌下面，右邊外牆有一列凸起嘅金屬飾面。","Below the gold sign, compare the recessed entrance and the raised metal panels on the right."],"hour":"day","at":26.073,"point":[100.6,136.6],"query":"?lang=zh&track=TRK-15&car=gt&s=909&time=day&weather=clear&ghost=0","metres":909,"photos":["streets/ba8650d059df635d5631.webp","streets/4636bc4a1c94047a9226.webp"],"fov":78.0},{"key":"day-wtc","anchor":"police1124","name":["世貿正門","World Trade Center entrance"],"note":["由馬路對面沿住正門向上望，留意紅色主樓同玻璃窗嘅比例。","Look up from across the street at the proportions of the red tower and its glazing."],"hour":"day","at":32.474,"point":[85.4,151.1],"query":"?lang=zh&track=TRK-15&car=gt&s=1124&time=day&weather=clear&ghost=0","metres":1124,"photos":["streets/539a27c1d6eb55feafc9.webp","streets/f2338b3883459906e5e7.webp"],"fov":95.0},{"key":"day-pj","anchor":"police1204","name":["司警局正門","Judiciary Police entrance"],"note":["由護欄望入去，先見到停車場，再過車道同簷下柱廊，最後先到大堂。","Behind the barrier are parking bays, a driveway, a covered colonnade and then the lobby."],"hour":"day","at":34.608,"point":[77.9,154.1],"query":"?lang=zh&track=TRK-15&car=gt&s=1204&time=day&weather=clear&ghost=0","metres":1204,"photos":["streets/0e84aa904b9a2affb0df.webp","streets/2ffa118498a7236d7073.webp"],"fov":57.0},{"key":"night-pj","anchor":"policeBlue","name":["司警局簷燈","Police portico lights"],"note":["同一機位轉到夜晚，泊車位、簷燈同大堂玻璃分成三層。","The same view by night separates the parked vans, ceiling lights and glass lobby."],"hour":"night","at":34.608,"point":[77.9,154.1],"query":"?lang=zh&track=TRK-15&car=gt&s=1204&time=night&weather=clear&ghost=0","metres":1204,"photos":["streets/4d170ed1be32584e305e.webp","streets/6b37e1be6f776b6b4051.webp"],"fov":57.0},{"key":"day-dropoff","anchor":"police1204","name":["司警局簷下","Inside the portico"],"note":["舊版同一個機位落喺外牆入面。新版由柱廊向前望，左邊見到停車場，右邊係大堂梯級。","This camera was inside the old wall. In the new portico, parking is on the left and lobby steps on the right."],"hour":"day","at":34.608,"point":[77.9,154.1],"query":"?lang=zh&track=TRK-15&car=gt&s=1204&time=day&weather=clear&ghost=0","metres":1204,"photos":["streets/582984d5bf02ea2a76c4.webp","streets/e5a6c05e5dccdd80140c.webp"],"fov":73.0},{"key":"day-land","anchor":"land1462","name":["置地雙翼","Landmark wings"],"note":["由街角仰望兩翼，留意垂直金色飾板同入口上面嘅玻璃。","Look up from the corner at the upright gold panels and the glass above the entrance."],"hour":"day","at":40.742,"point":[53.7,164.0],"query":"?lang=zh&track=TRK-15&car=gt&s=1462&time=day&weather=clear&ghost=0","metres":1462,"photos":["streets/d1e0e7b8a44a54e6c9b7.webp","streets/a29d0058691dba1f03c9.webp"],"fov":68.0},{"key":"day-star","anchor":"portico","name":["星際塔樓","StarWorld towers"],"note":["由低座向上望，銅色外牆之上有兩組錯開嘅玻璃塔樓。","Above the copper-coloured podium, compare the staggered glass towers."],"hour":"day","at":42.875,"point":[44.9,167.6],"query":"?lang=zh&track=TRK-15&car=gt&s=1555&time=day&weather=clear&ghost=0","metres":1555,"photos":["streets/3e57b4ab7f33c873479d.webp","streets/a1206233262a52dfe8ac.webp"],"fov":90.0},{"key":"night-star","anchor":"starPodMoon","name":["星際燈幕","StarWorld lighting"],"note":["沿街角藍色燈幕向上望，睇暖色橫帶去到邊一層收結。","Follow the blue screen up from the corner to where the warm bands end."],"hour":"night","at":42.875,"point":[44.7,167.7],"query":"?lang=zh&track=TRK-15&car=gt&s=1558&time=night&weather=clear&ghost=0","metres":1558,"photos":["streets/03c958ebbbe9dd2fecec.webp","streets/8b0b4b01d3b53b594ae5.webp"],"fov":90.0},{"key":"day-lisboa","anchor":"rotate","name":["葡京外彎","Hotel Lisboa"],"note":["沿護欄望向圓弧客房塔，留意窗框同底層簷篷。","Look past the barrier at the rounded hotel tower, window surrounds and canopy."],"hour":"day","at":51.409,"point":[17.2,178.3],"query":"?lang=zh&track=TRK-15&car=gt&s=1849&time=day&weather=clear&ghost=0","metres":1849,"photos":["streets/cb78056569038f3ddf6e.webp","streets/9438d0785a1a6b0daef1.webp"],"fov":49.0}],"movie":{"chapters":[{"at":0,"name":["起步","Start"]},{"at":26.391,"name":["東方彎","Mandarin"]},{"at":46.659,"name":["葡京彎","Lisboa"]},{"at":71.991,"name":["松山上坡","Guia climb"]},{"at":114.123,"name":["山腰連彎","Hillside"]},{"at":157.054,"name":["髮夾彎","Hairpin"]},{"at":195.187,"name":["水塘","Reservoir"]},{"at":208.785,"name":["衝線","Finish"]}],"duration":215.466667,"sha":"882cacc4432af283b43847f308d910e9e57335daf11bb43f9df52f79fac12ed5","bytes":94487271,"lap":"3:28.434"},"route":{"height":188,"points":"162.8,73.6 161.7,74.0 160.5,74.3 159.4,74.7 158.2,75.0 157.0,75.4 155.9,75.7 154.7,76.1 153.5,76.4 152.4,76.8 151.2,77.1 150.0,77.5 148.9,77.8 147.7,78.2 146.6,78.5 145.4,78.9 144.2,79.2 143.1,79.6 141.9,80.1 140.9,80.7 139.9,81.4 139.0,82.2 138.2,83.1 137.5,84.1 136.8,85.1 136.1,86.1 135.4,87.1 134.7,88.1 134.0,89.1 133.3,90.1 132.6,91.0 131.9,92.0 131.2,93.0 130.5,94.0 129.8,95.0 129.1,96.0 128.4,97.0 127.7,98.0 127.0,99.0 126.3,100.0 125.6,101.0 124.9,102.0 124.2,103.0 123.5,104.0 122.8,105.0 122.1,106.0 121.4,106.9 120.7,107.9 120.0,108.9 119.3,109.9 118.6,110.9 117.9,111.9 117.2,112.9 116.5,113.9 115.8,114.9 115.1,115.9 114.4,116.9 113.7,117.9 113.0,118.9 112.3,119.9 111.6,120.9 110.9,121.9 110.2,122.9 109.5,123.8 108.8,124.8 108.1,125.8 107.4,126.8 106.7,127.8 106.0,128.8 105.3,129.8 104.6,130.8 103.9,131.8 103.2,132.8 102.5,133.8 101.8,134.8 101.1,135.8 100.4,136.8 99.8,137.8 99.1,138.8 98.4,139.7 97.7,140.7 97.0,141.7 96.3,142.7 95.6,143.7 94.9,144.7 94.2,145.7 93.4,146.7 92.6,147.6 91.7,148.3 90.6,148.9 89.5,149.4 88.4,149.9 87.2,150.3 86.1,150.8 85.0,151.2 83.9,151.7 82.7,152.2 81.6,152.6 80.5,153.1 79.4,153.5 78.2,154.0 77.1,154.4 76.0,154.9 74.9,155.4 73.7,155.8 72.6,156.3 71.5,156.7 70.4,157.2 69.2,157.7 68.1,158.1 67.0,158.6 65.9,159.0 64.7,159.5 63.6,159.9 62.5,160.4 61.4,160.9 60.2,161.3 59.1,161.8 58.0,162.2 56.9,162.7 55.7,163.2 54.6,163.6 53.5,164.1 52.4,164.5 51.2,165.0 50.1,165.4 49.0,165.9 47.9,166.4 46.7,166.8 45.6,167.3 44.5,167.7 43.4,168.2 42.2,168.7 41.1,169.1 40.0,169.6 38.9,170.0 37.7,170.5 36.6,170.9 35.5,171.4 34.4,171.9 33.2,172.3 32.1,172.8 31.0,173.2 29.8,173.7 28.7,174.2 27.6,174.6 26.5,175.1 25.3,175.5 24.2,176.0 23.1,176.4 22.0,176.9 20.8,177.4 19.7,177.8 18.6,178.2 17.4,178.3 16.3,177.7 15.7,176.7 15.1,175.7 14.5,174.6 13.9,173.5 13.3,172.5 12.7,171.4 12.1,170.4 11.5,169.3 10.9,168.3 10.3,167.2 9.7,166.1 9.1,165.1 9.0,163.9 9.4,162.7 9.9,161.6 10.5,160.6 11.2,159.5 11.8,158.5 12.5,157.5 13.1,156.5 13.8,155.4 14.4,154.4 15.1,153.4 15.7,152.3 16.4,151.3 17.2,150.4 18.0,149.5 18.9,148.7 19.8,147.9 20.7,147.1 21.6,146.3 22.5,145.4 23.4,144.6 24.3,143.8 25.2,143.0 26.1,142.2 27.0,141.3 27.8,140.4 28.6,139.5 29.3,138.6 30.0,137.6 30.7,136.6 31.4,135.6 32.1,134.6 32.8,133.6 33.5,132.6 34.2,131.5 34.8,130.5 35.5,129.5 36.1,128.5 36.8,127.5 37.5,126.5 38.4,125.7 39.4,125.0 40.4,124.3 41.5,123.8 42.6,123.3 43.7,122.8 44.8,122.2 45.8,121.5 46.8,120.9 47.7,120.0 48.1,118.9 48.1,117.7 47.9,116.5 47.8,115.2 48.0,114.0 48.4,112.9 48.9,111.8 49.7,111.0 50.9,111.0 52.1,111.2 53.4,111.3 54.6,111.5 55.8,111.7 56.9,112.1 58.1,112.4 59.2,112.8 60.4,113.2 61.5,113.5 62.7,113.9 63.9,114.3 65.0,114.7 66.2,115.1 67.3,115.5 68.4,115.9 69.6,116.3 70.8,116.4 72.0,116.1 73.1,115.6 74.0,114.8 74.7,113.8 75.1,112.7 75.4,111.5 75.6,110.3 75.9,109.1 76.1,107.9 76.3,106.7 76.5,105.5 76.7,104.3 76.9,103.1 77.2,101.9 77.5,100.8 78.2,99.8 79.1,99.0 80.2,98.5 81.4,98.1 82.5,97.7 83.7,97.4 84.8,97.0 86.0,96.7 87.2,96.3 88.3,95.8 89.3,95.2 90.2,94.4 91.0,93.5 91.6,92.4 92.2,91.3 92.6,90.2 93.2,89.1 93.9,88.1 94.8,87.4 95.9,86.8 97.0,86.2 98.0,85.6 99.1,85.0 100.1,84.3 101.0,83.5 101.9,82.7 102.8,81.9 103.8,81.2 104.7,80.4 105.6,79.6 106.6,78.8 107.4,78.0 108.1,76.9 108.6,75.8 109.0,74.7 108.9,73.5 108.3,72.4 107.6,71.4 106.9,70.4 106.5,69.3 106.4,68.1 106.5,66.9 106.8,65.7 107.1,64.5 107.4,63.3 107.7,62.2 107.9,61.0 107.9,59.7 107.8,58.5 107.6,57.3 107.4,56.1 107.3,54.9 107.1,53.7 107.0,52.5 106.7,51.3 106.2,50.2 105.7,49.1 105.2,48.0 104.7,46.9 104.0,45.9 103.3,44.9 102.5,44.0 101.6,43.2 100.9,42.2 100.7,41.0 101.0,39.9 101.5,38.8 102.1,37.7 102.6,36.6 103.2,35.5 103.7,34.4 104.3,33.4 104.8,32.3 105.4,31.2 105.9,30.1 106.5,29.0 107.0,27.9 108.1,27.5 109.3,27.7 110.5,27.8 111.7,28.0 112.9,28.1 114.1,28.3 115.3,28.4 116.5,28.6 117.7,28.7 118.9,28.9 120.1,29.0 121.3,29.1 122.6,29.1 123.8,28.9 124.9,28.6 126.1,28.2 127.2,27.6 128.2,27.0 129.3,26.4 130.3,25.8 131.4,25.2 132.4,24.5 133.2,23.6 133.6,22.5 133.4,21.3 132.8,20.2 131.8,19.6 130.6,19.3 129.5,19.0 128.3,18.8 127.1,18.7 125.8,18.7 124.6,18.7 123.4,18.7 122.2,18.6 121.0,18.6 119.8,18.6 118.6,18.8 117.4,19.1 116.2,19.3 115.0,19.5 113.8,19.5 112.6,19.4 111.4,19.3 110.1,19.2 108.9,19.0 107.8,18.7 107.1,17.9 108.0,17.3 109.2,17.6 110.3,18.0 111.5,18.4 112.7,18.4 113.8,18.1 115.0,17.7 116.1,17.2 117.2,16.7 118.3,16.2 119.4,15.8 120.6,15.3 121.7,14.8 122.9,14.5 124.1,14.4 125.3,14.4 126.5,14.4 127.7,14.4 128.9,14.4 130.1,14.4 131.4,14.4 132.6,14.4 133.8,14.4 135.0,14.3 136.2,14.2 137.4,14.0 138.6,13.8 139.8,13.6 141.0,13.3 142.2,13.1 143.4,12.9 144.6,12.7 145.8,12.4 147.0,12.2 148.2,12.0 149.3,11.8 150.6,11.6 151.8,11.4 153.0,11.3 154.2,11.1 155.4,11.0 156.6,10.8 157.8,10.7 159.0,10.5 160.2,10.4 161.4,10.2 162.6,10.1 163.8,9.9 165.0,9.7 166.2,9.5 167.4,9.2 168.6,9.0 169.8,9.0 171.0,9.3 172.1,9.8 173.1,10.5 173.8,11.4 174.4,12.5 174.8,13.7 175.1,14.8 175.5,16.0 175.8,17.2 176.2,18.3 176.5,19.5 176.9,20.7 177.2,21.8 177.6,23.0 177.9,24.1 178.3,25.3 178.6,26.5 179.0,27.6 179.3,28.8 179.7,30.0 180.0,31.1 180.4,32.3 180.7,33.5 181.1,34.6 181.4,35.8 181.8,36.9 182.1,38.1 182.5,39.3 182.8,40.4 183.2,41.6 183.5,42.8 183.9,43.9 184.2,45.1 184.6,46.3 184.9,47.4 185.2,48.6 185.6,49.7 185.9,50.9 186.3,52.1 186.6,53.2 187.0,54.4 187.3,55.6 187.7,56.7 188.0,57.9 188.4,59.1 188.7,60.2 189.0,61.4 188.9,62.6 188.6,63.8 188.1,64.9 187.3,65.8 186.3,66.5 185.1,66.9 184.0,67.3 182.8,67.6 181.7,68.0 180.5,68.3 179.3,68.7 178.2,69.0 177.0,69.4 175.8,69.7 174.7,70.1 173.5,70.4 172.3,70.8 171.2,71.1 170.0,71.5 168.9,71.8 167.7,72.2 166.5,72.5 165.4,72.9 164.2,73.2 163.0,73.6"},"builds":["ca682c044c8c","c0ecaadc4f66"]}</script>
+<script>
+'use strict'
+const byId=id=>document.getElementById(id)
+const {views,angles,movie,builds,route}=JSON.parse(byId('street-data').textContent)
+const track=document.querySelector('.track'), lines=track.querySelectorAll('polyline'), pin=track.querySelector('circle')
+const selector=byId('places'), frame=byId('frame'), slider=frame.querySelector('input')
+const video=document.querySelector('video'), nav=byId('chapters'), statusBox=byId('status')
+const viewer=byId('viewer'), picture=document.querySelector('figure')
+const driver=byId('driver'), ground=byId('ground')
+const url=new URL(location.href)
+let english=url.searchParams.get('lang')==='en'
+if (!url.searchParams.has('lang')) {
+  try { english=localStorage.getItem('touge-language')==='en' } catch {}
+}
+const t=(zh,en)=>english?en:zh
+const item=pair=>pair[Number(english)]
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+const phrase=(node,zh,en)=>node.setAttribute('aria-label',t(zh,en))
+const languageLink=s=>s.replace('lang=zh',t('lang=zh','lang=en'))
+const strings=document.querySelectorAll('[data-en]')
+strings.forEach(node=>node.dataset.zh=node.textContent)
+let selected=0, ticket=0, pending=null, group=views
+driver.querySelector('.mono').textContent=views.length
+ground.querySelector('.mono').textContent=angles.length
+track.setAttribute('viewBox','0 0 198 '+route.height)
+lines[0].setAttribute('points',route.points)
+const course=route.points.split(' ')
+byId('lap').textContent=movie.lap
+byId('duration').textContent=clock(Math.round(movie.duration))+'  ·  1080p  ·  30 FPS'
+byId('builds').textContent='WebKit '+views[0].engine+'　'+builds.join(' → ')+'　MP4 '+movie.sha.slice(0,12)
+function divider(n){
+  slider.value=n
+  frame.style.setProperty('--cut',n+'%')
+  frame.querySelector('.divider').hidden=n===100||n===0
+  slider.setAttribute('aria-valuetext',t('左邊舊版 '+n+'%，右邊新版 '+(100-n)+'%','Before '+n+'% on the left, after '+(100-n)+'% on the right'))
+  document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.cut)===(n===100||n===0?n:50)))
+}
+// At 2×, move the two original images together, never the mask. Dragging
+// near the divider still operates the comparison, even on a touch screen.
+let x=.5, y=.5, drag=null
+const clamp=n=>Math.max(0,Math.min(1,n))
+function pan(left,top){
+  x=clamp(left);y=clamp(top)
+  frame.style.setProperty('--x',-100*x+'%')
+  frame.style.setProperty('--y',-100*y+'%')
+}
+function zoom(on){
+  frame.classList.toggle('zoom',on)
+  byId('zoom').setAttribute('aria-pressed',on)
+  drag=null
+  pan(.5,.5)
+}
+byId('zoom').onclick=()=>zoom(!frame.classList.contains('zoom'))
+frame.onpointerdown=e=>{
+  if(!frame.classList.contains('zoom')||drag||e.button!==0)return
+  const rect=frame.getBoundingClientRect(), cut=Number(slider.value)
+  const split=cut>0&&cut<100&&Math.abs(e.clientX-rect.left-rect.width*cut/100)<22
+  drag={id:e.pointerId,split,rect,x,y,startX:e.clientX,startY:e.clientY}
+  frame.setPointerCapture(e.pointerId)
+  e.preventDefault()
+}
+frame.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const {rect}=drag
+  if(drag.split)divider(Math.round(100*clamp((e.clientX-rect.left)/rect.width)))
+  else pan(drag.x-(e.clientX-drag.startX)/rect.width,drag.y-(e.clientY-drag.startY)/rect.height)
+}
+frame.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
+slider.oninput=()=>divider(Number(slider.value))
+document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>divider(Number(b.dataset.cut)))
+async function show(index,link=true){
+  selected=(index+group.length)%group.length
+  const v=group[selected], token=++ticket, street=group===angles
+  pan(.5,.5)
+  selector.selectedIndex=selected
+  byId('title').textContent=item(v.name)
+  byId('note').textContent=item(v.note)
+  byId('metres').textContent=street?t('地面鏡頭','STREET'):v.metres.toLocaleString('en-US')+' M'
+  byId('pixels').textContent=street?'1280 × 1280':'2532 × 1170'
+  byId('sample').textContent=street?t('試跑附近路段 ↗','Drive nearby ↗'):t('由呢度試跑 ↗','Try this section ↗')
+  byId('method').textContent=street
+    ?t('非行車視角 · Godot 固定機位 · 視角 '+v.fov+'°','Off-track Godot camera · '+v.fov+'° vertical field of view')
+    :t('WebKit 手機模擬 · 靜止車位 · MSAA 2× → 4×','Mobile WebKit simulation · stationary · MSAA 2× → 4×')
+  byId('viewTitle').textContent=item(v.name)+' · '+(street?t('地面鏡頭','Street level'):t('駕駛','Driving'))
+  frame.classList.toggle('ground',street)
+  byId('weather').textContent=v.reverse?t('反向','REVERSE'):
+    v.query.includes('weather=rain')?t('夜雨','NIGHT RAIN'):v.hour==='night'?t('夜間','NIGHT'):t('日間','DAY')
+  byId('number').textContent=String(selected+1).padStart(2,'0')+' / '+group.length
+  byId('left').href=v.photos[0]
+  byId('right').href=v.photos[1]
+  byId('sample').href='./'+languageLink(v.query)
+  const stamp=byId('jump').querySelector('time')
+  stamp.textContent=clock(v.at)
+  stamp.dateTime='PT'+v.at+'S'
+  pin.setAttribute('cx',v.point[0])
+  pin.setAttribute('cy',v.point[1])
+  lines[1].setAttribute('points',course.slice(0,Math.ceil(v.metres/6097*(course.length-1))).concat(v.point.join(',')).join(' '))
+  if(link)history.replaceState(null,'','#'+v.key)
+  const files=v.photos, before=byId('before'), after=byId('after')
+  statusBox.hidden=false
+  statusBox.textContent=t('載入實拍圖…','Loading game captures…')
+  before.alt=item(v.name)+t('，R23 舊版',', R23 before')
+  after.alt=item(v.name)+t('，R24 新版',', R24 after')
+  before.src=files[0]
+  after.src=files[1]
+  try {
+    await Promise.all([before.decode(),after.decode()])
+    if(token===ticket)statusBox.hidden=true
+  } catch {
+    if(token===ticket)statusBox.textContent=t('未能載入對照圖，請用下方原圖連結。','Could not load this pair. Use the original image links below.')
+  }
+}
+function options(){
+  selector.replaceChildren(...group.map(v=>new Option(item(v.name)+(v.anchor?'':' · '+v.metres+' m'),v.key)))
+  driver.setAttribute('aria-pressed',group===views)
+  ground.setAttribute('aria-pressed',group===angles)
+}
+function switchTo(list){
+  if(group===list)return
+  const current=group[selected]
+  group=list
+  options()
+  // Some landmarks have several driving views. A reverse approach to the
+  // station should still open its front door, not the first hotel in the list.
+  const match=group.find(v=>v.key===current.anchor||v.anchor===current.key)
+  const distance=v=>Math.abs(v.metres-current.metres)
+  const next=match||group.reduce((best,v)=>distance(v)<distance(best)?v:best)
+  show(group.indexOf(next))
+}
+driver.onclick=()=>switchTo(views)
+ground.onclick=()=>switchTo(angles)
+byId('expand').onclick=()=>{
+  byId('mount').style.minHeight=picture.offsetHeight+'px'
+  viewer.append(picture)
+  viewer.showModal()
+}
+byId('close').onclick=()=>viewer.close()
+viewer.onclose=()=>{
+  zoom(false)
+  byId('mount').append(picture)
+  byId('mount').style.minHeight=''
+  byId('expand').focus({preventScroll:true})
+}
+function language(){
+  document.documentElement.lang=t('zh-Hant-HK','en')
+  document.title=t('東望洋街景對照','Guia street views')+' · Touge Run'
+  strings.forEach(node=>node.textContent=t(node.dataset.zh,node.dataset.en))
+  byId('locale').lang=t('en','zh-Hant-HK')
+  byId('locale').textContent=t('EN','繁')
+  phrase(byId('locale'),'Switch to English','轉用繁體中文')
+  phrase(byId('expand'),'全屏比較','Enlarge comparison')
+  phrase(byId('close'),'關閉全屏','Close enlarged view')
+  phrase(byId('zoom'),'放大兩倍，拖動畫面移動','Zoom 2× and drag to pan')
+  phrase(document.querySelector('.lenses'),'選擇鏡頭','Choose a camera')
+  phrase(byId('prevView'),'上一張','Previous view')
+  phrase(byId('nextView'),'下一張','Next view')
+  phrase(byId('back'),'上一個路段','Previous location')
+  phrase(byId('next'),'下一個路段','Next location')
+  phrase(selector,'揀路段','Choose a location')
+  phrase(slider,'左右拖動，比較舊版同新版','Drag to compare before and after')
+  phrase(document.querySelector('.modes'),'對照方式','Comparison mode')
+  phrase(video,'澳門東望洋賽道完整一圈','Full in-game lap of Guia Circuit')
+  phrase(nav,'跳到行車片段','Film chapters')
+  byId('drive').href='./?lang='+t('zh','en')+'&track=TRK-15&car=gt&time=dusk&weather=clear'
+  options()
+  nav.replaceChildren(...movie.chapters.map(c=>{
+    const b=document.createElement('button'), time=document.createElement('time')
+    time.textContent=clock(c.at)
+    time.dateTime='PT'+c.at+'S'
+    time.className='clock'
+    b.append(time,item(c.name))
+    b.onclick=()=>play(c.at)
+    return b
+  }))
+  highlight()
+  divider(Number(slider.value))
+}
+function seek(){
+  if(pending===null||video.readyState<1)return
+  video.currentTime=pending
+  pending=null
+}
+function play(seconds){
+  pending=seconds
+  seek()
+  video.play().catch(()=>{})
+  video.scrollIntoView({block:'center'})
+}
+function highlight(){
+  const time=video.currentTime
+  movie.chapters.forEach((c,i,arr)=>nav.children[i].setAttribute('aria-current',
+    time>=c.at&&(!arr[i+1]||time<arr[i+1].at)))
+}
+video.addEventListener('loadedmetadata',seek)
+video.addEventListener('timeupdate',highlight)
+byId('watchTop').onclick=e=>{e.preventDefault();play(0)}
+byId('jump').onclick=()=>play(group[selected].at)
+byId('locale').onclick=()=>{
+  english=!english
+  const address=new URL(location.href)
+  address.searchParams.set('lang',t('zh','en'))
+  history.replaceState(null,'',address)
+  language()
+  show(selected,false)
+}
+byId('prevView').onclick=byId('back').onclick=()=>show(selected-1)
+byId('nextView').onclick=byId('next').onclick=()=>show(selected+1)
+selector.onchange=()=>show(selector.selectedIndex)
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.target.matches('input, select, video'))return
+  if(frame.classList.contains('zoom')&&e.key.startsWith('Arrow')){
+    e.preventDefault()
+    pan(x+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.15,
+        y+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0)*.15)
+    return
+  }
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  show(selected+(e.key==='ArrowRight'?1:-1))
+})
+function fromLink(){
+  for(const list of [views,angles]){
+    const i=list.findIndex(v=>'#'+v.key===location.hash)
+    if(i<0)continue
+    if(group!==list){group=list;options()}
+    show(i,false)
+    return
+  }
+  if(!ticket)show(views.findIndex(v=>v.key==='police1204'),false)
+}
+window.addEventListener('hashchange',fromLink)
+language()
+fromLink()
+</script>
+</body>
+</html>
