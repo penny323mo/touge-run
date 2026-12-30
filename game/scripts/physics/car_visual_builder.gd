@@ -620,6 +620,14 @@ static func _straighten_wheel(wheel: Node3D, body: Node3D) -> float:
 	return rad_to_deg(yaw)
 
 
+## The GT uses a separate sky and building pass for the glass. The Macau
+## street survey also covers glancing light from roofs. Keep only a small
+## direct sun highlight there so it cannot wash out the reflected street.
+static func set_gt_glass_response(glass: BaseMaterial3D, surveyed: bool) -> void:
+	glass.metallic = 0.0 if surveyed else 0.06
+	glass.metallic_specular = 0.02 if surveyed else 0.16
+
+
 static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -> void:
 	var seen: Dictionary = {}
 	for n: Node in model.find_children("*", "MeshInstance3D", true, false):
@@ -667,14 +675,14 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 			elif nm == "Glass":
 				# KHR_materials_transmission is not available here: dark reflective glass instead.
 				m.albedo_color = Color(0.018, 0.027, 0.04)
-				m.metallic = 0.06
+				set_gt_glass_response(m, false)
 				m.roughness = 0.19
-				m.metallic_specular = 0.16
 				m.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 				m.next_pass = coat(1.36, 0.16, 0.0)
 				if m.next_pass != null:
 					(m.next_pass as ShaderMaterial).set_shader_parameter("gt_glass", true)
 					car.set_meta("back_glass", m.next_pass)
+					car.set_meta("gt_glass_base", m)
 			elif nm == "Brakelight":
 				m.albedo_color = Color(0.5, 0.02, 0.02)
 				m.emission_enabled = true

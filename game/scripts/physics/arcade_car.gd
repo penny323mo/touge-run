@@ -121,6 +121,8 @@ func update_sky_reflection(inside: bool, dt: float) -> void:
 
 
 func set_street(texture: Texture2D, projection: Vector4, terrain: bool = false) -> void:
+	if has_meta("gt_glass_base"):
+		CarVisualBuilder.set_gt_glass_response(get_meta("gt_glass_base"), terrain)
 	for coat in _coats:
 		coat.set_shader_parameter("street_roofs", texture)
 		coat.set_shader_parameter("street_uv", projection)

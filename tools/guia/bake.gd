@@ -154,6 +154,14 @@ func _district(lots: Array) -> void:
 		var seed_id := int(lot[0])
 		var base: float = lot[1]
 		var h: float = lot[2]
+		if seed_id in MANDARIN_LOTS:
+			if seed_id in [LAPA_BASE, LAPA_TOWER]:
+				_lapa(st, ring, seed_id == LAPA_TOWER, base+h)
+			elif seed_id in [WALDO_BASE, WALDO_TOWER]:
+				_waldo(st, ring, seed_id == WALDO_TOWER, base+h)
+			else:
+				_avenida_flats(st, ring, seed_id, base+h)
+			continue
 		if seed_id == 1309653202:
 			_cosmopolitan(st, ring, base+h)
 			continue
@@ -389,6 +397,13 @@ func _clear_frontage(old: TreeField) -> void:
 			omit = true
 		if loc.x > 785 and loc.x < 832 and loc.z > -1333 and loc.z < -1305:
 			omit = true
+		# One tree per existing anchor. The hotel palms are part of its
+		# street mesh and must not occupy the same place as an old crown.
+		if loc.x > 190 and loc.x < 260:
+			for palm: Vector2 in ENTRANCE_TREES:
+				if Vector2(loc.x,loc.z).distance_squared_to(palm) < .025:
+					omit = true
+					break
 		if not omit:
 			keep.transforms.append_array(old.transforms.slice(i*12,i*12+12))
 			keep.colors.append(old.colors[i])
@@ -480,6 +495,383 @@ func _letter(st: SurfaceTool, mid: Vector2, n: Vector2, y: float, offset: float,
 	print(text, " lettering: ",data[Mesh.ARRAY_INDEX].size()/3," faces")
 
 
+# Avenida da Amizade. The OSM podium and tower ways overlap in plan.
+# Join them at one elevation instead of extruding both down to the street.
+const LAPA_BASE := 192179908
+const LAPA_TOWER := 330914500
+const WALDO_BASE := 205784420
+const WALDO_TOWER := 1201888818
+const NAM_FONG := 330914476
+const YUEN_YEUNG := 330914498
+const YUEN_TOWER := 330914484
+const MANDARIN_LOTS := [LAPA_BASE,LAPA_TOWER,WALDO_BASE,WALDO_TOWER,NAM_FONG,205784409,330914487,330914490,YUEN_YEUNG,YUEN_TOWER]
+# The hotel entrance has palms among the broad-leaved street trees.
+# Anchors are in map metres, paired with the TreeField points they replace.
+const ENTRANCE_TREES := [Vector2(255.5,-350.2),Vector2(245.9,-342.9),Vector2(226.5,-328.7),
+		Vector2(215.4,-323.8),Vector2(205.5,-317.1),Vector2(195.0,-311.1)]
+
+
+# A glass wall in units of bays and floors. Stagger the starting bay
+# without changing the size of the pane so different floors light independently.
+func _rooms(st: SurfaceTool, a: Vector2, b: Vector2, lo: float, hi: float, columns: int, rows: int, tint: Color) -> void:
+	var axis := a.direction_to(b)
+	var seed_x := posmod(roundi(a.x),41)
+	st.set_color(Color(tint.r,tint.g,tint.b,.86))
+	st.set_normal(Vector3(axis.y,0,-axis.x))
+	for i: int in [0,1,2,2,1,3]:
+		var p := a if i%2==0 else b
+		st.set_uv(Vector2(seed_x+(0 if i%2==0 else columns),rows if i<2 else 0))
+		st.add_vertex(Vector3(p.x,lo if i<2 else hi,p.y))
+
+
+# Bronze frames, handles and an inset lobby, kept in the same district
+# mesh as the adjoining facade. A single transparent quad is not used.
+func _shopfront(st: SurfaceTool, a: Vector2, b: Vector2, n: Vector2, columns: int, lintel: float, accent: Color) -> void:
+	var u := a.direction_to(b)
+	var bronze := Color("b79c70")
+	var reveal := Color("252426")
+	var glass := Color("172627")
+	glass.a = .927
+	_rib(st,a,b,n,2.1,lintel,.14,glass)
+	var slot := roundi(columns*.5)
+	for j in columns:
+		var left := a.lerp(b,float(j)/columns)
+		var right := a.lerp(b,(j+1.)/columns)
+		var centre := left.lerp(right,.5)
+		_rib(st,centre-u*.052,centre+u*.052,n,2.4,lintel,.26,reveal)
+		_rib(st,left,right,n,lintel-1.15,lintel-.93,.33,bronze)
+		if j == slot and left.distance_to(right)>2.81:
+			for k: float in [-1.,1.]:
+				var post := centre+u*k*1.18
+				_rib(st,post-u*.087,post+u*.087,n,2.4,lintel,.41,bronze)
+				var handle := centre+u*k*.24
+				_rib(st,handle-u*.036,handle+u*.036,n,3.64,4.89,.46,bronze)
+			_rib(st,left,right,n,lintel-.21,lintel+.41,2.32,accent)
+		else:
+			_rib(st,left+u*.19,right-u*.19,n,2.26,3.44,.31,reveal)
+			for k in [1,3]:
+				var post := left.lerp(right,k*.25)
+				_rib(st,post,post+u*.052,n,3.39,lintel-1.,.24,bronze)
+	# A broken strip of warm downlights is only visible under the canopy.
+	for j in columns:
+		var p := a.lerp(b,(j+.5)/columns)
+		var bulb := Color("ffda98")
+		bulb.a = .816
+		_rib(st,p-u*.62,p+u*.62,n,lintel-.14,lintel-.045,1.26,bulb)
+
+
+# Open arrival court set behind the footway. The stone signs and planters
+# face the road, not the orthogonal hotel wall behind them.
+func _arrival_court(st: SurfaceTool) -> void:
+	var axis := Vector2(.841,-.541)
+	var back := Vector2(.541,.841)
+	var at := Vector2(288.4,-360.79)
+	var stone := Color("cfa774")
+	stone.a = .797
+	var white := Color("eddbbe")
+	var inner := Color("4e4332")
+	var gold := Color("ffd597")
+	gold.a = .819
+	var garden := Color("364921")
+	_rib(st,at-axis*19.2-back*10.,at+axis*19.2-back*10.,back,1.92,2.81,35.,Color("ab9f8d"))
+	for j in 7:
+		_rib(st,at-axis*19.2+back*j*2.8,at+axis*19.2+back*j*2.8,back,2.81,2.87,.21,inner)
+	for side: float in [-1.,1.]:
+		var p := at+axis*side*10.4
+		_rib(st,p-axis*4.8,p+axis*4.8,-back,2.7,5.46,1.1,stone)
+		_rib(st,p-axis*4.9,p+axis*4.9,-back,5.46,5.73,1.2,white)
+		_rib(st,p-axis*4.39,p+axis*4.39,-back,3.55,5.19,1.19,inner)
+		_letter(st,p,-back,4.44,1.25,"雅 辰 酒 店",gold,1.29,1.06)
+		for dx: float in [-4.84,4.84]:
+			var pin := p+axis*dx
+			_rib(st,pin-axis*.40,pin+axis*.40,-back,2.76,6.04,1.37,white)
+			_rib(st,pin-axis*.43,pin+axis*.43,-back,6.05,6.36,1.39,inner)
+		var verge := p+back*1.06
+		_rib(st,verge-axis*5.62,verge+axis*5.62,back,2.81,4.42,3.48,garden)
+		for j in 2:
+			var palm := p+axis*(4.6*j-2.06)+back*(5.3+2.4*j)
+			_hotel_palm(st,palm,roundi(side*3.)+j+12)
+	# Small bollards leave the middle of the arrival drive clear.
+	for i in 7:
+		var pin := at+axis*(i*1.48-4.44)
+		var v := Vector3(pin.x,2.77,pin.y)
+		_tube(st,v,v+Vector3.UP*1.26,.13,inner)
+		_tube(st,v+Vector3.UP*1.08,v+Vector3.UP*1.18,.147,gold)
+
+
+func _lapa(st: SurfaceTool, ring: PackedVector2Array, tower: bool, roof: float) -> void:
+	var stone := Color("f3dfb4")
+	stone.a = .797
+	var trim := Color("bc9d71")
+	var dark := Color("4f392d")
+	var join := 20.2
+	if tower:
+		_block(st,ring,join,roof,stone)
+		for i in ring.size():
+			var a := ring[i]
+			var b := ring[(i+1)%ring.size()]
+			var u := a.direction_to(b)
+			var n := Vector2(u.y,-u.x)
+			var w := a.distance_to(b)
+			if w < 12.0:
+				continue
+			if absf(u.y) > .7:
+				# Continuous deep service chase on the solid end walls.
+				var slot := a.lerp(b,.37)
+				_rib(st,slot-u*.72,slot+u*.72,n,join,roof,.22,dark)
+				_rib(st,slot-u*.94,slot-u*.64,n,join,roof,.68,stone)
+				continue
+			var bays := maxi(3,roundi(w/5.45))
+			var bottom := join+.34
+			var top := roof-4.9
+			var left := a+u*.83+n*.075
+			var right := b-u*.83+n*.075
+			_rooms(st,left,right,bottom,top,bays,12,Color("251f21"))
+			for j in 13:
+				var y := lerpf(bottom,top,j/12.)
+				_rib(st,a,b,n,y-.18,y+1.32,.51 if j<10 else 1.78,stone)
+				_rib(st,a,b,n,y-.24,y-.17,.43 if j<10 else 1.53,trim)
+			for j in range(1,bays):
+				var p := left.lerp(right,float(j)/bays)-n*.08
+				_rib(st,p-u*.22,p+u*.22,n,bottom,top,.48,stone)
+				_rib(st,p-u*.13,p+u*.13,n,top-6.56,top+1.36,1.68,stone)
+			if n.y < -.7 and w > 46.:
+				_letter(st,a.lerp(b,.54),n,roof-1.89,.11,"雅 辰 酒 店",dark,3.3,2.9)
+		# Recessed plant room breaks the roof silhouette.
+		_block(st,PackedVector2Array([Vector2(205,-283),Vector2(249,-282),Vector2(249,-272),Vector2(205,-273)]),roof-.18,roof+3.2,Color("a89a85"))
+		return
+	_block(st,ring,-4,join,stone)
+	for i in ring.size():
+		var a := ring[i]
+		var b := ring[(i+1)%ring.size()]
+		var u := a.direction_to(b)
+		var n := Vector2(u.y,-u.x)
+		var w := a.distance_to(b)
+		if w < 1.8 or n.y > .5 or (n.x < -.7 and a.x < 118.):
+			continue
+		_rib(st,a,b,n,join-.69,join+.26,.51,Color("f2e6cb"))
+		_rib(st,a,b,n,7.57,7.84,.26,trim)
+		var bays := maxi(1,roundi(w/4.8))
+		for j in range(1,bays):
+			var p := a.lerp(b,float(j)/bays)
+			_rib(st,p,p+u*.055,n,2.3,join-.74,.04,trim)
+		if w < 8.0:
+			continue
+		_shopfront(st,a,b,n,bays,6.40,dark)
+		for j in bays+1:
+			var p := a.lerp(b,float(j)/bays)
+			_rib(st,p-u*.29,p+u*.29,n,2.35,7.49,.63,stone)
+		_rib(st,a,b,n,6.40,6.84,1.24,dark)
+		_rib(st,a,b,n,6.84,7.47,1.29,Color("9c3923"))
+		if n.y < -.78 and a.x > 174. and w > 16.:
+			# The projecting east wing hides the near end of the return.
+			# Mount the small bronze panel clear of the recess.
+			var mid := a.lerp(b,.305)
+			var half := minf(5.39,w*.277)
+			_rib(st,mid-u*half,mid+u*half,n,8.93,17.26,.78,trim)
+			_rib(st,mid-u*(half-.21),mid+u*(half-.21),n,9.21,17.01,.855,Color("312729"))
+			var gold := Color("d9b473")
+			gold.a = .82
+			_letter(st,mid,n,13.98,.92,"雅 辰",gold,3.35,3.69)
+			_letter(st,mid,n,11.06,.92,"M A C A U",gold,1.19,1.48)
+		elif n.x>.67 and w>18.:
+			var logo := a.lerp(b,.57)
+			_rib(st,logo-u*9.,logo+u*9.,n,9.84,17.24,.25,Color("623b24"))
+			_letter(st,logo,n,13.49,.37,"雅 辰 酒 店",Color("fce4bb"),2.84,3.28)
+		else:
+			for j in maxi(1,roundi(w/2.2)):
+				var post := a+u*(1.05+j*2.2)
+				_rib(st,post,post+u*.39,n,8.11,join-.69,.49,trim)
+			_rib(st,a,b,n,8.07,8.44,.92,stone)
+	_arrival_court(st)
+	for i in ENTRANCE_TREES.size():
+		var p: Vector2 = ENTRANCE_TREES[i]
+		_hotel_palm(st,p,i)
+		# Shallow stone planters sit back beyond the barrier.
+		var axis := Vector2(.84,-.54)
+		var inside := Vector2(.54,.84)
+		var v := p-inside*.85
+		_rib(st,v-axis*1.9,v+axis*1.9,inside,1.8,3.04,1.7,trim)
+		_rib(st,v-axis*1.8+inside*.06,v+axis*1.8+inside*.06,inside,3.04,3.44,1.58,Color("476031"))
+
+
+# Each frond follows its own bent spine. Separate, drooping leaflets
+# retain gaps under the sky rather than projecting an opaque leaf card.
+func _hotel_palm(st: SurfaceTool, p: Vector2, seed_id: int) -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = 8317+seed_id*107
+	var foot := Vector3(p.x,2.34,p.y)
+	var lean := Vector3(r.randf_range(-.48,.48),0,r.randf_range(-.42,.42))
+	var tip := foot+Vector3.UP*r.randf_range(6.55,9.44)+lean
+	# Tapered stem with smooth normals, frond scars and a heavier crown.
+	var last := foot
+	var base := .34
+	st.set_uv(Vector2.ZERO)
+	for i in range(1,23):
+		var t := i/22.
+		var head := foot.lerp(tip,t)-lean*(1.21*t*(1.-t))
+		var size := .212+.131*pow(1.-t,5.)+.18*smoothstep(.86,1.,t)
+		var bark := Color("735d43").lerp(Color("997953"),.47+.47*sin(i*10.76+seed_id))
+		st.set_color(bark if i < 21 else Color("524725"))
+		for j in 8:
+			var n := Vector3(cos(j*TAU/8.),0,sin(j*TAU/8.))
+			var m := Vector3(cos((j+1)*TAU/8.),0,sin((j+1)*TAU/8.))
+			for k: int in [0,1,2,2,1,3]:
+				var axis := n if k%2 == 0 else m
+				st.set_normal(axis)
+				st.add_vertex(last+axis*base if k<2 else head+axis*size)
+		base = size
+		last = head
+	for j in 21:
+		var theta := j*2.4+r.randf_range(-.085,.085)
+		var u := Vector3(sin(theta),0.,cos(theta))
+		var v := Vector3(u.z,0.,-u.x)
+		var reach := r.randf_range(2.83,3.62) * (1.-.41*j/20.)
+		var rise := lerpf(-1.03,2.42,j/20.)
+		var tone := Color("203d17").lerp(Color("79923e"),.046*j)
+		var prev := tip
+		for k in range(1,12):
+			var t := k/11.
+			var at := tip+u*reach*t+Vector3.UP*(rise*t+3.8*t*(1.-t))
+			_tube(st,prev,at,.041*(1.23-t),tone)
+			var width := (.24+.56*sin(t*PI))*(1.-.74*t*t)
+			for side: float in [-1.,1.]:
+				var fin: Vector3 = at+u*.33+(v*side-Vector3.UP*.61)*width*r.randf_range(.8,1.09)
+				st.set_color(tone.darkened(r.randf_range(0.,.24)))
+				st.set_normal((Vector3.UP+v*side*.6+u*(1.5*t-.68)).normalized())
+				for q: Vector3 in [prev,at,fin,prev,fin,fin-u*.17]:
+					st.add_vertex(q)
+			prev = at
+
+
+func _waldo(st: SurfaceTool, ring: PackedVector2Array, tower: bool, roof: float) -> void:
+	var grey := Color("9e9e9f")
+	var blue := Color("324b61")
+	var granite := Color("382f31")
+	var bronze := Color("b59864")
+	var light := Color("ffd665")
+	light.a = .817
+	var tile := Color("ddd9cd")
+	tile.a = .894
+	var join := 27.91
+	_block(st,ring,join if tower else -3.,roof,blue if tower else granite)
+	for i in ring.size():
+		var a := ring[i]
+		var b := ring[(i+1)%ring.size()]
+		var u := a.direction_to(b)
+		var n := Vector2(u.y,-u.x)
+		var w := a.distance_to(b)
+		if tower:
+			var columns := maxi(4,roundi(w/2.46))
+			_rooms(st,a+n*.055,b+n*.055,join,roof,columns,10,blue)
+			for j in 11:
+				var y := lerpf(join,roof,j/10.)
+				_rib(st,a,b,n,y-.14,y+.64,.32,grey)
+			for j in columns+1:
+				var p := a.lerp(b,float(j)/columns)
+				_rib(st,p-u*.046,p+u*.046,n,join,roof,.12,Color("5a6c77"))
+			_rib(st,a,b,n,roof-.84,roof+.67,.65,Color("c6c3b7"))
+			continue
+		if n.x < .12:
+			continue
+		var bays := maxi(3,roundi(w/5.2))
+		_shopfront(st,a,b,n,bays,8.55,bronze)
+		for j in bays+1:
+			var p := a.lerp(b,float(j)/bays)
+			_rib(st,p-u*.5,p+u*.5,n,2.22,8.58,2.41,granite)
+			_rib(st,p-u*.42,p+u*.42,n,2.43,3.28,2.48,Color("5f5651"))
+			_rib(st,p-u*.44,p+u*.44,n,7.91,8.19,2.47,bronze)
+		_rib(st,a,b,n,8.55,9.02,2.89,Color("28272a"))
+		_rib(st,a,b,n,9.02,join,2.81,grey)
+		_rib(st,a,b,n,join-.71,join+.04,2.93,Color("494447"))
+		var turn := w > 40.
+		var corner := b if turn else a
+		# A wrapped, scalloped return above the sheltered entrance.
+		var left := b-u*17.4 if turn else a-u*2.81
+		var right := b+u*2.81 if turn else b
+		_rib(st,left,right,n,9.21,join-.94,3.,tile)
+		var panel := left.lerp(right,.50)
+		if turn:
+			_rib(st,left,right-u*3.36,n,10.,join-2.7,3.12,Color("514847"))
+			_letter(st,panel-u*1.73,n,20.2,3.22,"華 都 酒 店",light,2.37,2.96)
+			_letter(st,panel-u*1.73,n,15.34,3.22,"WALDO",light,2.01,2.26)
+			_rib(st,a,b-u*17.48,n,11.64,22.93,2.89,blue)
+			for j in 6:
+				var p := a.lerp(b-u*17.43,j/5.)
+				_rib(st,p-u*.17,p+u*.17,n,11.52,23.11,3.06,Color("e2dfd6"))
+		else:
+			for j in 4:
+				_letter(st,corner+u*3.27,n,23.12-3.26*j,3.08,"華都酒店"[j],light,2.60,2.81)
+			for k in 2:
+				var pos := corner+u*(9.75+6.34*k)
+				_rib(st,pos,pos+u*5.74,n,10.5,24.66,3.08,Color("59513e"))
+				_rib(st,pos+u*.24,pos+u*5.50,n,10.8,24.36,3.16,Color("353736"))
+				for blade in 9:
+					var pin := pos+u*(.43+blade*.59)
+					_rib(st,pin,pin+u*.16,n,10.8,24.36,3.42,bronze)
+
+
+# The two buildings flanking Waldo carry housing above a low commercial
+# frontage. Align the return around each bend using the actual lot edges.
+func _avenida_flats(st: SurfaceTool, ring: PackedVector2Array, id: int, roof: float) -> void:
+	var first := id == YUEN_YEUNG or id == YUEN_TOWER
+	var high := id != YUEN_YEUNG and id != NAM_FONG
+	var join := 18.26 if first else 24.57
+	var paint := Color("d9caae") if first else Color("c6c9bc")
+	var seal := Color("46545a")
+	var rail := Color("758482")
+	_block(st,ring,join if high else -5.,roof,seal)
+	for i in ring.size():
+		var a := ring[i]
+		var b := ring[(i+1)%ring.size()]
+		var u := a.direction_to(b)
+		var n := Vector2(u.y,-u.x)
+		var w := a.distance_to(b)
+		if n.y < -.66 or w < 1.65:
+			continue
+		if high:
+			var floors := maxi(2,roundi((roof-join)/3.07))
+			var slots := maxi(1,roundi(w/4.7))
+			_rooms(st,a+n*.04,b+n*.04,join,roof,slots,floors,Color("212a2c"))
+			for level in floors:
+				var y := lerpf(join,roof,float(level)/floors)
+				_rib(st,a,b,n,y,y+1.16,.25,paint)
+				if w < 3.2:
+					continue
+				if n.y>.51:
+					_rib(st,a,b,n,y,y+.22,.77,paint)
+					_rib(st,a,b,n,y+1.13,y+1.22,.76,rail)
+				if (level+i)%3 == 0:
+					var unit := a.lerp(b,.71)
+					_rib(st,unit-u*.45,unit+u*.45,n,y+.38,y+.96,.65,Color("d8d5ca"))
+					_rib(st,unit-u*.26,unit+u*.33,n,y+.47,y+.87,.68,Color("575a56"))
+			_rib(st,a,b,n,roof-.36,roof+.61,.48,paint)
+			for k in slots+1:
+				var p := a.lerp(b,float(k)/slots)
+				_rib(st,p-u*.18,p+u*.18,n,join,roof,.56,paint)
+			continue
+		var bays := maxi(1,roundi(w/4.85))
+		_shopfront(st,a,b,n,bays,6.15,rail)
+		for k in bays+1:
+			var p := a.lerp(b,float(k)/bays)
+			_rib(st,p-u*.28,p+u*.28,n,1.98,7.52,1.48,paint)
+		_rib(st,a,b,n,6.15,6.36,1.91,Color("9e754d"))
+		_rib(st,a,b,n,6.36,8.1,1.82,Color("1b5652") if first else Color("692724"))
+		if w > 17.0 and n.y > .4:
+			_letter(st,a.lerp(b,.61),n,7.26,1.9,"遠 洋 嘉 園" if first else "南 方 大 廈",Color("f9e8ca"),1.30,1.25)
+		var rows := 3 if first else 4
+		var panes := maxi(1,roundi(w/1.46))
+		_rooms(st,a+n*.08,b+n*.08,8.06,roof,panes,rows,Color("233c43"))
+		for k in rows:
+			var y := lerpf(8.08,roof,float(k)/rows)
+			_rib(st,a,b,n,y,y+1.54,.56,paint)
+			_rib(st,a,b,n,y+1.54,y+1.66,.65,Color("798385"))
+		for j in panes:
+			var p := a.lerp(b,float(j)/panes)
+			_rib(st,p,p+u*.113,n,8.08,roof,.23,paint)
+		_rib(st,a,b,n,roof-.65,roof,.61,paint)
+
+
 # All coordinates below are metres in the same map as the timed line.
 # Each site is authored independently and merged into its district cell.
 func _trade_centre(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
@@ -501,10 +893,44 @@ func _trade_centre(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> vo
 		for floor_id in 13:
 			var y := 10.6+floor_id*3.88
 			_rib(st,start,start+Vector2(2.87,0),n,y,y+2.94,.06,ice)
-	for j in 13:
-		var y := 11.0+j*3.86
-		_rib(st,tower[0],tower[1],Vector2(-.59,-.81),y,y+.51,1.06,silver)
-		_rib(st,b,tower[4],Vector2.RIGHT,y,y+2.8,.17,ice)
+	# The return faces the driver coming out of Mandarin. Its lower
+	# section is a party wall with the hotel, not a street-level lobby.
+	var side := b.direction_to(tower[4])
+	var outward := Vector2(side.y,-side.x)
+	var jamb := Color("922038")
+	var rim := Color("bd4250")
+	var edge_start := b+side*1.46
+	var end := tower[4]-side*1.41
+	_rooms(st,edge_start+outward*.074,end+outward*.074,20.38,roof-2.16,7,11,Color("21242b"))
+	for i in 8:
+		var centre := edge_start.lerp(end,i/7.)
+		_rib(st,centre-side*.27,centre+side*.27,outward,20.34,roof-.72,.61,jamb)
+		_rib(st,centre-side*.24,centre+side*.24,outward,20.34,roof-.71,.64,red)
+	for i in 12:
+		var y := lerpf(20.38,roof-2.16,i/11.)
+		_rib(st,edge_start,end,outward,y-.32,y+.62,.58,red)
+		_rib(st,edge_start,end,outward,y+.51,y+.61,.66,rim)
+	# Wrap the white ledges around the drum of the street corner.
+	var left := tower[0]
+	var right := tower[1]
+	for k in 7:
+		var u := k/7.
+		var v := (k+1)/7.
+		var bulge := Vector2(-.64,-.77)
+		var edge := left.lerp(right,u)+bulge*(1.18*sin(PI*u))
+		var next := left.lerp(right,v)+bulge*(1.18*sin(PI*v))
+		var axis := edge.direction_to(next)
+		var face := Vector2(axis.y,-axis.x)
+		_rib(st,edge,next,face,10.03,roof-.9,.21,ice if k>2 and k<5 else red)
+		for i in 13:
+			var y := 11.0+i*3.86
+			_rib(st,edge-axis*.058,next+axis*.058,face,y,y+.51,.93,silver)
+	# A tall glazed centre bay splits the paired red wings.
+	var shaft := tower[1].lerp(b,.49)
+	_rib(st,shaft-Vector2(1.17,0),shaft+Vector2(1.17,0),n,3.2,roof-.58,.76,Color("28292d"))
+	_rib(st,shaft-Vector2(.92,0),shaft+Vector2(.92,0),n,3.2,roof-.58,.83,ice)
+	_rib(st,b-Vector2(.77,0),b,n,3.2,roof,1.1,red)
+	_rib(st,tower[1],b,n,9.66,10.09,2.,silver)
 	_letter(st,Vector2(99.6,-282.42),n,63.1,.72,"WTC",silver,8.3,13.3)
 	_letter(st,Vector2(99.6,-282.42),n,9.05,.57,"世界貿易中心",silver,2.1,1.8)
 

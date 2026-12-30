@@ -144,6 +144,16 @@ func test_canopy_and_high_brake_light_follow_only_the_right_car() -> void:
 	player.set_sun_shadow(Vector3.UP, 0.0)
 	player._shade_paint(0.2)
 	check(player._paint[0].albedo_color == day and is_equal_approx(player._paint[0].roughness, roughness), "changing light restores the original finish")
+	var pane := player.get_meta("gt_glass_base") as BaseMaterial3D
+	var second_pane := other.get_meta("gt_glass_base") as BaseMaterial3D
+	var original := Vector2(pane.metallic, pane.metallic_specular)
+	player.set_street(map, Vector4.ONE, true)
+	check(is_zero_approx(pane.metallic) and pane.metallic_specular > 0.0 and pane.metallic_specular <= .025,
+		"Guia glass keeps the street reflection and a small direct sun highlight")
+	check(original == Vector2(second_pane.metallic, second_pane.metallic_specular),
+		"a surveyed street does not change the other car's glass")
+	player.set_street(map, Vector4.ONE)
+	check(original == Vector2(pane.metallic, pane.metallic_specular), "ordinary streets restore the original glass")
 	var center := player.get_meta("back_glass") as ShaderMaterial
 	var second := other.get_meta("back_glass") as ShaderMaterial
 	for braking in [true, false]:

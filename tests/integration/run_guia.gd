@@ -70,6 +70,12 @@ func drive(rev: bool, id: String) -> void:
 		and crowd.multimesh.instance_count > 0 and crowd.visibility_range_end == 255.0,
 		"warm one real animated crowd batch without extending its draw distance")
 	check(track.has_meta("street_roofs"), "Guia reflection map installed")
+	if id == "gt":
+		var pane := car.get_meta("gt_glass_base", null) as BaseMaterial3D
+		check(pane != null and is_zero_approx(pane.metallic) and pane.metallic_specular <= .025
+			and pane.next_pass == car.get_meta("back_glass", null), "direct glare limited on the active GT pane")
+	else:
+		check(not car.has_meta("gt_glass_base"), "no GT glazing override on the other car")
 	if track.has_meta("street_roofs"):
 		var field: Vector4 = track.get_meta("street_uv")
 		var roofs: Texture2D = track.get_meta("street_roofs")
