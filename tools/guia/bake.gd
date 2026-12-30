@@ -8,6 +8,8 @@ var failed := false
 var road: Array
 var detailed_faces := 0
 var frontages := preload("res://tools/guia/frontage_rows.gd").new(self)
+const Presidente := preload("res://tools/guia/presidente.gd")
+const ArtsGarden := preload("res://tools/guia/arts_garden.gd")
 const Terraces := preload("res://tools/guia/guia_terraces.gd")
 
 
@@ -23,6 +25,10 @@ func save_data(data: Resource, key: String) -> void:
 func _initialize() -> void:
 	var src: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://web/guia.json"))
 	road = src.samples
+	if "--presidente-only" in OS.get_cmdline_user_args():
+		_finish_landmarks(load(PREFIX+"landmarks.res") as MeshLibrary)
+		quit(1 if failed else 0)
+		return
 	if "--district-only" in OS.get_cmdline_user_args():
 		var landscape := load(PREFIX+"terrain.res") as MeshLibrary
 		if Terraces.cut(landscape):
@@ -135,6 +141,14 @@ func _landmarks(models: Array) -> void:
 		library.create_item(id)
 		library.set_item_mesh(id, mesh)
 		library.set_item_name(id, model.mod)
+	_finish_landmarks(library)
+
+
+func _finish_landmarks(library: MeshLibrary) -> void:
+	if not library or not Presidente.new(self).rebuild(library):
+		push_error("Cannot match the Presidente tower to the original podium")
+		failed = true
+		return
 	save_data(library, "landmarks")
 
 
@@ -146,6 +160,10 @@ func _district(lots: Array) -> void:
 	var fort := preload("res://tools/guia/guia_fort.gd").new(self)
 	var amity := preload("res://tools/guia/amity.gd").new(self)
 	var amaral := preload("res://tools/guia/amaral.gd").new(self)
+	var marquee := preload("res://tools/guia/lake_marquee.gd").new(self)
+	var wynn := preload("res://tools/guia/wynn.gd").new(self)
+	var pavilions := preload("res://tools/guia/park_pavilions.gd").new(self)
+	var fortuna := preload("res://tools/guia/fortuna.gd").new(self)
 	var avenue := preload("res://tools/guia/avenue.gd").new(self)
 	var trade := preload("res://tools/guia/world_trade.gd").new(self)
 	var waldo := preload("res://tools/guia/waldo.gd").new(self)
@@ -175,6 +193,13 @@ func _district(lots: Array) -> void:
 		if fort.parcel(st,seed_id,ring,base,base+h) or amity.parcel(st,seed_id,ring,base,base+h):
 			continue
 		if terraces.parcel(st,seed_id,ring,base,base+h) or amaral.parcel(st,seed_id,ring,base,base+h):
+			continue
+		if fortuna.parcel(st,seed_id,ring,base,base+h) or wynn.parcel(st,seed_id,ring,base,base+h):
+			continue
+		if seed_id==1418312720:
+			# East vent block and its base are part of the park below.
+			continue
+		if pavilions.parcel(st,seed_id,ring,base,base+h) or marquee.parcel(st,seed_id,ring,base,base+h):
 			continue
 		if avenue.parcel(st,seed_id,ring) or hillside.parcel(st,seed_id,ring,base,base+h):
 			continue
@@ -239,6 +264,7 @@ func _district(lots: Array) -> void:
 	gardens.begin(Mesh.PRIMITIVE_TRIANGLES)
 	preload("res://tools/guia/gardens.gd").new(self).build(gardens)
 	cells[Vector2i(102,3)] = gardens
+	ArtsGarden.new(self).build_cells(cells)
 	hillside.streets(cells)
 	frontages.build(cells)
 	descent.streets(cells)
@@ -489,7 +515,7 @@ func _clear_frontage(old: TreeField) -> void:
 		# One trunk intersected the recessed gate behind the mosque wall.
 		if Vector2(loc.x-721.8,loc.z+1320.7).length_squared()<.4:
 			omit=true
-		if frontages.occupied(Vector2(loc.x,loc.z)) or Terraces.reservoir_corridor(Vector2(loc.x,loc.z)):
+		if ArtsGarden.displaced(loc) or frontages.occupied(Vector2(loc.x,loc.z)) or Terraces.reservoir_corridor(Vector2(loc.x,loc.z)):
 			omit = true
 		if not omit:
 			keep.transforms.append_array(old.transforms.slice(i*12,i*12+12))
@@ -504,6 +530,7 @@ func _clear_frontage(old: TreeField) -> void:
 		for column: Vector3 in [axes.x,axes.y,axes.z,anchor]:
 			keep.transforms.append_array([column.x,column.y,column.z])
 		keep.colors.append(Color(.902,.943,.785))
+	ArtsGarden.trees(keep)
 	_trim_verge(keep)
 	save_data(keep,"woods")
 
@@ -1030,34 +1057,7 @@ func _lisboa(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
 					_rib(st,edge-u*.44,edge+u*.44,n,2.53,6.98,1.67,Color("99221d"))
 				_rib(st,entrance-u*3.07,entrance+u*3.07,n,6.,6.97,1.67,Color("99221d"))
 				_letter(st,entrance,n,6.49,1.69,"新 建 業",cream,1.24,1.02)
-	# Tiered seating, a sunlit fabric canopy, front girder and triangular webs.
-	var south := Vector2(0,1)
-	var fabric := Color("f3aa37")
-	fabric.a = .98
-	for j in 12:
-		var a := Vector2(-643+j*7,-287)
-		var b := a+Vector2(7,0)
-		for row in 12:
-			var r := a+south*(row*.75)
-			var y := 4.9+.477*row
-			_rib(st,r,r+Vector2(7,0),south,2.0,y,.75,Color("555b5a"))
-			_rib(st,r,r+Vector2(7,0),south,y,y+.29,.39,Color("527938"))
-		_rib(st,a,b,south,14.1,14.25,10.3,fabric)
-		_rib(st,a+south*9,a+south*9+Vector2(.17,0),south,2,14.2,.2,steel)
-		var base := Vector3(a.x,14.,a.y)
-		for y: float in [0.,-.6]:
-			_tube(st,base+Vector3(0,y,0),base+Vector3(0,y,10),.064,steel)
-			_tube(st,base+Vector3(0,y,0),base+Vector3(7,y,0),.055,steel)
-		for k in 5:
-			_tube(st,base+Vector3(.02,-.08,k*2+.87),base+Vector3(7,-.08,k*2+.87),.036,steel)
-		for k in 10:
-			_tube(st,base+Vector3(0,-.6*(k%2),k),base+Vector3(0,-.6*((k+1)%2),k+1),.048,steel)
-			_tube(st,base+Vector3(k*.7,-.6*(k%2),0),base+Vector3((k+1)*.7,-.6*((k+1)%2),0),.041,steel)
-		for y: float in [4.94,5.68]:
-			_tube(st,Vector3(a.x,y,-287.12),Vector3(b.x,y,-287.12),.039,silver)
-		for k in 5:
-			var post := Vector3(a.x+k*1.4,4.89,-287.12)
-			_tube(st,post,post+Vector3.UP*.79,.039,steel)
+	preload("res://tools/guia/lisboa_stand.gd").new(self).build(st)
 
 
 func _mong_son(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:

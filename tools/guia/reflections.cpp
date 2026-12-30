@@ -35,6 +35,12 @@ Surface finish(Colour c,bool landmark,UV a,UV b,UV d,V normal) {
     int tex=-1;
     if (landmark) {
         if (tag<.5f) night=base*1.16f;
+        // Presidente's recessed lights and dimensional letters. Align
+        // travel reflections with the new landmarks-only material tags.
+        else if (tagIs(.86f)) {
+            day=base*.74f+V{.045f,.065f,.084f};
+            night=night+V{.062f,.041f,.023f};
+        } else if (tagIs(.782f)) night=base*.92f;
     } else if (tagIs(.712f) || tagIs(.752f)) {
         // Translucent blue lantern and the narrow illuminated ribbon.
         day={.22f,.34f,.38f};
@@ -45,6 +51,11 @@ Surface finish(Colour c,bool landmark,UV a,UV b,UV d,V normal) {
         night=mul(base,{1.32f,1.20f,.96f});
     } else if ((tag>.545f && tag<.58f) || (tag>.805f && tag<.835f)) {
         night=base*1.65f;
+    } else if (std::abs(tag-174.f/255.f)<.0019f) {
+        // Room blinds and mullions average together in the car. Keep the
+        // copper glass separate from the narrow horizontal light fittings.
+        day=base*.62f+V{.089f,.063f,.048f};
+        night=night+V{.031f,.019f,.016f};
     } else if (tagIs(.672f)) {
         day={.24f,.32f,.40f}; night={.38f,.247f,.121f};
     } else if (tag>=.835f && tag<.88f) {

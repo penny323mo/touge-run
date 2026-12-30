@@ -7,7 +7,17 @@ const TOU_DECK := 16.44
 const HOI_DECK := 22.39
 const ON_DECK := 16.23
 const KAM_DECK := 14.43
-const SAND := Color("d7bb8c",.795)
+# The residential floors and terraces continue through the joint between
+# Fai and Wa. Their mapped tops include the stepped service roofs.
+enum Kam { FAI, WA, POU, PIK }
+const KAM_FLOOR := 3.09
+const KAM_CAP := 1.16
+const KAM_TILE := 154.1/255.
+const KAM_GLASS: Array[Color] = [
+	Color("2e4145",.86),Color("434a49",.86),Color("272f31",.86),
+	Color("47524d",.86),Color("22292e",.86),Color("2f3a3a",.86),
+	Color("576566",.86),Color("313231",.86),Color("24353a",.86)
+]
 const BISCUIT := Color("e0cca2")
 const TILE := Color("cac5b2",.795)
 const PEWTER := Color("636869")
@@ -44,13 +54,13 @@ func parcel(batch: SurfaceTool,id: int,ring: PackedVector2Array,base: float,roof
 		347053174:
 			_kam_arcade(ring,base)
 		347053231:
-			_kam_flats(ring,roof,16,[1,2])
+			_kam_flats(ring,roof,16,Kam.WA)
 		347053232:
-			_kam_flats(ring,roof,17,[2,3])
+			_kam_flats(ring,roof,17,Kam.FAI)
 		347053230:
-			_kam_flats(ring,roof,17,[1,2])
+			_kam_flats(ring,roof,17,Kam.PIK)
 		347053228:
-			_kam_flats(ring,roof,17,[2,3])
+			_kam_flats(ring,roof,17,Kam.POU)
 		_:
 			return false
 	return true
@@ -188,63 +198,278 @@ func _condenser(p: Vector2,u: Vector2,n: Vector2,lo: float,seed_id: int) -> void
 	_panel(p-u*.31+n*.407,p+u*.22+n*.407,lo+.087,lo+.44,PEWTER)
 
 
-func _kam_flats(ring: PackedVector2Array,roof: float,rows: int,exposed: Array) -> void:
-	var finish := roof-.94
-	var pitch := (finish-KAM_DECK)/rows
-	writer._block(st,ring,KAM_DECK-.13,roof,SAND)
-	for j in ring.size():
+func _kam_flats(ring: PackedVector2Array,roof: float,rows: int,kind: Kam) -> void:
+	var finish := KAM_DECK+rows*KAM_FLOOR
+	var crown := finish+KAM_CAP
+	assert(ring.size()==4 and crown<roof)
+	for j in 4:
 		var a := ring[j]
-		var b := ring[(j+1)%ring.size()]
-		var u := a.direction_to(b)
-		var n := Vector2(u.y,-u.x)
-		var width := a.distance_to(b)
-		var count := maxi(2,roundi(width/3.07))
-		writer._rooms(st,a+n*.047,b+n*.047,KAM_DECK+.17,finish,count*2,rows,Color("45504a"))
-		if not j in exposed:
+		var b := ring[(j+1)%4]
+		# The two front lots use exactly the same dividing edge.
+		# Only Fai's exposed upper gable belongs in the exterior mesh.
+		if kind==Kam.WA and j==3:
 			continue
-		var projected := 1.21 if j==2 else .86
-		_rib(a,b,finish,roof,projected,SAND)
-		for k in count+1:
-			var p := a.lerp(b,float(k)/count)
-			_rib(p-u*.19,p+u*.19,KAM_DECK,finish,.16,SAND)
-		for i in rows:
-			var y := KAM_DECK+i*pitch
-			var corner := a+n*projected
-			var end := b+n*projected
-			# Broad cream terrace edges wrap onto the side facing the
-			# stands. Keep each enclosure behind its projecting rail.
-			_rib(a,b,y,y+.19,projected,PEWTER)
-			_panel(corner,end,y+.18,y+1.09,SAND)
-			_panel(corner+n*.04,end+n*.04,y+1.07,y+1.18,SALT)
-			_panel(a+n*.15,b+n*.15,y+pitch-.39,y+pitch,BISCUIT)
-			var slot := posmod(j*5+i*7,count)
-			var p := a.lerp(b,(slot+.5)/count)
-			if i%4==1:
-				_panel(p-u*1.07+n*.23,p+u*1.07+n*.23,y+1.17,y+pitch-.46,JADE)
-			if i%4 or i<6:
-				_condenser(p+n*.22,u,n,y+1.34,i+2*j)
+		if kind==Kam.FAI and j==1:
+			_panel(a,b,crown-KAM_FLOOR,crown,Color("bdb9af",KAM_TILE))
+			continue
+		_kam_wall(a,b,j,kind,rows)
+		# The first and last outer corners have real mitred returns.
+		if j==2 and kind in [Kam.WA,Kam.FAI,Kam.PIK]:
+			_kam_terraces(ring,kind,rows)
+	_quad(_xyz(ring[0],crown),_xyz(ring[1],crown),_xyz(ring[2],crown),_xyz(ring[3],crown),PEWTER)
+	_kam_plant(ring,kind,crown,roof)
 
-	# Close the return where the two projecting balcony runs meet.
-	var side: int = exposed[1]
-	var joint := ring[side]
-	var before := ring[side-1].direction_to(joint)
-	var after := joint.direction_to(ring[(side+1)%ring.size()])
-	var left := joint+Vector2(before.y,-before.x)*(1.21 if side==3 else .86)
-	var right := joint+Vector2(after.y,-after.x)*(1.21 if side==2 else .86)
-	var tip := left+right-joint
-	for i in rows+1:
-		var crown := i==rows
-		var y := KAM_DECK+i*pitch
-		var cap := roof if crown else y+.19
-		_quad(_xyz(joint,y),_xyz(right,y),_xyz(tip,y),_xyz(left,y),PEWTER.darkened(.32))
-		_quad(_xyz(joint,cap),_xyz(left,cap),_xyz(tip,cap),_xyz(right,cap),SAND if crown else PEWTER)
-		_panel(left,tip,y,cap,SAND if crown else PEWTER)
-		_panel(tip,right,y,cap,SAND if crown else PEWTER)
-		if not crown:
-			_panel(left,tip,cap,y+1.08,SAND)
-			_panel(tip,right,cap,y+1.08,SAND)
-			_panel(left,tip,y+1.08,y+1.18,SALT)
-			_panel(tip,right,y+1.08,y+1.18,SALT)
+
+# Pairs of window jambs, in order along each surveyed edge. The east
+# end of Wa has a stack of stair lights and a mostly blind upper wall.
+# Pou's return is visible through the court between Wa and Pik.
+func _kam_bays(kind: Kam,side: int) -> Array:
+	if side==2:
+		match kind:
+			Kam.WA: return [.032,.195, .242,.439, .495,.689, .762,.949]
+			Kam.FAI: return [.045,.239, .289,.475, .534,.743, .795,.968]
+			Kam.PIK: return [.035,.213, .247,.399, .478,.643, .675,.808, .862,.966]
+			Kam.POU: return [.057,.195, .301,.477, .541,.714, .816,.951]
+	if side==1:
+		match kind:
+			Kam.WA: return [.069,.136, .228,.293, .417,.481, .544,.683, .759,.934]
+			Kam.PIK: return [.078,.182, .339,.394, .525,.592, .684,.959]
+			Kam.POU: return [.058,.198, .272,.357, .562,.704, .773,.944]
+	if side==3:
+		return [.078,.288, .393,.455, .617,.763, .84,.929]
+	return [.086,.208, .289,.409, .561,.715, .807,.921]
+
+
+func _kam_wall(a: Vector2,b: Vector2,side: int,kind: Kam,rows: int) -> void:
+	var u := a.direction_to(b)
+	var n := Vector2(u.y,-u.x)
+	var front := side==2 and kind in [Kam.FAI,Kam.WA]
+	var balcony := front or (kind==Kam.PIK and side==1)
+	var east := side==1 and kind==Kam.WA
+	var court := kind==Kam.PIK and side==2
+	var detail := side in [1,2] or (kind==Kam.FAI and side==3)
+	var slots := _kam_bays(kind,side)
+	var wall := Color("a29f95",KAM_TILE)
+	if front:
+		wall=Color("a49e8f",KAM_TILE)
+	elif east:
+		wall=Color("d8d4c9",KAM_TILE)
+	elif court:
+		wall=Color("908e86",KAM_TILE)
+	elif side==1:
+		wall=Color("ded0b8",KAM_TILE) if balcony else Color("c1bdb4",KAM_TILE)
+	var finish := KAM_DECK+rows*KAM_FLOOR
+	_panel(a,b,finish,finish+KAM_CAP,wall)
+	# Leave the service wall above the uppermost stair windows plain.
+	if east:
+		var stack := a.lerp(b,.502)
+		_rib(stack-u*.078,stack+u*.078,KAM_DECK,KAM_DECK+10*KAM_FLOOR,.22,Color("a6a49c"))
+	for k in rows:
+		var y := KAM_DECK+k*KAM_FLOOR
+		var sill := y+(1.25 if balcony else 1.13)
+		var head := y+KAM_FLOOR-(.36 if balcony else .46)
+		var paint := wall.darkened(.058 if (k+kind*3)%7 in [0,1] else 0.)
+		_panel(a,b,y,sill,paint)
+		_panel(a,b,head,y+KAM_FLOOR,paint.darkened(.13 if balcony else .045))
+		if not balcony and detail:
+			var cut := .92 if court else (1.62 if kind==Kam.FAI else 0.)
+			_rib(a+u*cut,b-u*(1.11 if east else 0.),y+.08,y+.217,.19,paint.darkened(.24))
+		# Two of the screened galleries on Pik span a pair of flats.
+		# Reserve their full footprint before placing individual units.
+		var first := -1
+		var last := -1
+		if court and k in [3,8,9,12]:
+			first=1 if k in [3,12] else 2
+			last=first+(1 if k in [8,12] else 0)
+		var prev := a
+		for j in slots.size()/2:
+			if east and j<3 and k>=13:
+				continue
+			var p := a.lerp(b,slots[2*j])
+			var q := a.lerp(b,slots[2*j+1])
+			var mark := (k*17+j*11+k*j*3+kind*7+side*13)%37
+			_panel(prev,p,sill,head,paint)
+			_kam_window(p,q,sill,head,k,mark,detail)
+			prev=q
+			if not detail:
+				continue
+			if j>=first and j<=last:
+				if j==first:
+					_kam_grille(p,a.lerp(b,slots[2*last+1]),sill,head,.74,k)
+				continue
+			var cage := (front and mark in [1,7,21,22]) or (court and mark in [5,14,18,24,30])
+			if cage:
+				_kam_grille(p,q,sill,head,.66 if front else .49,mark)
+			# Individual compressors sit off-centre, most of them in
+			# groups on Pik's court elevation and opposite the stands.
+			if (front or court) and mark<21 and not cage:
+				var c := p.lerp(q,.19 if mark%2 else .81)
+				_kam_air(c+n*(.51 if front else .0),u,n,y+(1.16 if front else .61),mark)
+			elif (east and k<10 and k not in [4,7] and j>=3 and mark<23) or (not east and side==1 and mark<8):
+				_kam_air(p.lerp(q,.5),u,n,y+.58 if not balcony else y+1.29,mark)
+		_panel(prev,b,sill,head,paint)
+		if east:
+			_kam_wa_return(a,b,y,k)
+
+
+# A single room UV remains anchored to its flat even when a sliding
+# sash or drawn curtain splits the opening. All jambs and panes share
+# exact boundaries with the surrounding solid wall.
+func _kam_window(p: Vector2,q: Vector2,lo: float,hi: float,row: int,mark: int,detail: bool) -> void:
+	var u := p.direction_to(q)
+	var width := p.distance_to(q)
+	var panes := 1
+	if detail and width>1.39:
+		panes=3 if width>2.64 and mark%4 else 2
+	var seed_x := posmod(roundi(p.x*2.+p.y*3.),83)
+	var sash := Color("b7b6ad") if mark%5 else Color("73746d")
+	var tint := KAM_GLASS[mark%KAM_GLASS.size()]
+	var prev := p
+	for i in panes:
+		var end := q if i==panes-1 else p.lerp(q,(i+1.)/panes)-u*.053
+		var paint := tint
+		if (mark==8 or mark==22 or mark==31) and i==0:
+			paint=Color("797c71",.86)
+		st.set_normal(Vector3(u.y,0.,-u.x))
+		for v: int in [0,1,2,2,1,3]:
+			var point := prev if v%2==0 else end
+			st.set_uv(Vector2(seed_x+(i+v%2)/float(panes),row+(1 if v<2 else 0)))
+			st.set_color(paint if v<2 else paint.darkened(.38))
+			st.add_vertex(_xyz(point,lo if v<2 else hi))
+		if i<panes-1:
+			prev=end+u*.106
+			_panel(end,prev,lo,hi,sash)
+
+
+# The upper galleries on Wa are dark enclosed additions. They stop
+# below the last two storeys and the bare service core remains visible.
+func _kam_wa_return(a: Vector2,b: Vector2,y: float,k: int) -> void:
+	if k in [10,11,12]:
+		var start := a.lerp(b,.027 if k!=12 else .57)
+		var end := a.lerp(b,.967 if k!=10 else .54)
+		_kam_grille(start,end,y+.86,y+2.88,.74,k,true)
+	elif k in [4,7,13,14]:
+		_kam_grille(a.lerp(b,.693),a.lerp(b,.973),y+1.04,y+2.77,.64,k)
+	elif k==9:
+		_kam_grille(a.lerp(b,.037),a.lerp(b,.47),y+1.06,y+2.62,.59,k)
+
+
+func _kam_grille(p: Vector2,q: Vector2,lo: float,hi: float,depth: float,mark: int,enclosed := false) -> void:
+	var u := p.direction_to(q)
+	var n := Vector2(u.y,-u.x)
+	var a := p+n*depth
+	var b := q+n*depth
+	var steel := Color("534f49") if mark%3 else Color("67655e")
+	var ledge := Color("685f56") if enclosed else Color("89857c")
+	_rib(p,q,lo-.073,lo,depth+.066,ledge)
+	_rib(p,q,hi,hi+.106,depth+.073,ledge)
+	_panel(p,a,lo,hi,steel)
+	_panel(b,q,lo,hi,steel)
+	if enclosed:
+		_panel(a,b,lo,lo+.37,Color("4d4742"))
+		_panel(a,b,lo+.37,hi,Color("25272a"))
+	elif mark in [8,12]:
+		_panel(p+n*.28,q+n*.28,lo,hi,Color("35565a"))
+	var posts := maxi(3,roundi(p.distance_to(q)/(.69 if enclosed else .43)))
+	var offset := n*.065 if enclosed else Vector2.ZERO
+	# Narrow outer bars, with a heavier rail at the lower third.
+	for i in posts+1:
+		var foot := a.lerp(b,i/float(posts))+offset
+		_panel(foot-u*.044,foot+u*.044,lo,hi,steel)
+	_panel(a+n*.111,b+n*.111,lo+.42,lo+.54,steel)
+
+
+func _kam_air(c: Vector2,u: Vector2,n: Vector2,lo: float,mark: int) -> void:
+	var casing := Color("c9c5b7") if mark%3 else Color("a39b8a")
+	_rib(c-u*.462,c+u*.462,lo,lo+.58,.416,casing)
+	var fan := c+n*.475+u*.083
+	var grille := Color("424641")
+	if mark%3:
+		_panel(fan-u*.203,fan+u*.203,lo+.087,lo+.485,grille)
+	else:
+		# The forward faces of the larger units have a round grille.
+		st.set_normal(_xyz(n,0.))
+		st.set_uv(Vector2.ZERO)
+		st.set_color(grille)
+		for i in 8:
+			var a := Vector2.from_angle(i*TAU/8.)*.218
+			var b := Vector2.from_angle((i+1)*TAU/8.)*.218
+			st.add_vertex(_xyz(fan,lo+.29))
+			st.add_vertex(_xyz(fan+u*a.x,lo+.29+a.y))
+			st.add_vertex(_xyz(fan+u*b.x,lo+.29+b.y))
+
+
+# Fai and Wa share the long, pale balcony front. Pik instead has
+# the full run on its east side and only a short lip facing the court.
+func _kam_terraces(ring: PackedVector2Array,kind: Kam,rows: int) -> void:
+	var west := kind==Kam.FAI
+	var corner := 3 if west else 2
+	var p := ring[corner-1]
+	var turn := ring[corner]
+	var q := ring[(corner+1)%4]
+	var u := p.direction_to(turn)
+	var v := turn.direction_to(q)
+	var n := Vector2(u.y,-u.x)
+	var m := Vector2(v.y,-v.x)
+	var left := 1.16 if west else .855
+	var right := .855 if west else 1.16
+	# Intersect the two offset lines even when the survey corner isn't
+	# square. Both wings use this one section, with no interior end cap.
+	var dot := n.dot(m)
+	var mitre := (n*(left-dot*right)+m*(right-dot*left))/(1.-dot*dot)
+	var sand := Color("b7a88e",KAM_TILE)
+	var cream := Color("dfc7a0",KAM_TILE)
+	for k in rows+1:
+		var y := KAM_DECK+k*KAM_FLOOR
+		var tone := .085 if k in [5,11,12] else .0
+		if west:
+			_kam_ledge(p,turn,Vector2.DOWN*left,mitre,y,sand.darkened(tone),k==rows,false)
+			_kam_ledge(turn,turn+v*1.53,mitre,m*right,y,cream.darkened(tone),false,true)
+		elif kind==Kam.WA:
+			var length := .24 if k in [4,7,10,11,12,13,14] else 1.01
+			_kam_ledge(turn-u*length,turn,n*left,mitre,y,cream.darkened(tone),true,false)
+			_kam_ledge(turn,q,mitre,Vector2.DOWN*right,y,sand.darkened(tone),false,false)
+		else:
+			_kam_ledge(p,turn,n*left,mitre,y,cream.darkened(tone),true,false)
+			_kam_ledge(turn,turn+v*.82,mitre,m*right,y,sand.darkened(tone),false,true)
+
+
+func _kam_ledge(p: Vector2,q: Vector2,dp: Vector2,dq: Vector2,y: float,paint: Color,first: bool,last: bool) -> void:
+	# The projecting blade slopes back to the sill. Lift only the lowest
+	# soffit clear of the existing arcade's horizontal roof faces.
+	var lo := y+.061 if is_equal_approx(y,KAM_DECK) else y
+	var hi := y+KAM_CAP
+	var a := _xyz(p+dp,lo)
+	var b := _xyz(q+dq,lo)
+	var c := _xyz(q+dq*.72,hi)
+	var d := _xyz(p+dp*.72,hi)
+	_quad(_xyz(p,lo),_xyz(q,lo),b,a,Color("655d54"))
+	_quad(a,b,c,d,paint)
+	_quad(d,c,_xyz(q,hi),_xyz(p,hi),paint.darkened(.18))
+	if first:
+		_quad(_xyz(p,lo),a,d,_xyz(p,hi),paint)
+	if last:
+		_quad(b,_xyz(q,lo),_xyz(q,hi),c,paint)
+
+
+func _kam_plant(ring: PackedVector2Array,kind: Kam,crown: float,roof: float) -> void:
+	# Low, inset lift heads only. The tall fin beyond Pik in the street
+	# photographs belongs to the Grand Lisboa on a different parcel.
+	var start := .12 if kind==Kam.WA else .31
+	var end := .84 if kind==Kam.PIK else .74
+	var back := ring[0].lerp(ring[3],.18)
+	var front := ring[0].lerp(ring[3],.56)
+	var far := ring[1].lerp(ring[2],.18)
+	var near_edge := ring[1].lerp(ring[2],.56)
+	var head := PackedVector2Array([back.lerp(far,start),back.lerp(far,end),
+			front.lerp(near_edge,end),front.lerp(near_edge,start)])
+	writer._block(st,head,crown,roof,Color("b6b1a5",KAM_TILE))
+	for side: int in [1,2]:
+		var a := head[side]
+		var b := head[side+1]
+		_rib(a,b,roof-.175,roof,.125,Color("8c887e"))
+		if roof-crown>1.8:
+			_rib(a.lerp(b,.16),a.lerp(b,.47),crown+.48,crown+1.28,.096,Color("626259"))
 
 
 func _kam_arcade(ring: PackedVector2Array,base: float) -> void:

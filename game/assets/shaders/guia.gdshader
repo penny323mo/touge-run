@@ -104,13 +104,10 @@ vec3 president_finish(vec3 metal, vec3 normal, float edge) {
 	vec2 cell = vec2(col,(wp.y-10.25)*(14./10.15));
 	vec2 area = max(vec2(.006),fwidth(cell));
 	float mask = step(10.247,wp.y)*step(wp.y,20.405)*step(.91,max(side.x,side.y));
-	// Keep the cornice and edge returns distinct from the broad sunlit
-	// face. The raised blue letters are a different finish from the glass.
-	if (mask<.5) {
-		if (wp.y>72.2 && wp.y<75.5 && metal.b>metal.r*1.4)
-			return metal*vec3(1.03,1.25,1.31);
+	// Keep the cornice and the original edge returns separate from the
+	// broad sunlit face. The upper cladding has its own smaller seams.
+	if (mask<.5)
 		return metal*mix(vec3(1.),vec3(.89,.936,.93),smoothstep(19.,21.,wp.y));
-	}
 	vec2 c = fract(cell+.5)-.5;
 	vec2 joint = 1.-smoothstep(vec2(.005),.018+.66*area,abs(c));
 	joint *= min(vec2(1.),.034/area)*(1.-smoothstep(vec2(.28),vec2(.70),area));
@@ -122,6 +119,23 @@ vec3 president_finish(vec3 metal, vec3 normal, float edge) {
 	float bevel = dot(joint,clamp(c/area,-1.,1.)*vec2(.15,-.14));
 	float rim = .15*edge+.085*smoothstep(11.,20.4,wp.y);
 	return metal*vec3(.94,.962,.854)*shade*(.94+rim+ripple-.19*seam+bevel);
+}
+
+// Fine joints on the raised ribs and the eight courses behind the name.
+// The longer side follows the hotel's angle rather than the world grid.
+vec3 tower_inlay(vec3 c, vec3 normal, float edge) {
+	vec2 d = wp.xz-vec2(-493.41625,-308.68);
+	vec2 face = vec2(dot(d,vec2(.99999139,-.00414957)),dot(d,vec2(.00414957,.99999139)));
+	float run = abs(normal.z)>.75 ? face.x : face.y;
+	vec2 cell = vec2(run*(22./37.70),(wp.y-68.15)*(8./6.47));
+	vec2 area = max(vec2(.004),fwidth(cell));
+	vec2 joint = 1.-smoothstep(vec2(.002),.012+.54*area,abs(fract(cell+.5)-.5));
+	joint *= min(vec2(1.),.038/area)*(1.-smoothstep(vec2(.22),vec2(.72),area));
+	// At the base the rib is a single strip with only horizontal seams.
+	joint.x *= step(68.15,wp.y);
+	float seam = max(joint.x,joint.y)*(1.-abs(normal.y));
+	float shelter = 1.-.22*smoothstep(73.8,74.65,wp.y)*(1.-step(74.7,wp.y));
+	return c * vec3(.96,.954,.924)*shelter*(.915+.085*edge-.32*seam);
 }
 
 void fragment() {
@@ -152,6 +166,9 @@ void fragment() {
 	bool dressed = !landmark && abs(COLOR.a-.632)<.006;
 	bool alloy = !landmark && abs(COLOR.a-.652)<.006;
 	bool lobby_glass = !landmark && abs(COLOR.a-.672)<.006;
+	// Copper-toned glazing on the two sweeps of the lake tower.
+	// 174 is a distinct UNORM8 value between the lobby and canopy tags.
+	bool lake_glass = !landmark && abs(COLOR.a-174./255.)<.0019;
 	bool canopy = !landmark && abs(COLOR.a-.692)<.006;
 	bool frost = !landmark && abs(COLOR.a-.712)<.006;
 	bool bronze = !landmark && abs(COLOR.a-.732)<.006;
@@ -171,6 +188,24 @@ void fragment() {
 		// The low brass letters catch the warm light of the porch.
 		if (gilt && lit) lights = finish * vec3(1.32,1.20,.96);
 		window = .36;
+	} else if (lake_glass) {
+		// UVs run continuously in measured bays, including the curved
+		// returns. Integrate the seals into the glass at long range.
+		vec2 area = max(vec2(.002),fwidth(UV));
+		vec2 gap = abs(fract(UV+.5)-.5);
+		vec2 frame = (1.-smoothstep(vec2(0.),area*.53+.016,gap))*min(vec2(1.),.034/area);
+		float edge_seal = max(frame.x,frame.y);
+		float lintel = (1.-smoothstep(.034,.15+area.y*.35,gap.y))*(1.-smoothstep(.16,.63,area.y));
+		window = .82-.46*edge_seal-.17*lintel;
+		finish *= .83-.38*edge_seal-.21*lintel;
+		// Warm spill fades on the glass adjacent to the actual light
+		// fittings. Stop at the last band where the crown curves up.
+		if (lit) {
+			float band = (wp.y-16.52)/5.94;
+			float offset = abs(band-clamp(floor(band+.5),0.,10.));
+			float cove = 1.-smoothstep(.07,.31,offset);
+			panel += vec3(.13,.053,.010)*cove*(1.-.88*edge_seal);
+		}
 	} else if (lobby_glass) {
 		window = .84;
 		panel = lobby_radiance(wp,normal,eye,lit);
@@ -193,13 +228,20 @@ void fragment() {
 	} else if (curtain || shop) {
 		window = .95;
 	} else if (presidente) {
-		finish = president_finish(finish,normal,edge);
-		window = step(finish.r*1.08,finish.b)*.60;
-		if (wp.y>72.2 && wp.y<75.5 && finish.b>finish.r*1.4) {
-			window = 0.;
-			panel = finish*(night?.22:.16);
+		// The tower is in the same draw as the lobby. Only the tower
+		// has tagged glazing, metallic ribs and raised blue letters.
+		if (abs(COLOR.a-.63)<.006) {
+			finish = tower_inlay(finish,normal,edge);
+		} else if (abs(COLOR.a-.86)<.006) {
+			window = .58;
+			if (lit) lights = room_light(UV,eye,normal,.18)*.74;
+		} else if (abs(COLOR.a-.782)<.006) {
+			panel = finish*(night?.92:.19);
+		} else {
+			finish = president_finish(finish,normal,edge);
+			window = step(finish.r*1.08,finish.b)*.60;
+			if (COLOR.a < .5) lights = finish * 1.4;
 		}
-		if (COLOR.a < .5) lights = finish * 1.4;
 	} else if (landmark) {
 		window = step(finish.r * 1.08, finish.b) * .6;
 		if (COLOR.a < .5) lights = finish * 1.4;
@@ -362,7 +404,14 @@ void fragment() {
 		vec3 outside = sky_radiance(bank,reflected,to_sun,twilight)*sky_energy;
 		vec3 block = mix(vec3(.064,.106,.153),vec3(.214,.174,.138),opposite.g);
 		vec3 colour = mix(block,outside,opening);
-		if (shop) {
+		if (lake_glass) {
+			// The tea-coloured film transmits the sky near the tangent,
+			// and the warm slope of the cornice remains a separate mesh.
+			vec3 copper = mix(vec3(.93,.54,.32),vec3(.78,.69,.62),edge);
+			colour = colour*copper;
+			float horizon = 1.-smoothstep(.0,.32,abs(reflected.y-.055));
+			EMISSION += colour*(.28+.21*horizon)*window*(night?.34:1.);
+		} else if (shop) {
 			float interior = smoothstep(2.85,3.6,wp.y)*(1.-smoothstep(5.32,5.78,wp.y));
 			float street_band = 1.0-smoothstep(.05,.25,abs(reflected.y-.06));
 			float lobby = .70+.30*sin(wp.x*.85+wp.z*1.42);

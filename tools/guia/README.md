@@ -49,6 +49,23 @@ export GUIA_FONT="$PWD/../_toolchain/assets_src/fonts/NotoSansTC-wght.ttf"
 
 用區域烘焙指令重製輪廓，其後重建門廊、街區光照、直射日照與倒影。對成品執行 `./tools/godot.sh --headless --path . --script tests/integration/check_guia_seng_vo.gd`，核對住宅窗帶、簷口淨空、天台、附近樹冠及交疊。總統酒店的金屬接縫以外牆邊緣定位，若更換網格，亦須重測車燈和板縫的對齊。
 
+### 藝園、四金閣及總統酒店上座
+
+[相片尺度、行車視角與限制](../../evidence/web/evolution-20261230/r28/SPEC.md)及[藝園和看台](../../evidence/web/evolution-20261230/r28/park/SPEC.md)。完整烘焙會在原始地標製成後配準總統酒店，亦可以在隔離副本中用下列兩步只改地標、街區和樹木。保留原有地標和樹木作回退用。第一步以裙樓網格作基準，無法識別原本的裙樓時應停止。第二步把園路按東西兩區切開，更新樹木時會先移除相同位置的舊樹。字型與區域烘焙共用。
+
+```zsh
+./tools/godot.sh --headless --path . --script tools/guia/bake.gd -- --presidente-only
+./tools/godot.sh --headless --path . --script tools/guia/bake.gd -- --district-only
+```
+
+依次重建門廊和天橋照明、街區光照、直射日照、車身倒影。用成品重新執行下列檢查及原有賽道回歸測試。藝園的貼地檢查另覆蓋賽道外沿 0.85 米，能捉到低於車身檢查高度的路壆。
+
+```zsh
+for part in presidente kam arts hotel seng_vo frontage; do
+  ./tools/godot.sh --headless --path . --script "tests/integration/check_guia_${part}.gd" || exit 1
+done
+```
+
 ### 街區光照同倒影
 
 只更新已收錄嘅澳門幾何時，先執行上面嘅區域烘焙。樹木按路寬同坡度修整橫向枝葉，再次烘焙唔會重複收窄。以下指令要喺同一隔離工作副本、已掛載外置卷及設定外置暫存後執行。只需 C++17 編譯器、Python 3 同項目嘅 Godot。更改東望洋嘅地形、樹木、街區、地標、看台、太陽方向之後，重跑呢步。
