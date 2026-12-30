@@ -115,9 +115,16 @@ void fragment() {
 	ALBEDO = wall * irradiance;
 	// The shared wide headlamp illuminates upper floors at a grazing
 	// angle. Taper its response above street level on vertical walls.
+	// Limit the hotel forecourt response to its block. A smooth
+	// transition on the approaches keeps the next corner and the
+	// hill-side walls on their normal lighting model.
+	float frontage = 0.0;
 	if (night && !landmark) {
+		vec2 inward = smoothstep(vec2(66.,-526.),vec2(176.,-442.),wp.xz);
+		vec2 outward = 1.-smoothstep(vec2(339.,-260.),vec2(420.,-201.),wp.xz);
+		frontage = inward.x*inward.y*outward.x*outward.y;
 		float spill = mix(.73,.866,smoothstep(.23,3.75,height));
-		ALBEDO *= 1.0-(1.0-abs(normal.y))*spill;
+		ALBEDO *= 1.0-(1.0-abs(normal.y))*spill*frontage;
 	}
 	ROUGHNESS = .8-.52*window;
 	SPECULAR = .23+.31*window;
@@ -127,7 +134,7 @@ void fragment() {
 	// the dark soffits, and let the street lamps take over at night.
 	if (night && !landmark) {
 		vec3 evening = mix(vec3(.115,.072,.027),vec3(.041,.068,.135),smoothstep(4.,12.,height));
-		EMISSION += wall*evening*(1.-soffit);
+		EMISSION += wall*evening*(1.-soffit)*frontage;
 	}
 	if (!night && (limestone || relief || lettering)) {
 		vec3 sandy = vec3(.32,.225,.128);
