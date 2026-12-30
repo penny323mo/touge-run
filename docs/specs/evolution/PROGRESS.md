@@ -746,3 +746,7 @@ d3046ddf → 583e6f8e。首頁及自選賽道加入獨立一圈 TRK-15。用真�
 ### R21 · GitHub Pages 復驗　2026-12-30
 
 Owner 改用 [GitHub Pages](https://penny323mo.github.io/touge-run/)。解決 gzip 同明確 :443 連接埠嘅讀包錯誤。171962f4 已驗 129 份檔案、WebKit 開車及三個葡京彎機位。[發布證據](../../../evidence/web/evolution-20261227/macau/r21/README.md)。本輪發布 PASS，實機及完整產品質素仍未驗收。
+
+## R22　澳門街道光影及 GitHub Pages　2026-12-30
+
+[實測紀錄](../../../evidence/web/evolution-20261230/r22/README.md) · [新舊實拍及試跑](https://penny323mo.github.io/touge-run/guia.html#turn)。7b7d55a 遊戲，Pages 075018a。重建葡京彎門廊及鋼架、植被淨空、街區倒影同金屬護網。修正觀眾材質首次載入時嘅卡頓。WebKit 日間及夜雨全圈 P99 為 21 / 22 ms，入場比 R21 多等約半秒。188 個公開檔案、普通操控跨版紀錄及公開駕駛已驗證。兩次獨立靜態覆核。發布 PASS，產品 PARTIAL PASS。實體 iPhone、1:1 全線同盲評未核實。

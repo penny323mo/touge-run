@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ground cells 24 unique 119415 seam copies 2697 triangles 237424 unmatched 0 max normal delta 0.00006908476644 errors 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+reverse false number boards 35 arrows 48 below clearance 0 minimum gap 0.16999885559082
+reverse true number boards 35 arrows 48 below clearance 0 minimum gap 0.16999900817871
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+tree [P: (-0.543793, -0.028, -0.410952), S: (1.1366, 0.993905, 0.966659)] vertices 602 count 2225
+hits 0 max 0.0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LISBOA reverse false distances [150, 100, 50]
+[TougeRun] boot {"build_id":"0.1.0-m0+7b7d55ae","built_utc":"2026-12-30T04:14:28Z","commit":"7b7d55ae8a41ec044815ae1e923c3feffda78a62","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_7b7d55ae_1798604068230349000/","version":"0.1.0-m0"}
+SCREEN posts 3037 gap intrusions 0 section errors 0
+[timing] frame 1: 701 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 716 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15 gt time 208833 valid true splits [59416, 140383] hits 0 resets 0 max step 1 min lateral margin 1.14148512363434
+GRID [3, 2, 1, 0] restart 2
+[TougeRun] boot {"build_id":"0.1.0-m0+7b7d55ae","built_utc":"2026-12-30T04:14:28Z","commit":"7b7d55ae8a41ec044815ae1e923c3feffda78a62","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_7b7d55ae_1798604068230349000/","version":"0.1.0-m0"}
+[timing] frame 1: 594 ms after _ready start, - ms after START, this frame 16 ms
+SCREEN posts 3037 gap intrusions 0 section errors 0
+[timing] frame 5: 623 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15 tofu time 211383 valid true splits [60166, 142000] hits 0 resets 0 max step 1 min lateral margin 1.49478689193726
+GRID [3, 2, 1, 0] restart 2
+LISBOA reverse true distances [100, 50]
+[TougeRun] boot {"build_id":"0.1.0-m0+7b7d55ae","built_utc":"2026-12-30T04:14:28Z","commit":"7b7d55ae8a41ec044815ae1e923c3feffda78a62","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_7b7d55ae_1798604068230349000/","version":"0.1.0-m0"}
+[timing] frame 1: 655 ms after _ready start, - ms after START, this frame 16 ms
+SCREEN posts 3037 gap intrusions 0 section errors 0
+[timing] frame 5: 689 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15-REV gt time 208333 valid true splits [71649, 152433] hits 0 resets 0 max step 1 min lateral margin 1.31030443191528
+GRID [3, 2, 1, 0] restart 2
+[TougeRun] boot {"build_id":"0.1.0-m0+7b7d55ae","built_utc":"2026-12-30T04:14:28Z","commit":"7b7d55ae8a41ec044815ae1e923c3feffda78a62","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_7b7d55ae_1798604068230349000/","version":"0.1.0-m0"}
+[timing] frame 1: 407 ms after _ready start, - ms after START, this frame 16 ms
+SCREEN posts 3037 gap intrusions 0 section errors 0
+[timing] frame 5: 418 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15-REV tofu time 211166 valid true splits [72816, 154500] hits 0 resets 0 max step 1 min lateral margin 1.64882818222046
+GRID [3, 2, 1, 0] restart 2
+GUIA errors 0

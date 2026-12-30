@@ -1,0 +1,110 @@
+{
+  "version": "27.2",
+  "sha": "171962f48dff55fb26a55e6e505d3c23f019277023d2d4ecc7836a12e6dcb6ad",
+  "switchedTo": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f",
+  "bounds": [
+    [
+      "quick",
+      54.015625,
+      93.46875,
+      349.40625,
+      136.359375
+    ],
+    [
+      "macau",
+      506.421875,
+      268.90625,
+      801.8125,
+      315.703125
+    ],
+    [
+      "sunset",
+      506.421875,
+      323.703125,
+      801.8125,
+      370.5
+    ],
+    [
+      "mode",
+      54.015625,
+      141.359375,
+      349.40625,
+      184.25
+    ],
+    [
+      "series",
+      54.015625,
+      189.25,
+      349.40625,
+      232.140625
+    ],
+    [
+      "daily",
+      54.015625,
+      237.140625,
+      349.40625,
+      280.03125
+    ],
+    [
+      "settings",
+      54.015625,
+      285.03125,
+      349.40625,
+      327.921875
+    ]
+  ],
+  "packs": [
+    "/old-final/g_c2ad6536_1798537522332864000.pck",
+    "/old-final/packs/g_c2ad6536_1798537522332864000/city.pck",
+    "/old-final/packs/g_c2ad6536_1798537522332864000/course_trk15.pck"
+  ],
+  "start": {
+    "track": "TRK-15",
+    "car": "gt",
+    "build": "2026-12-29T09:45:21Z",
+    "phase": "RUNNING",
+    "ms": 166,
+    "valid": true,
+    "progress": 0,
+    "speed": 0,
+    "paused": false,
+    "line": true
+  },
+  "on": {
+    "track": "TRK-15",
+    "car": "gt",
+    "build": "2026-12-29T09:45:21Z",
+    "phase": "RUNNING",
+    "ms": 1133,
+    "valid": true,
+    "progress": 0,
+    "speed": 0,
+    "paused": false,
+    "line": false
+  },
+  "moving": {
+    "track": "TRK-15",
+    "car": "gt",
+    "build": "2026-12-29T09:45:21Z",
+    "phase": "RUNNING",
+    "ms": 2466,
+    "valid": true,
+    "progress": 0.0013,
+    "speed": 43.52,
+    "paused": false,
+    "line": false
+  },
+  "restart": {
+    "track": "TRK-15",
+    "car": "gt",
+    "build": "2026-12-29T09:45:21Z",
+    "phase": "COUNTDOWN",
+    "ms": 0,
+    "valid": true,
+    "progress": 0,
+    "speed": 0,
+    "paused": false,
+    "line": false
+  },
+  "errors": []
+}

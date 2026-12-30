@@ -1,0 +1,68 @@
+{
+  "size": {
+    "width": 1366,
+    "height": 900
+  },
+  "views": [
+    {
+      "key": "#turn",
+      "w": 1366,
+      "box": [
+        93,
+        1273,
+        2.1641448876662084
+      ],
+      "title": "葡京彎入口",
+      "selected": "葡京彎入口",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/b7aeeded559e9db3cb1c.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/979b54d20f9c33b23a30.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/b7aeeded559e9db3cb1c.png",
+        "https://penny323mo.github.io/touge-run/guia/979b54d20f9c33b23a30.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=1810&time=day&weather=clear&ghost=0",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    },
+    {
+      "key": "#apex",
+      "w": 1366,
+      "box": [
+        93,
+        1273,
+        2.1641448876662084
+      ],
+      "title": "葡京彎心",
+      "selected": "葡京彎心",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/9df906eed80c2ede25bb.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/1bab00c25f34fb10c725.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/9df906eed80c2ede25bb.png",
+        "https://penny323mo.github.io/touge-run/guia/1bab00c25f34fb10c725.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=1850&time=day&weather=clear&ghost=0",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    }
+  ],
+  "media": [],
+  "issues": []
+}

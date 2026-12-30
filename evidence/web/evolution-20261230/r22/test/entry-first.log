@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   -645.9,
+-   -645.89,
+    3.62,
++   -301.1
+-   -301.08

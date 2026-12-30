@@ -1,0 +1,242 @@
+{
+  "size": {
+    "width": 844,
+    "height": 390
+  },
+  "views": [
+    {
+      "key": "#turn",
+      "w": 844,
+      "box": [
+        18,
+        826,
+        2.1641347562251516
+      ],
+      "title": "葡京彎入口",
+      "selected": "葡京彎入口",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/b7aeeded559e9db3cb1c.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/979b54d20f9c33b23a30.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/b7aeeded559e9db3cb1c.png",
+        "https://penny323mo.github.io/touge-run/guia/979b54d20f9c33b23a30.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=1810&time=day&weather=clear&ghost=0",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    },
+    {
+      "key": "#apex",
+      "w": 844,
+      "box": [
+        18,
+        826,
+        2.1641347562251516
+      ],
+      "title": "葡京彎心",
+      "selected": "葡京彎心",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/9df906eed80c2ede25bb.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/1bab00c25f34fb10c725.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/9df906eed80c2ede25bb.png",
+        "https://penny323mo.github.io/touge-run/guia/1bab00c25f34fb10c725.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=1850&time=day&weather=clear&ghost=0",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    },
+    {
+      "key": "#start",
+      "w": 844,
+      "box": [
+        18,
+        826,
+        2.1641347562251516
+      ],
+      "title": "起終點",
+      "selected": "起終點",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/77fc1e4fc6311bfd22e2.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/a22aa45fee69471380bf.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/77fc1e4fc6311bfd22e2.png",
+        "https://penny323mo.github.io/touge-run/guia/a22aa45fee69471380bf.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=22&time=day&weather=clear&ghost=0",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    },
+    {
+      "key": "#wet",
+      "w": 844,
+      "box": [
+        18,
+        826,
+        2.1641347562251516
+      ],
+      "title": "髮夾前落斜",
+      "selected": "髮夾前落斜",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/ff6ae2baed21723e0cd2.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/6c3db2329ced0040c59f.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/ff6ae2baed21723e0cd2.png",
+        "https://penny323mo.github.io/touge-run/guia/6c3db2329ced0040c59f.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=4480&time=day&weather=rain&ghost=0",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    },
+    {
+      "key": "#dusk",
+      "w": 844,
+      "box": [
+        18,
+        826,
+        2.1641347562251516
+      ],
+      "title": "葡京彎黃昏",
+      "selected": "葡京彎黃昏",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/be3a73c2681e4c59a213.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/2f338c7346152cc1b989.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/be3a73c2681e4c59a213.png",
+        "https://penny323mo.github.io/touge-run/guia/2f338c7346152cc1b989.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=1750&time=dusk&weather=clear&ghost=0",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    },
+    {
+      "key": "#rain",
+      "w": 844,
+      "box": [
+        18,
+        826,
+        2.1641347562251516
+      ],
+      "title": "夜雨剎車區",
+      "selected": "夜雨剎車區",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/e4326f64e015c17fef3c.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/0c18bc90fdee0ba2bf0d.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/e4326f64e015c17fef3c.png",
+        "https://penny323mo.github.io/touge-run/guia/0c18bc90fdee0ba2bf0d.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=1700&time=night&weather=rain&ghost=0",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    },
+    {
+      "key": "#hairpin",
+      "w": 844,
+      "box": [
+        18,
+        826,
+        2.1641347562251516
+      ],
+      "title": "髮夾彎",
+      "selected": "髮夾彎",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/066d975f13fa45245a4f.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/5e5cbddf9f3f70da9f55.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/066d975f13fa45245a4f.png",
+        "https://penny323mo.github.io/touge-run/guia/5e5cbddf9f3f70da9f55.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=4540&time=day&weather=clear&ghost=0",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    },
+    {
+      "key": "#rev",
+      "w": 844,
+      "box": [
+        18,
+        826,
+        2.1641347562251516
+      ],
+      "title": "反向入彎",
+      "selected": "反向入彎",
+      "images": [
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/4bbd06c7b86daa86a767.png"
+        ],
+        [
+          2532,
+          1170,
+          "https://penny323mo.github.io/touge-run/guia/0ce78484e1cd09659344.png"
+        ]
+      ],
+      "originals": [
+        "https://penny323mo.github.io/touge-run/guia/4bbd06c7b86daa86a767.png",
+        "https://penny323mo.github.io/touge-run/guia/0ce78484e1cd09659344.png"
+      ],
+      "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&s=4160&time=day&weather=clear&ghost=0&dir=rev",
+      "race": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt"
+    }
+  ],
+  "media": [],
+  "issues": []
+}

@@ -1,0 +1,29 @@
+Changed optional packs: ['course_trk15.pck'] 31
+Size 24368128 -> 24392396 diff 24268 22 changes
+.godot/exported/133200997/export-43312369397bf7c56ce4317e3df37880-main.scn
+.godot/exported/133200997/export-c32870a692a45053703e5b23e5e9847c-proving_ground.scn
+.godot/exported/133200997/export-f88fd662d243403ca5767632565a7e03-menu.scn
+.godot/imported/hydrant.glb-260581a89b50a92a2a683e0f57df03ec.scn
+.godot/imported/trash_can.glb-acdb75ae8733f6d5f2afd2023e003322.scn
+.godot/uid_cache.bin
+game/assets/shaders/car_coat.gdshader
+game/assets/shaders/circuit_wall.gdshader
+game/assets/shaders/grove.gdshader
+game/assets/shaders/guia.gdshader
+game/assets/shaders/guia_fence.gdshader
+game/assets/shaders/guia_ground.gdshader
+game/assets/shaders/guia_light.gdshaderinc
+game/assets/shaders/guia_markings.gdshader
+game/assets/shaders/guia_paddock.gdshader
+game/assets/shaders/road.gdshader
+game/assets/shaders/street_profile.gdshaderinc
+game/resources/settings/build_info.gen.json
+game/scripts/core/guia_scenery.gdc
+game/scripts/core/main.gdc
+game/scripts/core/track_builder.gdc
+game/scripts/physics/arcade_car.gdc
+Size 7345124 -> 8854560 diff 1509436 4 changes
+game/assets/models/trk15_district.res
+game/assets/models/trk15_light.res
+game/assets/models/trk15_terrain.res
+game/assets/models/trk15_woods.res

@@ -1,0 +1,39 @@
+{
+  "engine": "27.2",
+  "dest": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt",
+  "sha": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f",
+  "start": {
+    "version": "2026-12-30T04:14:28Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "kmh": 0,
+    "pos": [
+      1053.33,
+      3.2,
+      -720.07
+    ],
+    "valid": true,
+    "time": 1433,
+    "phase": "RUNNING"
+  },
+  "moving": {
+    "version": "2026-12-30T04:14:28Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "kmh": 35.58,
+    "pos": [
+      1047.95,
+      3.21,
+      -720.58
+    ],
+    "valid": true,
+    "time": 2499,
+    "phase": "RUNNING"
+  },
+  "packs": [
+    "/touge-run/g_7b7d55ae_1798604068230349000.pck",
+    "/touge-run/packs/g_7b7d55ae_1798604068230349000/city.pck",
+    "/touge-run/packs/g_7b7d55ae_1798604068230349000/course_trk15.pck"
+  ],
+  "errors": []
+}

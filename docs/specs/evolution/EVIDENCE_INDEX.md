@@ -266,3 +266,7 @@
 - [R21 葡京彎 · 規格、12 組對照、試車影片及全圈數據](../../../evidence/web/evolution-20261227/macau/r21/README.md) · SELF-REVIEW，正式站受阻。
 
 - [R21 GitHub Pages 開車、輔助線、重開](../../../evidence/web/evolution-20261227/macau/r21/pages-final/launcher.json) · [公開版實拍](../../../evidence/web/evolution-20261227/macau/r21/pages-final/moving-phone.png)
+
+### R22　2026-12-30　葡京入口、光影、護網及跨版
+
+[驗收同限制](../../../evidence/web/evolution-20261230/r22/README.md) · [21 組機位](../../../evidence/web/evolution-20261230/r22/test/compare.json) · [WebKit 全圈](../../../evidence/web/evolution-20261230/r22/test/performance-release.log) · [普通操控跨版](../../../evidence/web/evolution-20261230/r22/player/restored.json) · [公開站 188 檔](../../../evidence/web/evolution-20261230/r22/pages/http.json) · [直接拖動比較](https://penny323mo.github.io/touge-run/guia.html#turn)

@@ -1,0 +1,252 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+tree [P: (-0.543793, -0.028, -0.410952), S: (1.1366, 0.993905, 0.966659)] vertices 602 count 2225
+   6     288m    0.71    y 3.10   3.4 offset    7.1 width   7.5 height  base-1.5
+  12     348m    0.83    y 4.15   3.4 offset    8.7 width  10.1 height  base-1.5
+  22     480m    0.31    y 4.28   3.1 offset    6.0 width   8.4 height  base-1.5
+  24     504m    0.47    y 3.01   3.1 offset    7.1 width   9.4 height  base-1.5
+  29     540m    0.66    y 3.58   4.0 offset    9.7 width   9.4 height  base-1.5
+  40     636m    1.36    y 3.09   4.2 offset   10.4 width  10.0 height  base-1.5
+  41     648m    0.65    y 3.49   3.9 offset    8.5 width   9.6 height  base-1.5
+  50     720m    1.22    y 3.67   3.3 offset    8.8 width   9.6 height  base-1.5
+  53     732m   -0.07    y 3.07   5.0 offset    8.9 width   9.5 height  base-1.5
+  54     744m   -0.07    y 2.90   3.4 offset    6.8 width   9.2 height  base-1.5
+  60     792m    0.02    y 4.04   3.6 offset    6.4 width   8.0 height  base-1.5
+  63     828m    0.65    y 3.79   3.2 offset    7.7 width   7.5 height  base-1.5
+  65     840m    1.58    y 2.32   3.2 offset    9.6 width   9.2 height  base-1.5
+  67     864m    0.86    y 3.94   3.1 offset    7.0 width   7.9 height  base-1.5
+  68     864m    0.41    y 3.96   3.6 offset    7.2 width   7.7 height  base-1.5
+  70     888m    0.27    y 3.48   4.6 offset    8.4 width   8.2 height  base-1.5
+  73     912m    0.82    y 2.35   3.6 offset    9.0 width   9.2 height  base-1.5
+  74     924m    1.63    y 4.29   3.0 offset    8.0 width   9.5 height  base-1.5
+  75     936m    0.61    y 3.42   3.4 offset    7.4 width  10.2 height  base-1.5
+  80     996m    0.37    y 3.87   4.1 offset    8.6 width   8.8 height  base-1.5
+  82    1008m    0.05    y 3.52   3.5 offset    6.9 width   9.3 height  base-1.5
+  83    1008m    1.04    y 3.98   3.9 offset   10.2 width  10.1 height  base-1.5
+  88    1056m    0.16    y 4.15   5.1 offset    9.3 width   9.2 height  base-1.5
+  94    1116m    1.01    y 4.12   3.9 offset    8.5 width   9.2 height  base-1.5
+  95    1116m    0.10    y 3.43   4.0 offset    7.8 width   7.8 height  base-1.5
+  96    1128m    1.09    y 4.03   3.0 offset    7.1 width   9.1 height  base-1.5
+  97    1128m    0.79    y 3.15   3.5 offset    7.8 width   9.6 height  base-1.5
+  99    1152m    0.18    y 3.53   4.7 offset    8.5 width   8.2 height  base-1.5
+ 102    1176m    0.63    y 4.25   3.9 offset    8.1 width   8.3 height  base-1.5
+ 103    1176m    0.40    y 2.40   4.3 offset    9.1 width   9.3 height  base-1.5
+ 106    1200m    1.12    y 3.89   3.5 offset    8.9 width  10.0 height  base-1.5
+ 107    1212m    0.67    y 3.46   3.7 offset    8.3 width   9.5 height  base-1.5
+ 109    1224m    0.35    y 3.99   3.8 offset    7.5 width   7.9 height  base-1.5
+ 121    1332m    0.29    y 3.82   4.2 offset    8.0 width   7.7 height  base-1.5
+ 122    1332m    0.04    y 3.28   4.4 offset    7.7 width   7.8 height  base-1.5
+ 126    1368m   -0.08    y 1.62   3.3 offset    6.5 width   7.5 height  base-1.5
+ 127    1380m    0.59    y 3.06   3.8 offset    8.9 width   8.4 height  base-1.5
+ 135    1440m    1.60    y 3.49   3.8 offset   10.0 width   9.6 height  base-1.5
+ 136    1452m    2.16    y 3.13   3.1 offset   10.5 width  10.0 height  base-1.5
+ 139    1476m    0.39    y 3.71   4.4 offset    9.5 width   9.2 height  base-1.5
+ 142    1512m    0.15    y 4.04   5.3 offset    9.3 width   9.1 height  base-1.5
+ 147    1584m    0.87    y 3.89   3.5 offset    7.5 width   8.8 height  base-1.5
+ 151    1608m    0.57    y 3.84   3.7 offset    7.7 width   7.7 height  base-1.5
+ 155    1644m    1.21    y 4.12   4.4 offset   10.4 width   9.9 height  base-1.5
+ 159    1680m    0.02    y 4.11   4.4 offset    7.9 width   7.9 height  base-1.5
+ 160    1692m    0.43    y 3.65   3.7 offset    8.3 width   9.9 height  base-1.5
+ 163    1716m    0.18    y 2.54   4.3 offset    8.9 width   9.7 height  base-1.5
+ 164    1728m    0.09    y 4.14   3.6 offset    6.9 width   9.9 height  base-1.5
+ 166    1752m    0.70    y 4.08   3.0 offset    6.8 width   7.9 height  base-1.5
+ 167    1764m    1.44    y 3.78   3.5 offset    9.2 width  10.1 height  base-1.5
+ 169    1848m    0.36    y 3.07   3.3 offset    6.9 width   8.0 height  base-1.5
+ 170    1860m    0.98    y 3.01   3.1 offset    8.3 width   8.7 height  base-1.5
+ 174    1932m    0.49    y 3.53   3.1 offset    6.7 width   9.7 height  base-1.5
+ 176    1980m    0.73    y 3.11   4.2 offset    9.7 width   9.5 height  base-1.5
+ 180    2004m    0.86    y 4.25   3.9 offset    9.0 width  10.1 height  base-1.5
+ 181    2016m    0.78    y 3.83   3.3 offset    7.1 width   8.7 height  base-1.5
+ 183    2028m    0.85    y 2.52   3.9 offset    8.7 width   8.3 height  base-1.5
+ 186    2052m    0.28    y 3.74   4.3 offset    8.6 width   9.3 height  base-1.6
+ 187    2064m    0.29    y 4.16   4.0 offset    7.4 width   9.5 height  base-1.7
+ 196    2124m    0.03    y 3.23   5.1 offset    9.8 width   9.3 height  base-1.8
+ 207    2154m    0.39    y 3.64   4.5 offset   14.6 width  13.9 height  base-1.8
+ 220    2178m    1.77    y 4.14   4.8 offset   12.8 width  14.0 height  base-1.7
+ 225    2184m    0.27    y 3.13   3.9 offset    7.4 width   8.1 height  base-1.8
+ 227    2196m    0.75    y 3.86   3.6 offset    8.2 width  10.6 height  base-1.7
+ 237    2208m    1.64    y 2.35   3.1 offset    9.0 width   8.7 height  base-1.6
+ 243    2220m    0.02    y 3.12   3.7 offset    7.5 width   9.0 height  base-1.7
+ 249    2238m    1.01    y 3.88   3.1 offset    7.8 width  11.1 height  base-1.6
+ 258    2250m    0.74    y 3.31   3.1 offset    7.8 width   9.3 height  base-1.6
+ 263    2256m    0.99    y 3.83   5.3 offset   12.2 width  12.8 height  base-1.5
+ 290    2316m    0.34    y 4.29   4.8 offset    8.8 width   9.4 height  base-1.5
+ 293    2322m    0.80    y 4.25   3.6 offset    9.8 width  12.3 height  base-1.5
+ 309    2340m    0.85    y 3.84   3.2 offset    8.0 width  11.6 height  base-1.5
+ 316    2358m    0.70    y 3.65   4.7 offset    9.9 width  10.4 height  base-1.8
+ 319    2364m    1.02    y 3.97   3.3 offset   11.9 width  13.5 height  base-1.6
+ 323    2370m    2.27    y 2.56   3.1 offset   11.1 width  12.0 height  base-1.5
+ 334    2394m    1.21    y 3.76   3.9 offset   11.6 width  14.7 height  base-1.7
+ 338    2400m    2.75    y 4.24   3.4 offset   12.6 width  12.8 height  base-1.6
+ 363    2448m    1.53    y 4.11   4.3 offset   11.5 width  13.2 height  base-1.4
+ 369    2460m    1.03    y 4.09   4.2 offset    9.9 width  12.1 height  base-1.5
+ 374    2472m    0.97    y 3.75   5.2 offset   11.2 width  10.7 height  base-1.4
+ 376    2478m    0.98    y 3.46   3.1 offset    8.1 width  10.1 height  base-1.5
+ 377    2478m    0.86    y 2.25   3.8 offset    9.1 width   8.9 height  base-1.5
+ 380    2484m    0.68    y 3.67   4.4 offset   10.1 width  12.4 height  base-1.5
+ 381    2490m    0.95    y 3.77   4.3 offset   10.4 width  12.6 height  base-1.4
+ 384    2496m    0.78    y 4.00   3.1 offset   10.4 width  10.7 height  base-1.5
+ 393    2514m    0.22    y 2.92   5.3 offset   11.0 width  10.5 height  base-1.4
+ 395    2514m    0.85    y 4.01   5.2 offset   12.2 width  12.9 height  base-1.4
+ 409    2532m    2.20    y 3.04   3.1 offset    9.8 width   9.4 height  base-1.5
+ 421    2556m    2.04    y 3.47   3.3 offset   11.1 width  10.5 height  base-1.5
+ 424    2562m    0.70    y 3.62   4.8 offset   10.9 width  10.9 height  base-1.4
+ 433    2580m    1.73    y 4.24   4.3 offset   12.6 width  12.8 height  base-1.5
+ 443    2598m    0.82    y 4.11   4.5 offset   11.4 width  12.4 height  base-1.5
+ 454    2610m    0.52    y 3.78   4.0 offset    8.8 width   9.9 height  base-1.6
+ 464    2622m    1.72    y 4.02   3.3 offset    9.8 width  13.3 height  base-1.6
+ 466    2628m   -0.05    y 4.09   4.4 offset    8.3 width  11.7 height  base-1.5
+ 469    2628m    1.75    y 4.22   3.3 offset   11.6 width  13.1 height  base-1.5
+ 474    2634m    0.91    y 3.27   3.5 offset   13.2 width  12.5 height  base-1.6
+ 485    2646m    1.11    y 3.78   3.6 offset   11.6 width  13.6 height  base-1.5
+ 490    2652m    1.22    y 2.71   3.1 offset    8.3 width   8.8 height  base-1.5
+ 502    2676m    1.94    y 3.63   3.7 offset   10.8 width  10.6 height  base-1.5
+ 513    2694m    0.33    y 3.81   5.4 offset   10.8 width  11.1 height  base-1.3
+ 517    2700m    0.18    y 4.26   4.9 offset    9.7 width   9.5 height  base-1.6
+ 531    2724m    0.39    y 4.23   5.6 offset   14.4 width  14.7 height  base-1.3
+ 535    2736m    0.89    y 2.46   3.2 offset    8.1 width   9.5 height  base-1.5
+ 543    2748m    2.85    y 4.08   3.3 offset   13.2 width  12.9 height  base-1.5
+ 545    2754m    0.24    y 3.92   5.1 offset   14.6 width  15.1 height  base-1.5
+ 555    2772m    1.29    y 3.76   3.5 offset   11.1 width  12.4 height  base-1.5
+ 576    2796m    2.16    y 3.49   3.6 offset   13.5 width  12.9 height  base-1.6
+ 581    2802m    0.32    y 3.12   4.6 offset   11.5 width  11.8 height  base-1.5
+ 583    2802m   -0.07    y 3.93   3.3 offset    6.1 width   8.9 height  base-1.5
+ 584    2808m    0.40    y 3.94   4.6 offset    9.5 width  11.2 height  base-1.4
+ 586    2814m    0.47    y 4.22   5.5 offset   14.8 width  14.6 height  base-1.4
+ 592    2826m    1.63    y 3.80   3.6 offset   10.1 width   9.7 height  base-1.5
+ 595    2832m    0.83    y 4.00   4.1 offset   11.4 width  14.7 height  base-1.4
+ 597    2838m    1.12    y 3.73   3.6 offset    9.5 width  12.5 height  base-1.4
+ 599    2838m   -0.06    y 3.63   5.3 offset   10.0 width  10.7 height  base-1.5
+ 601    2844m    1.06    y 4.10   4.3 offset   10.7 width  10.2 height  base-1.4
+ 605    2850m    1.16    y 2.41   3.2 offset    9.0 width  11.6 height  base-1.5
+ 608    2850m    0.62    y 4.17   3.9 offset   11.2 width  11.2 height  base-1.5
+ 610    2856m    0.44    y 3.85   3.5 offset    9.2 width   9.9 height  base-1.5
+ 627    2874m    0.97    y 3.90   4.3 offset   10.7 width  11.8 height  base-1.6
+ 633    2886m    0.25    y 3.37   3.7 offset    8.0 width   8.9 height  base-1.5
+ 636    2886m    1.10    y 4.08   5.2 offset   13.1 width  12.6 height  base-1.6
+ 640    2892m    0.78    y 3.68   5.1 offset   11.2 width  11.0 height  base-1.6
+ 651    2910m    1.86    y 4.15   4.1 offset   13.9 width  15.2 height  base-1.5
+ 677    2946m    0.58    y 3.94   3.1 offset    7.6 width  10.6 height  base-1.5
+ 685    2958m    0.26    y 3.64   3.3 offset    9.5 width  13.3 height  base-1.5
+ 695    2976m    1.76    y 4.14   3.9 offset   11.2 width  13.5 height  base-1.5
+ 698    2982m    0.13    y 4.07   4.9 offset   12.6 width  12.0 height  base-1.5
+ 700    2988m    0.70    y 3.73   4.0 offset    9.2 width  12.5 height  base-1.5
+ 705    2994m    0.50    y 3.28   6.5 offset   14.9 width  14.4 height  base-1.6
+ 707    3000m    1.25    y 3.72   4.1 offset   10.8 width  12.6 height  base-1.5
+ 715    3012m    0.07    y 2.96   4.8 offset    9.6 width  10.5 height  base-1.4
+ 719    3018m    0.58    y 2.78   3.5 offset    7.8 width   9.0 height  base-1.6
+ 721    3024m    0.67    y 3.52   3.4 offset    7.8 width  10.6 height  base-1.6
+ 722    3030m    0.79    y 2.93   3.1 offset    7.4 width   9.7 height  base-1.6
+ 723    3030m    1.37    y 4.27   3.2 offset    9.5 width  11.0 height  base-1.6
+ 760    3125m    2.27    y 3.93   3.5 offset   13.4 width  14.0 height  base-1.5
+ 768    3137m    0.98    y 4.19   3.7 offset    9.4 width  11.9 height  base-1.5
+ 779    3149m    1.62    y 3.11   3.3 offset    9.6 width   9.6 height  base-1.6
+ 786    3161m    0.80    y 3.95   3.4 offset    8.2 width   9.7 height  base-1.5
+ 791    3173m    1.75    y 3.99   3.6 offset   12.4 width  14.1 height  base-1.5
+ 807    3203m    0.17    y 3.72   3.8 offset    9.2 width  11.8 height  base-1.7
+ 824    3239m    1.34    y 4.02   3.3 offset    9.5 width  10.0 height  base-1.6
+ 828    3251m    0.36    y 3.78   3.6 offset    7.5 width   9.6 height  base-1.4
+ 830    3257m    0.34    y 3.94   3.5 offset    7.9 width  10.3 height  base-1.5
+ 839    3275m    1.15    y 4.17   4.1 offset   10.9 width  10.3 height  base-1.4
+ 844    3293m    2.73    y 4.29   3.3 offset   12.4 width  13.7 height  base-1.5
+ 857    3329m    0.63    y 2.59   3.6 offset    8.0 width   8.8 height  base-1.5
+ 860    3335m   -0.02    y 4.26   6.0 offset   13.1 width  13.1 height  base-1.4
+ 865    3353m    0.70    y 3.28   3.2 offset    7.5 width   8.0 height  base-1.7
+ 877    3383m    0.43    y 3.09   4.8 offset   10.9 width  14.0 height  base-1.6
+ 895    3419m   -0.04    y 4.24   6.0 offset   11.9 width  13.2 height  base-1.3
+ 898    3425m    1.17    y 2.50   3.4 offset    8.4 width   8.2 height  base-1.5
+ 901    3431m    0.31    y 3.10   4.8 offset   10.6 width  11.6 height  base-1.8
+ 920    3491m   -0.08    y 4.28   4.4 offset    8.1 width  11.1 height  base-1.5
+ 921    3497m    1.37    y 3.15   3.2 offset    7.8 width   7.6 height  base-1.5
+ 931    3545m    0.41    y 4.26   3.6 offset   13.2 width  13.5 height  base-1.5
+ 933    3551m    1.52    y 4.14   3.2 offset    8.9 width  12.3 height  base-1.5
+ 941    3581m    1.14    y 4.14   3.9 offset    9.9 width  10.6 height  base-1.5
+ 962    3635m    1.93    y 4.13   4.7 offset   12.9 width  13.3 height  base-1.5
+ 968    3647m    1.79    y 3.91   3.1 offset    9.7 width   9.5 height  base-1.5
+ 977    3665m    1.64    y 3.83   3.8 offset   12.9 width  14.9 height  base-1.5
+ 981    3677m    2.38    y 3.92   3.4 offset   11.2 width  11.7 height  base-1.5
+ 987    3689m    0.24    y 3.54   5.5 offset   11.9 width  14.5 height  base-1.4
+ 992    3701m    1.48    y 3.96   3.2 offset   11.0 width  10.8 height  base-1.5
+1015    3785m    0.16    y 4.23   3.5 offset   11.0 width  11.9 height  base-1.6
+1019    3815m    2.19    y 3.98   4.1 offset   13.0 width  12.4 height  base-1.6
+1030    3833m    0.55    y 4.10   4.6 offset   10.1 width  10.5 height  base-1.7
+1036    3845m    0.03    y 3.84   4.0 offset    8.6 width  12.1 height  base-1.7
+1045    3863m    0.58    y 3.15   3.9 offset    8.4 width   9.8 height  base-1.6
+1058    3881m    0.09    y 3.92   5.1 offset    9.8 width  10.2 height  base-1.6
+1060    3887m    0.97    y 3.61   3.1 offset    7.9 width   9.5 height  base-1.5
+1078    3917m    0.89    y 3.95   3.9 offset    8.2 width   8.9 height  base-1.5
+1081    3923m    0.16    y 4.06   4.2 offset    8.9 width   9.9 height  base-1.5
+1133    4013m    0.47    y 4.02   6.2 offset   13.1 width  13.5 height  base-1.6
+1142    4031m    1.24    y 3.05   3.0 offset    8.7 width   9.2 height  base-1.9
+1147    4037m    1.28    y 3.86   3.3 offset    8.8 width  10.3 height  base-1.7
+1155    4055m    0.21    y 3.50   3.5 offset   10.1 width  13.3 height  base-1.6
+1157    4061m    1.45    y 3.26   4.2 offset   13.3 width  12.7 height  base-1.6
+1194    4127m    0.60    y 2.87   4.6 offset    9.8 width   9.3 height  base-1.7
+1199    4133m    1.18    y 3.88   3.5 offset    9.0 width  11.5 height  base-1.6
+1201    4139m    1.33    y 3.32   4.4 offset   11.3 width  11.3 height  base-1.4
+1218    4163m    1.60    y 3.94   4.8 offset   12.1 width  11.6 height  base-1.4
+1220    4163m    0.01    y 3.78   4.2 offset   12.2 width  14.0 height  base-1.7
+1232    4181m    1.40    y 4.24   3.7 offset    9.4 width  11.4 height  base-1.7
+1239    4199m    0.72    y 4.22   3.4 offset   14.2 width  14.1 height  base-1.5
+1245    4211m    1.05    y 2.89   3.8 offset    9.6 width  10.6 height  base-1.5
+1248    4217m    1.19    y 2.44   3.4 offset    9.7 width  11.7 height  base-1.5
+1254    4235m    1.77    y 3.59   4.7 offset   12.1 width  11.7 height  base-1.8
+1256    4241m    2.39    y 4.17   5.1 offset   15.2 width  14.5 height  base-1.9
+1268    4265m    0.43    y 4.23   5.8 offset   15.0 width  14.2 height  base-2.0
+1277    4283m    0.87    y 3.67   4.7 offset   11.3 width  12.4 height  base-1.5
+1283    4295m    1.25    y 4.26   3.6 offset    9.9 width  10.8 height  base-1.6
+1285    4295m    0.25    y 3.07   4.3 offset    9.1 width   8.8 height  base-1.7
+1291    4307m    1.99    y 4.24   3.1 offset    9.7 width   9.5 height  base-1.5
+1297    4313m   -0.05    y 3.80   4.6 offset    9.0 width  11.2 height  base-1.6
+1315    4343m    0.61    y 4.11   3.2 offset    7.2 width   8.9 height  base-1.5
+1321    4349m    0.44    y 4.06   4.6 offset   10.2 width  13.4 height  base-1.6
+1325    4367m    2.38    y 3.72   3.1 offset   11.0 width  11.3 height  base-1.5
+1333    4397m   -0.05    y 3.01   5.2 offset   10.0 width  10.2 height  base-1.9
+1339    4415m    0.46    y 3.80   3.5 offset    7.1 width   7.6 height  base-1.6
+1342    4427m    1.51    y 3.97   3.3 offset    9.3 width  12.1 height  base-1.6
+1354    4445m    0.47    y 2.68   3.8 offset    8.0 width   8.2 height  base-2.5
+1361    4733m    1.53    y 3.17   2.7 offset    8.0 width   8.0 height  base-1.9
+1362    4463m    1.63    y 3.73   3.6 offset   10.8 width  12.4 height  base-1.5
+1365    4463m    2.36    y-0.17   4.9 offset   14.9 width  14.7 height  base-8.2
+1375    4481m    1.60    y-0.17   4.0 offset   11.8 width  13.3 height  base-9.6
+1377    4487m   -0.04    y 2.68   4.7 offset    8.5 width   8.4 height  base-1.4
+1379    4487m    1.58    y 1.79   4.4 offset   11.5 width  13.3 height  base-10.1
+1384    4499m    3.58    y 4.16   3.1 offset   12.4 width  12.0 height  base-1.6
+1386    4499m    0.56    y 0.04   4.8 offset    9.7 width  13.7 height  base-9.7
+1391    4511m    1.81    y 3.20   3.9 offset   10.7 width  11.9 height  base-2.3
+1394    4675m    0.72    y 2.92   3.7 offset    8.2 width   8.8 height  base-1.7
+1395    4517m    1.61    y-0.17   3.0 offset   10.0 width   9.4 height  base-8.5
+1398    4671m    2.82    y 3.76   4.0 offset   13.9 width  13.4 height  base-1.7
+1400    4665m    0.38    y 3.30   4.3 offset    8.8 width  10.2 height  base-1.8
+1401    4657m    0.26    y 1.90   3.3 offset    7.0 width   8.9 height  base-1.9
+1412    4679m    1.70    y 3.70   3.4 offset    9.2 width   9.0 height  base-1.7
+1413    4691m    1.49    y 3.11   3.5 offset    9.3 width   9.3 height  base-1.7
+1423    4775m    0.09    y 2.54   4.5 offset    8.8 width   8.7 height  base-1.6
+1426    4823m    0.48    y 3.08   3.7 offset    8.6 width   8.7 height  base-1.6
+1431    4859m    0.22    y 2.55   4.5 offset    8.5 width   8.2 height  base-1.4
+1438    4931m    0.65    y 3.69   3.2 offset    7.9 width   9.5 height  base-1.5
+1440    4955m   -0.05    y 2.34   4.0 offset    8.1 width   8.0 height  base-1.5
+1442    4967m    0.75    y 4.05   4.4 offset    9.5 width   9.8 height  base-1.5
+1449    5027m    0.17    y 3.75   4.0 offset    8.1 width   8.3 height  base-1.5
+1454    5051m    0.68    y 3.79   3.5 offset    7.4 width   8.7 height  base-1.5
+1461    5111m    1.51    y 4.18   3.8 offset    9.9 width  10.0 height  base-1.5
+1464    5135m    0.21    y 2.82   3.3 offset    8.1 width   8.3 height  base-1.5
+1467    5159m    1.16    y 2.27   3.1 offset    8.4 width   9.1 height  base-1.5
+1469    5171m    0.34    y 4.03   3.5 offset    6.6 width   9.0 height  base-1.5
+1470    5171m    0.58    y 2.31   3.7 offset    7.8 width   7.9 height  base-1.5
+1471    5195m    0.36    y 3.77   4.5 offset    9.1 width   8.6 height  base-1.5
+1475    5219m    0.28    y 2.93   3.3 offset    8.0 width   8.5 height  base-1.5
+1478    5243m    0.08    y 4.20   3.8 offset    7.3 width   9.1 height  base-1.5
+1485    5351m    0.74    y 2.25   3.9 offset    9.3 width   9.0 height  base-1.5
+1489    5387m    0.40    y 3.41   4.4 offset    8.5 width   8.0 height  base-1.5
+1493    5411m    1.53    y 3.33   3.8 offset   10.2 width  10.1 height  base-1.5
+1494    5423m    0.47    y 3.96   3.5 offset    7.4 width   8.9 height  base-1.5
+1495    5435m    0.42    y 3.16   3.0 offset    7.0 width   9.0 height  base-1.5
+1499    5471m    0.83    y 3.58   3.4 offset    7.4 width   8.4 height  base-1.5
+1500    5483m    0.05    y 3.86   4.9 offset   10.0 width   9.5 height  base-1.5
+1501    5483m    0.85    y 3.10   3.7 offset    8.4 width   9.5 height  base-1.5
+1507    5543m    0.96    y 3.49   3.8 offset    9.1 width   9.2 height  base-1.5
+1519    5651m    0.34    y 2.87   4.4 offset    9.6 width   9.4 height  base-1.5
+1521    5663m    0.20    y 3.86   3.3 offset    6.6 width   7.6 height  base-1.5
+1527    5747m    1.43    y 4.19   3.2 offset    8.7 width   9.3 height  base-1.5
+hits 248 max 3.58484733104706

@@ -1,0 +1,94 @@
+[
+  {
+    "name": "grid",
+    "query": "?track=TRK-15&car=gt&auto=1&lang=zh&time=day&weather=clear&ghost=0&s=22",
+    "stats": {
+      "track": "TRK-15",
+      "time": 10653,
+      "kmh": 130.33,
+      "position": [
+        778.11,
+        3.51,
+        -699.48
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "build": "2026-12-30T04:14:28Z"
+    },
+    "sha": "09b47da0f0b67cfb4e21891c0139579c848ead52910ebd914e4766b3f883d25e"
+  },
+  {
+    "name": "corner",
+    "query": "?track=TRK-15&car=gt&auto=1&lang=zh&time=day&weather=clear&ghost=0&s=1710",
+    "stats": {
+      "track": "TRK-15",
+      "time": 10652,
+      "kmh": 113.69,
+      "position": [
+        -660.4,
+        4.32,
+        -370.21
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "build": "2026-12-30T04:14:28Z"
+    },
+    "sha": "09b47da0f0b67cfb4e21891c0139579c848ead52910ebd914e4766b3f883d25e"
+  },
+  {
+    "name": "melco",
+    "query": "?track=TRK-15&car=gt&auto=1&lang=zh&time=day&weather=rain&ghost=0&s=4380",
+    "stats": {
+      "track": "TRK-15",
+      "time": 10834,
+      "kmh": 30.07,
+      "position": [
+        773.75,
+        19.36,
+        -1436.92
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "build": "2026-12-30T04:14:28Z"
+    },
+    "sha": "09b47da0f0b67cfb4e21891c0139579c848ead52910ebd914e4766b3f883d25e"
+  },
+  {
+    "name": "night",
+    "query": "?track=TRK-15&car=gt&auto=1&lang=zh&time=night&weather=rain&ghost=0&s=1650",
+    "stats": {
+      "track": "TRK-15",
+      "time": 10710,
+      "kmh": 81.46,
+      "position": [
+        -654.51,
+        3.78,
+        -325.06
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "build": "2026-12-30T04:14:28Z"
+    },
+    "sha": "09b47da0f0b67cfb4e21891c0139579c848ead52910ebd914e4766b3f883d25e"
+  }
+]

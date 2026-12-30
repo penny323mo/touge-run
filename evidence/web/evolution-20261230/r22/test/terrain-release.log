@@ -1,0 +1,6 @@
+macau i-repeat {'primitives': 881513, 'draws': 237.0, 'n': 196, 'go_ms': 10220, 'worst': 25, 'low': 46.46, 'long_frames': 0}
+macau release {'primitives': 743540, 'draws': 249.0, 'n': 196, 'go_ms': 11328, 'worst': 28, 'low': 45.8, 'long_frames': 0}
+Median primitive reduction 15.65%  median draw call delta +12.0
+guiaWet i-repeat {'primitives': 888288, 'draws': 242, 'n': 197, 'go_ms': 11411, 'worst': 27, 'low': 45.06, 'long_frames': 0}
+guiaWet release {'primitives': 754196, 'draws': 253, 'n': 197, 'go_ms': 12710, 'worst': 27, 'low': 44.48, 'long_frames': 0}
+Median primitive reduction 15.10%  median draw call delta +11.0

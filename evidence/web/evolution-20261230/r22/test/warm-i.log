@@ -1,0 +1,3 @@
+WebKit, GT grid, night rain. Program 92410/35957 = shader source lengths in this build.
+PRELINK [[92410,"city_horizon,glazing,lamp_tint,crowd","#define DISABLE_LIGHT_OMNI|#define DISABLE_LIGHT_SPOT|#define USE_INSTANCING","m_city_coord,m_city_irradiance,m_normal,m_cover,m_height,m_lamps,m_horizon,m_ground,m_boundary,m_cavity,m_daylight,m_light,m_radiance,m_irradiance,m_soffit,m_blend"],[35957,"city_horizon,glazing,lamp_tint,crowd","#define DISABLE_LIGHT_OMNI|#define DISABLE_LIGHT_SPOT|#define USE_INSTANCING","m_inv_view_matrix,m_city_uv,m_lamp_tint,m_sun_channel,m_paint,m_glazing,m_crowd,m_night,m_city_horizon,m_city_lamps,m_city_roofs,m_input,m_data_input,m_phase,m_angle,m_shoulder"]]
+End progress 0.3185

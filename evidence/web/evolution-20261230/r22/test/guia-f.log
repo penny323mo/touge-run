@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+LISBOA reverse false distances [150, 100, 50]
+[TougeRun] boot {"build_id":"0.1.0-m0+c92162fa.dirty","built_utc":"2026-12-30T03:23:42Z","commit":"c92162fa1b6052dc2c7073f1663c10394d745623","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_c92162fa_1798601022182917000/","version":"0.1.0-m0"}
+[timing] frame 1: 412 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 416 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15 gt time 208450 valid true splits [59433, 140166] hits 0 resets 0 max step 1 min lateral margin 1.13370779037476
+GRID [3, 2, 1, 0] restart 2
+[TougeRun] boot {"build_id":"0.1.0-m0+c92162fa.dirty","built_utc":"2026-12-30T03:23:42Z","commit":"c92162fa1b6052dc2c7073f1663c10394d745623","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_c92162fa_1798601022182917000/","version":"0.1.0-m0"}
+[timing] frame 1: 308 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 309 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15 tofu time 211366 valid true splits [60149, 141933] hits 0 resets 0 max step 1 min lateral margin 1.57256833076477
+GRID [3, 2, 1, 0] restart 2
+LISBOA reverse true distances [100, 50]
+[TougeRun] boot {"build_id":"0.1.0-m0+c92162fa.dirty","built_utc":"2026-12-30T03:23:42Z","commit":"c92162fa1b6052dc2c7073f1663c10394d745623","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_c92162fa_1798601022182917000/","version":"0.1.0-m0"}
+[timing] frame 1: 420 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 422 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15-REV gt time 208333 valid true splits [71716, 152433] hits 0 resets 0 max step 1 min lateral margin 1.28404274463654
+GRID [3, 2, 1, 0] restart 2
+[TougeRun] boot {"build_id":"0.1.0-m0+c92162fa.dirty","built_utc":"2026-12-30T03:23:42Z","commit":"c92162fa1b6052dc2c7073f1663c10394d745623","dirty":true,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_c92162fa_1798601022182917000/","version":"0.1.0-m0"}
+[timing] frame 1: 408 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 411 ms after _ready start, - ms after START, this frame 16 ms
+RUN TRK-15-REV tofu time 211166 valid true splits [72866, 154483] hits 0 resets 0 max step 1 min lateral margin 1.64772263526917
+GRID [3, 2, 1, 0] restart 2
+GUIA errors 0

@@ -1,0 +1,157 @@
+{
+ "approach": [
+  "15",
+  1590,
+  "day",
+  "clear",
+  ""
+ ],
+ "bridge": [
+  "15",
+  1665,
+  "day",
+  "clear",
+  ""
+ ],
+ "first": [
+  "15",
+  1700,
+  "day",
+  "clear",
+  ""
+ ],
+ "second": [
+  "15",
+  1750,
+  "day",
+  "clear",
+  ""
+ ],
+ "turn": [
+  "15",
+  1810,
+  "day",
+  "clear",
+  ""
+ ],
+ "apex": [
+  "15",
+  1850,
+  "day",
+  "clear",
+  ""
+ ],
+ "rain": [
+  "15",
+  1700,
+  "night",
+  "rain",
+  ""
+ ],
+ "dusk": [
+  "15",
+  1750,
+  "dusk",
+  "clear",
+  ""
+ ],
+ "rev": [
+  "15",
+  4160,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "hairpin": [
+  "15",
+  4540,
+  "day",
+  "clear",
+  ""
+ ],
+ "start": [
+  "15",
+  22,
+  "day",
+  "clear",
+  ""
+ ],
+ "water": [
+  "15",
+  5650,
+  "day",
+  "clear",
+  ""
+ ],
+ "ramp": [
+  "15",
+  2220,
+  "day",
+  "clear",
+  ""
+ ],
+ "harbour": [
+  "15",
+  968,
+  "dawn",
+  "clear",
+  ""
+ ],
+ "wet": [
+  "15",
+  4480,
+  "day",
+  "rain",
+  ""
+ ],
+ "crest": [
+  "15",
+  3720,
+  "day",
+  "clear",
+  ""
+ ],
+ "pits": [
+  "15",
+  6020,
+  "dusk",
+  "clear",
+  ""
+ ],
+ "puddles": [
+  "15",
+  1810,
+  "day",
+  "rain",
+  ""
+ ],
+ "noon": [
+  "15",
+  1145,
+  "day",
+  "clear",
+  ""
+ ],
+ "tofu": [
+  "15",
+  4540,
+  "day",
+  "clear",
+  "",
+  "tofu"
+ ],
+ "reverseWet": [
+  "15",
+  4390,
+  "night",
+  "rain",
+  "&dir=rev"
+ ],
+ "lowGuia": [
+  "15",
+  1750,
+  "day",
+  "clear",
+  "&quality=low"
+ ]
+}
