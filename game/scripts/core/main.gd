@@ -823,7 +823,19 @@ func _build_environment() -> void:
 	env.fog_enabled = true
 	env.fog_light_color = theme["fog_color"]
 	env.fog_density = float(theme["fog_density"])
-	if world_kind != "proving" and not GameConfig.rally and not theme.bake.buildings:
+	if track_def.get("guia",false) and not theme.get("rain",false) and not theme.fill_light:
+		# Clear-weather skyline along Avenida da Amizade. Keep a thin
+		# veil at 400 m, then blend the blocks into the horizon before
+		# their 690 m visibility limit. Preserve rain and night contrast.
+		env.fog_mode = Environment.FOG_MODE_DEPTH
+		env.fog_depth_begin = 0.
+		env.fog_depth_end = 688.
+		env.fog_density = .89
+		env.fog_depth_curve = 1.73 if theme.golden_hour else 2.42
+		# Sky fill under a covered straight should preserve the red paint
+		# and the pavement even at the centre of a high-rise canyon.
+		env.ambient_light_energy *= 1.12 if theme.golden_hour else 1.31
+	elif world_kind != "proving" and not GameConfig.rally and not theme.bake.buildings:
 		Landscape.apply_valley_air(env, theme)
 	env.fog_sky_affect = 0.32 if theme["fill_light"] else 0.08
 	# Haze lights up towards the sun (strongest with a low sun), as it does outdoors.
@@ -1060,6 +1072,12 @@ func _add_car_lights() -> void:
 		car.add_child(fill)
 
 
+# The static city never enters Godot's real-time shadow pass. The
+# direction-specific atlas still shades the car and road on desktop.
+func _uses_road_sun() -> bool:
+	return not shadows_on or track_def.get("guia",false)
+
+
 func _mobile_sun_cast() -> float:
 	if shadows_on or not theme["shadows"] or theme.get("rain", false):
 		return 0.0
@@ -1073,11 +1091,14 @@ func set_shadows(on: bool) -> void:
 	sun.shadow_enabled = on
 	var cast := _mobile_sun_cast()
 	var direction := TrackTheme.sun_direction(theme)
-	car.set_sun_shadow(direction, cast)
+	# The vehicle shadow card is independent of the static occlusion
+	# falling onto its paint. A real-time vehicle never casts twice.
+	var city_cover: bool = _sun_map != null and track_def.get("guia",false) == true
+	car.set_sun_shadow(direction, cast, city_cover)
 	if traffic != null:
 		traffic.set_lighting(track_def, _sun_map, direction, cast, theme["lamps_lit"])
 	if rival != null:
-		rival.set_sun_shadow(direction, cast)
+		rival.set_sun_shadow(direction, cast, city_cover)
 	# Leaf shadows need a canopy and direct sun. Night headlights should illuminate clean asphalt.
 	var shade := 0.0
 	if not on and bool(theme["shadows"]) and int(theme["bake"]["tree_count"]) > 0:
@@ -1108,11 +1129,9 @@ func _auto_quality(stats: Dictionary, delta: float) -> void:
 			_phone_pacing.reset()
 			return
 		if _phone_pacing.sample_phone(delta):
-			# Drop resolution first, then multisampling, then weather effects.
-			# A smaller screen may already fit the second pixel budget.
+			# Even a small display benefits from resolving two samples
+			# instead of four before turning off coverage altogether.
 			var step := _phone_step + 1
-			if step == 1 and QualityLadder.phone_scale(DisplayServer.window_get_size(), false, 1) == 1.0:
-				step = 2
 			if step >= 3:
 				step = QualityLadder.STEPS.size()
 			_set_phone_tier(step)
@@ -1156,7 +1175,7 @@ func _set_phone_tier(step: int) -> void:
 		set_shadows(false)
 	if fx_on != (step < 3):
 		set_fx(step < 3)
-	get_viewport().msaa_3d = Viewport.MSAA_2X if step < 2 else Viewport.MSAA_DISABLED
+	get_viewport().msaa_3d = QualityLadder.phone_msaa(step)
 	_update_phone_scale()
 
 
@@ -2040,7 +2059,7 @@ func _update_run(delta: float) -> void:
 			_split_timer = 2.5
 			_play(_beep)
 		hud.lap_text = Loc.t("LAP %d / %d") % [lap, laps]
-	if _sun_map != null and not shadows_on:
+	if _sun_map != null and _uses_road_sun():
 		car.sun_cover = _sun_map.vehicle(track_path, _progress_index, car.global_position)
 		if rival != null and rival_driver != null:
 			rival.sun_cover = _sun_map.vehicle(track_path, rival_driver.index, rival.global_position)

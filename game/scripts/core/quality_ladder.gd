@@ -20,9 +20,15 @@ static func next_step(median_fps: float, active: Dictionary) -> String:
 
 # WebKit's backing buffer includes devicePixelRatio. Budget only the 3D pass,
 # leaving the HUD and the touch coordinate system at native resolution.
-# Steps 0/1 keep MSAA. Step 2 returns to the previous standard load.
+# Start with four samples, then two. Keep the saved tier numbers stable.
 # Older saves used both steps 3 and 4 for the low-effects tier.
 const PHONE_PIXELS := [3000000.0, 1800000.0, 920000.0, 520000.0, 520000.0]
+
+
+static func phone_msaa(step: int) -> Viewport.MSAA:
+	if step == 0:
+		return Viewport.MSAA_4X
+	return Viewport.MSAA_2X if step == 1 else Viewport.MSAA_DISABLED
 
 
 static func phone_scale(pixels: Vector2i, low: bool, step: int = 0) -> float:

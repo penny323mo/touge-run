@@ -70,6 +70,9 @@ func drive(rev: bool, id: String) -> void:
 		and crowd.multimesh.instance_count > 0 and crowd.visibility_range_end == 255.0,
 		"warm one real animated crowd batch without extending its draw distance")
 	check(track.has_meta("street_roofs"), "Guia reflection map installed")
+	var facade := (track.get_meta("guia_facade") as MeshInstance3D).material_override as ShaderMaterial
+	var field_chart := facade.get_shader_parameter("arcade_light") as Texture2D
+	check(field_chart!=null and field_chart.get_size()==Vector2(1536,1536),"courtyard visibility chart")
 	if id == "gt":
 		var pane := car.get_meta("gt_glass_base", null) as BaseMaterial3D
 		check(pane != null and is_zero_approx(pane.metallic) and pane.metallic_specular <= .025
@@ -84,6 +87,15 @@ func drive(rev: bool, id: String) -> void:
 		check(road.get_shader_parameter("street_roofs") == roofs, "wet road samples city geometry")
 		check(road.get_shader_parameter("street_uv") == field, "wet road projection")
 		check(road.get_shader_parameter("street_relief") == true, "reflect hillside relative to local ground")
+		var sun_path := bool(main.get("shadows_on"))
+		var shadow: ShaderMaterial = car.get("_contact")
+		for live: bool in [true,false]:
+			main.call("set_shadows",live)
+			check(main.call("_uses_road_sun") and main.get("_sun_map")!=null,"Guia shade on both quality profiles")
+			check(car.get("_sun_cast")>0.,"static shadows reach the vehicle")
+			check((shadow.get_shader_parameter("cast_strength")>0.)!=live,"only one car shadow")
+			check((road.get_shader_parameter("shade_layout") as Vector2).x!=0.,"daytime street atlas")
+		main.call("set_shadows",sun_path)
 		var coats: Array = car.get("_coats")
 		check(not coats.is_empty(), "car has reflection receivers")
 		for coat: ShaderMaterial in coats:

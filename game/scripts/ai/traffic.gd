@@ -102,7 +102,7 @@ func set_lighting(course: Dictionary, sun: RoadSun, direction: Vector3, cast: fl
 	_course = course
 	_sun = sun
 	for c: Dictionary in cars:
-		(c["node"] as TrafficBody).set_sun(direction, cast, lit)
+		(c["node"] as TrafficBody).set_sun(direction, cast, lit, sun != null and course.get("guia",false))
 
 
 func reset() -> void:

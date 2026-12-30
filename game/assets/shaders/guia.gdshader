@@ -2,6 +2,10 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "guia_light.gdshaderinc"
 #include "horizon.gdshaderinc"
+#include "guia_finishes.gdshaderinc"
+// UNORM light values, not sRGB. Each connected patch starts and
+// ends at texel centres. No mip can blend two unrelated walls.
+uniform sampler2D arcade_light : filter_linear, repeat_disable;
 uniform sampler2D deck : source_color, filter_linear_mipmap, repeat_enable;
 uniform float sky_energy;
 uniform float twilight;
@@ -40,6 +44,54 @@ vec3 room_light(vec2 bay, vec3 eye, vec3 outward, float depth) {
 	return mix(vec3(1.,.59,.31),vec3(.84,.95,1.),step(.75,occupation.x))*mix(lamp*band,.126,blur);
 }
 
+// Broad headlamp cones should not bleach a complete vertical wall.
+// Feather the correction at the edges of the two storefronts.
+float facade_weight(vec2 p, vec2 from, vec2 to) {
+	vec2 amount = smoothstep(from,from+vec2(6.),p) * (1.-smoothstep(to-vec2(6.),to,p));
+	return amount.x*amount.y;
+}
+
+// StarWorld's folded, translucent screen turns the corner at the
+// driveway. The light runs through the glass, behind the metal fins.
+// The same metre scale continues on both sides of the entrance.
+vec3 lantern(vec3 normal) {
+	vec2 u = vec2(.99777,.06667);
+	vec2 n = vec2(u.y,-u.x);
+	vec2 p = wp.xz - vec2(-408.14,-265.19);
+	float along = abs(dot(normal.xz,u))>.6 ? 29.-dot(p,n) : dot(p,u);
+	vec2 uv = vec2(along,wp.y-12.2);
+	float y = clamp(uv.y/14.,0.,1.);
+	float flute = cos(uv.x*4.13) * (.5+.5*cos(uv.x*1.19+uv.y*.08));
+	float spill = .42 + .25*flute + .15*cos(uv.y*.27) + .13*sin(uv.x*1.61);
+	vec3 frost = vec3(.19,.29,.265)+spill*vec3(.049,.095,.14);
+	if (!lit) return frost;
+	// Embedded groups of frosted starbursts. Integrate their footprint
+	// instead of allowing subpixel points to flicker past the car.
+	vec2 slot = uv / vec2(5.7,5.2);
+	vec2 seed = fract(floor(slot)*mat2(vec2(.37,.73),vec2(.61,.41)));
+	vec2 pos = (fract(slot)-.25-.5*seed)*vec2(5.7,5.2);
+	vec2 d = abs(pos);
+	vec2 q = abs(vec2(pos.x-pos.y,pos.x+pos.y))*.707;
+	float px = max(.035,length(fwidth(uv)));
+	float star = 1.-smoothstep(.04,.07+px,min(min(d.x,d.y),min(q.x,q.y)));
+	star *= (1.-smoothstep(.02,.72+seed.x*.54,length(pos)))*.095/(.095+px);
+	vec3 blue = vec3(.039,.192,.652) + spill*vec3(.06,.201,.368);
+	blue += star*vec3(.53,.71,.82) + vec3(.054,.077,.093)*(1.-y);
+	return mix(frost,blue,night?1.:.57);
+}
+
+vec3 bronze_screen(vec3 metal) {
+	// Narrow uplights bounce off the copper mesh above each reveal.
+	// The lower and upper volumes have different floor rhythms.
+	float row = wp.y<55. ? (wp.y-16.71)/5.23857 : (wp.y-56.62)/5.66167;
+	float f = fract(row);
+	float wash = exp2(-6.*f) + .26*exp2(-10.*(1.-f));
+	float value = clamp(.7+metal.g*.57,.72,1.1);
+	vec3 sunlit = vec3(.27,.21,.144)*value;
+	vec3 light = vec3(.295,.108,.046) + vec3(.78,.29,.056)*wash;
+	return lit ? mix(sunlit,light*value,night?1.:.58) : sunlit;
+}
+
 void fragment() {
 	vec3 n = normalize(NORMAL);
 	vec3 reflected = mat3(INV_VIEW_MATRIX) * reflect(-VIEW, n);
@@ -59,13 +111,37 @@ void fragment() {
 	bool lettering = !landmark && COLOR.a > .805 && COLOR.a < .835;
 	bool room = !landmark && COLOR.a >= .835 && COLOR.a < .88;
 	bool relief = !landmark && COLOR.a >= .88 && COLOR.a <= .91;
-	if (limestone) {
-		// Plinths and solid end walls use dressed stone, not room glazing.
-		vec2 f = vec2(dot(wp.xz,vec2(-normal.z,normal.x)),wp.y)/vec2(2.89,1.64);
-		vec2 seam = abs(fract(f+.5)-.5);
-		vec2 width = fwidth(f);
-		vec2 cut = 1.-smoothstep(vec2(.0),width+.009,seam);
-		finish *= 1.-.19*max(cut.x,cut.y)*(1.-smoothstep(.13,.6,length(width)));
+	// Vertex alpha is packed as UNORM8. The untagged housing starts at .77.
+	bool gilt = !landmark && abs(COLOR.a-.592)<.006;
+	bool tiled = !landmark && abs(COLOR.a-.612)<.006;
+	bool dressed = !landmark && abs(COLOR.a-.632)<.006;
+	bool alloy = !landmark && abs(COLOR.a-.652)<.006;
+	bool lobby_glass = !landmark && abs(COLOR.a-.672)<.006;
+	bool canopy = !landmark && abs(COLOR.a-.692)<.006;
+	bool frost = !landmark && abs(COLOR.a-.712)<.006;
+	bool bronze = !landmark && abs(COLOR.a-.732)<.006;
+	bool ribbon = !landmark && abs(COLOR.a-.752)<.006;
+	vec3 panel = vec3(.0);
+	if (frost) {
+		window = .34;
+		panel = lantern(normal);
+		finish *= .62;
+	} else if (bronze) {
+		window = .20;
+		panel = bronze_screen(finish);
+		finish *= .68;
+	} else if (ribbon) {
+		panel = lit ? vec3(.118,.41,1.21) : vec3(.21,.27,.31);
+	} else if (gilt || alloy) {
+		// The low brass letters catch the warm light of the porch.
+		if (gilt && lit) lights = finish * vec3(1.32,1.20,.96);
+		window = .36;
+	} else if (lobby_glass) {
+		window = .84;
+		panel = lobby_radiance(wp,normal,eye,lit);
+		finish *= .46;
+	} else if (limestone || dressed || canopy || tiled) {
+		finish = panel_stone(finish,wp,normal,canopy,dressed,tiled);
 	} else if (lettering) {
 		lights = finish*2.20;
 	} else if (room) {
@@ -111,8 +187,31 @@ void fragment() {
 	float soffit = 1.0-smoothstep(-.9,-.12,normal.y);
 	float facing = smoothstep(-.05,.75,dot(normal,to_sun));
 	float top = smoothstep(0.,28.,height);
-	vec3 wall = finish * (1.0-.36*soffit);
-	ALBEDO = wall * irradiance;
+	vec3 wall = finish * (1.0-.30*soffit);
+	// A single roof height cannot describe a street under an inhabited
+	// building. The chart uses actual geometry for contact and daylight.
+	bool charted = !landmark && UV2.x>.0001;
+	float ambient = 1.;
+	float sunlit = 1.;
+	if (charted) {
+		vec4 visibility = textureLod(arcade_light,UV2,0.);
+		ambient = visibility.r;
+		float beam = dot(visibility.gba,sun_channel);
+		float direct = dot(sun_channel,vec3(1.));
+		sunlit = 1. - direct + beam;
+		// A clouded sky has no directional footprint. Shaded walls retain
+		// a cooler sky component, recessed corners receive less bounce.
+		float open_air = .38+.62*smoothstep(.025,.94,ambient);
+		vec3 diffuse = mix(vec3(.48,.565,.68),vec3(.99),sunlit);
+		float angle = smoothstep(.0,.52,dot(normal,to_sun));
+		diffuse = mix(vec3(.89),diffuse,.42+.58*angle);
+		irradiance = mix(irradiance,diffuse*open_air,night?.45:.91);
+		cover = mix(cover,1.-sunlit,direct);
+	}
+	// Daylight on the upper surface of a tiled drive depends on the
+	// part of the sky seen by the pavement, not a deck above it.
+	float shelter = charted && tiled ? (1.-sunlit)*(1.-.47*ambient) : 0.;
+	ALBEDO = wall * irradiance * (1.-.56*shelter);
 	// The shared wide headlamp illuminates upper floors at a grazing
 	// angle. Taper its response above street level on vertical walls.
 	// Limit the hotel forecourt response to its block. A smooth
@@ -123,18 +222,52 @@ void fragment() {
 		vec2 inward = smoothstep(vec2(66.,-526.),vec2(176.,-442.),wp.xz);
 		vec2 outward = 1.-smoothstep(vec2(339.,-260.),vec2(420.,-201.),wp.xz);
 		frontage = inward.x*inward.y*outward.x*outward.y;
+		// The twin towers of Casa Silva Mendes and Hotel Guia face the
+		// headlamps directly over the brow. Keep the falloff inside
+		// this block, clear of the hairpin, hillside and school.
+		vec2 entry = smoothstep(vec2(-138.,-860.),vec2(-114.,-837.),wp.xz);
+		vec2 exit_edge = 1.0-smoothstep(vec2(-54.,-791.),vec2(-35.,-772.),wp.xz);
+		frontage = max(frontage,entry.x*entry.y*exit_edge.x*exit_edge.y);
+		float star = facade_weight(wp.xz,vec2(-451.,-297.),vec2(-361.,-215.));
+		float lisboa = facade_weight(wp.xz,vec2(-743.,-369.),vec2(-657.,-290.));
+		// Both sides of the real service lanes, including the terraces
+		// opposite the station, receive sidelights at a grazing angle.
+		float judiciary = facade_weight(wp.xz,vec2(-143.,-389.),vec2(129.,-210.));
+		frontage = max(max(frontage,judiciary),max(star,lisboa));
 		float spill = mix(.73,.866,smoothstep(.23,3.75,height));
 		ALBEDO *= 1.0-(1.0-abs(normal.y))*spill*frontage;
 	}
-	ROUGHNESS = .8-.52*window;
+	ROUGHNESS = alloy ? .29 : (.8-.52*window);
+	if (dressed || tiled) ROUGHNESS = .51+.22*shelter;
 	SPECULAR = .23+.31*window;
-	EMISSION = wall * ((night ? .035 : .104)*irradiance + lamps*.74);
+	EMISSION = panel + wall * ((night ? .035 : .104)*irradiance + lamps*.74);
+	// Cool sky scattered back from the opposite block, strongest
+	// under an overhang. Glazing already reflects the opposite side.
+	if (!night) {
+		EMISSION += wall*vec3(.088,.096,.109)*(.5+.5*cover)*(1.-.52*window)*(1.-soffit)*min(1.,sky_energy);
+	}
+	if (!landmark && (canopy || dressed || tiled || soffit>.45)) {
+		// Daylight from the apron reaches the ceiling even under deep
+		// arcades. Warm fixtures take over at night. Dark recesses behind
+		// the facade remain distinct from outward-facing piers.
+		vec3 bounce = night ? vec3(.258,.196,.146) : vec3(.33,.334,.355)*min(1.,sky_energy);
+		float floor_return = clamp(.19+.81*soffit+.13*cover,0.,1.);
+		if (canopy || tiled) floor_return = (.17+.43*ambient)+.33*soffit;
+		EMISSION += finish*bounce*floor_return*(1.-.66*shelter);
+	}
+	if (charted && !night) {
+		EMISSION *= mix(.58+ambient*.42,1.,max(sunlit,window));
+	}
 	if (lit) EMISSION += lights * (night ? .66 : .29);
 	// Diffuse courtyard bounce under the covered hotel face. Preserve
 	// the dark soffits, and let the street lamps take over at night.
 	if (night && !landmark) {
 		vec3 evening = mix(vec3(.115,.072,.027),vec3(.041,.068,.135),smoothstep(4.,12.,height));
 		EMISSION += wall*evening*(1.-soffit)*frontage;
+		if (dressed || canopy || tiled) {
+			float pool = ambient*(.052+.093*soffit) + .085*(1.-ambient);
+			EMISSION += finish*vec3(1.,.87,.72)*pool;
+		}
 	}
 	if (!night && (limestone || relief || lettering)) {
 		vec3 sandy = vec3(.32,.225,.128);
@@ -164,6 +297,10 @@ void fragment() {
 			float lobby = .70+.30*sin(wp.x*.85+wp.z*1.42);
 			EMISSION += vec3(.86,.488,.179)*interior*lobby*(lit?.69:.14);
 			EMISSION += vec3(.15,.21,.26)*street_band*sky_energy;
+		} else if (alloy || gilt) {
+			float h = smoothstep(-.14,.13,reflected.y);
+			float cityline = (.12+.21*h+.23*edge)*(night?.38:1.);
+			EMISSION += colour*cityline+finish*vec3(.18,.16,.12)*(.6+.4*h);
 		} else if (curtain) {
 			float sheen = (.13+.33*(1.-abs(dot(VIEW,n))))*(night?.28:1.);
 			EMISSION += colour*sheen;

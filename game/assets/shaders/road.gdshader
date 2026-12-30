@@ -178,7 +178,9 @@ void fragment() {
 	// World-aligned crossed leaves and buildings, projected offline onto
 	// this exact grade. Keep filtering inside each strip's four-row apron.
 	float blocked = 0.0;
-	if (rail_cast > 0.0 && shade_layout.x != 0.0) {
+	// Macau's large static meshes are excluded from the dynamic depth
+	// pass. The baked occluders are still needed with live car shadows.
+	if ((rail_cast > 0.0 || street_relief) && shade_layout.x != 0.0) {
 		float row = (shade_layout.x < 0.0 ? shade_layout.y - UV.y : UV.y) * 6.25;
 		row = clamp(row, 0.0, shade_layout.y * 6.25 - 0.001);
 		float tile_id = floor(row / 1016.0);
@@ -236,6 +238,12 @@ void fragment() {
 	}
 	ALBEDO = col;
 	EMISSION = vec3(0.0);
+	if (street_relief && blocked > .0) {
+		// Indirect skylight in the Guia street canyon. Keep the scanned
+		// surface and paint underneath, without restoring the sun glint.
+		vec3 bounce = mix(vec3(.26,.307,.39),vec3(.30,.24,.238),twilight);
+		EMISSION += bounce * col * blocked * (1.0 - UV2.x);
+	}
 	if (night_markings) {
 		// The glass beads in the paint return a soft highlight towards the driver.
 		// Fade beyond headlamp range and preserve worn stripes and unmarked gravel.

@@ -89,10 +89,16 @@ func test_corner_advice_clears_the_instruments() -> void:
 		for inset: float in [0.0, 78.0]:
 			var plate := Hud.cue_rect(Vector2(width, 720), true, inset, inset)
 			check(not plate.intersects(Rect2(inset + 22, 14, 240, 105)), "turn clear of timer")
-			check(not plate.intersects(Rect2(width - inset - 370, 12, 370, 144)), "entry speed clear of dial")
+			# The tachometer is 222 x 117 at k=1. Buttons occupy the rightmost 226.
+			var k := 0.83 if width - inset*2 < 1110.0 else 1.0
+			check(not plate.intersects(Rect2(width-inset-226-222*k,14,222*k,117*k).grow(4)), "entry speed clear of dial")
+			check(not plate.intersects(Rect2(width-inset-226,10,226,107)), "pause and reset clear")
 			check(not plate.intersects(Rect2(inset + 22, 124, 240, 140)), "turn clear of map and score")
 			check(plate.end.x <= width - inset, "cue remains inside the safe area")
-			check(plate.end.y < 270.0 and plate.size.x >= 320, "cue stays in upper band")
+			check(plate.end.y <= 180.0 and plate.size.x >= 148, "advice stays clear of the road")
+			check(plate.get_area() <= 376.0 * 70.0 * 0.75, "advice uses at most three quarters of the old footprint")
+			if width - 2 * inset >= 843:
+				check(plate.end.y <= 80, "ordinary cue belongs in the dash row")
 	var desktop := Hud.cue_rect(Vector2(1280, 720), false, 0, 0)
 	near(desktop.get_center().x, 640, 0.1, "centred on desktop")
 
@@ -135,12 +141,20 @@ func test_chase_aim_follows_motion_and_resets() -> void:
 
 
 func test_corner_cue_leaves_room_for_the_gap_on_a_foldable() -> void:
-	for width: float in [860.0, 974.0, 1027.0, 1109.0, 1110.0, 1280.0, 1558.0]:
-		for inset: float in [0.0, 78.0]:
-			var vp := Vector2(width, 720)
-			var plate := Hud.cue_rect(vp, true, inset, inset)
-			var gap_y := Hud.readout_baseline(vp, inset, inset)
-			check(plate.position.y >= gap_y + 12.0, "clock and gap clear the cue at %d" % width)
+	var bad := 0
+	for width in range(860, 1559):
+		var vp := Vector2(width, 720)
+		for insets: Vector2 in [Vector2.ZERO, Vector2(78, 0), Vector2(0, 78), Vector2(78, 78)]:
+			var left := insets.x
+			var right := insets.y
+			var plate := Hud.cue_rect(vp, true, left, right, true)
+			var gap_y := Hud.readout_baseline(vp, left, right)
+			var k := 0.83 if width - left - right < 1110.0 else 1.0
+			var cluster := Rect2(width-right-226-222*k,14,222*k,117*k).grow(4)
+			if not (plate.end.y <= gap_y - 30 or plate.position.y >= gap_y + 15) or plate.intersects(cluster) \
+					or plate.position.x < left + 274 or plate.end.x > width-right or plate.end.y > 180:
+				bad += 1
+	check(bad == 0, "all 2,796 layouts separate live gap, driver advice and instruments")
 
 
 func test_contest_card_keeps_elapsed_separate_from_penalty_and_pending() -> void:

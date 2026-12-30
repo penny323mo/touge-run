@@ -69,7 +69,7 @@ func _run() -> void:
 	main.call("set_quality_low", true)
 	_check(vp.msaa_3d == Viewport.MSAA_DISABLED and not main.get("fx_on"), "phone Low releases the multisample buffers")
 	main.call("set_quality_low", false)
-	_check(not main.get("shadows_on") and not main.get("world_env").glow_enabled and vp.msaa_3d == Viewport.MSAA_2X,
+	_check(not main.get("shadows_on") and not main.get("world_env").glow_enabled and vp.msaa_3d == Viewport.MSAA_4X,
 		"phone Auto smooths edges without dynamic shadows or bloom")
 	_check(main.get("fx_on") and not main.get("_quality_locked"), "phone Auto keeps scenery and keeps monitoring")
 	for step in [1, 2, 3, 4]:
@@ -77,11 +77,11 @@ func _run() -> void:
 		main.call("_apply_saved_quality")
 		main.call("_update_phone_scale")
 		_check(main.get("_phone_step") == step and main.get("fx_on") == (step < 3), "restore saved phone effects %d" % step)
-		_check((vp.msaa_3d == Viewport.MSAA_2X) == (step < 2), "restore saved phone samples %d" % step)
+		_check(vp.msaa_3d == (Viewport.MSAA_2X if step == 1 else Viewport.MSAA_DISABLED), "restore saved phone samples %d" % step)
 		_check(is_equal_approx(vp.scaling_3d_scale, QualityLadder.phone_scale(DisplayServer.window_get_size(), step >= 3, step)), "restore size %d" % step)
 	main.call("_toggle_quality")
 	main.call("_toggle_quality")
-	_check(SaveService.number(QualityLadder.AUTO_KEY, -1) == 0 and vp.msaa_3d == Viewport.MSAA_2X and main.get("fx_on"), "pause Auto retries full resolution")
+	_check(SaveService.number(QualityLadder.AUTO_KEY, -1) == 0 and vp.msaa_3d == Viewport.MSAA_4X and main.get("fx_on"), "pause Auto retries full resolution")
 	main.set("is_phone", false)
 	main.call("set_quality_low", false)
 	_check(hud.show_help, "how-to-drive card shown on a first run")

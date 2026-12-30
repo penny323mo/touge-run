@@ -398,11 +398,15 @@ func _draw() -> void:
 			_draw_nearby(vp)
 		if flow != null and flow.age < CornerFlow.SHOW_S and ControlPrefs.corner_feedback and not pause_panel.visible and not go_flash and countdown == 0:
 			_draw_corner_exit(vp)
-		var cue := cue_rect(vp, touch_layout, safe_left, safe_right)
 		if not corner_cue.is_empty() and not pause_panel.visible and not go_flash and countdown == 0 and (drift == null or not drift.active()):
-			_draw_cue(cue)
+			var message := not net_status.is_empty() or not traffic_notice.is_empty() or (traffic != null and traffic.target > 0 and _time_s < 3.7)
+			message = message or not is_nan(rally_left_s) or not is_nan(drift_left_s) or (not is_nan(ghost_gap_s) and not _timer_gap_visible())
+			_draw_cue(cue_rect(vp, touch_layout, safe_left, safe_right, message))
 		else:
-			_draw_drift(cue.get_center() + Vector2(0, 7))
+			# A scoring chain uses its own 300 px meter, independent of advice.
+			var narrow := touch_layout and vp.x - safe_left - safe_right < 1110.0
+			var centre_x := maxf(vp.x * 0.5, safe_left + 424.0) if touch_layout else maxf(vp.x * 0.5, 488.0)
+			_draw_drift(Vector2(centre_x, 231.0 if narrow else 100.0))
 		if not net_status.is_empty():
 			_race_readout(net_status, Vector2(vp.x * 0.5, 44.0 if not touch_layout else readout_baseline(vp, safe_left, safe_right)), 25, UiStyle.AMBER)
 		elif not traffic_notice.is_empty() and not pause_panel.visible and countdown == 0:
@@ -452,10 +456,19 @@ func _draw() -> void:
 	if live_sector > 0 and results.is_empty():
 		if not pause_panel.visible:
 			_draw_live_sector(Vector2(safe_left + 22, 274) if touch_layout else Vector2(26, 170))
-	elif split_text != "" and split_text != net_status and results.is_empty():
-		_centred(split_text, Vector2(vp.x * 0.5, vp.y * 0.26), 34, Color(1.0, 0.92, 0.3))
+	elif split_text != "" and split_text != net_status and results.is_empty() and not pause_panel.visible:
+		var w := minf(540.0, vp.x - safe_left - safe_right - (495.0 if touch_layout else 0.0))
+		var narrow_info := touch_layout and vp.x - safe_left - safe_right < 1110.0
+		var at := Vector2(vp.x * .5, 151.0)
+		if narrow_info:
+			# The clock shelf below the map is otherwise unused here.
+			at = Vector2(safe_left + 141, 306)
+			w = 234.0
+		elif touch_layout:
+			at.x = clampf(at.x, safe_left + 274.0 + w * .5, vp.x - safe_right - 209.0 - w * .5)
+		_centred(split_text, at, _fit(split_text, w, 28, 16), Color(1.0, 0.92, 0.3))
 		if split_delta_ms != NO_DELTA:
-			_centred(SaveService.format_delta(split_delta_ms), Vector2(vp.x * 0.5, vp.y * 0.26 + 38.0), 30,
+			_centred(SaveService.format_delta(split_delta_ms), at + Vector2(0, 27.0), 24,
 				Color(0.4, 1.0, 0.5) if split_delta_ms < 0 else Color(1.0, 0.5, 0.42))
 	if show_help and countdown > 0 and results.is_empty() and not pause_panel.visible:
 		_draw_help(vp)
@@ -496,6 +509,8 @@ func _draw_finish_banner(vp: Vector2) -> void:
 ## On a narrow touch canvas (opened foldable held upright) the dial and the two round buttons take the
 ## top row right up to the centre, so the centred read-outs move below them.
 static func readout_baseline(vp: Vector2, left: float, right: float) -> float:
+	if vp.x - left - right < 843.0:
+		return 211.0
 	return 151.0 if vp.x - left - right < 1110.0 else 34.0
 
 
@@ -540,22 +555,20 @@ static func help_lines(touch: bool, left: bool = false) -> Array:
 	return ["Arrows / WASD: steer, gas, brake", "Space: drift   -   R: reset to the road", "C: camera view   -   Esc: pause"]
 
 
-## Fit between the timer and tachometer. A narrow foldable has space below the dial instead.
-static func cue_rect(vp: Vector2, touch: bool, left: float, right: float) -> Rect2:
-	const WIDTH := 376.0
-	var x := (vp.x - WIDTH) * 0.5
-	var y := 58.0
-	if touch:
-		var first := left + 274.0
-		var last := vp.x - right - (421.0 if vp.x - left - right < 1110.0 else 459.0) - WIDTH
-		if first <= last and vp.x - left - right >= 1110.0:
-			x = clampf(x, first, last)
-		else:
-			x = maxf(first, x)
-			y = 198.0
-	else:
-		x = maxf(x, 338.0)
-	return Rect2(x, y, WIDTH, 70)
+## Size the advice from the real slot between the clock and the rev counter.
+## A tablet gets a shorter label, never a banner over the vanishing point.
+static func cue_rect(vp: Vector2, touch: bool, left: float, right: float, message := false) -> Rect2:
+	var room := vp.x - left - right
+	var first := left + (274.0 if touch else 338.0)
+	var last := vp.x - right - ((421.0 if room < 1110.0 else 459.0) if touch else 0.0)
+	var y := 64.0 if message and (not touch or room >= 1110.0) else 14.0
+	if touch and last - first < 148.0:
+		# Only with exceptionally large simultaneous left and right cutouts.
+		last = vp.x - right - 214.0
+		y = 120.0
+	var width := minf(316.0, last - first)
+	var x := clampf((vp.x - width) * .5, first, last - width)
+	return Rect2(floorf(x), y, width, 58)
 
 
 func _pass_origin(vp: Vector2, y: float) -> Vector2:
@@ -625,18 +638,29 @@ func _draw_cue(plate: Rect2) -> void:
 	if urgent:
 		detail = Loc.t("LIFT") + "   " + detail
 	var at := plate.position
-	draw_rect(plate, Color("10151df2"))
-	draw_rect(Rect2(at, Vector2(54, 70)), UiStyle.AMBER if urgent else Color("263444"))
-	var arrow := at + Vector2(27, 35)
+	var width := plate.size.x
+	var short := width < 242.0
+	var icon := 38.0 if short else 46.0
+	draw_rect(plate, Color("0b1626dd"))
+	draw_rect(Rect2(at, Vector2(icon, plate.size.y)), UiStyle.AMBER if urgent else Color("243950"))
+	var arrow := at + Vector2(icon * .5, 29)
 	var dx := -1.0 if left else 1.0
 	var arrow_ink := UiStyle.INK if urgent else Color.WHITE
-	draw_polyline(PackedVector2Array([arrow + Vector2(-9*dx, 15), arrow + Vector2(-9*dx, 1), arrow + Vector2(-3*dx, -6), arrow + Vector2(13*dx, -6)]), arrow_ink, 5, true)
-	draw_colored_polygon(PackedVector2Array([arrow + Vector2(18*dx,-6), arrow + Vector2(4*dx,-16), arrow + Vector2(4*dx,4)]), arrow_ink)
-	_panel_line(turn, at + Vector2(66, 29), 161, Color.WHITE, 26)
-	_panel_line(detail, at + Vector2(66, 58), 161, ink)
-	draw_rect(Rect2(at + Vector2(230, 10), Vector2(2, 50)), Color("465361"))
-	_panel_line(Loc.t("ENTRY"), at + Vector2(240, 27), 124, Color("b9c8d5"), 22, HORIZONTAL_ALIGNMENT_CENTER)
-	_panel_line("%d km/h" % int(corner_cue.target), at + Vector2(240, 58), 124, ink, 26, HORIZONTAL_ALIGNMENT_CENTER)
+	# A tight turn has a square elbow. The sweeping bend is diagonal.
+	var corner := Vector2(-9 * dx, -8) if corner_cue.tight else Vector2(-9 * dx, 4)
+	draw_polyline(PackedVector2Array([arrow + Vector2(-9*dx, 14), arrow + corner, arrow + Vector2(4*dx, -8), arrow + Vector2(10*dx, -8)]), arrow_ink, 4, true)
+	draw_colored_polygon(PackedVector2Array([arrow + Vector2(16*dx,-8), arrow + Vector2(4*dx,-17), arrow + Vector2(4*dx,1)]), arrow_ink)
+	var speed := "%d km/h" % int(corner_cue.target)
+	if short:
+		_panel_line(speed, at + Vector2(icon + 3, 25), width - icon - 6, ink, 24, HORIZONTAL_ALIGNMENT_CENTER)
+		_panel_line(detail.replace("   ", " "), at + Vector2(icon + 3, 50), width - icon - 6, Color.WHITE, 22, HORIZONTAL_ALIGNMENT_CENTER)
+		return
+	var divider := width - (122.0 if width >= 290 else 105.0)
+	_panel_line(turn, at + Vector2(55, 25), divider - 60, Color.WHITE, 24)
+	_panel_line(detail, at + Vector2(55, 50), divider - 60, ink, 22)
+	draw_rect(Rect2(at + Vector2(divider, 8), Vector2(1, 42)), Color("536274"))
+	_panel_line(Loc.t("ENTRY"), at + Vector2(divider + 3, 23), width - divider - 6, Color("ccdae7"), 22, HORIZONTAL_ALIGNMENT_CENTER)
+	_panel_line(speed, at + Vector2(divider + 3, 50), width - divider - 6, ink, 26, HORIZONTAL_ALIGNMENT_CENTER)
 
 
 ## The phone map covers the rows below the clock. Keep the banked total and lap
@@ -1353,8 +1377,6 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 		var tint := Color("69e6ae") if ghost_gap_s >= 0.0 else Color("ff9474")
 		_panel_line(_ghost_text(), Vector2(99, 27), 188, tint, 25, HORIZONTAL_ALIGNMENT_RIGHT)
 	_panel_line(txt, Vector2(15, 79), 276, UiStyle.AMBER if _finished else Color.WHITE, 53)
-	if penalty_ms > 0:
-		_text("+%d s" % (penalty_ms / 1000), Vector2(314, 75), 30, Color("ff7766"))
 	var fill := clampf(progress, 0.0, 1.0)
 	draw_rect(Rect2(0, 87, 300, 7), Color("415065"))
 	draw_rect(Rect2(0, 87, 300 * fill, 7), UiStyle.AMBER)
@@ -1368,7 +1390,11 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 	if not rally_split.is_empty():
 		detail = rally_split
 		best_col = UiStyle.AMBER
-	_panel_line(detail, Vector2(14, 122), 270, best_col, 24)
+	# Keep the recovery cost inside the clock. A separate label to
+	# the right of the timer would be under the compact turn arrow.
+	if penalty_ms > 0:
+		_panel_line("+%d s" % (penalty_ms / 1000), Vector2(213, 122), 73, Color("ff9474"), 24, HORIZONTAL_ALIGNMENT_RIGHT)
+	_panel_line(detail, Vector2(14, 122), 194 if penalty_ms > 0 else 270, best_col, 24)
 	draw_set_transform(Vector2.ZERO)
 	if not rally_notice.is_empty():
 		_race_readout(rally_notice, Vector2(pos.x + 150.0 * k, pos.y + (350 if touch_layout else 166) * k), int(22 * k), UiStyle.AMBER)

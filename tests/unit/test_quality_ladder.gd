@@ -31,6 +31,13 @@ func test_later_steps_need_lower_frame_rates() -> void:
 	check(QualityLadder.next_step(29.0, active) == "fx", "29 fps: drop particle effects")
 
 
+func test_phone_coverage_preserves_existing_effect_and_low_tiers() -> void:
+	var tiers := [Viewport.MSAA_4X, Viewport.MSAA_2X, Viewport.MSAA_DISABLED,
+			Viewport.MSAA_DISABLED, Viewport.MSAA_DISABLED]
+	for i in tiers.size():
+		check(QualityLadder.phone_msaa(i) == tiers[i], "phone sample coverage at step %d" % i)
+
+
 func test_phone_pixels_follow_backing_size_and_rotation() -> void:
 	for px: Vector2i in [Vector2i(2532, 1170), Vector2i(1170, 2532), Vector2i(2796, 1290), Vector2i(2048, 2732)]:
 		var normal := QualityLadder.phone_scale(px, false)

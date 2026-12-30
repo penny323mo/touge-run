@@ -38,6 +38,17 @@ struct Input {
         in.read(reinterpret_cast<char *>(&value), sizeof(T));
         return value;
     }
+    template<class T> std::vector<T> array(size_t count) {
+        std::vector<T> result(count);
+        if (count)
+            in.read(reinterpret_cast<char *>(result.data()), sizeof(T) * count);
+        return result;
+    }
+    uint32_t count(uint32_t max) {
+        auto n = read<uint32_t>();
+        if (!n || n > max) throw std::runtime_error("Invalid geometry count");
+        return n;
+    }
 };
 
 struct Texcoord { float u, v; };
@@ -142,32 +153,68 @@ struct Sun {
         for(auto p:mesh.positions)positions.push_back(project(t.origin+t.x*p.x+t.y*p.y+t.z*p.z));
         for(size_t i=0;i<mesh.indices.size();i+=3) {
             auto a=mesh.indices[i], b=mesh.indices[i+1], c=mesh.indices[i+2];
-            auto p=positions[a], q=positions[b], r=positions[c];
-            auto e=q-p, f=r-p;
-            float determinant=e.x*f.y-e.y*f.x;
-            if(std::abs(determinant)<.00001f)continue;
-            float ix=f.y/determinant, iy=-f.x/determinant, jx=-e.y/determinant, jy=e.x/determinant;
-            auto u=mesh.uv[a], v=mesh.uv[b], w=mesh.uv[c];
-            float x0=std::min({p.x,q.x,r.x}), y0=std::min({p.y,q.y,r.y});
-            float x1=std::max({p.x,q.x,r.x}), y1=std::max({p.y,q.y,r.y});
-            for(int x=cell(x0);x<=cell(x1);++x)for(int y=cell(y0);y<=cell(y1);++y) {
-                auto tile=heights.find(key(x,y));
-                if(tile==heights.end())continue;
-                auto pos=[](float a,int origin){return std::clamp(int((a-origin*Cell)*(Side/Cell)),0,Side-1);};
-                int left=pos(x0,x),right_edge=pos(x1,x),top=pos(y0,y),bottom=pos(y1,y);
-                for(int ty=top;ty<=bottom;ty++) {
-                    float dy=y*Cell+(ty+.5f)*(Cell/Side)-p.y;
-                    for(int tx=left;tx<=right_edge;tx++) {
-                        float dx=x*Cell+(tx+.5f)*(Cell/Side)-p.x;
-                        float s=dx*ix+dy*iy, l=dx*jx+dy*jy;
-                        if(s<0 || l<0 || s+l>1)continue;
-                        float z=p.z+e.z*s+f.z*l;
-                        auto &d=tile->second[ty*Side+tx];
-                        if(z>d && forest.covered(u.u+(v.u-u.u)*s+(w.u-u.u)*l,u.v+(v.v-u.v)*s+(w.v-u.v)*l))d=z;
+            raster(positions[a],positions[b],positions[c],&forest,mesh.uv[a],mesh.uv[b],mesh.uv[c]);
+        }
+    }
+
+    // Triangles have already been projected to light space. Bark and
+    // leaves use the alpha atlas. Terrain and architecture are opaque.
+    void raster(Vec p, Vec q, Vec r, const Canopy *forest=nullptr,
+                Texcoord u={}, Texcoord v={}, Texcoord w={}) {
+        auto e=q-p, f=r-p;
+        float determinant=e.x*f.y-e.y*f.x;
+        if(std::abs(determinant)<.00001f)return;
+        float ix=f.y/determinant, iy=-f.x/determinant, jx=-e.y/determinant, jy=e.x/determinant;
+        float x0=std::min({p.x,q.x,r.x}), y0=std::min({p.y,q.y,r.y});
+        float x1=std::max({p.x,q.x,r.x}), y1=std::max({p.y,q.y,r.y});
+        for(int x=cell(x0);x<=cell(x1);++x)for(int y=cell(y0);y<=cell(y1);++y) {
+            auto tile=heights.find(key(x,y));
+            if(tile==heights.end())continue;
+            auto pos=[](float a,int origin){return std::clamp(int((a-origin*Cell)*(Side/Cell)),0,Side-1);};
+            int left=pos(x0,x),right_edge=pos(x1,x),top=pos(y0,y),bottom=pos(y1,y);
+            for(int ty=top;ty<=bottom;ty++) {
+                float dy=y*Cell+(ty+.5f)*(Cell/Side)-p.y;
+                for(int tx=left;tx<=right_edge;tx++) {
+                    float dx=x*Cell+(tx+.5f)*(Cell/Side)-p.x;
+                    float s=dx*ix+dy*iy, l=dx*jx+dy*jy;
+                    if(s<0 || l<0 || s+l>1)continue;
+                    float z=p.z+e.z*s+f.z*l;
+                    auto &d=tile->second[ty*Side+tx];
+                    if(z>d && (!forest || forest->covered(u.u+(v.u-u.u)*s+(w.u-u.u)*l,u.v+(v.v-u.v)*s+(w.v-u.v)*l)))d=z;
+                }
+            }
+        }
+    }
+
+    // Stream one mesh at a time so the whole city need not remain in
+    // memory alongside the sparse light-plane tiles for this sun.
+    void city(Input &input) {
+        if (input.read<std::array<char,4>>() != std::array<char,4>{'G','S','A','1'})
+            throw std::runtime_error("Missing Guia surfaces");
+        for (int layer=0; layer<3; ++layer) {
+            auto meshes=input.count(4096);
+            for (unsigned m=0; m<meshes; ++m) {
+                auto surfaces=input.count(256);
+                for (unsigned s=0; s<surfaces; ++s) {
+                    auto nv=input.count(2000000), ni=input.read<uint32_t>();
+                    if (ni>6000000 || (ni ? ni : nv)%3)
+                        throw std::runtime_error("Invalid Guia face count");
+                    auto v=input.array<Vec>(nv);
+                    auto idx=input.array<uint32_t>(ni);
+                    for (auto &p:v) {
+                        if (!(p.dot(p)<1e8f))
+                            throw std::runtime_error("Out-of-bounds Guia vertex");
+                        p=project(p);
+                    }
+                    for (unsigned i=0; i<(ni ? ni : nv); i+=3) {
+                        if (ni) raster(v.at(idx[i]),v.at(idx[i+1]),v.at(idx[i+2]));
+                        else raster(v[i],v[i+1],v[i+2]);
                     }
                 }
             }
         }
+        if (input.in.peek()!=std::char_traits<char>::eof())
+            throw std::runtime_error("Trailing Guia data");
     }
 
     void building(const Transform &t) {
@@ -196,19 +243,52 @@ struct Sun {
     }
 };
 
-void render(const std::string &out, const Sun &light, const std::vector<Sample> &path, float length) {
+// Soften the continuous road ribbon first. Longitudinal taps wrap across
+// the grid line, lateral taps stop at the respective road edge. Only then
+// copy all four rows of each apron, including the unused final tile tail.
+void pack_loop(std::vector<uint8_t> &tex, std::vector<uint8_t> &road, int rows, int width) {
+    std::vector<uint8_t> across(road.size());
+    auto filter=[](int a,int b,int c,int d,int e) { return uint8_t((a+4*b+6*c+4*d+e+8)>>4); };
+    for (int row=0; row<rows; ++row) {
+        auto p=road.data()+row*W;
+        for (int x=0; x<W; ++x)
+            across[row*W+x]=filter(p[std::max(x-2,0)],p[std::max(x-1,0)],p[x],
+                                   p[std::min(x+1,W-1)],p[std::min(x+2,W-1)]);
+    }
+    for (int row=0; row<rows; ++row) {
+        auto tap=[&](int offset) { return across.data()+((row+rows+offset)%rows)*W; };
+        auto a=tap(-2), b=tap(-1), c=tap(0), d=tap(1), e=tap(2);
+        for (int x=0; x<W; ++x)
+            road[row*W+x]=filter(a[x],b[x],c[x],d[x],e[x]);
+    }
+    for (int block=0; block<width/W; ++block) {
+        for (int y=0; y<H; ++y) {
+            int row=(block*Rows+y-Border+rows)%rows;
+            std::copy_n(road.data()+row*W,W,tex.data()+y*width+block*W);
+        }
+    }
+}
+
+void render(const std::string &out, const Sun &light, const std::vector<Sample> &path, float length, bool guia) {
     const int blocks = int(std::ceil(length / (Pitch * Rows)));
     const int width = blocks * W;
     if (blocks < 1 || width > 4096 || path.size() < 2)
         throw std::runtime_error("Unsupported route extent");
     std::vector<uint8_t> tex(width * H);
     int64_t coverage = 0;
-    for (int row = -Border; row < blocks * Rows + Border; ++row) {
+    // Round only the loop boundary, keeping the original 16 cm pitch.
+    const int start = guia ? 0 : -Border;
+    const int stop = guia ? int(std::lround(length / Pitch)) : blocks * Rows + Border;
+    std::vector<uint8_t> road(guia ? W*stop : 0);
+    for (int row = start; row < stop; ++row) {
         float index = std::clamp((row + .5f) * Pitch / length, 0.f, 1.f) * (path.size() - 1);
         size_t i = std::min(size_t(index), path.size() - 2);
         float f = index - i;
         Vec mid = light.project(path[i].centre * (1-f) + path[i+1].centre * f);
         Vec side = light.project(path[i].right * (1-f) + path[i+1].right * f);
+        // On Guia the ground itself is a caster. Lift the receiver above
+        // the four jittered rays and the 5 cm depth cell, in world up.
+        if (guia) mid=mid+light.project({0,.10f,0});
         // Overlap the end of each strip for bilinear filtering and the two nearest mips.
         const int first = std::max(0, (row - Border + Rows) / Rows - 1);
         const int last = std::min(blocks - 1, (row + Border) / Rows);
@@ -219,34 +299,49 @@ void render(const std::string &out, const Sun &light, const std::vector<Sample> 
                               Vec{-.017f,.049f,0}, Vec{.017f,-.049f,0}})
                 hits += light.blocked(p + delta);
             coverage += hits;
+            if (guia) {
+                road[row*W+x]=uint8_t((hits*218+2)/4);
+                continue;
+            }
             for (int block = first; block <= last; ++block) {
                 int y = row - block * Rows + Border;
                 tex.at(y * width + block * W + x) = uint8_t((hits * 255 + 2) / 4);
             }
         }
     }
+    if (guia) pack_loop(tex,road,stop,width);
     std::ofstream file(out, std::ios::binary);
     file.exceptions(std::ios::badbit | std::ios::failbit);
     file.write(reinterpret_cast<const char *>(tex.data()), tex.size());
-    std::cout << " " << int(coverage * 25 / (W * (blocks * Rows + 2 * Border))) << "%";
+    file.close();
+    std::cout << " " << int(coverage * 25 / (W * (stop-start))) << "%";
 }
 
 void bake(const std::string &folder, const std::string &key, const Canopy &forest) {
     Input input(folder + "/" + key + ".course");
     auto length = input.read<float>();
     std::array<Vec,3> directions{input.read<Vec>(),input.read<Vec>(),input.read<Vec>()};
-    auto count = input.read<uint32_t>();
+    const bool guia=key=="trk15";
+    if (!(length>1 && length<=Pitch*Rows*64))
+        throw std::runtime_error("Unsupported road length");
+    auto count = input.count(100000);
     std::vector<Sample> path;
     for (unsigned i = 0; i < count; ++i)
         path.push_back(input.read<Sample>());
+    if (path.size()<2 || (guia && (path.front().centre-path.back().centre).dot(
+            path.front().centre-path.back().centre)>.0001f))
+        throw std::runtime_error("Incomplete road path");
     std::array<std::vector<Transform>,4> groups;
     std::array<uint32_t,2> species{};
     for (int k : {0,1,2,3}) {
         count=input.read<uint32_t>();
+        if (count>1000000 || (guia && ((k==0 || k==2) != (count!=0))))
+            throw std::runtime_error("Invalid road caster count");
         if (count && k<2)species[k]=input.read<uint32_t>();
         for(unsigned i=0;i<count;++i)groups[k].push_back(input.read<Transform>());
     }
-    std::cout << key;
+    const auto geometry=input.in.tellg();
+    std::cout << key << std::flush;
     const std::array<std::string,3> times{"day","dusk","dawn"};
     // Only the current projection is resident. City shops, trees and
     // poles use exactly the same coordinate system as the four road taps.
@@ -257,7 +352,11 @@ void bake(const std::string &folder, const std::string &key, const Canopy &fores
             if(k>=2)light.building(xf);
             else light.tree(xf,forest,forest.models.at(species[k]));
         }
-        render(folder+"/"+key+"_sun_"+times[t]+".raw",light,path,length);
+        if (guia) {
+            input.in.seekg(geometry);
+            light.city(input);
+        }
+        render(folder+"/"+key+"_sun_"+times[t]+".raw",light,path,length,guia);
     }
     std::cout << std::endl;
 }

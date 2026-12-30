@@ -3,7 +3,7 @@ extends TestCase
 
 
 func test_sun_maps_match_each_course_and_time_of_day() -> void:
-	for course: Dictionary in TrackCatalog.every():
+	for course: Dictionary in TrackCatalog.every() + [TrackCatalog.MACAU]:
 		var key := TrackCatalog.file_key(course)
 		var path := TrackCatalog.build_path(course)
 		for light: String in ["day", "dusk", "dawn"]:
@@ -18,6 +18,48 @@ func test_sun_maps_match_each_course_and_time_of_day() -> void:
 				var a := image.get_region(Rect2i((block - 1) * step, RoadSun.ROWS, step, apron))
 				var b := image.get_region(Rect2i(block * step, 0, step, apron))
 				check(a.get_data() == b.get_data(), "%s same texels at strip %d" % [key, block])
+
+
+func test_guia_wrap_and_shadow_witnesses() -> void:
+	var lap := TrackCatalog.build_path(TrackCatalog.MACAU)
+	check(lap.positions[0] == lap.positions[-1], "Guia exports the last segment back to the grid")
+	var rows := roundi(lap.length / RoadSun.STEP)
+	# Interior intersections from independent day, sunset and sunrise
+	# rays at both Alameda decks and the two São Francisco crossings.
+	var casts := {
+		"day": [1348., 1416., 1928., 2010.],
+		"dusk": [1357., 1425., 1887., 1967.],
+		"dawn": [1342., 1411., 1952., 2057.],
+	}
+	for hour: String in casts:
+		var map := RoadSun.new()
+		map.length = lap.length
+		map.image = load(GuiaScenery.PREFIX + "sun_" + hour + ".res") as Image
+		check(map.image != null, "Guia " + hour)
+		if map.image == null:
+			continue
+		var data := map.image.get_data()
+		var valid := data.has(0) and data.has(218)
+		for shade in data:
+			if shade > 218:
+				valid = false
+				break
+		check(valid, "Guia " + hour + " uses the full 0–218 range, with a residual sky fill")
+		var width := map.image.get_width()
+		# The final block is partial. Verify the real loop end, distinct
+		# from the joins between full strips tested above.
+		for offset in range(-RoadSun.BORDER, RoadSun.BORDER):
+			var first := (RoadSun.BORDER + offset) * width
+			var last := (RoadSun.BORDER + posmod(rows + offset, RoadSun.ROWS)) * width
+			last += ((rows + offset) / RoadSun.ROWS) * RoadSun.WIDTH
+			check(data.slice(first, first + RoadSun.WIDTH) == data.slice(last, last + RoadSun.WIDTH),
+				"Guia %s wraps at the start line, row %d" % [hour, offset])
+		for s: float in casts[hour]:
+			check(map.sample(s, 0.) > .78, "Guia %s deck shadow at %.0f m" % [hour, s])
+		if hour == "day":
+			check(map.sample(1357., 0.) < .1, "the daytime shadow falls before the first deck")
+		if hour == "dawn":
+			check(map.sample(1887., 0.) < .2, "the western viaduct shadow has moved away at dawn")
 
 
 func test_road_and_body_share_shadow_in_reverse_and_on_later_laps() -> void:

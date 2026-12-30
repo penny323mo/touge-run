@@ -95,9 +95,10 @@ func _ready() -> void:
 
 ## The contact card follows chassis yaw and road grade. Only extend it when
 ## there is direct sunlight and no real-time shadow map.
-func set_sun_shadow(direction: Vector3, opacity: float) -> void:
-	_sun_cast = opacity
-	if opacity <= 0.0:
+func set_sun_shadow(direction: Vector3, opacity: float, city_cover := false) -> void:
+	# Static city shade is baked even when the car has a real shadow.
+	_sun_cast = .48 if city_cover and opacity<=0. else opacity
+	if _sun_cast <= 0.0:
 		# A quality change can replace baked light with real shadows mid-corner.
 		if _shadow_mix > 0.0:
 			_apply_sun_cover(0.0)

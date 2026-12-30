@@ -25,8 +25,8 @@ func prepare(spec: CarSpec, look: Dictionary) -> void:
 		spin_nodes.append(pivot.get_node("Spin"))
 
 
-func set_sun(direction: Vector3, cast: float, lit: bool) -> void:
-	_cast = cast > 0.0
+func set_sun(direction: Vector3, cast: float, lit: bool, city_cover := false) -> void:
+	_cast = cast > 0.0 or city_cover
 	_lit = lit
 	shadow.set_shader_parameter("to_sun", direction)
 	shadow.set_shader_parameter("cast_strength", cast)

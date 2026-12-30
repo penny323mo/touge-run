@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled;
+render_mode unshaded, cull_disabled, alpha_to_coverage;
 // The surface normals face out from the branch, not the camera. The bark
 // and the dusting use separate responses to sun and overcast skylight.
 #include "shop_light.gdshaderinc"
@@ -119,4 +119,6 @@ void fragment() {
 	ALBEDO = result;
 	ALPHA = mix(1.,coverage,leaf)*fade;
 	ALPHA_SCISSOR_THRESHOLD = .31;
+	ALPHA_ANTIALIASING_EDGE = .19;
+	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(branch, 0));
 }

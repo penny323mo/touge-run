@@ -124,7 +124,6 @@ for i in np.argsort(abs(k))[-8:]: print(i,round(i*dist[-1]/n,1),track[i].round(3
 # Grid with a conservative road cut. GIS building footprints, not the centre
 # of each building, determine whether a tree has room to grow.
 from shapely import STRtree
-from scipy.ndimage import gaussian_filter
 from PIL import Image,ImageDraw
 cell=7
 ox,oz=np.floor(xz.min(0))-425
@@ -179,44 +178,9 @@ for area_id in (1866845042,1287254020):
 save(scratch/'woods.json',np.round(woods,3).tolist())
 print('trees',len(woods))
 
-# Rasterize sun-projected building outlines and broken crowns in plan, then
-# sample a narrow atlas along the road. Each tile covers 10.24 m laterally.
-# Clamp the two wide verges in the shader so they cannot read a neighbour.
-r=2
-extent=(int(gx.ptp()*r) if hasattr(gx,'ptp') else int(np.ptp(gx)*r),int(np.ptp(gz)*r))
-def polygon(coords, value=218):
-    draw.polygon([((x-ox)*r,(z-oz)*r) for x,z in coords],fill=value)
-rows=int(np.ceil(result['length']/.16/1016))
-at_m=np.clip((np.arange(rows*1016)+.5)*.16,0,result['length'])
-smp=interp(np.vstack([track,track[0]]),np.linspace(0,result['length'],len(track)+1),at_m)
-lat=(np.arange(64)+.5-32)*.16
-xx=(smp[:,0:1]+np.cos(smp[:,4:5])*lat-ox)*r
-zz=(smp[:,2:3]-np.sin(smp[:,4:5])*lat-oz)*r
-for key,elev,az in [('day',35,-56),('dusk',12,177.5),('dawn',8.5,-23)]:
-    shift=-np.array([np.sin(np.radians(az)),np.cos(np.radians(az))])/np.tan(np.radians(elev))
-    image=Image.new('L',extent)
-    draw=ImageDraw.Draw(image)
-    for _,_,h,_,pts in lots:
-        ring=np.array(pts)
-        offset=shift*min(h,120)
-        polygon(ring+offset)
-        for u,v in zip(ring,np.roll(ring,1,axis=0)):
-            polygon([u,v,v+offset,u+offset])
-    for side in [-1,1]:
-        for i in range(-87,80,3):
-            base=xz[i]+side*edge[i]*1.38
-            along=-np.array([np.sin(angles[i]),np.cos(angles[i])])*7
-            roof=np.array([base,base+side*edge[i]*1.7,base+side*edge[i]*1.7+along,base+along])
-            polygon(roof+shift*(8 if side==-1 else 12))
-    for x,y,z,h,_,spread in woods:
-        for leaf in range(9):
-            cx,cz=(np.array([x-ox,z-oz])+shift*h*rng.uniform(.58,.9)+rng.normal(0,h*.119,2))*r
-            radius=h*spread*r*rng.uniform(.062,.146)
-            draw.ellipse((cx-radius,cz-radius,cx+radius,cz+radius),fill=153)
-    values=np.array(image)[zz.astype(int),xx.astype(int)]
-    values=gaussian_filter(values.astype(float),1.2).astype(np.uint8)
-    atlas=np.hstack([values[np.clip(i*1016+np.arange(-4,1020),0,len(values)-1)] for i in range(rows)])
-    (scratch/(key+'.raw')).write_bytes(atlas.tobytes())
+# The C++ road projector now uses the final graded meshes, including
+# the two-storey junctions, and the alpha masks of the surviving trees.
+# Run tools/sunlight/build.sh --guia --write after Godot conversion.
 
 # A reconstructible land-use layer. Polygons crossing the bounding box are
 # clipped to a local tile, then rasterized offline, never streamed from OSM.

@@ -102,7 +102,7 @@ async function run() {
       });
     }
     assert.deepEqual(report.canvas, [2532, 1170]);
-    assert(report.initial.render_scale === 1 && report.initial.msaa === 1 && !report.initial.glow && !report.initial.shadows);
+    assert(report.initial.render_scale === 1 && report.initial.msaa === 2 && !report.initial.glow && !report.initial.shadows);
     assert(report.frameCount > 100);
     assert.equal(report.trace.linkProgram.filter(t => t < 22000).length, 0, 'cold shader after race start');
     assert.equal(report.trace.compileShader.filter(t => t < 22000).length, 0);

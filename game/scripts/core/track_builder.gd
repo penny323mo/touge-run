@@ -861,13 +861,19 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: Sig
 		if _in_tunnel(path, i):
 			i += int(theme["lamp_step"])
 			continue
-		var r := path.right(i)
-		var basis := Basis(Vector3.UP, path.headings[i])
+		# The regular 28 m grid puts one pair directly in the entrance
+		# of Xin Hua. Move that station to a parking aisle on both laps.
+		# The pool, road reflection and light source share the new sample.
+		var at := i
+		if _def.get("guia",false) and absf(path.positions[i].z+296.7)<1.5 and absf(path.positions[i].x+23.72)<7.:
+			at += 5 if path.positions[i+1].x > path.positions[i].x else -5
+		var r := path.right(at)
+		var basis := Basis(Vector3.UP, path.headings[at])
 		# Paired, cool floodlights frame the city race circuit. Downtown keeps
 		# its staggered, sodium-coloured street lights.
 		for j in (2 if stadium else 1):
 			var side := -1.0 if (k + j) % 2 == 0 else 1.0
-			var base := path.positions[i] + r * (path.rail(i) + 0.65) * side
+			var base := path.positions[at] + r * (path.rail(at) + 0.65) * side
 			var source := base - r * side * 0.85 + Vector3.UP * 6.4
 			var check_at := base + Vector3.UP*1.45 if not path.widths.is_empty() else base
 			if signs != null and signs.clearance(check_at) < 1.0:
@@ -881,8 +887,8 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: Sig
 			poles.append(Transform3D(basis, base + Vector3.UP * 3.2))
 			heads.append(Transform3D(basis, source))
 			if lit and wet != null:
-				wet.add_lamp(path.distance_at(i), source)
-		pools.append(Transform3D(basis.rotated(basis.x, -PI * 0.5), path.positions[i] + Vector3.UP * 0.06))
+				wet.add_lamp(path.distance_at(at), source)
+		pools.append(Transform3D(basis.rotated(basis.x, -PI * 0.5), path.positions[at] + Vector3.UP * 0.06))
 		k += 1
 		i += int(theme["lamp_step"])
 	var pole := BoxMesh.new()

@@ -28,6 +28,8 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 		track.add_child(cell)
 	var shell := ShaderMaterial.new()
 	shell.shader = load("res://game/assets/shaders/guia.gdshader")
+	shell.set_shader_parameter("arcade_light", ImageTexture.create_from_image(load(PREFIX+"arcades.res") as Image))
+	shell.set_shader_parameter("aggregate", TrackBuilder.ph("asphalt_02_rough_1k.jpg"))
 	shell.set_shader_parameter("to_sun", TrackTheme.sun_direction(theme))
 	shell.set_shader_parameter("lit", theme.lamps_lit)
 	shell.set_shader_parameter("deck", TrackBuilder.ph(theme.sky))
@@ -68,7 +70,6 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	Grove.cells(track, woods, "GuiaHill", canopy)
 	track.set_meta("shutter_materials", [canopy, track.get_meta("road_material")])
 	_road_support(track, path)
-	_fortress(track, theme.lamps_lit)
 	_grid(track, path)
 	var forward := path.reversed() if def.get("reverse_sun", false) else path
 	_safety_screen(track, forward, theme)
@@ -234,10 +235,12 @@ static func _furniture(track: Node3D, path: TrackPath) -> void:
 		_flush(track, groups, "Bridge" + str(i))
 	# Retaining cuts and capstones along the climb. Leave the view across
 	# the hairpin open and the road surface continuous.
-	for bounds: Vector2 in [Vector2(2070,2420), Vector2(2600,3070), Vector2(3290,3670), Vector2(3800,4080), Vector2(4220,4450), Vector2(4650,4850)]:
+	for bounds: Vector2 in [Vector2(2226,2258), Vector2(2518,2578), Vector2(3290,3326), Vector2(3346,3404), Vector2(4278,4424), Vector2(4650,4850)]:
 		groups.clear()
 		for i in range(path.index_at(bounds.x), path.index_at(bounds.y)):
 			var h := (2.35 if bounds.x > 4600 else 3.45) + sin(i*.025)*1.12
+			if bounds.x >= 3290 and bounds.x < 3700:
+				h = 1.93 + .65*sin(i*.063)
 			var p := path.transform_at(path.distance_at(i))
 			var side := 1.0 if bounds.x > 4600 else -1.0
 			var x := (path.rail(i) + 1.17) * side
@@ -326,31 +329,6 @@ static func _safety_screen(track: Node3D, forward: TrackPath, theme: Dictionary)
 	screen.mesh = mesh.commit()
 	track.add_child(screen)
 
-
-## Taper and height follow the Cultural Affairs Bureau's published dimensions.
-## The platform, lantern and parapets are original approximations.
-static func _fortress(track: Node3D, lit: bool) -> void:
-	var centre := Vector3(25.0, 88.5, -839.0)
-	for part: Array in [[15.5, 15.5, 12.0, -6.0, "938675"], [15.8, 15.8, .82, -.12, "f1dfbc"],
-			[3.5, 2.5, 10.9, 5.45, "f3f0db"], [3.08, 3.08, .47, 10.85, "d0a64b"],
-			[2.93, 2.93, .28, 11.22, "ede9da"], [2.02, 2.02, 2.6, 12.55, "566c79"],
-			[2.32, 2.32, .22, 13.86, "202c30"], [2.28, .32, 1.12, 14.45, "e0ded1"]]:
-		var piece := MeshInstance3D.new()
-		var form := CylinderMesh.new()
-		form.bottom_radius = part[0]
-		form.top_radius = part[1]
-		form.height = part[2]
-		form.radial_segments = 24
-		form.rings = 1
-		piece.mesh = form
-		piece.position = centre + Vector3.UP * part[3]
-		var finish := TrackBuilder._flat(Color(part[4]))
-		if lit and part[4] == "566c79":
-			finish.emission_enabled = true
-			finish.emission = Color(1.0, .88, .59)
-		piece.material_override = finish
-		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		track.add_child(piece)
 
 static func _stone() -> ShaderMaterial:
 	var mat := ShaderMaterial.new()

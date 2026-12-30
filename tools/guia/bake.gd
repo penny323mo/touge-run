@@ -1,10 +1,14 @@
 extends SceneTree
 ## Godot conversion. Supply GUIA_SCRATCH containing the outputs of compile.py and landmarks.mjs.
+## Project sunlight only after the real meshes and trees have been saved.
+## Run tools/sunlight/build.sh --guia --write after either district bake.
 const PREFIX := "res://game/assets/models/trk15_"
 var scratch := OS.get_environment("GUIA_SCRATCH") + "/"
 var failed := false
 var road: Array
 var detailed_faces := 0
+var frontages := preload("res://tools/guia/frontage_rows.gd").new(self)
+const Terraces := preload("res://tools/guia/guia_terraces.gd")
 
 
 func read(name: String) -> Variant:
@@ -20,6 +24,9 @@ func _initialize() -> void:
 	var src: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://web/guia.json"))
 	road = src.samples
 	if "--district-only" in OS.get_cmdline_user_args():
+		var landscape := load(PREFIX+"terrain.res") as MeshLibrary
+		if Terraces.cut(landscape):
+			save_data(landscape,"terrain")
 		_district(src.lots)
 		var old := load(PREFIX + "woods.res") as TreeField
 		_clear_frontage(old)
@@ -42,10 +49,6 @@ func _initialize() -> void:
 			trees.transforms.append_array([column.x, column.y, column.z])
 		trees.colors.append(Color(0.79 + 0.16 * t[5], 0.93, 0.8))
 	_clear_frontage(trees)
-	for key: String in ["day", "dawn", "dusk"]:
-		var bytes := FileAccess.get_file_as_bytes(scratch + key + ".raw")
-		var image := Image.create_from_data(RoadSun.width_for(src.length), 1024, false, Image.FORMAT_R8, bytes)
-		save_data(image, "sun_" + key)
 	print("Guia bake: ", src.lots.size(), " lots, ", trees.instance_count(), " trees")
 	quit(1 if failed else 0)
 
@@ -66,7 +69,9 @@ func _terrain(grid: Dictionary) -> void:
 	st.generate_normals()
 	# Generate smooth normals on the continuous survey first. Cell edges
 	# reuse these normals, the original colours and the same triangles.
-	save_data(terrain_cells(st.commit()), "terrain")
+	var land := terrain_cells(st.commit())
+	Terraces.cut(land)
+	save_data(land, "terrain")
 
 
 ## Partition at bake time. Godot can reject terrain outside the camera
@@ -135,7 +140,20 @@ func _landmarks(models: Array) -> void:
 
 func _district(lots: Array) -> void:
 	var cells := {}
+	var hillside := preload("res://tools/guia/hillside.gd").new(self)
+	var descent := preload("res://tools/guia/descent.gd").new(self)
+	var terraces := preload("res://tools/guia/terrace_parcels.gd").new(self)
+	var fort := preload("res://tools/guia/guia_fort.gd").new(self)
+	var amity := preload("res://tools/guia/amity.gd").new(self)
+	var amaral := preload("res://tools/guia/amaral.gd").new(self)
+	var avenue := preload("res://tools/guia/avenue.gd").new(self)
+	var trade := preload("res://tools/guia/world_trade.gd").new(self)
+	var waldo := preload("res://tools/guia/waldo.gd").new(self)
+	var precinct := preload("res://tools/guia/precinct.gd").new(self)
 	for lot: Array in lots:
+		# The gate and power station have dedicated street meshes.
+		if int(lot[0]) in [405596071,192180008]:
+			continue
 		var ring := PackedVector2Array()
 		var centre := Vector2.ZERO
 		for v: Array in lot[4]:
@@ -154,11 +172,22 @@ func _district(lots: Array) -> void:
 		var seed_id := int(lot[0])
 		var base: float = lot[1]
 		var h: float = lot[2]
+		if fort.parcel(st,seed_id,ring,base,base+h) or amity.parcel(st,seed_id,ring,base,base+h):
+			continue
+		if terraces.parcel(st,seed_id,ring,base,base+h) or amaral.parcel(st,seed_id,ring,base,base+h):
+			continue
+		if avenue.parcel(st,seed_id,ring) or hillside.parcel(st,seed_id,ring,base,base+h):
+			continue
+		if descent.parcel(st,seed_id,ring,base,base+h):
+			continue
+		if waldo.parcel(st,seed_id,ring,base,base+h):
+			continue
+		if seed_id in [654134260,654134261]:
+			precinct.build(st,seed_id,ring,base,base+h)
+			continue
 		if seed_id in MANDARIN_LOTS:
 			if seed_id in [LAPA_BASE, LAPA_TOWER]:
 				_lapa(st, ring, seed_id == LAPA_TOWER, base+h)
-			elif seed_id in [WALDO_BASE, WALDO_TOWER]:
-				_waldo(st, ring, seed_id == WALDO_TOWER, base+h)
 			else:
 				_avenida_flats(st, ring, seed_id, base+h)
 			continue
@@ -170,27 +199,26 @@ func _district(lots: Array) -> void:
 		if seed_id in [646174083,696302669] and lot[3] == "unknown":
 			_shore_service(st,ring,base)
 			continue
-		if seed_id == 330914496:
-			_trade_centre(st,ring,base+h)
-			continue
-		if seed_id == 405237227:
-			_school(st,ring,base+h)
+		if trade.parcel(st,seed_id,ring,base,base+h):
 			continue
 		if seed_id == 205784414:
 			_lisboa(st,ring,base+h)
 			continue
-		if seed_id == 347053149:
-			_hill(st,ring,base+h)
-			continue
-		if seed_id == 330083734:
-			_museum(st)
-			_post_tower(st)
 		if seed_id == 1284366901 or seed_id == 1284366902:
 			_mong_son(st,ring,base+h)
 			continue
 		if seed_id in [347303891, 1316564371, 330666096]:
 			_melco(st, ring, seed_id, base, h)
 			continue
+		# A handful of small outbuildings above the fort had inherited
+		# the urban fallback (up to eight storeys). No measured heights.
+		if base > 40. and lot[3] == "unknown":
+			var footprint := 0.
+			for j in ring.size():
+				footprint += ring[j].cross(ring[(j+1)%ring.size()])
+			if absf(footprint) < 200.:
+				_shore_service(st,ring,base)
+				continue
 		var tint := [Color("d4c7b2"), Color("97b2b2"), Color("ded9cd"), Color("b7ada2"), Color("c2c6cc"), Color("ddbda7")][seed_id % 6] as Color
 		tint.a = (0.24 if seed_id % 2 == 0 else 0.54) if h > 33 else 0.77
 		var split := h > 21 and seed_id % 3 != 0
@@ -206,6 +234,14 @@ func _district(lots: Array) -> void:
 			for i in top.size():
 				ledge[i] += (top[i] - centre).normalized() * 0.24
 			_block(st, ledge, base + h - 0.52, base + h + 0.23, Color(0.78, 0.76, 0.72, 1))
+	avenue.crossing(cells)
+	var gardens := SurfaceTool.new()
+	gardens.begin(Mesh.PRIMITIVE_TRIANGLES)
+	preload("res://tools/guia/gardens.gd").new(self).build(gardens)
+	cells[Vector2i(102,3)] = gardens
+	hillside.streets(cells)
+	frontages.build(cells)
+	descent.streets(cells)
 	# Shoreline segments have their own bounds so the stand and the
 	# promenade still cull independently on the opposite side of the lap.
 	for k in 4:
@@ -218,11 +254,15 @@ func _district(lots: Array) -> void:
 	_reservoir_stand(stand)
 	cells[Vector2i(101,0)] = stand
 	var library := MeshLibrary.new()
-	for st: SurfaceTool in cells.values():
+	for key: Vector2i in cells:
+		var st: SurfaceTool = cells[key]
 		var id := library.get_last_unused_item_id()
 		library.create_item(id)
 		st.index()
-		library.set_item_mesh(id, st.commit())
+		var mesh := st.commit()
+		library.set_item_mesh(id,mesh)
+		if key.x == 102 and key.y in [0,2]:
+			library.set_item_name(id,"Alameda" if key.y == 0 else "SaoFrancisco")
 	save_data(library, "district")
 
 
@@ -254,7 +294,7 @@ func _rib(st: SurfaceTool, a: Vector2, b: Vector2, n: Vector2, lo: float, hi: fl
 	for quad: Array in [[3,2,6,7], [0,3,7,4], [2,1,5,6], [7,6,5,4], [0,1,2,3]]:
 		var face := (verts[quad[1]]-verts[quad[0]]).cross(verts[quad[2]]-verts[quad[0]]).normalized()
 		st.set_normal(-face)
-		st.set_color(tint.darkened(.47) if face.y > .5 else tint)
+		st.set_color(tint.darkened(.12 if tint.a<.705 and tint.a>.6 else .29) if face.y > .5 else tint)
 		for k: int in [0,1,2,0,2,3]:
 			st.add_vertex(verts[quad[k]])
 
@@ -322,17 +362,12 @@ func _melco(st: SurfaceTool, ring: PackedVector2Array, id: int, base: float, h: 
 				var v := a.lerp(b,float(j)/panes)
 				_rib(st,v,v+u*(.21 if j%5==0 else .074),n,bottom,roof-6.2,.22,Color("19212b"))
 	if works:
-		_carpark(st)
 		_markings(st)
 
 
-func _carpark(st: SurfaceTool) -> void:
-	# Rounded parking corner visible past Cheong Long. The uncut outline
-	# of way 330666100 intersects the race rail at 4522 m. Keep the
-	# podium inside the block and clear the narrowest street-side corner.
-	var arc := PackedVector2Array([Vector2(793,-1386),Vector2(796,-1390),Vector2(799,-1393),Vector2(802,-1393.6),Vector2(805,-1393),Vector2(808,-1391.5),Vector2(812,-1391),Vector2(816,-1393),Vector2(823,-1388),Vector2(822,-1382),Vector2(804,-1374)])
-	if Geometry2D.is_polygon_clockwise(arc):
-		arc.reverse()
+func _carpark(st: SurfaceTool,arc: PackedVector2Array) -> void:
+	# Preserve the parking decks and window bands on the adjusted
+	# D. Maria II footprint (330666100), without a second tower inside.
 	_block(st,arc,9,84.3,Color("2f2a26"))
 	for i in arc.size():
 		var a := arc[i]
@@ -404,10 +439,71 @@ func _clear_frontage(old: TreeField) -> void:
 				if Vector2(loc.x,loc.z).distance_squared_to(palm) < .025:
 					omit = true
 					break
+		# Keep the bridge supports, lobby doors, and public terrace open.
+		if loc.z > -385. and loc.z < -197. and (absf(loc.x+153.) < 3.75 or absf(loc.x+221.5) < 3.75):
+			omit = true
+		if loc.z > -323 and loc.z < -302. and absf(loc.x+283.) < 38.:
+			omit = true
+		if loc.z > -289. and loc.z < -247. and absf(loc.x+408.) < 36.:
+			omit = true
+		if loc.x < -657 and loc.x > -720 and loc.z > -366 and loc.z < -287:
+			omit = true
+		# Gate, pedestrian crossing and the two porte-cocheres.
+		if absf(loc.x+189.07)<.15 and (absf(loc.z+308.08)<.15 or absf(loc.z+284.55)<.15):
+			omit=true
+		if Vector2(loc.x-222.791,loc.z+356.651).length_squared()<.04 or Vector2(loc.x+21.118,loc.z+307.547).length_squared()<.04:
+			omit=true
+		# Fuel forecourt and entrance to the pedestrian underpass.
+		if Vector2(loc.x+69.074,loc.z+282.788).length_squared()<.04 or Vector2(loc.x-50.868,loc.z+308.571).length_squared()<.04:
+			omit=true
+		# Service lanes 330914471 and 408278888 on either side of the
+		# forecourt are paved. Keep the continuous treeline across the road.
+		if ((loc.x>16. and loc.x<54.) or (loc.x>-144. and loc.x< -73.)) and absf(loc.z+308.4)<1.9:
+			omit = true
+		# Way 654134262, including its two approaches. Street trees do
+		# not grow in the parking bays or the drop-off lane.
+		if loc.x > -67. and loc.x < 16. and loc.z < -303.2 and loc.z > -314.1:
+			omit = true
+		# The hospital driveway, pedestrian terraces and heritage steps
+		# must stay clear. Trees still follow the mapped park opposite.
+		if loc.x > -450. and loc.x < -48. and loc.z < -550.:
+			for k in range(1164,1375,2):
+				var p: Array = road[k]
+				var d := Vector2(loc.x-p[0],loc.z-p[2])
+				var x := d.dot(Vector2(cos(p[4]),-sin(p[4])))
+				if x < -3.5 and d.length_squared() < (240. if k<1252 else 336.):
+					omit = true
+					break
+		if loc.x > -178 and loc.x < -128 and loc.z < -721 and loc.z > -773:
+			var q := Vector2(loc.x,loc.z)
+			for seg: Array in [[Vector2(-140.72,-762.0),Vector2(-144.97,-751.45)],[Vector2(-144.97,-751.45),Vector2(-151.2,-731.32)]]:
+				if Geometry2D.get_closest_point_to_segment(q,seg[0],seg[1]).distance_to(q)<4.44:
+					omit=true
+		if loc.x > -145. and loc.x < -23. and loc.z < -757. and loc.z > -891.:
+			var xz := Vector2(loc.x,loc.z)
+			if Terraces.limit(xz,loc.y) < loc.y-.04:
+				omit = true
+			for street: Array in Terraces.SIDE_STREETS:
+				if Geometry2D.get_closest_point_to_segment(xz,street[0],street[1]).distance_to(xz) < 4.75:
+					omit=true
+		# One trunk intersected the recessed gate behind the mosque wall.
+		if Vector2(loc.x-721.8,loc.z+1320.7).length_squared()<.4:
+			omit=true
+		if frontages.occupied(Vector2(loc.x,loc.z)) or Terraces.reservoir_corridor(Vector2(loc.x,loc.z)):
+			omit = true
 		if not omit:
 			keep.transforms.append_array(old.transforms.slice(i*12,i*12+12))
 			keep.colors.append(old.colors[i])
 	print("Trees removed from apron: ", old.instance_count()-keep.instance_count())
+	# Planted islands bracket the Judiciary car park. Place actual crowns
+	# on the raised bed, after removing the old street row in this strip.
+	# The same exclusion includes these two anchors on a repeated bake.
+	for island: Vector4 in [Vector4(-60.8,-306.9,3.41,.73),Vector4(10.8,-306.9,4.04,2.29)]:
+		var axes := Basis(Vector3.UP,island.w).scaled_local(Vector3(.81,1.,.69)*island.z)
+		var anchor := Vector3(island.x,road[613][1]+.545,island.y)
+		for column: Vector3 in [axes.x,axes.y,axes.z,anchor]:
+			keep.transforms.append_array([column.x,column.y,column.z])
+		keep.colors.append(Color(.902,.943,.785))
 	_trim_verge(keep)
 	save_data(keep,"woods")
 
@@ -467,7 +563,7 @@ func _works_name(st: SurfaceTool, a: Vector2, b: Vector2, n: Vector2) -> void:
 	_letter(st,mid,n,24.05,.81,"昌 龍 工 業 大 廈",Color("781f16"),2.05,1.55)
 
 
-func _letter(st: SurfaceTool, mid: Vector2, n: Vector2, y: float, offset: float, text: String, paint: Color, sx: float, sy: float) -> void:
+func _letter(st: SurfaceTool, mid: Vector2, n: Vector2, y: float, offset: float, text: String, paint: Color, sx: float, sy: float, weight := 750) -> void:
 	var font := FontFile.new()
 	var source := OS.get_environment("GUIA_FONT")
 	if source.is_empty():
@@ -479,7 +575,7 @@ func _letter(st: SurfaceTool, mid: Vector2, n: Vector2, y: float, offset: float,
 	# field of view those hairlines disappear between adjacent pixels.
 	var lettering := FontVariation.new()
 	lettering.base_font = font
-	lettering.variation_opentype = {0x77676874: 750} # wght
+	lettering.variation_opentype = {0x77676874: weight} # wght
 	var mesh := TrackBuilder.sign_text_mesh(text,lettering)
 	mesh.curve_step = 2.0
 	var data := mesh.get_mesh_arrays()
@@ -499,12 +595,10 @@ func _letter(st: SurfaceTool, mid: Vector2, n: Vector2, y: float, offset: float,
 # Join them at one elevation instead of extruding both down to the street.
 const LAPA_BASE := 192179908
 const LAPA_TOWER := 330914500
-const WALDO_BASE := 205784420
-const WALDO_TOWER := 1201888818
 const NAM_FONG := 330914476
 const YUEN_YEUNG := 330914498
 const YUEN_TOWER := 330914484
-const MANDARIN_LOTS := [LAPA_BASE,LAPA_TOWER,WALDO_BASE,WALDO_TOWER,NAM_FONG,205784409,330914487,330914490,YUEN_YEUNG,YUEN_TOWER]
+const MANDARIN_LOTS := [LAPA_BASE,LAPA_TOWER,NAM_FONG,205784409,330914487,330914490,YUEN_YEUNG,YUEN_TOWER]
 # The hotel entrance has palms among the broad-leaved street trees.
 # Anchors are in map metres, paired with the TreeField points they replace.
 const ENTRANCE_TREES := [Vector2(255.5,-350.2),Vector2(245.9,-342.9),Vector2(226.5,-328.7),
@@ -744,73 +838,6 @@ func _hotel_palm(st: SurfaceTool, p: Vector2, seed_id: int) -> void:
 			prev = at
 
 
-func _waldo(st: SurfaceTool, ring: PackedVector2Array, tower: bool, roof: float) -> void:
-	var grey := Color("9e9e9f")
-	var blue := Color("324b61")
-	var granite := Color("382f31")
-	var bronze := Color("b59864")
-	var light := Color("ffd665")
-	light.a = .817
-	var tile := Color("ddd9cd")
-	tile.a = .894
-	var join := 27.91
-	_block(st,ring,join if tower else -3.,roof,blue if tower else granite)
-	for i in ring.size():
-		var a := ring[i]
-		var b := ring[(i+1)%ring.size()]
-		var u := a.direction_to(b)
-		var n := Vector2(u.y,-u.x)
-		var w := a.distance_to(b)
-		if tower:
-			var columns := maxi(4,roundi(w/2.46))
-			_rooms(st,a+n*.055,b+n*.055,join,roof,columns,10,blue)
-			for j in 11:
-				var y := lerpf(join,roof,j/10.)
-				_rib(st,a,b,n,y-.14,y+.64,.32,grey)
-			for j in columns+1:
-				var p := a.lerp(b,float(j)/columns)
-				_rib(st,p-u*.046,p+u*.046,n,join,roof,.12,Color("5a6c77"))
-			_rib(st,a,b,n,roof-.84,roof+.67,.65,Color("c6c3b7"))
-			continue
-		if n.x < .12:
-			continue
-		var bays := maxi(3,roundi(w/5.2))
-		_shopfront(st,a,b,n,bays,8.55,bronze)
-		for j in bays+1:
-			var p := a.lerp(b,float(j)/bays)
-			_rib(st,p-u*.5,p+u*.5,n,2.22,8.58,2.41,granite)
-			_rib(st,p-u*.42,p+u*.42,n,2.43,3.28,2.48,Color("5f5651"))
-			_rib(st,p-u*.44,p+u*.44,n,7.91,8.19,2.47,bronze)
-		_rib(st,a,b,n,8.55,9.02,2.89,Color("28272a"))
-		_rib(st,a,b,n,9.02,join,2.81,grey)
-		_rib(st,a,b,n,join-.71,join+.04,2.93,Color("494447"))
-		var turn := w > 40.
-		var corner := b if turn else a
-		# A wrapped, scalloped return above the sheltered entrance.
-		var left := b-u*17.4 if turn else a-u*2.81
-		var right := b+u*2.81 if turn else b
-		_rib(st,left,right,n,9.21,join-.94,3.,tile)
-		var panel := left.lerp(right,.50)
-		if turn:
-			_rib(st,left,right-u*3.36,n,10.,join-2.7,3.12,Color("514847"))
-			_letter(st,panel-u*1.73,n,20.2,3.22,"華 都 酒 店",light,2.37,2.96)
-			_letter(st,panel-u*1.73,n,15.34,3.22,"WALDO",light,2.01,2.26)
-			_rib(st,a,b-u*17.48,n,11.64,22.93,2.89,blue)
-			for j in 6:
-				var p := a.lerp(b-u*17.43,j/5.)
-				_rib(st,p-u*.17,p+u*.17,n,11.52,23.11,3.06,Color("e2dfd6"))
-		else:
-			for j in 4:
-				_letter(st,corner+u*3.27,n,23.12-3.26*j,3.08,"華都酒店"[j],light,2.60,2.81)
-			for k in 2:
-				var pos := corner+u*(9.75+6.34*k)
-				_rib(st,pos,pos+u*5.74,n,10.5,24.66,3.08,Color("59513e"))
-				_rib(st,pos+u*.24,pos+u*5.50,n,10.8,24.36,3.16,Color("353736"))
-				for blade in 9:
-					var pin := pos+u*(.43+blade*.59)
-					_rib(st,pin,pin+u*.16,n,10.8,24.36,3.42,bronze)
-
-
 # The two buildings flanking Waldo carry housing above a low commercial
 # frontage. Align the return around each bend using the actual lot edges.
 func _avenida_flats(st: SurfaceTool, ring: PackedVector2Array, id: int, roof: float) -> void:
@@ -872,75 +899,14 @@ func _avenida_flats(st: SurfaceTool, ring: PackedVector2Array, id: int, roof: fl
 		_rib(st,a,b,n,roof-.65,roof,.61,paint)
 
 
-# All coordinates below are metres in the same map as the timed line.
-# Each site is authored independently and merged into its district cell.
-func _trade_centre(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
-	var red := Color("a42939")
-	var silver := Color("d7d2bf")
-	var ice := Color("394e5b")
-	_block(st,ring,-3,10.2,Color("3c4147"))
-	var tower := PackedVector2Array([Vector2(83,-276),Vector2(91,-281.85),Vector2(99,-282.42),Vector2(109,-282.22),Vector2(108.7,-254.58),Vector2(83,-255)])
-	_block(st,tower,10,roof,red)
-	var a := tower[2]
-	var b := tower[3]
-	var n := Vector2(0,-1)
-	_rib(st,tower[1],a,n,9,56,.24,ice)
-	for j in 3:
-		var v := tower[1].lerp(a,j/3.0)
-		_rib(st,v,v+Vector2(.24,0),n,4,56,.53,silver)
-	for j in 3:
-		var start := a.lerp(b,j/3.0)+Vector2(.23,0)
-		for floor_id in 13:
-			var y := 10.6+floor_id*3.88
-			_rib(st,start,start+Vector2(2.87,0),n,y,y+2.94,.06,ice)
-	# The return faces the driver coming out of Mandarin. Its lower
-	# section is a party wall with the hotel, not a street-level lobby.
-	var side := b.direction_to(tower[4])
-	var outward := Vector2(side.y,-side.x)
-	var jamb := Color("922038")
-	var rim := Color("bd4250")
-	var edge_start := b+side*1.46
-	var end := tower[4]-side*1.41
-	_rooms(st,edge_start+outward*.074,end+outward*.074,20.38,roof-2.16,7,11,Color("21242b"))
-	for i in 8:
-		var centre := edge_start.lerp(end,i/7.)
-		_rib(st,centre-side*.27,centre+side*.27,outward,20.34,roof-.72,.61,jamb)
-		_rib(st,centre-side*.24,centre+side*.24,outward,20.34,roof-.71,.64,red)
-	for i in 12:
-		var y := lerpf(20.38,roof-2.16,i/11.)
-		_rib(st,edge_start,end,outward,y-.32,y+.62,.58,red)
-		_rib(st,edge_start,end,outward,y+.51,y+.61,.66,rim)
-	# Wrap the white ledges around the drum of the street corner.
-	var left := tower[0]
-	var right := tower[1]
-	for k in 7:
-		var u := k/7.
-		var v := (k+1)/7.
-		var bulge := Vector2(-.64,-.77)
-		var edge := left.lerp(right,u)+bulge*(1.18*sin(PI*u))
-		var next := left.lerp(right,v)+bulge*(1.18*sin(PI*v))
-		var axis := edge.direction_to(next)
-		var face := Vector2(axis.y,-axis.x)
-		_rib(st,edge,next,face,10.03,roof-.9,.21,ice if k>2 and k<5 else red)
-		for i in 13:
-			var y := 11.0+i*3.86
-			_rib(st,edge-axis*.058,next+axis*.058,face,y,y+.51,.93,silver)
-	# A tall glazed centre bay splits the paired red wings.
-	var shaft := tower[1].lerp(b,.49)
-	_rib(st,shaft-Vector2(1.17,0),shaft+Vector2(1.17,0),n,3.2,roof-.58,.76,Color("28292d"))
-	_rib(st,shaft-Vector2(.92,0),shaft+Vector2(.92,0),n,3.2,roof-.58,.83,ice)
-	_rib(st,b-Vector2(.77,0),b,n,3.2,roof,1.1,red)
-	_rib(st,tower[1],b,n,9.66,10.09,2.,silver)
-	_letter(st,Vector2(99.6,-282.42),n,63.1,.72,"WTC",silver,8.3,13.3)
-	_letter(st,Vector2(99.6,-282.42),n,9.05,.57,"世界貿易中心",silver,2.1,1.8)
-
-
 func _school(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
 	var rose := Color("dfa9a2")
 	var jade := Color("245d55")
 	var ivory := Color("eee6de")
 	_block(st,ring,-5,roof,rose)
 	for i in ring.size():
+		if i in [1,2,3,20,21]:
+			continue  # Near classroom wings are modelled in descent.gd.
 		var a := ring[i]
 		var b := ring[(i+1)%ring.size()]
 		var n := Vector2(b.y-a.y,a.x-b.x).normalized()
@@ -1092,42 +1058,6 @@ func _lisboa(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
 		for k in 5:
 			var post := Vector3(a.x+k*1.4,4.89,-287.12)
 			_tube(st,post,post+Vector3.UP*.79,.039,steel)
-
-
-func _hill(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
-	# Hospital-side wall on the approach to Maternity.
-	_block(st,ring,13,roof,Color("dbcfc1"))
-	for i in ring.size():
-		var a := ring[i]
-		var b := ring[(i+1)%ring.size()]
-		if a.distance_to(b)<4.5:
-			continue
-		var n := Vector2(b.y-a.y,a.x-b.x).normalized()
-		for j in 11:
-			var y := 32.8+j*3.82
-			_rib(st,a,b,n,y,y+1.42,.07,Color("3b5050"))
-			_rib(st,a,b,n,y-.23,y,.41,Color("aba799"))
-		_rib(st,a,b,n,30.1,31.62,.51,Color("35675c"))
-
-
-func _museum(st: SurfaceTool) -> void:
-	# CTT museum portico. Reserve the road envelope where the raw parcel
-	# extends into the racing surface. Model the recessed glass entrance.
-	var stone := Color("d8c7b8")
-	var blue := Color("203466")
-	var a := Vector2(792,-1329)
-	var u := Vector2(.89,.456).normalized()
-	var n := Vector2(-u.y,u.x)
-	var b := a+u*36
-	_block(st,PackedVector2Array([a,a-n*11,b-n*11,b]),11,45,stone)
-	_rib(st,a,b,n,23.5,31,.17,Color("203a4c"))
-	_rib(st,a,b,n,31,39.7,2.1,stone)
-	for i in [0,11,23,35]:
-		_rib(st,a+u*i,a+u*(i+1),n,18,32,2.1,stone)
-	_rib(st,a+u*22,b,n,19,30,2.36,stone)
-	_letter(st,a+u*29,n,27,2.42,"通訊博物館",blue,2.55,2.55)
-	for i in 3:
-		_rib(st,a,a+u*22,n,19,23.25-i*.21,2.5+i*.43,Color("baa998"))
 
 
 func _mong_son(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:

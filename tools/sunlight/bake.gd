@@ -7,10 +7,17 @@ var error := false
 
 
 func _initialize() -> void:
-	if work.is_empty():
+	if not work.is_absolute_path() or not DirAccess.dir_exists_absolute(work):
+		push_error("Select an existing absolute TOUGE_SUN_STAGE directory")
 		quit(1)
 		return
-	var writing := OS.get_environment("TOUGE_SUN_MODE") == "pack"
+	var mode := OS.get_environment("TOUGE_SUN_MODE")
+	if mode not in ["export", "pack"]:
+		push_error("Use TOUGE_SUN_MODE=export or pack")
+		quit(1)
+		return
+	var courses: Array = [TrackCatalog.MACAU] if "--guia" in OS.get_cmdline_user_args() else TrackCatalog.every()
+	var writing := mode == "pack"
 	if not writing:
 		var library := load(Grove.LIBRARY) as MeshLibrary
 		var image := Image.new()
@@ -18,6 +25,10 @@ func _initialize() -> void:
 			quit(1)
 			return
 		var file := FileAccess.open(work.path_join("branches"), FileAccess.WRITE)
+		if file == null:
+			push_error("Cannot write the grove atlas")
+			quit(1)
+			return
 		file.store_32(image.get_width())
 		file.store_32(image.get_height())
 		file.store_buffer(image.get_data())
@@ -33,8 +44,8 @@ func _initialize() -> void:
 			file.store_buffer(points.to_byte_array())
 			file.store_buffer(uv.to_byte_array())
 			file.store_buffer(faces.to_byte_array())
-		file.close()
-	for course: Dictionary in TrackCatalog.every():
+		_finish(file)
+	for course: Dictionary in courses:
 		var key := TrackCatalog.file_key(course)
 		var path := TrackCatalog.build_path(course)
 		if writing:
@@ -42,12 +53,16 @@ func _initialize() -> void:
 				_pack(key + "_sun_" + time, path.length)
 		else:
 			_geometry(course, key, path)
-	print("Sunlight ", "packed" if writing else "geometry", " for ", TrackCatalog.every().size(), " courses")
+	print("Sunlight ", "packed" if writing else "geometry", " for ", courses.size(), " courses")
 	quit(1 if error else 0)
 
 
 func _geometry(course: Dictionary, key: String, path: TrackPath) -> void:
 	var out := FileAccess.open(work.path_join(key + ".course"), FileAccess.WRITE)
+	if out == null:
+		push_error("Cannot export " + key)
+		error = true
+		return
 	out.store_float(path.length)
 	for time: String in ["day", "dusk", "dawn"]:
 		var preset := TrackTheme.with_conditions(course["theme"], time, "")
@@ -55,6 +70,10 @@ func _geometry(course: Dictionary, key: String, path: TrackPath) -> void:
 	out.store_32(path.count())
 	for i in path.count():
 		out.store_buffer(PackedVector3Array([path.positions[i], path.right(i)]).to_byte_array())
+	if course.get("guia", false):
+		_guia(out, path)
+		_finish(out)
+		return
 	for name: String in ["trees", "trees_b", "buildings"]:
 		var file := "res://game/assets/models/%s_%s.res" % [key, name]
 		if not ResourceLoader.exists(file):
@@ -81,7 +100,76 @@ func _geometry(course: Dictionary, key: String, path: TrackPath) -> void:
 		var xf := PassScenery.anchor(path, i)
 		var base := xf.origin + Vector3.UP * 4.1
 		out.store_buffer(PackedVector3Array([xf.basis.x * 0.21, Vector3.UP * 8.2, xf.basis.z * 0.21, base]).to_byte_array())
+	_finish(out)
+
+
+func _finish(out: FileAccess) -> void:
+	out.flush()
+	if out.get_error() != OK:
+		push_error("Incomplete sunlight export " + out.get_path().get_file())
+		error = true
 	out.close()
+
+
+func _guia(out: FileAccess, path: TrackPath) -> void:
+	# One true closed lap, including the duplicate final station. The
+	# runtime uses the original transforms, not the standard Grove survey.
+	var grove := load(GuiaScenery.PREFIX + "woods.res") as TreeField
+	if grove == null or grove.instance_count() == 0 or grove.transforms.size() != grove.instance_count() * 12:
+		push_error("Missing Guia tree field")
+		error = true
+		return
+	out.store_32(grove.instance_count())
+	out.store_32(Grove.CROWN)
+	out.store_buffer(grove.transforms.to_byte_array())
+	out.store_32(0) # no second species
+	var track := Node3D.new()
+	var paddock := GuiaScenery._paddock(track, path)
+	var slabs := PackedVector3Array()
+	for group in paddock.values():
+		for t: Transform3D in group:
+			if minf(t.basis.x.length(), t.basis.z.length()) >= 1.4:
+				slabs.append_array(PackedVector3Array([t.basis.x, t.basis.y, t.basis.z, t.origin]))
+	track.free()
+	if slabs.is_empty():
+		push_error("Missing Guia pit slabs")
+		error = true
+		return
+	out.store_32(slabs.size() / 4)
+	out.store_buffer(slabs.to_byte_array())
+	out.store_32(0) # no standard-course posts
+	out.store_buffer("GSA1".to_ascii_buffer())
+	for layer: String in ["district", "landmarks", "terrain"]:
+		var meshes := load(GuiaScenery.PREFIX + layer + ".res") as MeshLibrary
+		if meshes == null or meshes.get_item_list().is_empty():
+			push_error("Missing Guia " + layer)
+			error = true
+			return
+		var ids := meshes.get_item_list()
+		out.store_32(ids.size())
+		for id in ids:
+			var mesh := meshes.get_item_mesh(id) as ArrayMesh
+			if mesh == null or mesh.get_surface_count() == 0:
+				push_error("Missing mesh in Guia " + layer)
+				error = true
+				return
+			out.store_32(mesh.get_surface_count())
+			for surface in mesh.get_surface_count():
+				if mesh.surface_get_primitive_type(surface) != Mesh.PRIMITIVE_TRIANGLES:
+					push_error("Non-triangle surface in Guia " + layer)
+					error = true
+					return
+				var arrays := mesh.surface_get_arrays(surface)
+				var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+				var indices := PackedInt32Array()
+				if arrays[Mesh.ARRAY_INDEX] != null:
+					indices = arrays[Mesh.ARRAY_INDEX]
+				out.store_32(points.size())
+				out.store_32(indices.size())
+				out.store_buffer(points.to_byte_array())
+				if not indices.is_empty():
+					out.store_buffer(indices.to_byte_array())
+	print("Guia road casters ", grove.instance_count(), " trees and ", slabs.size() / 4, " pit slabs plus city and terrain")
 
 
 func _pack(label: String, length: float) -> void:
@@ -107,6 +195,6 @@ func _pack(label: String, length: float) -> void:
 		error = true
 		return
 	var check := load(file) as Image
-	if check == null or check.get_data() != data:
+	if check == null or check.get_size() != image.get_size() or check.get_format() != Image.FORMAT_R8 or check.get_data() != data:
 		push_error("Sunlight roundtrip failed for " + label)
 		error = true
