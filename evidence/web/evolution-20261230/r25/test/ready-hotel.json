@@ -1,0 +1,164 @@
+{
+  "day-ground": {
+    "before": "d4f505dd172e8f8ff3042f6a801b2441dcf254fa2ee0c729d69f8be74c98b676",
+    "after": "ee41218e49e2ab7aae262c7cf0ff36c0c68a9ddc4923ae5c7e4a295c87b69517",
+    "camera": [
+      [
+        -352.0,
+        5.0,
+        -288.0
+      ],
+      [
+        -415.0,
+        61.0,
+        -212.0
+      ],
+      82.0,
+      1280,
+      1280
+    ],
+    "areas": {
+      "east_walk": {
+        "xywh": [
+          565,
+          1111,
+          70,
+          7
+        ],
+        "before": 169.91,
+        "after": 177.85,
+        "delta": 7.94,
+        "mean_absolute_change": 8.74
+      },
+      "front": {
+        "xywh": [
+          920,
+          1105,
+          56,
+          6
+        ],
+        "before": 204.72,
+        "after": 204.72,
+        "delta": 0.0,
+        "mean_absolute_change": 0.02
+      },
+      "asphalt": {
+        "xywh": [
+          164,
+          1135,
+          132,
+          18
+        ],
+        "before": 48.37,
+        "after": 48.37,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "sky": {
+        "xywh": [
+          954,
+          80,
+          88,
+          96
+        ],
+        "before": 200.87,
+        "after": 200.87,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "lantern": {
+        "xywh": [
+          802,
+          815,
+          58,
+          66
+        ],
+        "before": 122.88,
+        "after": 120.17,
+        "delta": -2.72,
+        "mean_absolute_change": 1.88
+      }
+    }
+  },
+  "night-ground": {
+    "before": "1a88591ab71aba3249a4658e8a086e4fcbc6a6619184bc30efc5d2add3a6f131",
+    "after": "b8d08c01cdff1ea4585d4604c15abcebffe6947915980cde503c6e8f8f73f2fa",
+    "camera": [
+      [
+        -352.0,
+        5.0,
+        -288.0
+      ],
+      [
+        -415.0,
+        61.0,
+        -212.0
+      ],
+      82.0,
+      1280,
+      1280
+    ],
+    "areas": {
+      "east_walk": {
+        "xywh": [
+          565,
+          1111,
+          70,
+          7
+        ],
+        "before": 61.27,
+        "after": 120.72,
+        "delta": 59.45,
+        "mean_absolute_change": 58.16
+      },
+      "front": {
+        "xywh": [
+          920,
+          1105,
+          56,
+          6
+        ],
+        "before": 85.55,
+        "after": 133.65,
+        "delta": 48.1,
+        "mean_absolute_change": 43.97
+      },
+      "asphalt": {
+        "xywh": [
+          164,
+          1135,
+          132,
+          18
+        ],
+        "before": 13.38,
+        "after": 13.38,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "sky": {
+        "xywh": [
+          954,
+          80,
+          88,
+          96
+        ],
+        "before": 26.57,
+        "after": 26.57,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "lantern": {
+        "xywh": [
+          802,
+          815,
+          58,
+          66
+        ],
+        "before": 108.55,
+        "after": 108.55,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      }
+    }
+  }
+}

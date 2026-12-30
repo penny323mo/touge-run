@@ -278,3 +278,7 @@
 ## R24　2026-12-30　友誼大馬路與松山
 
 [實景核對](../../../evidence/web/evolution-20261230/r24/REFERENCES.md) · [入口](../../../evidence/web/evolution-20261230/r24/test/street-f3c11c28.log) · [四圈](../../../evidence/web/evolution-20261230/r24/test/shipped-f3.log) · [線上資源](../../../evidence/web/evolution-20261230/r24/pages/http.json) · [主頁操作](../../../evidence/web/evolution-20261230/r24/pages/home/launcher.json) · [直接起跑](../../../evidence/web/evolution-20261230/r24/pages/direct-lap.json)。兩種相機分開列出，實機仍待驗。 [本輪紀錄](../../../evidence/web/evolution-20261230/r24/README.md)
+
+## R25　2026-12-30　澳門光照、彎道練習及手機畫質
+
+[R24 網站檔案核對](../../../evidence/web/evolution-20261230/r24/pages/media/http.json) · [R25 規格](../../../evidence/web/evolution-20261230/r25/SPEC.md) · [實際畫面與驗收](../../../evidence/web/evolution-20261230/r25/README.md) · [完整測試](../../../evidence/web/evolution-20261230/r25/test/regression-741c3ed8.log) · [入口和天橋](../../../evidence/web/evolution-20261230/r25/test/ready-lighting.log) · [內容包](../../../evidence/web/evolution-20261230/r25/test/ready-pack.json) · [練彎](../../../evidence/web/evolution-20261230/r25/test/quick-741c3ed8.log) · [畫質切換](../../../evidence/web/evolution-20261230/r25/test/phone-741c3ed8.log) · [對照頁](../../../evidence/web/evolution-20261230/r25/ready-gallery/webkit.json)

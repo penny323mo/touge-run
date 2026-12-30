@@ -1,0 +1,622 @@
+{
+  "bridge-high": {
+    "before": "bcc17d9aa599aaa8d20ee051d719a6e2be71e235234dc671c5b74318fc19bdff",
+    "after": "1f9cee6cfeeb3fa4e1ca720346891c2071c12da11e105c88ef7f3f71449f3f40",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=1404&ghost=0&time=day&weather=clear&quality=high",
+      "27.2",
+      [
+        -201.07,
+        3.55,
+        -296.47
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": true,
+        "glow": true,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": true
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          1110,
+          412,
+          70,
+          20
+        ],
+        "before": 210.1,
+        "after": 156.31,
+        "delta": -53.8,
+        "mean_absolute_change": 39.3
+      },
+      "road": {
+        "xywh": [
+          728,
+          378,
+          69,
+          32
+        ],
+        "before": 32.82,
+        "after": 32.82,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "rail_far": {
+        "xywh": [
+          949,
+          359,
+          32,
+          16
+        ],
+        "before": 195.38,
+        "after": 147.65,
+        "delta": -47.73,
+        "mean_absolute_change": 38.49
+      }
+    }
+  },
+  "bridge-low": {
+    "before": "61b968ce475b8648771c3412b93220c69aff951ba225ab19223b2689b2ab5593",
+    "after": "1c3217a79bc1a4695060e6db5bbaf4ef4aefcaeb2640a7b8916f8dd364ffb871",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=1404&ghost=0&time=day&weather=clear&quality=low",
+      "27.2",
+      [
+        -201.07,
+        3.55,
+        -296.47
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": false,
+        "glow": false,
+        "msaa": 0,
+        "render_scale": 0.75,
+        "shadows": false
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          1110,
+          412,
+          70,
+          20
+        ],
+        "before": 111.52,
+        "after": 111.52,
+        "delta": 0.0,
+        "mean_absolute_change": 0.01
+      },
+      "road": {
+        "xywh": [
+          728,
+          378,
+          69,
+          32
+        ],
+        "before": 19.44,
+        "after": 19.44,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "rail_far": {
+        "xywh": [
+          949,
+          359,
+          32,
+          16
+        ],
+        "before": 105.8,
+        "after": 105.8,
+        "delta": 0.0,
+        "mean_absolute_change": 0.01
+      }
+    }
+  },
+  "night-high": {
+    "before": "065226fc384e1c46c579b1d9e5c67226aac8e5902a143f8e363833536673fb32",
+    "after": "6fc84e793a421e18aa2f0b4b80c86c5a06e3bc97b19585ea59f06ad440ade99e",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=1404&ghost=0&time=night&weather=clear&quality=high",
+      "27.2",
+      [
+        -201.07,
+        3.55,
+        -296.47
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": true,
+        "glow": true,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          1110,
+          412,
+          70,
+          20
+        ],
+        "before": 21.97,
+        "after": 21.97,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "road": {
+        "xywh": [
+          728,
+          378,
+          69,
+          32
+        ],
+        "before": 50.77,
+        "after": 50.77,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "rail_far": {
+        "xywh": [
+          949,
+          359,
+          32,
+          16
+        ],
+        "before": 15.77,
+        "after": 15.77,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      }
+    }
+  },
+  "night-low": {
+    "before": "7db812bd069a15f3add633e1a54fd38d43ac75d4e2e4001b4a3e3026331d6052",
+    "after": "8f3251dda4fc027a1e16cf0541f19fa7d56e9ac202abfcb3dc9111080910f7f3",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=1404&ghost=0&time=night&weather=clear&quality=low",
+      "27.2",
+      [
+        -201.07,
+        3.55,
+        -296.47
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": false,
+        "glow": false,
+        "msaa": 0,
+        "render_scale": 0.75,
+        "shadows": false
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          1110,
+          412,
+          70,
+          20
+        ],
+        "before": 22.9,
+        "after": 22.9,
+        "delta": 0.0,
+        "mean_absolute_change": 0.01
+      },
+      "road": {
+        "xywh": [
+          728,
+          378,
+          69,
+          32
+        ],
+        "before": 50.74,
+        "after": 50.8,
+        "delta": 0.07,
+        "mean_absolute_change": 0.01
+      },
+      "rail_far": {
+        "xywh": [
+          949,
+          359,
+          32,
+          16
+        ],
+        "before": 17.7,
+        "after": 17.7,
+        "delta": 0.0,
+        "mean_absolute_change": 0.01
+      }
+    }
+  },
+  "overcast-high": {
+    "before": "d24d5cd651dc15ac234cb851b38265f50a9f5d3baa775f503917c101d2abe1ce",
+    "after": "ebaa24e0506ec5faf25a332e18526d13d70bdac0efd9b99470fd433f93f4aaf2",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=1404&ghost=0&time=day&weather=rain&quality=high",
+      "27.2",
+      [
+        -201.07,
+        3.55,
+        -296.47
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": true,
+        "glow": true,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": true
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          1110,
+          412,
+          70,
+          20
+        ],
+        "before": 158.26,
+        "after": 158.26,
+        "delta": 0.0,
+        "mean_absolute_change": 0.21
+      },
+      "road": {
+        "xywh": [
+          728,
+          378,
+          69,
+          32
+        ],
+        "before": 116.44,
+        "after": 116.37,
+        "delta": -0.07,
+        "mean_absolute_change": 0.82
+      },
+      "rail_far": {
+        "xywh": [
+          949,
+          359,
+          32,
+          16
+        ],
+        "before": 141.34,
+        "after": 141.41,
+        "delta": 0.07,
+        "mean_absolute_change": 0.01
+      }
+    }
+  },
+  "overcast-low": {
+    "before": "fe5a6f040fb3abd15679f1b76c61bf158ea378b662bd70f0e36924af8242cf5f",
+    "after": "518ace541da868fb7dd85b543abc40f70c2254a661d1f451df7aca1f0853eef8",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=1404&ghost=0&time=day&weather=rain&quality=low",
+      "27.2",
+      [
+        -201.07,
+        3.55,
+        -296.47
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": false,
+        "glow": false,
+        "msaa": 0,
+        "render_scale": 0.75,
+        "shadows": false
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          1110,
+          412,
+          70,
+          20
+        ],
+        "before": 109.44,
+        "after": 109.44,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "road": {
+        "xywh": [
+          728,
+          378,
+          69,
+          32
+        ],
+        "before": 96.8,
+        "after": 96.8,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "rail_far": {
+        "xywh": [
+          949,
+          359,
+          32,
+          16
+        ],
+        "before": 98.22,
+        "after": 98.22,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      }
+    }
+  },
+  "reverse-high": {
+    "before": "1b38f6af900839ae92a2369c6356079307c32a5b3aabf5fd9ce6269dbd35a0d5",
+    "after": "6eca4d52c2ca5e28dd4c6d36ff2a9cef79dc1f3e43cda0c502a003558b567eda",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=4735&ghost=0&time=day&weather=clear&quality=high&dir=rev",
+      "27.2",
+      [
+        -159.08,
+        3.62,
+        -296.52
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": true,
+        "glow": true,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": true
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          372,
+          337,
+          23,
+          10
+        ],
+        "before": 183.01,
+        "after": 115.32,
+        "delta": -67.69,
+        "mean_absolute_change": 52.3
+      },
+      "road": {
+        "xywh": [
+          601,
+          342,
+          69,
+          17
+        ],
+        "before": 36.45,
+        "after": 36.45,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "light": {
+        "xywh": [
+          259,
+          364,
+          39,
+          16
+        ],
+        "before": 194.4,
+        "after": 194.4,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      }
+    }
+  },
+  "reverse-low": {
+    "before": "adf67ca22e0d99c05dac7f4f362d80a8011ac13a8daf7391952b3028c394f506",
+    "after": "bb280d71a1998f623a40bb473784f270f62dbefc8a6c9057c08ff6f6d0591feb",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=4735&ghost=0&time=day&weather=clear&quality=low&dir=rev",
+      "27.2",
+      [
+        -159.08,
+        3.62,
+        -296.52
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": false,
+        "glow": false,
+        "msaa": 0,
+        "render_scale": 0.75,
+        "shadows": false
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          372,
+          337,
+          23,
+          10
+        ],
+        "before": 73.69,
+        "after": 73.69,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "road": {
+        "xywh": [
+          601,
+          342,
+          69,
+          17
+        ],
+        "before": 21.66,
+        "after": 21.66,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "light": {
+        "xywh": [
+          259,
+          364,
+          39,
+          16
+        ],
+        "before": 148.05,
+        "after": 148.05,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      }
+    }
+  },
+  "reverseRain-high": {
+    "before": "7f95aa6cab714d684b9c884dae03e07036d5dadd99decfe4dacb334901d71414",
+    "after": "57df55737bd1f75ac0979c95d4a7ae711a1b38e4fca23398e3d99cbc9d96fec9",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=4735&ghost=0&time=night&weather=rain&quality=high&dir=rev",
+      "27.2",
+      [
+        -159.08,
+        3.62,
+        -296.52
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": true,
+        "glow": true,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          372,
+          337,
+          23,
+          10
+        ],
+        "before": 119.14,
+        "after": 119.14,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "road": {
+        "xywh": [
+          601,
+          342,
+          69,
+          17
+        ],
+        "before": 52.7,
+        "after": 52.63,
+        "delta": -0.08,
+        "mean_absolute_change": 0.17
+      },
+      "light": {
+        "xywh": [
+          259,
+          364,
+          39,
+          16
+        ],
+        "before": 20.64,
+        "after": 20.64,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      }
+    }
+  },
+  "reverseRain-low": {
+    "before": "2ce04a131a481b983833b3dadfbe2f06a981ff77410392233d287108659c025a",
+    "after": "a0d2ee103c92220012bbc3361e1ee005c0901a08f6a50abaec1eec88f174956c",
+    "camera": [
+      "?lang=zh&track=TRK-15&car=gt&s=4735&ghost=0&time=night&weather=rain&quality=low&dir=rev",
+      "27.2",
+      [
+        -159.08,
+        3.62,
+        -296.52
+      ],
+      [
+        1280,
+        720
+      ],
+      {
+        "fx": false,
+        "glow": false,
+        "msaa": 0,
+        "render_scale": 0.75,
+        "shadows": false
+      }
+    ],
+    "areas": {
+      "shade": {
+        "xywh": [
+          372,
+          337,
+          23,
+          10
+        ],
+        "before": 123.39,
+        "after": 123.39,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "road": {
+        "xywh": [
+          601,
+          342,
+          69,
+          17
+        ],
+        "before": 52.77,
+        "after": 52.77,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      },
+      "light": {
+        "xywh": [
+          259,
+          364,
+          39,
+          16
+        ],
+        "before": 21.96,
+        "after": 21.96,
+        "delta": 0.0,
+        "mean_absolute_change": 0.0
+      }
+    }
+  }
+}

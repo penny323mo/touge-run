@@ -1,0 +1,13 @@
+bridge-high shaded rail -53.69 road 0.0
+bridge-low shaded rail 0.0 road 0.0
+night-high shaded rail 0.0 road 0.0
+night-low shaded rail 0.0 road 0.07
+overcast-high shaded rail 0.88 road 0.0
+overcast-low shaded rail 0.0 road 0.0
+reverse-high shaded rail -67.69 road 0.0
+reverse-low shaded rail 0.0 road 0.0
+reverseRain-high shaded rail 0.0 road 0.21
+reverseRain-low shaded rail 0.0 road 0.0
+portico-before.csv pool contrast 2.45 plinth day/night 47.5 19.9
+checked-light.csv pool contrast 11.65 plinth day/night 61.7 36.8
+PASS checked

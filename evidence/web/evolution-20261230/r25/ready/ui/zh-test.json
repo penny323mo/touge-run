@@ -1,0 +1,383 @@
+{
+  "route": "?lang=zh&track=TRK-01&car=gt&time=day&weather=clear",
+  "engine": "27.2",
+  "screen": {
+    "width": 844,
+    "height": 390
+  },
+  "errors": [],
+  "samples": [
+    {
+      "key": "grid",
+      "time": "2026-12-30T11:52:03Z",
+      "track": "TRK-01",
+      "race": {
+        "countdown": 3,
+        "final_ms": 0,
+        "new_record": false,
+        "penalty_ms": 0,
+        "phase": "COUNTDOWN",
+        "progress": 0,
+        "splits": [],
+        "time_ms": 0,
+        "valid": true
+      },
+      "paused": false,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "best_ms": 0,
+      "coach": {
+        "best_link": 0,
+        "confirm_switch": false,
+        "corner": "",
+        "cue": {},
+        "enabled": true,
+        "feedback": true,
+        "line": true,
+        "line_pressure": 0,
+        "pause_bend": 0,
+        "practice": false,
+        "save_failed": false,
+        "share": false
+      },
+      "speed": 0,
+      "pos": [
+        0,
+        119.78,
+        -22
+      ]
+    },
+    {
+      "key": "bend",
+      "time": "2026-12-30T11:52:03Z",
+      "track": "TRK-01",
+      "race": {
+        "countdown": 0,
+        "final_ms": 5917,
+        "new_record": false,
+        "penalty_ms": 0,
+        "phase": "RUNNING",
+        "progress": 0.0748,
+        "splits": [],
+        "time_ms": 5917,
+        "valid": true
+      },
+      "paused": true,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "best_ms": 0,
+      "coach": {
+        "best_link": 0,
+        "confirm_switch": false,
+        "corner": "",
+        "cue": {
+          "left": true,
+          "lift": false,
+          "metres": 104,
+          "target": 108,
+          "tight": false
+        },
+        "enabled": true,
+        "feedback": true,
+        "line": true,
+        "line_pressure": 1,
+        "pause_bend": 1,
+        "practice": false,
+        "save_failed": false,
+        "share": false
+      },
+      "speed": 148.46,
+      "pos": [
+        0.12,
+        118.01,
+        -160.15
+      ]
+    },
+    {
+      "key": "confirm",
+      "time": "2026-12-30T11:52:03Z",
+      "track": "TRK-01",
+      "race": {
+        "countdown": 0,
+        "final_ms": 5917,
+        "new_record": false,
+        "penalty_ms": 0,
+        "phase": "RUNNING",
+        "progress": 0.0748,
+        "splits": [],
+        "time_ms": 5917,
+        "valid": true
+      },
+      "paused": true,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "best_ms": 0,
+      "coach": {
+        "best_link": 0,
+        "confirm_switch": true,
+        "corner": "",
+        "cue": {
+          "left": true,
+          "lift": false,
+          "metres": 104,
+          "target": 108,
+          "tight": false
+        },
+        "enabled": true,
+        "feedback": true,
+        "line": true,
+        "line_pressure": 1,
+        "pause_bend": 1,
+        "practice": false,
+        "save_failed": false,
+        "share": false
+      },
+      "speed": 148.46,
+      "pos": [
+        0.12,
+        118.01,
+        -160.15
+      ]
+    },
+    {
+      "key": "back",
+      "time": "2026-12-30T11:52:03Z",
+      "track": "TRK-01",
+      "race": {
+        "countdown": 0,
+        "final_ms": 6165,
+        "new_record": false,
+        "penalty_ms": 0,
+        "phase": "RUNNING",
+        "progress": 0.0792,
+        "splits": [],
+        "time_ms": 6165,
+        "valid": true
+      },
+      "paused": true,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "best_ms": 0,
+      "coach": {
+        "best_link": 0,
+        "confirm_switch": false,
+        "corner": "",
+        "cue": {},
+        "enabled": true,
+        "feedback": true,
+        "line": true,
+        "line_pressure": 0.02,
+        "pause_bend": 1,
+        "practice": false,
+        "save_failed": false,
+        "share": false
+      },
+      "speed": 78.85,
+      "pos": [
+        1.31,
+        117.78,
+        -168.09
+      ]
+    },
+    {
+      "key": "drill",
+      "time": "2026-12-30T11:52:03Z",
+      "track": "TRK-01",
+      "race": {
+        "countdown": 3,
+        "final_ms": 0,
+        "new_record": false,
+        "penalty_ms": 0,
+        "phase": "COUNTDOWN",
+        "progress": 0,
+        "splits": [],
+        "time_ms": 0,
+        "valid": false
+      },
+      "paused": false,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "best_ms": 0,
+      "coach": {
+        "best_link": 0,
+        "confirm_switch": false,
+        "corner": "",
+        "cue": {},
+        "enabled": true,
+        "feedback": true,
+        "line": true,
+        "line_pressure": 0,
+        "pause_bend": 0,
+        "practice": true,
+        "save_failed": false,
+        "share": false
+      },
+      "speed": 0,
+      "pos": [
+        0,
+        119.4,
+        -60
+      ]
+    },
+    {
+      "key": "run-up",
+      "time": "2026-12-30T11:52:03Z",
+      "track": "TRK-01",
+      "race": {
+        "countdown": 0,
+        "final_ms": 0,
+        "new_record": false,
+        "penalty_ms": 0,
+        "phase": "RUNNING",
+        "progress": 0,
+        "splits": [],
+        "time_ms": 0,
+        "valid": false
+      },
+      "paused": false,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "best_ms": 0,
+      "coach": {
+        "best_link": 0,
+        "confirm_switch": false,
+        "corner": "",
+        "cue": {},
+        "enabled": true,
+        "feedback": true,
+        "line": true,
+        "line_pressure": 0,
+        "pause_bend": 0,
+        "practice": true,
+        "save_failed": false,
+        "share": false
+      },
+      "speed": 102.89,
+      "pos": [
+        0,
+        118.87,
+        -113.2
+      ]
+    },
+    {
+      "key": "results",
+      "time": "2026-12-30T11:52:03Z",
+      "track": "TRK-01",
+      "race": {
+        "countdown": 0,
+        "final_ms": 2166,
+        "new_record": false,
+        "penalty_ms": 0,
+        "phase": "FINISHED",
+        "progress": 1,
+        "splits": [],
+        "time_ms": 2166,
+        "valid": false
+      },
+      "paused": false,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "best_ms": 2166,
+      "coach": {
+        "best_link": 0,
+        "confirm_switch": false,
+        "corner": "第 1 彎・右",
+        "cue": {},
+        "enabled": true,
+        "feedback": true,
+        "line": true,
+        "line_pressure": 0,
+        "pause_bend": 0,
+        "practice": true,
+        "save_failed": false,
+        "share": false
+      },
+      "speed": 0,
+      "pos": [
+        20.34,
+        116.47,
+        -203.19
+      ]
+    },
+    {
+      "key": "full",
+      "time": "2026-12-30T11:52:03Z",
+      "track": "TRK-01",
+      "race": {
+        "countdown": 3,
+        "final_ms": 0,
+        "new_record": false,
+        "penalty_ms": 0,
+        "phase": "COUNTDOWN",
+        "progress": 0,
+        "splits": [],
+        "time_ms": 0,
+        "valid": true
+      },
+      "paused": false,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "best_ms": 0,
+      "coach": {
+        "best_link": 0,
+        "confirm_switch": false,
+        "corner": "",
+        "cue": {},
+        "enabled": true,
+        "feedback": true,
+        "line": true,
+        "line_pressure": 0,
+        "pause_bend": 0,
+        "practice": false,
+        "save_failed": false,
+        "share": false
+      },
+      "speed": 0,
+      "pos": [
+        0,
+        119.78,
+        -22
+      ]
+    }
+  ]
+}

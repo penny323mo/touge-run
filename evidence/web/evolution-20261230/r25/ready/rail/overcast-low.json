@@ -1,0 +1,55 @@
+{
+  "key": "overcast-low",
+  "query": "?lang=zh&track=TRK-15&car=gt&s=1404&ghost=0&time=day&weather=rain&quality=low",
+  "engine": "27.2",
+  "sha": "619304efc5c5e1fea42665be8e98d10a7ecb63664fdabf275511acd44abc48e1",
+  "a": {
+    "build": "2026-12-30T11:52:03Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "phase": "RUNNING",
+    "speed": 0,
+    "pos": [
+      -201.07,
+      3.55,
+      -296.47
+    ],
+    "t": 1362,
+    "q": {
+      "fx": false,
+      "glow": false,
+      "msaa": 0,
+      "render_scale": 0.75,
+      "shadows": false
+    },
+    "canvas": [
+      1280,
+      720
+    ]
+  },
+  "b": {
+    "build": "2026-12-30T11:52:03Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "phase": "RUNNING",
+    "speed": 0,
+    "pos": [
+      -201.07,
+      3.55,
+      -296.47
+    ],
+    "t": 1362,
+    "q": {
+      "fx": false,
+      "glow": false,
+      "msaa": 0,
+      "render_scale": 0.75,
+      "shadows": false
+    },
+    "canvas": [
+      1280,
+      720
+    ]
+  },
+  "errors": []
+}

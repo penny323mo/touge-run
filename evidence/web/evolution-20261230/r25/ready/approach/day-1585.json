@@ -1,0 +1,68 @@
+{
+  "a": {
+    "version": "2026-12-30T11:52:03Z",
+    "phase": "RUNNING",
+    "ms": 26878,
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "car": "gt",
+    "pos": [
+      -388.08,
+      3.32,
+      -296.18
+    ],
+    "speed": 152.62,
+    "hits": 0,
+    "view": {
+      "distance": 5.8,
+      "fov": 73.1973495483398,
+      "height": 2.65,
+      "hood": false,
+      "look_ahead": 6.8,
+      "panel": false,
+      "shake": 0.00171459221746773,
+      "steady": false
+    },
+    "station": 1592
+  },
+  "b": {
+    "version": "2026-12-30T11:52:03Z",
+    "phase": "RUNNING",
+    "ms": 26878,
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "car": "gt",
+    "pos": [
+      -388.08,
+      3.32,
+      -296.18
+    ],
+    "speed": 152.62,
+    "hits": 0,
+    "view": {
+      "distance": 5.8,
+      "fov": 73.1973495483398,
+      "height": 2.65,
+      "hood": false,
+      "look_ahead": 6.8,
+      "panel": false,
+      "shake": 0.00171459221746773,
+      "steady": false
+    },
+    "station": 1592
+  },
+  "sha": "619304efc5c5e1fea42665be8e98d10a7ecb63664fdabf275511acd44abc48e1",
+  "engine": "27.2",
+  "query": "?lang=zh&track=TRK-15&car=gt&s=640&time=day&weather=clear&auto=1&ghost=0&quality=high",
+  "errors": []
+}

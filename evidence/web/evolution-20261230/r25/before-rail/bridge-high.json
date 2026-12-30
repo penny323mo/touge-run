@@ -1,0 +1,55 @@
+{
+  "key": "bridge-high",
+  "query": "?lang=zh&track=TRK-15&car=gt&s=1404&ghost=0&time=day&weather=clear&quality=high",
+  "engine": "27.2",
+  "sha": "c0ecaadc4f66fbb97a1db033c2bb3f2f5cb859fc8b7f75fd13b96cc74a2506f9",
+  "a": {
+    "build": "2026-12-30T09:33:32Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "phase": "RUNNING",
+    "speed": 0,
+    "pos": [
+      -201.07,
+      3.55,
+      -296.47
+    ],
+    "t": 1251,
+    "q": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "canvas": [
+      1280,
+      720
+    ]
+  },
+  "b": {
+    "build": "2026-12-30T09:33:32Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "phase": "RUNNING",
+    "speed": 0,
+    "pos": [
+      -201.07,
+      3.55,
+      -296.47
+    ],
+    "t": 1251,
+    "q": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "canvas": [
+      1280,
+      720
+    ]
+  },
+  "errors": []
+}

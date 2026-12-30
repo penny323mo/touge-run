@@ -93,6 +93,26 @@ async function check(kind) {
     assert(Math.abs(rev.at-views.find(v=>v.key==='police1204').at)<2)
     assert.equal(await p.locator('#driver').getAttribute('aria-pressed'),'true')
     assert.equal(movie.chapters.length, 8)
+    // WebKit can return 26.3909999 after pausing at the 26.391 s cue.
+    // Check the actual listener on both sides, without seeking or starting audio.
+    const markers=await p.locator('video').evaluate((v,chapters)=>{
+      const rows=[]
+      try {
+        for (const {at} of chapters.slice(1)) {
+          for (const t of [at-.001, at-.0000001, at, at+.001]) {
+            Object.defineProperty(v,'currentTime',{configurable:true,value:t})
+            v.dispatchEvent(new Event('timeupdate'))
+            rows.push([...document.querySelectorAll('#chapters button')].flatMap((b,i)=>
+              b.getAttribute('aria-current')==='true'?[i]:[]))
+          }
+        }
+      } finally {
+        delete v.currentTime
+        v.dispatchEvent(new Event('timeupdate'))
+      }
+      return rows
+    },movie.chapters)
+    assert.deepEqual(markers,movie.chapters.slice(1).flatMap((_,i)=>[[i],[i+1],[i+1],[i+1]]))
     assert.equal(await p.locator('#places option').count(), views.length)
     assert.equal(await p.locator('a.get').getAttribute('href'), 'macau-streets.mp4')
     assert.equal(await p.locator('a.get').getAttribute('download'), 'Touge-Run-Macau-Streets.mp4')

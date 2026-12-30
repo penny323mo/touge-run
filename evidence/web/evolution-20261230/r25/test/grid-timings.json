@@ -1,0 +1,410 @@
+{
+  "before-grid": {
+    "build": "2026-12-30T09:33:32Z",
+    "mode": "old",
+    "engine": "27.2",
+    "load_ms": null,
+    "size": {
+      "width": 844,
+      "height": 390
+    },
+    "parked": 1,
+    "start": 0.418964177370071,
+    "retry": 0.418964177370071,
+    "best": 99489,
+    "hits": 20,
+    "input": null,
+    "epochs": [
+      [
+        4,
+        "FINISHED/false/0.418964177370071"
+      ],
+      [
+        202,
+        "COUNTDOWN/false/0.418964177370071"
+      ],
+      [
+        3135,
+        "RUNNING/false/0.418964177370071"
+      ]
+    ],
+    "max_ms": 21,
+    "phase_max_ms": {
+      "FINISHED": 17,
+      "COUNTDOWN": 20,
+      "RUNNING": 21
+    }
+  },
+  "after-grid": {
+    "build": "2026-12-30T11:18:17Z",
+    "mode": "recover",
+    "engine": "27.2",
+    "load_ms": null,
+    "size": {
+      "width": 844,
+      "height": 390
+    },
+    "parked": 1,
+    "start": 0.418964177370071,
+    "retry": 0.557274460792542,
+    "best": 97930,
+    "hits": 15,
+    "input": null,
+    "epochs": [
+      [
+        6,
+        "FINISHED/false/0.418964177370071"
+      ],
+      [
+        231,
+        "COUNTDOWN/true/0.557274460792542"
+      ],
+      [
+        3164,
+        "RUNNING/true/0.557274460792542"
+      ]
+    ],
+    "max_ms": 150,
+    "phase_max_ms": {
+      "FINISHED": 150,
+      "COUNTDOWN": 18,
+      "RUNNING": 18
+    }
+  },
+  "before-timed": {
+    "build": "2026-12-30T09:33:32Z",
+    "mode": "old",
+    "engine": "27.2",
+    "load_ms": null,
+    "size": {
+      "width": 844,
+      "height": 390
+    },
+    "parked": 1,
+    "start": 0.418964177370071,
+    "retry": 0.418964177370071,
+    "best": 97949,
+    "hits": 19,
+    "input": [
+      [
+        "pointerdown",
+        649
+      ],
+      [
+        "touchstart",
+        649
+      ],
+      [
+        "pointerup",
+        652
+      ],
+      [
+        "touchend",
+        652
+      ]
+    ],
+    "epochs": [
+      [
+        2,
+        "FINISHED/false/0.418964177370071"
+      ],
+      [
+        746,
+        "COUNTDOWN/false/0.418964177370071"
+      ],
+      [
+        3678,
+        "RUNNING/false/0.418964177370071"
+      ]
+    ],
+    "max_ms": 24,
+    "phase_max_ms": {
+      "FINISHED": 24,
+      "COUNTDOWN": 19,
+      "RUNNING": 19
+    }
+  },
+  "after-timed": {
+    "build": "2026-12-30T11:18:17Z",
+    "mode": "recover",
+    "engine": "27.2",
+    "load_ms": null,
+    "size": {
+      "width": 844,
+      "height": 390
+    },
+    "parked": 1,
+    "start": 0.418964177370071,
+    "retry": 0.557274460792542,
+    "best": 99481,
+    "hits": 27,
+    "input": [
+      [
+        "pointerdown",
+        645
+      ],
+      [
+        "touchstart",
+        646
+      ],
+      [
+        "pointerup",
+        647
+      ],
+      [
+        "touchend",
+        647
+      ]
+    ],
+    "epochs": [
+      [
+        1,
+        "FINISHED/false/0.418964177370071"
+      ],
+      [
+        784,
+        "COUNTDOWN/true/0.557274460792542"
+      ],
+      [
+        3695,
+        "RUNNING/true/0.557274460792542"
+      ]
+    ],
+    "max_ms": 135,
+    "phase_max_ms": {
+      "FINISHED": 21,
+      "COUNTDOWN": 135,
+      "RUNNING": 19
+    }
+  },
+  "after-gl": {
+    "build": "2026-12-30T11:18:17Z",
+    "mode": "recover",
+    "engine": "27.2",
+    "load_ms": null,
+    "size": {
+      "width": 844,
+      "height": 390
+    },
+    "parked": 1,
+    "start": 0.418964177370071,
+    "retry": 0.557274460792542,
+    "best": 98998,
+    "hits": 21,
+    "input": [
+      [
+        "pointerdown",
+        646
+      ],
+      [
+        "touchstart",
+        647
+      ],
+      [
+        "pointerup",
+        649
+      ],
+      [
+        "touchend",
+        649
+      ]
+    ],
+    "epochs": [
+      [
+        2,
+        "FINISHED/false/0.418964177370071"
+      ],
+      [
+        810,
+        "COUNTDOWN/true/0.557274460792542"
+      ],
+      [
+        3717,
+        "RUNNING/true/0.557274460792542"
+      ]
+    ],
+    "max_ms": 158,
+    "phase_max_ms": {
+      "FINISHED": 18,
+      "COUNTDOWN": 158,
+      "RUNNING": 19
+    },
+    "compile": 22,
+    "link": 11,
+    "status_ms": 111
+  },
+  "transition/fx-a": {
+    "build": "2026-12-30T11:45:20Z",
+    "mode": "recover",
+    "engine": "27.2",
+    "load_ms": [
+      4726,
+      4069
+    ],
+    "size": {
+      "width": 844,
+      "height": 390
+    },
+    "parked": 1,
+    "start": 0.418964177370071,
+    "retry": 0.557274460792542,
+    "best": 98613,
+    "hits": 20,
+    "input": [
+      [
+        "pointerdown",
+        650
+      ],
+      [
+        "touchstart",
+        650
+      ],
+      [
+        "pointerup",
+        651
+      ],
+      [
+        "touchend",
+        651
+      ]
+    ],
+    "epochs": [
+      [
+        1,
+        "FINISHED/false/0.418964177370071"
+      ],
+      [
+        774,
+        "COUNTDOWN/true/0.557274460792542"
+      ],
+      [
+        3707,
+        "RUNNING/true/0.557274460792542"
+      ]
+    ],
+    "max_ms": 28,
+    "phase_max_ms": {
+      "FINISHED": 28,
+      "COUNTDOWN": 22,
+      "RUNNING": 19
+    },
+    "compile": 0,
+    "link": 0,
+    "status_ms": 0
+  },
+  "transition/clean": {
+    "build": "2026-12-30T11:52:03Z",
+    "mode": "recover",
+    "engine": "27.2",
+    "load_ms": [
+      3527,
+      3695
+    ],
+    "size": {
+      "width": 844,
+      "height": 390
+    },
+    "parked": 1,
+    "start": 0.418964177370071,
+    "retry": 0.557274460792542,
+    "best": 97091,
+    "hits": 15,
+    "input": [
+      [
+        "pointerdown",
+        644
+      ],
+      [
+        "touchstart",
+        647
+      ],
+      [
+        "pointerup",
+        648
+      ],
+      [
+        "touchend",
+        648
+      ]
+    ],
+    "epochs": [
+      [
+        3,
+        "FINISHED/false/0.418964177370071"
+      ],
+      [
+        770,
+        "COUNTDOWN/true/0.557274460792542"
+      ],
+      [
+        3687,
+        "RUNNING/true/0.557274460792542"
+      ]
+    ],
+    "max_ms": 25,
+    "phase_max_ms": {
+      "FINISHED": 25,
+      "COUNTDOWN": 20,
+      "RUNNING": 19
+    }
+  },
+  "transition/clean-gl": {
+    "build": "2026-12-30T11:52:03Z",
+    "mode": "recover",
+    "engine": "27.2",
+    "load_ms": [
+      3139,
+      3443
+    ],
+    "size": {
+      "width": 844,
+      "height": 390
+    },
+    "parked": 1,
+    "start": 0.418964177370071,
+    "retry": 0.557274460792542,
+    "best": 97448,
+    "hits": 23,
+    "input": [
+      [
+        "pointerdown",
+        645
+      ],
+      [
+        "touchstart",
+        646
+      ],
+      [
+        "pointerup",
+        647
+      ],
+      [
+        "touchend",
+        648
+      ]
+    ],
+    "epochs": [
+      [
+        3,
+        "FINISHED/false/0.418964177370071"
+      ],
+      [
+        779,
+        "COUNTDOWN/true/0.557274460792542"
+      ],
+      [
+        3713,
+        "RUNNING/true/0.557274460792542"
+      ]
+    ],
+    "max_ms": 20,
+    "phase_max_ms": {
+      "FINISHED": 20,
+      "COUNTDOWN": 19,
+      "RUNNING": 18
+    },
+    "compile": 0,
+    "link": 0,
+    "status_ms": 0
+  }
+}
