@@ -1,0 +1,124 @@
+{
+  "camera": [
+    "?lang=zh&track=TRK-15&car=gt&s=3568&time=day&weather=clear&ghost=0",
+    "27.2",
+    [
+      575.42,
+      21.68,
+      -959.01
+    ],
+    0
+  ],
+  "xywh": {
+    "windows": [
+      1059,
+      73,
+      621,
+      384
+    ],
+    "leaves": [
+      1920,
+      145,
+      420,
+      252
+    ],
+    "sloping_mast": [
+      370,
+      253,
+      161,
+      286
+    ],
+    "rail": [
+      1832,
+      686,
+      675,
+      260
+    ]
+  },
+  "data": {
+    "i": {
+      "built": "2026-12-30T08:21:42Z",
+      "samples": 2,
+      "windows": {
+        "pixels": 238464,
+        "adjacent_jumps_over_60": 19609,
+        "rms_neighbour_delta": 23.15,
+        "mean_srgb_luma": 72.24
+      },
+      "leaves": {
+        "pixels": 105840,
+        "adjacent_jumps_over_60": 16739,
+        "rms_neighbour_delta": 33.918,
+        "mean_srgb_luma": 71.24
+      },
+      "sloping_mast": {
+        "pixels": 46046,
+        "adjacent_jumps_over_60": 198,
+        "rms_neighbour_delta": 7.393,
+        "mean_srgb_luma": 39.62
+      },
+      "rail": {
+        "pixels": 175500,
+        "adjacent_jumps_over_60": 3648,
+        "rms_neighbour_delta": 13.127,
+        "mean_srgb_luma": 70.08
+      }
+    },
+    "i4": {
+      "built": "2026-12-30T08:26:18Z",
+      "samples": 4,
+      "windows": {
+        "pixels": 238464,
+        "adjacent_jumps_over_60": 17659,
+        "rms_neighbour_delta": 22.295,
+        "mean_srgb_luma": 72.4
+      },
+      "leaves": {
+        "pixels": 105840,
+        "adjacent_jumps_over_60": 16578,
+        "rms_neighbour_delta": 33.725,
+        "mean_srgb_luma": 71.09
+      },
+      "sloping_mast": {
+        "pixels": 46046,
+        "adjacent_jumps_over_60": 195,
+        "rms_neighbour_delta": 7.342,
+        "mean_srgb_luma": 39.64
+      },
+      "rail": {
+        "pixels": 175500,
+        "adjacent_jumps_over_60": 2822,
+        "rms_neighbour_delta": 12.248,
+        "mean_srgb_luma": 70.06
+      }
+    },
+    "edges": {
+      "built": "2026-12-30T08:28:26Z",
+      "samples": 4,
+      "windows": {
+        "pixels": 238464,
+        "adjacent_jumps_over_60": 17703,
+        "rms_neighbour_delta": 22.316,
+        "mean_srgb_luma": 72.44
+      },
+      "leaves": {
+        "pixels": 105840,
+        "adjacent_jumps_over_60": 16407,
+        "rms_neighbour_delta": 33.66,
+        "mean_srgb_luma": 70.78
+      },
+      "sloping_mast": {
+        "pixels": 46046,
+        "adjacent_jumps_over_60": 166,
+        "rms_neighbour_delta": 7.083,
+        "mean_srgb_luma": 39.6
+      },
+      "rail": {
+        "pixels": 175500,
+        "adjacent_jumps_over_60": 2816,
+        "rms_neighbour_delta": 12.25,
+        "mean_srgb_luma": 70.07
+      }
+    }
+  }
+}

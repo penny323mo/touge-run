@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1014">
+<title>東望洋街景對照 · Touge Run</title>
+<link rel="icon" href="__GAME__.icon.png">
+<link rel="apple-touch-icon" href="__GAME__.apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--ink:#f5f5ef;--light:#bcc4ce;--cut:16%;--gold:#ffc254;--line:#30363d;--panel:#191f25}
+*{box-sizing:border-box}
+html{background:#0c1014;color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+body{margin:0;padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px,env(safe-area-inset-left))}
+main{max-width:1160px;margin:auto}
+a,button,select{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+a,button,.picker{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button{border:0;background:transparent;padding:6px 12px}
+button:hover,a:hover,.picker:hover{color:var(--gold)}
+:focus-visible,.picker:focus-within,.frame:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,p,figure{margin:0}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+header,.row,.location,.modes,footer,.actions,.context,.tray,.playhead,.tools,.brand{display:flex;align-items:center}
+header,.location,footer,.context,.tray,.playhead{justify-content:space-between}
+header{padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.brand{gap:8px;font:italic 1000 20px/1 Arial,sans-serif;letter-spacing:-1px;white-space:nowrap}
+.brand b{font-weight:inherit}.brand svg{width:31px;height:25px;fill:var(--gold)}
+.brand small{font:600 14px/1.4 system-ui;color:var(--light);border-left:1px solid #535a61;padding-left:18px;margin-left:10px;letter-spacing:.01em}
+.actions,.tools{gap:7px}
+.actions{font-weight:700;font-size:14px;white-space:nowrap}
+#locale{font-size:14px;min-width:44px;color:var(--light)}
+#locale:hover{color:var(--ink)}
+#watchTop{padding-inline:15px}
+.get{background:var(--gold);color:#11151a!important;border-radius:4px;padding:9px 16px;font-weight:800}
+.get:hover{background:#ffda90}
+.location{margin:12px 0;gap:15px}
+.row{gap:18px}
+.track{width:82px;height:76px;overflow:visible}
+.mono,.clock,.position{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:.035em;font-variant-numeric:tabular-nums}
+.mono{color:var(--light)}
+.position{color:var(--gold);display:flex;gap:10px;align-items:center}
+.position span+span:before{content:"/";color:#73808d;margin-right:10px}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.25;letter-spacing:-.035em;margin-top:4px}
+.tools button,.picker{min-width:45px;border:1px solid #434b54;border-radius:4px}
+.tools button{font-size:23px;line-height:1}
+.picker{position:relative;font-size:15px;font-weight:640;padding:6px 14px;gap:14px}
+.picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.picker option{background:var(--panel);color:var(--ink)}
+.frame{aspect-ratio:844/390;width:100%;position:relative;isolation:isolate;overflow:hidden;background:#151a20}
+.frame img,.frame input,.divider,#status,#clip{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.frame img{object-fit:contain;user-select:none;-webkit-user-drag:none}
+#clip{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.frame.zoom{touch-action:none;cursor:grab}
+.frame.zoom:active{cursor:grabbing}
+.frame.zoom img{width:200%;height:200%;left:var(--x);top:var(--y)}
+.frame.zoom input{pointer-events:none}
+.divider{left:var(--cut);width:2px;background:white;transform:translateX(-1px);box-shadow:0 0 6px #0007;pointer-events:none}
+.divider svg{position:absolute;top:56%;left:50%;width:38px;height:38px;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 4px #0008)}
+.frame input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+#status{display:grid;place-items:center;background:#161b20;padding:25px;text-align:center}
+.tray{gap:12px;flex-wrap:wrap;padding:9px 0}
+.modes{border:1px solid #40474e;border-radius:4px}
+.modes button{font-size:14px;padding:7px 18px;font-weight:700}
+.modes [aria-pressed=true]{background:var(--ink);color:#12181e;border-radius:3px}
+.originals{display:flex;align-items:center;gap:18px;font-size:14px;color:var(--light)}
+.context{gap:20px;border-top:1px solid var(--line);padding:11px 0 25px}
+#note{color:var(--light);font-size:15px;max-width:620px}
+#jump,#sample{font-size:15px;font-weight:750;white-space:nowrap}
+#jump{background:var(--panel);border:1px solid #48515a;border-radius:4px}
+#sample{color:var(--gold);padding:0 5px}
+#watch{border-top:1px solid #444b52;padding-top:20px;scroll-margin:0}
+.playhead{gap:10px;margin-bottom:15px}
+h2{font-size:clamp(22px,3vw,32px);letter-spacing:-.035em;line-height:1.3}
+.playhead p{margin-top:5px}
+.result{text-align:right;font:700 24px/1.3 ui-monospace,monospace}
+.result .mono{display:block;color:var(--gold)}
+video{display:block;aspect-ratio:16/9;max-height:72svh;width:100%;object-fit:contain;background:black}
+#chapters{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:12px 0}
+#chapters button{display:block;text-align:left;border-top:2px solid #40464d;font-size:15px;padding:7px 4px 5px}
+#chapters button[aria-current=true]{color:var(--gold);border-color:currentColor}
+#chapters time{display:block;color:var(--light);margin-bottom:2px}
+#chapters button[aria-current=true] time{color:inherit}
+#details,#remarks{color:var(--light);font-size:14px}
+#remarks{font-size:13px}
+#links{display:flex;gap:23px;align-items:center;flex-wrap:wrap;font-size:15px;margin-top:12px}
+#links a:first-child{color:var(--gold);font-weight:750}
+footer{gap:4px;align-items:flex-start;flex-wrap:wrap;border-top:1px solid var(--line);margin:16px 0;padding:16px 0 5px}
+#credit{min-height:32px;color:var(--light);font-size:12px;text-decoration:underline}
+#builds{font-size:11px;line-height:1.7;letter-spacing:0}
+@media(max-width:810px){
+ body{padding-inline:max(15px,env(safe-area-inset-left)) max(15px,env(safe-area-inset-right))}
+ .brand small{display:none}.brand{font-size:17px;gap:6px}.brand svg{width:26px}
+ .row{gap:12px}.actions{gap:3px}header{padding:7px 0}
+ .track{width:64px;height:60px}.location{gap:6px;margin:13px 0}
+ #watchTop,.get{padding-inline:11px}
+ .context{align-items:flex-start;flex-direction:column;gap:9px;padding-bottom:19px}
+ #chapters{grid-template-columns:repeat(4,1fr)}
+ .modes button{padding-inline:12px}
+ #links{gap:4px 17px;font-size:14px}
+}
+@media(max-width:620px){
+ .actions{font-size:13px}.brand svg{display:none}
+ #locale{min-width:38px;padding:4px;font-size:13px}
+ .brand{font-size:15px}.get{display:grid;grid-template-columns:auto auto;gap:1px 7px;padding:5px 11px;line-height:1.12;align-content:center}
+ .get svg{width:17px;grid-row:1/3}.get .size{font-size:11px;font-weight:650;opacity:.79}
+ .picker{white-space:nowrap}
+ #watchTop{padding-inline:7px}.wide{display:none}
+ .position{gap:6px;font-size:11px}.position span+span:before{margin-right:6px}
+ .location{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .location .row{grid-column:1/-1;grid-row:1}.track{width:65px}
+ .tools{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:6px;margin-top:3px}
+ .picker{flex:1;justify-content:space-between;border-color:var(--line);background:var(--panel);font-size:14px;padding:6px 12px}
+ .tools button{min-width:48px}
+ .tray{display:grid;grid-template-columns:1fr;gap:1px;padding:11px 0 0}
+ .modes button{flex:1;padding:6px 4px;font-size:14px}
+ .originals{justify-content:space-between;gap:8px;font-size:13px}
+ #jump,#sample{font-size:14px}
+ #note{font-size:14px}
+ .frame,video{margin-inline:-15px;width:calc(100% + 30px)}
+ .divider svg{width:30px;height:30px}
+ .context .row{justify-content:space-between;width:100%;gap:6px;flex-wrap:wrap}
+ .result{font-size:18px}.playhead .mono{font-size:11px}
+ #details,.mono{font-size:13px}#chapters button{font-size:13px;padding-inline:2px}
+ #watch{padding-top:15px}
+}
+@media(max-width:365px){
+ .brand svg{display:block;width:28px}.brand b{display:none}.get{gap:1px 5px}.picker{padding-inline:9px;gap:6px}
+ #jump{padding-inline:7px}.context .row{gap:4px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ .frame{max-width:100%;width:min(100%,190svh);margin-inline:auto}
+ .location{margin:6px 0}.track{width:52px;height:48px}h1{font-size:23px}
+ .tray{padding:7px 0}video{height:96svh;max-height:none;width:100%;margin:0}
+ header{padding:4px 0}
+}
+#compare{scroll-margin-top:8px}
+.lenses,.detail,.bar{display:flex;align-items:center}
+.lenses{gap:3px;padding:3px;border-radius:7px;background:var(--panel)}
+.lenses button{gap:9px;color:var(--light);font-size:14px;font-weight:700;min-height:40px;padding:6px 13px;white-space:nowrap}
+.lenses [aria-pressed=true]{color:var(--ink);background:#333c45;border-radius:4px}
+.lenses .mono{color:inherit;opacity:.8}
+.lenses [aria-pressed=true] .mono{color:var(--gold);opacity:1}
+.detail{gap:16px;justify-content:space-between}
+#expand{border:1px solid #47525c;border-radius:4px;white-space:nowrap;font-size:14px}
+#expand svg{width:18px;height:18px}
+#method{color:var(--light);font-size:13px;margin-top:4px}
+#method strong{color:var(--gold)}
+#note{color:var(--ink)}
+#frame.ground{aspect-ratio:1;width:min(100%,78svh);margin-inline:auto}
+dialog{color:var(--ink);border:0}
+dialog::backdrop{background:#080a0d}
+dialog[open]{
+ display:flex;flex-direction:column;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ background:#080a0d;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;overflow:hidden
+}
+html:has(dialog[open]){overflow:hidden}
+.bar{flex:none;gap:7px;width:min(100%,1260px);margin:0 auto;padding:5px 10px 5px 16px}
+.bar strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.bar button{min-width:44px;font-size:22px;line-height:1.05;padding:7px}
+.bar button:last-child{border-left:1px solid var(--line)}
+#zoom{font:700 15px/1 ui-monospace,monospace;border-radius:5px;border:1px solid #47525c}
+#zoom[aria-pressed=true]{background:var(--gold);color:#0c1014;border-color:var(--gold)}
+dialog figure{display:flex;flex-direction:column;min-height:0;flex:1}
+dialog .well{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
+dialog .well #frame{height:auto;width:min(100cqw,216.4103cqh);margin:0}
+dialog .well #frame.ground{width:min(100cqw,100cqh)}
+dialog .tray{flex:none;display:flex;justify-content:center;padding:6px 0}
+dialog .detail{display:none}
+dialog .modes{width:min(92%,500px)}
+dialog .modes button{flex:1}
+@media(max-width:1060px){
+ .location{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .location .row{grid-column:1/-1}.lenses button{padding-inline:10px}
+ .tools{justify-content:flex-end}
+ .location .track{height:55px;width:60px}
+ .originals{gap:10px}.detail{gap:10px}
+}
+@media(max-width:840px){
+ .tray{gap:5px}.tray .modes{flex:1;min-width:285px}.tray .modes button{flex:1;padding:6px}
+ .tray .detail{flex:1}.originals{flex:1;justify-content:space-between;gap:7px}
+ #expand .wide{display:none}
+}
+@media(max-width:710px){
+ .tray{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media(max-width:620px){
+ .location,.location .row{gap:6px}.location{grid-template-columns:1fr;margin:10px 0}
+ .lenses,.tools{grid-column:1/-1}.lenses{grid-row:2}.tools{grid-row:3;margin-top:0}
+ .lenses button{flex:1}
+ .tray .modes{min-width:0}.tray .modes button{font-size:13px}
+ .originals .mono{font-size:11px}
+ .detail{gap:9px}
+ #frame.ground{width:calc(100% + 30px);margin-inline:-15px}
+ #expand{min-width:44px;padding:6px}#method{font-size:12px}
+ .bar{padding-inline:10px;gap:2px}.bar strong{font-size:14px}
+}
+@media(max-width:350px){
+ .originals{font-size:12px}.originals .mono{font-size:10px}.lenses button{gap:4px;padding-inline:7px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ .location{display:flex;gap:8px;flex-wrap:wrap}.track{display:none}
+ .lenses button{font-size:13px;padding:3px 7px;gap:5px}
+ .tools button{padding:2px;min-width:44px}.picker{gap:7px;padding-inline:8px}
+ .bar{padding-block:0}.bar strong{font-size:14px}dialog .tray{padding:0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="./" aria-label="Touge Run"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M0 25 15 3h8L8 25zm12 0L27 3h13l-5 7h-6l-3 4h6l-4 6h-6l-3 5z"/></svg><b>TOUGE RUN</b><small data-en="Guia street views">東望洋街景對照</small></a>
+  <div class="actions">
+    <button id="locale" lang="en">EN</button>
+    <a id="watchTop" href="#watch"><span aria-hidden="true">▶</span><span data-en="Full lap">睇全圈</span></a>
+    <a class="get" href="macau-streets.mp4" download="Touge-Run-Macau-Streets.mp4"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span data-en="Save MP4">下載 MP4</span><span class="size">__SIZE__ MB</span></a>
+  </div>
+</header>
+<section id="compare">
+  <div class="location">
+    <div class="row">
+      <svg class="track" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <polyline stroke="#68717c" stroke-width="6"/>
+        <polyline stroke="#ffc254" stroke-width="6"/>
+        <circle r="8" fill="#ffb83b" stroke="#090c0f" stroke-width="4"/>
+      </svg>
+      <div aria-live="polite">
+        <div class="position"><span>GUIA</span><span id="metres"></span><span id="weather"></span></div>
+        <h1 id="title"></h1>
+      </div>
+    </div>
+    <div class="lenses" role="group">
+      <button id="driver"><span data-en="Driving view">駕駛視角</span><span class="mono"></span></button>
+      <button id="ground"><span data-en="Street level">地面仰視</span><span class="mono"></span></button>
+    </div>
+    <div class="tools">
+      <label class="picker">
+        <span data-en="Location">揀路段</span><span id="number" class="mono"></span><span aria-hidden="true">▾</span>
+        <select id="places"></select>
+      </label>
+      <button id="back">←</button><button id="next">→</button>
+    </div>
+  </div>
+  <div id="mount">
+  <figure>
+    <div class="well"><div id="frame" class="frame">
+      <img id="after" draggable="false" alt=""><div id="clip"><img id="before" draggable="false" alt=""></div>
+      <div class="divider" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fafafa"/><path d="M16 14l-6 6 6 6m8 0 6-6-6-6" fill="none" stroke="#17191c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <input type="range" min="0" max="100" value="16">
+      <div role="status" id="status">載入實拍圖…</div>
+    </div></div>
+    <figcaption class="tray">
+      <div class="modes" role="group">
+        <button data-cut="100" data-en="Before · R23">舊版 R23</button>
+        <button data-cut="50" data-en="Compare">拖動對照</button>
+        <button data-cut="0" data-en="After · R24">新版 R24</button>
+      </div>
+      <div class="detail">
+      <div class="originals">
+        <a id="left" data-en="↖ R23 original">↖ R23 原圖</a>
+        <span class="mono" id="pixels"></span>
+        <a id="right" data-en="R24 original ↗">R24 原圖 ↗</a>
+      </div>
+      <button id="expand" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+          <path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/>
+        </svg>
+        <span class="wide" data-en="Enlarge">放大</span>
+      </button>
+      </div>
+    </figcaption>
+  </figure>
+  </div>
+  <div class="context">
+    <div><p id="note"></p><div id="method"></div></div>
+    <div class="row">
+      <button id="jump"><span aria-hidden="true">▶</span><span data-en="Sunset lap">黃昏正圈</span><time class="clock"></time></button>
+      <a id="sample"></a>
+    </div>
+  </div>
+</section>
+<section id="watch">
+  <div class="playhead">
+    <div><h2 data-en="Guia at sunset">東望洋・晴天黃昏</h2><p class="mono" id="duration"></p></div>
+    <div class="result"><span class="mono">CONCEPT GT</span><span id="lap"></span></div>
+  </div>
+  <video controls playsinline preload="none" src="macau-streets.mp4" poster="macau-streets.jpg"></video>
+  <nav id="chapters"></nav>
+  <p id="details" data-en="An uncut in-game lap with original engine audio, driven by the game’s auto driver. This lap and practice starts do not count towards player records.">遊戲自動車手由倒數跑到衝線，保留引擎原聲。呢圈同分段試跑都唔計入玩家紀錄。</p>
+  <div id="links">
+    <a id="drive" href="./?lang=zh&amp;track=TRK-15&amp;car=gt&amp;time=dusk&amp;weather=clear" data-en="Drive a sunset lap ↗">親自跑黃昏全圈 ↗</a>
+    <a href="#compare" data-en="Back to comparison ↑">返上去對照 ↑</a>
+    <a href="lap.html" data-en="Previous full lap ↗">上版全圈影片 ↗</a>
+    <a href="mandarin.html" data-en="Mandarin Bend ↗">東方彎對照 ↗</a>
+  </div>
+</section>
+<footer>
+  <p id="remarks" data-en="Driving views come from stationary starts in mobile WebKit simulation. Raindrops and crowd movement may differ. Street views use separate in-game cameras. Images are lossless. Driving links open the current game.">駕駛圖係 WebKit 手機模擬嘅定點實拍，雨點同觀眾動作會略有差異。地面圖另用遊戲內固定鏡頭拍攝。全部對照圖均用無損格式，試跑連結會開啟最新遊戲。</p>
+  <div id="builds" class="mono"></div>
+  <a id="credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+</footer>
+</main>
+<dialog id="viewer" aria-labelledby="viewTitle">
+  <div class="bar">
+    <strong id="viewTitle"></strong>
+    <button id="zoom" aria-pressed="false">2×</button><button id="prevView">←</button><button id="nextView">→</button><button id="close" autofocus>×</button>
+  </div>
+</dialog>
+<script id="street-data" type="application/json">__STREETS__</script>
+<script>
+'use strict'
+const byId=id=>document.getElementById(id)
+const {views,angles,movie,builds,route}=JSON.parse(byId('street-data').textContent)
+const track=document.querySelector('.track'), lines=track.querySelectorAll('polyline'), pin=track.querySelector('circle')
+const selector=byId('places'), frame=byId('frame'), slider=frame.querySelector('input')
+const video=document.querySelector('video'), nav=byId('chapters'), statusBox=byId('status')
+const viewer=byId('viewer'), picture=document.querySelector('figure')
+const driver=byId('driver'), ground=byId('ground')
+const url=new URL(location.href)
+let english=url.searchParams.get('lang')==='en'
+if (!url.searchParams.has('lang')) {
+  try { english=localStorage.getItem('touge-language')==='en' } catch {}
+}
+const t=(zh,en)=>english?en:zh
+const item=pair=>pair[Number(english)]
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+const phrase=(node,zh,en)=>node.setAttribute('aria-label',t(zh,en))
+const languageLink=s=>s.replace('lang=zh',t('lang=zh','lang=en'))
+const strings=document.querySelectorAll('[data-en]')
+strings.forEach(node=>node.dataset.zh=node.textContent)
+let selected=0, ticket=0, pending=null, group=views
+driver.querySelector('.mono').textContent=views.length
+ground.querySelector('.mono').textContent=angles.length
+track.setAttribute('viewBox','0 0 198 '+route.height)
+lines[0].setAttribute('points',route.points)
+const course=route.points.split(' ')
+byId('lap').textContent=movie.lap
+byId('duration').textContent=clock(Math.round(movie.duration))+'  ·  1080p  ·  30 FPS'
+byId('builds').textContent='WebKit '+views[0].engine+'　'+builds.join(' → ')+'　MP4 '+movie.sha.slice(0,12)
+function divider(n){
+  slider.value=n
+  frame.style.setProperty('--cut',n+'%')
+  frame.querySelector('.divider').hidden=n===100||n===0
+  slider.setAttribute('aria-valuetext',t('左邊舊版 '+n+'%，右邊新版 '+(100-n)+'%','Before '+n+'% on the left, after '+(100-n)+'% on the right'))
+  document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.cut)===(n===100||n===0?n:50)))
+}
+// At 2×, move the two original images together, never the mask. Dragging
+// near the divider still operates the comparison, even on a touch screen.
+let x=.5, y=.5, drag=null
+const clamp=n=>Math.max(0,Math.min(1,n))
+function pan(left,top){
+  x=clamp(left);y=clamp(top)
+  frame.style.setProperty('--x',-100*x+'%')
+  frame.style.setProperty('--y',-100*y+'%')
+}
+function zoom(on){
+  frame.classList.toggle('zoom',on)
+  byId('zoom').setAttribute('aria-pressed',on)
+  drag=null
+  pan(.5,.5)
+}
+byId('zoom').onclick=()=>zoom(!frame.classList.contains('zoom'))
+frame.onpointerdown=e=>{
+  if(!frame.classList.contains('zoom')||drag||e.button!==0)return
+  const rect=frame.getBoundingClientRect(), cut=Number(slider.value)
+  const split=cut>0&&cut<100&&Math.abs(e.clientX-rect.left-rect.width*cut/100)<22
+  drag={id:e.pointerId,split,rect,x,y,startX:e.clientX,startY:e.clientY}
+  frame.setPointerCapture(e.pointerId)
+  e.preventDefault()
+}
+frame.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const {rect}=drag
+  if(drag.split)divider(Math.round(100*clamp((e.clientX-rect.left)/rect.width)))
+  else pan(drag.x-(e.clientX-drag.startX)/rect.width,drag.y-(e.clientY-drag.startY)/rect.height)
+}
+frame.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
+slider.oninput=()=>divider(Number(slider.value))
+document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>divider(Number(b.dataset.cut)))
+async function show(index,link=true){
+  selected=(index+group.length)%group.length
+  const v=group[selected], token=++ticket, street=group===angles
+  pan(.5,.5)
+  selector.selectedIndex=selected
+  byId('title').textContent=item(v.name)
+  byId('note').textContent=item(v.note)
+  byId('metres').textContent=street?t('地面鏡頭','STREET'):v.metres.toLocaleString('en-US')+' M'
+  byId('pixels').textContent=street?'1280 × 1280':'2532 × 1170'
+  byId('sample').textContent=street?t('試跑附近路段 ↗','Drive nearby ↗'):t('由呢度試跑 ↗','Try this section ↗')
+  byId('method').textContent=street
+    ?t('非行車視角 · Godot 固定機位 · 視角 '+v.fov+'°','Off-track Godot camera · '+v.fov+'° vertical field of view')
+    :t('WebKit 手機模擬 · 靜止車位 · MSAA 2× → 4×','Mobile WebKit simulation · stationary · MSAA 2× → 4×')
+  byId('viewTitle').textContent=item(v.name)+' · '+(street?t('地面鏡頭','Street level'):t('駕駛','Driving'))
+  frame.classList.toggle('ground',street)
+  byId('weather').textContent=v.reverse?t('反向','REVERSE'):
+    v.query.includes('weather=rain')?t('夜雨','NIGHT RAIN'):v.hour==='night'?t('夜間','NIGHT'):t('日間','DAY')
+  byId('number').textContent=String(selected+1).padStart(2,'0')+' / '+group.length
+  byId('left').href=v.photos[0]
+  byId('right').href=v.photos[1]
+  byId('sample').href='./'+languageLink(v.query)
+  const stamp=byId('jump').querySelector('time')
+  stamp.textContent=clock(v.at)
+  stamp.dateTime='PT'+v.at+'S'
+  pin.setAttribute('cx',v.point[0])
+  pin.setAttribute('cy',v.point[1])
+  lines[1].setAttribute('points',course.slice(0,Math.ceil(v.metres/6097*(course.length-1))).concat(v.point.join(',')).join(' '))
+  if(link)history.replaceState(null,'','#'+v.key)
+  const files=v.photos, before=byId('before'), after=byId('after')
+  statusBox.hidden=false
+  statusBox.textContent=t('載入實拍圖…','Loading game captures…')
+  before.alt=item(v.name)+t('，R23 舊版',', R23 before')
+  after.alt=item(v.name)+t('，R24 新版',', R24 after')
+  before.src=files[0]
+  after.src=files[1]
+  try {
+    await Promise.all([before.decode(),after.decode()])
+    if(token===ticket)statusBox.hidden=true
+  } catch {
+    if(token===ticket)statusBox.textContent=t('未能載入對照圖，請用下方原圖連結。','Could not load this pair. Use the original image links below.')
+  }
+}
+function options(){
+  selector.replaceChildren(...group.map(v=>new Option(item(v.name)+(v.anchor?'':' · '+v.metres+' m'),v.key)))
+  driver.setAttribute('aria-pressed',group===views)
+  ground.setAttribute('aria-pressed',group===angles)
+}
+function switchTo(list){
+  if(group===list)return
+  const current=group[selected]
+  group=list
+  options()
+  // Some landmarks have several driving views. A reverse approach to the
+  // station should still open its front door, not the first hotel in the list.
+  const match=group.find(v=>v.key===current.anchor||v.anchor===current.key)
+  const distance=v=>Math.abs(v.metres-current.metres)
+  const next=match||group.reduce((best,v)=>distance(v)<distance(best)?v:best)
+  show(group.indexOf(next))
+}
+driver.onclick=()=>switchTo(views)
+ground.onclick=()=>switchTo(angles)
+byId('expand').onclick=()=>{
+  byId('mount').style.minHeight=picture.offsetHeight+'px'
+  viewer.append(picture)
+  viewer.showModal()
+}
+byId('close').onclick=()=>viewer.close()
+viewer.onclose=()=>{
+  zoom(false)
+  byId('mount').append(picture)
+  byId('mount').style.minHeight=''
+  byId('expand').focus({preventScroll:true})
+}
+function language(){
+  document.documentElement.lang=t('zh-Hant-HK','en')
+  document.title=t('東望洋街景對照','Guia street views')+' · Touge Run'
+  strings.forEach(node=>node.textContent=t(node.dataset.zh,node.dataset.en))
+  byId('locale').lang=t('en','zh-Hant-HK')
+  byId('locale').textContent=t('EN','繁')
+  phrase(byId('locale'),'Switch to English','轉用繁體中文')
+  phrase(byId('expand'),'全屏比較','Enlarge comparison')
+  phrase(byId('close'),'關閉全屏','Close enlarged view')
+  phrase(byId('zoom'),'放大兩倍，拖動畫面移動','Zoom 2× and drag to pan')
+  phrase(document.querySelector('.lenses'),'選擇鏡頭','Choose a camera')
+  phrase(byId('prevView'),'上一張','Previous view')
+  phrase(byId('nextView'),'下一張','Next view')
+  phrase(byId('back'),'上一個路段','Previous location')
+  phrase(byId('next'),'下一個路段','Next location')
+  phrase(selector,'揀路段','Choose a location')
+  phrase(slider,'左右拖動，比較舊版同新版','Drag to compare before and after')
+  phrase(document.querySelector('.modes'),'對照方式','Comparison mode')
+  phrase(video,'澳門東望洋賽道完整一圈','Full in-game lap of Guia Circuit')
+  phrase(nav,'跳到行車片段','Film chapters')
+  byId('drive').href='./?lang='+t('zh','en')+'&track=TRK-15&car=gt&time=dusk&weather=clear'
+  options()
+  nav.replaceChildren(...movie.chapters.map(c=>{
+    const b=document.createElement('button'), time=document.createElement('time')
+    time.textContent=clock(c.at)
+    time.dateTime='PT'+c.at+'S'
+    time.className='clock'
+    b.append(time,item(c.name))
+    b.onclick=()=>play(c.at)
+    return b
+  }))
+  highlight()
+  divider(Number(slider.value))
+}
+function seek(){
+  if(pending===null||video.readyState<1)return
+  video.currentTime=pending
+  pending=null
+}
+function play(seconds){
+  pending=seconds
+  seek()
+  video.play().catch(()=>{})
+  video.scrollIntoView({block:'center'})
+}
+function highlight(){
+  const time=video.currentTime
+  movie.chapters.forEach((c,i,arr)=>nav.children[i].setAttribute('aria-current',
+    time>=c.at&&(!arr[i+1]||time<arr[i+1].at)))
+}
+video.addEventListener('loadedmetadata',seek)
+video.addEventListener('timeupdate',highlight)
+byId('watchTop').onclick=e=>{e.preventDefault();play(0)}
+byId('jump').onclick=()=>play(group[selected].at)
+byId('locale').onclick=()=>{
+  english=!english
+  const address=new URL(location.href)
+  address.searchParams.set('lang',t('zh','en'))
+  history.replaceState(null,'',address)
+  language()
+  show(selected,false)
+}
+byId('prevView').onclick=byId('back').onclick=()=>show(selected-1)
+byId('nextView').onclick=byId('next').onclick=()=>show(selected+1)
+selector.onchange=()=>show(selector.selectedIndex)
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.target.matches('input, select, video'))return
+  if(frame.classList.contains('zoom')&&e.key.startsWith('Arrow')){
+    e.preventDefault()
+    pan(x+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.15,
+        y+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0)*.15)
+    return
+  }
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  show(selected+(e.key==='ArrowRight'?1:-1))
+})
+function fromLink(){
+  for(const list of [views,angles]){
+    const i=list.findIndex(v=>'#'+v.key===location.hash)
+    if(i<0)continue
+    if(group!==list){group=list;options()}
+    show(i,false)
+    return
+  }
+  if(!ticket)show(views.findIndex(v=>v.key==='police1204'),false)
+}
+window.addEventListener('hashchange',fromLink)
+language()
+fromLink()
+</script>
+</body>
+</html>

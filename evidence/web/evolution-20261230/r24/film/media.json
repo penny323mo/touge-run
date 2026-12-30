@@ -1,0 +1,98 @@
+{
+  "source": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "aac",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "215.444479"
+      },
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "60/1",
+        "start_time": "0.000000",
+        "duration": "215.472533"
+      }
+    ],
+    "format": {
+      "duration": "215.472533"
+    },
+    "n": 12923,
+    "first": 0.0,
+    "last": 215.439233,
+    "over50": 0,
+    "p99": 19.8,
+    "max": 48.1,
+    "sha256": "2ae40af2f97e9887e4280dbe6ecd629e9b0b581fcad43cc0e97c3c66164bafef",
+    "bytes": 1313522875
+  },
+  "guia.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "start_time": "0.000000",
+        "duration": "215.466667"
+      },
+      {
+        "codec_name": "aac",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "215.445000"
+      }
+    ],
+    "format": {
+      "duration": "215.466667"
+    },
+    "n": 6464,
+    "first": 0.0,
+    "last": 215.433333,
+    "over50": 0,
+    "p99": 33.33,
+    "max": 33.33,
+    "sha256": "882cacc4432af283b43847f308d910e9e57335daf11bb43f9df52f79fac12ed5",
+    "bytes": 94487271
+  },
+  "Macau-GT-60.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "60000/1001",
+        "start_time": "0.000000",
+        "duration": "215.472533"
+      },
+      {
+        "codec_name": "aac",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "215.444479"
+      }
+    ],
+    "format": {
+      "duration": "215.472533"
+    },
+    "n": 12923,
+    "first": 0.0,
+    "last": 215.439233,
+    "over50": 0,
+    "p99": 19.8,
+    "max": 48.1,
+    "sha256": "183f876cbdf7abc22728d665dc6593e11671680a4e1ee925102e682025cf2e6f",
+    "bytes": 1313713611
+  }
+}

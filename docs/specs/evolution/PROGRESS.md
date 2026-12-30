@@ -754,3 +754,7 @@ Owner 改用 [GitHub Pages](https://penny323mo.github.io/touge-run/)。解決 gz
 ## R23　2026-12-30　東方彎及行車研究
 
 PARTIAL PASS。cc6d4adb 修復首版全線夜景變暗，兩種環境平均 60 FPS，晴天 P95 多 1 ms。提供真實影片、香港線形研究及速度比較。實機及主觀驗收未完成。 [範圍、證據及限制](../../../evidence/web/evolution-20261230/r23/README.md)
+
+## R24　2026-12-30　友誼大馬路與松山
+
+PARTIAL PASS。f3c11c28 已合併主線及發佈至 GitHub Pages。實際網上起步、輔助線、重開與版本核對通過。GT 和 TOFU 正反向共四圈無碰撞和重置。實測晴天平均同上輪，夜雨多次未過門檻。未宣稱 iPhone 或畫質等級驗收通過。 [本輪紀錄](../../../evidence/web/evolution-20261230/r24/README.md)

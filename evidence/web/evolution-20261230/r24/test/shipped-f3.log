@@ -1,0 +1,15 @@
+LISBOA reverse false distances [150, 100, 50]
+SCREEN posts 3037 gap intrusions 0 section errors 0
+RUN TRK-15 gt time 208450 valid true splits [59433, 140166] hits 0 resets 0 max step 1 min lateral margin 1.13370779037476
+GRID [3, 2, 1, 0] restart 2
+SCREEN posts 3037 gap intrusions 0 section errors 0
+RUN TRK-15 tofu time 211366 valid true splits [60149, 141933] hits 0 resets 0 max step 1 min lateral margin 1.57256833076477
+GRID [3, 2, 1, 0] restart 2
+LISBOA reverse true distances [100, 50]
+SCREEN posts 3037 gap intrusions 0 section errors 0
+RUN TRK-15-REV gt time 208333 valid true splits [71716, 152433] hits 0 resets 0 max step 1 min lateral margin 1.28404274463654
+GRID [3, 2, 1, 0] restart 2
+SCREEN posts 3037 gap intrusions 0 section errors 0
+RUN TRK-15-REV tofu time 211166 valid true splits [72866, 154483] hits 0 resets 0 max step 1 min lateral margin 1.64772263526917
+GRID [3, 2, 1, 0] restart 2
+GUIA errors 0

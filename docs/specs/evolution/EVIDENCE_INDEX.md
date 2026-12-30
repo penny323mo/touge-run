@@ -274,3 +274,7 @@
 ## R23　2026-12-30　東方彎及行車研究
 
 36 個固定條件、兩個全圈、街角亮度窗口、實際錄影版本、輔助行車示範同互動頁讀數。 [範圍、證據及限制](../../../evidence/web/evolution-20261230/r23/README.md)
+
+## R24　2026-12-30　友誼大馬路與松山
+
+[實景核對](../../../evidence/web/evolution-20261230/r24/REFERENCES.md) · [入口](../../../evidence/web/evolution-20261230/r24/test/street-f3c11c28.log) · [四圈](../../../evidence/web/evolution-20261230/r24/test/shipped-f3.log) · [線上資源](../../../evidence/web/evolution-20261230/r24/pages/http.json) · [主頁操作](../../../evidence/web/evolution-20261230/r24/pages/home/launcher.json) · [直接起跑](../../../evidence/web/evolution-20261230/r24/pages/direct-lap.json)。兩種相機分開列出，實機仍待驗。 [本輪紀錄](../../../evidence/web/evolution-20261230/r24/README.md)
