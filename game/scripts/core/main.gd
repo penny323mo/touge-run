@@ -268,6 +268,12 @@ func _ready() -> void:
 		car.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"), scenery.has_meta("guia_light"))
 		if rival != null:
 			rival.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"), scenery.has_meta("guia_light"))
+	if scenery != null and scenery.has_meta("guia_domes"):
+		var signed_lap := -lap_length if reverse else lap_length
+		var gates: Array = scenery.get_meta("guia_gates", [])
+		car.set_guia_domes(scenery.get_meta("guia_domes"), signed_lap, gates)
+		if rival != null:
+			rival.set_guia_domes(scenery.get_meta("guia_domes"), signed_lap, gates)
 	if scenery != null and scenery.has_meta("crown_map"):
 		car.set_canopy(scenery.get_meta("crown_map"), scenery.get_meta("crown_uv"))
 		if rival != null:
@@ -2132,7 +2138,7 @@ func _update_run(delta: float) -> void:
 			rival.sun_cover = _sun_map.vehicle(track_path, rival_driver.index, rival.global_position)
 	if _wet_lighting != null:
 		_wet_lighting.update(s, car, rival)
-	if _shop_lights != null and fx_on:
+	if (_shop_lights != null and fx_on) or track_def.get("guia", false):
 		car.set_light_frame(track_path, _progress_index, fposmod(s, lap_length))
 		if rival != null and rival_driver != null:
 			rival.set_light_frame(track_path, rival_driver.index, fposmod(rival_driver.progress(), lap_length))

@@ -1555,6 +1555,8 @@ static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, labe
 		sm.set_shader_parameter("stripe", Vector3(colour.r, colour.g, colour.b))
 		ban = sm
 	var by := h - band_h * 0.5 - 0.1
+	if not path.widths.is_empty():
+		GuiaScenery.register_gate(track, g.transform, by, width, band_h, 1 if cp else 2, leg)
 	for face_z: float in [-0.13, 0.13]:            # one quad per side so the banner reads from both directions
 		var q := MeshInstance3D.new()
 		var qm := QuadMesh.new()

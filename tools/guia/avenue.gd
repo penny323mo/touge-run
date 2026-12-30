@@ -597,8 +597,9 @@ func crossing(cells: Dictionary) -> void:
 	# Two one-way carriageways along the sides of Alameda Dr. Carlos
 	# d'Assumpção, then the pedestrian link and the São Francisco viaduct.
 	_begin(cells,0)
-	for x: float in [-153.07,-221.59]:
-		_overpass(x)
+	var spans := GuiaScenery.CROSSINGS
+	_overpass(spans.x, spans.y)
+	_overpass(spans.z, spans.w)
 	_begin(cells,1)
 	_lisboa_arcade()
 	_begin(cells,2)
@@ -652,18 +653,17 @@ func _pier(p: Vector2, u: Vector2, y: float, w: float) -> void:
 	_beam(centre+n*.12,centre+n*(w-.12),y-.85,y-.85,1.32,.65,FACING)
 
 
-func _overpass(x: float) -> void:
-	var u := Vector2(.00423,1.).normalized()
-	var mid := Vector2(x,-296.5)
-	var deck := 9.47 if x > -200. else 9.38
-	const WIDTH := 5.16
+func _overpass(x: float, deck: float) -> void:
+	var spec := GuiaScenery.DECK
+	var u := Vector2(spec.y,1.).normalized()
+	var mid := Vector2(x,spec.x)
 	var last := mid-88.*u
 	var y := 2.
-	for end: Vector2 in [Vector2(-65,3.4),Vector2(-38,6.66),Vector2(-17,deck),Vector2(17,deck),Vector2(40,6.85),Vector2(71,3.19),Vector2(118,1.45)]:
+	for end: Vector2 in [Vector2(-65,3.4),Vector2(-38,6.66),Vector2(-spec.w,deck),Vector2(spec.w,deck),Vector2(40,6.85),Vector2(71,3.19),Vector2(118,1.45)]:
 		var pt := mid+u*end.x
-		_span(last,pt,y,end.y,WIDTH,end.x==17.)
+		_span(last,pt,y,end.y,spec.z,end.x==spec.w)
 		if absf(end.x)<=40.:
-			_pier(pt,u,end.y,WIDTH)
+			_pier(pt,u,end.y,spec.z)
 		last=pt
 		y=end.y
 	# Actual lamps turn with the cross street rather than the race.

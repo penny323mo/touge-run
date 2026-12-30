@@ -96,3 +96,19 @@ qa="$PWD/evidence/web/evolution-20261230/r22/recipe"
 ```
 
 核對時須得到 0 個 UV 有變的分區以及兩幅圖逐像素相同。原始資料檔不可當作遊戲資源發佈。入口通道另外執行 tests/integration/check_guia_frontage.gd 驗證，護欄和車身的日照開關見 tests/integration/run_guia.gd。
+
+## 澳門的車身環境反射
+
+必須先製作完整賽道的 district、landmarks、terrain、woods。重建地標、山地、比賽設施、道路、樹林或材質後，也應重新檢查沿途玻璃及車漆會看見甚麼。使用與專案相符的 Godot 版本，所有輸出均在外置工作區。
+
+~~~zsh
+export GUIA_REFLECTION_DIR="$(mktemp -d "$GUIA_SCRATCH/reflection.XXXXXXXX")"
+clang++ -O3 -std=c++17 -ffp-contract=off -Wall -Wextra -Wpedantic -Werror tools/guia/reflections.cpp -o "$GUIA_REFLECTION_DIR/reflections"
+"$GUIA_REFLECTION_DIR/reflections" --test
+./tools/godot.sh --headless --path . --script tools/guia/reflections.gd
+./tools/godot.sh --headless --path . --script tools/guia/reflections.gd -- --check
+~~~
+
+最後一步重新計算整條物理賽道，不得修改遊戲資源。日照、亮燈的清晨及黃昏、夜間各有一份按同一順序排列的資料，必須逐一相符。影像的左上角是第一個探針，橫軸為世界 X+Z，縱軸為 X−Z。RGB 已乘上可見面積，A 表示非天空部分。賽道包只包含壓縮的正式資源。world.bin、方向取樣和診斷表屬離線產物，核對後按外置暫存規則清理。
+
+上半球取樣並不包含其他車輛、觀眾動畫、透明圍網或車身自身。在近距離物件上使用近似視差和樹冠輪廓。玻璃及車漆依照即時觀察方向讀取世界座標，因此反向比賽不需要另一份資源。舊內容包缺少反射圖層時保留既有屋頂輪廓。

@@ -42,6 +42,9 @@ var _sun_cast := 0.0
 var sun_cover := -1.0  ## negative when using the streaming canopy or real shadows
 var _shadow_mix := 0.0
 var _light_index := -1
+var _guia_probes := false
+var _guia_gates: Array = []
+var _near_gate := -1
 var _open_sky := 1.0
 var _stop_lit := false
 var _contact: ShaderMaterial
@@ -130,6 +133,40 @@ func set_street(texture: Texture2D, projection: Vector4, terrain: bool = false) 
 		coat.set_shader_parameter("street_relief", terrain)
 
 
+## One immutable texture for all vehicles. Each car keeps its own
+## position on the road, so an opponent never borrows the player's dome.
+func set_guia_domes(texture: Texture2D, signed_lap: float, gates: Array) -> void:
+	_guia_probes = true
+	_guia_gates = gates
+	_near_gate = -1
+	_light_index = -1
+	for coat in _coats:
+		coat.set_shader_parameter("guia_domes", texture)
+		coat.set_shader_parameter("guia_gate", Vector4.ZERO)
+		coat.set_shader_parameter("guia_crossings", GuiaScenery.CROSSINGS)
+		coat.set_shader_parameter("guia_span", GuiaScenery.DECK)
+		coat.set_shader_parameter("guia_pitch", signed_lap / (48.0 * 32.0))
+
+
+# The two closest frames are 54 m apart. Only one can be within this
+# local window. Update the uniforms just on entry and exit.
+func _set_guia_gate(centre: Vector3) -> void:
+	var active := -1
+	var nearest := 26.0 * 26.0
+	for i in _guia_gates.size():
+		var d := centre.distance_squared_to(_guia_gates[i].centre)
+		if d < nearest:
+			active = i
+			nearest = d
+	if active == _near_gate:
+		return
+	_near_gate = active
+	for coat in _coats:
+		coat.set_shader_parameter("guia_gate", _guia_gates[active].bounds if active >= 0 else Vector4.ZERO)
+		if active >= 0:
+			coat.set_shader_parameter("guia_gate_local", _guia_gates[active].local)
+
+
 func set_canopy(texture: Texture2D, projection: Vector3) -> void:
 	_crowns = texture.get_meta("coverage") as Image if texture.has_meta("coverage") else null
 	_crown_uv = projection
@@ -195,7 +232,14 @@ func set_light_frame(path: TrackPath, i: int, metres: float) -> void:
 	var c := path.positions[i]
 	var right := path.right(i)
 	var anchor := Vector4(c.x, c.y, c.z, metres)
+	var grade := 0.0
+	if _guia_probes:
+		_set_guia_gate(c)
+		var tangent := path.forward(i)
+		grade = tangent.y / maxf(.01, Vector2(tangent.x, tangent.z).length())
 	for coat in _coats:
+		if _guia_probes:
+			coat.set_shader_parameter("guia_grade", grade)
 		coat.set_shader_parameter("road_anchor", anchor)
 		coat.set_shader_parameter("road_right", Vector2(right.x, right.z))
 

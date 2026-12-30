@@ -13,6 +13,7 @@ uniform float open_sky = 1.0;
 uniform float sun_cover = 0.0;
 #include "horizon.gdshaderinc"
 #include "street_profile.gdshaderinc"
+#include "guia_reflection.gdshaderinc"
 #include "tunnel_light.gdshaderinc"
 uniform vec4 road_anchor = vec4(0.0); // centreline XYZ and metres along the street or tunnel
 uniform vec2 road_right = vec2(1.0, 0.0);
@@ -54,7 +55,15 @@ void fragment() {
 	if (gt_glass) {
 		pane = smoothstep(0.28, 0.56, -panel.z) * smoothstep(0.72, 0.93, n.y);
 		float bend = panel.x * (0.14 + 0.64 * panel.x * panel.x);
-		vec3 sweep = vec3(bend, 0.0, (panel.z + 1.05) * 0.15);
+		// The glass rolls into the pillars more sharply than the centre.
+		// With a local survey those outer normals can reflect the side
+		// walls and lamps behind the car instead of a second flat horizon.
+		float slope = (panel.z + 1.05) * 0.15;
+		if (guia_pitch != 0.) {
+			bend = panel.x * (.32 + .96 * panel.x * panel.x);
+			slope = (panel.z + 1.05) * .20 - .048;
+		}
+		vec3 sweep = vec3(bend, 0.0, slope);
 		n = normalize(n + mat3(MODEL_MATRIX) * sweep * pane);
 	}
 	float ndv = clamp(dot(n, v), 0.0, 1.0);
@@ -67,7 +76,36 @@ void fragment() {
 	float rim = smoothstep(0.005, 0.15, r.y);
 	vec3 below = surround * 0.50;
 	vec3 urban = vec3(0.0);
-	if (street_uv.z > 0.0) {
+	vec3 bounce_side = vec3(0.);
+	if (guia_pitch != 0.) {
+		vec4 facade = guia_return(world,r,road_anchor,road_right);
+		float night = 1.-smoothstep(.34,.72,energy);
+		float footprint = length(fwidth(r));
+		facade = guia_soffit(facade,world,r,night,footprint);
+		if (guia_gate.w > 0.) {
+			facade = guia_banner(facade,world,r,night,footprint);
+		}
+		float horizon = smoothstep(-.12,.035,r.y);
+		// RGB already includes the visible fraction of this building.
+		// Unweight only for the environment mix. Alpha hides the actual
+		// sky under a span as well as along the building silhouettes.
+		vec3 face = facade.rgb/max(.075,facade.a);
+		below = mix(below,face,smoothstep(.0,.14,facade.a));
+		rim *= 1.-facade.a;
+		urban = facade.rgb*horizon*mix(.49,1.15,night);
+		// Painted shoulders also return diffuse light from the wall
+		// facing the panel. Sample in the frame of the road, never the
+		// camera, so reversing the route preserves the source of light.
+		if (gt_paint || body_finish || gt_glass || laminated) {
+			float side = dot(n.xz,road_right);
+			float roll = smoothstep(.05,.48,abs(side))*smoothstep(-.12,.35,n.y);
+			vec2 facing = sign(side)*road_right;
+			vec3 aim = vec3(facing.x,.32+.19*max(0.,n.y),facing.y);
+			vec4 spill = guia_return(world,normalize(aim),road_anchor,road_right);
+			float surface = gt_glass || laminated ? .34 : .52;
+			bounce_side = spill.rgb*roll*surface*(.21+.79*night);
+		}
+	} else if (street_uv.z > 0.0) {
 		float datum;
 		vec4 district = street_view(world,r,datum);
 		vec3 hit = world + r * district.z;
@@ -118,6 +156,7 @@ void fragment() {
 	vec3 radiance = (env * energy + urban + vec3(0.09, 0.17, 0.32) * skylight + belt * edge * 0.46) * fres * strength;
 	// Diffuse skylight returned by the lacquer's coloured base. Keep it
 	// on upright, shaded panels; glass and dark trim carry no pigment.
+	radiance += bounce_side;
 	float upright = 1.0 - smoothstep(0.18, 0.84, abs(n.y));
 	float bounce = 0.05 + 0.15 * twilight + 0.12 * (1.0 - smoothstep(0.34, 0.78, energy));
 	float shade = 1.0 - smoothstep(0.0, 0.65, dot(n, to_sun));
@@ -141,7 +180,8 @@ void fragment() {
 		float sky_top = 1.0 - smoothstep(0.55, 1.57, -panel.z);
 		float wrap = 1.0 - 0.48 * smoothstep(0.33, 0.68, abs(panel.x));
 		radiance += cool * energy * rim_light * mix(0.53, (0.17 + 0.64 * sky_top) * wrap, pane);
-		radiance += urban * (0.52 + 0.46 * grazing);
+		float return_gain = guia_pitch != 0. ? .64+.6*grazing : .52+.46*grazing;
+		radiance += urban * return_gain;
 	}
 	if (gt_paint) {
 		float lip = 1.0 - smoothstep(0.01, 0.18 + width, abs(r.y - 0.18));

@@ -3,6 +3,11 @@ extends RefCounted
 ## A single georeferenced city, viewed from either direction. All district
 ## data lives in the optional Macau pack. Only race furniture is procedural.
 const PREFIX := "res://game/assets/models/trk15_"
+# The offline street builder and the two close-range mirror planes share
+# the same centre lines. Each pair is world X and underside elevation.
+const CROSSINGS := Vector4(-153.07, 9.47, -221.59, 9.38)
+# Midpoint Z, axis skew, carriageway width and half-length of the flat span.
+const DECK := Vector4(-296.5, 0.00423, 5.16, 17.0)
 const PAINT := ["202732", "eab22b", "edece3", "52595d", "6a878f", "bb332a", "a1937d"]
 
 
@@ -103,6 +108,32 @@ static func _install_light(track: Node3D, theme: Dictionary) -> void:
 		params["lamp_tint"] = lamps.colour * (1.0 if theme.fill_light else .28)
 	track.set_meta("guia_light", params)
 	track.set_meta("guia_night", theme.fill_light)
+	var dome := "facets.res"
+	if theme.lamps_lit:
+		dome = "lit_facets.res" if theme.fill_light else "dusk_facets.res"
+	# Preserve the prior roof profile if an older content pack is in use.
+	var image := reflection_image(PREFIX+dome)
+	if image != null:
+		track.set_meta("guia_domes", ImageTexture.create_from_image(image))
+
+
+## Lossless WebP stores the original alpha and coverage-weighted colour.
+## Decode only the selected time of day. Mipmaps would bleed between tiles.
+static func reflection_image(resource_path: String) -> Image:
+	if not ResourceLoader.exists(resource_path):
+		return null
+	var sheet := load(resource_path)
+	if not sheet or not sheet.has_meta("dome_webp"):
+		return null
+	var data: Variant = sheet.get_meta("dome_webp")
+	if not data is PackedByteArray or data.is_empty():
+		return null
+	var image := Image.new()
+	if image.load_webp_from_buffer(data) != OK:
+		return null
+	if image.get_size() != Vector2i(2304, 1536) or image.get_format() != Image.FORMAT_RGBA8:
+		return null
+	return image
 
 
 static func _bind_light(track: Node3D, material: ShaderMaterial) -> void:
@@ -199,9 +230,13 @@ static func _paddock(track: Node3D, path: TrackPath) -> Dictionary:
 	return groups
 
 
-static func _furniture(track: Node3D, path: TrackPath) -> void:
+## The offline reflection survey consumes the exact same boxes before they
+## are uploaded. The headless renderer cannot read back MultiMesh transforms.
+static func _furniture(track: Node3D, path: TrackPath, submit: Callable = Callable()) -> void:
+	if not submit.is_valid():
+		submit = func(batch: Dictionary, name: String) -> void: _flush(track, batch, name)
 	var groups := _paddock(track, path)
-	_flush(track, groups, "Paddock")
+	submit.call(groups, "Paddock")
 	# Named course bridges help identify the successive braking zones.
 	for item: Array in [[132.0,"MACAU    /    GUIA"], [1690.0,"LISBOA"], [4495.0,"MELCO"], [5930.0,"MACAO WELCOMES YOU"]]:
 		var i := path.index_at(item[0])
@@ -233,7 +268,7 @@ static func _furniture(track: Node3D, path: TrackPath) -> void:
 		for side: float in [-1.0,1.0]:
 			for k in 3:
 				_piece(groups, 0 if welcome else 1, t, Vector3(side*(w-.49-k*.72),6,0),Vector3(.36,1.32,1.28),.32)
-		_flush(track, groups, "Bridge" + str(i))
+		submit.call(groups, "Bridge" + str(i))
 	# Retaining cuts and capstones along the climb. Leave the view across
 	# the hairpin open and the road surface continuous.
 	for bounds: Vector2 in [Vector2(2226,2258), Vector2(2518,2578), Vector2(3290,3326), Vector2(3346,3404), Vector2(4278,4424), Vector2(4650,4850)]:
@@ -249,7 +284,7 @@ static func _furniture(track: Node3D, path: TrackPath) -> void:
 			_piece(groups, 6, p, Vector3(x, h, 0), Vector3(1.17,.23,3.12))
 			if i%4 == 0:
 				_piece(groups, 6, p, Vector3(x-side*.52, h*.5, 0), Vector3(.17,h,.28))
-		_flush(track, groups, "GuiaCut" + str(bounds.x))
+		submit.call(groups, "GuiaCut" + str(bounds.x))
 
 ## The curved support is a shared six-sided steel tube. The diagonal return
 ## at its head stays outside the innermost face of the crash barrier.
@@ -465,6 +500,21 @@ static func _pit_bay(groups: Dictionary, t: Transform3D, j: int) -> void:
 	_piece(groups,3,t,Vector3(7.16,2.36,2.89),Vector3(.08,.88,.08))
 
 
+# Race furniture moves between forward and reverse starts. Keep the real
+# panel centre, width, facing and height for this race only. A fixed bake
+# would leave spurious blue timing banners on the opposite route.
+static func register_gate(track: Node3D, frame: Transform3D, y: float, width: float, height: float,
+		kind: int, support: float) -> void:
+	if not track.has_meta("guia_domes"):
+		return
+	var centre := frame * Vector3(0, y, 0)
+	var gates: Array = track.get_meta("guia_gates", [])
+	var local := Transform3D(frame.basis, centre).affine_inverse()
+	var bounds := Vector4(width * .5, height * .5, kind, support)
+	gates.append({"centre": centre, "local": local, "bounds": bounds})
+	track.set_meta("guia_gates", gates)
+
+
 # Orient the start signal along the actual race direction. The five-metre
 # clear span is above the road, both uprights sit behind the race fences.
 static func _grid(track: Node3D, path: TrackPath) -> void:
@@ -476,6 +526,7 @@ static func _grid(track: Node3D, path: TrackPath) -> void:
 	_piece(groups,0,t,Vector3(0,6.58,0),Vector3(w*2+.3,.32,.44))
 	_piece(groups,0,t,Vector3(0,5.9,0),Vector3(5.18,1.48,.52))
 	_piece(groups,1,t,Vector3(0,6.48,.29),Vector3(5.18,.07,.11))
+	register_gate(track, t, 5.9, 5.18, 1.48, 0, w)
 	_flush(track,groups,"GridFrame")
 	var lenses: Array[Transform3D] = []
 	for col in 3:

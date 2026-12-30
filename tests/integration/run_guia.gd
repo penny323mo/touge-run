@@ -18,6 +18,10 @@ func _initialize() -> void:
 
 
 func run() -> void:
+	check(GuiaScenery.reflection_image(GuiaScenery.PREFIX + "absent_facets.res") == null,
+		"old Macau packs retain the skyline fallback")
+	check(GuiaScenery.reflection_image(GuiaScenery.PREFIX + "light.res") == null,
+		"unrelated resources are never decoded as domes")
 	var def := TrackCatalog.get_def("TRK-15")
 	check(def == TrackCatalog.MACAU, "special course lookup")
 	check(TrackCatalog.selectable().count(def) == 1 and not TrackCatalog.every().has(def), "daily selection stays stable")
@@ -56,6 +60,28 @@ func run() -> void:
 	quit(1 if errors else 0)
 
 
+func check_domes(scene: Node3D,rev: bool,night: bool) -> void:
+	var sky := scene.get_node("Track").get_meta("guia_domes",null) as ImageTexture
+	check(sky != null and sky.get_format()==Image.FORMAT_RGBA8 and sky.get_size()==Vector2(2304,1536),
+		"one 48 by 32 sheet of world domes")
+	if sky == null:
+		return
+	var book := "lit_facets.res" if night else "facets.res"
+	var source := GuiaScenery.reflection_image(GuiaScenery.PREFIX+book)
+	check(source != null and not source.has_mipmaps() and source.get_size()==Vector2i(sky.get_size()),
+		"separate flat day and night atlases")
+	var car: ArcadeCar = scene.get("car")
+	var coats: Array = car.get("_coats")
+	check(not coats.is_empty(),"car receives reflections")
+	var pitch: float = scene.get("lap_length") * (-1.0 if rev else 1.0) / 1536.0
+	for material: ShaderMaterial in coats:
+		check(material.get_shader_parameter("guia_domes")==sky,"all passes share the route atlas")
+		check(material.get_shader_parameter("guia_crossings")==GuiaScenery.CROSSINGS and
+			material.get_shader_parameter("guia_span")==GuiaScenery.DECK,"match both flyovers in world space")
+		check(is_equal_approx(material.get_shader_parameter("guia_pitch"),pitch),"use physical lap, not run-out")
+	check(absf(absf(pitch)*1536.0-6097.0062)<.02,"reflection stations close at timing seam")
+
+
 func check_night(rev: bool) -> void:
 	GameConfig.track_id = "TRK-15"
 	GameConfig.car_id = "gt"
@@ -65,6 +91,7 @@ func check_night(rev: bool) -> void:
 	var scene: Node3D = load("res://game/scenes/boot/main.tscn").instantiate()
 	root.add_child(scene)
 	await physics_frame
+	check_domes(scene,rev,true)
 	var facade := scene.get_node("Track").get_meta("guia_facade") as MeshInstance3D
 	var district := facade.material_override as ShaderMaterial
 	var texture := district.get_shader_parameter("arcade_light") as ImageTexture
@@ -86,6 +113,7 @@ func drive(rev: bool, id: String) -> void:
 	var main: Node3D = load("res://game/scenes/boot/main.tscn").instantiate()
 	root.add_child(main)
 	await physics_frame
+	check_domes(main,rev,false)
 	var path: TrackPath = main.get("track_path")
 	var car: ArcadeCar = main.get("car")
 	var director: RaceDirector = main.get("director")
@@ -172,6 +200,22 @@ func drive(rev: bool, id: String) -> void:
 	check(lights.multimesh.visible_instance_count == 2, "initial lights")
 	var lens := lights.transform.origin
 	check(lens.distance_to(path.transform_at(76.0).origin) < .05, "signal is ahead on this direction")
+	var gates: Array = track.get_meta("guia_gates", [])
+	var length: float = main.get("lap_length")
+	var targets := [76.0, 22.0, 22.0 + length / 3.0, 22.0 + 2.0 * length / 3.0]
+	check(gates.size() == targets.size(), "start signal, flag and two sectors registered")
+	for j in gates.size():
+		var at := path.transform_at(targets[j])
+		var point: Vector3 = gates[j].centre
+		var rise: float = [5.9, 6.15, 4.725, 4.725][j]
+		check(point.distance_to(at * Vector3(0, rise, 0)) < .01, "gate on raced path")
+		var inverse: Transform3D = gates[j].local
+		check((inverse * point).length() < .005 and
+			absf(absf((inverse.basis * at.basis.z).z)-1.0) < .001,
+			"full gate orientation including road slope")
+		check(gates[j].bounds.z == [0.0, 2.0, 1.0, 1.0][j], "signal, finish and split materials")
+	var seen := {}
+	var previous := -2
 	var worst := 0
 	var min_clear := INF
 	for step in 60 * 350:
@@ -186,9 +230,32 @@ func drive(rev: bool, id: String) -> void:
 		worst = maxi(worst, absi(driver.index - prev))
 		var lateral := absf((car.global_position - path.positions[driver.index]).dot(path.right(driver.index)))
 		min_clear = minf(min_clear, path.rail(driver.index) - lateral - car.spec.width * .5)
+		var active: int = car.get("_near_gate")
+		if previous != active:
+			var coat: ShaderMaterial = car.get("_coats")[0]
+			var panel: Vector4 = coat.get_shader_parameter("guia_gate")
+			if active >= 0:
+				check(panel == gates[active].bounds and coat.get_shader_parameter("guia_gate_local") == gates[active].local,
+					"correct gate selected on approach")
+				seen[active] = true
+			elif previous >= 0:
+				check(panel.w == 0.0, "clear distant gates after leaving")
+			previous = active
+		if step % 120 == 60:
+			var anchor_id := int(car.get("_light_index"))
+			var panels: Array = car.get("_coats")
+			var station: Vector4 = panels[0].get_shader_parameter("road_anchor")
+			check(anchor_id>=0 and absi(anchor_id-driver.index)<=3,"reflection follows its vehicle")
+			check(Vector3(station.x,station.y,station.z).distance_to(path.positions[anchor_id])<.01,"world anchor")
+			check(absf(station.w-fposmod(path.distance_at(anchor_id),main.get("lap_length")))<.01,"continuous station")
+			var tangent := path.forward(anchor_id)
+			var grade: float = panels[0].get_shader_parameter("guia_grade")
+			check(absf(grade*Vector2(tangent.x,tangent.z).length()-tangent.y)<.0001,"probe elevation follows slope")
 		await physics_frame
 		await process_frame
+	check(seen.size() == 4, "passed all four race frames")
 	var key := TrackCatalog.run_key(TrackCatalog.MACAU, rev)
+	print("PANELS ", key, " ", id, " gates ", seen.keys(), " signal ", gates[0].centre, " finish ", gates[1].centre)
 	print("RUN ", key, " ", id, " time ", director.final_ms(), " valid ", director.valid, " splits ", director.splits_ms,
 		" hits ", car.telemetry.wall_hits, " resets ", director.resets, " max step ", worst, " min lateral margin ", min_clear)
 	check(director.phase == RaceDirector.Phase.FINISHED and director.valid and director.splits_ms.size() == 2, "complete lap")
