@@ -1,5 +1,7 @@
 # Touge Run（山道疾走）
 
+[Play Touge Run on GitHub Pages](https://penny323mo.github.io/touge-run/) · [澳門東望洋](https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt)
+
 Original 3D mountain-road arcade/simcade racer for iPhone Safari (landscape) + desktop web.
 Godot 4.7.2 stable · GDScript · Compatibility renderer (WebGL 2) · single-thread Web export.
 

@@ -19,3 +19,11 @@ R21 5fb86770，SELF-REVIEW。正反向 GT 同 tofu 四圈有效，無撞車或�
 |R21|60|47.49|19 / 20|23|0|
 
 符合本機預算。單次結果無法證明提速。真機表現、主觀評分變化及街景測量精度 UNVERIFIED。抽查未發現回歸。正式站發布前後均為 HTTP 402，Vercel 拒絕團隊部署，見 [回應](test/deploy.log)。待解除限制後發布並驗證正式版本。
+
+## R21 GitHub Pages　PASS · 2026-12-30
+
+[開始遊戲](https://penny323mo.github.io/touge-run/?lang=zh) · [線上行車實拍](pages-final/moving-phone.png) · [測試紀錄](pages-final/launcher.json) · [版本檔](pages-final/manifest.json)
+
+按 Owner 最新指示改用 GitHub Pages。上面嘅 Vercel 402 係先前發布記錄。程式 3711bc1，Pages 1e363d8，[建站結果](https://github.com/penny323mo/touge-run/actions/runs/52519390891)成功。版本 171962f4。GitHub 壓縮內容包，Godot 讀取瀏覽器已解壓嘅資料時再解壓失敗。第一輪修補無識別指定 :443 嘅網址，實測仍然未能落場。改為先標準化網址，依家只處理同站同目錄已壓縮嘅 PCK。
+
+129 個公開檔案以解壓後 SHA-256 逐一核對，零差異。全新 WebKit 手機模擬由首頁揀澳門，無注入腳本，確認 city 同 course_trk15 載入、倒數、暫停、輔助線開轉關、加速至 50.23 km/h、重開保留輔助線設定。另以 shots.cjs 觀察 WebGL，核對 [1750 米](pages-final/second-phone.png)、[1810 米](pages-final/turn-phone.png)、[雨夜](pages-final/rain-phone.png) 嘅位置、車速、畫質、時間版本及畫布同本機 R21 一致。無實體 iPhone 驗收。可用 python3 recipe/readback.py 重查紀錄。

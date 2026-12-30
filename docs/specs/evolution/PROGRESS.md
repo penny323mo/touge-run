@@ -742,3 +742,7 @@ d3046ddf → 583e6f8e。首頁及自選賽道加入獨立一圈 TRK-15。用真�
 ## R21 葡京彎 · PARTIAL PASS
 
 [實測及比較](../../../evidence/web/evolution-20261227/macau/r21/README.md) · 提高圍網上方煞車牌、分開內外彎標記、補看台觀眾。四圈有效，本機通過。Vercel 團隊超出公平使用限制，正式站 402，待解封後發布及核對 5fb86770。
+
+### R21 · GitHub Pages 復驗　2026-12-30
+
+Owner 改用 [GitHub Pages](https://penny323mo.github.io/touge-run/)。解決 gzip 同明確 :443 連接埠嘅讀包錯誤。171962f4 已驗 129 份檔案、WebKit 開車及三個葡京彎機位。[發布證據](../../../evidence/web/evolution-20261227/macau/r21/README.md)。本輪發布 PASS，實機及完整產品質素仍未驗收。
