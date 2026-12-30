@@ -496,7 +496,8 @@ function play(seconds){
   video.scrollIntoView({block:'center'})
 }
 function highlight(){
-  const time=video.currentTime
+  // Match millisecond chapter cues even when a paused seek lands a fraction early.
+  const time=Math.round(video.currentTime*1000)/1000
   movie.chapters.forEach((c,i,arr)=>nav.children[i].setAttribute('aria-current',
     time>=c.at&&(!arr[i+1]||time<arr[i+1].at)))
 }
