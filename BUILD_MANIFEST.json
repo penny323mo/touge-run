@@ -7,8 +7,8 @@
   "godot": "4.7.2.stable.official.ed1daf0bf",
   "export_mode": "release",
   "preset": "Web (single-thread, Compatibility/WebGL2)",
-  "build_sha256": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f",
-  "total_bytes": 406333542,
+  "build_sha256": "73601118220dd480c75a28ac605efcace56bbca1a72af90c7bd45e79676b4d8e",
+  "total_bytes": 501143827,
   "files": [
     {
       "path": ".nojekyll",
@@ -219,6 +219,21 @@
       "path": "index.html",
       "sha256": "c2421dc2b8a1b303a69899cdd96b11ccb24aa4c77308cab05cbcd76e8f759173",
       "bytes": 18395
+    },
+    {
+      "path": "lap.html",
+      "sha256": "fb39a7c911269c2018f8ba3bf9d379330db800b7285fa0579268252bc25b35ba",
+      "bytes": 4696
+    },
+    {
+      "path": "macau-gt.jpg",
+      "sha256": "fd8629cecbde97816af7144b1675ad9ae93fdd4a73a552ded94285ea59993c28",
+      "bytes": 296165
+    },
+    {
+      "path": "macau-gt.mp4",
+      "sha256": "85052530e6454dce2b7352bc1fbc8a3c9f1d1030d4e4b4912981b57a197f05b5",
+      "bytes": 94509424
     },
     {
       "path": "packs/g_7b7d55ae_1798604068230349000/car_coupe.pck",
