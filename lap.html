@@ -25,68 +25,10 @@ p,footer{font-size:14px;color:#bcc0c7}footer{border-top:1px solid #34383d;margin
 <video aria-label="澳門東望洋賽道完整一圈，遊戲原聲" src="macau-gt.mp4" controls playsinline preload="metadata" poster="macau-gt.jpg"></video>
 <nav aria-label="跳到路段"></nav>
 <p>全長 3 分 36 秒，1080p。遊戲自動車手實跑，由倒數至賽果一鏡到底，保留引擎聲及計時。呢圈唔計入玩家紀錄。</p>
-<footer><a href="./?lang=zh&amp;track=TRK-15&amp;car=gt&amp;time=dusk&amp;weather=clear">親自試跑黃昏全圈　↗</a><span>R23　·　影片 SHA-256　85052530e645…</span></footer>
+<footer><a href="./?lang=zh&amp;track=TRK-15&amp;car=gt&amp;time=dusk&amp;weather=clear">親自試跑黃昏全圈　↗</a><a href="mandarin.html">東方彎改動前後　↗</a><a href="hong-kong.html">香港實景選線　↗</a><a href="garage.html">車庫實測　↗</a><span>R23　·　影片 SHA-256　85052530e645…</span></footer>
 </main>
 <script>
-const film=document.querySelector('video'),nav=document.querySelector('nav'),chapters=[
-  {
-    "title": "起步",
-    "at": 0,
-    "lap": 0,
-    "kmh": 0,
-    "near": 0
-  },
-  {
-    "title": "東方彎",
-    "at": 26.4,
-    "lap": 23533,
-    "kmh": 152.31,
-    "near": 850
-  },
-  {
-    "title": "葡京彎",
-    "at": 46.667,
-    "lap": 43799,
-    "kmh": 152.63,
-    "near": 1640
-  },
-  {
-    "title": "松山上坡",
-    "at": 71.997,
-    "lap": 69133,
-    "kmh": 140.09,
-    "near": 2390
-  },
-  {
-    "title": "山腰連彎",
-    "at": 114.13,
-    "lap": 111266,
-    "kmh": 122.45,
-    "near": 3420
-  },
-  {
-    "title": "髮夾彎",
-    "at": 157.06,
-    "lap": 154200,
-    "kmh": 121.59,
-    "near": 4430
-  },
-  {
-    "title": "水塘",
-    "at": 195.193,
-    "lap": 192333,
-    "kmh": 151.91,
-    "near": 5570
-  },
-  {
-    "title": "衝線",
-    "at": 208.796,
-    "lap": 205933,
-    "kmh": 151.43,
-    "near": 6010
-  }
-]
-
+const film=document.querySelector('video'),nav=document.querySelector('nav'),chapters=[{"title": "起步", "at": 0, "lap": 0, "kmh": 0, "near": 0}, {"title": "東方彎", "at": 26.4, "lap": 23533, "kmh": 152.31, "near": 850}, {"title": "葡京彎", "at": 46.667, "lap": 43799, "kmh": 152.63, "near": 1640}, {"title": "松山上坡", "at": 71.997, "lap": 69133, "kmh": 140.09, "near": 2390}, {"title": "山腰連彎", "at": 114.13, "lap": 111266, "kmh": 122.45, "near": 3420}, {"title": "髮夾彎", "at": 157.06, "lap": 154200, "kmh": 121.59, "near": 4430}, {"title": "水塘", "at": 195.193, "lap": 192333, "kmh": 151.91, "near": 5570}, {"title": "衝線", "at": 208.796, "lap": 205933, "kmh": 151.43, "near": 6010}]
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 for (const c of chapters){
  const b=document.createElement('button'),tm=document.createElement('time')
