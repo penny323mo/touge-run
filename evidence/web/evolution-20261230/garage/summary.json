@@ -1,0 +1,794 @@
+{
+  "fleet": [
+    {
+      "id": "gt",
+      "name": "CONCEPT GT",
+      "steady": 180.632,
+      "error": 0.0004,
+      "sprint": 3.38,
+      "braking": 30.54,
+      "pilot_ms": 208450,
+      "pilot_top": 152.63,
+      "free_ms": 203800,
+      "free_top": 180.65,
+      "held181": [
+        3.97,
+        3.77
+      ],
+      "approaches": [
+        {
+          "peak": 180.61,
+          "at": 840,
+          "brake_at": 900,
+          "last_full": [
+            776,
+            876
+          ],
+          "gain": 0.02,
+          "full_kmh": 180.61
+        },
+        {
+          "peak": 180.65,
+          "at": 1568,
+          "brake_at": 1678,
+          "last_full": [
+            1554,
+            1654
+          ],
+          "gain": 0.0,
+          "full_kmh": 180.64
+        }
+      ]
+    },
+    {
+      "id": "coupe",
+      "name": "SPORT COUPE",
+      "steady": 170.805,
+      "error": 0.00041,
+      "sprint": 3.67,
+      "braking": 33.21,
+      "pilot_ms": 209733,
+      "pilot_top": 151.38,
+      "free_ms": 206433,
+      "free_top": 170.83,
+      "held181": [
+        0.0,
+        0.0
+      ],
+      "approaches": [
+        {
+          "peak": 170.78,
+          "at": 804,
+          "brake_at": 918,
+          "last_full": [
+            790,
+            894
+          ],
+          "gain": 0.01,
+          "full_kmh": 170.78
+        },
+        {
+          "peak": 170.83,
+          "at": 1530,
+          "brake_at": 1702,
+          "last_full": [
+            1574,
+            1674
+          ],
+          "gain": -0.02,
+          "full_kmh": 170.81
+        }
+      ]
+    },
+    {
+      "id": "muscle",
+      "name": "V8 MUSCLE",
+      "steady": 171.16,
+      "error": 0.00037,
+      "sprint": 3.52,
+      "braking": 33.21,
+      "pilot_ms": 209483,
+      "pilot_top": 151.39,
+      "free_ms": 205883,
+      "free_top": 171.19,
+      "held181": [
+        0.0,
+        0.0
+      ],
+      "approaches": [
+        {
+          "peak": 171.14,
+          "at": 804,
+          "brake_at": 918,
+          "last_full": [
+            794,
+            894
+          ],
+          "gain": 0.01,
+          "full_kmh": 171.14
+        },
+        {
+          "peak": 171.19,
+          "at": 1514,
+          "brake_at": 1696,
+          "last_full": [
+            1576,
+            1676
+          ],
+          "gain": -0.03,
+          "full_kmh": 171.16
+        }
+      ]
+    },
+    {
+      "id": "sedan",
+      "name": "STREET SEDAN",
+      "steady": 157.604,
+      "error": 0.00039,
+      "sprint": 4.13,
+      "braking": 33.21,
+      "pilot_ms": 212433,
+      "pilot_top": 151.29,
+      "free_ms": 211300,
+      "free_top": 157.64,
+      "held181": [
+        0.0,
+        0.0
+      ],
+      "approaches": [
+        {
+          "peak": 157.59,
+          "at": 886,
+          "brake_at": 944,
+          "last_full": [
+            822,
+            922
+          ],
+          "gain": 0.01,
+          "full_kmh": 157.59
+        },
+        {
+          "peak": 157.64,
+          "at": 1486,
+          "brake_at": 1722,
+          "last_full": [
+            1600,
+            1702
+          ],
+          "gain": -0.03,
+          "full_kmh": 157.6
+        }
+      ]
+    },
+    {
+      "id": "tofu",
+      "name": "TOFU HATCH",
+      "steady": 162.654,
+      "error": 0.00038,
+      "sprint": 3.9,
+      "braking": 33.21,
+      "pilot_ms": 211366,
+      "pilot_top": 151.33,
+      "free_ms": 209366,
+      "free_top": 162.69,
+      "held181": [
+        0.0,
+        0.0
+      ],
+      "approaches": [
+        {
+          "peak": 162.64,
+          "at": 884,
+          "brake_at": 934,
+          "last_full": [
+            812,
+            912
+          ],
+          "gain": 0.01,
+          "full_kmh": 162.64
+        },
+        {
+          "peak": 162.69,
+          "at": 1506,
+          "brake_at": 1714,
+          "last_full": [
+            1592,
+            1692
+          ],
+          "gain": -0.03,
+          "full_kmh": 162.65
+        }
+      ]
+    },
+    {
+      "id": "hyper",
+      "name": "HYPER GT",
+      "steady": 177.362,
+      "error": 0.00041,
+      "sprint": 3.48,
+      "braking": 31.82,
+      "pilot_ms": 209016,
+      "pilot_top": 151.55,
+      "free_ms": 204633,
+      "free_top": 177.38,
+      "held181": [
+        0.0,
+        0.0
+      ],
+      "approaches": [
+        {
+          "peak": 177.34,
+          "at": 838,
+          "brake_at": 908,
+          "last_full": [
+            780,
+            882
+          ],
+          "gain": 0.01,
+          "full_kmh": 177.34
+        },
+        {
+          "peak": 177.38,
+          "at": 1548,
+          "brake_at": 1686,
+          "last_full": [
+            1558,
+            1662
+          ],
+          "gain": -0.01,
+          "full_kmh": 177.37
+        }
+      ]
+    },
+    {
+      "id": "pod",
+      "name": "AERO POD",
+      "steady": 165.957,
+      "error": 0.0004,
+      "sprint": 3.78,
+      "braking": 33.21,
+      "pilot_ms": 210483,
+      "pilot_top": 151.35,
+      "free_ms": 207850,
+      "free_top": 165.99,
+      "held181": [
+        0.0,
+        0.0
+      ],
+      "approaches": [
+        {
+          "peak": 165.94,
+          "at": 858,
+          "brake_at": 932,
+          "last_full": [
+            808,
+            908
+          ],
+          "gain": -0.08,
+          "full_kmh": 165.85
+        },
+        {
+          "peak": 165.99,
+          "at": 1520,
+          "brake_at": 1708,
+          "last_full": [
+            1584,
+            1686
+          ],
+          "gain": -0.03,
+          "full_kmh": 165.95
+        }
+      ]
+    },
+    {
+      "id": "liner",
+      "name": "STREAMLINER",
+      "steady": 182.918,
+      "error": 0.00043,
+      "sprint": 3.67,
+      "braking": 33.21,
+      "pilot_ms": 209600,
+      "pilot_top": 151.57,
+      "free_ms": 204833,
+      "free_top": 182.92,
+      "held181": [
+        0.63,
+        0.6
+      ],
+      "approaches": [
+        {
+          "peak": 182.88,
+          "at": 844,
+          "brake_at": 896,
+          "last_full": [
+            768,
+            870
+          ],
+          "gain": 0.06,
+          "full_kmh": 182.88
+        },
+        {
+          "peak": 182.92,
+          "at": 1642,
+          "brake_at": 1678,
+          "last_full": [
+            1546,
+            1648
+          ],
+          "gain": 0.09,
+          "full_kmh": 182.92
+        }
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "setup": [
+        "stock",
+        3,
+        0,
+        false
+      ],
+      "peak": 180.65,
+      "to100": 3.4,
+      "valid": true,
+      "lap_ms": 203800,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 180.61,
+          "at": 840,
+          "brake_at": 900,
+          "last_full": [
+            776,
+            876
+          ],
+          "gain": 0.02,
+          "full_kmh": 180.61
+        },
+        {
+          "peak": 180.65,
+          "at": 1566,
+          "brake_at": 1678,
+          "last_full": [
+            1556,
+            1656
+          ],
+          "gain": -0.1,
+          "full_kmh": 180.54
+        }
+      ],
+      "meets_dry_gates": false
+    },
+    {
+      "setup": [
+        "limit",
+        3,
+        0,
+        false
+      ],
+      "peak": 234.02,
+      "to100": 3.18,
+      "valid": true,
+      "lap_ms": 197800,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 233.88,
+          "at": 746,
+          "brake_at": 778,
+          "last_full": [
+            640,
+            742
+          ],
+          "gain": 9.72,
+          "full_kmh": 233.85
+        },
+        {
+          "peak": 231.73,
+          "at": 1530,
+          "brake_at": 1560,
+          "last_full": [
+            1426,
+            1528
+          ],
+          "gain": 10.82,
+          "full_kmh": 231.68
+        }
+      ],
+      "meets_dry_gates": true
+    },
+    {
+      "setup": [
+        "power",
+        3,
+        0,
+        false
+      ],
+      "peak": 228.21,
+      "to100": 3.33,
+      "valid": true,
+      "lap_ms": 198483,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 228.12,
+          "at": 762,
+          "brake_at": 784,
+          "last_full": [
+            656,
+            758
+          ],
+          "gain": 10.92,
+          "full_kmh": 228.11
+        },
+        {
+          "peak": 225.79,
+          "at": 1546,
+          "brake_at": 1568,
+          "last_full": [
+            1442,
+            1542
+          ],
+          "gain": 11.64,
+          "full_kmh": 225.48
+        }
+      ],
+      "meets_dry_gates": true
+    },
+    {
+      "setup": [
+        "stock",
+        5,
+        5,
+        false
+      ],
+      "peak": 180.65,
+      "to100": 3.4,
+      "valid": true,
+      "lap_ms": 204083,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 180.61,
+          "at": 840,
+          "brake_at": 900,
+          "last_full": [
+            776,
+            876
+          ],
+          "gain": 0.02,
+          "full_kmh": 180.61
+        },
+        {
+          "peak": 180.65,
+          "at": 1566,
+          "brake_at": 1678,
+          "last_full": [
+            1556,
+            1656
+          ],
+          "gain": -0.1,
+          "full_kmh": 180.54
+        }
+      ],
+      "meets_dry_gates": false
+    },
+    {
+      "setup": [
+        "limit",
+        5,
+        5,
+        false
+      ],
+      "peak": 234.02,
+      "to100": 3.18,
+      "valid": true,
+      "lap_ms": 197866,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 233.88,
+          "at": 746,
+          "brake_at": 778,
+          "last_full": [
+            640,
+            742
+          ],
+          "gain": 9.72,
+          "full_kmh": 233.85
+        },
+        {
+          "peak": 231.8,
+          "at": 1532,
+          "brake_at": 1560,
+          "last_full": [
+            1428,
+            1528
+          ],
+          "gain": 10.79,
+          "full_kmh": 231.75
+        }
+      ],
+      "meets_dry_gates": true
+    },
+    {
+      "setup": [
+        "power",
+        5,
+        5,
+        false
+      ],
+      "peak": 228.22,
+      "to100": 3.33,
+      "valid": true,
+      "lap_ms": 198633,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 228.12,
+          "at": 758,
+          "brake_at": 782,
+          "last_full": [
+            656,
+            758
+          ],
+          "gain": 10.92,
+          "full_kmh": 228.12
+        },
+        {
+          "peak": 225.79,
+          "at": 1546,
+          "brake_at": 1568,
+          "last_full": [
+            1442,
+            1542
+          ],
+          "gain": 11.64,
+          "full_kmh": 225.48
+        }
+      ],
+      "meets_dry_gates": true
+    },
+    {
+      "setup": [
+        "stock",
+        7,
+        7,
+        false
+      ],
+      "peak": 180.65,
+      "to100": 3.4,
+      "valid": true,
+      "lap_ms": 203983,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 180.61,
+          "at": 838,
+          "brake_at": 900,
+          "last_full": [
+            776,
+            876
+          ],
+          "gain": 0.02,
+          "full_kmh": 180.61
+        },
+        {
+          "peak": 180.65,
+          "at": 1566,
+          "brake_at": 1678,
+          "last_full": [
+            1556,
+            1656
+          ],
+          "gain": -0.1,
+          "full_kmh": 180.54
+        }
+      ],
+      "meets_dry_gates": false
+    },
+    {
+      "setup": [
+        "limit",
+        7,
+        7,
+        false
+      ],
+      "peak": 234.02,
+      "to100": 3.18,
+      "valid": true,
+      "lap_ms": 198033,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 233.88,
+          "at": 746,
+          "brake_at": 778,
+          "last_full": [
+            640,
+            742
+          ],
+          "gain": 9.72,
+          "full_kmh": 233.85
+        },
+        {
+          "peak": 231.8,
+          "at": 1532,
+          "brake_at": 1560,
+          "last_full": [
+            1428,
+            1528
+          ],
+          "gain": 10.79,
+          "full_kmh": 231.75
+        }
+      ],
+      "meets_dry_gates": true
+    },
+    {
+      "setup": [
+        "power",
+        7,
+        7,
+        false
+      ],
+      "peak": 228.22,
+      "to100": 3.33,
+      "valid": true,
+      "lap_ms": 198416,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 228.12,
+          "at": 758,
+          "brake_at": 782,
+          "last_full": [
+            656,
+            758
+          ],
+          "gain": 10.92,
+          "full_kmh": 228.12
+        },
+        {
+          "peak": 225.8,
+          "at": 1546,
+          "brake_at": 1568,
+          "last_full": [
+            1442,
+            1542
+          ],
+          "gain": 11.64,
+          "full_kmh": 225.48
+        }
+      ],
+      "meets_dry_gates": true
+    },
+    {
+      "setup": [
+        "stock",
+        5,
+        5,
+        true
+      ],
+      "peak": 179.93,
+      "to100": 3.67,
+      "valid": true,
+      "lap_ms": 204616,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 179.9,
+          "at": 872,
+          "brake_at": 900,
+          "last_full": [
+            776,
+            876
+          ],
+          "gain": 0.04,
+          "full_kmh": 179.9
+        },
+        {
+          "peak": 179.93,
+          "at": 1598,
+          "brake_at": 1680,
+          "last_full": [
+            1556,
+            1656
+          ],
+          "gain": 0.03,
+          "full_kmh": 179.93
+        }
+      ],
+      "meets_dry_gates": null
+    },
+    {
+      "setup": [
+        "limit",
+        5,
+        5,
+        true
+      ],
+      "peak": 229.04,
+      "to100": 3.43,
+      "valid": true,
+      "lap_ms": 199166,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 229.04,
+          "at": 758,
+          "brake_at": 790,
+          "last_full": [
+            654,
+            754
+          ],
+          "gain": 8.99,
+          "full_kmh": 228.81
+        },
+        {
+          "peak": 226.94,
+          "at": 1542,
+          "brake_at": 1572,
+          "last_full": [
+            1438,
+            1540
+          ],
+          "gain": 10.36,
+          "full_kmh": 226.68
+        }
+      ],
+      "meets_dry_gates": null
+    },
+    {
+      "setup": [
+        "power",
+        5,
+        5,
+        true
+      ],
+      "peak": 223.92,
+      "to100": 3.58,
+      "valid": true,
+      "lap_ms": 199683,
+      "contacts": 0,
+      "recoveries": 0,
+      "approaches": [
+        {
+          "peak": 223.88,
+          "at": 772,
+          "brake_at": 794,
+          "last_full": [
+            670,
+            770
+          ],
+          "gain": 10.1,
+          "full_kmh": 223.74
+        },
+        {
+          "peak": 221.58,
+          "at": 1558,
+          "brake_at": 1580,
+          "last_full": [
+            1452,
+            1554
+          ],
+          "gain": 11.11,
+          "full_kmh": 221.28
+        }
+      ],
+      "meets_dry_gates": null
+    }
+  ]
+}

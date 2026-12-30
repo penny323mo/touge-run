@@ -750,3 +750,7 @@ Owner 改用 [GitHub Pages](https://penny323mo.github.io/touge-run/)。解決 gz
 ## R22　澳門街道光影及 GitHub Pages　2026-12-30
 
 [實測紀錄](../../../evidence/web/evolution-20261230/r22/README.md) · [新舊實拍及試跑](https://penny323mo.github.io/touge-run/guia.html#turn)。7b7d55a 遊戲，Pages 075018a。重建葡京彎門廊及鋼架、植被淨空、街區倒影同金屬護網。修正觀眾材質首次載入時嘅卡頓。WebKit 日間及夜雨全圈 P99 為 21 / 22 ms，入場比 R21 多等約半秒。188 個公開檔案、普通操控跨版紀錄及公開駕駛已驗證。兩次獨立靜態覆核。發布 PASS，產品 PARTIAL PASS。實體 iPhone、1:1 全線同盲評未核實。
+
+## R23　2026-12-30　東方彎及行車研究
+
+PARTIAL PASS。cc6d4adb 修復首版全線夜景變暗，兩種環境平均 60 FPS，晴天 P95 多 1 ms。提供真實影片、香港線形研究及速度比較。實機及主觀驗收未完成。 [範圍、證據及限制](../../../evidence/web/evolution-20261230/r23/README.md)

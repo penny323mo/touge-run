@@ -1,0 +1,59 @@
+{
+  "mime": "vp8,opus",
+  "record_ms": 215710.70000001788,
+  "race": {
+    "countdown": 0,
+    "final_ms": 208426,
+    "goal": {},
+    "links": {},
+    "new_record": false,
+    "penalty_ms": 0,
+    "phase": "FINISHED",
+    "progress": 1,
+    "sectors": {
+      "delta": [],
+      "practice": 0,
+      "times": [
+        59416,
+        80730,
+        68280
+      ]
+    },
+    "splits": [
+      59416,
+      140146
+    ],
+    "time_ms": 208426,
+    "valid": false
+  },
+  "source": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "60/1",
+        "start_time": "0.000000"
+      },
+      {
+        "codec_name": "opus",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "start_time": "0.030000"
+      }
+    ],
+    "format": {},
+    "n": 9606,
+    "first": 0.0,
+    "last": 215.688,
+    "over50": 512,
+    "p99": 84.0,
+    "max": 184.0,
+    "sha256": "2a19be6b6b98c03860b5f16bd992a5ec8ee3b1ddf1b19d8058eb078e35858d1a",
+    "bytes": 616556913
+  },
+  "accepted": false,
+  "reason": "Uneven motion. Re-recorded the whole drive in H.264."
+}

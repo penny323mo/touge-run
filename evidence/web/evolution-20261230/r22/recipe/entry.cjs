@@ -4,6 +4,8 @@ const { webkit, devices } = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), path = require('node:path')
 const [site, evidence, reference, ...targets] = process.argv.slice(2)
+const gallery = process.env.GUIA_GALLERY || 'guia'
+assert(['guia','mandarin'].includes(gallery))
 const screen = {width:844, height:390}
 async function enter(browser, build, key) {
   const timed = key === 'race'
@@ -28,8 +30,9 @@ async function enter(browser, build, key) {
       pos:run.telemetry.pos, valid:run.race.valid, time:run.race.time_ms, phase:run.race.phase}
   })
   try {
-    await page.goto(site+'guia.html#'+shot,{waitUntil:'domcontentloaded'})
+    await page.goto(site+gallery+'.html'+(timed?'':'#'+shot),{waitUntil:'domcontentloaded'})
     await page.locator('#status').waitFor({state:'hidden',timeout:90000})
+    if(!timed) assert.equal(new URL(page.url()).hash,'#'+shot)
     await page.locator(timed ? 'a.race' : '#sample').tap({timeout:30000})
     const dest = site + (timed ? '?lang=zh&track=TRK-15&car=gt' : expected.query)
     await page.waitForURL(dest,{waitUntil:'domcontentloaded',timeout:45000})

@@ -1,0 +1,1027 @@
+{
+  "name": "east_short",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:2326"
+    }
+  },
+  "source": "https://portal.csdi.gov.hk/server/rest/services/common/td_rcd_1638949160594_2844/MapServer",
+  "dist_m": 1772.9015495608028,
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 1,
+        "route_id": 127291,
+        "objectid": 8353,
+        "name_zh": "梳士巴利道",
+        "name_en": "SALISBURY ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 46.83241703435102,
+        "s0_m": 0,
+        "s1_m": 46.83241703435102,
+        "x_start": 836132.4510100009,
+        "y_start": 817411.9863800015,
+        "x_end": 836173.7892000005,
+        "y_end": 817433.5614000019
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836132.4510100009,
+            817411.9863800015
+          ],
+          [
+            836144.1704000011,
+            817418.7021000013
+          ],
+          [
+            836166.2408000007,
+            817431.4482000023
+          ],
+          [
+            836173.7892000005,
+            817433.5614000019
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 2,
+        "route_id": 109861,
+        "objectid": 10607,
+        "name_zh": "梳士巴利道",
+        "name_en": "SALISBURY ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 18.917133283798222,
+        "s0_m": 46.83241703435102,
+        "s1_m": 65.74955031814923,
+        "x_start": 836173.7892000005,
+        "y_start": 817433.5614000019,
+        "x_end": 836188.6078000013,
+        "y_end": 817445.320100002
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836173.7892000005,
+            817433.5614000019
+          ],
+          [
+            836188.6078000013,
+            817445.320100002
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 3,
+        "route_id": 104159,
+        "objectid": 8450,
+        "name_zh": "梳士巴利道",
+        "name_en": "SALISBURY ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 123.72896680489536,
+        "s0_m": 65.74955031814923,
+        "s1_m": 189.47851712304458,
+        "x_start": 836188.6078000013,
+        "y_start": 817445.320100002,
+        "x_end": 836286.5011000009,
+        "y_end": 817520.2797000017
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836188.6078000013,
+            817445.320100002
+          ],
+          [
+            836211.6676000012,
+            817463.6184000019
+          ],
+          [
+            836228.6909000007,
+            817476.7067000009
+          ],
+          [
+            836275.569600001,
+            817515.6596000027
+          ],
+          [
+            836286.5011000009,
+            817520.2797000017
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 4,
+        "route_id": 105130,
+        "objectid": 10978,
+        "name_zh": "梳士巴利道",
+        "name_en": "SALISBURY ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 195.94343856539726,
+        "s0_m": 189.47851712304458,
+        "s1_m": 385.4219556884418,
+        "x_start": 836286.5011000009,
+        "y_start": 817520.2797000017,
+        "x_end": 836433.9977000011,
+        "y_end": 817648.9312000014
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836286.5011000009,
+            817520.2797000017
+          ],
+          [
+            836290.5271000005,
+            817523.5738000013
+          ],
+          [
+            836388.7349000005,
+            817613.7414000016
+          ],
+          [
+            836409.9235000005,
+            817632.0903000012
+          ],
+          [
+            836425.5418000007,
+            817643.4491000026
+          ],
+          [
+            836433.9977000011,
+            817648.9312000014
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 5,
+        "route_id": 104378,
+        "objectid": 9628,
+        "name_zh": "梳士巴利道",
+        "name_en": "SALISBURY ROAD",
+        "direction_code": 1,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 11.119885366853172,
+        "s0_m": 385.4219556884418,
+        "s1_m": 396.541841055295,
+        "x_start": 836433.9977000011,
+        "y_start": 817648.9312000014,
+        "x_end": 836444.8601000011,
+        "y_end": 817651.3103000019
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836433.9977000011,
+            817648.9312000014
+          ],
+          [
+            836444.8601000011,
+            817651.3103000019
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 6,
+        "route_id": 104362,
+        "objectid": 10848,
+        "name_zh": "梳士巴利道",
+        "name_en": "SALISBURY ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 32.81159303506555,
+        "s0_m": 396.541841055295,
+        "s1_m": 429.3534340903605,
+        "x_start": 836444.8601000011,
+        "y_start": 817651.3103000019,
+        "x_end": 836461.8582000006,
+        "y_end": 817676.4600000009
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836444.8601000011,
+            817651.3103000019
+          ],
+          [
+            836445.0392000005,
+            817661.8264000025
+          ],
+          [
+            836461.8582000006,
+            817676.4600000009
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 7,
+        "route_id": 105045,
+        "objectid": 12419,
+        "name_zh": "梳士巴利道",
+        "name_en": "SALISBURY ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 14.519035887060484,
+        "s0_m": 429.3534340903605,
+        "s1_m": 443.872469977421,
+        "x_start": 836461.8582000006,
+        "y_start": 817676.4600000009,
+        "x_end": 836469.085500001,
+        "y_end": 817689.0524000023
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836461.8582000006,
+            817676.4600000009
+          ],
+          [
+            836469.085500001,
+            817689.0524000023
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 8,
+        "route_id": 105226,
+        "objectid": 12588,
+        "name_zh": "梳士巴利道",
+        "name_en": "SALISBURY ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 192.28868605105563,
+        "s0_m": 443.872469977421,
+        "s1_m": 636.1611560284766,
+        "x_start": 836469.085500001,
+        "y_start": 817689.0524000023,
+        "x_end": 836605.5765000004,
+        "y_end": 817823.3452000022
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836469.085500001,
+            817689.0524000023
+          ],
+          [
+            836473.3521000007,
+            817693.0588000026
+          ],
+          [
+            836476.8940000013,
+            817696.3603000026
+          ],
+          [
+            836485.6390000004,
+            817705.1780000012
+          ],
+          [
+            836582.8260000013,
+            817792.4050000012
+          ],
+          [
+            836588.995000001,
+            817798.574000001
+          ],
+          [
+            836599.7381000007,
+            817813.0799000021
+          ],
+          [
+            836605.5765000004,
+            817823.3452000022
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 9,
+        "route_id": 104359,
+        "objectid": 17529,
+        "name_zh": "科學館道",
+        "name_en": "SCIENCE MUSEUM ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 48.501566102497236,
+        "s0_m": 636.1611560284766,
+        "s1_m": 684.6627221309739,
+        "x_start": 836605.5765000004,
+        "y_start": 817823.3452000022,
+        "x_end": 836595.1550000012,
+        "y_end": 817870.4000000022
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836605.5765000004,
+            817823.3452000022
+          ],
+          [
+            836604.2292000009,
+            817837.8449000027
+          ],
+          [
+            836603.1231000004,
+            817845.472000001
+          ],
+          [
+            836601.8486000011,
+            817851.4353000019
+          ],
+          [
+            836597.990100001,
+            817863.7611000016
+          ],
+          [
+            836595.1550000012,
+            817870.4000000022
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 10,
+        "route_id": 104355,
+        "objectid": 29510,
+        "name_zh": "科學館道",
+        "name_en": "SCIENCE MUSEUM ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 25.005234098037192,
+        "s0_m": 684.6627221309739,
+        "s1_m": 709.667956229011,
+        "x_start": 836595.1550000012,
+        "y_start": 817870.4000000022,
+        "x_end": 836579.5370000005,
+        "y_end": 817889.2685000021
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836595.1550000012,
+            817870.4000000022
+          ],
+          [
+            836581.6419000011,
+            817883.3217000011
+          ],
+          [
+            836579.5370000005,
+            817889.2685000021
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 11,
+        "route_id": 104354,
+        "objectid": 34955,
+        "name_zh": "科學館道",
+        "name_en": "SCIENCE MUSEUM ROAD",
+        "direction_code": 1,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 6.2407349308317,
+        "s0_m": 709.667956229011,
+        "s1_m": 715.9086911598426,
+        "x_start": 836579.5370000005,
+        "y_start": 817889.2685000021,
+        "x_end": 836574.8370000012,
+        "y_end": 817893.3742000014
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836579.5370000005,
+            817889.2685000021
+          ],
+          [
+            836574.8370000012,
+            817893.3742000014
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 12,
+        "route_id": 104386,
+        "objectid": 34058,
+        "name_zh": "科學館道",
+        "name_en": "SCIENCE MUSEUM ROAD",
+        "direction_code": 1,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 95.78405055212139,
+        "s0_m": 715.9086911598426,
+        "s1_m": 811.692741711964,
+        "x_start": 836574.8370000012,
+        "y_start": 817893.3742000014,
+        "x_end": 836512.9927000012,
+        "y_end": 817966.4705000017
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836574.8370000012,
+            817893.3742000014
+          ],
+          [
+            836535.8330000006,
+            817938.4335000012
+          ],
+          [
+            836524.4770000009,
+            817953.4465000015
+          ],
+          [
+            836512.9927000012,
+            817966.4705000017
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 13,
+        "route_id": 104208,
+        "objectid": 34056,
+        "name_zh": "科學館道",
+        "name_en": "SCIENCE MUSEUM ROAD",
+        "direction_code": 1,
+        "digitised_forward": false,
+        "elevation_level": 0,
+        "distance_m": 6.681426716841153,
+        "s0_m": 811.692741711964,
+        "s1_m": 818.3741684288052,
+        "x_start": 836512.9927000012,
+        "y_start": 817966.4705000017,
+        "x_end": 836508.5658000009,
+        "y_end": 817971.4749000017
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836512.9927000012,
+            817966.4705000017
+          ],
+          [
+            836508.5658000009,
+            817971.4749000017
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 14,
+        "route_id": 105147,
+        "objectid": 34954,
+        "name_zh": "科學館道",
+        "name_en": "SCIENCE MUSEUM ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 55.60973486892087,
+        "s0_m": 818.3741684288052,
+        "s1_m": 873.9839032977261,
+        "x_start": 836508.5658000009,
+        "y_start": 817971.4749000017,
+        "x_end": 836469.2639000006,
+        "y_end": 818009.1181000024
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836508.5658000009,
+            817971.4749000017
+          ],
+          [
+            836501.5726000005,
+            817973.0147000011
+          ],
+          [
+            836469.2639000006,
+            818009.1181000024
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 15,
+        "route_id": 104387,
+        "objectid": 34059,
+        "name_zh": "科學館道",
+        "name_en": "SCIENCE MUSEUM ROAD",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 49.3841810042024,
+        "s0_m": 873.9839032977261,
+        "s1_m": 923.3680843019285,
+        "x_start": 836469.2639000006,
+        "y_start": 818009.1181000024,
+        "x_end": 836436.8284000009,
+        "y_end": 818046.3570000026
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836469.2639000006,
+            818009.1181000024
+          ],
+          [
+            836436.8284000009,
+            818046.3570000026
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 16,
+        "route_id": 105028,
+        "objectid": 30045,
+        "name_zh": "加連威老道",
+        "name_en": "GRANVILLE ROAD",
+        "direction_code": 1,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 190.3914319016942,
+        "s0_m": 923.3680843019285,
+        "s1_m": 1113.7595162036228,
+        "x_start": 836436.8284000009,
+        "y_start": 818046.3570000026,
+        "x_end": 836287.305300001,
+        "y_end": 817934.4851000011
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836436.8284000009,
+            818046.3570000026
+          ],
+          [
+            836414.5949000008,
+            818028.8403000012
+          ],
+          [
+            836393.294400001,
+            818009.7640000023
+          ],
+          [
+            836360.0178000005,
+            817979.6524000019
+          ],
+          [
+            836333.4470000006,
+            817952.1290000025
+          ],
+          [
+            836327.4740000004,
+            817947.478000002
+          ],
+          [
+            836319.4220000012,
+            817942.6070000026
+          ],
+          [
+            836307.8890000004,
+            817937.7350000013
+          ],
+          [
+            836296.6296000006,
+            817935.5117000025
+          ],
+          [
+            836287.305300001,
+            817934.4851000011
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 17,
+        "route_id": 104961,
+        "objectid": 30046,
+        "name_zh": "加連威老道",
+        "name_en": "GRANVILLE ROAD",
+        "direction_code": 1,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 92.57079374308903,
+        "s0_m": 1113.7595162036228,
+        "s1_m": 1206.3303099467118,
+        "x_start": 836287.305300001,
+        "y_start": 817934.4851000011,
+        "x_end": 836196.2740000011,
+        "y_end": 817950.0800000019
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836287.305300001,
+            817934.4851000011
+          ],
+          [
+            836279.0288000004,
+            817934.7885000017
+          ],
+          [
+            836216.303700001,
+            817948.4288000017
+          ],
+          [
+            836196.2740000011,
+            817950.0800000019
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 18,
+        "route_id": 104308,
+        "objectid": 10598,
+        "name_zh": "漆咸道南",
+        "name_en": "CHATHAM ROAD SOUTH",
+        "direction_code": 1,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 5.662596807602936,
+        "s0_m": 1206.3303099467118,
+        "s1_m": 1211.9929067543148,
+        "x_start": 836196.2740000011,
+        "y_start": 817950.0800000019,
+        "x_end": 836194.7246000012,
+        "y_end": 817944.6335000023
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836196.2740000011,
+            817950.0800000019
+          ],
+          [
+            836194.7246000012,
+            817944.6335000023
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 19,
+        "route_id": 105122,
+        "objectid": 10975,
+        "name_zh": "漆咸道南",
+        "name_en": "CHATHAM ROAD SOUTH",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 73.08777748906532,
+        "s0_m": 1211.9929067543148,
+        "s1_m": 1285.0806842433801,
+        "x_start": 836194.7246000012,
+        "y_start": 817944.6335000023,
+        "x_end": 836181.3069000011,
+        "y_end": 817875.413300002
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836194.7246000012,
+            817944.6335000023
+          ],
+          [
+            836199.2804000005,
+            817937.3936000019
+          ],
+          [
+            836181.3069000011,
+            817875.413300002
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 20,
+        "route_id": 104957,
+        "objectid": 12738,
+        "name_zh": "漆咸道南",
+        "name_en": "CHATHAM ROAD SOUTH",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 284.10072610108,
+        "s0_m": 1285.0806842433801,
+        "s1_m": 1569.1814103444601,
+        "x_start": 836181.3069000011,
+        "y_start": 817875.413300002,
+        "x_end": 836129.3954000007,
+        "y_end": 817599.0644000024
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836181.3069000011,
+            817875.413300002
+          ],
+          [
+            836182.1841000011,
+            817869.320100002
+          ],
+          [
+            836177.6867000004,
+            817854.4726000018
+          ],
+          [
+            836173.8553000009,
+            817840.4552000016
+          ],
+          [
+            836170.3042000011,
+            817829.2413000017
+          ],
+          [
+            836165.8187000006,
+            817806.9070000015
+          ],
+          [
+            836157.8361000009,
+            817747.5561000016
+          ],
+          [
+            836154.0401000008,
+            817718.1637000013
+          ],
+          [
+            836149.0785000008,
+            817685.0581000019
+          ],
+          [
+            836136.2970000012,
+            817604.4773000013
+          ],
+          [
+            836129.3954000007,
+            817599.0644000024
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 21,
+        "route_id": 104948,
+        "objectid": 13481,
+        "name_zh": "漆咸道南",
+        "name_en": "CHATHAM ROAD SOUTH",
+        "direction_code": 1,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 6.025774561300226,
+        "s0_m": 1569.1814103444601,
+        "s1_m": 1575.2071849057604,
+        "x_start": 836129.3954000007,
+        "y_start": 817599.0644000024,
+        "x_end": 836128.583300001,
+        "y_end": 817593.0936000012
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836129.3954000007,
+            817599.0644000024
+          ],
+          [
+            836128.583300001,
+            817593.0936000012
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 22,
+        "route_id": 104949,
+        "objectid": 13482,
+        "name_zh": "漆咸道南",
+        "name_en": "CHATHAM ROAD SOUTH",
+        "direction_code": 1,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 10.764487726958384,
+        "s0_m": 1575.2071849057604,
+        "s1_m": 1585.9716726327188,
+        "x_start": 836128.583300001,
+        "y_start": 817593.0936000012,
+        "x_end": 836127.1327000009,
+        "y_end": 817582.4273000024
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836128.583300001,
+            817593.0936000012
+          ],
+          [
+            836127.1327000009,
+            817582.4273000024
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 23,
+        "route_id": 105108,
+        "objectid": 8351,
+        "name_zh": "漆咸道南",
+        "name_en": "CHATHAM ROAD SOUTH",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 157.42956985082577,
+        "s0_m": 1585.9716726327188,
+        "s1_m": 1743.4012424835446,
+        "x_start": 836127.1327000009,
+        "y_start": 817582.4273000024,
+        "x_end": 836109.7439900013,
+        "y_end": 817428.3878700025
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836127.1327000009,
+            817582.4273000024
+          ],
+          [
+            836131.8841000004,
+            817576.8449000027
+          ],
+          [
+            836109.7439900013,
+            817428.3878700025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 24,
+        "route_id": 277284,
+        "objectid": 18897,
+        "name_zh": "漆咸道南",
+        "name_en": "CHATHAM ROAD SOUTH",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 13.168203612063508,
+        "s0_m": 1743.4012424835446,
+        "s1_m": 1756.569446095608,
+        "x_start": 836109.7439900013,
+        "y_start": 817428.3878700025,
+        "x_end": 836117.7041500006,
+        "y_end": 817418.0036000013
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836109.7439900013,
+            817428.3878700025
+          ],
+          [
+            836114.9567400012,
+            817420.491820002
+          ],
+          [
+            836117.7041500006,
+            817418.0036000013
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "sequence": 25,
+        "route_id": 127292,
+        "objectid": 18774,
+        "name_zh": "漆咸道南",
+        "name_en": "CHATHAM ROAD SOUTH",
+        "direction_code": 3,
+        "digitised_forward": true,
+        "elevation_level": 0,
+        "distance_m": 16.33210346519469,
+        "s0_m": 1756.569446095608,
+        "s1_m": 1772.9015495608028,
+        "x_start": 836117.7041500006,
+        "y_start": 817418.0036000013,
+        "x_end": 836132.4510100009,
+        "y_end": 817411.9863800015
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            836117.7041500006,
+            817418.0036000013
+          ],
+          [
+            836121.2569000004,
+            817414.7860200014
+          ],
+          [
+            836132.4510100009,
+            817411.9863800015
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "nightOut": {
+    "rect_xywh": [
+      150,
+      0,
+      230,
+      170
+    ],
+    "mean_rgb": {
+      "published": 118.23,
+      "release": 67.51,
+      "final": 97.66
+    }
+  },
+  "hairpinNight": {
+    "rect_xywh": [
+      150,
+      0,
+      210,
+      170
+    ],
+    "mean_rgb": {
+      "published": 108.55,
+      "release": 48.94,
+      "final": 108.57
+    }
+  }
+}

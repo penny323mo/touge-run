@@ -1,0 +1,4 @@
+macau 2026-12-30T04:14:28Z {'frames': 12494, 'avgFPS': 60, 'low1FPS': 45.8, 'mean': 16.67, 'median': 17, 'p95': 19, 'p99': 21, 'max': 28, 'over25': 2, 'over33': 0, 'over50': 0} 0 links
+macau 2026-12-30T04:55:20Z {'frames': 12509, 'avgFPS': 60, 'low1FPS': 46.04, 'mean': 16.67, 'median': 17, 'p95': 19, 'p99': 21, 'max': 29, 'over25': 2, 'over33': 0, 'over50': 0} 0 links
+guiaWet 2026-12-30T04:14:28Z {'frames': 12542, 'avgFPS': 60, 'low1FPS': 44.48, 'mean': 16.67, 'median': 17, 'p95': 20, 'p99': 22, 'max': 27, 'over25': 1, 'over33': 0, 'over50': 0} 0 links
+guiaWet 2026-12-30T04:55:20Z {'frames': 12539, 'avgFPS': 59.99, 'low1FPS': 46.77, 'mean': 16.67, 'median': 17, 'p95': 19, 'p99': 20, 'max': 52, 'over25': 1, 'over33': 1, 'over50': 1} 0 links

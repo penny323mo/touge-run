@@ -1,0 +1,9 @@
+sunset [ 249.87, 3.98, -358.94 ] valid false 35.07 km/h
+sweep [ 265, 3.98, -368.69 ] valid false 35.07 km/h
+arrival [ 296.93, 3.96, -389.27 ] valid false 35.06 km/h
+mandarin [ 222.98, 3.99, -341.6 ] valid false 35.07 km/h
+bend [ 182.64, 4, -315.6 ] valid false 35.08 km/h
+teahouse [ 288.53, 3.97, -383.86 ] valid false 35.06 km/h
+rain [ 243.14, 3.99, -354.61 ] valid false 32.64 km/h
+lookingBack [ 104.88, 3.98, -296.93 ] valid false 35.06 km/h
+race [ 1053.33, 3.2, -720.07 ] valid true 35.58 km/h

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101215">
+<title>東望洋・晴天黃昏一圈 | Touge Run</title>
+<style>
+*{box-sizing:border-box}body{background:#101215;color:#faf8f4;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0;padding:0 max(16px,env(safe-area-inset-left)) 30px max(16px,env(safe-area-inset-right))}
+main{max-width:1060px;margin:auto}header,.intro,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:13px 0;border-bottom:1px solid #34383d}
+a{color:inherit;text-decoration:none}.brand{font-size:19px;font-style:italic;font-weight:950;letter-spacing:-.055em}.brand b{color:#ffb03d}
+.get{background:#ffc253;color:#141517;font-size:15px;font-weight:800;padding:11px 17px;border-radius:5px}.intro{margin:19px 0 14px}
+h1,p{margin:0}h1{font-size:clamp(23px,4vw,40px);line-height:1.25;letter-spacing:-.04em}
+small,time,.k{font:600 12px/1.6 ui-monospace,monospace;color:#ffbf5e;letter-spacing:.055em}.result{text-align:right;font:750 24px/1.1 ui-monospace,monospace;letter-spacing:-.025em}
+video{width:100%;max-height:74svh;display:block;aspect-ratio:16/9;background:black;object-fit:contain}
+nav{display:grid;grid-template-columns:repeat(8,1fr);margin:10px 0 14px;gap:5px}
+button{font:inherit;cursor:pointer;text-align:left;padding:8px 6px;background:none;border:0;color:#e4e4e4;border-top:2px solid #46474a}
+button time{display:block;color:#9ca5af}button:hover,button[aria-current=true]{border-color:#ffbc4f;color:#ffbc4f}button[aria-current=true] time{color:inherit}
+p,footer{font-size:14px;color:#bcc0c7}footer{border-top:1px solid #34383d;margin-top:17px;padding-top:15px}footer a{color:#fff;border-bottom:1px solid #888}a:focus-visible,button:focus-visible{outline:3px solid #acf}
+@media(max-width:740px){nav{grid-template-columns:repeat(4,1fr)}button{font-size:14px}video{width:calc(100% + 32px);margin-inline:-16px}.result{font-size:18px}.get{padding:11px 12px}.intro{margin-top:12px}.k{font-size:11px}}
+@media(orientation:landscape) and (max-height:540px){video{height:96svh;max-height:none;width:100%;margin:0}.intro{margin:10px 0}}
+</style>
+<main>
+<header><a class="brand" href="./"><b>///</b> TOUGE RUN</a><a class="get" href="macau-gt.mp4" download="Touge-Run-Macau-GT.mp4">↓　下載 MP4 · __SIZE__ MB</a></header>
+<div class="intro"><div><span class="k">MACAU　/　GUIA CIRCUIT　　6.097 KM</span><h1>東望洋・晴天黃昏</h1></div><div class="result"><small>CONCEPT GT</small><br>__TIME__</div></div>
+<video aria-label="澳門東望洋賽道完整一圈，遊戲原聲" src="macau-gt.mp4" controls playsinline preload="metadata" poster="macau-gt.jpg"></video>
+<nav aria-label="跳到路段"></nav>
+<p>全長 3 分 36 秒，1080p。遊戲自動車手實跑，由倒數至賽果一鏡到底，保留引擎聲及計時。呢圈唔計入玩家紀錄。</p>
+<footer><a href="./?lang=zh&amp;track=TRK-15&amp;car=gt&amp;time=dusk&amp;weather=clear">親自試跑黃昏全圈　↗</a>__NAV__<span>R23　·　影片 SHA-256　__HASH__…</span></footer>
+</main>
+<script>
+const film=document.querySelector('video'),nav=document.querySelector('nav'),chapters=__CHAPTERS__
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+for (const c of chapters){
+ const b=document.createElement('button'),tm=document.createElement('time')
+ tm.textContent=clock(c.at)
+ b.append(tm,c.title)
+ b.onclick=()=>{film.currentTime=c.at;film.play().catch(()=>{})}
+ nav.appendChild(b)
+}
+function highlight(){chapters.forEach((c,i)=>nav.children[i].setAttribute('aria-current',String(film.currentTime>=c.at&&(!chapters[i+1]||film.currentTime<chapters[i+1].at))))}
+film.ontimeupdate=highlight
+highlight()
+</script>
+</html>

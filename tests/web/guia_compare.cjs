@@ -5,6 +5,12 @@ const { webkit, devices } = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), path = require('node:path')
 const [site, evidence] = process.argv.slice(2)
+const chapter = process.env.GUIA_GALLERY || 'guia'
+assert(['guia','mandarin'].includes(chapter))
+const hotels = chapter === 'mandarin'
+const first = hotels ? '#sunset' : '#turn', last = hotels ? '#lookingBack' : '#rev'
+const pageName = site+chapter+'.html'
+const chapters = hotels ? ['日間直路','駛過酒店','日落入彎','雨夜行車'] : ['日間起步','葡京彎','雨中髮夾','夜雨剎車']
 const root = new URL(site)
 assert(root.pathname.endsWith('/'))
 fs.mkdirSync(evidence, { recursive: true })
@@ -53,8 +59,11 @@ async function inspect(browser, width, height, device) {
   }
   const snap = name => page.screenshot({path:path.join(evidence,name+'-'+width+'.png'),scale:'css', fullPage:width<=390})
   try {
-    await page.goto(site+'guia.html#turn',{waitUntil:'domcontentloaded'})
+    await page.goto(pageName+first,{waitUntil:'domcontentloaded'})
     views.push(await loaded())
+    assert.equal(views[0].key, first)
+    assert.equal(await page.locator('#originalB').textContent(), hotels ? 'R23 原圖 ↗' : 'R22 原圖 ↗')
+    if(hotels) assert.equal(await page.locator('a[href="guia.html"]').count(),1)
     await snap('viewer')
     const slider=page.getByRole('slider')
     for (const n of ['100','0','50']) {
@@ -79,7 +88,7 @@ async function inspect(browser, width, height, device) {
     assert(Number(await slider.inputValue())>65)
     await click(page.locator('#next'))
     views.push(await loaded())
-    assert.equal(views[1].key,'#apex')
+    assert.equal(views[1].key,hotels ? '#sweep' : '#apex')
     if (width===844) {
       for(let n=2; n<await page.locator('nav button').count();n++){
         await click(page.locator('#next'))
@@ -87,21 +96,21 @@ async function inspect(browser, width, height, device) {
       }
       assert.equal(new Set(views.map(v=>v.key)).size,8)
       await click(page.locator('#next'))
-      assert.equal((await loaded()).key,'#turn')
+      assert.equal((await loaded()).key,first)
       await click(page.locator('#back'))
-      assert.equal((await loaded()).key,'#rev')
+      assert.equal((await loaded()).key,last)
       await page.reload({waitUntil:'domcontentloaded'})
-      assert.equal((await loaded()).key,'#rev')
-      await click(page.getByRole('button',{name:'起終點',exact:true}))
-      assert.equal((await loaded()).key,'#start')
-      await snap('grid')
-      await page.goto(site+'guia.html#rain')
-      await page.waitForFunction(()=>document.querySelector('#name').textContent==='夜雨剎車區')
+      assert.equal((await loaded()).key,last)
+      await click(page.getByRole('button',{name:hotels?'雅辰入口':'起終點',exact:true}))
+      assert.equal((await loaded()).key,hotels ? '#arrival' : '#start')
+      await snap(hotels ? 'arrival' : 'grid')
+      await page.goto(pageName+'#rain')
+      await page.waitForFunction(label=>document.querySelector('#name').textContent===label,hotels?'酒店夜雨':'夜雨剎車區')
       assert.equal((await loaded()).key,'#rain')
     }
     if(width===390){
       await page.locator('video').scrollIntoViewIfNeeded()
-      await click(page.getByRole('button',{name:'雨中髮夾',exact:true}))
+      await click(page.getByRole('button',{name:chapters[2],exact:true}))
       await page.waitForFunction(()=>{
         const v=document.querySelector('video')
         return v.currentTime>19.5 && v.currentTime<26 && !v.paused
@@ -121,7 +130,8 @@ async function inspect(browser, width, height, device) {
         const v=document.querySelector('video')
         return v.readyState>=2 && !v.paused && v.currentTime > t+.6
       },time,{timeout:30000})
-      for(const [n,label] of [[3,'夜雨剎車'],[1,'葡京彎'],[0,'日間起步']]){
+      for(const n of [3,1,0]){
+        const label = chapters[n]
         await click(page.getByRole('button',{name:label,exact:true}))
         await page.waitForFunction(i=>{
           const v=document.querySelector('video')

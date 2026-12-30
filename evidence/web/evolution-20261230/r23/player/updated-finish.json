@@ -1,0 +1,533 @@
+{
+  "peak": 110.01,
+  "start": {
+    "best_ms": 248407,
+    "build": {
+      "build_id": "0.1.0-m0+ec8fa74e",
+      "built_utc": "2026-12-30T04:55:20Z",
+      "commit": "ec8fa74eabdc0084269d802c1ad231a34b0bb2cc",
+      "dirty": false,
+      "godot": "4.7.2-stable (official)",
+      "mode": "release",
+      "pack_dir": "packs/g_ec8fa74e_1798606520304475000/",
+      "version": "0.1.0-m0"
+    },
+    "camera": {
+      "distance": 5.8,
+      "fov": 58,
+      "height": 2.65,
+      "hood": false,
+      "look_ahead": 6.8,
+      "panel": false,
+      "shake": 0,
+      "steady": false
+    },
+    "car": "gt",
+    "coach": {
+      "best_link": 5,
+      "corner": "",
+      "cue": {},
+      "enabled": true,
+      "feedback": true,
+      "line": true,
+      "line_pressure": 0,
+      "practice": false,
+      "save_failed": false,
+      "share": false
+    },
+    "controls": {
+      "auto_brake": false,
+      "auto_gas": false,
+      "brake_level": 0,
+      "panel": false,
+      "steer_assist": true,
+      "steer_level": 3,
+      "tilt": false,
+      "tilt_level": 1,
+      "tilt_state": "off",
+      "tilt_steer": 0
+    },
+    "corner_exit": {
+      "active": false,
+      "best": 0,
+      "clean": 0,
+      "group": 0,
+      "kmh": 0,
+      "left": false,
+      "linked": false,
+      "slide": false,
+      "slides": 0,
+      "streak": 0
+    },
+    "drift": {
+      "best_chain": 0,
+      "chain": 0,
+      "mult": 1,
+      "total": 0
+    },
+    "drift_run": {
+      "goal": 0,
+      "left_s": 0,
+      "on": false,
+      "result": {}
+    },
+    "ghost": {
+      "loaded": true,
+      "pace": false,
+      "recording": 8,
+      "samples": 2484,
+      "visible": true
+    },
+    "input": {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 225,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    "nearby": [],
+    "online": {},
+    "paused": false,
+    "perf": {
+      "draw_calls": 281,
+      "engine_fps": 60,
+      "frames": 215,
+      "max_frame_ms": 136.47,
+      "median_fps": 60,
+      "objects": 587,
+      "p95_frame_ms": 16.67,
+      "primitives": 898117,
+      "window_s": 3.74
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "race": {
+      "countdown": 0,
+      "final_ms": 766,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 766,
+      "valid": true
+    },
+    "rally": {
+      "chunks_built": 0,
+      "chunks_live": 0,
+      "distance_m": 0,
+      "gates": 0,
+      "look": "",
+      "notice": "",
+      "on": false,
+      "over": false,
+      "path_m": 0,
+      "result": {},
+      "seed": 0,
+      "split": "",
+      "target_m": -1,
+      "time_left": 0
+    },
+    "reverse": false,
+    "run": {
+      "finished": false,
+      "progress": 0.0036,
+      "time_s": 0.766
+    },
+    "series": {},
+    "telemetry": {
+      "boost": false,
+      "drift_state": "GRIP",
+      "forward_speed_mps": 0,
+      "lateral_speed_mps": 0,
+      "on_ground": true,
+      "pos": [
+        1053.33,
+        3.2,
+        -720.07
+      ],
+      "resets": 0,
+      "slip_angle_deg": 0,
+      "speed_kmh": 0,
+      "wall_hits": 0,
+      "yaw_rate": 0
+    },
+    "touch": {
+      "desc": "0 finger(s) ",
+      "editing": false,
+      "fading": false,
+      "fingers": 0,
+      "left_pedals": false,
+      "test_fingers": 0,
+      "transparency": 75
+    },
+    "track": "TRK-15",
+    "traffic": {
+      "best": 0,
+      "cars": 0,
+      "chain": 0,
+      "clean": 0,
+      "clearances": 0,
+      "close": 0,
+      "closing": 0,
+      "gap_m": 0,
+      "goal_notice": false,
+      "hits": 0,
+      "notice": "",
+      "on": false,
+      "overtakes": 0,
+      "record": 0,
+      "record_close": 0,
+      "result": {},
+      "side": 0,
+      "streak": 0,
+      "target": 0
+    },
+    "tyre_fx": {
+      "engine_note": "original",
+      "exit_sounds": 0,
+      "road_gain": 0,
+      "rpm": 900,
+      "skid": 0,
+      "smoke": [
+        [
+          false,
+          1.8
+        ],
+        [
+          false,
+          1.8
+        ],
+        [
+          false,
+          1.8
+        ],
+        [
+          false,
+          1.8
+        ]
+      ],
+      "snow": 0,
+      "spray": false,
+      "surface": "Rubber",
+      "tunnel_send": 0,
+      "vehicle_gain": 1
+    },
+    "versus": {
+      "chase": {
+        "closest_m": 0,
+        "escaped": false,
+        "lead": false,
+        "on": false,
+        "passes": 0,
+        "tail_s": 0
+      },
+      "gap_m": 0,
+      "level": 0,
+      "on": false,
+      "result": {},
+      "rival": "",
+      "rival_finish_s": -1,
+      "rival_kmh": 0,
+      "rival_resets": 0,
+      "rival_wall_hits": 0
+    },
+    "weather": {
+      "lamp_sources": 0,
+      "rain": false,
+      "sheltered": false,
+      "street_mist": 0,
+      "street_tail": 0,
+      "time": "day"
+    }
+  },
+  "finish": {
+    "best_ms": 248407,
+    "build": {
+      "build_id": "0.1.0-m0+ec8fa74e",
+      "built_utc": "2026-12-30T04:55:20Z",
+      "commit": "ec8fa74eabdc0084269d802c1ad231a34b0bb2cc",
+      "dirty": false,
+      "godot": "4.7.2-stable (official)",
+      "mode": "release",
+      "pack_dir": "packs/g_ec8fa74e_1798606520304475000/",
+      "version": "0.1.0-m0"
+    },
+    "camera": {
+      "distance": 5.8,
+      "fov": 63.7586631774902,
+      "height": 2.65,
+      "hood": false,
+      "look_ahead": 6.8,
+      "panel": false,
+      "shake": 2.98307867296899e-8,
+      "steady": false
+    },
+    "car": "gt",
+    "coach": {
+      "best_link": 8,
+      "corner": "",
+      "cue": {},
+      "enabled": true,
+      "feedback": true,
+      "line": true,
+      "line_pressure": 0,
+      "practice": false,
+      "save_failed": false,
+      "share": false
+    },
+    "controls": {
+      "auto_brake": false,
+      "auto_gas": false,
+      "brake_level": 0,
+      "panel": false,
+      "steer_assist": true,
+      "steer_level": 3,
+      "tilt": false,
+      "tilt_level": 1,
+      "tilt_state": "off",
+      "tilt_steer": 0
+    },
+    "corner_exit": {
+      "active": false,
+      "best": 8,
+      "clean": 14,
+      "group": 20,
+      "kmh": 91,
+      "left": false,
+      "linked": false,
+      "slide": false,
+      "slides": 0,
+      "streak": 2
+    },
+    "drift": {
+      "best_chain": 4,
+      "chain": 0,
+      "mult": 1,
+      "total": 4
+    },
+    "drift_run": {
+      "goal": 0,
+      "left_s": 0,
+      "on": false,
+      "result": {}
+    },
+    "ghost": {
+      "loaded": true,
+      "pace": false,
+      "recording": 2489,
+      "samples": 2484,
+      "visible": false
+    },
+    "input": {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 15199,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    "nearby": [],
+    "online": {},
+    "paused": false,
+    "perf": {
+      "draw_calls": 183,
+      "engine_fps": 59,
+      "frames": 7200,
+      "max_frame_ms": 18.06,
+      "median_fps": 60,
+      "objects": 457,
+      "p95_frame_ms": 16.67,
+      "primitives": 798631,
+      "window_s": 253.26
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "race": {
+      "countdown": 0,
+      "final_ms": 248908,
+      "goal": {
+        "gap": 23782,
+        "rank": 2,
+        "target": 225126
+      },
+      "links": {
+        "count": 20,
+        "new": true,
+        "previous": 5,
+        "run": 8
+      },
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "FINISHED",
+      "progress": 1,
+      "sectors": {
+        "bend": {
+          "contact": true,
+          "id": 30,
+          "loss_ms": 234,
+          "sector": 2
+        },
+        "delta": [
+          834,
+          -184,
+          -149
+        ],
+        "practice": 1,
+        "times": [
+          76148,
+          90546,
+          82214
+        ]
+      },
+      "splits": [
+        76148,
+        166694
+      ],
+      "time_ms": 248908,
+      "valid": true
+    },
+    "rally": {
+      "chunks_built": 0,
+      "chunks_live": 0,
+      "distance_m": 0,
+      "gates": 0,
+      "look": "",
+      "notice": "",
+      "on": false,
+      "over": false,
+      "path_m": 0,
+      "result": {},
+      "seed": 0,
+      "split": "",
+      "target_m": -1,
+      "time_left": 0
+    },
+    "reverse": false,
+    "run": {
+      "finished": true,
+      "progress": 0.9981,
+      "time_s": 248.908
+    },
+    "series": {},
+    "telemetry": {
+      "boost": false,
+      "drift_state": "GRIP",
+      "forward_speed_mps": 12.081,
+      "lateral_speed_mps": 0,
+      "on_ground": true,
+      "pos": [
+        1024.55,
+        3.23,
+        -722.95
+      ],
+      "resets": 0,
+      "slip_angle_deg": 0,
+      "speed_kmh": 43.49,
+      "wall_hits": 4,
+      "yaw_rate": 0
+    },
+    "touch": {
+      "desc": "0 finger(s) ",
+      "editing": false,
+      "fading": false,
+      "fingers": 0,
+      "left_pedals": false,
+      "test_fingers": 0,
+      "transparency": 75
+    },
+    "track": "TRK-15",
+    "traffic": {
+      "best": 0,
+      "cars": 0,
+      "chain": 0,
+      "clean": 0,
+      "clearances": 0,
+      "close": 0,
+      "closing": 0,
+      "gap_m": 0,
+      "goal_notice": false,
+      "hits": 0,
+      "notice": "",
+      "on": false,
+      "overtakes": 0,
+      "record": 0,
+      "record_close": 0,
+      "result": {},
+      "side": 0,
+      "streak": 0,
+      "target": 0
+    },
+    "tyre_fx": {
+      "engine_note": "original",
+      "exit_sounds": 13,
+      "road_gain": 0.041,
+      "rpm": 6376,
+      "skid": 0,
+      "smoke": [
+        [
+          false,
+          5.5
+        ],
+        [
+          false,
+          5.5
+        ],
+        [
+          false,
+          6.2
+        ],
+        [
+          false,
+          6.2
+        ]
+      ],
+      "snow": 0,
+      "spray": false,
+      "surface": "Rubber",
+      "tunnel_send": 0,
+      "vehicle_gain": 0.24
+    },
+    "versus": {
+      "chase": {
+        "closest_m": 0,
+        "escaped": false,
+        "lead": false,
+        "on": false,
+        "passes": 0,
+        "tail_s": 0
+      },
+      "gap_m": 0,
+      "level": 0,
+      "on": false,
+      "result": {},
+      "rival": "",
+      "rival_finish_s": -1,
+      "rival_kmh": 0,
+      "rival_resets": 0,
+      "rival_wall_hits": 0
+    },
+    "weather": {
+      "lamp_sources": 0,
+      "rain": false,
+      "sheltered": false,
+      "street_mist": 0,
+      "street_tail": 0,
+      "time": "day"
+    }
+  },
+  "errors": []
+}

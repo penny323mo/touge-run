@@ -3,13 +3,15 @@
 const {webkit,devices}=require('playwright'),{execFileSync}=require('node:child_process')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const [url,out]=process.argv.slice(2),screen={width:844,height:390}
+const takes=process.env.GUIA_TAKES?JSON.parse(fs.readFileSync(process.env.GUIA_TAKES,'utf8')):[['grid',22,'day','clear'],['corner',1710,'day','clear'],['melco',4380,'day','rain'],['night',1650,'night','rain']]
+assert(takes.every(([name])=>/^[a-z][a-z0-9_]*$/.test(name)))
 ;(async()=>{
  const b=await webkit.launch({executablePath:process.env.WK})
  const temp=fs.mkdtempSync(path.join(process.env.TMPDIR,'guia-drive-'))
  const manifest=await(await fetch(url+'BUILD_MANIFEST.json')).json()
  const log=[]
  try {
-  for(const [name,s,time,weather] of [['grid',22,'day','clear'],['corner',1710,'day','clear'],['melco',4380,'day','rain'],['night',1650,'night','rain']]){
+  for(const [name,s,time,weather] of takes){
    const c=await b.newContext({...devices['iPhone 13'],viewport:screen,screen,deviceScaleFactor:3,recordVideo:{dir:temp,size:screen}})
    const p=await c.newPage(),errors=[]
    const query='?track=TRK-15&car=gt&auto=1&lang=zh&time='+time+'&weather='+weather+'&ghost=0&s='+s

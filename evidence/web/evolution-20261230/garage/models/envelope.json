@@ -1,0 +1,175 @@
+{
+  "limitations": "Hypothetical tunable simcade envelopes. No gearbox interruptions, tyre ellipse, steering, suspension, traffic, slopes or driver reaction.\nInputs are design probes, not measured or manufacturer specifications. Wheel power per kg, drag implied by desired flat equilibrium.\nBenchmark starts at 100 km/h on a flat 746 m stage and must finish at 80 km/h, a common synthetic target, not a claim that any car takes Lisboa at 80.\nData derived independently from estimate.py, which also runs to recheck the legacy reference.\n",
+  "tuning_columns": [
+    "id",
+    "target_kmh",
+    "tractive_start_mps2",
+    "wheel_Wkg",
+    "total_brake_0",
+    "total_brake_200",
+    "total_brake_cap"
+  ],
+  "tuning": [
+    [
+      "legacyGT",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "street",
+      198,
+      5.2,
+      90,
+      9.0,
+      10.0,
+      11.0
+    ],
+    [
+      "sportsGT",
+      280,
+      8.65,
+      237,
+      11.5,
+      14.0,
+      16.0
+    ],
+    [
+      "formulaJunior",
+      300,
+      9.55,
+      300,
+      13.0,
+      16.8,
+      18.64
+    ],
+    [
+      "formulaOpen",
+      345,
+      12.25,
+      740,
+      15.0,
+      28.0,
+      40.0
+    ],
+    [
+      "superbike",
+      295,
+      10.6,
+      460,
+      9.4,
+      11.3,
+      12.6
+    ],
+    [
+      "kart",
+      130,
+      6.0,
+      107,
+      10.5,
+      10.5,
+      10.5
+    ]
+  ],
+  "probes": [
+    {
+      "label": "legacyGT",
+      "equilibrium_kmh": 180.632886,
+      "a_mps2_at_181": -0.103147,
+      "100_0_m": 30.785774,
+      "200_80_m": null,
+      "0_100_s": 3.384718,
+      "0_200_s": null,
+      "peak_kmh_746m": 180.632276,
+      "braking_zone_m_746m": 73.986583,
+      "last100m_before_braking_gain_kmh": 0.004004,
+      "sec_above_99pct_terminal_before_brake": 7.866667
+    },
+    {
+      "label": "street",
+      "equilibrium_kmh": 198.0,
+      "a_mps2_at_181": 0.397969,
+      "100_0_m": 42.282369,
+      "200_80_m": null,
+      "0_100_s": 6.400668,
+      "0_200_s": null,
+      "peak_kmh_746m": 174.03621,
+      "braking_zone_m_746m": 97.120525,
+      "last100m_before_braking_gain_kmh": 4.650622,
+      "sec_above_99pct_terminal_before_brake": 0.0
+    },
+    {
+      "label": "sportsGT",
+      "equilibrium_kmh": 280.0,
+      "a_mps2_at_181": 3.353183,
+      "100_0_m": 32.668152,
+      "200_80_m": 100.320336,
+      "0_100_s": 3.316706,
+      "0_200_s": 9.554812,
+      "peak_kmh_746m": 237.082396,
+      "braking_zone_m_746m": 143.014335,
+      "last100m_before_braking_gain_kmh": 8.3556,
+      "sec_above_99pct_terminal_before_brake": 0.0
+    },
+    {
+      "label": "formulaJunior",
+      "equilibrium_kmh": 300.0,
+      "a_mps2_at_181": 4.561012,
+      "100_0_m": 28.642852,
+      "200_80_m": 85.575477,
+      "0_100_s": 2.996092,
+      "0_200_s": 7.696363,
+      "peak_kmh_746m": 255.33876,
+      "braking_zone_m_746m": 139.841273,
+      "last100m_before_braking_gain_kmh": 8.974219,
+      "sec_above_99pct_terminal_before_brake": 0.0,
+      "optional_683m_265_to_90": {
+        "peak_kmh": 285.021456,
+        "braking_zone_m": 167.891152,
+        "required_average_g_for_290_90_in_150m": 1.992592
+      }
+    },
+    {
+      "label": "formulaOpen",
+      "equilibrium_kmh": 345.0,
+      "a_mps2_at_181": 10.015919,
+      "100_0_m": 23.2805,
+      "200_80_m": 58.677163,
+      "0_100_s": 2.33701,
+      "0_200_s": 4.960152,
+      "peak_kmh_746m": 316.856053,
+      "braking_zone_m_746m": 123.562087,
+      "last100m_before_braking_gain_kmh": 8.935787,
+      "sec_above_99pct_terminal_before_brake": 0.0
+    },
+    {
+      "label": "superbike",
+      "equilibrium_kmh": 295.0,
+      "a_mps2_at_181": 6.942387,
+      "100_0_m": 40.039494,
+      "200_80_m": 123.671676,
+      "0_100_s": 2.713141,
+      "0_200_s": 6.093541,
+      "peak_kmh_746m": 265.643738,
+      "braking_zone_m_746m": 221.47358,
+      "last100m_before_braking_gain_kmh": 9.466054,
+      "sec_above_99pct_terminal_before_brake": 0.0
+    },
+    {
+      "label": "kart",
+      "equilibrium_kmh": 130.0,
+      "a_mps2_at_181": null,
+      "100_0_m": 36.743092,
+      "200_80_m": null,
+      "0_100_s": 6.235248,
+      "0_200_s": null,
+      "peak_kmh_746m": 129.778279,
+      "braking_zone_m_746m": 38.29797,
+      "last100m_before_braking_gain_kmh": 0.207578,
+      "sec_above_99pct_terminal_before_brake": 7.425
+    }
+  ]
+}

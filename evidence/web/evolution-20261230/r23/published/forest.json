@@ -1,0 +1,113 @@
+{
+  "a": {
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "build": "2026-12-30T04:14:28Z",
+    "track": "TRK-01",
+    "car": "gt",
+    "speed": 0,
+    "transparency": 75,
+    "pos": [
+      51.84,
+      114.45,
+      -242.41
+    ],
+    "ms": 1338,
+    "canvas": [
+      2532,
+      1170
+    ],
+    "gl": {
+      "samples": [
+        {
+          "w": 2532,
+          "h": 1170,
+          "request": 2,
+          "actual": 2,
+          "format": 32857
+        },
+        {
+          "w": 2532,
+          "h": 1170,
+          "request": 2,
+          "actual": 2,
+          "format": 35056
+        }
+      ],
+      "sizes": {
+        "4x4": 2,
+        "2532x1170": 539,
+        "256x256": 2,
+        "128x128": 1,
+        "64x64": 1,
+        "32x32": 1,
+        "16x16": 1,
+        "8x8": 1,
+        "0x0": 86
+      }
+    }
+  },
+  "b": {
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "build": "2026-12-30T04:14:28Z",
+    "track": "TRK-01",
+    "car": "gt",
+    "speed": 0,
+    "transparency": 75,
+    "pos": [
+      51.84,
+      114.45,
+      -242.41
+    ],
+    "ms": 1338,
+    "canvas": [
+      2532,
+      1170
+    ],
+    "gl": {
+      "samples": [
+        {
+          "w": 2532,
+          "h": 1170,
+          "request": 2,
+          "actual": 2,
+          "format": 32857
+        },
+        {
+          "w": 2532,
+          "h": 1170,
+          "request": 2,
+          "actual": 2,
+          "format": 35056
+        }
+      ],
+      "sizes": {
+        "4x4": 2,
+        "2532x1170": 569,
+        "256x256": 2,
+        "128x128": 1,
+        "64x64": 1,
+        "32x32": 1,
+        "16x16": 1,
+        "8x8": 1,
+        "0x0": 91
+      }
+    }
+  },
+  "query": "?lang=zh&track=TRK-01&car=gt&s=255&time=day&weather=clear&ghost=0",
+  "engine": "27.2",
+  "sha": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f",
+  "errors": [],
+  "notes": []
+}

@@ -1,0 +1,266 @@
+[
+  {
+    "round": 0,
+    "index": 0,
+    "wet": true,
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "ms": 11101,
+    "marks": {
+      "engine": 648,
+      "packs": 4296,
+      "scene": 4408,
+      "built": 4883,
+      "warmed": 7845,
+      "driving": 10850
+    },
+    "build": "2026-12-30T04:14:28Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "canvas": [
+      2532,
+      1170
+    ],
+    "warm": 2962,
+    "errors": [],
+    "engine": "27.2",
+    "sha": "09b47da0f0b67cfb4e21891c0139579c848ead52910ebd914e4766b3f883d25e"
+  },
+  {
+    "round": 0,
+    "index": 1,
+    "wet": true,
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "ms": 11153,
+    "marks": {
+      "engine": 577,
+      "packs": 4547,
+      "scene": 4660,
+      "built": 5143,
+      "warmed": 8127,
+      "driving": 11149
+    },
+    "build": "2026-12-30T04:55:20Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "canvas": [
+      2532,
+      1170
+    ],
+    "warm": 2984,
+    "errors": [],
+    "engine": "27.2",
+    "sha": "c4a4d0c53f7263e6ab028aa6e4bc70894080089fdfdce24c8fbaad7786af1eb1"
+  },
+  {
+    "round": 0,
+    "index": 0,
+    "wet": false,
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "ms": 9946,
+    "marks": {
+      "engine": 526,
+      "packs": 4180,
+      "scene": 4293,
+      "built": 4770,
+      "warmed": 6757,
+      "driving": 9774
+    },
+    "build": "2026-12-30T04:14:28Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "canvas": [
+      2532,
+      1170
+    ],
+    "warm": 1987,
+    "errors": [],
+    "engine": "27.2",
+    "sha": "09b47da0f0b67cfb4e21891c0139579c848ead52910ebd914e4766b3f883d25e"
+  },
+  {
+    "round": 0,
+    "index": 1,
+    "wet": false,
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "ms": 10164,
+    "marks": {
+      "engine": 508,
+      "packs": 4463,
+      "scene": 4576,
+      "built": 5050,
+      "warmed": 6976,
+      "driving": 9993
+    },
+    "build": "2026-12-30T04:55:20Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "canvas": [
+      2532,
+      1170
+    ],
+    "warm": 1926,
+    "errors": [],
+    "engine": "27.2",
+    "sha": "c4a4d0c53f7263e6ab028aa6e4bc70894080089fdfdce24c8fbaad7786af1eb1"
+  },
+  {
+    "round": 1,
+    "index": 1,
+    "wet": false,
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "ms": 10332,
+    "marks": {
+      "engine": 510,
+      "packs": 4466,
+      "scene": 4583,
+      "built": 5060,
+      "warmed": 7145,
+      "driving": 10161
+    },
+    "build": "2026-12-30T04:55:20Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "canvas": [
+      2532,
+      1170
+    ],
+    "warm": 2085,
+    "errors": [],
+    "engine": "27.2",
+    "sha": "c4a4d0c53f7263e6ab028aa6e4bc70894080089fdfdce24c8fbaad7786af1eb1"
+  },
+  {
+    "round": 1,
+    "index": 0,
+    "wet": false,
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "ms": 10184,
+    "marks": {
+      "engine": 566,
+      "packs": 4219,
+      "scene": 4337,
+      "built": 4871,
+      "warmed": 7030,
+      "driving": 10035
+    },
+    "build": "2026-12-30T04:14:28Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "canvas": [
+      2532,
+      1170
+    ],
+    "warm": 2159,
+    "errors": [],
+    "engine": "27.2",
+    "sha": "09b47da0f0b67cfb4e21891c0139579c848ead52910ebd914e4766b3f883d25e"
+  },
+  {
+    "round": 1,
+    "index": 1,
+    "wet": true,
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "ms": 11783,
+    "marks": {
+      "engine": 648,
+      "packs": 4717,
+      "scene": 4838,
+      "built": 5370,
+      "warmed": 8761,
+      "driving": 11779
+    },
+    "build": "2026-12-30T04:55:20Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "canvas": [
+      2532,
+      1170
+    ],
+    "warm": 3391,
+    "errors": [],
+    "engine": "27.2",
+    "sha": "c4a4d0c53f7263e6ab028aa6e4bc70894080089fdfdce24c8fbaad7786af1eb1"
+  },
+  {
+    "round": 1,
+    "index": 0,
+    "wet": true,
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "ms": 10805,
+    "marks": {
+      "engine": 742,
+      "packs": 4447,
+      "scene": 4560,
+      "built": 5030,
+      "warmed": 7775,
+      "driving": 10801
+    },
+    "build": "2026-12-30T04:14:28Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "canvas": [
+      2532,
+      1170
+    ],
+    "warm": 2745,
+    "errors": [],
+    "engine": "27.2",
+    "sha": "09b47da0f0b67cfb4e21891c0139579c848ead52910ebd914e4766b3f883d25e"
+  }
+]

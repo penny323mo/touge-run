@@ -1,0 +1,66 @@
+{
+  "macau": {
+    "paired": [
+      {
+        "primitives": 743540,
+        "draws": 249.0,
+        "n": 196,
+        "go_ms": 11328,
+        "worst": 28,
+        "low": 45.8,
+        "long_frames": 0,
+        "build": "2026-12-30T04:14:28Z",
+        "local_count": 8,
+        "local_median": 550768.5,
+        "local_peak": 619807
+      },
+      {
+        "primitives": 747791,
+        "draws": 248.0,
+        "n": 196,
+        "go_ms": 10763,
+        "worst": 29,
+        "low": 46.04,
+        "long_frames": 0,
+        "build": "2026-12-30T04:55:20Z",
+        "local_count": 8,
+        "local_median": 627074.5,
+        "local_peak": 642486
+      }
+    ],
+    "median_growth_percent": 0.57,
+    "within_budget": true
+  },
+  "guiaWet": {
+    "paired": [
+      {
+        "primitives": 754196,
+        "draws": 253,
+        "n": 197,
+        "go_ms": 12710,
+        "worst": 27,
+        "low": 44.48,
+        "long_frames": 0,
+        "build": "2026-12-30T04:14:28Z",
+        "local_count": 8,
+        "local_median": 561175.0,
+        "local_peak": 628433
+      },
+      {
+        "primitives": 763496,
+        "draws": 253,
+        "n": 197,
+        "go_ms": 12210,
+        "worst": 52,
+        "low": 46.77,
+        "long_frames": 1,
+        "build": "2026-12-30T04:55:20Z",
+        "local_count": 8,
+        "local_median": 637464.5,
+        "local_peak": 699916
+      }
+    ],
+    "median_growth_percent": 1.23,
+    "within_budget": true
+  }
+}

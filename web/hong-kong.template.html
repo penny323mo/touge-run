@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1215">
+<title>香港選線研究 · Touge Run</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1215;--line:#2a3439;--paper:#f5f4ec;--green:#d3fa58;--aqua:#66e4e0;--muted:#a5b5ba;--panel:#121b1f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:0 max(28px,env(safe-area-inset-right)) 42px max(28px,env(safe-area-inset-left))}
+a{color:inherit;text-decoration:none}h1,h2,h3,p,figure{margin:0}button,select{color:inherit;font:inherit;border:0;background:none;cursor:pointer;border-radius:0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.top,.row,.marker,.tabs,.scale,.profilehead,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{min-height:63px;border-bottom:1px solid var(--line);font-size:14px}.brand{font-size:19px;letter-spacing:-.045em;font-weight:950;font-style:italic}.brand b{color:var(--green)}
+.mono,time,.num,.eyebrow{font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.035em}
+.top .mono{margin-left:auto;color:var(--muted)}.top a:last-child,footer a,details a{text-decoration:underline;text-underline-offset:4px}
+.intro{padding:25px 0 20px}.intro .row{align-items:flex-end}.eyebrow{color:var(--green);letter-spacing:.11em}
+h1{font-size:clamp(27px,4.5vw,50px);line-height:1.15;font-weight:760;letter-spacing:-.045em;margin-top:5px}
+#picker{position:relative}#picker::after{position:absolute;content:"";right:16px;top:17px;width:8px;height:8px;border-bottom:2px solid var(--green);border-right:2px solid var(--green);transform:rotate(45deg);pointer-events:none}
+select{appearance:none;-webkit-appearance:none;color:inherit;background:#152026;border:1px solid #47545a;border-radius:5px;padding:11px 34px 11px 12px;min-width:226px;font-size:16px}
+.tabs{justify-content:flex-start;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{font-size:14px;font-weight:650;padding:10px 13px;min-height:44px;border:1px solid var(--line);border-radius:4px}
+.tabs button[aria-current=true],#follow[aria-pressed=true]{background:var(--green);color:#151917;border-color:var(--green)}
+.columns{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr);gap:28px;align-items:start}
+.mapbox{position:relative;isolation:isolate;overflow:hidden;background:#172125;border:1px solid var(--line);border-radius:5px}
+svg{display:block;width:100%}#map{height:clamp(410px,59vh,680px);cursor:crosshair}
+#map image{pointer-events:none}.shade{fill:#04090f;opacity:.24}
+.actions,.credit,.north{position:absolute;z-index:1;display:flex;align-items:center;gap:7px}
+.actions{right:10px;top:10px}#follow,.north,.credit{background:#0b1115e8;border-radius:4px;padding:8px 12px;color:#fff}
+#follow{font-size:14px;min-height:44px;border:1px solid #ffffff48}.north{left:10px;top:10px;font-size:13px;pointer-events:none}
+.credit{right:7px;bottom:7px;font-size:10px;color:#e7ebec;padding:3px 5px}.credit img{width:22px;height:22px}.credit span{line-height:1.35}
+.tray{background:var(--panel);padding:14px 16px}.marker{min-height:32px}.marker strong{font-size:18px}.marker .mono{color:var(--green);text-align:right;font-size:13px}
+.scale{gap:16px;margin-top:5px}input{min-width:0;flex:1;accent-color:var(--green);height:38px;cursor:pointer}#play{min-width:82px;padding:10px 9px;background:#233037;line-height:1.55;border-radius:4px;font-size:15px}
+aside .row{align-items:flex-start;border-bottom:1px solid var(--line);padding:0 0 18px;margin-bottom:18px}.num{font-size:clamp(21px,2.3vw,31px);font-weight:700;line-height:1.25;letter-spacing:-.045em}.num em{font:500 13px system-ui;color:var(--muted)}
+small,.sub,footer,details{font-size:14px;color:var(--muted)}.sub{margin-top:8px}h2{font-size:21px;line-height:1.4}#summary{margin-top:7px;color:#d7dedf;line-height:1.75}
+#stops{margin:19px 0 15px;border-bottom:1px solid var(--line)}#stops button{display:flex;gap:9px;align-items:center;text-align:left;width:100%;border-top:1px solid var(--line);padding:12px 0;min-height:48px}
+#stops .mono{width:75px;color:var(--muted);flex:none}#stops button:after{content:'↗';margin-left:auto}
+#stops [aria-current=true],#stops [aria-current=true] .mono{color:var(--green)}
+.note{border-left:2px solid #e6b762;padding-left:12px;color:#c6cfd2;font-size:14px}
+.profile{margin-top:24px}.profilehead{align-items:baseline}.profilehead h2{font-size:18px}
+.profilehead small{text-align:right}.profilehead b{color:var(--aqua);font-weight:500}
+#hills{margin-top:10px;background:#111b1e;border-radius:4px;cursor:crosshair}
+#hills svg{height:auto}#anchors{margin-top:8px}.fine{font-size:13px;color:var(--muted)}
+details{margin-top:26px;border-block:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-size:16px;color:var(--paper)}details p{margin:10px 0;max-width:90ch}footer{padding:17px 0;flex-wrap:wrap}.source{color:#96a6aa;font-size:12px}.source a{text-decoration:underline}.source strong{font-weight:600;color:#c5cdd2}
+.dash{stroke-dasharray:6 6}#picker{display:none}#offline{position:absolute;left:12px;top:68px;font-size:13px;background:#101519ed;padding:5px;border-radius:4px}
+@media(max-width:860px){main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.columns{grid-template-columns:1fr;gap:19px}.tabs{display:none}#picker{display:block;margin-bottom:14px}select{width:100%;height:46px;min-height:46px}.intro{padding:15px 0 12px}.top{min-height:54px}.top .mono{display:none}#map{height:clamp(345px,52svh,540px)}#distance{min-width:80px}.tray{padding:10px 12px}.num{font-size:25px}.profilehead{align-items:center}.profilehead small{font-size:12px}aside .row{margin-bottom:14px;padding-bottom:12px}.intro .sub{font-size:13px}}
+@media(max-height:510px) and (orientation:landscape){#map{height:76svh}.columns{grid-template-columns:minmax(0,1.45fr) minmax(265px,1fr);gap:15px}aside .row{gap:5px}.num{font-size:19px}.marker strong{font-size:16px}.marker .mono{font-size:12px}.credit{font-size:9px}}
+@media(max-width:375px){.marker strong{font-size:15px}.marker .mono{font-size:11px}.num{font-size:20px}.top{font-size:13px}}
+</style>
+<main>
+<header class="top"><a class="brand" href="./"><b>///</b> TOUGE RUN</a><span class="mono">FIELD NOTES　/　HK</span><a href="lap.html">澳門全圈影片　↗</a></header>
+<div class="intro"><span class="eyebrow">香港　／　實景選線研究</span><h1 id="title"></h1><p class="sub">封閉賽事構想，尚未加入遊戲。可以拖動里程，或者點航拍圖上嘅路線。</p></div>
+<nav class="tabs" aria-label="候選路線"></nav>
+<div id="picker"><select aria-label="選擇香港候選路線"></select></div>
+<div class="columns">
+<div>
+<div class="mapbox">
+<div style="position:relative"><svg id="map" role="img" aria-label="地政總署航拍圖及候選路線">
+<g id="images"></g><rect class="shade" x="-4000" y="-4000" width="10000" height="10000"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="base" stroke="#04090e" stroke-width="7" vector-effect="non-scaling-stroke"/>
+<path id="track" stroke="#e2ff61" stroke-width="3.5" vector-effect="non-scaling-stroke"/>
+<path id="travel" stroke="#fafdfd" stroke-width="3" vector-effect="non-scaling-stroke"/>
+<path id="tunnel" stroke-width="4" stroke="#6affff" class="dash" vector-effect="non-scaling-stroke"/>
+</g><g id="end"><circle r="8" fill="#ffb241" stroke="#101519" stroke-width="3"/></g>
+<g id="dot"><circle r="13" fill="#02121b" opacity=".5"/><circle fill="white" r="9"/><circle r="6" fill="#008d94"/></g></svg>
+<div class="north">↑　北</div><div class="actions"><button id="follow" aria-pressed="false">放大跟線</button></div>
+<a class="credit" rel="noopener" href="https://mapapiportal.hkmapservice.gov.hk/disclaimer"><img alt="Lands Department" src="hk/landsdlogo.jpg"><span>Map from Lands Department<br>Aerial Photograph from Lands Department</span></a>
+<div id="offline" hidden>部分航拍圖未能載入</div></div>
+<div class="tray"><div class="marker"><strong id="road"></strong><span id="distance" class="mono"></span></div>
+<div class="scale"><button id="play">▶ 導覽</button><input type="range" id="seek" min="0" step="1" value="0" aria-label="沿線里程"></div></div>
+</div>
+<div class="profile" hidden>
+<div class="profilehead"><h2>沿線地形</h2><small>米　·　綠線為地形　<b>藍點為路旁高度</b></small></div>
+<figure id="hills"></figure><p id="anchors" class="fine"></p>
+</div>
+</div>
+<aside>
+<div class="row"><div><small>平面長度</small><div class="num" id="length"></div></div><div><small>路段數</small><div class="num" id="count"></div></div><div><small>賽制</small><div class="num" id="event"></div></div></div>
+<h2 id="headline"></h2>
+<p id="summary"></p>
+<div id="stops" aria-label="按位置查看"></div><p class="note" id="limit"></p>
+</aside>
+</div>
+<details><summary>點樣核對呢條路</summary>
+<p id="geo"></p>
+<p>行車方向同轉向限制以運輸署路段資料核對。圖上青色虛線代表相對地面較低嘅路段，層號無法反映深度。航拍圖會見到路面以上嘅遮擋。導覽圓點按里程移動，唔代表遊戲車速、時間、行車線或安全指引。</p>
+<p>同一街名、距離路線 12 米內嘅室外行人路可旁證上落趨勢。地形取自較早期 5 米格網，每 10 米查最近格，圖上約每 100 米顯示附近 90 米範圍嘅中位數。個別橋隧、路面橫坡、路肩同樹冠下嘅車道仍要量度。地圖取樣自 2026 年 12 月調查，航拍並非即時畫面。</p>
+<p><a href="https://portal.csdi.gov.hk/csdi-webpage/dataset/td_rcd_1638949160594_2844">第二代道路網</a>　·　<a href="https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1637222018065_52265">三維行人道路網</a>　·　<a href="https://www.landsd.gov.hk/en/spatial-data/open-data/kf_dtm.html">地形資料</a>　·　<a href="https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI">航拍圖說明</a></p>
+</details>
+<footer><span>HONG KONG　/　路線可行性研究</span><a href="garage.html">車庫實測　↗</a></footer>
+<p class="source"><strong>香港特別行政區政府、運輸署、地政總署及有關機構持有相關資料嘅知識產權。</strong> 路網、行人路及影像經 <a href="https://portal.csdi.gov.hk/csdi-webpage/doc/TNC">Common Spatial Data Infrastructure (CSDI) Portal 條款</a> 提供。本頁採用<a href="https://portal.csdi.gov.hk/csdi-webpage/apidoc/ImageryMapAPI">地政總署影像圖</a>，圖層未標示各街區嘅航拍日期。 另以 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> 道路作平面核對。圖像同量度僅供研究，未經政府認證，唔適合作導航或公路競速。</p>
+</main>
+<script>
+'use strict'
+const atlas=__ROUTES__
+const plans={
+ harbour_underpass:['尖沙咀・維港下通道','街道環線','由海旁駛入商業街','由彌敦道南端進入梳士巴利道，穿過下通道後向尖東海旁展開。經博物館一帶收窄到金馬倫道，再轉加拿分道同彌敦道。適合練習明暗轉換同窄路出彎。','下通道嘅相對低層標記長約 129 米。隧道出入口、坡度同淨闊仍待量度。',[[0,'彌敦道南端'],[235,'下通道低層'],[760,'尖東海旁'],[990,'左轉科學館道'],[1432,'暢運道'],[1922,'右轉金馬倫道'],[2403,'回到彌敦道']]],
+ twisk:['大帽山・荃錦公路','越嶺賽','一條路，上山同落山兩種節奏','由荃灣一側出發，經川龍上荃錦坳，再落石崗。先練上坡出彎保持轉速，再反過來考落坡煞車。主線全程沿荃錦公路，避開通往山頂嘅支路。','有車長及個別車種限制。路旁最高樣本約 477 米，唔可直接當作道路頂點或山峰高度。',[[0,'荃灣端'],[1500,'上山連彎'],[3650,'山腰中段'],[5800,'接近山坳'],[6550,'荃錦坳附近'],[8300,'北坡落山'],[11200,'石崗方向']]],
+ peak:['灣仔・上山頂','上山賽','一路上坡，考驗連彎節奏','沿司徒拔道上山，穿過灣仔峽接山頂道，經馬己仙峽道短接駁到山頂廣場附近。可以將灣仔峽設為中途練習起點。','只到山頂廣場附近車路。山頂道有 4 米限高，接駁路同迴旋處嘅車道仲要核實。',[[0,'皇后大道東附近'],[1940,'迴旋處'],[3300,'連續左右彎'],[4094,'灣仔峽'],[5007,'馬己仙峽接駁'],[6660,'山頂道後段'],[7810,'山頂廣場附近']]],
+ 'brides-pool-road':['鹿頸・新娘潭路','山路賽','村落、林蔭同水邊窄彎','由鹿頸一側沿新娘潭路向南，到大美督一側。適合輕量街車嘅慣性練習，連彎要提早揀入彎角度，出口先補油。','部分車種受限，路旁高度樣本較疏。臨水護欄、彎心可見距離及道路淨闊要分段覆核。',[[0,'鹿頸方向起點'],[1500,'北段上坡'],[2300,'地形高位附近'],[3400,'中段連彎'],[5300,'南段落坡'],[7250,'大美督方向']]],
+ central:['中環・海濱至會展','短途賽','碼頭起步，連彎後迎向會展','由民光街經民耀街、耀星街接龍和道。前段可用碼頭同摩天輪做方向提示，後半段比較跑車直路加速。','民耀街一條約 36.6 米巴士專線要避開。龍和道一段位於相對低層，橋底同分線要覆核。',[[0,'中環碼頭方向'],[736,'迴旋處'],[814,'民耀街'],[907,'耀星街'],[1235,'接龍和道'],[1652,'相對低層'],[2510,'會展附近']]],
+ 'tolo-highway':['沙田・吐露港公路','高速賽','驗證高波段仲有幾多加速空間','選取往大埔方向連續單向路段，避開盡頭分支。適合比較長直路尾段、坡度同高速煞車，亦可以按里程拆成分段試車。','上跨路段必須另量橋面。相反方向需要獨立建線，唔可以將同一條單向線掉轉。',[[0,'沙田方向起點'],[1500,'長彎前段'],[4550,'公路中段'],[5350,'首段上跨'],[8200,'北行高架'],[10400,'大埔方向分流前']]],
+ harbour_surface:['尖沙咀・地面線','街道環線','同一街區，改行地面','全程採用地面路段，經科學館道同暢運道折返。可以同下通道版對照路口視線、路旁地標同煞車距離。','地面行車層級一致，唔代表每個路口都係平路。要量通行闊度及核對路口配置。',[[0,'彌敦道南端'],[310,'地面路口'],[1002,'科學館道'],[1444,'暢運道'],[1934,'金馬倫道'],[2415,'彌敦道']]],
+ east_short:['尖東・加連威老道','短環線','一圈之內練好四個路口','沿梳士巴利道出發，經科學館道提早轉入加連威老道，再接漆咸道南。適合練習煞車、望彎同出彎加速。','短版無下通道，班次停靠點同路邊設施仍影響可用賽道闊度。',[[0,'梳士巴利道'],[636,'科學館道'],[924,'加連威老道'],[1207,'漆咸道南'],[1730,'返回海旁']]]
+}
+const $=s=>document.querySelector(s),svg=$('#map'),select=$('select'),slider=$('#seek')
+const ns='http://www.w3.org/2000/svg', km=m=>(m/1000).toFixed(2),fmt=n=>Math.round(n).toLocaleString('en-GB')
+let data,zone,plan,dist=0,follow=false,anim=0,previous=0
+function pos(s){
+ const p=data.points,i=p.findIndex(x=>x[0]>=s)
+ if(i===0)return p[0].slice(1)
+ if(i===-1)return p.at(-1).slice(1)
+ const a=p[i-1],b=p[i],t=(s-a[0])/(b[0]-a[0])
+ return [a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]
+}
+function trace(a,b){
+ return 'M'+pos(a)+data.points.filter(p=>p[0]>a&&p[0]<b).map(p=>'L'+p.slice(1)).join('')+'L'+pos(b)
+}
+function chart(){
+ const {ground_context:g,footway_proxy:f}=data.checks
+ $('.profile').hidden=!g.length
+ $('#hills').replaceChildren()
+ if(!g.length)return
+ const top=Math.ceil((Math.max(...g.concat(f).map(x=>x[1]))+1)/100)*100
+ const X=s=>48+622*s/data.length,Y=z=>131-117*z/top
+ const lines=[0,top/2,top].map(z=>'<path d="M48 '+Y(z)+'H670" stroke="#334147"/><text x="40" y="'+(Y(z)+5)+'" text-anchor="end" fill="#c1cdd0" font-size="14">'+z+'</text>').join('')
+ const shape=g.map(([s,z],i)=>(i?'L':'M')+X(s)+','+Y(z)).join(' ')
+ const dots=f.map(([s,z])=>'<circle cx="'+X(s)+'" cy="'+Y(z)+'" r="2.4" fill="#66e4e0"/>').join('')
+ $('#hills').innerHTML='<svg viewBox="0 0 690 160" aria-label="沿線附近地形及行人路樣本">'+lines+'<path stroke="#d3fa58" stroke-width="2.4" fill="none" d="'+shape+'"/>'+dots+'<path id="profilepin" stroke="white" stroke-width="2" d="M0 8V135"/><g fill="#bdc9cc" font-size="14"><text x="48" y="152">0 km</text><text text-anchor="end" x="670" y="152">'+km(data.length)+' km</text></g></svg>'
+ $('#anchors').textContent='地形概覽，非行車路面標高。沿線有 '+f.length+' 個鄰近行人路樣本，兩份資料相差嘅中位數約 '+data.checks.median_abs_difference_m+' 米。'
+}
+function locate(s){
+ dist=Math.max(0,Math.min(s,data.length))
+ slider.value=Math.round(dist)
+ const [x,y]=pos(dist),[w,h]=zone.size,[ex,ey]=pos(data.length)
+ const zoom=follow?2.8:1,vw=w/zoom,vh=h/zoom,clamp=(n,m)=>Math.max(0,Math.min(n,m))
+ const left=clamp(x-vw/2,w-vw),top=clamp(y-vh/2,h-vh)
+ svg.setAttribute('viewBox',[left,top,vw,vh].join(' '))
+ const r=Math.max(vw/svg.clientWidth,vh/svg.clientHeight)
+ $('#dot').setAttribute('transform','translate('+x+' '+y+') scale('+r+')')
+ $('#end').setAttribute('transform','translate('+ex+' '+ey+') scale('+r+')')
+ $('#travel').setAttribute('d',trace(0,dist))
+ const section=data.sections.filter(q=>q[0]<=dist).at(-1)
+ $('#road').textContent=section[1]
+ $('#distance').textContent=fmt(dist)+' / '+fmt(data.length)+' m'
+ slider.setAttribute('aria-valuetext',section[1]+' '+fmt(dist)+' 米')
+ const line=$('#profilepin')
+ if(line)line.setAttribute('transform','translate('+(48+622*dist/data.length)+' 0)')
+ const current=plan[5].filter(x=>x[0]<=dist).length-1
+ Array.from($('#stops').children).forEach((b,i)=>b.setAttribute('aria-current',String(current===i)))
+}
+function stop(){
+ cancelAnimationFrame(anim);anim=0;previous=0
+ $('#play').textContent='▶ 導覽'
+}
+function step(t){
+ if(previous)locate(dist+Math.min(t-previous,125)*data.length/28000)
+ previous=t
+ if(dist<data.length)anim=requestAnimationFrame(step)
+ else stop()
+}
+function choose(){
+ const name=Object.hasOwn(plans,location.hash.slice(1))?location.hash.slice(1):'harbour_underpass'
+ stop();plan=plans[name];data=atlas.routes[name]
+ const next=atlas.zones[data.zone]
+ if(next!==zone){
+  zone=next;$('#images').replaceChildren();$('#offline').hidden=true
+  for(const [i,j] of zone.tiles){
+    const img=document.createElementNS(ns,'image')
+    img.setAttribute('x',256*(i-zone.origin[0]));img.setAttribute('y',256*(j-zone.origin[1]))
+    img.setAttribute('width',256.25);img.setAttribute('height',256.25)
+    img.addEventListener('error',()=>{if(img.isConnected)$('#offline').hidden=false})
+    img.setAttribute('href','hk/'+[zone.z,i,j].join('-')+'.png')
+    $('#images').append(img)
+  }
+ }
+ $('#title').textContent=plan[0];$('#event').textContent=plan[1];$('#headline').textContent=plan[2]
+ $('#summary').textContent=plan[3];$('#limit').textContent=plan[4]
+ $('#length').innerHTML=km(data.length)+' <em>km</em>';$('#count').textContent=data.segments
+ $('#geo').textContent='每 10 米取樣，共 '+fmt(data.checks.samples)+' 點。對照 OpenStreetMap 最近嘅汽車道路，95% 樣本嘅平面距離不超過 '+data.checks.distance_to_osm_m.p95+' 米。呢個只用嚟檢查位置，未能證明車道、立交層次或現時通車安排。'
+ select.value=name
+ for(const b of $('.tabs').children)b.setAttribute('aria-current',String(b.dataset.id===name))
+ slider.max=Math.ceil(data.length)
+ const path=trace(0,data.length)
+ for(const el of ['#track','#base'])$(el).setAttribute('d',path)
+ $('#tunnel').setAttribute('d',data.levels.filter(a=>a[2]<0).map(a=>trace(a[0],a[1])).join(' '))
+ $('#stops').replaceChildren()
+ for(const [at,title] of plan[5]){
+   const b=document.createElement('button'),d=document.createElement('span')
+   d.className='mono';d.textContent=fmt(at)+' m';b.append(d,title);b.onclick=()=>{stop();locate(at)}
+   $('#stops').append(b)
+ }
+ follow=false;$('#follow').setAttribute('aria-pressed','false');$('#follow').textContent='放大跟線'
+ chart();locate(0)
+}
+for(const [key,p] of Object.entries(plans)){
+ const btn=document.createElement('button');btn.textContent=p[0];btn.dataset.id=key
+ btn.onclick=()=>{location.hash=key};$('.tabs').append(btn)
+ select.append(new Option(p[0]+'　'+km(atlas.routes[key].length)+' km',key))
+}
+select.onchange=()=>{location.hash=select.value}
+window.addEventListener('hashchange',choose)
+slider.oninput=()=>{stop();locate(+slider.value)}
+$('#follow').onclick=()=>{follow=!follow;$('#follow').setAttribute('aria-pressed',String(follow));$('#follow').textContent=follow?'睇全線':'放大跟線';locate(dist)}
+$('#play').onclick=()=>{if(anim){stop();return}if(dist>=data.length-1)locate(0);$('#play').textContent='Ⅱ 暫停';anim=requestAnimationFrame(step)}
+window.addEventListener('resize',()=>locate(dist))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+svg.onclick=e=>{
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+ let nearest=Infinity,where=0
+ for(let i=1;i<data.points.length;i++){
+   const [s,x,y]=data.points[i-1],[t,u,v]=data.points[i],a=u-x,b=v-y
+   const k=Math.min(1,Math.max(0,((p.x-x)*a+(p.y-y)*b)/(a*a+b*b||1)))
+   const d=Math.hypot(p.x-(x+a*k),p.y-(y+b*k))
+   if(d<nearest){nearest=d;where=s+(t-s)*k}
+ }
+ stop();locate(where)
+}
+$('#hills').onclick=e=>{const b=$('#hills').getBoundingClientRect();stop();locate(((e.clientX-b.left)/b.width*690-48)/622*data.length)}
+choose()
+</script>
+</html>

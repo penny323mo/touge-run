@@ -1,0 +1,482 @@
+{
+  "method": "Read current source. Python double, 100 baked points, linear interpolation, 60Hz straight full throttle, no shift/slip/air/boost/brake/steering. No Godot. Guia section uses sampled y gradients across zero-curvature source intervals, hypothetical entry speeds, full gas to end, no pre-braking. Auto uses default flat policy without corner lookahead.",
+  "sha256": {
+    "game/scripts/physics/car_spec.gd": "1434f1576e6f884912459594b6d0b08dbb0b79a763dd6e8fbbca163ad8f517c8",
+    "game/resources/cars/proto_a.tres": "8902888c806667933f63f8c61aab6b0f34d8c386d420026fadd225cc615cacc1",
+    "game/scripts/physics/car_catalog.gd": "8e1b484f2f1eb235c9d2e89b5c445909030a395d656c7359cb62a60b0c38ca75",
+    "game/scripts/physics/car_dynamics.gd": "bbbb8301df9c6d8823d71f22f0245b61b554135ff413a0cf284484e1ddf68f70",
+    "game/resources/guia.json": "c7ca8476151082a4a79b77a8cbe4748ab36e4e0b7474707cb84a62f7bb5702c7",
+    "game/scripts/ai/path_driver.gd": "ce01b8e19dbdfdd7de7e2c39fca9842726121b1ca2d64f12ef0a80c24cc5b541",
+    "game/scripts/physics/arcade_car.gd": "b01f17f4ab7118bda896efb05ce78a7dcd87b30f4f765fa1bb733a5eaf265a04",
+    "game/scripts/core/track_theme.gd": "73a8064937d288e27de0e17e68b96b43ab49ccbbfc9638852fdceff0dd9b2ee6",
+    "project.godot": "bca3b376fa1f77806f8f853d60e0a14ed90bc62a42f7edb1b9e5168680d9f6d8"
+  },
+  "curve_points": [
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.5,
+      0.78,
+      -0.6,
+      -0.6
+    ],
+    [
+      0.9,
+      0.45,
+      -1.6,
+      -1.6
+    ],
+    [
+      1.0,
+      0.0,
+      -4.5,
+      0.0
+    ]
+  ],
+  "hz": 60,
+  "cars": {
+    "gt": {
+      "name": "CONCEPT GT",
+      "engine_zero_kmh": 190.8,
+      "equilibrium_kmh": 180.632886,
+      "hard_cap_kmh": 219.42,
+      "base_accel": 9.6,
+      "brake": 12.0,
+      "lateral": 13.0,
+      "t_s": {
+        "100": 3.383116,
+        "160": 6.894309,
+        "99pct": 9.966489,
+        "hud181": 12.528152
+      },
+      "s_m": {
+        "100": 50.338862,
+        "160": 180.768616,
+        "99pct": 327.437815,
+        "hud181": 455.518052
+      },
+      "v_at_m": {
+        "100": 131.486456,
+        "200": 164.353082,
+        "400": 180.221498,
+        "600": 180.625845,
+        "750": 180.632552,
+        "1000": 180.632884
+      },
+      "v60s": 180.632886,
+      "100_to_0_m": 30.545227
+    },
+    "coupe": {
+      "name": "SPORT COUPE",
+      "engine_zero_kmh": 180.0,
+      "equilibrium_kmh": 170.805131,
+      "hard_cap_kmh": 207.0,
+      "base_accel": 9.0,
+      "brake": 11.0,
+      "lateral": 12.0,
+      "t_s": {
+        "100": 3.666558,
+        "160": 7.893554,
+        "99pct": 9.95238
+      },
+      "s_m": {
+        "100": 54.868711,
+        "160": 213.308846,
+        "99pct": 308.040086
+      },
+      "v_at_m": {
+        "100": 126.689632,
+        "200": 157.607363,
+        "400": 170.565284,
+        "600": 170.80172,
+        "750": 170.80499,
+        "1000": 170.80513
+      },
+      "v60s": 170.805131,
+      "100_to_0_m": 33.214836
+    },
+    "muscle": {
+      "name": "V8 MUSCLE",
+      "engine_zero_kmh": 180.0,
+      "equilibrium_kmh": 171.160617,
+      "hard_cap_kmh": 207.0,
+      "base_accel": 9.4,
+      "brake": 11.0,
+      "lateral": 11.0,
+      "t_s": {
+        "100": 3.501043,
+        "160": 7.469705,
+        "99pct": 9.446422
+      },
+      "s_m": {
+        "100": 52.35431,
+        "160": 200.939353,
+        "99pct": 292.024614
+      },
+      "v_at_m": {
+        "100": 129.035383,
+        "200": 159.826232,
+        "400": 171.015305,
+        "600": 171.159241,
+        "750": 171.160575,
+        "1000": 171.160617
+      },
+      "v60s": 171.160617,
+      "100_to_0_m": 33.214836
+    },
+    "sedan": {
+      "name": "STREET SEDAN",
+      "engine_zero_kmh": 165.6,
+      "equilibrium_kmh": 157.604737,
+      "hard_cap_kmh": 190.44,
+      "base_accel": 8.2,
+      "brake": 11.0,
+      "lateral": 11.5,
+      "t_s": {
+        "100": 4.127876,
+        "99pct": 9.94966
+      },
+      "s_m": {
+        "100": 62.326336,
+        "99pct": 282.753203
+      },
+      "v_at_m": {
+        "100": 120.041792,
+        "200": 148.218447,
+        "400": 157.506548,
+        "600": 157.603915,
+        "750": 157.604714,
+        "1000": 157.604736
+      },
+      "v60s": 157.604737,
+      "100_to_0_m": 33.214836
+    },
+    "tofu": {
+      "name": "TOFU HATCH",
+      "engine_zero_kmh": 171.0,
+      "equilibrium_kmh": 162.654593,
+      "hard_cap_kmh": 196.65,
+      "base_accel": 8.6,
+      "brake": 11.0,
+      "lateral": 12.6,
+      "t_s": {
+        "100": 3.892894,
+        "160": 9.324549,
+        "99pct": 9.809529
+      },
+      "s_m": {
+        "100": 58.556961,
+        "160": 266.350941,
+        "99pct": 287.982574
+      },
+      "v_at_m": {
+        "100": 123.174857,
+        "200": 152.354578,
+        "400": 162.533853,
+        "600": 162.653511,
+        "750": 162.654561,
+        "1000": 162.654592
+      },
+      "v60s": 162.654593,
+      "100_to_0_m": 33.214836
+    },
+    "hyper": {
+      "name": "HYPER GT",
+      "engine_zero_kmh": 187.2,
+      "equilibrium_kmh": 177.362376,
+      "hard_cap_kmh": 215.28,
+      "base_accel": 9.4,
+      "brake": 11.5,
+      "lateral": 12.6,
+      "t_s": {
+        "100": 3.472581,
+        "160": 7.183206,
+        "99pct": 9.960055
+      },
+      "s_m": {
+        "100": 51.764458,
+        "160": 189.932775,
+        "99pct": 320.895967
+      },
+      "v_at_m": {
+        "100": 129.904163,
+        "200": 162.131053,
+        "400": 177.017697,
+        "600": 177.356819,
+        "750": 177.362124,
+        "1000": 177.362375
+      },
+      "v60s": 177.362376,
+      "100_to_0_m": 31.824254
+    },
+    "pod": {
+      "name": "AERO POD",
+      "engine_zero_kmh": 174.6,
+      "equilibrium_kmh": 165.956943,
+      "hard_cap_kmh": 200.79,
+      "base_accel": 8.8,
+      "brake": 11.0,
+      "lateral": 12.2,
+      "t_s": {
+        "100": 3.780556,
+        "160": 8.499688,
+        "99pct": 9.81317
+      },
+      "s_m": {
+        "100": 56.741559,
+        "160": 234.987362,
+        "99pct": 294.304663
+      },
+      "v_at_m": {
+        "100": 124.832267,
+        "200": 154.705101,
+        "400": 165.804304,
+        "600": 165.955467,
+        "750": 165.956897,
+        "1000": 165.956942
+      },
+      "v60s": 165.956943,
+      "100_to_0_m": 33.214836
+    },
+    "liner": {
+      "name": "STREAMLINER",
+      "engine_zero_kmh": 194.4,
+      "equilibrium_kmh": 182.917949,
+      "hard_cap_kmh": 223.56,
+      "base_accel": 8.9,
+      "brake": 11.0,
+      "lateral": 11.6,
+      "t_s": {
+        "100": 3.652538,
+        "160": 7.459077,
+        "hud181": 10.93891,
+        "99pct": 11.260615
+      },
+      "s_m": {
+        "100": 54.333333,
+        "160": 195.700417,
+        "hud181": 362.567279,
+        "99pct": 378.726093
+      },
+      "v_at_m": {
+        "100": 127.648315,
+        "200": 160.965873,
+        "400": 181.652705,
+        "600": 182.884625,
+        "750": 182.915858,
+        "1000": 182.917928
+      },
+      "v60s": 182.917949,
+      "100_to_0_m": 33.214836
+    }
+  },
+  "gt_ax": [
+    {
+      "kmh": 100,
+      "drive": 7.353261,
+      "resistance": 0.921605,
+      "net": 6.431656
+    },
+    {
+      "kmh": 140,
+      "drive": 6.145935,
+      "resistance": 1.662346,
+      "net": 4.483589
+    },
+    {
+      "kmh": 160,
+      "drive": 5.151111,
+      "resistance": 2.125309,
+      "net": 3.025803
+    },
+    {
+      "kmh": 170,
+      "drive": 4.455383,
+      "resistance": 2.379938,
+      "net": 2.075445
+    },
+    {
+      "kmh": 175,
+      "drive": 3.898573,
+      "resistance": 2.51304,
+      "net": 1.385533
+    },
+    {
+      "kmh": 180,
+      "drive": 2.827772,
+      "resistance": 2.65,
+      "net": 0.177772
+    },
+    {
+      "kmh": 180.5,
+      "drive": 2.70124,
+      "resistance": 2.663908,
+      "net": 0.037332
+    },
+    {
+      "kmh": 180.632886,
+      "drive": 2.667611,
+      "resistance": 2.667611,
+      "net": 0.0
+    },
+    {
+      "kmh": 181,
+      "drive": 2.574708,
+      "resistance": 2.677855,
+      "net": -0.103147
+    },
+    {
+      "kmh": 190.8,
+      "drive": 0.0,
+      "resistance": 2.959,
+      "net": -2.959
+    }
+  ],
+  "gt_equilibrium_rain": 179.923334,
+  "gt_grade_equilibria": {
+    "-5": 182.313699,
+    "-1": 180.982021,
+    "0": 180.632886,
+    "1": 180.283684,
+    "5": 178.855578
+  },
+  "gt_auto": {
+    "min_last_5s": 152.609542,
+    "max_last_5s": 152.650452,
+    "mean_last_5s": 152.632544
+  },
+  "guia_long_straights": [
+    {
+      "s0": 273.955346,
+      "s1": 1021.833443,
+      "length": 747.878097,
+      "slope_pct_minmax_approx": [
+        0.005751,
+        0.102767
+      ],
+      "delta_y": 0.526705,
+      "entry_kmh": 80,
+      "net_a_slope_absmax": 0.010081,
+      "hud181_after_m": 437.700405,
+      "hud181_s": 6.183092,
+      "end_kmh": 180.625012
+    },
+    {
+      "s0": 273.955346,
+      "s1": 1021.833443,
+      "length": 747.878097,
+      "slope_pct_minmax_approx": [
+        0.005751,
+        0.102767
+      ],
+      "delta_y": 0.526705,
+      "entry_kmh": 100,
+      "net_a_slope_absmax": 0.010081,
+      "hud181_after_m": 417.831769,
+      "hud181_s": 6.579132,
+      "end_kmh": 180.625099
+    },
+    {
+      "s0": 273.955346,
+      "s1": 1021.833443,
+      "length": 747.878097,
+      "slope_pct_minmax_approx": [
+        0.005751,
+        0.102767
+      ],
+      "delta_y": 0.526705,
+      "entry_kmh": 120,
+      "net_a_slope_absmax": 0.010081,
+      "hud181_after_m": 389.117677,
+      "hud181_s": 7.151499,
+      "end_kmh": 180.62522
+    },
+    {
+      "s0": 273.955346,
+      "s1": 1021.833443,
+      "length": 747.878097,
+      "slope_pct_minmax_approx": [
+        0.005751,
+        0.102767
+      ],
+      "delta_y": 0.526705,
+      "entry_kmh": 140,
+      "net_a_slope_absmax": 0.010081,
+      "hud181_after_m": 349.34172,
+      "hud181_s": 7.944358,
+      "end_kmh": 180.625204
+    },
+    {
+      "s0": 1077.824317,
+      "s1": 1823.70274,
+      "length": 745.878423,
+      "slope_pct_minmax_approx": [
+        -0.172128,
+        0.256191
+      ],
+      "delta_y": -0.450368,
+      "entry_kmh": 80,
+      "net_a_slope_absmax": 0.025132,
+      "hud181_after_m": 407.970442,
+      "hud181_s": 6.735304,
+      "end_kmh": 180.565507
+    },
+    {
+      "s0": 1077.824317,
+      "s1": 1823.70274,
+      "length": 745.878423,
+      "slope_pct_minmax_approx": [
+        -0.172128,
+        0.256191
+      ],
+      "delta_y": -0.450368,
+      "entry_kmh": 100,
+      "net_a_slope_absmax": 0.025132,
+      "hud181_after_m": 387.209887,
+      "hud181_s": 7.148948,
+      "end_kmh": 180.565889
+    },
+    {
+      "s0": 1077.824317,
+      "s1": 1823.70274,
+      "length": 745.878423,
+      "slope_pct_minmax_approx": [
+        -0.172128,
+        0.256191
+      ],
+      "delta_y": -0.450368,
+      "entry_kmh": 120,
+      "net_a_slope_absmax": 0.025132,
+      "hud181_after_m": 358.436315,
+      "hud181_s": 7.722234,
+      "end_kmh": 180.565709
+    },
+    {
+      "s0": 1077.824317,
+      "s1": 1823.70274,
+      "length": 745.878423,
+      "slope_pct_minmax_approx": [
+        -0.172128,
+        0.256191
+      ],
+      "delta_y": -0.450368,
+      "entry_kmh": 140,
+      "net_a_slope_absmax": 0.025132,
+      "hud181_after_m": 317.76294,
+      "hud181_s": 8.532607,
+      "end_kmh": 180.565988
+    }
+  ],
+  "gt_only_change_max_speed": {
+    "190.8": 180.632886,
+    "240": 220.188045,
+    "260": 233.416643,
+    "300": 253.058721,
+    "330": 264.599735,
+    "350": 270.952023
+  }
+}

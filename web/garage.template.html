@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101316">
+<title>點解紅色 GT 停喺 181？｜Touge Run 車庫研究</title>
+<style>
+:root{color-scheme:dark;--bg:#101316;--panel:#181d21;--line:#354048;--paper:#faf8ef;--muted:#b0bbc1;--stock:#ffbe52;--limit:#f1f3fb;--power:#58e1ca;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1256px;margin:auto;padding:0 max(28px,env(safe-area-inset-right)) 36px max(28px,env(safe-area-inset-left))}
+a{color:inherit;text-decoration:none}h1,h2,h3,p,figure{margin:0}button,input{cursor:pointer}button{color:inherit;font:inherit;border:0;background:none;padding:0;min-height:44px}
+:is(a,button,input,summary):focus-visible{outline:3px solid var(--power);outline-offset:3px}
+.top,nav,.row,.switch,.segment,.controls,footer{display:flex;align-items:center}
+.top,.row,footer,.controls{justify-content:space-between;gap:16px}
+.top{height:59px;font-size:14px}.brand{font-size:19px;font-weight:950;font-style:italic;letter-spacing:-.055em;white-space:nowrap}
+.brand b,.tag,.signal{color:var(--stock)}nav{gap:24px}nav a:hover,footer a:hover{color:var(--stock)}
+.mono,.tag,.label,td,time,.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tag,.label{font-size:12px;font-weight:650;letter-spacing:.09em}.label,small,.hint,footer,details p{color:var(--muted)}
+.cover{isolation:isolate;position:relative;overflow:hidden;background:#1b2025;border-block:1px solid var(--line)}
+.cover img,.cover:before{position:absolute;inset:0 0 0 auto;width:66%;height:100%;z-index:-2;object-fit:cover;object-position:50% 65%}
+.cover:before{content:"";z-index:-1;background:linear-gradient(90deg,#1b2025 0%,rgba(27,32,37,.92) 12%,transparent 68%),linear-gradient(0deg,#080b0fcc,transparent 28%)}
+.copy{padding:26px 34px 28px;width:59%}
+h1{font-size:clamp(35px,4.15vw,59px);line-height:1.16;letter-spacing:-.055em;margin:10px 0 15px}
+h1 em{font-family:Arial,sans-serif;font-size:1.38em;line-height:.9;font-style:italic;font-weight:950;letter-spacing:-.08em;color:var(--stock);padding:0 .09em}
+.copy p{max-width:32em;color:#e2e5e6;font-size:15px;text-wrap:pretty}.copy strong{color:#fff;white-space:nowrap}
+.film{position:absolute;right:22px;bottom:15px;font-weight:680;text-shadow:0 2px 8px #000;font-size:14px}
+.film b{color:var(--stock);margin-right:7px}
+.block{margin-top:31px}.heading{margin-bottom:15px;align-items:flex-end}.heading h2{margin-top:3px}
+h2{font-size:clamp(22px,2.4vw,31px);line-height:1.3;letter-spacing:-.035em}
+h3{font-size:19px;line-height:1.4}.hint,small,details p,footer{font-size:14px}.hint{margin-top:6px}
+.switch{gap:4px}.switch button{font-size:14px;padding:8px 15px;border:1px solid #42505a;border-radius:4px;font-weight:650;white-space:nowrap}
+.switch button[aria-pressed=true]{color:#16191a;background:var(--stock);border-color:var(--stock)}
+.switch button:hover,.segment button:hover{border-color:var(--stock)}
+.condition{text-align:right}.condition .label{font:500 13px/1.55 system-ui,sans-serif;letter-spacing:0;display:block;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(346px,1fr);gap:25px;align-items:start}
+figure{min-width:0;padding:16px 18px 9px;background:var(--panel);border-top:2px solid #59646a}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:4px}
+.readouts>div{padding-left:14px;border-left:1px solid var(--line)}.readouts>div:first-child{padding-left:0;border:0}
+.stock{--tint:var(--stock)}.limit{--tint:var(--limit)}.power{--tint:var(--power)}
+.key{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:var(--tint);font-size:14px;font-weight:700}
+.key:before{content:"";display:inline-block;width:9px;height:9px;background:currentColor;flex:none}
+.stock .key:before{border-radius:50%}.limit .key:before{transform:rotate(45deg);width:8px;height:8px}
+.readouts strong{font:700 clamp(25px,2.45vw,37px)/1.2 var(--mono);letter-spacing:-.055em;color:var(--tint);display:block}
+.readouts strong:after{content:" km/h";color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0}
+#chart{width:100%;height:clamp(234px,30vw,320px);display:block;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#chart text{font:12px var(--mono);fill:var(--muted)}#chart .section{font:650 13px system-ui,sans-serif;fill:#e7ebed}
+#chart .axis{stroke:#384249;stroke-width:1}#chart .trace{stroke:var(--tint);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#chart .trace.limit{stroke-dasharray:7 5;stroke-width:2.25}#chart .dot{fill:var(--tint);stroke:var(--bg);stroke-width:1.8}
+#chart .guide{stroke:#bac6cb;stroke-width:1;stroke-dasharray:3 4}
+#chart .ref{stroke:var(--stock);stroke-width:1;stroke-dasharray:3 5;opacity:.52}
+.controls{border-top:1px solid var(--line);padding-top:4px;gap:16px}
+#distance{font:700 17px var(--mono);color:var(--stock);min-width:77px;white-space:nowrap}
+#seek{min-width:0;width:100%;height:40px;accent-color:var(--stock);margin:0;flex:1}
+.reading{font-size:12px;color:var(--muted)}
+aside{min-width:0}
+.segment{gap:16px;border-bottom:1px solid var(--line)}
+.segment button{flex:1;text-align:left;color:var(--muted);border-top:2px solid transparent;line-height:1.25;padding:10px 0 13px;font-size:16px;font-weight:700}
+.segment button span{display:block;font:12px var(--mono);margin-top:6px}.segment [aria-pressed=true]{border-color:var(--stock);color:var(--stock)}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:12px 4px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}
+thead th{font-size:13px;color:var(--muted);font-weight:550}
+thead small{display:block;font:11px/1.5 var(--mono);color:#95a6b0}
+tbody th{font-weight:650}td{font-weight:600}
+#runs time{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:4px}
+#runs td:nth-child(2){color:var(--tint)}#runs .key{font-size:14px}#runs{table-layout:auto}
+#takeaway{margin-top:14px;font-size:15px;line-height:1.7;text-wrap:pretty}
+#takeaway strong{white-space:nowrap;color:var(--power)}
+.note{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.65}
+details{border-block:1px solid var(--line);margin-top:18px}
+summary{cursor:pointer;padding:13px 0;font-weight:650;font-size:15px}
+details p{padding:0 0 12px;max-width:84ch}
+.sheets{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(346px,1fr);gap:25px}
+#fleet{margin-top:8px;table-layout:fixed}
+#fleet thead th:first-child{width:34%}
+#fleet tbody th{font-size:14px;font-weight:750;letter-spacing:-.025em}
+#fleet td{font-size:15px}#fleet .gt{background:linear-gradient(90deg,#ffbd5012,transparent);color:var(--stock)}
+#fleet th:first-child{padding-left:10px}#fleet td:last-child{padding-right:9px}
+#fleet .rank{display:inline-block;font:12px var(--mono);color:#95a6b0;width:31px}
+#fleet .measure{background:linear-gradient(90deg,#313c43 var(--value),transparent var(--value)) no-repeat bottom right / 100% 3px}
+#fleet .gt .measure{background-image:linear-gradient(90deg,#bc8a39 var(--value),transparent var(--value))}
+#fleet-note{margin:10px 0 0;color:var(--muted);font-size:14px}
+#garage{border-top:2px solid var(--stock);padding-top:15px}
+#garage h2{margin:6px 0 13px;font-size:25px}
+dl{margin:0}dt{font-size:16px;font-weight:750}dd{margin:3px 0 0;color:var(--muted);font-size:14px}
+dl>div{border-top:1px solid var(--line);padding:12px 0}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;flex-wrap:wrap}
+footer a{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1040px){
+ .grid,.sheets{gap:18px;grid-template-columns:minmax(0,1.6fr) minmax(315px,1fr)}
+ .copy{width:65%;padding:24px}.cover:before{background:linear-gradient(90deg,#1b2025 0%,#1b2025ea 22%,transparent 91%),linear-gradient(0deg,#080b0faa,transparent 32%)}
+ .switch button{padding:8px 11px}.readouts strong:after{display:none}.reading{display:none}
+}
+@media(max-width:900px){
+ main{padding-inline:max(17px,env(safe-area-inset-left)) max(17px,env(safe-area-inset-right))}
+ .grid,.sheets{grid-template-columns:minmax(0,1fr)}.grid{gap:15px}.sheets{gap:25px}
+ #chart{height:275px}#runs time{display:inline;margin-left:13px}#runs td{font-size:16px}
+ .condition .label{font-size:12px}.switch button{padding:7px 11px}
+ .readouts strong:after{display:inline}.reading{display:block}.block{margin-top:23px}
+ #garage dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+}
+@media(max-width:735px){
+ .heading{align-items:stretch;flex-direction:column;gap:12px}.condition{text-align:left}.condition .label{margin-bottom:5px}
+ .switch button{flex:1}.top{height:53px}.top nav{gap:13px}.top nav a{font-size:13px}
+ .copy{width:72%;padding:20px 15px}.copy p{font-size:14px}.cover img,.cover:before{width:84%}.cover img{object-position:40% 63%}
+ .cover:before{background:linear-gradient(90deg,#1b2025,#1b2025de 38%,#1b202519 100%),linear-gradient(0deg,#080b0fe6,transparent 52%)}
+ .film{right:13px;bottom:10px;font-size:12px}.tag,.label{font-size:11px}.readouts strong:after,.reading{display:none}
+ .readouts>div{padding-left:10px}figure{padding:10px 12px 5px}
+ #runs time{display:block;margin-left:0}#runs td{font-size:14px}
+}
+@media(max-width:540px){
+ main{padding-inline:max(13px,env(safe-area-inset-left)) max(13px,env(safe-area-inset-right))}.top nav a:first-child{display:none}
+ .copy{padding:16px 13px 40px;width:100%}.copy p{max-width:82%;font-size:13px}
+ .cover img,.cover:before{width:100%}.cover img{object-position:25% 64%}
+ .cover:before{background:linear-gradient(90deg,#15191dec 0%,#15191d82 65%,transparent 92%),linear-gradient(0deg,#080b0fe8,#080b0fb0 34%,transparent 72%)}
+ h1{font-size:31px;line-height:1.12;max-width:8em;margin:10px 0 12px}h1 em{font-size:1.44em}h1 span{display:block}
+ .switch button{min-height:44px;padding:7px 2px;font-size:13px}.heading{gap:10px;margin-bottom:11px}
+ .readouts strong{font-size:clamp(20px,6vw,28px)}.key,#runs .key{font-size:13px;gap:5px}
+ #chart{height:239px}.controls{gap:13px}.hint{font-size:13px}.segment button{font-size:15px}
+ #fleet th:first-child{width:36%;padding-left:3px}#fleet thead th:first-child{width:36%}
+ #fleet td,#fleet tbody th{font-size:12px}#fleet td:last-child{padding-right:1px}#fleet .rank{display:none}
+ #fleet td,#fleet th{padding:13px 2px}#fleet thead th{font-size:12px}
+ #garage dl{grid-template-columns:1fr}#garage h2{font-size:22px}
+ footer{gap:12px;font-size:13px}.mono{letter-spacing:0}#takeaway{font-size:14px}
+}
+@media(max-width:365px){
+ main{padding-inline:10px}.copy p{max-width:94%}.switch{gap:3px}
+ figure{padding-inline:8px}.readouts>div{padding-left:6px}.key,#runs .key{font-size:12px}
+ #runs td,#runs th{font-size:12px;padding-inline:2px}#runs time{font-size:11px}
+ #fleet tbody th{font-size:11px}#fleet td{font-size:11px}#fleet thead th{font-size:11px}
+ #chart{height:221px}.top nav a{font-size:12px}h1{font-size:29px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ .top{height:45px}.copy{padding:18px 22px}.block{margin-top:18px}#chart{height:clamp(182px,55svh,243px)}
+ figure{padding-block:9px 2px}.readouts strong{font-size:21px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<a class="brand" href="./"><b>///</b> TOUGE RUN</a>
+<nav aria-label="延伸閱讀"><a href="lap.html">澳門全圈</a><a href="hong-kong.html">香港選線　↗</a></nav>
+</header>
+<section class="cover" aria-labelledby="title">
+<img src="macau-gt.jpg" alt="" fetchpriority="high">
+<div class="copy">
+<div class="tag">車庫研究　01　 /　 MACAU GUIA</div>
+<h1 id="title">點解紅色 GT <span>停喺 <em>181</em>？</span></h1>
+<p>乾地全油去到 <strong id="terminal"></strong>，推力啱啱抵消風阻同滾動阻力。儀表四捨五入，就見到 181。</p>
+</div>
+<a class="film" href="lap.html"><b>▶</b> 睇東望洋全圈</a>
+</section>
+
+<section class="block" aria-labelledby="chart-title">
+<div class="row heading">
+<div>
+<div class="tag">CONCEPT GT　 /　 12 圈對照</div>
+<h2 id="chart-title">兩段直路，三種設定</h2>
+<p class="hint">正式版仍用原設定。兩款調校只喺測試場景試跑。</p>
+</div>
+<div class="condition">
+<span class="label">路面　·　轉向輔助 / 煞車輔助</span>
+<div id="conditions" class="switch" role="group" aria-label="路面、轉向輔助及煞車輔助">
+<button data-case="0" aria-pressed="true">乾 3/0</button>
+<button data-case="1" aria-pressed="false">乾 5/5</button>
+<button data-case="2" aria-pressed="false">乾 7/7</button>
+<button data-case="3" aria-pressed="false">濕 5/5</button>
+</div>
+</div>
+</div>
+<div class="grid">
+<div>
+<figure aria-labelledby="chart-title">
+<div class="readouts">
+<div class="stock"><span class="key">原版 GT</span><strong id="stock-speed"></strong></div>
+<div class="limit"><span class="key">只改上限</span><strong id="limit-speed"></strong></div>
+<div class="power"><span class="key">動力試驗</span><strong id="power-speed"></strong></div>
+</div>
+<svg id="chart" role="img" aria-label="三種設定由文華彎前至葡京彎前嘅車速，橫軸為賽道里程，縱軸為每小時公里數"></svg>
+<div class="controls">
+<label for="seek" id="distance"></label>
+<input id="seek" type="range" min="274" max="1824" step="2" value="740" aria-label="賽道里程，米">
+<span class="reading">拖動睇車速</span>
+</div>
+</figure>
+<p class="note">車速單位 km/h。拖動圖表或滑桿，對照最接近呢個里程嘅實測點。橙色虛線係儀表跳到 181 嘅門檻。</p>
+</div>
+<aside aria-label="直路比較">
+<div class="segment" role="group" aria-label="跳到直路">
+<button data-section="0" aria-pressed="true">01　文華彎前<span>274 – 1,022 m</span></button>
+<button data-section="1" aria-pressed="false">02　葡京彎前<span>1,078 – 1,824 m</span></button>
+</div>
+<table id="runs" aria-label="同一段直路嘅峰值、最後全油增速及首次煞車里程">
+<thead><tr><th scope="col">設定<small>全圈時間</small></th><th scope="col">峰值<small>km/h</small></th><th scope="col">末段增速<small>km/h</small></th><th scope="col">煞車點<small>里程 m</small></th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="takeaway"></p>
+<p class="note" id="plateau"></p>
+<p class="note">末段增速取自煞車前最後一段連續全油嘅約 100 米。煞車點由賽道起點量起，數字愈細代表愈早煞車。</p>
+</aside>
+</div>
+<details>
+<summary>點解自動車手只跑到 <span class="mono" id="pilot"></span> km/h？</summary>
+<p>全圈影片用內置自動車手，佢喺直路會主動收油。對照試驗只放開車手喺直路嘅巡航限制，保留彎位判斷。三組都用同一套測試車手，唔代表真人最快圈。</p>
+<p>原版 GT 到 190.8 km/h 時推力先歸零，前進速度硬上限係 219.42 km/h。平路早喺 181 左右已經無力再加速。現有五前速同轉速表只影響顯示同聲音。</p>
+<p>「只改上限」將速度參數設成 300 km/h，亦會改變高速轉向反應。「動力試驗」按 237 W/kg 重設加速曲線同風阻，目標平路尾速 280 km/h。兩者都保留車身、基礎抓地同煞車設定。</p>
+<p id="method"></p>
+</details>
+</section>
+
+<div class="block sheets">
+<section aria-labelledby="fleet-title">
+<div class="row heading">
+<div><div class="tag">原版車庫　 /　 08</div><h2 id="fleet-title">八架車，邊架最快？</h2></div>
+<div id="tests" class="switch" role="group" aria-label="選擇八車測試"><button data-mode="flat" aria-pressed="true">平路全油</button><button data-mode="lap" aria-pressed="false">東望洋</button></div>
+</div>
+<table id="fleet" aria-label="八架原版車實測排名"><thead></thead><tbody></tbody></table>
+<p id="fleet-note"></p>
+</section>
+<section id="garage" aria-labelledby="proposal-title">
+<div class="tag">研究提案　 /　 未加入遊戲</div>
+<h2 id="proposal-title">下一批車，點樣揀？</h2>
+<dl>
+<div><dt>街車同跑車</dt><dd>先試紅色 GT 同一架街車。保留起步手感，睇中後段仲有幾多力再加速。</dd></div>
+<div><dt>F3 類同頂級方程式</dt><dd>先試輕量單座車，再試 F1 類。車速愈高，下壓力、走線同煞車提示愈重要。</dd></div>
+<div><dt>電單車</dt><dd>過彎要控制傾角，煞車要分前後輪。鏡頭要跟到車手轉向，又睇得清彎口。</dd></div>
+<div><dt>卡丁車</dt><dd>用短軸距、低視點跑技術短道，較量邊個出彎保留到更多速度。</dd></div>
+</dl>
+<p class="note">建議按車級對賽，新舊物理版本分開計時，保留舊紀錄同鬼車。</p>
+</section>
+</div>
+<footer><a href="./">返回遊戲　↗</a><a href="lap.html">澳門全圈影片　↗</a><a href="hong-kong.html">香港選線研究　↗</a></footer>
+</main>
+<script>
+'use strict'
+const study=__STUDY__
+const $=s=>document.querySelector(s)
+const fleet=study.summary.fleet, tests=study.summary.alternatives
+const gt=fleet.find(c=>c.id==='gt')
+const labels={stock:'原版 GT',limit:'只改上限',power:'動力試驗'}
+const chart=$('#chart'),seek=$('#seek')
+const fmt=(v,n=2)=>v.toFixed(n), metres=v=>v.toLocaleString('en-US')
+const clock=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')+'.'+String(ms%1000).padStart(3,'0')
+const signed=v=>v===null?'—':(v>0?'+':'')+fmt(v)
+const left=+seek.min,right=+seek.max
+let active=[],section=-1,scale,drag=null
+function select(group,attr,value){
+ for(const b of document.querySelectorAll(group+' button')) b.setAttribute('aria-pressed',String(b.dataset[attr]===String(value)))
+}
+function compare(part){
+ section=part
+ select('.segment','section',part)
+ const approaches=active.map(item=>item.run.approaches[part])
+ $('#runs tbody').innerHTML=active.map(({run,id},i)=>{
+  const a=approaches[i]
+  return '<tr class="'+id+'"><th scope="row"><span class="key">'+labels[id]+'</span><time>'+clock(run.lap_ms)+'</time></th><td>'+fmt(a.peak)+'</td><td>'+signed(a.gain)+'</td><td>'+metres(a.brake_at)+'</td></tr>'
+ }).join('')
+ const [stock,,power]=approaches
+ const earlier=stock.brake_at-power.brake_at
+ const baseline=active[0].run.setup[1]===3
+ $('#plateau').hidden=!baseline
+ $('#plateau').textContent=baseline?'另一次乾地 3/0 實測，原版 GT 喺呢段全油連續顯示 181 最長達 '+fmt(gt.held181[part])+' 秒。':''
+ $('#takeaway').innerHTML='動力試驗嘅峰值高咗 <strong>'+fmt(power.peak-stock.peak)+' km/h</strong>，測試車手亦要早 <strong>'+earlier+' 米</strong> 煞車。'
+}
+function marker(id){
+ const shape=id==='stock'?'<circle r="5"/>':id==='limit'?'<path d="M0 -6 6 0 0 6 -6 0Z"/>':'<rect x="-4.5" y="-4.5" width="9" height="9"/>'
+ return '<g class="dot '+id+'" id="'+id+'-dot">'+shape+'</g>'
+}
+function plot(){
+ const w=chart.clientWidth,h=chart.clientHeight
+ if(!w||!h)return
+ const x=d=>34+(w-52)*(d-left)/(right-left),y=v=>h-27-(h-65)*(v-70)/170
+ scale={w,x,y}
+ const first=x(1022),second=x(1078)
+ let svg='<rect x="'+first+'" y="30" width="'+(second-first)+'" height="'+(h-57)+'" fill="#2b333a"/>'
+ for(const [d,title] of [[648,'01　文華彎前'],[1451,'02　葡京彎前']]){
+  svg+='<text class="section" text-anchor="middle" x="'+x(d)+'" y="18">'+title+'</text>'
+ }
+ for(const v of [80,120,160,200,240]){
+  svg+='<line class="axis" x1="34" x2="'+x(right)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text text-anchor="end" x="28" y="'+(y(v)+4)+'">'+v+'</text>'
+ }
+ for(const d of (w<490?[274,650,1050,1450,1824]:[274,500,750,1050,1300,1550,1824])){
+  svg+='<text text-anchor="middle" x="'+x(d)+'" y="'+(h-8)+'">'+d+'</text>'
+ }
+ svg+='<line class="ref" x1="34" x2="'+x(right)+'" y1="'+y(180.5)+'" y2="'+y(180.5)+'"/>'
+ for(const {id,points} of active){
+  const path=points.map(([d,v])=>x(d).toFixed(2)+','+y(v).toFixed(2)).join(' ')
+  svg+='<polyline class="trace '+id+'" points="'+path+'"/>'
+ }
+ svg+='<line id="cursor" y1="29" y2="'+(h-28)+'" class="guide"/>'+active.map(({id})=>marker(id)).join('')
+ chart.setAttribute('viewBox','0 0 '+w+' '+h)
+ chart.innerHTML=svg
+ read()
+}
+function read(){
+ if(!scale)return
+ const d=+seek.value,{x,y}=scale
+ const part=d<1050?0:1
+ if(part!==section)compare(part)
+ $('#distance').textContent=metres(d)+' m'
+ const line=$('#cursor')
+ line.setAttribute('x1',x(d))
+ line.setAttribute('x2',x(d))
+ const spoken=[metres(d)+' 米']
+ for(const {id,points} of active){
+  // Keep the earlier reading on a tie. Distance is quantised by TrackPath.
+  const [s,v]=points.reduce((p,q)=>Math.abs(q[0]-d)<Math.abs(p[0]-d)?q:p)
+  $('#'+id+'-speed').textContent=fmt(v)
+  $('#'+id+'-speed').dataset.sample=s
+  $('#'+id+'-dot').setAttribute('transform','translate('+x(s)+' '+y(v)+')')
+  spoken.push(labels[id]+' '+fmt(v)+' km/h')
+ }
+ seek.setAttribute('aria-valuetext',spoken.join('，'))
+}
+function setCase(n){
+ select('#conditions','case',n)
+ active=tests.slice(n*3,n*3+3).map((run,j)=>({
+  run,id:run.setup[0],points:study.traces[n*3+j].filter(([d])=>d>=left&&d<=right)
+ }))
+ section=-1
+ plot()
+}
+function moveTo(d){
+ seek.value=Math.max(left,Math.min(right,Math.round(d/2)*2))
+ read()
+}
+function pointer(e){
+ const r=chart.getBoundingClientRect()
+ moveTo(left+((e.clientX-r.left)*scale.w/r.width-34)/(scale.w-52)*(right-left))
+}
+chart.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return
+ drag=e.pointerId
+ chart.setPointerCapture(drag)
+ pointer(e)
+})
+chart.addEventListener('pointermove',e=>{if(e.pointerId===drag)pointer(e)})
+chart.addEventListener('lostpointercapture',()=>{drag=null})
+seek.addEventListener('input',read)
+for(const b of document.querySelectorAll('#conditions button')) b.onclick=()=>setCase(+b.dataset.case)
+for(const b of document.querySelectorAll('.segment button')) b.onclick=()=>moveTo(+b.dataset.section?1530:740)
+function fleetMode(mode){
+ select('#tests','mode',mode)
+ const flat=mode==='flat'
+ const order=[...fleet].sort((a,b)=>flat?b.steady-a.steady:a.free_ms-b.free_ms)
+ const fields=flat?[['尾速','km/h'],['0–100','秒'],['100–0','米']]:[['全圈','分:秒'],['峰值','km/h'],['巡航峰值','km/h']]
+ $('#fleet thead').innerHTML='<tr><th scope="col">車款</th>'+fields.map(([name,unit])=>'<th scope="col">'+name+'<small>'+unit+'</small></th>').join('')+'</tr>'
+ $('#fleet tbody').innerHTML=order.map((c,i)=>{
+  const values=flat?[fmt(c.steady,3),fmt(c.sprint),fmt(c.braking)]:[clock(c.free_ms),fmt(c.free_top),fmt(c.pilot_top)]
+  const share=flat?c.steady/order[0].steady:order[0].free_ms/c.free_ms
+  return '<tr class="'+(c.id==='gt'?'gt':'')+'"><th scope="row"><span class="rank">'+String(i+1).padStart(2,'0')+'</span>'+c.name+'</th><td class="measure" style="--value:'+fmt(100*share)+'%">'+values.join('</td><td>')+'</td></tr>'
+ }).join('')
+ $('#fleet-note').textContent=flat?'乾地直線全油 60 秒，按末速排名。STREAMLINER 尾速最高，紅色 GT 起步最快。':'乾地 3/0，按放開巡航限制後嘅圈速排名。右欄係內置車手保留巡航限制時嘅峰值。'
+}
+for(const b of document.querySelectorAll('#tests button')) b.onclick=()=>fleetMode(b.dataset.mode)
+$('#terminal').textContent=fmt(gt.steady,3)+' km/h'
+$('#pilot').textContent=fmt(gt.pilot_top)
+const good=tests.filter(t=>t.valid).length
+$('#method').textContent='原生 Godot 每秒模擬 60 次，圖表每秒取 20 個樣本。12 圈中有 '+good+' 圈有效，無撞欄或重置。乾地試驗要求兩段峰值都超過 210 km/h，末段全油仲要加到最少 4 km/h。兩款調校都通過，雨天另作比較。'
+fleetMode('flat')
+setCase(0)
+if('ResizeObserver' in window)new ResizeObserver(plot).observe(chart)
+else window.addEventListener('resize',plot)
+</script>
+</body>
+</html>

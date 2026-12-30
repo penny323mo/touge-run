@@ -16,6 +16,8 @@ from urllib.parse import parse_qs
 
 from build_comparison import read, require
 from package_comparison import inventory
+from package_lap import package_lap
+from package_studies import package_studies
 from package_sunset import media_info, verify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +31,23 @@ VIEWS = (
     ("hairpin", "髮夾彎", "轉入狹窄街段，睇下兩邊樓影點樣遮住尾窗反光。"),
     ("rev", "反向入彎", "由另一面駛返去，招牌、門廊同玻璃沿住同一個轉角延伸。"),
 )
+MANDARIN_VIEWS = (
+    ("sunset", "東方彎黃昏", "夕陽照到左邊雅辰嘅米色外牆，右邊係華都嘅轉角浮雕同石柱。前方紅色大樓係世貿中心。"),
+    ("sweep", "酒店街口", "留意左右兩邊嘅建築輪廓。GT 尾窗保留雲層倒影，日光反射唔再蓋住成幅玻璃。"),
+    ("arrival", "雅辰入口", "左邊圍網後面有石門牌、樹籬同車道。再望遠啲可以見到門廊同棕櫚。"),
+    ("mandarin", "南方大廈", "右邊住宅裙樓嘅窗台同商舖簷篷沿街轉向，地下入口退入柱廊。"),
+    ("bend", "入彎視線", "順住護欄望向右彎，世貿中心嘅紅色窗框喺左邊街角上方。"),
+    ("teahouse", "華都夜景", "右邊轉角有兩面招牌。夜間窗格分開亮燈，外牆同樓板保持暗色。"),
+    ("rain", "酒店夜雨", "留意車頭燈掠過兩邊低層時，柱廊、門框同店內燈光有咩分別。"),
+    ("lookingBack", "反向出彎", "從反方向接近酒店街，住宅嘅低座轉角同簷篷會喺左邊出現。"),
+)
+CHAPTERS = {
+    "guia": ("東望洋街道賽", "R21", "R22", VIEWS,
+             ["grid", "corner", "melco", "night"], ["日間起步", "葡京彎", "雨中髮夾", "夜雨剎車"]),
+    "mandarin": ("東方彎 · 友誼大馬路", "R22", "R23", MANDARIN_VIEWS,
+                 ["avenue", "hotels", "sunset", "night"], ["日間直路", "駛過酒店", "日落入彎", "雨夜行車"]),
+}
+GUIA_MEDIA = re.compile(r"guia/([a-f0-9]{20})\.(?:png|mp4)")
 OLD_PAGES = ("compare.html", "drive.html", "sunset.html", "pass.html")
 ARCHIVE = re.compile(r"compare\.jpg|(?:views|sunset|passes)/[a-f0-9]{20}\.(?:jpg|mp4)")
 
@@ -53,10 +72,11 @@ def promote(folder, name, stage):
     return target
 
 
-def comparison(stage, folders, builds, prefix):
-    (stage/"guia").mkdir()
+def comparison(stage, folders, builds, prefix, chapter):
+    title, before, after, scenes, segments, captions = CHAPTERS[chapter]
+    (stage/"guia").mkdir(exist_ok=True)
     views = []
-    for key, name, note in VIEWS:
+    for key, name, note in scenes:
         pair = []
         for folder, build in zip(folders, builds):
             info = read(checked_path(folder, key+".json"))
@@ -78,7 +98,7 @@ def comparison(stage, folders, builds, prefix):
     films = []
     for folder, build in zip(folders, builds):
         takes = read(checked_path(folder, "drive.mp4.json"))
-        require([t["name"] for t in takes] == ["grid","corner","melco","night"]
+        require([t["name"] for t in takes] == segments
                 and all(t["sha"] == build["build_sha256"] and t["stats"]["build"] == build["built_utc"]
                         and t["stats"]["track"] == "TRK-15" and t["stats"]["kmh"] > 5 for t in takes),
                 "Missing or wrong film")
@@ -92,7 +112,30 @@ def comparison(stage, folders, builds, prefix):
                 builds=[m["build_sha256"][:12] for m in builds])
     template = ROOT/"web/guia.template.html"
     html = template.read_text().replace("__GAME__",prefix).replace("__VIEWS__",json.dumps(meta,ensure_ascii=False))
-    (stage/"guia.html").write_text(html)
+    html = html.replace("__FROM__",before).replace("__TO__",after).replace("__TITLE__",title)
+    html = html.replace("__CHAPTERS__", "".join("<button>"+c+"</button>" for c in captions))
+    link = ""
+    if chapter == "mandarin":
+        link = chapter_link("guia", "葡京彎、髮夾彎同起步區 · R21 → R22")
+    (stage/(chapter+".html")).write_text(html.replace("__MORE__",link))
+
+
+def chapter_link(page, title):
+    return ('<p class="muted">試跑會進入最新遊戲版本。　<a href="'+page+'.html">'+title+'　↗</a></p>')
+
+
+def retain_guia(previous, manifest):
+    # Keep the earlier player's gallery available even after retiring the
+    # older game binary. Only hash-named originals referenced by it qualify.
+    archive = (previous/"guia.html").read_text()
+    names = set(re.findall(r'guia/[a-f0-9]{20}\.(?:png|mp4)', archive))
+    rows = [r for r in manifest["files"] if r["path"] in names]
+    require(len(rows) == len(names) == 18 and sum(n.endswith(".mp4") for n in names) == 2,
+            "Previous Guia gallery incomplete")
+    for row in rows:
+        match = GUIA_MEDIA.fullmatch(row["path"])
+        require(match and row["sha256"].startswith(match[1]), "Previous gallery hash mismatch")
+    return rows
 
 
 def active_runtime(previous, manifest):
@@ -118,6 +161,8 @@ def active_runtime(previous, manifest):
 
 
 def assemble(args):
+    require(bool(args.lap) == (args.chapter == "mandarin"),
+            "The Mandarin release must retain the public lap page and film using --lap")
     old, game = verify(args.previous), verify(args.game)
     require(old["godot"] == game["godot"] and old["preset"] == game["preset"], "Different web engines")
     require(game["export_mode"] == "release", "A release export is required")
@@ -132,18 +177,30 @@ def assemble(args):
         _, _, game_sha = inventory(stage)
         media = [x for x in old["files"] if ARCHIVE.fullmatch(x["path"])]
         require(len(media) == 77, "Historical gallery inventory changed")
+        pages = OLD_PAGES
+        if args.chapter == "mandarin":
+            media += retain_guia(args.previous, old)
+            pages += ("guia.html",)
         fallback, retained = active_runtime(args.previous, old)
         require(fallback != prefix, "Previous and new web tags coincide")
         for item in media + retained:
             path = item["path"]
             (stage/path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(args.previous/path, stage/path)
-        for name in OLD_PAGES:
+        for name in pages:
             text = (args.previous/name).read_text()
             html, count = re.subn(r"g_[a-f0-9]+_\d+(?=\.(?:apple-touch-icon|icon)\.png)",prefix,text)
-            require(count == (2 if name in OLD_PAGES[:2] else 1), f"Icon change in {name}")
+            require(count == (2 if name in (*OLD_PAGES[:2], "guia.html") else 1), f"Icon change in {name}")
+            if name == "guia.html":
+                require(html.count("<footer>") == 1, "Previous Guia footer changed")
+                html = html.replace("<footer>",chapter_link("mandarin", "東方彎同酒店街 · R22 → R23")+"<footer>")
             (stage/name).write_text(html)
-        comparison(stage, [args.before,args.after], [old,game], prefix)
+        comparison(stage, [args.before,args.after], [old,game], prefix, args.chapter)
+        if args.lap:
+            package_lap(args.lap, stage, game, studies=bool(args.studies))
+        if args.studies:
+            require(args.lap, "Research pages require the lap and poster")
+            package_studies(args.studies, stage)
         files, sums, digest = inventory(stage)
         require(all(f in files for f in media + retained + game["files"] if f["path"] != "vercel.json"), "Game or gallery mismatch")
         manifest = dict(game,files=files,build_sha256=digest,game_sha256=game_sha,
@@ -159,6 +216,9 @@ def assemble(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--studies", type=Path, help="Verified Lands Department map tiles for research pages")
+    parser.add_argument("--lap", type=Path, help="Verified full drive and matching telemetry")
+    parser.add_argument("--chapter", choices=CHAPTERS, default="guia")
     for folder in ["previous", "game", "before", "after", "out"]:
         parser.add_argument("--"+folder,type=Path,required=True)
     assemble(parser.parse_args())

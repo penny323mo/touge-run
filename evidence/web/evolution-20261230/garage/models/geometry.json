@@ -1,0 +1,204 @@
+{
+  "assumptions": "Geometry check only. No runtime, steering, tyre, yaw-transient or collision simulation.\nFor the bend between the two long straights, link straight lines offset toward\nthe outside of the turn by a circular fillet or a raised-cosine curvature ramp.\nSample the arc and 60m tangent\nextensions at <= 0.5m. Compare an illustrative 5.0 x 2.0 m rectangular footprint\nto sampled track half-width by projection to nearby centreline segments. The geometric path does not demonstrate actual driveability.\n",
+  "peaks": [
+    {
+      "range_approx_m": [
+        180,
+        290
+      ],
+      "s_abs_k_peak": 245.959909,
+      "abs_k_peak": 0.009935,
+      "min_R": 100.654253,
+      "GT_const13mps2_kmh": 130.223763,
+      "const2.6g_kmh": 182.406262
+    },
+    {
+      "range_approx_m": [
+        1000,
+        1100
+      ],
+      "s_abs_k_peak": 1049.82888,
+      "abs_k_peak": 0.013638,
+      "min_R": 73.324534,
+      "GT_const13mps2_kmh": 111.147279,
+      "const2.6g_kmh": 155.685561
+    },
+    {
+      "range_approx_m": [
+        1800,
+        1915
+      ],
+      "s_abs_k_peak": 1851.698177,
+      "abs_k_peak": 0.056507,
+      "min_R": 17.696923,
+      "GT_const13mps2_kmh": 54.603823,
+      "const2.6g_kmh": 76.484345
+    },
+    {
+      "range_approx_m": [
+        4500,
+        4630
+      ],
+      "s_abs_k_peak": 4589.251961,
+      "abs_k_peak": 0.159219,
+      "min_R": 6.280657,
+      "GT_const13mps2_kmh": 32.529451,
+      "const2.6g_kmh": 45.564461
+    }
+  ],
+  "bend_centerline_g_at_265": 7.533008,
+  "possible_lines": [
+    {
+      "radius_m": 215,
+      "ramp_in_out_m_each": 0,
+      "ramp_seconds_each_at_265": 0.0,
+      "path_length_excluding_extensions_m": 122.79811,
+      "nominal_outside_m": 2.8,
+      "heading_change_deg": -32.724714,
+      "arc_start_end_projected_s": [
+        987.858581,
+        1111.208226
+      ],
+      "min_max_track_offset_m": [
+        -2.808005,
+        2.897514
+      ],
+      "min_corner_to_nominal_rail_m": 3.116985,
+      "poses_sampled": 487,
+      "g_at_265": 2.56909
+    },
+    {
+      "radius_m": 230,
+      "ramp_in_out_m_each": 0,
+      "ramp_seconds_each_at_265": 0.0,
+      "path_length_excluding_extensions_m": 131.36542,
+      "nominal_outside_m": 3.1,
+      "heading_change_deg": -32.724714,
+      "arc_start_end_projected_s": [
+        983.542629,
+        1115.524177
+      ],
+      "min_max_track_offset_m": [
+        -3.10773,
+        3.220466
+      ],
+      "min_corner_to_nominal_rail_m": 2.793095,
+      "poses_sampled": 504,
+      "g_at_265": 2.40154
+    },
+    {
+      "radius_m": 250,
+      "ramp_in_out_m_each": 0,
+      "ramp_seconds_each_at_265": 0.0,
+      "path_length_excluding_extensions_m": 142.7885,
+      "nominal_outside_m": 3.5,
+      "heading_change_deg": -32.724714,
+      "arc_start_end_projected_s": [
+        977.788026,
+        1121.27878
+      ],
+      "min_max_track_offset_m": [
+        -3.507364,
+        3.645294
+      ],
+      "min_corner_to_nominal_rail_m": 2.367172,
+      "poses_sampled": 527,
+      "g_at_265": 2.209417
+    },
+    {
+      "radius_m": 270,
+      "ramp_in_out_m_each": 0,
+      "ramp_seconds_each_at_265": 0.0,
+      "path_length_excluding_extensions_m": 154.21158,
+      "nominal_outside_m": 3.9,
+      "heading_change_deg": -32.724714,
+      "arc_start_end_projected_s": [
+        972.033423,
+        1127.033383
+      ],
+      "min_max_track_offset_m": [
+        -3.906998,
+        4.075049
+      ],
+      "min_corner_to_nominal_rail_m": 1.936478,
+      "poses_sampled": 550,
+      "g_at_265": 2.045757
+    },
+    {
+      "radius_m": 250,
+      "ramp_in_out_m_each": 30,
+      "ramp_seconds_each_at_265": 0.407547,
+      "path_length_excluding_extensions_m": 172.7885,
+      "nominal_outside_m": 3.5,
+      "heading_change_deg": -32.724714,
+      "arc_start_end_projected_s": [
+        962.763805,
+        1136.303001
+      ],
+      "min_max_track_offset_m": [
+        -3.506638,
+        3.734081
+      ],
+      "min_corner_to_nominal_rail_m": 2.27839,
+      "poses_sampled": 587,
+      "g_at_265": 2.209417
+    },
+    {
+      "radius_m": 250,
+      "ramp_in_out_m_each": 40,
+      "ramp_seconds_each_at_265": 0.543396,
+      "path_length_excluding_extensions_m": 182.7885,
+      "nominal_outside_m": 3.5,
+      "heading_change_deg": -32.724714,
+      "arc_start_end_projected_s": [
+        957.74543,
+        1141.321376
+      ],
+      "min_max_track_offset_m": [
+        -3.506638,
+        3.803161
+      ],
+      "min_corner_to_nominal_rail_m": 2.209312,
+      "poses_sampled": 607,
+      "g_at_265": 2.209417
+    },
+    {
+      "radius_m": 250,
+      "ramp_in_out_m_each": 60,
+      "ramp_seconds_each_at_265": 0.815094,
+      "path_length_excluding_extensions_m": 202.7885,
+      "nominal_outside_m": 3.5,
+      "heading_change_deg": -32.724714,
+      "arc_start_end_projected_s": [
+        947.694302,
+        1151.372504
+      ],
+      "min_max_track_offset_m": [
+        -3.506637,
+        4.000485
+      ],
+      "min_corner_to_nominal_rail_m": 2.011991,
+      "poses_sampled": 647,
+      "g_at_265": 2.209417
+    },
+    {
+      "radius_m": 250,
+      "ramp_in_out_m_each": 80,
+      "ramp_seconds_each_at_265": 1.086792,
+      "path_length_excluding_extensions_m": 222.7885,
+      "nominal_outside_m": 3.5,
+      "heading_change_deg": -32.724714,
+      "arc_start_end_projected_s": [
+        937.625197,
+        1161.441609
+      ],
+      "min_max_track_offset_m": [
+        -3.506417,
+        4.276616
+      ],
+      "min_corner_to_nominal_rail_m": 1.735862,
+      "poses_sampled": 687,
+      "g_at_265": 2.209417
+    }
+  ]
+}

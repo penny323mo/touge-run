@@ -1,0 +1,85 @@
+{
+  "a": {
+    "q": {
+      "fx": false,
+      "glow": false,
+      "msaa": 0,
+      "render_scale": 0.418964177370071,
+      "shadows": false
+    },
+    "build": "2026-12-30T04:14:28Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "speed": 0,
+    "transparency": 75,
+    "pos": [
+      221.3,
+      3.99,
+      -340.52
+    ],
+    "ms": 1305,
+    "canvas": [
+      2532,
+      1170
+    ],
+    "gl": {
+      "samples": [],
+      "sizes": {
+        "4x4": 2,
+        "2532x1170": 1085,
+        "256x256": 2,
+        "128x128": 1,
+        "64x64": 1,
+        "32x32": 1,
+        "16x16": 1,
+        "8x8": 1,
+        "0x0": 84,
+        "1060x490": 84
+      }
+    }
+  },
+  "b": {
+    "q": {
+      "fx": false,
+      "glow": false,
+      "msaa": 0,
+      "render_scale": 0.418964177370071,
+      "shadows": false
+    },
+    "build": "2026-12-30T04:14:28Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "speed": 0,
+    "transparency": 75,
+    "pos": [
+      221.3,
+      3.99,
+      -340.52
+    ],
+    "ms": 1305,
+    "canvas": [
+      2532,
+      1170
+    ],
+    "gl": {
+      "samples": [],
+      "sizes": {
+        "4x4": 2,
+        "2532x1170": 1100,
+        "256x256": 2,
+        "128x128": 1,
+        "64x64": 1,
+        "32x32": 1,
+        "16x16": 1,
+        "8x8": 1,
+        "0x0": 87,
+        "1060x490": 87
+      }
+    }
+  },
+  "query": "?lang=zh&track=TRK-15&car=gt&s=970&time=day&weather=clear&ghost=0&quality=low",
+  "engine": "27.2",
+  "sha": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f",
+  "errors": [],
+  "notes": []
+}

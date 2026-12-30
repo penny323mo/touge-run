@@ -270,3 +270,7 @@
 ### R22　2026-12-30　葡京入口、光影、護網及跨版
 
 [驗收同限制](../../../evidence/web/evolution-20261230/r22/README.md) · [21 組機位](../../../evidence/web/evolution-20261230/r22/test/compare.json) · [WebKit 全圈](../../../evidence/web/evolution-20261230/r22/test/performance-release.log) · [普通操控跨版](../../../evidence/web/evolution-20261230/r22/player/restored.json) · [公開站 188 檔](../../../evidence/web/evolution-20261230/r22/pages/http.json) · [直接拖動比較](https://penny323mo.github.io/touge-run/guia.html#turn)
+
+## R23　2026-12-30　東方彎及行車研究
+
+36 個固定條件、兩個全圈、街角亮度窗口、實際錄影版本、輔助行車示範同互動頁讀數。 [範圍、證據及限制](../../../evidence/web/evolution-20261230/r23/README.md)

@@ -1,0 +1,94 @@
+[
+  {
+    "name": "avenue",
+    "query": "?track=TRK-15&car=gt&auto=1&lang=zh&time=day&weather=clear&ghost=0&s=776",
+    "stats": {
+      "track": "TRK-15",
+      "time": 10652,
+      "kmh": 90.79,
+      "position": [
+        135.85,
+        4,
+        -297.67
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "build": "2026-12-30T04:14:28Z"
+    },
+    "sha": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f"
+  },
+  {
+    "name": "hotels",
+    "query": "?track=TRK-15&car=gt&auto=1&lang=zh&time=day&weather=clear&ghost=0&s=878",
+    "stats": {
+      "track": "TRK-15",
+      "time": 10655,
+      "kmh": 141.75,
+      "position": [
+        52.34,
+        3.94,
+        -296.85
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "build": "2026-12-30T04:14:28Z"
+    },
+    "sha": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f"
+  },
+  {
+    "name": "sunset",
+    "query": "?track=TRK-15&car=gt&auto=1&lang=zh&time=dusk&weather=clear&ghost=0&s=840",
+    "stats": {
+      "track": "TRK-15",
+      "time": 10850,
+      "kmh": 127.98,
+      "position": [
+        82.45,
+        3.97,
+        -296.9
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "build": "2026-12-30T04:14:28Z"
+    },
+    "sha": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f"
+  },
+  {
+    "name": "night",
+    "query": "?track=TRK-15&car=gt&auto=1&lang=zh&time=night&weather=rain&ghost=0&s=868",
+    "stats": {
+      "track": "TRK-15",
+      "time": 10836,
+      "kmh": 134.09,
+      "position": [
+        63.88,
+        3.95,
+        -296.87
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "build": "2026-12-30T04:14:28Z"
+    },
+    "sha": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f"
+  }
+]

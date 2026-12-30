@@ -1,0 +1,1463 @@
+{
+  "source": "cc6d4adb41c17597663fff84f2ceaf1b3654d379",
+  "builds": [
+    "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f",
+    "ca682c044c8c2bf06e9a68392165867eb770eed4677d5caa0d376ac35e7906c5"
+  ],
+  "packs": {
+    "base_bytes": [
+      24392396,
+      24396316
+    ],
+    "course_bytes": [
+      8854560,
+      10064944
+    ],
+    "paths": [
+      "game/assets/models/trk15_district.res",
+      "game/assets/models/trk15_light.res",
+      "game/assets/models/trk15_woods.res"
+    ],
+    "unchanged_optional": 30
+  },
+  "views": {
+    "arrival": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=880&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        296.93,
+        3.96,
+        -389.27
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "247d725aca04a13e9f1b29d226483e371cd3d24873cfaa72b4c4a4b878016d79",
+          "phone": "ce31f21866de26633120f1fb7891403833a809b3df1c998c6984848f7ce769a4",
+          "ms": [
+            1358,
+            1358
+          ]
+        },
+        {
+          "full": "ae5bf9fda2933e1c6f8cbd5d1d379428ca7958fa6a1aa3c060739b6c5c8a429d",
+          "phone": "6540b47746baec6c87396cacf6ba1ccf94fc0e4dec86fd37f1cf14d6b17155e4",
+          "ms": [
+            1311,
+            1311
+          ]
+        }
+      ]
+    },
+    "sweep": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=918&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        265,
+        3.98,
+        -368.69
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "406fef455bb28c2a2c92d9f0ab37cad3539873297c354a6cd630ead83b4dadf0",
+          "phone": "04b922367d43bdd692c0e53848aaca729270bbb0048de0b6e2a85679889106a5",
+          "ms": [
+            1342,
+            1342
+          ]
+        },
+        {
+          "full": "4d1478c778c1be846a0d0c586b65dce2c8205702e2fc2615fdb13f977cdae07a",
+          "phone": "2e837c65ab0097817d50bba8d2ded82f063848d207adcd7e5aff33a0ba2c3f6a",
+          "ms": [
+            1316,
+            1316
+          ]
+        }
+      ]
+    },
+    "mandarin": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=968&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        222.98,
+        3.99,
+        -341.6
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "b3e3524b967bda1f91080605a0e9d28577c1ca43b4960a9589b94a87fc9f290d",
+          "phone": "db76b0f3e6f9f4ec3b7a9dda41d3070d0f0b436c21d771d937df56207ccd5b04",
+          "ms": [
+            1348,
+            1348
+          ]
+        },
+        {
+          "full": "9487502ca5ea76e86bd6a49de2a8a37652c898cdafcadc5e5e89b2519fa20617",
+          "phone": "3a68d86c8b11446bf8782748dbd7e9d8546f1475a812cf2f1272a988bbda3561",
+          "ms": [
+            1366,
+            1366
+          ]
+        }
+      ]
+    },
+    "bend": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=1015&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        182.64,
+        4,
+        -315.6
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "edc1a7f7dea5c9304487cb62d648a25be23fb1b8b86a4491631548552c147d6e",
+          "phone": "e7552ccc1ff1d10cea60960cf5b1018fed25e24e544ca936bd83155f2f30006f",
+          "ms": [
+            1362,
+            1362
+          ]
+        },
+        {
+          "full": "11379b72d15a167418d45e6b76577824a25c076f347f21bcd77d8ad9718ea0b3",
+          "phone": "95b5647cbe40c73b29e12bdef97b438152119c21f712403f6f4be229046cde8d",
+          "ms": [
+            1355,
+            1355
+          ]
+        }
+      ]
+    },
+    "lookingBack": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=5000&time=day&weather=clear&ghost=0&dir=rev",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        104.88,
+        3.98,
+        -296.93
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "94fd11ce013b60483eaf27b32b56180e3eb39596acd7440aa23dd975ddb5fb0a",
+          "phone": "73a8d68f6dfd969b4852c63645438ed6c9816b4ba0f2560a72994a2fc623e0f5",
+          "ms": [
+            1314,
+            1314
+          ]
+        },
+        {
+          "full": "072c5009715c00509ded0773df8c83d8a1877b452102b491d06d69a6dfb96d00",
+          "phone": "16b9b357ff71d8c128e35920dcece7d2c93e224c04bf80d8e767dcc61baa407a",
+          "ms": [
+            1350,
+            1350
+          ]
+        }
+      ]
+    },
+    "sunset": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=935&time=dusk&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        249.87,
+        3.98,
+        -358.94
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "1c998b7ec1f14c311badded5135f8b654f2a8caf8810b4410f2012a0ab425645",
+          "phone": "83819aeb80cf0d0c177c29eda5737eedd2642fe74f76f34aab497f05af02acd8",
+          "ms": [
+            1266,
+            1266
+          ]
+        },
+        {
+          "full": "58a1619c903cf9ce2e1f31c7ec7e5bbc4bd88fbde6420f618986cec983799a78",
+          "phone": "3a87726367627c4965be18de82ea265e3bbb56fdac4ea7019f2080b318f7fd5f",
+          "ms": [
+            1345,
+            1345
+          ]
+        }
+      ]
+    },
+    "rain": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=944&time=night&weather=rain&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        243.14,
+        3.99,
+        -354.61
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "22819df9c7e6bca148f6c4a2982a67d9f1d9d964e6d893628e98e7799885d7cd",
+          "phone": "903e586690db8a9356708acaaae736d1452128d8b0457cadc7fe8bc2855d042d",
+          "ms": [
+            1272,
+            1272
+          ]
+        },
+        {
+          "full": "66a2f64225a19f173455d784b2f5c59c3b786771a54699015663cf4d6e6cb96a",
+          "phone": "3cba6ac6ed3661e88af75ce589cb14eb789c8d94b0cd0ba2a8a1de2589bf544d",
+          "ms": [
+            1262,
+            1262
+          ]
+        }
+      ]
+    },
+    "mist": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=1003&time=day&weather=rain&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        192.73,
+        4,
+        -322.1
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "b00a549ce1a17a314b330de8dc03c6d79201e02a73123ad829fa446db14d4c08",
+          "phone": "990789795c71e43404a5958e29710600868391e9c4fdc98d910c881de025b7b0",
+          "ms": [
+            1277,
+            1277
+          ]
+        },
+        {
+          "full": "d829e3834107769b7accf64fc970379be02906c1fd5e0da4badf6491370e54d5",
+          "phone": "da498c5b757f4f8d15fa0000ae90cb967644b3ec02c95fdcd4042258bde35909",
+          "ms": [
+            1251,
+            1251
+          ]
+        }
+      ]
+    },
+    "grand": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=810&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        355.75,
+        3.92,
+        -427.2
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "b2afbec7bf4e538e9a6622df2486d88eb6bc51da997813666d0a483211bde9ef",
+          "phone": "f2a40010e59d12d698f2a695953e97c61d55e1645e1d2a0143c1400febf84c36",
+          "ms": [
+            1353,
+            1353
+          ]
+        },
+        {
+          "full": "e0d980736b061d65ad60f52d805cf8e7b499005cbbae832746e9bfc9b97bb176",
+          "phone": "f9d9b3942a06487e45b946b2c1410cd34b3c1db4f5d85d533aa7ca7446492f93",
+          "ms": [
+            1331,
+            1331
+          ]
+        }
+      ]
+    },
+    "exit": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=1060&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        142.83,
+        4,
+        -297.9
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "4f1e2de3cbb7d9b781aa15761bdc62c200c52e142e734ad253904d70b53ca25d",
+          "phone": "c3a7a3d62c0e364c301ce6ceb4fbb257188180428852bc614f0072ffd5ac47c2",
+          "ms": [
+            1358,
+            1358
+          ]
+        },
+        {
+          "full": "854057ec88ce5e534f6219aa00e67012ba2b18755cfd751009619dfb4bcf3eb5",
+          "phone": "6bce9145971f0446b1c7b01db4259e6ef6eb93e28d9cbdb5eabb58231525b1d0",
+          "ms": [
+            1339,
+            1339
+          ]
+        }
+      ]
+    },
+    "early": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=968&time=dawn&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        222.98,
+        3.99,
+        -341.6
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "8176ae6f869ca90f3c18b59fdbf0c90f590da6c4566dce92042ca8fa47fc5d43",
+          "phone": "e5ac5e1edfa5e4fb50a2364680382ad31ba5494de9d2b41ad0234e26ef792033",
+          "ms": [
+            1270,
+            1270
+          ]
+        },
+        {
+          "full": "3e675831600eee55ef36b0cb583a7e30e9271af16bd0bd4d7ae17cf9df135435",
+          "phone": "9d29de090f4ef2217e37ebff135551047e225ba39837913f0caff3f5bc9cea50",
+          "ms": [
+            1500,
+            1500
+          ]
+        }
+      ]
+    },
+    "east": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=1200&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        2.89,
+        3.88,
+        -296.77
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "65c87d786e35296523e87826d953a13b311c647f0b5540a421f445bc9c382e59",
+          "phone": "635d96a155ebcb838935ae8c42d789cbea3692c02186049c0e7f146b8381e444",
+          "ms": [
+            1331,
+            1331
+          ]
+        },
+        {
+          "full": "c1ccbb258b3b5fdff64fbf731fa57a5697e89b5900954751b87b0a556582e334",
+          "phone": "d0cafb3191fbe2d6753a486bc045ca2998df3149244a34c0655c4ed9ecbe4b13",
+          "ms": [
+            1354,
+            1354
+          ]
+        }
+      ]
+    },
+    "start": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=22&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        1053.33,
+        3.2,
+        -720.07
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "1258d836851a3f6707c96a4ce1d006e76505314bd8562e98f7fb62406d7990c7",
+          "phone": "dd6dc92f733a9da40f7e2aba38a873ea4d3702b0025de4536d8f44e1c665a914",
+          "ms": [
+            1366,
+            1366
+          ]
+        },
+        {
+          "full": "60e93ff55756aa9469b5af14822a86d406cf4c1bdbf564063a481b1169dc9b61",
+          "phone": "f0740a93436f18f3757872accee1e87e81f9edd54918846f83cae66dfb4d056d",
+          "ms": [
+            1301,
+            1301
+          ]
+        }
+      ]
+    },
+    "turn": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=1810&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        -607.01,
+        3.51,
+        -295.86
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "447a5406b92faa51e3ada7175869772beff77ec0d06d715d6342a459eb563210",
+          "phone": "496132a510f157e1717153b0f1250120798419c2519791f1a95884b64ac19492",
+          "ms": [
+            1320,
+            1320
+          ]
+        },
+        {
+          "full": "5d304aeef01072405fd49e0d474370ad212a556313d4099e71e22b9ff3b484ec",
+          "phone": "15204fef40bac6ac70db2227ea4e474bdc815c90e5540eff079dd2c1566145ee",
+          "ms": [
+            1365,
+            1365
+          ]
+        }
+      ]
+    },
+    "hairpin": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=4540&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        812.86,
+        21.63,
+        -1402.86
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "4d63dc47b416bb6c42d87e2269f0f9bc39c2a4c1013767fcd028bd0a7367263b",
+          "phone": "26fd51b1ce12bf7ce0bde9035596b691dcb69250dee9d079e24e0d2933ff4058",
+          "ms": [
+            1337,
+            1337
+          ]
+        },
+        {
+          "full": "4b6eade9aae304119d8a2779588a79b78c716388b804dfe2ac9b9c10cd421172",
+          "phone": "1838f5e60a29478fbd76a1844126e171ed0fe2984445c434080dce68efecad92",
+          "ms": [
+            1332,
+            1332
+          ]
+        }
+      ]
+    },
+    "pilot": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=970&time=day&weather=clear&ghost=0&quality=low",
+      "engine": "27.2",
+      "q": {
+        "fx": false,
+        "glow": false,
+        "msaa": 0,
+        "render_scale": 0.418964177370071,
+        "shadows": false
+      },
+      "pos": [
+        221.3,
+        3.99,
+        -340.52
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "4c6d15370f76edfdac93dd200473017ed3af986ee1d30f49e3d40fd155e29601",
+          "phone": "1021e9b639ca7ed5cd2db91205d077d161a37ec749d8d5b7f9f08980788f8a16",
+          "ms": [
+            1305,
+            1305
+          ]
+        },
+        {
+          "full": "6f508d4bb66b7c4bc8b5d2f9ae9618ba84e206643e58d3c03711509c442cb331",
+          "phone": "f4bdb3bcc8c6ac43721f4176ad4e7bae85e1cca0d9d99c67699766011ef95118",
+          "ms": [
+            1317,
+            1317
+          ]
+        }
+      ]
+    },
+    "nightOut": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=1050&time=night&weather=rain&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        152.59,
+        4,
+        -300.04
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "f709bac26db1e4a6341eccbe4e3b5e882c667d06b672e65642042c0a45171a7d",
+          "phone": "935f249a40cccd7ad8ba69449b38f7be449415c2305876db8a2588edebf37f60",
+          "ms": [
+            1255,
+            1255
+          ]
+        },
+        {
+          "full": "a4e5fb9a26176fc7200b8854a709b4bf6548f42a2d8c7e9c31e7085d7704859b",
+          "phone": "fd7e81f7a0b83947bf87b72096e2ca4d3819802e99619e202eec0bd0c3e7f275",
+          "ms": [
+            1316,
+            1316
+          ]
+        }
+      ]
+    },
+    "tofu": {
+      "query": "?lang=zh&track=TRK-15&car=tofu&s=918&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        265,
+        3.98,
+        -368.69
+      ],
+      "track": "TRK-15",
+      "car": "tofu",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "104c7a2f1c8b973ebe60abc8f03aba5ded8b41bedcdd31eb43a6eab117d85699",
+          "phone": "5db0763772bb766f3c309fb9e966f4c55375bc4dd6b6a8f5a5167c13dbbe0cb6",
+          "ms": [
+            1301,
+            1301
+          ]
+        },
+        {
+          "full": "694ee1321468c1e30a3d43253d9da8134df0f794dc80701db85743378b66b565",
+          "phone": "25ef678c4ca585124fd9a6ab3cea3ebba005dd78c81de2a5fb59bb85e442d441",
+          "ms": [
+            1366,
+            1366
+          ]
+        }
+      ]
+    },
+    "wtc": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=997&time=dusk&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        197.77,
+        4,
+        -325.35
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "0121f2dd1418a385a57cb96e136da188d8bdd1c84f8ffc31e65d9149d41ac8f4",
+          "phone": "16249870243d6659ff97003012848e74497b2039349b23812a56e03803e1c0ba",
+          "ms": [
+            1486,
+            1486
+          ]
+        },
+        {
+          "full": "0cd02afedc2f7677b13ca034e794de477d77ba4a03f26e50301858dcd8b1a75c",
+          "phone": "93b6c0c700c195ec25a8f78885d45faa9a20c7f4e1a9a5be920a77866b525759",
+          "ms": [
+            1487,
+            1487
+          ]
+        }
+      ]
+    },
+    "roof": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=1700&time=night&weather=rain&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        -497.02,
+        3.33,
+        -296.03
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "0af471833d8c91cf57c03fcfc77634de4d45975f50bcb558422e3c9843b88a56",
+          "phone": "0fd4477b258038116f18211e90cf07adabe91df8972b1462dd186e41fa2f4684",
+          "ms": [
+            1266,
+            1266
+          ]
+        },
+        {
+          "full": "a618aa36f1a6abfdc88dea311ff1d63a2919f983d4975eb78cae973e7efd70ab",
+          "phone": "b6f5f92df6c7cd422415955feb73454db7768956f4609f6be2108c88edd02a6b",
+          "ms": [
+            1268,
+            1268
+          ]
+        }
+      ]
+    },
+    "teahouse": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=889&time=night&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        288.53,
+        3.97,
+        -383.86
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "b35ac0a63a5720da826b3424f714624812e3dfe29487a3d18cfa3d85af01a294",
+          "phone": "353a8334b6bc5552446e7de2c6abc5319aa22f5c30207794a3be5306d31a5a2d",
+          "ms": [
+            1408,
+            1408
+          ]
+        },
+        {
+          "full": "e840f59f49ad16b9dab560e4873d87568175ff47489cddbbac3e8e7ca91c96f4",
+          "phone": "b9c559244a2a0959f06009420ac6da814b9d4609b3403ec8fd8dcfc535faa093",
+          "ms": [
+            1252,
+            1252
+          ]
+        }
+      ]
+    },
+    "side": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=946&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        241.46,
+        3.99,
+        -353.52
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "faff2ef7c6d652aac16514ec58aaa1b1ea6e12670d5c6ad19e78febde9bd85e6",
+          "phone": "09f747e07de8007fcf8cb3d516b0472cccc00ef1ee5428172fcf9272ccc63508",
+          "ms": [
+            1356,
+            1356
+          ]
+        },
+        {
+          "full": "9a9f081ee8e0f969416fa237a4a12d72ea99c6ffb1354509e72f1e0b5b421f93",
+          "phone": "6c25bfc67a164df58029c08dd276db1c6b7cf4b9acc298c13378296bf76ddc5d",
+          "ms": [
+            1366,
+            1366
+          ]
+        }
+      ]
+    },
+    "golden": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=912&time=dusk&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        270.04,
+        3.98,
+        -371.94
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "145457bd94859d2bd2d2afd7fb4770cbec256a4d8a92d8c830f164d5edda827b",
+          "phone": "48581bf7b997e6fc31aa6214c0d4561905c026e85f5851c7305eda6ae0c1b9b4",
+          "ms": [
+            1499,
+            1499
+          ]
+        },
+        {
+          "full": "16d93afd49b66c17f4d37cee3485903b0b5da47f2a33709934a9d4b3a8e145b0",
+          "phone": "c067a930f5f3b9e1cb182932faddbf444e567ce21c76eefc9741ad5934c61407",
+          "ms": [
+            1467,
+            1467
+          ]
+        }
+      ]
+    },
+    "midpoint": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=1032&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        169.11,
+        4,
+        -307.07
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "84882df52a86c6ae821bd14ee2e60483d4cfaf19088b7db326ce9792126bc2ff",
+          "phone": "b3d10206a5c913516d13aaefba72340899e61a99450d695539da3b0485fbc3fb",
+          "ms": [
+            1316,
+            1316
+          ]
+        },
+        {
+          "full": "2dc336aac3086a46b2e27939ff756a5e6b1e9746479a514d08217c6acad3f70f",
+          "phone": "10d40398459f5ffc606288d81b630b69f8aab104d81c134e2650240421e6f73d",
+          "ms": [
+            1323,
+            1583
+          ]
+        }
+      ]
+    },
+    "forest": {
+      "query": "?lang=zh&track=TRK-01&car=gt&s=255&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        51.84,
+        114.45,
+        -242.41
+      ],
+      "track": "TRK-01",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "bb7eeb283b62fc2f9fafa12ef1d93e44c7a93237cece0af945c9ead3349d79e2",
+          "phone": "42d79137023a1309f4e1fef803edd375916932b676410e44d504b70a4fce4e50",
+          "ms": [
+            1338,
+            1338
+          ]
+        },
+        {
+          "full": "9c3c28ce9f3aa5f96611b2766be40d19aeaa985ffbfdbae63294dbbf621a0a15",
+          "phone": "3f04bf9c2016e24c606b3c8b885e9e475ae8b1bf6a6c1a89ee3a2e03ebe7c837",
+          "ms": [
+            1305,
+            1305
+          ]
+        }
+      ]
+    },
+    "street": {
+      "query": "?lang=zh&track=TRK-04&car=gt&s=95&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        0,
+        0,
+        -96
+      ],
+      "track": "TRK-04",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "bf6570b61aa15fabf7d23a6f24fa8b4d43a9100fbccea02ab41718f943f3f1bf",
+          "phone": "89090407fda0686eb91e12f641265978a12f20ecaa5b8b94c6f2ebf9f7d5e491",
+          "ms": [
+            1366,
+            1366
+          ]
+        },
+        {
+          "full": "c43b47c74c7edd32fbc0382cbd806ab34678065827153262cbdcffd0e6e2a7e6",
+          "phone": "ef07f40241ff477a32a7014b8057b43a4553c19bb83ae5dbeefc8a0f91e8e13d",
+          "ms": [
+            1355,
+            1355
+          ]
+        }
+      ]
+    },
+    "night": {
+      "query": "?lang=zh&track=TRK-04&car=gt&s=215&time=night&weather=rain&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        0,
+        0,
+        -216
+      ],
+      "track": "TRK-04",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "f3b979dd3979afce759897502bda7988cd56f4f9c66822be0c118ece63387d41",
+          "phone": "a6c83124374d12ffa87fd342420a180dde70d7bcc8c899e4436d83c629133df5",
+          "ms": [
+            1251,
+            1251
+          ]
+        },
+        {
+          "full": "ff06ca6940b04261463e5ffc8a8a02328feadd3e7282f0c4d60f3e95f7772a00",
+          "phone": "15fed4b4dac10d1f2ed082745247d9dd7220dbda4bb7f8c07a7c94bb4832023c",
+          "ms": [
+            1316,
+            1316
+          ]
+        }
+      ]
+    },
+    "ice": {
+      "query": "?lang=zh&track=TRK-14&car=gt&s=104&time=day&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        0,
+        102.93,
+        -103.37
+      ],
+      "track": "TRK-14",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "25e88437912e9708c09dc2fe3be1e2f5f06cf1f71a2208ea5eb0b42fe32d3feb",
+          "phone": "26efaa798848f5c74bc4b6d91d1f9ad32ffa4246abc767f28e0aecaf58b60947",
+          "ms": [
+            1353,
+            1353
+          ]
+        },
+        {
+          "full": "705e707e031a8cd913fccc5447f0f01506a7a0b9332ab199685fc591d5cda6e9",
+          "phone": "a0561b5cb0f38afc69fe86bb08218fdd8e2fdfde14dc777e17f22f752e799c1e",
+          "ms": [
+            1341,
+            1341
+          ]
+        }
+      ]
+    },
+    "waldo": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=868&time=night&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        307.01,
+        3.95,
+        -395.77
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "89ec6896a6f1a9891cd5d79f58a4add9f30f959b3366798f04c3f061a0c94aa4",
+          "phone": "0ad82aeb3ae1930be889c8352fb69772d983d32cc42203426e9747d2def11383",
+          "ms": [
+            1251,
+            1251
+          ]
+        },
+        {
+          "full": "2bd72eb872b3e9ff0aed0824d611ef44a314a6f5b0f072df2f6c47077c0c8f19",
+          "phone": "3671d10c15f6024cc921bfea1e479cc3800bd77c7fc68cc9772569e776dd04db",
+          "ms": [
+            1262,
+            1262
+          ]
+        }
+      ]
+    },
+    "entrance": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=877&time=night&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        298.61,
+        3.96,
+        -390.36
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "ced0c48e0d74eb28aa13941130b9ff9824eb94bfa6e000afd003f325c9cba600",
+          "phone": "7df433f31d3efe03d8d2950fc17a282b7c460989d4d192b3f07ef3e8357bb63d",
+          "ms": [
+            1268,
+            1268
+          ]
+        },
+        {
+          "full": "48a255416bf13a7960d46591e6b323fb9512f429f55db869fd17993434b5d1c9",
+          "phone": "1c43ac8813c47c105d66f1b2b1831e01f09ecaf951263e64915239bb01d86432",
+          "ms": [
+            1501,
+            1501
+          ]
+        }
+      ]
+    },
+    "pitNight": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=22&time=night&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        1053.33,
+        3.2,
+        -720.07
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "14091add2ce63230c6dec11f8236752e9cd5c84effd808c057463957de5af79d",
+          "phone": "dd5846c109e4afb3ff5bc7155e7fc80da5c35b18ce4a6883c1e145ff44491be1",
+          "ms": [
+            1270,
+            1270
+          ]
+        },
+        {
+          "full": "a6b0ed5f60c39b7d834a9d13acbd8b3cf18743de7784640056ed6363aea683c3",
+          "phone": "2c76ee40a6dec4ee06c41e294c00b8e1f7760f4366a0976adff373bd75c984ea",
+          "ms": [
+            1514,
+            1514
+          ]
+        }
+      ]
+    },
+    "shoreNight": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=5702&time=night&weather=rain&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        1369.65,
+        3,
+        -826.37
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "5830e40cfef80c023bbc64275568ec81e224bc53613c526db8682e0870889e72",
+          "phone": "3ef17d8cd27d15d05f768941d0533605d7b41baa0ca1c3324e991b683f1be5b8",
+          "ms": [
+            1262,
+            1262
+          ]
+        },
+        {
+          "full": "39c5a6c54095c5e95ad9e41dec2a6ddfaaafd8a2a28aa2a3c26e3c8095d96afd",
+          "phone": "95904520a47dd9dc4d43f14d53c6cf8e2e386785e55fcc7f535698eaa0e37395",
+          "ms": [
+            1348,
+            1348
+          ]
+        }
+      ]
+    },
+    "apexNight": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=1846&time=night&weather=rain&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        -642.56,
+        3.6,
+        -298.92
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "ddfbcb1e69a115eb1eade68cf9f68121563996fe31d531327f6aa8e34310116c",
+          "phone": "03c669526d8495e55c369d715bdfb2b979d7e4deb76f8f2683ea8020d56d239f",
+          "ms": [
+            1267,
+            1267
+          ]
+        },
+        {
+          "full": "29f525e82cd9d4fbb4b71af97b549465bedef45feb026be0b19b168cd44ebbe5",
+          "phone": "bcf0311fefd55029ad089690bbce3b4d8faa2e8de9ce5eb469ee7fae156a69ff",
+          "ms": [
+            1264,
+            1264
+          ]
+        }
+      ]
+    },
+    "slopeNight": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=3168&time=night&weather=clear&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        262.81,
+        26.52,
+        -794.65
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "61f0306f75a2ab55386763b5c18eeab35424918ef43e004b0c8a0103e218e7d1",
+          "phone": "ba8c7a936269eaa0e05f7e28513300344f259b7f682cf95aa371cfc4aa3570e9",
+          "ms": [
+            1500,
+            1500
+          ]
+        },
+        {
+          "full": "e0289bc07f280d4088a197a44a24f85e19a0637888904cc9d35b5678dae0017d",
+          "phone": "f52d972345347952c02fe7e3980edc4425c5d785e109a18c9aca2136c2d8945e",
+          "ms": [
+            1296,
+            1296
+          ]
+        }
+      ]
+    },
+    "hairpinNight": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=4540&time=night&weather=rain&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        812.86,
+        21.63,
+        -1402.86
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "2ea15c036d91fc6d5a6c8009e7b5f2490649e715c04a56b9ae20947ec5a52844",
+          "phone": "16e5b12ee57c3de43ed4382e67e932f6f63edef9d1e61c9edac072a48c981886",
+          "ms": [
+            1253,
+            1253
+          ]
+        },
+        {
+          "full": "1fb0008af2db898e47a46e22067ccc1c4446e2445f7361f5e1de80be4ba15ace",
+          "phone": "8e51c51355dcccd229de5afb3b4509bc5fd7496caf89139554b0c6a46914cfcf",
+          "ms": [
+            1369,
+            1369
+          ]
+        }
+      ]
+    },
+    "schoolNight": {
+      "query": "?lang=zh&track=TRK-15&car=gt&s=3820&time=night&weather=rain&ghost=0",
+      "engine": "27.2",
+      "q": {
+        "fx": true,
+        "glow": false,
+        "msaa": 1,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "pos": [
+        639.04,
+        17.99,
+        -1194.21
+      ],
+      "track": "TRK-15",
+      "car": "gt",
+      "transparency": 75,
+      "captures": [
+        {
+          "full": "1d253ce4283a55e16127215e76b91940ce209844bb030b300b5fe37575578618",
+          "phone": "bd3a1cda97f240602bac61979a460e21cbd43101c6a4bdaab4578ee433db51ef",
+          "ms": [
+            1416,
+            1416
+          ]
+        },
+        {
+          "full": "671cd7cc0338a692830e9a4fec46af4ea136cf8a046b4f8718c8ccf88be25f20",
+          "phone": "9cb78995957f603967f8ac265c9e185b0bbb04e854831cd83a65c53577d90e9d",
+          "ms": [
+            1334,
+            1603
+          ]
+        }
+      ]
+    }
+  },
+  "exposure": {
+    "glass": [
+      {
+        "rect_xywh": [
+          390,
+          254,
+          59,
+          21
+        ],
+        "pixels": 1239,
+        "all_channels_at_least_180": 875,
+        "max_min_channel": 232,
+        "mean_min_channel": 197.33
+      },
+      {
+        "rect_xywh": [
+          390,
+          254,
+          59,
+          21
+        ],
+        "pixels": 1239,
+        "all_channels_at_least_180": 57,
+        "max_min_channel": 194,
+        "mean_min_channel": 115.87
+      }
+    ],
+    "exit_glass": [
+      {
+        "rect_xywh": [
+          390,
+          254,
+          59,
+          21
+        ],
+        "pixels": 1239,
+        "all_channels_at_least_180": 874,
+        "max_min_channel": 232,
+        "mean_min_channel": 197.21
+      },
+      {
+        "rect_xywh": [
+          390,
+          254,
+          59,
+          21
+        ],
+        "pixels": 1239,
+        "all_channels_at_least_180": 57,
+        "max_min_channel": 194,
+        "mean_min_channel": 115.48
+      }
+    ],
+    "hotel": [
+      {
+        "rect_xywh": [
+          157,
+          50,
+          163,
+          91
+        ],
+        "pixels": 14833,
+        "all_channels_at_least_180": 2860,
+        "max_min_channel": 229,
+        "mean_min_channel": 102.26
+      },
+      {
+        "rect_xywh": [
+          157,
+          50,
+          163,
+          91
+        ],
+        "pixels": 14833,
+        "all_channels_at_least_180": 298,
+        "max_min_channel": 226,
+        "mean_min_channel": 35.19
+      }
+    ],
+    "apartments": [
+      {
+        "rect_xywh": [
+          496,
+          40,
+          114,
+          108
+        ],
+        "pixels": 12312,
+        "all_channels_at_least_180": 2222,
+        "max_min_channel": 229,
+        "mean_min_channel": 95.05
+      },
+      {
+        "rect_xywh": [
+          496,
+          40,
+          114,
+          108
+        ],
+        "pixels": 12312,
+        "all_channels_at_least_180": 121,
+        "max_min_channel": 227,
+        "mean_min_channel": 37.84
+      }
+    ]
+  }
+}
