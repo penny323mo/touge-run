@@ -282,3 +282,7 @@
 ## R25　2026-12-30　澳門光照、彎道練習及手機畫質
 
 [R24 網站檔案核對](../../../evidence/web/evolution-20261230/r24/pages/media/http.json) · [R25 規格](../../../evidence/web/evolution-20261230/r25/SPEC.md) · [實際畫面與驗收](../../../evidence/web/evolution-20261230/r25/README.md) · [完整測試](../../../evidence/web/evolution-20261230/r25/test/regression-741c3ed8.log) · [入口和天橋](../../../evidence/web/evolution-20261230/r25/test/ready-lighting.log) · [內容包](../../../evidence/web/evolution-20261230/r25/test/ready-pack.json) · [練彎](../../../evidence/web/evolution-20261230/r25/test/quick-741c3ed8.log) · [畫質切換](../../../evidence/web/evolution-20261230/r25/test/phone-741c3ed8.log) · [對照頁](../../../evidence/web/evolution-20261230/r25/ready-gallery/webkit.json)
+
+- [R25 公開站](../../../evidence/web/evolution-20261230/r25/pages/README.md) · 遊戲 741c3ed8，網站 4aa87ce3
+- [R26 規格與鏡位](../../../evidence/web/evolution-20261230/r26/SPEC.md) · [測試位置](../../../evidence/web/evolution-20261230/r26/recipe/sites.json)
+- [R26 行車影片來源及裁切](../../../evidence/web/evolution-20261230/r26/movie/film.json) · [日夜反射和測試總表](../../../evidence/web/evolution-20261230/r26/README.md) · [六組原圖及摘要](../../../evidence/web/evolution-20261230/r26/test/plates.json) · [穩定度與壓力](../../../evidence/web/evolution-20261230/r26/test/laps.json)

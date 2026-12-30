@@ -1,0 +1,128 @@
+[
+  {
+    "site": "https://penny323mo.github.io/touge-run/reflections.html#lamps",
+    "camera": "WebKit 手機模擬 · 靜止車位",
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1418&time=night&weather=clear&ghost=0",
+    "size": [
+      2532,
+      1170
+    ],
+    "before": {
+      "commit": "741c3ed8",
+      "file": "https://penny323mo.github.io/touge-run/reflections/aeb66813b10028715080.webp",
+      "png_sha256": "1623819cded5d166e1bd5202efc142569c8fe2b40d9c53956312d6c0ab6d0c45",
+      "webp_sha256": "aeb66813b1002871508057119d6e85907307f2a1b5d695a8f4932ac8028aa1ec"
+    },
+    "after": {
+      "commit": "edebe181",
+      "file": "https://penny323mo.github.io/touge-run/reflections/1ec48d094ad0e69a1beb.webp",
+      "png_sha256": "cd9cdb403287b45e58862b03afc236f695e64f82461ff642c0e5ff0b0e0fbe41",
+      "webp_sha256": "1ec48d094ad0e69a1beb3f5f5d9d2eacffe2f31c93a36e1bd05a43c87059d3dc"
+    }
+  },
+  {
+    "site": "https://penny323mo.github.io/touge-run/reflections.html#soffit",
+    "camera": "WebKit 手機模擬 · 靜止車位",
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1418&time=day&weather=clear&ghost=0",
+    "size": [
+      2532,
+      1170
+    ],
+    "before": {
+      "commit": "741c3ed8",
+      "file": "https://penny323mo.github.io/touge-run/reflections/e01aed1c794c8821c18d.webp",
+      "png_sha256": "422f048145ec615d435107f00dafaddd666fe3d8749ad8a5463572d401e0bedb",
+      "webp_sha256": "e01aed1c794c8821c18d7fd36ffe28786b662d4e6104665e99f67ce30588b458"
+    },
+    "after": {
+      "commit": "edebe181",
+      "file": "https://penny323mo.github.io/touge-run/reflections/4d0759e3cf579b384557.webp",
+      "png_sha256": "043b04b8b70ad3894e4d3dc9d73c63e661e037d83d6e7cecaccfabdc32cae629",
+      "webp_sha256": "4d0759e3cf579b3845576869b55148dcec9a3863c8069fb7f4f010e17643f1ec"
+    }
+  },
+  {
+    "site": "https://penny323mo.github.io/touge-run/reflections.html#screen",
+    "camera": "WebKit 手機模擬 · 靜止車位",
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1609&time=night&weather=clear&ghost=0",
+    "size": [
+      2532,
+      1170
+    ],
+    "before": {
+      "commit": "741c3ed8",
+      "file": "https://penny323mo.github.io/touge-run/reflections/3c4efaa24948c34353e8.webp",
+      "png_sha256": "3c335d1dbc3390c2d25f03a455d332735b4e7c220cf5b6369062f9acbc9222fc",
+      "webp_sha256": "3c4efaa24948c34353e8060335e29debd76aa853851ce9911bd65d8b985b4a76"
+    },
+    "after": {
+      "commit": "edebe181",
+      "file": "https://penny323mo.github.io/touge-run/reflections/b590cca6c652473a3e90.webp",
+      "png_sha256": "db669a2491acad8cf7e7d78d549d8a4525866cdfec10bf43af8bad60f9c4da3c",
+      "webp_sha256": "b590cca6c652473a3e9092aa8a5c821d5f559fa207a9f69594be6fb29bfb6a74"
+    }
+  },
+  {
+    "site": "https://penny323mo.github.io/touge-run/reflections.html#pjBlue",
+    "camera": "WebKit 手機模擬 · 靜止車位",
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1204&time=night&weather=clear&ghost=0",
+    "size": [
+      2532,
+      1170
+    ],
+    "before": {
+      "commit": "741c3ed8",
+      "file": "https://penny323mo.github.io/touge-run/reflections/50879855fdc05f6ff013.webp",
+      "png_sha256": "035daa6c0d7eae7abbaecbaa6da102ef21abdb90a47fec4a19688a4aa3aa4169",
+      "webp_sha256": "50879855fdc05f6ff01327598d517d872328a1c74d6e59bbf5bfb780f41ca0eb"
+    },
+    "after": {
+      "commit": "edebe181",
+      "file": "https://penny323mo.github.io/touge-run/reflections/f2f4a9088958340823f8.webp",
+      "png_sha256": "0319492924b6abec345005fc64fff0a0ff429571edbcec227569c2103e8325cf",
+      "webp_sha256": "f2f4a9088958340823f82327f037c9a97fec781b0c7091a0bfe22adde31feeb3"
+    }
+  },
+  {
+    "site": "https://penny323mo.github.io/touge-run/reflections.html#signal",
+    "camera": "WebKit 手機模擬 · 靜止車位",
+    "query": "?lang=zh&track=TRK-15&car=gt&s=68&time=day&weather=clear&ghost=0",
+    "size": [
+      2532,
+      1170
+    ],
+    "before": {
+      "commit": "741c3ed8",
+      "file": "https://penny323mo.github.io/touge-run/reflections/b3c3b9481eeca8790f7d.webp",
+      "png_sha256": "ad35fb2b6a5ec9aa8dd0fd1e0151b33e3f660481a576c3364c9fe22b7a7e16aa",
+      "webp_sha256": "b3c3b9481eeca8790f7d3371f063c03c16616da246bdc49d1fe9eebcbe225164"
+    },
+    "after": {
+      "commit": "edebe181",
+      "file": "https://penny323mo.github.io/touge-run/reflections/9deca37b1685a2d7ee84.webp",
+      "png_sha256": "fe437a8f2bc1113dfc31c2f6d89864b98c339c2d6fce9246e46e1d72be1a42bf",
+      "webp_sha256": "9deca37b1685a2d7ee845d7dab9b99032bb6463686831b68e7afebd816a09705"
+    }
+  },
+  {
+    "site": "https://penny323mo.github.io/touge-run/reflections.html#sectorRev",
+    "camera": "WebKit 手機模擬 · 靜止車位",
+    "query": "?lang=zh&track=TRK-15&car=gt&s=2047&time=day&weather=clear&ghost=0&dir=rev",
+    "size": [
+      2532,
+      1170
+    ],
+    "before": {
+      "commit": "741c3ed8",
+      "file": "https://penny323mo.github.io/touge-run/reflections/25d13c43b10e10969ea4.webp",
+      "png_sha256": "115a46126aa16f06ee4f37dc1ec42a8f7b5bd0d53ba73af8dd549250b385ef56",
+      "webp_sha256": "25d13c43b10e10969ea40e3e2a9f24cf16acf061bed8618dce85762b7435a429"
+    },
+    "after": {
+      "commit": "edebe181",
+      "file": "https://penny323mo.github.io/touge-run/reflections/b5cd1048002e4a3e090e.webp",
+      "png_sha256": "59d43b4eb5099c68a66ef4a9519304784689517729e13f3277c2fa2002ea9006",
+      "webp_sha256": "b5cd1048002e4a3e090e50901878c36b6047d0b9d86fe0cc8982bdf168fb3b51"
+    }
+  }
+]

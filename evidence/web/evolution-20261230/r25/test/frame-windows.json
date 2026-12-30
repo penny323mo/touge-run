@@ -92,6 +92,78 @@
       }
     }
   },
+  "r25/dry-b": {
+    "build": "2026-12-30T11:52:03Z",
+    "scene": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "quality_held": true,
+    "first_callback_offset_ms": null,
+    "complete": {
+      "n": 12509,
+      "mean": 16.667,
+      "low1": 45.55,
+      "p99": 21,
+      "maximum": 33,
+      "long": 0
+    },
+    "gate": true,
+    "intervals": {
+      "host_load": {
+        "n": 811,
+        "mean": 16.666,
+        "low1": 43.69,
+        "p99": 21,
+        "maximum": 33,
+        "long": 0
+      },
+      "other": {
+        "n": 11698,
+        "mean": 16.667,
+        "low1": 45.7,
+        "p99": 21,
+        "maximum": 25,
+        "long": 0
+      },
+      "unobserved": {
+        "n": 0
+      }
+    }
+  },
+  "r25/dry-c": {
+    "build": "2026-12-30T11:52:03Z",
+    "scene": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "quality_held": true,
+    "first_callback_offset_ms": 15,
+    "complete": {
+      "n": 12496,
+      "mean": 16.68,
+      "low1": 43.61,
+      "p99": 21,
+      "maximum": 74,
+      "long": 3
+    },
+    "gate": true,
+    "intervals": {
+      "host_load": {
+        "n": 301,
+        "mean": 17.01,
+        "low1": 21.16,
+        "p99": 32,
+        "maximum": 60,
+        "long": 2
+      },
+      "other": {
+        "n": 12195,
+        "mean": 16.672,
+        "low1": 45.57,
+        "p99": 21,
+        "maximum": 74,
+        "long": 1
+      },
+      "unobserved": {
+        "n": 0
+      }
+    }
+  },
   "r25/wet-loaded": {
     "build": "2026-12-30T11:18:17Z",
     "scene": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
@@ -315,6 +387,73 @@
         "p99": 19,
         "maximum": 19,
         "long": 0
+      }
+    }
+  },
+  "r25/wet-ref": {
+    "build": "2026-12-30T09:33:32Z",
+    "scene": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "quality_held": false,
+    "first_callback_offset_ms": 16,
+    "complete": {
+      "n": 12254,
+      "mean": 17.102,
+      "low1": 17.43,
+      "p99": 30,
+      "maximum": 393,
+      "long": 52
+    },
+    "gate": false,
+    "intervals": {
+      "host_load": {
+        "n": 1470,
+        "mean": 20.099,
+        "low1": 7.05,
+        "p99": 81,
+        "maximum": 393,
+        "long": 51
+      },
+      "other": {
+        "n": 10784,
+        "mean": 16.693,
+        "low1": 41.35,
+        "p99": 21,
+        "maximum": 90,
+        "long": 1
+      },
+      "unobserved": {
+        "n": 0
+      }
+    }
+  },
+  "r25/wet-ref-b": {
+    "build": "2026-12-30T09:33:32Z",
+    "scene": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "quality_held": true,
+    "first_callback_offset_ms": null,
+    "complete": {
+      "n": 12538,
+      "mean": 16.669,
+      "low1": 46.86,
+      "p99": 20,
+      "maximum": 44,
+      "long": 0
+    },
+    "gate": true,
+    "intervals": {
+      "host_load": {
+        "n": 0
+      },
+      "other": {
+        "n": 12538,
+        "mean": 16.669,
+        "low1": 46.86,
+        "p99": 20,
+        "maximum": 44,
+        "long": 0
+      },
+      "unobserved": {
+        "n": 0
       }
     }
   }

@@ -1,0 +1,195 @@
+{
+  "builds": [
+    "619304efc5c5e1fea42665be8e98d10a7ecb63664fdabf275511acd44abc48e1",
+    "f133106aeb98e37cd3ef7a4449d0e02f4c625f53b5e026c701b272c8955463c8"
+  ],
+  "parts": {
+    "day": {
+      "length": 15.066666666666666,
+      "frames": 452,
+      "sources": [
+        {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "aac",
+              "channels": 2,
+              "start_time": "0.000000",
+              "duration": "49.300292"
+            },
+            {
+              "codec_name": "h264",
+              "width": 1920,
+              "height": 1080,
+              "start_time": "0.000000",
+              "duration": "49.330633"
+            }
+          ],
+          "format": {
+            "duration": "49.330633"
+          },
+          "sha256": "69d545ce6b9dccd3db6d2b4b54b7d845a82406f0e2798c0fdbb5abee3bdb92a4",
+          "bytes": 176876792,
+          "n": 1479,
+          "first": 0.0,
+          "last": 49.297333,
+          "selected": 452,
+          "p99_ms": 34.2,
+          "maximum_ms": 34.7,
+          "over50": 0
+        },
+        {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "aac",
+              "channels": 2,
+              "start_time": "0.000000",
+              "duration": "49.321604"
+            },
+            {
+              "codec_name": "h264",
+              "width": 1920,
+              "height": 1080,
+              "start_time": "0.000000",
+              "duration": "49.333700"
+            }
+          ],
+          "format": {
+            "duration": "49.333700"
+          },
+          "sha256": "ccd2045f79350cf64b0a3796fca6267b51e889f42d415f0dca1ad9233308e257",
+          "bytes": 176991718,
+          "n": 1480,
+          "first": 0.0,
+          "last": 49.3004,
+          "selected": 452,
+          "p99_ms": 35.6,
+          "maximum_ms": 36.067,
+          "over50": 0
+        }
+      ],
+      "starts": [
+        32.925,
+        32.931
+      ]
+    },
+    "night": {
+      "length": 15.066666666666666,
+      "frames": 452,
+      "sources": [
+        {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "aac",
+              "channels": 2,
+              "start_time": "0.000000",
+              "duration": "49.321604"
+            },
+            {
+              "codec_name": "h264",
+              "width": 1920,
+              "height": 1080,
+              "start_time": "0.000000",
+              "duration": "49.330067"
+            }
+          ],
+          "format": {
+            "duration": "49.330067"
+          },
+          "sha256": "c56feda3e6914e1f8cb3f086df3633f97cfddf537a1460ec03f628fd38c5fd46",
+          "bytes": 177112817,
+          "n": 1480,
+          "first": 0.0,
+          "last": 49.296767,
+          "selected": 452,
+          "p99_ms": 36.5,
+          "maximum_ms": 37.3,
+          "over50": 0
+        },
+        {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "aac",
+              "channels": 2,
+              "start_time": "0.000000",
+              "duration": "49.321604"
+            },
+            {
+              "codec_name": "h264",
+              "width": 1920,
+              "height": 1080,
+              "start_time": "0.000000",
+              "duration": "49.328667"
+            }
+          ],
+          "format": {
+            "duration": "49.328667"
+          },
+          "sha256": "19ad22b759ce6fd45172f61b5e79868e2d0a6445ef32a93c8916c65fda1ff5b0",
+          "bytes": 177020895,
+          "n": 1479,
+          "first": 0.0,
+          "last": 49.295367,
+          "selected": 452,
+          "p99_ms": 36.7,
+          "maximum_ms": 39.2,
+          "over50": 0
+        }
+      ],
+      "starts": [
+        32.878,
+        32.847
+      ]
+    }
+  },
+  "crop": [
+    484,
+    48,
+    952,
+    1000
+  ],
+  "fps": 30,
+  "audio": "R26 native game bus, music off",
+  "media": {
+    "macau-reflections.mp4": "b11ef66a2055869506dfc79936f4e48b554bac9ddcaafd66bcdecf1645e894b6",
+    "macau-reflections.jpg": "0a910ec708db78fe96216f7f4abce4db3321873f5c0252cbfdb7f26c416452ed"
+  },
+  "output": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "start_time": "0.000000",
+        "duration": "30.133333"
+      },
+      {
+        "codec_name": "aac",
+        "channels": 2,
+        "start_time": "0.000000",
+        "duration": "30.133000"
+      }
+    ],
+    "format": {
+      "duration": "30.133333"
+    },
+    "sha256": "b11ef66a2055869506dfc79936f4e48b554bac9ddcaafd66bcdecf1645e894b6",
+    "bytes": 37549365,
+    "n": 904,
+    "first": 0.0,
+    "last": 30.1,
+    "selected": 904,
+    "p99_ms": 33.334,
+    "maximum_ms": 33.334,
+    "over50": 0
+  }
+}

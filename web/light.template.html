@@ -72,6 +72,24 @@ select{min-width:0;width:100%;text-overflow:ellipsis}
  #meta{padding:7px 0}.caption{margin-top:5px}.footer{margin-top:12px}
  select{padding:6px}#open{padding:8px 0}.branch a,.branch button{min-height:40px}
 }
+#frame{overflow:hidden}
+#frame[data-close=true] img{transform:scale(2.8);transform-origin:50% 84%}
+/* Leave the central bridge and both lamps visible in the rear glass. */
+#frame[data-close=true] .rule:after{top:83%}
+#frame[data-close=true] .rule{background:linear-gradient(white 19%,#fff8 30%,#fff8 57%,white 76%)}
+/* Inverse of the image scale keeps the split under the thumb. */
+#frame[data-close=true] #old{clip-path:inset(0 calc(50% + (50% - var(--split)) / 2.8) 0 0)}
+#views{display:flex;gap:5px;align-items:center;margin-top:12px}
+#views button{flex:1;padding:7px 9px;white-space:nowrap}
+#watch{background:#d9e3ec;color:#101419;display:inline-grid;place-items:center;min-height:43px;padding:6px 12px;border-radius:6px}
+#views[hidden],#movie[hidden]{display:none}
+#movie{margin:20px auto 0;max-width:1080px;background:#141a20;border-radius:10px;overflow:hidden}
+#movie video{display:block;width:100%;max-height:75svh;background:#07090c;aspect-ratio:16/9}
+#movie>div{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:13px 16px}
+#movie p{font-size:14px;color:#c8d2dc;flex:1 0 min(100%,24rem);margin:0}
+#save{color:var(--gold);padding:6px 0}
+#views #watch:focus-visible,#views #watch:hover{color:#0b0c0e}
+@media(max-width:360px){#views button,#views #watch{font-size:13px;padding-inline:7px}}
 </style>
 </head>
 <body>
@@ -100,8 +118,13 @@ select{min-width:0;width:100%;text-overflow:ellipsis}
  <p id="note"></p>
  <div id="meta"></div>
  <nav><button id="back">←</button><select></select><button id="next">→</button></nav>
+ <div id="views" hidden><button id="full"></button><button id="crop"></button><a id="watch" href="#movie"></a></div>
  <a id="open"></a>
 </aside>
+</section>
+<section id="movie" hidden>
+ <video id="clip" controls playsinline preload="none"></video>
+ <div><p id="footage"></p><a id="save" download="Touge-Run-Guia-Reflections.mp4"></a></div>
 </section>
 <footer class="footer"><a id="archive" href="streets.html">街景對照</a><a id="film" href="macau-streets.mp4">R24 黃昏全圈影片</a><span></span></footer>
 </main>
@@ -109,10 +132,33 @@ select{min-width:0;width:100%;text-overflow:ellipsis}
 <script>
 'use strict'
 const $=id=>document.getElementById(id),q=s=>document.querySelector(s)
-const {pairs,versions,builds}=JSON.parse($('data').textContent)
+const {pairs,versions,builds,movie}=JSON.parse($('data').textContent)
 const locale=new URL(location.href), slider=q('input'), select=q('select')
 let lang=Number(locale.searchParams.get('lang')==='en'), idx=0, serial=0
 const pick=arr=>arr[lang], t=(a,b)=>lang?b:a
+let zoom=!!movie
+function setLens(value){
+  zoom=value
+  $('frame').dataset.close=String(zoom)
+  $('crop').setAttribute('aria-pressed',String(zoom))
+  $('full').setAttribute('aria-pressed',String(!zoom))
+  $('meta').textContent=pick(pairs[idx].source)+' · '+pairs[idx].size.join(' × ')+
+    (zoom?t(' · 局部 2.8×',' · 2.8× crop'):'')
+}
+if(movie){
+  $('views').hidden=false
+  $('movie').hidden=false
+  $('clip').src=movie.url
+  $('clip').poster=movie.poster
+  $('save').href=movie.url
+  $('full').onclick=()=>setLens(false)
+  $('crop').onclick=()=>setLens(true)
+  $('watch').onclick=e=>{
+    e.preventDefault()
+    $('movie').scrollIntoView({block:'center'})
+    $('clip').play().catch(()=>{})
+  }
+}
 function setValue(value){
   slider.value=String(value)
   $('frame').style.setProperty('--split',value+'%')
@@ -127,6 +173,16 @@ function translate(){
   $('archive').textContent=t('R24 街景對照','R24 street views')
   $('film').textContent=t('R24 黃昏全圈影片','R24 sunset lap · MP4')
   $('archive').href='streets.html?lang='+t('zh','en')
+  if(movie){
+    $('full').textContent=t('全畫面','Full view')
+    $('crop').textContent=t('車身特寫','Car detail')
+    $('watch').textContent=t('▶ 行車片','▶ Play')
+    $('save').textContent=t('下載對照影片','Download film')+' · '+(movie.bytes/1e6).toFixed(1)+' MB'
+    $('clip').setAttribute('aria-label',t('左右對照澳門日夜實跑','Matched day and night drives'))
+    $('footage').textContent=t('左 R25，右 R26。兩段都由遊戲內置車手駕駛，取自同一路段，裁切至畫面中央。保留新版引擎聲。','R25 on the left, R26 on the right. The in-game driver follows the same route. Centre crops with R26 engine audio.')
+    $('archive').href='light.html?lang='+t('zh','en')
+    $('archive').textContent=t('R25 門廊光影','R25 street lighting')
+  }
   select.replaceChildren(...pairs.map((v,i)=>new Option(pick(v.title),String(i))))
   document.querySelectorAll('[data-value]').forEach((b,i)=>b.textContent=t(['之前','對照','之後'][i],['Before','Split','After'][i]))
   for(const [el,zh,en] of [[slider,'拖動對照','Drag to compare'],[select,'選擇場景','Choose a view'],[$('back'),'上一張','Previous'],[$('next'),'下一張','Next']]){
@@ -138,12 +194,12 @@ async function show(n,link=true){
   idx=(n+pairs.length)%pairs.length
   const v=pairs[idx], ticket=++serial
   select.value=String(idx)
-  $('drive').href='./?lang='+t('zh','en')+'&track=TRK-15&car=gt&time='+v.time+'&weather=clear'+(v.reverse?'&dir=rev':'')
+  $('drive').href='./?lang='+t('zh','en')+'&track=TRK-15&car='+(v.car||'gt')+'&time='+v.time+'&weather='+(v.weather||'clear')+(v.reverse?'&dir=rev':'')
   q('h1').textContent=pick(v.title)
   document.title=pick(v.title)+' · Touge Run'
   q('.index').textContent='GUIA   /   '+String(idx+1).padStart(2,'0')+' — '+String(pairs.length).padStart(2,'0')
   $('note').textContent=pick(v.note)
-  $('meta').textContent=pick(v.source)+' · '+v.size.join(' × ')
+  setLens(zoom)
   $('open').textContent=t('開啟新版原圖 ↗','Open full image ↗')
   $('open').href=v.photos[1]
   q('footer span').textContent=builds.join('  →  ')

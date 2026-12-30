@@ -1,0 +1,91 @@
+{
+  "kind": "webkit",
+  "version": "27.2",
+  "builds": [
+    "ca682c044c8c",
+    "c0ecaadc4f66"
+  ],
+  "film": "882cacc4432af283b43847f308d910e9e57335daf11bb43f9df52f79fac12ed5",
+  "downloaded": "882cacc4432af283b43847f308d910e9e57335daf11bb43f9df52f79fac12ed5",
+  "shots": [
+    "waldo909",
+    "police1124",
+    "police1204",
+    "policeBlue",
+    "policeBack",
+    "twin",
+    "parkHo1387",
+    "nightLand",
+    "land1462",
+    "portico",
+    "starPodMoon",
+    "rotate",
+    "wards",
+    "brow",
+    "one",
+    "terracesB",
+    "fork",
+    "hoikok",
+    "mosqueGate3984",
+    "postOffice",
+    "day-waldo",
+    "day-wtc",
+    "day-pj",
+    "night-pj",
+    "day-dropoff",
+    "day-land",
+    "day-star",
+    "night-star",
+    "day-lisboa"
+  ],
+  "jumps": [
+    [
+      51.409,
+      51.61191658435083
+    ],
+    [
+      154.604,
+      154.8100255686666
+    ],
+    [
+      0,
+      0.2044355833204463
+    ],
+    [
+      0,
+      0.20401603099582022
+    ],
+    [
+      26.391,
+      26.59428331666027
+    ],
+    [
+      46.659,
+      46.854363666687625
+    ],
+    [
+      71.991,
+      72.19278916666191
+    ],
+    [
+      114.123,
+      114.31809838300292
+    ],
+    [
+      157.054,
+      157.25863462499902
+    ],
+    [
+      195.187,
+      195.38509845834972
+    ],
+    [
+      208.785,
+      208.98728679166757
+    ]
+  ],
+  "cut": 77,
+  "drag": null,
+  "ended": true,
+  "errors": []
+}
