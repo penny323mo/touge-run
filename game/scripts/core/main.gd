@@ -712,12 +712,23 @@ func _warm_up() -> void:
 		]:
 			distant[batch] = batch.visibility_range_end
 			batch.visibility_range_end = 0.0
+	# A saved automatic low tier can regain the verge and weather effects
+	# on Retry. Link their shaders in the existing overview, without
+	# changing resolution, saving a tier, or drawing them during the lap.
+	var prewarm_fx := is_phone and not _quality_locked and not fx_on and _phone_step >= 3 \
+			and _coach != null and _run_counts and _auto == null and _friend_lap == null \
+			and GameConfig.daily_date.is_empty()
+	if prewarm_fx:
+		set_fx(true)
 	# First draw the actual course. In the compatibility renderer, a moving
 	# headlight and a point light can each select a different shader variant.
 	for k in 2:
 		await get_tree().process_frame
 	if _headlight != null or not track_def.get("tunnels", []).is_empty():
 		await _warm_lights(mid, span)
+	if prewarm_fx:
+		set_fx(false)
+		await get_tree().process_frame
 	if is_phone and shadows_on:
 		# A high-detail link can fall back mid-race. Cache the no-shadow
 		# programs now, while every material is still in view.
