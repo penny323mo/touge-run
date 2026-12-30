@@ -43,6 +43,12 @@ export GUIA_FONT="$PWD/../_toolchain/assets_src/fonts/NotoSansTC-wght.ttf"
 
 [R18 對位來源、實際畫面及限制](../../evidence/web/evolution-20261227/macau/r18/README.md)
 
+### 成和閣及總統酒店
+
+[地圖、相片及推斷範圍](../../evidence/web/evolution-20261230/r27/REFERENCES.md)。使用原有的澳門 PBF 快照執行 `python3 tools/guia/frontages.py <PBF檔案>`。腳本會核對來源摘要。保留成和閣原始輪廓及 20 層資料，建模使用讓出行車空間後的輪廓。最高機房蓋已算在 62.7 米之內。不要將後移後的輪廓回填為實測位置。
+
+用區域烘焙指令重製輪廓，其後重建門廊、街區光照、直射日照與倒影。對成品執行 `./tools/godot.sh --headless --path . --script tests/integration/check_guia_seng_vo.gd`，核對住宅窗帶、簷口淨空、天台、附近樹冠及交疊。總統酒店的金屬接縫以外牆邊緣定位，若更換網格，亦須重測車燈和板縫的對齊。
+
 ### 街區光照同倒影
 
 只更新已收錄嘅澳門幾何時，先執行上面嘅區域烘焙。樹木按路寬同坡度修整橫向枝葉，再次烘焙唔會重複收窄。以下指令要喺同一隔離工作副本、已掛載外置卷及設定外置暫存後執行。只需 C++17 編譯器、Python 3 同項目嘅 Godot。更改東望洋嘅地形、樹木、街區、地標、看台、太陽方向之後，重跑呢步。

@@ -14,7 +14,7 @@ var bounds: Array[Rect2] = []
 func build(cells: Dictionary) -> void:
 	var ridge := preload("res://tools/guia/ridge_homes.gd").new(writer)
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SOURCE))
-	assert(data.parcels.size()==18)
+	assert(data.parcels.size()==19)
 	for row: Dictionary in data.parcels:
 		var id := int(row.way)
 		var ring := PackedVector2Array()
@@ -39,6 +39,8 @@ func build(cells: Dictionary) -> void:
 			ridge.build(st,id,ring,base,roof)
 			continue
 		match id:
+			205784482:
+				preload("res://tools/guia/seng_vo.gd").new(writer).build(st,ring,base,roof,int(row.levels))
 			347053215:
 				_residence(ring,[0,1,3],base,roof,Color("e0d6c3"),Color("697e78"),2)
 			347053229:

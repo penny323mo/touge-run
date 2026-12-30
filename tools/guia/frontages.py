@@ -17,7 +17,8 @@ from shapely.geometry.polygon import orient
 # Exclude the museum, the post tower and the three wings of Seaview Garden.
 # Their other footprints are already handled by the district builder.
 RIDGE = {734442882, 1258927031, 1258927032, 1258927033, 1258927034, 1258927035, 330083074}
-EXTRA = {347053215, 347053229, 1309653197, 1309653198, 1309653199, 693559554,
+SENG_VO = 205784482
+EXTRA = {SENG_VO, 347053215, 347053229, 1309653197, 1309653198, 1309653199, 693559554,
          1309653200, 1309653201, 330666097, 330666100, 693559553}
 ESTIMATED = {734442882: 6.3, 693559553: 5.3}
 PBF_SHA = '7b575c9d8d4b4f9d40a99b6e68c4f5bd89f06cf3ec69317525fd8128e08a25f7'
@@ -88,6 +89,10 @@ def extract(pbf):
                                 base=round(road[mid][1],2), height=height, estimated=baguio or observed is None,
                                 group='ridge' if w.id in RIDGE else 'street',
                                 clearance=gap, setback=shift, ring=ring))
+            if w.id==SENG_VO:
+                # Retain the footprint and storey count separately from
+                # the shifted front wall. The right of way overlaps it.
+                parcels[-1].update(osm_ring=points[:-1],levels=int(w.tags['building:levels']))
             if baguio:
                 parcels[-1].update(osm_height=observed, roof=round(parcels[-1]['base']+height,2),
                                    basis='entrance plus ten residential bands, datum uncertain')

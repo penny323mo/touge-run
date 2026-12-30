@@ -17,6 +17,7 @@ uniform sampler2D lights_b : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec3 to_sun;
 uniform bool lit;
 uniform bool landmark;
+uniform bool presidente;
 uniform bool night;
 
 varying vec3 wp;
@@ -92,6 +93,37 @@ vec3 bronze_screen(vec3 metal) {
 	return lit ? mix(sunlit,light*value,night?1.:.58) : sunlit;
 }
 
+// The gold podium is clad in small square panels. Follow the two surveyed
+// edges from their common corner. Integrate the joints over the pixel
+// footprint so their contrast falls off before they alias at race speed.
+vec3 president_finish(vec3 metal, vec3 normal, float edge) {
+	vec2 corner = vec2(-471.5754,-301.674);
+	vec2 delta = wp.xz-corner;
+	vec2 side = abs(normal.xz);
+	float col = side.x>side.y ? -delta.y*(48./34.8116) : -delta.x*(63./45.5696);
+	vec2 cell = vec2(col,(wp.y-10.25)*(14./10.15));
+	vec2 area = max(vec2(.006),fwidth(cell));
+	float mask = step(10.247,wp.y)*step(wp.y,20.405)*step(.91,max(side.x,side.y));
+	// Keep the cornice and edge returns distinct from the broad sunlit
+	// face. The raised blue letters are a different finish from the glass.
+	if (mask<.5) {
+		if (wp.y>72.2 && wp.y<75.5 && metal.b>metal.r*1.4)
+			return metal*vec3(1.03,1.25,1.31);
+		return metal*mix(vec3(1.),vec3(.89,.936,.93),smoothstep(19.,21.,wp.y));
+	}
+	vec2 c = fract(cell+.5)-.5;
+	vec2 joint = 1.-smoothstep(vec2(.005),.018+.66*area,abs(c));
+	joint *= min(vec2(1.),.034/area)*(1.-smoothstep(vec2(.28),vec2(.70),area));
+	vec2 row = floor(cell);
+	float face = fract(dot(fract(row*vec2(.47553,.31717)),vec2(6.88,4.14)))-.5;
+	float shade = .79+.21*smoothstep(.0,.74,20.4-wp.y);
+	float seam = max(joint.x,joint.y);
+	float ripple = face*.048*(1.-smoothstep(.19,.57,max(area.x,area.y)));
+	float bevel = dot(joint,clamp(c/area,-1.,1.)*vec2(.15,-.14));
+	float rim = .15*edge+.085*smoothstep(11.,20.4,wp.y);
+	return metal*vec3(.94,.962,.854)*shade*(.94+rim+ripple-.19*seam+bevel);
+}
+
 void fragment() {
 	vec3 n = normalize(NORMAL);
 	vec3 reflected = mat3(INV_VIEW_MATRIX) * reflect(-VIEW, n);
@@ -113,7 +145,10 @@ void fragment() {
 	bool relief = !landmark && COLOR.a >= .88 && COLOR.a <= .91;
 	// Vertex alpha is packed as UNORM8. The untagged housing starts at .77.
 	bool gilt = !landmark && abs(COLOR.a-.592)<.006;
-	bool tiled = !landmark && abs(COLOR.a-.612)<.006;
+	// The older residential ceramic has fine, nearly flush joints.
+	// Tag 154 is adjacent to, but distinct from, the forecourt inlays.
+	bool ceramic = !landmark && abs(COLOR.a-154./255.)<.0019;
+	bool tiled = ceramic || (!landmark && abs(COLOR.a-.612)<.006);
 	bool dressed = !landmark && abs(COLOR.a-.632)<.006;
 	bool alloy = !landmark && abs(COLOR.a-.652)<.006;
 	bool lobby_glass = !landmark && abs(COLOR.a-.672)<.006;
@@ -141,7 +176,8 @@ void fragment() {
 		panel = lobby_radiance(wp,normal,eye,lit);
 		finish *= .46;
 	} else if (limestone || dressed || canopy || tiled) {
-		finish = panel_stone(finish,wp,normal,canopy,dressed,tiled);
+		vec3 stone = panel_stone(finish,wp,normal,canopy,dressed,tiled);
+		finish = ceramic ? mix(finish,stone,.31) : stone;
 	} else if (lettering) {
 		lights = finish*2.20;
 	} else if (room) {
@@ -156,6 +192,14 @@ void fragment() {
 		finish *= 1.+sized*(cap*(delta.y*1.32-delta.x*.37)-.16*smoothstep(.43,.49,max(abs(delta.x),abs(delta.y))));
 	} else if (curtain || shop) {
 		window = .95;
+	} else if (presidente) {
+		finish = president_finish(finish,normal,edge);
+		window = step(finish.r*1.08,finish.b)*.60;
+		if (wp.y>72.2 && wp.y<75.5 && finish.b>finish.r*1.4) {
+			window = 0.;
+			panel = finish*(night?.22:.16);
+		}
+		if (COLOR.a < .5) lights = finish * 1.4;
 	} else if (landmark) {
 		window = step(finish.r * 1.08, finish.b) * .6;
 		if (COLOR.a < .5) lights = finish * 1.4;
@@ -238,6 +282,10 @@ void fragment() {
 		// opposite the station, receive sidelights at a grazing angle.
 		float judiciary = facade_weight(wp.xz,vec2(-143.,-389.),vec2(129.,-210.));
 		frontage = max(max(frontage,judiciary),max(star,lisboa));
+		// The service lane exposes the end wall of Seng Vo head-on.
+		// Keep the falloff within the block, away from both pavements.
+		float seng_vo = facade_weight(wp.xz,vec2(-465.,-324.),vec2(-418.,-297.));
+		frontage = max(frontage,seng_vo);
 		float spill = mix(.73,.866,smoothstep(.23,3.75,height));
 		ALBEDO *= 1.0-(1.0-abs(normal.y))*spill*frontage;
 	}
@@ -245,6 +293,24 @@ void fragment() {
 	if (dressed || tiled) ROUGHNESS = .51+.22*shelter;
 	SPECULAR = .23+.31*window;
 	EMISSION = panel + wall * ((night ? .035 : .104)*irradiance + lamps*.74);
+	if (presidente) {
+		// Keep the dark lobby and the relief of the metal cornice. The
+		// player spotlight is shared by the road and the whole vehicle.
+		// Only reduce how much of its high-angle spill this building returns.
+		float podium = smoothstep(9.97,10.26,wp.y)*(1.-smoothstep(20.38,20.57,wp.y));
+		float upright = 1.-abs(normal.y);
+		float panel_band = podium*upright;
+		ROUGHNESS = mix(ROUGHNESS,.58,panel_band);
+		if (night) {
+			float upper = smoothstep(4.2,10.25,wp.y);
+			float shield = (.47+.31*upper)*(.58+.42*upright);
+			ALBEDO *= 1.-shield;
+			SPECULAR *= 1.-.81*upper;
+			float corner = .84+.16*smoothstep(-.15,.8,normal.z);
+			float bounce = .44+.56*(1.-smoothstep(10.25,20.4,wp.y));
+			EMISSION += wall*vec3(.65,.534,.405)*corner*(.36+.64*bounce)*(.62+.38*panel_band);
+		}
+	}
 	// Cool sky scattered back from the opposite block, strongest
 	// under an overhang. Glazing already reflects the opposite side.
 	if (!night) {

@@ -57,6 +57,12 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 			mi.name = group + str(id)
 			mi.mesh = library.get_item_mesh(id)
 			mi.material_override = mat
+			# The imported podium is part of the hotel mesh, with no UV
+			# chart. Keep the rest of the landmarks on the shared material.
+			if group == "landmarks" and library.get_item_name(id) == "president-hotel":
+				var hotel := mat.duplicate() as ShaderMaterial
+				hotel.set_shader_parameter("presidente", true)
+				mi.material_override = hotel
 			mi.visibility_range_end = 830.0 if group == "landmarks" else 690.0
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			track.add_child(mi)
