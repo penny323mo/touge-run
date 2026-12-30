@@ -1,14 +1,14 @@
 {
-  "build_id": "0.1.0-m0+cc6d4adb",
-  "commit": "cc6d4adb41c17597663fff84f2ceaf1b3654d379",
+  "build_id": "0.1.0-m0+f3c11c28",
+  "commit": "f3c11c28230a4ca59f5ceaae659c5872960bf1ac",
   "dirty_tracked_files": 0,
   "untracked_input_files": 0,
-  "built_utc": "2026-12-30T06:00:31Z",
+  "built_utc": "2026-12-30T09:33:32Z",
   "godot": "4.7.2.stable.official.ed1daf0bf",
   "export_mode": "release",
   "preset": "Web (single-thread, Compatibility/WebGL2)",
-  "build_sha256": "b989087b403c4aaf0aaf4859d18db37e6918dd757d00c45d9c1b41e74688a4cb",
-  "total_bytes": 641206651,
+  "build_sha256": "76f876a2f403d07ddf2770298fb7fd2a4ac11d1a509664c9717e699d3cc05048",
+  "total_bytes": 663464977,
   "files": [
     {
       "path": ".nojekyll",
@@ -34,46 +34,6 @@
       "path": "drive.html",
       "sha256": "231eee8e3fcc2a8473368760627877b391c789cbceae03215b4e60706a9f2c54",
       "bytes": 12559
-    },
-    {
-      "path": "g_7b7d55ae_1798604068230349000.apple-touch-icon.png",
-      "sha256": "e540ef8a0013de916678599048ae1caaf3f143a641d7d3ff8e8e51c29b3cf60c",
-      "bytes": 44320
-    },
-    {
-      "path": "g_7b7d55ae_1798604068230349000.audio.position.worklet.js",
-      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
-      "bytes": 2973
-    },
-    {
-      "path": "g_7b7d55ae_1798604068230349000.audio.worklet.js",
-      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-      "bytes": 7298
-    },
-    {
-      "path": "g_7b7d55ae_1798604068230349000.icon.png",
-      "sha256": "127be85f64697c5bb9640a73a1a3c1b4149fc44a5c3851ac90b2167b32bc745b",
-      "bytes": 154083
-    },
-    {
-      "path": "g_7b7d55ae_1798604068230349000.js",
-      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
-      "bytes": 279815
-    },
-    {
-      "path": "g_7b7d55ae_1798604068230349000.pck",
-      "sha256": "50cdee3b34ac48ee4c7956b06d25b07258e58c18aa34cb6b0e52189f2d093cef",
-      "bytes": 24392396
-    },
-    {
-      "path": "g_7b7d55ae_1798604068230349000.png",
-      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
-      "bytes": 21443
-    },
-    {
-      "path": "g_7b7d55ae_1798604068230349000.wasm",
-      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
-      "bytes": 39514754
     },
     {
       "path": "g_cc6d4adb_1798610431946730000.apple-touch-icon.png",
@@ -116,9 +76,89 @@
       "bytes": 39514754
     },
     {
+      "path": "g_f3c11c28_1798623212947575000.apple-touch-icon.png",
+      "sha256": "e540ef8a0013de916678599048ae1caaf3f143a641d7d3ff8e8e51c29b3cf60c",
+      "bytes": 44320
+    },
+    {
+      "path": "g_f3c11c28_1798623212947575000.audio.position.worklet.js",
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+      "bytes": 2973
+    },
+    {
+      "path": "g_f3c11c28_1798623212947575000.audio.worklet.js",
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "bytes": 7298
+    },
+    {
+      "path": "g_f3c11c28_1798623212947575000.icon.png",
+      "sha256": "127be85f64697c5bb9640a73a1a3c1b4149fc44a5c3851ac90b2167b32bc745b",
+      "bytes": 154083
+    },
+    {
+      "path": "g_f3c11c28_1798623212947575000.js",
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+      "bytes": 279815
+    },
+    {
+      "path": "g_f3c11c28_1798623212947575000.pck",
+      "sha256": "f5f3987e21c16770cc535b0e5144a12fd5192139574accf0b6b6a4e24d65411c",
+      "bytes": 24407460
+    },
+    {
+      "path": "g_f3c11c28_1798623212947575000.png",
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+      "bytes": 21443
+    },
+    {
+      "path": "g_f3c11c28_1798623212947575000.wasm",
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+      "bytes": 39514754
+    },
+    {
       "path": "garage.html",
       "sha256": "692fb9e1a7045b8ed9dcc900484f12048fa42121545776a792df04f3de499a85",
       "bytes": 142986
+    },
+    {
+      "path": "guia-day-court.png",
+      "sha256": "6f469f60f64a70c74990b3831672a296a85c73ec2f5f3d3f0d7372db422c5262",
+      "bytes": 1104681
+    },
+    {
+      "path": "guia-day-dropoff.png",
+      "sha256": "e466a10b9ae7ba0bb692e0b44c0d32f05c06cff3db7e5837c8d9eaef4baa91da",
+      "bytes": 2037542
+    },
+    {
+      "path": "guia-day-pj-wide.png",
+      "sha256": "e5b50997dbfa4e422e07f99631a6b475bbcc3886265723ec628eb30388d4a647",
+      "bytes": 2087735
+    },
+    {
+      "path": "guia-day-pj.png",
+      "sha256": "fe072048ae88c2407c3a5829cc5e246623c29f51fa0cbdfe64bc24b07a03a34b",
+      "bytes": 1864734
+    },
+    {
+      "path": "guia-day-star.png",
+      "sha256": "4f78b4fec7877173c8fbbaec94639af6571a81e7be6c4c865bfe99bbf4a3fa7e",
+      "bytes": 1913206
+    },
+    {
+      "path": "guia-night-ground.png",
+      "sha256": "1a88591ab71aba3249a4658e8a086e4fcbc6a6619184bc30efc5d2add3a6f131",
+      "bytes": 1236670
+    },
+    {
+      "path": "guia-night-pj.png",
+      "sha256": "f96c2b96e13c704d157a43faf3300824b4068a126465af0894c2792cbc118dd0",
+      "bytes": 1174051
+    },
+    {
+      "path": "guia-night-star.png",
+      "sha256": "95fa95e081e1b39ae43e61608c7471dd071566f6601a5dc20de05eddb1b02584",
+      "bytes": 1351222
     },
     {
       "path": "guia.html",
@@ -972,7 +1012,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "6c36cd805b52eed04d6f465bd02418dff356cd1b39d5c8eb90f7be7345b39bbe",
+      "sha256": "e223817a0ac2ed13ed9964989182300a68a1bec2de490588ba9d52753d2fdd38",
       "bytes": 18396
     },
     {
@@ -994,166 +1034,6 @@
       "path": "mandarin.html",
       "sha256": "9a596b2bcd8adb287ebec959e320cd1437b32e332cc57db4f79e9df502407b60",
       "bytes": 15544
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/car_coupe.pck",
-      "sha256": "14d7c5516b7c2adfdfd5c93f916863c8ce9117539d7db7dab208d9a36a37c29a",
-      "bytes": 1194716
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/car_hyper.pck",
-      "sha256": "fd7bd8bd930ee17162807e0ec9269b125aee40e61791557bafc912e9be330dc1",
-      "bytes": 1183468
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/car_liner.pck",
-      "sha256": "b5ea7e374a3217ce743654d99ed6d2a7587103bf18ce146c94988dfca95b73a8",
-      "bytes": 1222988
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/car_muscle.pck",
-      "sha256": "17c1196ca4a275329fbc3cdb634095eed7d93d2a342b1036f0812e55a1f16d5e",
-      "bytes": 1151664
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/car_pod.pck",
-      "sha256": "b445950d5bdb5005af283bf41d3dc564fd5b47df540eba584cf672a50336171d",
-      "bytes": 1215860
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/car_sedan.pck",
-      "sha256": "b8b4c8cfabcbba1789d8ea0ae9f3129fe0cffb6a0e1b9bf41f4897bcfabbe995",
-      "bytes": 1213388
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/car_tofu.pck",
-      "sha256": "3f19339d018048d6b41a99b2c2fd5d395c66cf733936b8e7f9a038511706c1dc",
-      "bytes": 473244
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/city.pck",
-      "sha256": "baf04b7d884b1e6e6604727499b79efce10f900b574d1f2c6682c1ff900b54cc",
-      "bytes": 4348916
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk01l.pck",
-      "sha256": "c94ce1017e2ae0eb500b095812a31aa36627d8b8defed2c67fecbde6625f077e",
-      "bytes": 2271748
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk02.pck",
-      "sha256": "ce8de88136b72c0192282161607fb0a63a678a4943494b06c9b789b621344d63",
-      "bytes": 894292
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk02l.pck",
-      "sha256": "063d9d525efde23ff9297361cd4079b63505f6d3eee3ffd768f258af5ee7a37c",
-      "bytes": 2615988
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk03.pck",
-      "sha256": "d5a3b74db8b099b4f8e131ae53810b764208401737fce4326d5cd38a123a06cf",
-      "bytes": 1019004
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk03l.pck",
-      "sha256": "9966503a7e55296d3f016a7e4f8659212410f89288911859fadd14e7f25a5151",
-      "bytes": 2127048
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk04.pck",
-      "sha256": "127ec2db73443d3f1774de8b63cd1c4b7b75ed5c874e2d0a5ca66fd35e8f9fc7",
-      "bytes": 582752
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk04l.pck",
-      "sha256": "ba6d3cb0295c72cb6056342f379b01bb1fdceb16f9563dabfad4a1026f81cd30",
-      "bytes": 1555388
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk05.pck",
-      "sha256": "59f6d46681a76adcc455c6c899422ff548c57169b65652a88a911302915997d5",
-      "bytes": 1038776
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk05l.pck",
-      "sha256": "ae1c5e2bf64a6bf15fcdf4097b540375b6cab423fdce3aac56f442b5a6b662ca",
-      "bytes": 2257124
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk06.pck",
-      "sha256": "535fababa58c62717670e4f082c1a37b3e17e694661b5e30905c6f3f6d23a8e4",
-      "bytes": 1097048
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk06l.pck",
-      "sha256": "29507f740a915689333ec1d27aae2b1e0e2fb917872dd6d09aa728e70d70767a",
-      "bytes": 2044052
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk07.pck",
-      "sha256": "ba94cbc36dfc300a7f4256ab807783d1a0140daad26abd4b57158c3d94fff505",
-      "bytes": 994968
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk07l.pck",
-      "sha256": "fe9c1ef91314d1e60695e0022ecbd17647d5c4b592a2b021392170f87199be48",
-      "bytes": 2426564
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk08.pck",
-      "sha256": "c1a4ddf54b30153984f8c0c15cf1299e172cfcb1d33d0e7dd38c46ad4ef700fa",
-      "bytes": 2232952
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk09.pck",
-      "sha256": "a16886f2a9a3963e5657ab4c26d0e3ba7a382dc3a356e963d93fb8401a4753fa",
-      "bytes": 1021976
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk10.pck",
-      "sha256": "b91726799cc71e3c151d08fa123d08655cce418f8e500420ceb478acaecac695",
-      "bytes": 765536
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk11.pck",
-      "sha256": "ebea1ebf6ad86bcf9b350d56dd7b09ca183f14c00ec5a90d6952c2d5547f926d",
-      "bytes": 1076440
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk12.pck",
-      "sha256": "0540d4136bf07a670451d4d6e8821eebe3901aba0db60900adc111918623dd20",
-      "bytes": 987448
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk13.pck",
-      "sha256": "9f1649afc32919127e2168973d0c027e53c73cc44093453eeea41a41d94aa8cb",
-      "bytes": 1179032
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk14.pck",
-      "sha256": "a2cb4a7092381986beeae123b9fe49722792acdba8d25d1858bb7cdf9dd724eb",
-      "bytes": 1074764
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/course_trk15.pck",
-      "sha256": "c1275ffa12aa3de4f7e938cee6e6438ebffb8861a6d5e39b121c770ba06deead",
-      "bytes": 8854560
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/packs.json",
-      "sha256": "f2d508d458269054671e7b609d228cfe457b37db3e77e6ac76757d0fbbc70e4c",
-      "bytes": 764
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/snow.pck",
-      "sha256": "b3cc36cf4cbe51095e8c45025b547f296c4f84bffdc70303d043e8e74b97df93",
-      "bytes": 1399348
-    },
-    {
-      "path": "packs/g_7b7d55ae_1798604068230349000/traffic.pck",
-      "sha256": "7e558ebe0076475cb49026eb8a6a5824887d009b4da970f1cd58e5d57d29598c",
-      "bytes": 581312
     },
     {
       "path": "packs/g_cc6d4adb_1798610431946730000/car_coupe.pck",
@@ -1312,6 +1192,166 @@
     },
     {
       "path": "packs/g_cc6d4adb_1798610431946730000/traffic.pck",
+      "sha256": "7e558ebe0076475cb49026eb8a6a5824887d009b4da970f1cd58e5d57d29598c",
+      "bytes": 581312
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/car_coupe.pck",
+      "sha256": "14d7c5516b7c2adfdfd5c93f916863c8ce9117539d7db7dab208d9a36a37c29a",
+      "bytes": 1194716
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/car_hyper.pck",
+      "sha256": "fd7bd8bd930ee17162807e0ec9269b125aee40e61791557bafc912e9be330dc1",
+      "bytes": 1183468
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/car_liner.pck",
+      "sha256": "b5ea7e374a3217ce743654d99ed6d2a7587103bf18ce146c94988dfca95b73a8",
+      "bytes": 1222988
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/car_muscle.pck",
+      "sha256": "17c1196ca4a275329fbc3cdb634095eed7d93d2a342b1036f0812e55a1f16d5e",
+      "bytes": 1151664
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/car_pod.pck",
+      "sha256": "b445950d5bdb5005af283bf41d3dc564fd5b47df540eba584cf672a50336171d",
+      "bytes": 1215860
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/car_sedan.pck",
+      "sha256": "b8b4c8cfabcbba1789d8ea0ae9f3129fe0cffb6a0e1b9bf41f4897bcfabbe995",
+      "bytes": 1213388
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/car_tofu.pck",
+      "sha256": "3f19339d018048d6b41a99b2c2fd5d395c66cf733936b8e7f9a038511706c1dc",
+      "bytes": 473244
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/city.pck",
+      "sha256": "baf04b7d884b1e6e6604727499b79efce10f900b574d1f2c6682c1ff900b54cc",
+      "bytes": 4348916
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk01l.pck",
+      "sha256": "c94ce1017e2ae0eb500b095812a31aa36627d8b8defed2c67fecbde6625f077e",
+      "bytes": 2271748
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk02.pck",
+      "sha256": "ce8de88136b72c0192282161607fb0a63a678a4943494b06c9b789b621344d63",
+      "bytes": 894292
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk02l.pck",
+      "sha256": "063d9d525efde23ff9297361cd4079b63505f6d3eee3ffd768f258af5ee7a37c",
+      "bytes": 2615988
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk03.pck",
+      "sha256": "d5a3b74db8b099b4f8e131ae53810b764208401737fce4326d5cd38a123a06cf",
+      "bytes": 1019004
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk03l.pck",
+      "sha256": "9966503a7e55296d3f016a7e4f8659212410f89288911859fadd14e7f25a5151",
+      "bytes": 2127048
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk04.pck",
+      "sha256": "127ec2db73443d3f1774de8b63cd1c4b7b75ed5c874e2d0a5ca66fd35e8f9fc7",
+      "bytes": 582752
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk04l.pck",
+      "sha256": "ba6d3cb0295c72cb6056342f379b01bb1fdceb16f9563dabfad4a1026f81cd30",
+      "bytes": 1555388
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk05.pck",
+      "sha256": "59f6d46681a76adcc455c6c899422ff548c57169b65652a88a911302915997d5",
+      "bytes": 1038776
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk05l.pck",
+      "sha256": "ae1c5e2bf64a6bf15fcdf4097b540375b6cab423fdce3aac56f442b5a6b662ca",
+      "bytes": 2257124
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk06.pck",
+      "sha256": "535fababa58c62717670e4f082c1a37b3e17e694661b5e30905c6f3f6d23a8e4",
+      "bytes": 1097048
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk06l.pck",
+      "sha256": "29507f740a915689333ec1d27aae2b1e0e2fb917872dd6d09aa728e70d70767a",
+      "bytes": 2044052
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk07.pck",
+      "sha256": "ba94cbc36dfc300a7f4256ab807783d1a0140daad26abd4b57158c3d94fff505",
+      "bytes": 994968
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk07l.pck",
+      "sha256": "fe9c1ef91314d1e60695e0022ecbd17647d5c4b592a2b021392170f87199be48",
+      "bytes": 2426564
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk08.pck",
+      "sha256": "c1a4ddf54b30153984f8c0c15cf1299e172cfcb1d33d0e7dd38c46ad4ef700fa",
+      "bytes": 2232952
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk09.pck",
+      "sha256": "a16886f2a9a3963e5657ab4c26d0e3ba7a382dc3a356e963d93fb8401a4753fa",
+      "bytes": 1021976
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk10.pck",
+      "sha256": "b91726799cc71e3c151d08fa123d08655cce418f8e500420ceb478acaecac695",
+      "bytes": 765536
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk11.pck",
+      "sha256": "ebea1ebf6ad86bcf9b350d56dd7b09ca183f14c00ec5a90d6952c2d5547f926d",
+      "bytes": 1076440
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk12.pck",
+      "sha256": "0540d4136bf07a670451d4d6e8821eebe3901aba0db60900adc111918623dd20",
+      "bytes": 987448
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk13.pck",
+      "sha256": "9f1649afc32919127e2168973d0c027e53c73cc44093453eeea41a41d94aa8cb",
+      "bytes": 1179032
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk14.pck",
+      "sha256": "a2cb4a7092381986beeae123b9fe49722792acdba8d25d1858bb7cdf9dd724eb",
+      "bytes": 1074764
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/course_trk15.pck",
+      "sha256": "967b4be2cc1ab1a5d43ae1a3b5d8155611c7281d716f0dac1e4c94df74974a6d",
+      "bytes": 18327980
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/packs.json",
+      "sha256": "1e0e9813496c2f898c300fffb19869ff2c15d524659dae0bb82562bc45ad4e42",
+      "bytes": 765
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/snow.pck",
+      "sha256": "b3cc36cf4cbe51095e8c45025b547f296c4f84bffdc70303d043e8e74b97df93",
+      "bytes": 1399348
+    },
+    {
+      "path": "packs/g_f3c11c28_1798623212947575000/traffic.pck",
       "sha256": "7e558ebe0076475cb49026eb8a6a5824887d009b4da970f1cd58e5d57d29598c",
       "bytes": 581312
     },
@@ -1721,8 +1761,8 @@
       "bytes": 181413
     }
   ],
-  "game_sha256": "2a0a22b61f2a9401e755f20435dce81fb2b5a241170a5656c7d8b4ade9acef26",
+  "game_sha256": "b189c587b92b5b1debe929f37c4558b320dcb08a2c77b6d7524c6618b0b3bdce",
   "archive_sha256": "7aeb6c8db2f92fdb7018dbd659d487df7ff69477cc1b31207720310300fea3da",
-  "historical_gallery_sha256": "37082163bedcc68ceb90fc0dcdf7a4710ba11a2797b8f24bfd5571eff12eb40f",
-  "previous_runtime": "g_7b7d55ae_1798604068230349000"
+  "historical_gallery_sha256": "b989087b403c4aaf0aaf4859d18db37e6918dd757d00c45d9c1b41e74688a4cb",
+  "previous_runtime": "g_cc6d4adb_1798610431946730000"
 }
