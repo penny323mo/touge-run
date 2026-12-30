@@ -1,0 +1,420 @@
+{
+  "metres": [
+    1460,
+    1490,
+    1512,
+    1540,
+    1562,
+    1584,
+    1596,
+    1608,
+    1624,
+    1632,
+    1644,
+    1650,
+    1668,
+    1680,
+    1700,
+    1724
+  ],
+  "before": {
+    "build": "2026-12-30T14:46:24Z",
+    "query": "?lang=zh&track=TRK-15&car=gt&time=day&weather=clear&auto=1&ghost=0&quality=high",
+    "sha": "f133106aeb98e37cd3ef7a4449d0e02f4c625f53b5e026c701b272c8955463c8",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 30,
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "telemetry_sha256": "bcedd9c87228ece7e6ebc974d80d4dc599b8d785b70d67b894633c79fd73a67e",
+    "gates": [
+      {
+        "wall": 42347.794,
+        "ms": 39516.423,
+        "speed": 152.414,
+        "position": [
+          -257.064,
+          3.454,
+          -296.384
+        ],
+        "sample_interval_ms": 265
+      },
+      {
+        "wall": 43056.436,
+        "ms": 40224.436,
+        "speed": 152.469,
+        "position": [
+          -287.059,
+          3.415,
+          -296.341
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 43575.827,
+        "ms": 40743.993,
+        "speed": 152.508,
+        "position": [
+          -309.055,
+          3.386,
+          -296.306
+        ],
+        "sample_interval_ms": 268
+      },
+      {
+        "wall": 44236.999,
+        "ms": 41404.894,
+        "speed": 152.549,
+        "position": [
+          -337.051,
+          3.361,
+          -296.262
+        ],
+        "sample_interval_ms": 266
+      },
+      {
+        "wall": 44755.473,
+        "ms": 41923.632,
+        "speed": 152.578,
+        "position": [
+          -359.047,
+          3.342,
+          -296.223
+        ],
+        "sample_interval_ms": 268
+      },
+      {
+        "wall": 45273.971,
+        "ms": 42442.396,
+        "speed": 152.598,
+        "position": [
+          -381.043,
+          3.322,
+          -296.194
+        ],
+        "sample_interval_ms": 268
+      },
+      {
+        "wall": 45556.778,
+        "ms": 42725.627,
+        "speed": 152.608,
+        "position": [
+          -393.041,
+          3.312,
+          -296.173
+        ],
+        "sample_interval_ms": 266
+      },
+      {
+        "wall": 45839.905,
+        "ms": 43008.905,
+        "speed": 152.619,
+        "position": [
+          -405.039,
+          3.31,
+          -296.161
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 46216.123,
+        "ms": 43385.798,
+        "speed": 152.623,
+        "position": [
+          -421.037,
+          3.307,
+          -296.137
+        ],
+        "sample_interval_ms": 268
+      },
+      {
+        "wall": 46405.602,
+        "ms": 43574.634,
+        "speed": 152.63,
+        "position": [
+          -429.035,
+          3.3,
+          -296.129
+        ],
+        "sample_interval_ms": 266
+      },
+      {
+        "wall": 46688.199,
+        "ms": 43858.011,
+        "speed": 152.63,
+        "position": [
+          -441.033,
+          3.3,
+          -296.108
+        ],
+        "sample_interval_ms": 268
+      },
+      {
+        "wall": 46830.351,
+        "ms": 43999.102,
+        "speed": 152.63,
+        "position": [
+          -447.032,
+          3.3,
+          -296.098
+        ],
+        "sample_interval_ms": 268
+      },
+      {
+        "wall": 47254.426,
+        "ms": 44423.641,
+        "speed": 152.63,
+        "position": [
+          -465.03,
+          3.31,
+          -296.076
+        ],
+        "sample_interval_ms": 266
+      },
+      {
+        "wall": 47537.069,
+        "ms": 44706.792,
+        "speed": 152.63,
+        "position": [
+          -477.028,
+          3.313,
+          -296.057
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 48010.33,
+        "ms": 45178.376,
+        "speed": 152.62,
+        "position": [
+          -497.024,
+          3.33,
+          -296.029
+        ],
+        "sample_interval_ms": 266
+      },
+      {
+        "wall": 48576.119,
+        "ms": 45744.46,
+        "speed": 152.036,
+        "position": [
+          -521.02,
+          3.352,
+          -295.997
+        ],
+        "sample_interval_ms": 265
+      }
+    ]
+  },
+  "after": {
+    "build": "2026-12-30T15:49:19Z",
+    "query": "?lang=zh&track=TRK-15&car=gt&time=day&weather=clear&auto=1&ghost=0&quality=high",
+    "sha": "cd18ae187e9bfada1a6da7298104d5b7c40722158095b7970673b430153f401f",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 30,
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "telemetry_sha256": "3372ce53939431cc938980cb70fc48563c8271931a86adf7f09a05c154c99ec5",
+    "gates": [
+      {
+        "wall": 42393.321,
+        "ms": 39516.323,
+        "speed": 152.41,
+        "position": [
+          -257.064,
+          3.46,
+          -296.39
+        ],
+        "sample_interval_ms": 266
+      },
+      {
+        "wall": 43100.213,
+        "ms": 40224.528,
+        "speed": 152.473,
+        "position": [
+          -287.059,
+          3.417,
+          -296.337
+        ],
+        "sample_interval_ms": 265
+      },
+      {
+        "wall": 43621.107,
+        "ms": 40743.897,
+        "speed": 152.512,
+        "position": [
+          -309.055,
+          3.388,
+          -296.308
+        ],
+        "sample_interval_ms": 268
+      },
+      {
+        "wall": 44281.904,
+        "ms": 41404.904,
+        "speed": 152.551,
+        "position": [
+          -337.051,
+          3.359,
+          -296.258
+        ],
+        "sample_interval_ms": 266
+      },
+      {
+        "wall": 44800.724,
+        "ms": 41923.724,
+        "speed": 152.58,
+        "position": [
+          -359.047,
+          3.34,
+          -296.229
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 45320.231,
+        "ms": 42442.257,
+        "speed": 152.6,
+        "position": [
+          -381.043,
+          3.32,
+          -296.191
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 45601.71,
+        "ms": 42725.71,
+        "speed": 152.61,
+        "position": [
+          -393.041,
+          3.32,
+          -296.179
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 45884.976,
+        "ms": 43008.878,
+        "speed": 152.611,
+        "position": [
+          -405.039,
+          3.31,
+          -296.159
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 46262.846,
+        "ms": 43385.846,
+        "speed": 152.625,
+        "position": [
+          -421.037,
+          3.305,
+          -296.14
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 46451.506,
+        "ms": 43574.726,
+        "speed": 152.63,
+        "position": [
+          -429.035,
+          3.3,
+          -296.126
+        ],
+        "sample_interval_ms": 266
+      },
+      {
+        "wall": 46734.153,
+        "ms": 43857.871,
+        "speed": 152.63,
+        "position": [
+          -441.033,
+          3.3,
+          -296.107
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 46875.774,
+        "ms": 43998.962,
+        "speed": 152.63,
+        "position": [
+          -447.032,
+          3.3,
+          -296.102
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 47298.54,
+        "ms": 44423.733,
+        "speed": 152.63,
+        "position": [
+          -465.03,
+          3.304,
+          -296.072
+        ],
+        "sample_interval_ms": 269
+      },
+      {
+        "wall": 47583.117,
+        "ms": 44706.652,
+        "speed": 152.63,
+        "position": [
+          -477.028,
+          3.315,
+          -296.055
+        ],
+        "sample_interval_ms": 267
+      },
+      {
+        "wall": 48054.19,
+        "ms": 45178.424,
+        "speed": 152.62,
+        "position": [
+          -497.024,
+          3.322,
+          -296.028
+        ],
+        "sample_interval_ms": 266
+      },
+      {
+        "wall": 48621.21,
+        "ms": 45744.568,
+        "speed": 151.776,
+        "position": [
+          -521.02,
+          3.354,
+          -295.993
+        ],
+        "sample_interval_ms": 266
+      }
+    ]
+  },
+  "starts_ms": [
+    42348,
+    42393
+  ],
+  "duration_ms": 6228,
+  "max_estimated_skew_ms": 1.49,
+  "max_kmh_difference": 0.26,
+  "max_lateral_difference_m": 0.006
+}

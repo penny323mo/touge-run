@@ -286,3 +286,6 @@
 - [R25 公開站](../../../evidence/web/evolution-20261230/r25/pages/README.md) · 遊戲 741c3ed8，網站 4aa87ce3
 - [R26 規格與鏡位](../../../evidence/web/evolution-20261230/r26/SPEC.md) · [測試位置](../../../evidence/web/evolution-20261230/r26/recipe/sites.json)
 - [R26 行車影片來源及裁切](../../../evidence/web/evolution-20261230/r26/movie/film.json) · [日夜反射和測試總表](../../../evidence/web/evolution-20261230/r26/README.md) · [六組原圖及摘要](../../../evidence/web/evolution-20261230/r26/test/plates.json) · [穩定度與壓力](../../../evidence/web/evolution-20261230/r26/test/laps.json)
+- [R26 公開站實測](../../../evidence/web/evolution-20261230/r26/pages/README.md) · 公開檔案核對、手機模擬起步、日夜錄影回放。
+- [R27 實景依據](../../../evidence/web/evolution-20261230/r27/REFERENCES.md) · [視覺及受光規格](../../../evidence/web/evolution-20261230/r27/SPEC.md) · [追車與地面相機對照](../../../evidence/web/evolution-20261230/r27/README.md)。
+- [R27 日夜行車片](../../../evidence/web/evolution-20261230/r27/movie/macau-seng-vo.mp4) · [完整圈](../../../evidence/web/evolution-20261230/r27/test/laps.json) · [長幀位置](../../../evidence/web/evolution-20261230/r27/test/stalls.json)。

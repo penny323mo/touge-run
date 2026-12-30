@@ -1,0 +1,128 @@
+{
+  "a": {
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "build": "2026-12-30T15:49:19Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "speed": 0,
+    "transparency": 75,
+    "pos": [
+      -465.03,
+      3.31,
+      -296.07
+    ],
+    "ms": 1310,
+    "canvas": [
+      2532,
+      1170
+    ],
+    "gl": {
+      "samples": [
+        {
+          "w": 2532,
+          "h": 1170,
+          "request": 4,
+          "actual": 4,
+          "format": 32857
+        },
+        {
+          "w": 2532,
+          "h": 1170,
+          "request": 4,
+          "actual": 4,
+          "format": 35056
+        }
+      ],
+      "sizes": {
+        "4x4": 2,
+        "2532x1170": 1746,
+        "256x256": 2,
+        "128x128": 1,
+        "64x64": 1,
+        "32x32": 1,
+        "16x16": 1,
+        "8x8": 1,
+        "0x0": 58
+      }
+    }
+  },
+  "b": {
+    "q": {
+      "fx": true,
+      "glow": false,
+      "msaa": 1,
+      "render_scale": 0.779491662979126,
+      "shadows": false
+    },
+    "build": "2026-12-30T15:49:19Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "speed": 0,
+    "transparency": 75,
+    "pos": [
+      -465.03,
+      3.31,
+      -296.07
+    ],
+    "ms": 3523,
+    "canvas": [
+      2532,
+      1170
+    ],
+    "gl": {
+      "samples": [
+        {
+          "w": 2532,
+          "h": 1170,
+          "request": 4,
+          "actual": 4,
+          "format": 32857
+        },
+        {
+          "w": 2532,
+          "h": 1170,
+          "request": 4,
+          "actual": 4,
+          "format": 35056
+        },
+        {
+          "w": 1973,
+          "h": 912,
+          "request": 2,
+          "actual": 2,
+          "format": 32857
+        },
+        {
+          "w": 1973,
+          "h": 912,
+          "request": 2,
+          "actual": 2,
+          "format": 35056
+        }
+      ],
+      "sizes": {
+        "4x4": 2,
+        "2532x1170": 2159,
+        "256x256": 2,
+        "128x128": 1,
+        "64x64": 1,
+        "32x32": 1,
+        "16x16": 1,
+        "8x8": 1,
+        "0x0": 130,
+        "1973x912": 19
+      }
+    }
+  },
+  "query": "?lang=zh&track=TRK-15&car=gt&s=1668&time=day&weather=clear&ghost=0",
+  "engine": "27.2",
+  "sha": "cd18ae187e9bfada1a6da7298104d5b7c40722158095b7970673b430153f401f",
+  "errors": [],
+  "notes": []
+}

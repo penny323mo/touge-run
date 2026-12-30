@@ -1,0 +1,47 @@
+{
+  "previous": 24817604,
+  "current": 25200052,
+  "added": 382448,
+  "payload": {
+    "game/assets/models/trk15_arcades.res": {
+      "bytes": 1875784,
+      "sha256": "efb1a9b5a05360aed2dddb3e3c052046fd0dcaa294c418ce25affc71e884ceee"
+    },
+    "game/assets/models/trk15_district.res": {
+      "bytes": 10822253,
+      "sha256": "6a6bc2b1c182bbe9d5c0ec91781400cce6e7d385c13be0fcb1b1bed8110d7cb7"
+    },
+    "game/assets/models/trk15_dusk_facets.res": {
+      "bytes": 1760169,
+      "sha256": "46f66f566b7fb999d9d176f0e8244d44ccb07f671e582f7cd7b6c38ae1679ba4"
+    },
+    "game/assets/models/trk15_facets.res": {
+      "bytes": 2046505,
+      "sha256": "a3ca92c34c34523ce3f85f1f377e070a63eaec66a03ceca7d58322a5f6f333ee"
+    },
+    "game/assets/models/trk15_light.res": {
+      "bytes": 1279647,
+      "sha256": "fa59c02b0c3a12ae6687c0748bcb79abaeccc164dbb7ea24d069c3e197f56bf4"
+    },
+    "game/assets/models/trk15_lit_facets.res": {
+      "bytes": 1352709,
+      "sha256": "9582c275a6f86f40d3ddb2d1ed983d2f3600ae09e13e7b6a4a772f64347979a3"
+    },
+    "game/assets/models/trk15_porches.res": {
+      "bytes": 1293427,
+      "sha256": "e06a35470e085272a3888f2491189c36d9b3a5d2ee9c0dfbf87b2cf0e3508101"
+    },
+    "game/assets/models/trk15_sun_dawn.res": {
+      "bytes": 283752,
+      "sha256": "3ec52e0f5f9836e8910c8f88e210fdc8bdfad2ad045567560e19872b6c624f77"
+    },
+    "game/assets/models/trk15_sun_day.res": {
+      "bytes": 275285,
+      "sha256": "a1606a5bfa18fde020bf1af4d05527359b167b27fc6a459652e7fb75b2ade8b2"
+    },
+    "game/assets/models/trk15_sun_dusk.res": {
+      "bytes": 130453,
+      "sha256": "d77abf595c56a55b91e44d8fa7e75fa8895e52de28187a5400b8d3a37bad52ff"
+    }
+  }
+}

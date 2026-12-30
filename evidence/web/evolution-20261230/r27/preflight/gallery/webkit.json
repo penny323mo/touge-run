@@ -1,0 +1,600 @@
+{
+  "engine": "webkit",
+  "moved": 80,
+  "seen": [
+    {
+      "h": "#lamps",
+      "title": "天橋底的兩盞燈",
+      "lang": "zh-Hant",
+      "meta": "WebKit 手機模擬 · 靜止車位 · 2532 × 1170 · 局部 2.8×",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "now": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 0,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=zh&track=TRK-15&car=gt&time=night&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=zh"
+    },
+    {
+      "h": "#soffit",
+      "title": "同一條橋，日間",
+      "lang": "zh-Hant",
+      "meta": "WebKit 手機模擬 · 靜止車位 · 2532 × 1170 · 局部 2.8×",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "now": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 1,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=zh&track=TRK-15&car=gt&time=day&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=zh"
+    },
+    {
+      "h": "#screen",
+      "title": "星際對出",
+      "lang": "zh-Hant",
+      "meta": "WebKit 手機模擬 · 靜止車位 · 2532 × 1170 · 局部 2.8×",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "now": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 2,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=zh&track=TRK-15&car=gt&time=night&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=zh"
+    },
+    {
+      "h": "#pjBlue",
+      "title": "司警局一帶",
+      "lang": "zh-Hant",
+      "meta": "WebKit 手機模擬 · 靜止車位 · 2532 × 1170 · 局部 2.8×",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "now": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 3,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=zh&track=TRK-15&car=gt&time=night&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=zh"
+    },
+    {
+      "h": "#signal",
+      "title": "起步訊號架",
+      "lang": "zh-Hant",
+      "meta": "WebKit 手機模擬 · 靜止車位 · 2532 × 1170 · 局部 2.8×",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "now": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 4,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=zh&track=TRK-15&car=gt&time=day&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=zh"
+    },
+    {
+      "h": "#sectorRev",
+      "title": "反向分段門",
+      "lang": "zh-Hant",
+      "meta": "WebKit 手機模擬 · 靜止車位 · 2532 × 1170 · 局部 2.8×",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "now": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 5,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=zh&track=TRK-15&car=gt&time=day&weather=clear&dir=rev",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=zh"
+    },
+    {
+      "h": "#sectorRev",
+      "title": "Reverse sector gate",
+      "lang": "en",
+      "meta": "Mobile WebKit simulation · stationary · 2532 × 1170 · 2.8× crop",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "now": {
+        "x": -311.79998779296875,
+        "y": -174.00799560546875,
+        "width": 1013.5999755859375,
+        "height": 468.34375,
+        "top": -174.00799560546875,
+        "right": 701.7999877929688,
+        "bottom": 294.33575439453125,
+        "left": -311.79998779296875
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 5,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=en&track=TRK-15&car=gt&time=day&weather=clear&dir=rev",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=en"
+    },
+    {
+      "h": "#signal",
+      "title": "Starting lights",
+      "lang": "en",
+      "meta": "Mobile WebKit simulation · stationary · 2532 × 1170 · 2.8× crop",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -479.4000244140625,
+        "y": -330.1421203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -330.1421203613281,
+        "right": 1067.90625,
+        "bottom": 384.8204040527344,
+        "left": -479.4000244140625
+      },
+      "now": {
+        "x": -479.4000244140625,
+        "y": -330.1421203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -330.1421203613281,
+        "right": 1067.90625,
+        "bottom": 384.8204040527344,
+        "left": -479.4000244140625
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 4,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=en&track=TRK-15&car=gt&time=day&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=en"
+    },
+    {
+      "h": "#pjBlue",
+      "title": "Near the Judiciary Police",
+      "lang": "en",
+      "meta": "Mobile WebKit simulation · stationary · 2532 × 1170 · 2.8× crop",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -479.4000244140625,
+        "y": -319.6421203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -319.6421203613281,
+        "right": 1067.90625,
+        "bottom": 395.3204040527344,
+        "left": -479.4000244140625
+      },
+      "now": {
+        "x": -479.4000244140625,
+        "y": -319.6421203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -319.6421203613281,
+        "right": 1067.90625,
+        "bottom": 395.3204040527344,
+        "left": -479.4000244140625
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 3,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=en&track=TRK-15&car=gt&time=night&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=en"
+    },
+    {
+      "h": "#screen",
+      "title": "Outside StarWorld",
+      "lang": "en",
+      "meta": "Mobile WebKit simulation · stationary · 2532 × 1170 · 2.8× crop",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -479.4000244140625,
+        "y": -309.1421203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -309.1421203613281,
+        "right": 1067.90625,
+        "bottom": 405.8204040527344,
+        "left": -479.4000244140625
+      },
+      "now": {
+        "x": -479.4000244140625,
+        "y": -309.1421203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -309.1421203613281,
+        "right": 1067.90625,
+        "bottom": 405.8204040527344,
+        "left": -479.4000244140625
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 2,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=en&track=TRK-15&car=gt&time=night&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=en"
+    },
+    {
+      "h": "#soffit",
+      "title": "The same bridge by day",
+      "lang": "en",
+      "meta": "Mobile WebKit simulation · stationary · 2532 × 1170 · 2.8× crop",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -479.4000244140625,
+        "y": -309.1421203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -309.1421203613281,
+        "right": 1067.90625,
+        "bottom": 405.8204040527344,
+        "left": -479.4000244140625
+      },
+      "now": {
+        "x": -479.4000244140625,
+        "y": -309.1421203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -309.1421203613281,
+        "right": 1067.90625,
+        "bottom": 405.8204040527344,
+        "left": -479.4000244140625
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 1,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=en&track=TRK-15&car=gt&time=day&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=en"
+    },
+    {
+      "h": "#lamps",
+      "title": "Two lights under the bridge",
+      "lang": "en",
+      "meta": "Mobile WebKit simulation · stationary · 2532 × 1170 · 2.8× crop",
+      "size": [
+        2532,
+        1170
+      ],
+      "before": [
+        2532,
+        1170
+      ],
+      "old": {
+        "x": -479.4000244140625,
+        "y": -296.0171203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -296.0171203613281,
+        "right": 1067.90625,
+        "bottom": 418.9454040527344,
+        "left": -479.4000244140625
+      },
+      "now": {
+        "x": -479.4000244140625,
+        "y": -296.0171203613281,
+        "width": 1547.3062744140625,
+        "height": 714.9625244140625,
+        "top": -296.0171203613281,
+        "right": 1067.90625,
+        "bottom": 418.9454040527344,
+        "left": -479.4000244140625
+      },
+      "links": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "option": 0,
+      "launch": "http://127.0.0.1:52154/touge-run/?lang=en&track=TRK-15&car=gt&time=night&weather=clear",
+      "over": 0,
+      "film": "http://127.0.0.1:52154/touge-run/macau-streets.mp4",
+      "archive": "http://127.0.0.1:52154/touge-run/light.html?lang=en"
+    }
+  ],
+  "errors": [],
+  "cuts": [
+    {
+      "zoom": "true",
+      "crop": "true",
+      "full": "false",
+      "ratio": 2.799999932557838,
+      "split": 0.8000000287740533,
+      "handle": 0.829985987856142,
+      "height": 167.265625,
+      "overflow": "hidden"
+    },
+    {
+      "zoom": "false",
+      "crop": "false",
+      "full": "true",
+      "ratio": 1,
+      "split": 0.8,
+      "handle": 0.49995329285380663,
+      "height": 167.265625,
+      "overflow": "hidden"
+    },
+    {
+      "zoom": "true",
+      "crop": "true",
+      "full": "false",
+      "ratio": 2.799999932557838,
+      "split": 0.8000000287740533,
+      "handle": 0.829985987856142,
+      "height": 167.265625,
+      "overflow": "hidden"
+    },
+    {
+      "zoom": "true",
+      "crop": "true",
+      "full": "false",
+      "ratio": 2.8000000441796025,
+      "split": 0.49990667058981536,
+      "handle": 0.829947374862318,
+      "height": 255.34375,
+      "overflow": "hidden"
+    }
+  ],
+  "film": {
+    "src": "http://127.0.0.1:52154/touge-run/macau-reflections.mp4",
+    "duration": 30.134,
+    "size": [
+      1920,
+      1080
+    ],
+    "time": 0.21959541633363758,
+    "native": true,
+    "muted": false
+  }
+}

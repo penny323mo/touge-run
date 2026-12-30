@@ -1,0 +1,236 @@
+{
+  "1584": {
+    "wall": {
+      "on": {
+        "mean": 63.271,
+        "luma_p95": 71.658,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 18.319,
+        "luma_p95": 19.116,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 63.271,
+        "luma_p95": 71.658,
+        "percent_above_215": 0.0
+      },
+      "response": 44.952,
+      "repeat_error": 0.0
+    },
+    "road": {
+      "on": {
+        "mean": 46.773,
+        "luma_p95": 64.454,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 9.317,
+        "luma_p95": 11.815,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 46.773,
+        "luma_p95": 64.454,
+        "percent_above_215": 0.0
+      },
+      "response": 37.456,
+      "repeat_error": 0.0
+    },
+    "opposite": {
+      "on": {
+        "mean": 127.244,
+        "luma_p95": 161.335,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 126.024,
+        "luma_p95": 160.356,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 127.244,
+        "luma_p95": 161.335,
+        "percent_above_215": 0.0
+      },
+      "response": 1.22,
+      "repeat_error": 0.0
+    },
+    "sky": {
+      "on": {
+        "mean": 36.973,
+        "luma_p95": 38.504,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 36.973,
+        "luma_p95": 38.504,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 36.973,
+        "luma_p95": 38.504,
+        "percent_above_215": 0.0
+      },
+      "response": 0.0,
+      "repeat_error": 0.0
+    }
+  },
+  "1609": {
+    "wall": {
+      "on": {
+        "mean": 46.262,
+        "luma_p95": 53.28,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 22.886,
+        "luma_p95": 32.666,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 46.262,
+        "luma_p95": 53.28,
+        "percent_above_215": 0.0
+      },
+      "response": 23.376,
+      "repeat_error": 0.0
+    },
+    "road": {
+      "on": {
+        "mean": 50.098,
+        "luma_p95": 77.242,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 11.749,
+        "luma_p95": 20.394,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 50.098,
+        "luma_p95": 77.242,
+        "percent_above_215": 0.0
+      },
+      "response": 38.349,
+      "repeat_error": 0.0
+    },
+    "opposite": {
+      "on": {
+        "mean": 69.443,
+        "luma_p95": 166.786,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 69.25,
+        "luma_p95": 166.786,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 69.443,
+        "luma_p95": 166.786,
+        "percent_above_215": 0.0
+      },
+      "response": 0.193,
+      "repeat_error": 0.0
+    },
+    "sky": {
+      "on": {
+        "mean": 36.973,
+        "luma_p95": 38.504,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 36.973,
+        "luma_p95": 38.504,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 36.973,
+        "luma_p95": 38.504,
+        "percent_above_215": 0.0
+      },
+      "response": 0.0,
+      "repeat_error": 0.0
+    }
+  },
+  "1624": {
+    "wall": {
+      "on": {
+        "mean": 58.746,
+        "luma_p95": 104.084,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 38.697,
+        "luma_p95": 83.799,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 58.746,
+        "luma_p95": 104.084,
+        "percent_above_215": 0.0
+      },
+      "response": 20.049,
+      "repeat_error": 0.0
+    },
+    "road": {
+      "on": {
+        "mean": 49.66,
+        "luma_p95": 61.944,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 11.62,
+        "luma_p95": 27.045,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 49.66,
+        "luma_p95": 61.944,
+        "percent_above_215": 0.0
+      },
+      "response": 38.04,
+      "repeat_error": 0.0
+    },
+    "opposite": {
+      "on": {
+        "mean": 64.431,
+        "luma_p95": 104.384,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 64.431,
+        "luma_p95": 104.384,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 64.431,
+        "luma_p95": 104.384,
+        "percent_above_215": 0.0
+      },
+      "response": 0.0,
+      "repeat_error": 0.0
+    },
+    "sky": {
+      "on": {
+        "mean": 36.972,
+        "luma_p95": 38.504,
+        "percent_above_215": 0.0
+      },
+      "off": {
+        "mean": 36.972,
+        "luma_p95": 38.504,
+        "percent_above_215": 0.0
+      },
+      "again": {
+        "mean": 36.972,
+        "luma_p95": 38.504,
+        "percent_above_215": 0.0
+      },
+      "response": 0.0,
+      "repeat_error": 0.0
+    }
+  }
+}

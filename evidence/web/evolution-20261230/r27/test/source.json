@@ -1,0 +1,71 @@
+{
+  "old_sha256": "81ecfddd75d5ac546349fc38e07b5b3d06a9ee2bc7e23c745dfcb6aade2a8213",
+  "added": {
+    "way": 205784482,
+    "station": 1644,
+    "name": "成和閣",
+    "base": 3.3,
+    "height": 62.7,
+    "estimated": false,
+    "group": "street",
+    "clearance": 2.476,
+    "setback": 4.47,
+    "ring": [
+      [
+        -424.29,
+        -316.89
+      ],
+      [
+        -424.56,
+        -305.46
+      ],
+      [
+        -458.91,
+        -305.32
+      ],
+      [
+        -458.62,
+        -317.61
+      ]
+    ],
+    "osm_ring": [
+      [
+        -424.29,
+        -316.89
+      ],
+      [
+        -424.55,
+        -300.99
+      ],
+      [
+        -458.9,
+        -301.7
+      ],
+      [
+        -458.62,
+        -317.61
+      ]
+    ],
+    "levels": 20
+  },
+  "unchanged": 18,
+  "assets": {
+    "game/assets/models/trk15_arcades.res": "738e2769e50d6f8f3726895266ce630c61c2c448b690ffc5c5fc3f7c4da30d8c",
+    "game/assets/models/trk15_district.res": "a0d58994ac50476ca5e327ef052a236143c9cc15773d9665eb64935c456e899d",
+    "game/assets/models/trk15_dusk_facets.res": "46f66f566b7fb999d9d176f0e8244d44ccb07f671e582f7cd7b6c38ae1679ba4",
+    "game/assets/models/trk15_facets.res": "a3ca92c34c34523ce3f85f1f377e070a63eaec66a03ceca7d58322a5f6f333ee",
+    "game/assets/models/trk15_light.res": "fa59c02b0c3a12ae6687c0748bcb79abaeccc164dbb7ea24d069c3e197f56bf4",
+    "game/assets/models/trk15_lit_facets.res": "9582c275a6f86f40d3ddb2d1ed983d2f3600ae09e13e7b6a4a772f64347979a3",
+    "game/assets/models/trk15_porches.res": "650a1bc0bd67c8147f42388ff78aa68250d762bc58e257ac3be21bdd0afaab6a",
+    "game/assets/models/trk15_woods.res": "3e29347e11195608261a7b1dca34316e68d4cbd001d74911615a4d04befb4b84",
+    "game/assets/shaders/guia.gdshader": "15b827a0e971252ffa757f108cddeb6930147a2298b48aca0c5b0302f34ae481",
+    "game/scripts/core/guia_scenery.gd": "d3f0e270c1a0f85db5cea34f9e8f4596fac7e99eedab5d40efdb85d96a321353",
+    "tests/integration/check_guia_seng_vo.gd": "53d4b45b5df2e72cf983f0c93bb3515067d56b107b49b76df69f413fa31bdfd2",
+    "tests/integration/check_guia_seng_vo.gd.uid": "80f145155e6540826809c6c2c6850d159ac59bdd79fb18977ba3c79b85ffb340",
+    "tools/guia/frontage_rows.gd": "820db865ea764e40a7a7619c0eede4ed667994ca578c70aad2bdaaec9e11ba15",
+    "tools/guia/frontages.json": "a57d15c4205f71ece80bb6cad7bbc0f268512fe34cc5437049471526458264e6",
+    "tools/guia/frontages.py": "481a9f17cc9ff8ac56e86637480aeaef00a24a1127cc09c52192cae407460968",
+    "tools/guia/seng_vo.gd": "7edb565cc6decb5fd11cd0609ea74d94a2afc2257839c199e7d0a369e60ff16b",
+    "tools/guia/seng_vo.gd.uid": "035107d1da14f34d02fc9b475b377d161b96352bafd3d27d13ce6cb34c3793f2"
+  }
+}
