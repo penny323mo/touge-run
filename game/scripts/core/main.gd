@@ -170,7 +170,7 @@ func _ready() -> void:
 		theme = TrackTheme.get_theme(track_def["theme"])          # each rally stage brings its own light
 	else:
 		theme = TrackTheme.with_conditions(track_def["theme"], GameConfig.time_of_day, GameConfig.weather)
-	if track_def.get("hong_kong", false):
+	if track_def.get("hong_kong", false) or track_def.get("shuto", false):
 		theme["centre_line"] = 1.0
 		theme["centre_color"] = Color(.89, .88, .81)
 		theme["centre_dash"] = 1.0
@@ -264,6 +264,10 @@ func _ready() -> void:
 	add_child(car)
 	if versus:
 		_add_rival()
+	if track_def.get("shuto", false):
+		car.use_sidewall_lamps()
+		if rival != null:
+			rival.use_sidewall_lamps()
 	var scenery := get_node_or_null("Track")
 	if _wet_lighting != null and theme["lamps_lit"]:
 		_shop_lights = _wet_lighting.road.get_shader_parameter("shop_lights") as Texture2D
@@ -274,6 +278,16 @@ func _ready() -> void:
 		car.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"), scenery.has_meta("guia_light"))
 		if rival != null:
 			rival.set_street(scenery.get_meta("street_roofs"), scenery.get_meta("street_uv"), scenery.has_meta("guia_light"))
+	if scenery != null and scenery.has_meta("c1_domes"):
+		var dome: Texture2D = scenery.get_meta("c1_domes")
+		# Set the capture for each grid slot before the first render.
+		for vehicle: ArcadeCar in [car, rival]:
+			if vehicle == null:
+				continue
+			vehicle.set_c1_domes(dome, lap_length)
+			var grid := track_path.nearest_index(vehicle.global_position)
+			var phase := TrackBuilder.tunnel_metres(track_path, track_def, grid) if TrackCatalog.in_tunnel(track_def, track_path.distance_at(grid)) else 0.
+			vehicle.set_light_frame(track_path, grid, phase, -1 if reverse else 1)
 	if scenery != null and scenery.has_meta("guia_domes"):
 		var signed_lap := -lap_length if reverse else lap_length
 		var gates: Array = scenery.get_meta("guia_gates", [])
@@ -299,7 +313,7 @@ func _ready() -> void:
 	camera.process_mode = Node.PROCESS_MODE_PAUSABLE
 	camera.near = 0.1
 	camera.far = 900.
-	if track_def.get("hong_kong",false):
+	if track_def.get("hong_kong",false) or track_def.get("shuto",false):
 		camera.far = 6400. if track_def.get("circuit",false) else 3450.
 	if rival != null:
 		camera.ignore = [rival.get_rid()]
@@ -716,8 +730,8 @@ func _warm_up() -> void:
 	# The overview is beyond the normal range of the cuts and the city.
 	# Include one real batch of each material for the headlight variants.
 	var distant: Dictionary = {}
-	if track_def.get("hong_kong", false):
-		for batch: GeometryInstance3D in get_node("Track").get_meta("hk_warm"):
+	if get_node("Track").has_meta("survey_warm"):
+		for batch: GeometryInstance3D in get_node("Track").get_meta("survey_warm"):
 			distant[batch] = batch.visibility_range_end
 			batch.visibility_range_end = 0.0
 	if track_def.get("guia", false):
@@ -883,7 +897,7 @@ func _build_environment() -> void:
 		# Sky fill under a covered straight should preserve the red paint
 		# and the pavement even at the centre of a high-rise canyon.
 		env.ambient_light_energy *= 1.12 if theme.golden_hour else 1.31
-	elif track_def.get("hong_kong",false):
+	elif track_def.get("hong_kong",false) or track_def.get("shuto",false):
 		# The far bank is more than a kilometre away. Short-range
 		# exponential fog would erase it from the waterfront altogether.
 		env.fog_mode = Environment.FOG_MODE_DEPTH
@@ -1145,7 +1159,7 @@ func _vehicle_cover(vehicle: ArcadeCar, index: int) -> float:
 
 
 func _surveyed_cover() -> bool:
-	return track_def.get("guia",false) or track_def.get("hong_kong",false)
+	return TrackCatalog.measured_course(track_def)
 
 
 func _uses_road_sun() -> bool:
@@ -2003,7 +2017,7 @@ func _update_proximity(delta: float) -> void:
 			nearby.watch(camera, car, track_path, _progress_index, entry, ahead, director.finish_s)
 		if show_water:
 			var wet_gap := float(entry.s) - wet_s
-			if wet_gap > TrafficWake.BEHIND and wet_gap < gap and not TrackCatalog.in_tunnel(track_def, float(entry.s)):
+			if wet_gap > TrafficWake.BEHIND and wet_gap < gap and not TrackCatalog.in_tunnel(track_def, float(entry.s)) and not TrackCatalog.below_bridge(track_def, float(entry.s)):
 				nearest_wet = entry
 				gap = wet_gap
 		if absf(ahead) > 24.0:
@@ -2187,7 +2201,7 @@ func _update_run(delta: float) -> void:
 			rival.sun_cover = _vehicle_cover(rival, rival_driver.index)
 	if _wet_lighting != null:
 		_wet_lighting.update(s, car, rival)
-	if (_shop_lights != null and fx_on) or track_def.get("guia", false):
+	if ((_shop_lights != null and fx_on) or track_def.get("guia", false)) and not track_def.get("shuto",false):
 		car.set_light_frame(track_path, _progress_index, fposmod(s, lap_length))
 		if rival != null and rival_driver != null:
 			rival.set_light_frame(track_path, rival_driver.index, fposmod(rival_driver.progress(), lap_length))
@@ -2196,23 +2210,29 @@ func _update_run(delta: float) -> void:
 		_rain.direction = Vector3(0.12, -1.0, 0.12 + clampf(car.state.v_fwd / 20.0, 0.0, 2.2)).normalized()
 	if track_def.has("tunnels"):
 		var inside := TrackCatalog.in_tunnel(track_def, s)
-		if inside != _sheltered:
-			_update_precipitation(inside)
+		var covered := inside or TrackCatalog.below_bridge(track_def, s)
+		if covered != _sheltered:
+			_update_precipitation(covered)
 		if _headlight != null:
 			var power := 16.0 if theme["fill_light"] else 6.0
 			var blend := 1.0 - exp(-6.0 * delta)
 			_headlight.light_energy = lerpf(_headlight.light_energy, power * (0.36 if inside else 1.0), blend)
 			_headlight.rotation.x = lerpf(_headlight.rotation.x, deg_to_rad(-11.0 if inside else -4.0), blend)
 		var fixed_tube := 0
-		if track_def.get("hong_kong",false):
+		if track_def.get("hong_kong",false) or track_def.get("shuto",false):
 			fixed_tube = -1 if track_def.get("reverse_sun",false) else 1
-		if inside:
-			car.set_light_frame(track_path, _progress_index, TrackBuilder.tunnel_metres(track_path, track_def, _progress_index), fixed_tube)
+		# Street probes follow the absolute position, even below open-sided
+		# decks. Only the side lights need a bore-relative station.
+		var tokyo: bool = track_def.get("shuto",false)
+		if inside or tokyo:
+			var phase := TrackBuilder.tunnel_metres(track_path, track_def, _progress_index) if inside else 0.
+			car.set_light_frame(track_path, _progress_index, phase, fixed_tube)
 		car.update_sky_reflection(inside, delta)
 		if rival != null and rival_driver != null:
 			var rival_inside := TrackCatalog.in_tunnel(track_def, rival_driver.progress())
-			if rival_inside:
-				rival.set_light_frame(track_path, rival_driver.index, TrackBuilder.tunnel_metres(track_path, track_def, rival_driver.index), fixed_tube)
+			if rival_inside or tokyo:
+				var phase := TrackBuilder.tunnel_metres(track_path, track_def, rival_driver.index) if rival_inside else 0.
+				rival.set_light_frame(track_path, rival_driver.index, phase, fixed_tube)
 			rival.update_sky_reflection(rival_inside, delta)
 	if _coach != null and director.phase == RaceDirector.Phase.RUNNING and (not _practising or _practice.corner > 0):
 		_coach.observe(s, int((director.elapsed + delta) * 1000.0), car.state.speed() * 3.6, off_line or _wall_hit_pending or car.scraping_wall())

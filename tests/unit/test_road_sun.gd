@@ -6,7 +6,7 @@ func test_sun_maps_match_each_course_and_time_of_day() -> void:
 	for course: Dictionary in TrackCatalog.every() + TrackCatalog.SPECIAL:
 		var key := TrackCatalog.file_key(course)
 		var path := TrackCatalog.build_path(course)
-		var tile := RoadSun.HONG_KONG if course.get("hong_kong", false) else RoadSun.STANDARD
+		var tile := RoadSun.tile_for(course)
 		for light: String in ["day", "dusk", "dawn"]:
 			var image := load("res://game/assets/models/%s_sun_%s.res" % [key, light]) as Image
 			check(image != null and image.get_size() == Vector2i(RoadSun.width_for(path.length,tile), tile.y), key + light)

@@ -217,7 +217,7 @@ func _prepare_gallery_road() -> void:
 		primer.queue_free()
 
 
-const SPECIAL_LAUNCH := {"macau": "TRK-15", "harbour": "TRK-16", "twisk": "TRK-17"}
+const SPECIAL_LAUNCH := {"macau": "TRK-15", "harbour": "TRK-16", "twisk": "TRK-17", "tokyo": "TRK-18"}
 
 
 func _launch_race(action: String) -> void:

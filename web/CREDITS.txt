@@ -54,3 +54,20 @@ https://portal.csdi.gov.hk/csdi-webpage/dataset/cedd_rcd_1629267205233_87895
 香港特別行政區政府空間數據共享平台提供路網、地形、道路及三維模型資料。
 香港特別行政區政府、運輸署、地政總署、路政署、土木工程拓展署及相關機構保有原始資料的知識產權。
 遊戲把上述資料改編為虛構封閉賽道，並加入原創賽事布置，不能用作實地導航。
+
+Japan — Tokyo Inner Circular Route C1
+Original closed-course adaptation. Elevations, lanes, structures and signs have been modified for gameplay. This is not navigation information or an official road product.
+国土地理院最適化ベクトルタイル、基盤地図情報数値標高モデル及び国土数値情報（高速道路時系列データ・2025年時点、国土交通省）を加工して作成。
+https://github.com/gsi-cyberjapan/optimal_bvmap
+https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html
+https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N06-2025.html
+東京都 3D 都市モデル（Project PLATEAU、2025 年度、千代田区・中央区・港区）を加工して作成。CC BY 4.0
+https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets
+https://www.mlit.go.jp/plateau/faq/
+東京都デジタルサービス局・東京都デジタルツイン実現プロジェクト区部点群データ、全国Q地図、国土地理院、産総研地質調査総合センター シームレス標高タイル v2 を加工して作成。
+https://catalog.data.metro.tokyo.lg.jp/dataset/t000029d0000000024
+https://tiles.gsj.jp/tiles/elev2/index.html#h_tokyo
+https://creativecommons.org/licenses/by/4.0/
+Signs drawn with Noto Sans JP, Copyright 2014–2021 Adobe. SIL Open Font License 1.1.
+https://github.com/google/fonts/tree/main/ofl/notosansjp
+https://github.com/penny323mo/touge-run/tree/main/docs/specs/shuto

@@ -327,8 +327,9 @@ void bake(const std::string &folder, const std::string &key, const Canopy &fores
     std::array<Vec,3> directions{input.read<Vec>(),input.read<Vec>(),input.read<Vec>()};
     const bool guia=key=="trk15";
     const bool hong_kong=key=="trk16" || key=="trk17";
-    const bool closed=guia || key=="trk16";
-    if (!(length>1 && length<=Pitch*(hong_kong ? 2040*42 : 1016*64)))
+    const bool shuto=key=="trk18";
+    const bool closed=guia || key=="trk16" || shuto;
+    if (!(length>1 && length<=Pitch*(shuto ? 2040*46 : hong_kong ? 2040*42 : 1016*64)))
         throw std::runtime_error("Unsupported road length");
     auto count = input.count(100000);
     std::vector<Sample> path;
@@ -342,7 +343,7 @@ void bake(const std::string &folder, const std::string &key, const Canopy &fores
     for (int k : {0,1,2,3}) {
         count=input.read<uint32_t>();
         if (count>1000000 || (guia && ((k==0 || k==2) != (count!=0))) ||
-            (hong_kong && ((k==0 && !count) || (k>=2 && count))))
+            ((hong_kong || shuto) && ((k==0 && !count) || (k>=2 && count))))
             throw std::runtime_error("Invalid road caster count");
         if (count && k<2)species[k]=input.read<uint32_t>();
         for(unsigned i=0;i<count;++i)groups[k].push_back(input.read<Transform>());
@@ -354,17 +355,18 @@ void bake(const std::string &folder, const std::string &key, const Canopy &fores
     // poles use exactly the same coordinate system as the four road taps.
     for(size_t t=0;t<times.size();++t) {
         Sun light(directions[t]);
-        light.reserve(path,hong_kong ? 8.9f : 6.5f);
+        light.reserve(path,(hong_kong || shuto) ? 8.9f : 6.5f);
         for (int k : {0,1,2,3})for(const auto &xf:groups[k]) {
             if(k>=2)light.building(xf);
             else light.tree(xf,forest,forest.models.at(species[k]));
         }
-        if (guia || hong_kong) {
+        if (guia || hong_kong || shuto) {
             input.in.seekg(geometry);
             light.city(input);
         }
         const auto out=folder+"/"+key+"_sun_"+times[t]+".raw";
-        if (hong_kong) render<96,2048>(out,light,path,length,closed,true);
+        if (shuto) render<88,2048>(out,light,path,length,true,true);
+        else if (hong_kong) render<96,2048>(out,light,path,length,closed,true);
         else render<64,1024>(out,light,path,length,closed,guia);
     }
     std::cout << std::endl;

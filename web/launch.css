@@ -45,30 +45,34 @@
   flex: none;
 }
 #launch [data-launch=sunset]::after { margin-left: auto; }
-#launch [data-launch=macau] {
+#launch .race-pair [data-launch=macau] {
   color: #14191f; background: #ffbb2f; box-shadow: inset 6px 0 #fff2ac;
 }
-#launch [data-launch=macau]::after { color: #14191f; }
-.hk-races { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
-#launch .hk-races button {
+#launch .race-pair [data-launch=macau]::after { color: #14191f; }
+#launch .race-pair [data-launch=tokyo] {
+  color: #fff; background: #a21f37f7; box-shadow: inset 4px 0 #ff8798;
+}
+.race-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+#launch .race-pair button {
   background: #0b3144f2; box-shadow: inset 4px 0 #44cde1; padding: 0 8%;
   font-size: clamp(12px,min(1.79vw,4vh),18px); white-space: nowrap;
 }
-#launch .hk-races button[data-launch=twisk] { background: #153b35f2; box-shadow: inset 4px 0 #87ce93; }
-#launch .hk-races button::after { color: #c1ebf2; }
-#launch .hk-races button:focus-visible, #launch .hk-races button:active,
-#launch .hk-races button[aria-pressed=true] { background: #dc3321; box-shadow: inset 0 -4px #ffc759; }
+#launch .race-pair button[data-launch=twisk] { background: #153b35f2; box-shadow: inset 4px 0 #87ce93; }
+#launch .race-pair button::after { color: #c1ebf2; }
+#launch .race-pair button:focus-visible, #launch .race-pair button:active,
+#launch .race-pair button[aria-pressed=true] { color: white; background: #dc3321; box-shadow: inset 0 -4px #ffc759; }
 @media (aspect-ratio > 5/4) {
-  #launch [data-launch=macau], #launch [data-launch=sunset], .hk-races {
+  #launch [data-launch=sunset], .race-pair {
     position: absolute; bottom: max(5vh, calc(7px + env(safe-area-inset-bottom)));
     right: max(5vw, calc(16px + env(safe-area-inset-right))); padding: 0 1.5em;
     width: min(38vw, 380px); height: clamp(39px, 10.35vh, 60px);
   }
-  .hk-races {
+  .race-pair {
     padding: 0; bottom: calc(max(5vh, 7px + env(safe-area-inset-bottom)) + clamp(39px, 10.35vh, 60px) + 5px);
   }
-  #launch [data-launch=macau] { bottom: calc(max(5vh, 7px + env(safe-area-inset-bottom)) + clamp(78px, 20.7vh, 120px) + 10px); }
-  #launch .hk-races button { height: 100%; }
+  .circuits { bottom: calc(max(5vh, 7px + env(safe-area-inset-bottom)) + clamp(78px, 20.7vh, 120px) + 10px); }
+  #launch .race-pair button { height: 100%; }
+  @media (max-width: 678px) { #launch .circuits button { padding: 0 7%; font-size: 11px; } }
 }
 #launch button:focus-visible, #launch button:active, #launch button[aria-pressed=true] {
   background: #f0442b; box-shadow: inset 0 -4px #ffc759; }
@@ -96,7 +100,7 @@
   .launch-name { margin: 1vh 0 2.4vh; }
   #launch button { height: clamp(36px, 6.1vh, 62px); }
   #launch [data-launch=sunset] { --disc: 1.35em; }
-  #launch .hk-races button { font-size: clamp(12px, 3.6vw, 17px); }
+  #launch .race-pair button { font-size: clamp(12px, 3.6vw, 17px); }
   .launch-status { margin-top: 2.4vh; }
 }
 @media (max-height: 340px) and (orientation: landscape) {

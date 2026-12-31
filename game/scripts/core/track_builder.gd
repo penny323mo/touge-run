@@ -8,6 +8,7 @@ const SIGN_OFFSET := RAIL_OFFSET + 0.69
 const SHOULDER_OUT := 4.7
 const COLLISION_HALF_WIDTH := 5.2
 const TEX_DIR := "res://game/assets/textures/"
+const Shuto := preload("res://game/scripts/core/shuto.gd")
 const HongKong := preload("res://game/scripts/core/hong_kong.gd")
 
 static var _tex_cache: Dictionary = {}
@@ -50,18 +51,23 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	var hw := TrackCatalog.ROAD_WIDTH * 0.5
 	_road(track, path, hw, theme, def)
 	RoadSun.install(track, def, path, theme)
-	_rails(track, path, theme)
+	var shuto: bool = def.get("shuto", false)
+	if not shuto:
+		_rails(track, path, theme)
 	var circuit := bool(def.get("circuit", false))
 	if circuit and path.widths.is_empty():
 		_kerbs(track, path, hw)
 	_collision(track, path, not circuit)
 	# Reserve a clear view of the actual signs for this run, including wet and reverse routes.
 	var verge := SignVerge.new()
-	_chevrons(track, path, chevron_radius(theme), def, verge)
-	_brake_boards(track, path, verge)
+	if not shuto:
+		_chevrons(track, path, chevron_radius(theme), def, verge)
+		_brake_boards(track, path, verge)
 	_lamps(track, path, theme, verge)
 	if def.get("guia", false):
 		GuiaScenery.install(track, path, theme, def)
+	elif shuto:
+		Shuto.install(track, path, theme, def)
 	elif def.get("hong_kong", false):
 		HongKong.install(track, path, theme, def)
 	elif bool((theme["bake"] as Dictionary).get("buildings", false)):
@@ -71,7 +77,7 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 		_landmarks(track, path)
 	if float(theme["frost"]) > 0.0:
 		_snow_poles(track, path, verge)
-	if not def.get("hong_kong", false):
+	if not shuto and not def.get("hong_kong", false):
 		for t: Array in def.get("tunnels", []):
 			_tunnel(track, path, float(t[0]), float(t[1]), theme)
 	# Where the race director puts the line and the sector splits (RaceDirector.start: finish 40 m
@@ -585,6 +591,9 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 			var width_code := 1.0
 			if guia:
 				width_code -= absf(path.extra_side[i])*.0625
+			elif course.get("shuto",false) and TrackCatalog.below_bridge(course, path.distance_at(i)):
+				# Alpha carries an open-sided rain roof on C1. No apron on this route.
+				width_code = .5
 			st.set_color(Color(0.5 + line[i].x * 0.25, line[i].y, corner_load, width_code))
 		var s := path.distance_at(i) + path.uv_offset
 		if uv_metres and course.has("tunnels"):
@@ -892,7 +901,7 @@ static func _collision(track: Node3D, path: TrackPath, caps: bool = true) -> voi
 			var w0 := c0 + r0 * path.rail(i,side) * side
 			var w1 := c1 + r1 * path.rail(i + 1,side) * side
 			var lo := Vector3.DOWN * 0.6
-			var hi0 := Vector3.UP * 2.2
+			var hi0 := Vector3.UP * (Shuto.HEIGHT if _def.get("shuto",false) else 2.2)
 			var hi1 := hi0
 			if sections != null:
 				var e0 := HongKong.profile(sections,path,i,side,rev)
@@ -928,7 +937,7 @@ static func _cloud_shadow(theme: Dictionary) -> float:
 static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: SignVerge = null) -> void:
 	var lit: bool = theme["lamps_lit"]
 	var circuit := bool(_def.get("circuit", false))
-	var stadium: bool = circuit and bool((theme["bake"] as Dictionary).get("buildings", false)) and not _def.get("hong_kong",false)
+	var stadium: bool = circuit and bool((theme["bake"] as Dictionary).get("buildings", false)) and not _def.get("hong_kong",false) and not _def.get("shuto",false)
 	var tint := Color(0.74, 0.88, 1.0) if stadium else Color(1.0, 0.71, 0.38)
 	var wet: WetLighting
 	# The body and glass see the actual street lamps even on dry asphalt.
@@ -1453,7 +1462,7 @@ static func tunnel_metres(path: TrackPath, course: Dictionary, i: int) -> float:
 	for span: Array in course.get("tunnels", []):
 		# The real underpass is one fixed mesh in both directions. A
 		# synthetic tunnel below starts its rows at the nearest path sample.
-		if course.get("hong_kong",false):
+		if course.get("hong_kong",false) or course.get("shuto",false):
 			var s := path.distance_at(i)
 			if s>=span[0] and s<=span[1]:
 				return span[1]-s if course.get("reverse_sun",false) else s-span[0]

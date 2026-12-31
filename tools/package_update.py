@@ -81,7 +81,7 @@ def refresh_roadbook(stage, gallery):
     render(stage, "hong-kong", "__ROUTES__", atlas)
 
 
-def assemble(previous, game, target, *, refresh_hong_kong=False):
+def assemble(previous, game, target, *, refresh_hong_kong=False, add_tokyo=False):
     require(not (target.exists() or target.is_symlink()), "Refusing to overwrite output")
     require(not any(source.resolve() in target.resolve().parents for source in (previous, game)),
             "Place the output directory outside both inputs")
@@ -105,12 +105,17 @@ def assemble(previous, game, target, *, refresh_hong_kong=False):
                 shutil.copyfile(previous / row["path"], dest)
         if refresh_hong_kong:
             refresh_roadbook(stage, gallery)
+        added = set()
+        if add_tokyo:
+            from package_tokyo import publish
+            proof = Path(__file__).resolve().parents[1]/"evidence/web/evolution-20261231/r32"
+            added = publish(stage, proof)
         rows, sums, digest = inventory(stage)
         by_path = {r["path"]: r for r in rows}
         fixed = [r for r in gallery if not refresh_hong_kong or r["path"] != "hong-kong.html"]
         require(all(by_path.get(r["path"]) == r for r in core + fixed + fallback), "Copy mismatch")
         archive = gallery_rows(rows)
-        require(names(archive) == names(gallery), "Unexpected change to the gallery file list")
+        require(names(archive) == names(gallery) | added, "Unexpected change to the gallery file list")
         gallery_sha = manifest_digest(archive)
         payload = dict(new, files=rows, build_sha256=digest, total_bytes=sum(r["bytes"] for r in rows),
                        game_sha256=manifest_digest(core), previous_runtime=tag,
@@ -130,5 +135,6 @@ if __name__ == "__main__":
         parser.add_argument(arg, type=Path)
     parser.add_argument("--refresh-hong-kong", action="store_true",
                         help="Refresh the route selector and keep the verified imagery")
+    parser.add_argument("--add-tokyo", action="store_true", help="Add the seven original C1 scene pairs once")
     args = parser.parse_args()
-    assemble(args.previous, args.game, args.target, refresh_hong_kong=args.refresh_hong_kong)
+    assemble(args.previous, args.game, args.target, refresh_hong_kong=args.refresh_hong_kong, add_tokyo=args.add_tokyo)

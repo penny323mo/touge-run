@@ -45,9 +45,14 @@ var sun_cover := -1.0  ## negative when using the streaming canopy or real shado
 var _shadow_mix := 0.0
 var _light_index := -1
 var _guia_probes := false
+var _c1_length := 0.
 var _guia_gates: Array = []
 var _near_gate := -1
 var _open_sky := 1.0
+# The base material is lit as well as its reflection pass. Cache its daylight
+# values once per car so a low sun cannot punch through a closed C1 tunnel.
+var _tunnel_finish: Array[StandardMaterial3D] = []
+var _tunnel_sun: Array[Vector3] = []
 var _stop_lit := false
 var _contact: ShaderMaterial
 ## Small separations between the tyres re-gripping and the nose turning parallel
@@ -114,12 +119,46 @@ func set_sun_shadow(direction: Vector3, opacity: float, city_cover := false) -> 
 		_contact.set_shader_parameter("cast_strength", opacity)
 
 
+func set_c1_domes(texture: Texture2D, length: float) -> void:
+	_c1_length = length
+	_light_index = -1
+	for coat in _coats:
+		coat.set_shader_parameter("guia_domes", texture)
+		coat.set_shader_parameter("dome_grid", Vector2(72.,48.))
+		coat.set_shader_parameter("guia_pitch", length / (72.*48.))
+
+
+func use_sidewall_lamps() -> void:
+	if not _tunnel_finish.is_empty():
+		return
+	if has_meta("gt_glass_base"):
+		CarVisualBuilder.set_gt_glass_response(get_meta("gt_glass_base"), true)
+	for part: MeshInstance3D in _body_mesh.find_children("*", "MeshInstance3D", true, false):
+		if part.mesh == null:
+			continue
+		for j in part.mesh.get_surface_count():
+			var base := part.get_active_material(j) as StandardMaterial3D
+			if base == null or _tunnel_finish.has(base) or not _coats.has(base.next_pass):
+				continue
+			_tunnel_finish.append(base)
+			_tunnel_sun.append(Vector3(base.metallic_specular, base.metallic, base.clearcoat))
+
+
 ## Fade outdoor lighting at the portal. The base still catches the actual tunnel lamps.
 func update_sky_reflection(inside: bool, dt: float) -> void:
 	var target := 0.0 if inside else 1.0
 	if _open_sky == target:
 		return
 	_open_sky = move_toward(_open_sky, target, dt * 5.0)
+	for j in _tunnel_finish.size():
+		var surface := _tunnel_finish[j]
+		var sunlight := _tunnel_sun[j] * _open_sky
+		surface.metallic_specular = sunlight.x
+		surface.metallic = sunlight.y
+		if surface.clearcoat_enabled:
+			surface.clearcoat = sunlight.z
+	if not _tunnel_finish.is_empty():
+		_apply_sun_cover(_shadow_mix)
 	if _contact != null:
 		_contact.set_shader_parameter("open_sky", _open_sky)
 	for coat in _coats:
@@ -202,8 +241,11 @@ func _apply_sun_cover(amount: float) -> void:
 		_contact.set_shader_parameter("car_cover", amount)
 	for coat in _coats:
 		coat.set_shader_parameter("sun_cover", amount)
+	var light := Color.WHITE.lerp(Color(0.59, 0.72, 0.90), amount)
+	if not _tunnel_finish.is_empty() and _open_sky < 1.:
+		light = Color(.43,.47,.50).lerp(light, _open_sky)
 	for i in _paint.size():
-		_paint[i].albedo_color = _day_colours[i] * Color.WHITE.lerp(Color(0.59, 0.72, 0.90), amount)
+		_paint[i].albedo_color = _day_colours[i] * light
 		_paint[i].roughness = _day_roughness[i] + 0.24 * amount
 
 
@@ -235,17 +277,27 @@ func set_light_frame(path: TrackPath, i: int, metres: float, fixed_tube: int = 0
 	var right := path.right(i)*(-1. if fixed_tube<0 else 1.)
 	var anchor := Vector4(c.x, c.y, c.z, metres)
 	var grade := 0.0
+	var station := -1.
 	if _guia_probes:
 		_set_guia_gate(c)
-		var tangent := path.forward(i)
+	if _c1_length>0.:
+		var at := path.distance_at(i)
+		station = fposmod(_c1_length-at if fixed_tube<0 else at, _c1_length)
+	if _guia_probes or _c1_length>0.:
+		var tangent := path.forward(i)*(-1. if fixed_tube<0 else 1.)
 		grade = tangent.y / maxf(.01, Vector2(tangent.x, tangent.z).length())
 	for coat in _coats:
-		if _guia_probes:
+		if station>=0.:
+			coat.set_shader_parameter("c1_chainage", station)
+		if _guia_probes or _c1_length>0.:
 			coat.set_shader_parameter("guia_grade", grade)
 		coat.set_shader_parameter("road_anchor", anchor)
 		coat.set_shader_parameter("road_right", Vector2(right.x, right.z))
-		if fixed_tube!=0:
-			coat.set_shader_parameter("harbour_tube", true)
+		if fixed_tube != 0:
+			if not _tunnel_finish.is_empty():
+				coat.set_shader_parameter("tunnel_side", path.rail(i, 1.) + .20)
+			else:
+				coat.set_shader_parameter("harbour_tube", true)
 
 
 func set_lamp_reflections(sources: PackedVector3Array, count: int, tint: Vector3) -> void:

@@ -5,6 +5,7 @@ shader_type spatial;
 #include "road_lisboa.gdshaderinc"
 #include "road_melco.gdshaderinc"
 #include "hk_road.gdshaderinc"
+#include "c1_road.gdshaderinc"
 uniform sampler2D reflection_sky : source_color, filter_linear_mipmap, repeat_enable;
 // Scanned asphalt (albedo / normal / roughness, CC0 Poly Haven "asphalt_02") + painted lines.
 // UV.x = lateral metres from the centre line, UV.y = metres along the road.
@@ -96,7 +97,7 @@ void fragment() {
 	// Lisboa widens the hotel side, Melco opens the inside of the U.
 	// Both use the same fixed, signed survey independent of race direction.
 	bool melco = variable_width && hk_route==0 && forward_s>4500. && forward_s<4660.;
-	float extension = variable_width && !apron ? (1.-COLOR.a)*16. : 0.;
+	float extension = variable_width && hk_route==0 && !apron ? (1.-COLOR.a)*16. : 0.;
 	float extended_side = melco ? lateral_sign : -lateral_sign;
 	barrier += x*extended_side>0. ? extension : 0.;
 	if (variable_width) painted = barrier-.24;
@@ -114,6 +115,9 @@ void fragment() {
 	dy.y += sign(dy.y) * span * 0.61;
 	vec3 tex = mix(textureGrad(albedo_tex, uv, dx, dy).rgb, textureGrad(albedo_tex, uv2, dx * 0.61, dy * 0.61).rgb, pick);
 	float broad = texture(albedo_tex, UV * 0.017).g;
+	// The expressway was resurfaced in long lifts. Do not enlarge
+	// mountain asphalt repairs to the same two cracks on every viaduct.
+	if (hk_route==3) broad = mix(.456,broad,.16);
 	vec3 col = tex * albedo_tint * (0.62 + 0.5 * broad);
 	float lane = 1.0 - smoothstep(0.3, 1.0, abs(abs(x) - 1.7));
 	col *= 1.0 - mix(0.13, 0.23, packed_snow) * lane;                                        // rubbered-in tyre lanes
@@ -162,6 +166,13 @@ void fragment() {
 			col = hk_pavement(col,cross_section,x*lateral_sign,forward_s,barrier,aa,raw_width,tex.g,grit);
 			centre = lines.x*clamp(wear,0.,1.);
 			edge = lines.y*clamp(wear,0.,1.);
+		} else if (hk_route == 3) {
+			vec2 foot = vec2(aa,.5*raw_width);
+			vec3 ink = c1_paint(x*lateral_sign,forward_s,barrier,foot);
+			col = c1_surface(col,x*lateral_sign,forward_s,foot,grit,tex.g);
+			centre = ink.x*clamp(wear,0.,1.);
+			edge = ink.y*clamp(wear,0.,1.);
+			street_yellow = ink.z*clamp(wear,0.,1.);
 		} else if (melco) {
 			float printed = smoothstep(4506.,4515.,forward_s)*(1.-smoothstep(4630.,4641.,forward_s));
 			centre *= 1.-printed;
@@ -191,7 +202,7 @@ void fragment() {
 	edge *= paint;
 	col = mix(col, vec3(0.84, 0.84, 0.79), edge * 0.94);
 	col = mix(col, centre_color, centre * 0.9);
-	if (hk_route == 1) {
+	if (hk_route == 1 || hk_route == 3) {
 		col = mix(col,vec3(.99,.696,.074),street_yellow);
 		edge = max(edge,street_yellow);
 	}
@@ -400,6 +411,7 @@ void fragment() {
 	}
 	if (puddles > 0.0) {
 		float outside = (1.0 - UV2.x) * (1.0 - 0.83 * gutter);
+		if (hk_route==3) outside *= smoothstep(.51,.985,COLOR.a);
 		ROUGHNESS = mix(ROUGHNESS, max(0.64, ROUGHNESS), UV2.x);
 		// The travelled line sheds water. Patched dips stay glossy longer than
 		// the exposed aggregate between them. Both follow the road in metres.
@@ -507,11 +519,26 @@ void fragment() {
 	if (UV2.x > 0.0) {
 		float rows = 1.0 - smoothstep(0.14, 1.65, abs(abs(x) - 1.8));
 		float metres = hk_route == 1 ? forward_s - harbour_span.x : UV2.y;
+		if (hk_route == 3) metres = forward_s-c1_lamp_origin(forward_s);
 		float pool = mix(tube_spill(metres), 0.62, smoothstep(0.08, 0.24, end_aa));
 		float stone = 0.26 + 0.67 * tex.g + 0.32 * grit;
 		vec3 wash = TUBE_WARM * (0.035 + 0.24 * pool * (0.35 + 0.65 * rows));
 		wash += TUBE_COOL * (0.05 + 0.21 * verge);
-		if (hk_route==1) {
+		if (hk_route==3) {
+			// A closed vault blocks the directional source at grazing
+			// angles too. Its actual wall lamps graze the shoulders.
+			SPECULAR *= 1.-UV2.x;
+			ROUGHNESS = mix(ROUGHNESS,.88,UV2.x);
+			ALBEDO *= mix(vec3(1.),vec3(.34,.36,.38),UV2.x);
+			float flank = smoothstep(.38,1.,abs(x)/max(1.,UV2.y));
+			float bar = c1_zone(forward_s,3972.,4460.,8.)*
+				hk_line(mod(forward_s,26.)-13.,.29,max(.01,end_aa));
+			ALBEDO *= mix(vec3(1.),vec3(1.23,.585,.452),bar);
+			stone = .59+.48*tex.g+.17*grit;
+			wash = vec3(.78,.831,.86)*(.223+.121*pool*(.33+.67*flank));
+			wash *= mix(vec3(1.),vec3(1.265,.41,.28),bar);
+			EMISSION += vec3(.52,.556,.571)*max(edge,centre)*UV2.x;
+		} else if (hk_route==1) {
 			// No direct sun under the fixed deck. Two continuous rows of
 			// warm-white tubes and inlaid amber lamps closer to the walls.
 			ALBEDO *= mix(vec3(1.),vec3(.49,.45,.408),UV2.x);

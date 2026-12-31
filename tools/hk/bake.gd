@@ -5,7 +5,7 @@ var failed := false
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() < 3 or not args[0] in ["trk16", "trk17"] or not args[1].is_absolute_path():
+	if args.size() < 3 or not args[0] in ["trk16", "trk17", "trk18"] or not args[1].is_absolute_path():
 		push_error("Supply route, absolute work directory and layer names")
 		quit(2)
 		return
@@ -14,6 +14,13 @@ func _initialize() -> void:
 		var prefix := "res://game/assets/models/%s_" % args[0]
 		if layer in ["woods","understory"]:
 			_woods(folder.path_join("trees.csv" if layer == "woods" else "understory.csv"), prefix+layer,layer=="understory")
+		elif layer == "boards" and args[0] == "trk18":
+			var atlas := Image.new()
+			if atlas.load_png_from_buffer(FileAccess.get_file_as_bytes(folder.path_join("atlas.png"))) != OK or atlas.get_size() != Vector2i(2048,2048):
+				push_error("Invalid C1 sign atlas")
+				failed = true
+				continue
+			_save(atlas, prefix + layer)
 		elif layer == "markings":
 			_markings(folder.path_join(layer + ".hkm"), prefix)
 		else:
@@ -90,7 +97,9 @@ func _cells(filename: String, name: String) -> void:
 
 func _woods(filename: String, key: String, shrubs: bool) -> void:
 	var f := FileAccess.open(filename,FileAccess.READ)
-	if not f or f.get_csv_line().size() != 9:
+	var spill := key == "res://game/assets/models/trk18_woods"
+	var columns := 10 if spill else 9
+	if not f or f.get_csv_line().size() != columns:
 		failed = true
 		push_error("Missing tree field")
 		return
@@ -105,7 +114,7 @@ func _woods(filename: String, key: String, shrubs: bool) -> void:
 		var row := f.get_csv_line()
 		if row.size() == 1 and row[0].is_empty():
 			continue
-		if row.size() != 9:
+		if row.size() != columns:
 			failed = true
 			push_error("Incorrect tree field")
 			return
@@ -121,7 +130,12 @@ func _woods(filename: String, key: String, shrubs: bool) -> void:
 		var axes := Basis(Vector3.UP,row[5].to_float()).scaled_local(Vector3(width,height,width))
 		for v: Vector3 in [axes.x,axes.y,axes.z,base]:
 			field.transforms.append_array([v.x,v.y,v.z])
-		field.colors.append(Color(row[6].to_float(),row[7].to_float(),row[8].to_float()))
+		var wash := row[9].to_float() if spill else 1.
+		if wash < 0. or wash > 1.:
+			failed = true
+			push_error("Invalid canopy lamp intensity")
+			return
+		field.colors.append(Color(row[6].to_float(),row[7].to_float(),row[8].to_float(),wash))
 	if field.instance_count() == 0:
 		failed = true
 		return

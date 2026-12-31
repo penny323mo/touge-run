@@ -5,7 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const assert = require('node:assert/strict')
 const [base, out, ...choices] = process.argv.slice(2)
-const routes = { macau: 15, harbour: 16, twisk: 17 }
+const routes = { macau: 15, harbour: 16, twisk: 17, tokyo: 18 }
 const sizes = { wide: [844,390], compact: [667,375], tall: [390,844], short: [568,320] }
 
 async function drive(browser, manifest, key) {
@@ -71,7 +71,7 @@ async function drive(browser, manifest, key) {
   fs.mkdirSync(out,{recursive:true})
   const browser=await webkit.launch({executablePath:process.env.WK})
   try {
-    for(const key of choices.length?choices:['harbour','twisk','macau','menu-tall','menu-short-en','menu-compact']) {
+    for(const key of choices.length?choices:['tokyo','harbour','twisk','macau','menu-tall','menu-short-en','menu-compact']) {
       await drive(browser,manifest,key)
     }
   } finally { await browser.close() }

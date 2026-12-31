@@ -1,0 +1,164 @@
+{
+  "centre_sha256": "f486ca1b214ab9acecb565fc7cc974b211b513b634b2fad42a1aa31c1dddff08",
+  "counts": {
+    "candidates": 20217,
+    "cut_tiers": 42,
+    "d": 2877,
+    "invalid_height": 140,
+    "l": 31,
+    "lod1": 423,
+    "lod2": 4482,
+    "omitted": 3,
+    "s": 1997,
+    "stepped": 1315
+  },
+  "elevation_sha256": "fe265270013180c0dbd902692a368d15b5063d8eebfcdff222733268f47ac459",
+  "members": {
+    "13101_53394509_bldg_6697_op.gml": {
+      "bytes": 124457044,
+      "crc32": "6d35dbfc"
+    },
+    "13101_53394518_bldg_6697_op.gml": {
+      "bytes": 30494978,
+      "crc32": "c020784d"
+    },
+    "13101_53394519_bldg_6697_op.gml": {
+      "bytes": 11271991,
+      "crc32": "aa64d613"
+    },
+    "13101_53394528_bldg_6697_op.gml": {
+      "bytes": 45667368,
+      "crc32": "940a6a33"
+    },
+    "13101_53394529_bldg_6697_op.gml": {
+      "bytes": 15920029,
+      "crc32": "5fca70eb"
+    },
+    "13101_53394538_bldg_6697_op.gml": {
+      "bytes": 29711466,
+      "crc32": "69c2b32f"
+    },
+    "13101_53394539_bldg_6697_op.gml": {
+      "bytes": 29972442,
+      "crc32": "9f2ffabf"
+    },
+    "13101_53394600_bldg_6697_op.gml": {
+      "bytes": 142636096,
+      "crc32": "bd54efe9"
+    },
+    "13101_53394601_bldg_6697_op.gml": {
+      "bytes": 219455554,
+      "crc32": "0ace52d7"
+    },
+    "13101_53394610_bldg_6697_op.gml": {
+      "bytes": 21936620,
+      "crc32": "cf1560be"
+    },
+    "13101_53394611_bldg_6697_op.gml": {
+      "bytes": 166216449,
+      "crc32": "1cec0afa"
+    },
+    "13101_53394620_bldg_6697_op.gml": {
+      "bytes": 17586954,
+      "crc32": "345766d3"
+    },
+    "13101_53394621_bldg_6697_op.gml": {
+      "bytes": 250839546,
+      "crc32": "df996028"
+    },
+    "13101_53394622_bldg_6697_op.gml": {
+      "bytes": 123094984,
+      "crc32": "6b14027c"
+    },
+    "13101_53394630_bldg_6697_op.gml": {
+      "bytes": 82284195,
+      "crc32": "dfd5333d"
+    },
+    "13101_53394631_bldg_6697_op.gml": {
+      "bytes": 230411661,
+      "crc32": "6d29db73"
+    },
+    "13101_53394632_bldg_6697_op.gml": {
+      "bytes": 122453359,
+      "crc32": "f08b1e18"
+    },
+    "13102_53393671_bldg_6697_op.gml": {
+      "bytes": 4053480,
+      "crc32": "6acef7d7"
+    },
+    "13102_53393680_bldg_6697_op.gml": {
+      "bytes": 86551681,
+      "crc32": "cc76acb3"
+    },
+    "13102_53393681_bldg_6697_op.gml": {
+      "bytes": 27267232,
+      "crc32": "251c8557"
+    },
+    "13102_53393690_bldg_6697_op.gml": {
+      "bytes": 214041168,
+      "crc32": "86cab0df"
+    },
+    "13102_53393691_bldg_6697_op.gml": {
+      "bytes": 68636678,
+      "crc32": "0245961b"
+    },
+    "13102_53393692_bldg_6697_op.gml": {
+      "bytes": 103567159,
+      "crc32": "ebee790c"
+    },
+    "13102_53394602_bldg_6697_op.gml": {
+      "bytes": 102891185,
+      "crc32": "1275c8ed"
+    },
+    "13102_53394612_bldg_6697_op.gml": {
+      "bytes": 153847389,
+      "crc32": "79d919de"
+    },
+    "13102_53394613_bldg_6697_op.gml": {
+      "bytes": 43093727,
+      "crc32": "1b23423f"
+    },
+    "13102_53394623_bldg_6697_op.gml": {
+      "bytes": 57108225,
+      "crc32": "ae5e7946"
+    },
+    "13103_53393578_bldg_6697_op.gml": {
+      "bytes": 44654414,
+      "crc32": "a8f618ab"
+    },
+    "13103_53393579_bldg_6697_op.gml": {
+      "bytes": 69821493,
+      "crc32": "cd77dece"
+    },
+    "13103_53393588_bldg_6697_op.gml": {
+      "bytes": 44434611,
+      "crc32": "5dd789a2"
+    },
+    "13103_53393589_bldg_6697_op.gml": {
+      "bytes": 74380757,
+      "crc32": "9624b4e0"
+    },
+    "13103_53393598_bldg_6697_op.gml": {
+      "bytes": 129547196,
+      "crc32": "b3f7b394"
+    },
+    "13103_53393599_bldg_6697_op.gml": {
+      "bytes": 109746782,
+      "crc32": "7fc7fba7"
+    },
+    "13103_53393670_bldg_6697_op.gml": {
+      "bytes": 30454079,
+      "crc32": "d65ee94c"
+    },
+    "13103_53394508_bldg_6697_op.gml": {
+      "bytes": 161365126,
+      "crc32": "95d67c46"
+    }
+  },
+  "plans_json_sha256": "5bdfddc86af732666a2bd9ecfe3df82932af0a6665ea80716107ba492d33f29c",
+  "urls": {
+    "13101": "https://assets.cms.plateau.reearth.io/assets/5d/dc07c5-ace7-465a-9c99-53f6d78f6164/13101_chiyoda-ku_pref_2025_citygml_1_op.zip",
+    "13102": "https://assets.cms.plateau.reearth.io/assets/93/1f058b-e06b-445c-ae62-2e02cdf72849/13102_chuo-ku_pref_2025_citygml_1_op.zip",
+    "13103": "https://assets.cms.plateau.reearth.io/assets/ea/d75459-6d62-4a1f-8081-317603bd5f8d/13103_minato-ku_pref_2025_citygml_1_op.zip"
+  }
+}

@@ -13,6 +13,15 @@ const STANDARD := Vector2i(WIDTH, HEIGHT)
 # 15.36 m across the multi-lane harbour. Taller columns fit all 11.38 km
 # of Route Twisk below a 4096 px texture limit at the same sample pitch.
 const HONG_KONG := Vector2i(96, 2048)
+# C1 needs 43 columns. At 88 texels, each covers 14.08 m across a road
+# at most 12.35 m wide, and the complete mask stays below 4096 pixels.
+const SHUTO := Vector2i(88, 2048)
+
+
+static func tile_for(course: Dictionary) -> Vector2i:
+	if course.get("shuto", false):
+		return SHUTO
+	return HONG_KONG if course.get("hong_kong", false) else STANDARD
 
 var image: Image
 var length: float
@@ -43,7 +52,7 @@ static func install(track: Node3D, course: Dictionary, path: TrackPath, theme: D
 	if not ResourceLoader.exists(file):
 		return
 	var data := load(file) as Image
-	var size := HONG_KONG if course.get("hong_kong", false) else STANDARD
+	var size := tile_for(course)
 	if data == null or data.get_width() != width_for(path.length,size) or data.get_height() != size.y:
 		return
 	var map := RoadSun.new()

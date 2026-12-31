@@ -3,14 +3,16 @@
 // world-space sample, without a longitude seam at the rear of the car.
 uniform sampler2D guia_domes : filter_linear, repeat_disable;
 uniform float guia_grade = 0.;
+uniform vec2 dome_grid = vec2(48.,32.);
+uniform float c1_chainage = -1.;
 uniform float guia_pitch = 0.;  // signed metres between centres
 
 vec4 guia_probe(float id, vec3 beam) {
-	vec2 tile = vec2(mod(id,48.),floor(mod(id,1536.)/48.));
+	vec2 tile = vec2(mod(id,dome_grid.x),floor(mod(id,dome_grid.x*dome_grid.y)/dome_grid.x));
 	vec2 slope = beam.xz / max(.001,abs(beam.x)+max(0.,beam.y)+abs(beam.z));
 	vec2 uv = vec2(slope.x+slope.y,slope.x-slope.y)*.5+.5;
 	// Keep both neighbours of the bilinear sample inside this tile.
-	vec2 size = vec2(48.,32.);
+	vec2 size = dome_grid;
 	vec2 half_pixel = .5*size/vec2(textureSize(guia_domes,0));
 	return textureLod(guia_domes,(tile+clamp(uv,half_pixel,vec2(1.)-half_pixel))/size,0.);
 }
@@ -19,7 +21,10 @@ vec4 guia_return(vec3 world, vec3 ray, vec4 anchor, vec2 right) {
 	vec2 forward = vec2(right.y,-right.x);
 	vec3 delta = world-anchor.xyz;
 	float along = dot(delta.xz,forward);
-	float index = (anchor.w+along)/guia_pitch;
+	// Lighting in a C1 tube uses distance from its physical portal.
+	// The geometric capture always uses absolute survey chainage.
+	float metres = c1_chainage>=0. ? c1_chainage : anchor.w;
+	float index = (metres+along)/guia_pitch;
 	float blend = fract(index);
 	vec2 across = delta.xz-forward*along;
 	// A shallow ray usually sees a facade across the street. Steep

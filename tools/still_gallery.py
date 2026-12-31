@@ -10,6 +10,7 @@ PAGES = {f"{p}.html" for p in (
     "mandarin", "pass", "reflections", "streets", "sunset")}
 ICONS = {"gallery.icon.png", "gallery.apple-touch-icon.png"}
 STATIC = PAGES | ICONS
+TOKYO = re.compile(r"tokyo/[a-f0-9]{20}\.png")
 STILL = re.compile(
     r"(?:guia/[\da-f]{20}|guia-(?:day-(?:court|dropoff|pj|pj-wide|star)|night-(?:ground|pj|star)))\.png"
     r"|(?:light|reflections|streets)/[\da-f]{20}\.webp"
@@ -20,7 +21,8 @@ STILL = re.compile(
 
 def gallery_rows(rows):
     """Only fixed-name stills and gallery pages; no runtime files or covers."""
-    return [r for r in rows if r["path"] in STATIC or STILL.fullmatch(r["path"])]
+    return [r for r in rows if r["path"] in STATIC or STILL.fullmatch(r["path"])
+            or r["path"] == "tokyo.html" or TOKYO.fullmatch(r["path"])]
 
 
 def verify_gallery(site, manifest):
@@ -33,7 +35,10 @@ def verify_gallery(site, manifest):
             "Changed or incomplete stills archive")
     require(not any(r["path"].lower().endswith((".mp4", ".webm", ".mov")) for r in manifest["files"]),
             "Movie files cannot be retained on the stills site")
-    for page in PAGES:
+    tokyo = {p for p in names if TOKYO.fullmatch(p)}
+    require(("tokyo.html" not in names and not tokyo) or ("tokyo.html" in names and len(tokyo)==14),
+            "Incomplete C1 comparison")
+    for page in PAGES | ({"tokyo.html"} & names):
         html = (Path(site) / page).read_text()
         require(not re.search(r"\.(?:mp4|webm|mov)\b|<video\b|\bMP4\b|\bg_[a-f0-9]+_\d+\.", html, re.I),
                 "Legacy runtime or movie reference in " + page)
@@ -41,4 +46,6 @@ def verify_gallery(site, manifest):
             require(local == "./" or local in names, f"Dangling link in {page}: {local}")
         media = re.findall(r'''["']((?:[a-z0-9-]+/)?[a-zA-Z0-9.-]+\.(?:webp|jpg|png))["']''', html)
         require(set(media) <= names, f"Missing image in {page}: {set(media)-names}")
+        if page=="tokyo.html":
+            require(set(media)==tokyo, "Changed C1 comparison references")
     return rows

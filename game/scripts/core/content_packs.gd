@@ -136,6 +136,10 @@ static func _fetch_one(tree: SceneTree, name: String, progress: Callable, overla
 	var http := HTTPRequest.new()
 	http.use_threads = false
 	http.timeout = 20.0
+	# Read more than a single 64 KiB block when the browser has it ready.
+	# Leave small packs, cancellation, timeout and mount validation unchanged.
+	if OS.has_feature("web") and int(_sizes.get(name,0)) >= 1024 * 1024:
+		http.download_chunk_size = 512 * 1024
 	http.body_size_limit = 64 * 1024 * 1024
 	tree.root.add_child(http)
 	var err := http.request(_pack_url(name + ".pck"))

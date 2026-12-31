@@ -102,7 +102,7 @@ func set_lighting(course: Dictionary, sun: RoadSun, direction: Vector3, cast: fl
 	_course = course
 	_sun = sun
 	for c: Dictionary in cars:
-		var surveyed: bool = course.get("guia",false) or course.get("hong_kong",false)
+		var surveyed: bool = TrackCatalog.measured_course(course)
 		(c["node"] as TrafficBody).set_sun(direction, cast, lit, sun != null and surveyed)
 
 

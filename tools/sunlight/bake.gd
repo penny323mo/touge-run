@@ -19,6 +19,8 @@ func _initialize() -> void:
 	var courses: Array = [TrackCatalog.MACAU] if "--guia" in OS.get_cmdline_user_args() else TrackCatalog.every()
 	if "--hong-kong" in OS.get_cmdline_user_args():
 		courses = [TrackCatalog.HARBOUR, TrackCatalog.TWISK]
+	if "--shuto" in OS.get_cmdline_user_args():
+		courses = [TrackCatalog.SHUTO]
 	var writing := mode == "pack"
 	if not writing:
 		var library := load(Grove.LIBRARY) as MeshLibrary
@@ -52,7 +54,7 @@ func _initialize() -> void:
 		var path := TrackCatalog.build_path(course)
 		if writing:
 			for time: String in ["day", "dusk", "dawn"]:
-				_pack(key + "_sun_" + time, path.length, RoadSun.HONG_KONG if course.get("hong_kong",false) else RoadSun.STANDARD)
+				_pack(key + "_sun_" + time, path.length, RoadSun.tile_for(course))
 		else:
 			_geometry(course, key, path)
 	print("Sunlight ", "packed" if writing else "geometry", " for ", courses.size(), " courses")
@@ -72,7 +74,7 @@ func _geometry(course: Dictionary, key: String, path: TrackPath) -> void:
 	out.store_32(path.count())
 	for i in path.count():
 		out.store_buffer(PackedVector3Array([path.positions[i], path.right(i)]).to_byte_array())
-	if course.get("guia", false) or course.get("hong_kong", false):
+	if TrackCatalog.measured_course(course):
 		_survey(out, path, key)
 		_finish(out)
 		return
@@ -146,6 +148,9 @@ func _survey(out: FileAccess, path: TrackPath, key: String) -> void:
 		layers[0].append("structures")
 		layers[0].append("viaduct")
 		layers[1].append("tunnel")
+	if key == "trk18":
+		layers[0].append("deck")
+		layers[1].append("bores")
 	for group: Array in layers:
 		var meshes: Array[ArrayMesh] = []
 		for layer: String in group:

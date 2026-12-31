@@ -328,7 +328,11 @@ const HARBOUR := {"id": "TRK-16", "name": "TST HARBOUR", "theme": "city", "segme
 	"blurb": "Hong Kong · 1 lap", "width_label": "6.4 - 14.6 m"}
 const TWISK := {"id": "TRK-17", "name": "ROUTE TWISK", "theme": "mountain", "segments": [],
 	"start_y": 30.87, "hong_kong": true, "blurb": "Hong Kong · 479 m summit", "width_label": "6.8 - 11.2 m"}
-const SPECIAL := [MACAU, HARBOUR, TWISK]
+const SHUTO := {"id": "TRK-18", "name": "TOKYO C1", "theme": "city", "segments": [],
+	"start_y": 12.95, "circuit": true, "laps": 1, "shuto": true,
+	"tunnels": [[2289.098, 2651.114], [3753.161, 4535.194], [4845.208, 6011.258], [6485.278, 6643.285], [11301.484, 11401.488], [11969.513, 12255.525]],
+	"blurb": "Tokyo · Inner Circular Route", "width_label": "7.5 - 12.4 m"}
+const SPECIAL := [MACAU, HARBOUR, TWISK, SHUTO]
 
 
 static func selectable() -> Array:
@@ -336,6 +340,26 @@ static func selectable() -> Array:
 
 
 static var _surveys := {}
+static var _crossings := {}
+
+
+static func measured_course(course: Dictionary) -> bool:
+	return course.get("guia", false) or course.get("hong_kong", false) or course.get("shuto", false)
+
+
+## A second expressway or local street overhead intercepts rain but leaves
+## the sides open. Do not give these sections a tunnel lighting environment.
+static func below_bridge(course: Dictionary, metres: float) -> bool:
+	if not course.get("shuto", false):
+		return false
+	var route := _survey(course)
+	var s := route.length - metres if course.get("reverse_sun",false) else metres
+	for span: Array in _crossings[file_key(course)]:
+		if s < span[0]:
+			return false
+		if s <= span[1]:
+			return true
+	return false
 
 
 static func _survey(def: Dictionary) -> TrackPath:
@@ -345,6 +369,7 @@ static func _survey(def: Dictionary) -> TrackPath:
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://game/resources/%s.json" % key))
 		var p := TrackPath.new()
 		p.length = data.length
+		_crossings[key] = data.get("overhead", [])
 		p.closed_survey = def.get("circuit", false)
 		for lamp: Array in data.get("lamps", []):
 			p.lamp_posts.append(Vector2(lamp[0],lamp[1]))
@@ -422,7 +447,7 @@ static func reversed_def(def: Dictionary, length: float) -> Dictionary:
 
 
 static func build_path(def: Dictionary, reverse: bool = false) -> TrackPath:
-	var p := _survey(def) if def.get("guia", false) or def.get("hong_kong", false) else TrackPath.from_segments(def["segments"], Vector3(0, float(def["start_y"]), 0), 0.0)
+	var p := _survey(def) if measured_course(def) else TrackPath.from_segments(def["segments"], Vector3(0, float(def["start_y"]), 0), 0.0)
 	return p.reversed() if reverse else p
 
 

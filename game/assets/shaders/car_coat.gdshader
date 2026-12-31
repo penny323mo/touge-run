@@ -18,6 +18,7 @@ uniform float sun_cover = 0.0;
 uniform vec4 road_anchor = vec4(0.0); // centreline XYZ and metres along the street or tunnel
 uniform vec2 road_right = vec2(1.0, 0.0);
 uniform bool harbour_tube = false;
+uniform float tunnel_side = 0.;
 uniform sampler2D shop_lights : filter_linear, repeat_disable;
 uniform vec2 street = vec2(0.0);
 uniform float twilight = 0.0;
@@ -60,7 +61,7 @@ void fragment() {
 		// With a local survey those outer normals can reflect the side
 		// walls and lamps behind the car instead of a second flat horizon.
 		float slope = (panel.z + 1.05) * 0.15;
-		if (guia_pitch != 0.) {
+		if (guia_pitch != 0. || (tunnel_side > .01 && open_sky < 1.)) {
 			bend = panel.x * (.32 + .96 * panel.x * panel.x);
 			slope = (panel.z + 1.05) * .20 - .048;
 		}
@@ -82,7 +83,7 @@ void fragment() {
 		vec4 facade = guia_return(world,r,road_anchor,road_right);
 		float night = 1.-smoothstep(.34,.72,energy);
 		float footprint = length(fwidth(r));
-		facade = guia_soffit(facade,world,r,night,footprint);
+		if (c1_chainage<0.) facade = guia_soffit(facade,world,r,night,footprint);
 		if (guia_gate.w > 0.) {
 			facade = guia_banner(facade,world,r,night,footprint);
 		}
@@ -274,7 +275,26 @@ void fragment() {
 			float vault = smoothstep(0.08, 0.65, r.y);
 			vec3 indoor = TUBE_WARM * (0.095 * pool + strip * 1.35 + 0.32 * vault * tube_spill(s + t * ds));
 			indoor += TUBE_COOL * (0.10 + 0.42 * side);
-			if (harbour_tube) {
+			if (tunnel_side > .01) {
+				// Intersect the reflected ray with the wall-mounted fittings.
+				// Their 12 m spacing and 2 m origin stay fixed in reverse.
+				float wall_t = (tunnel_side-sign(dx)*x)/max(abs(dx),.10);
+				float wall_h = local.y+wall_t*r.y;
+				float along = s+wall_t*ds;
+				float optic = 1.-smoothstep(.13,.52+blur*.15,abs(wall_h-4.87));
+				float unit = 1.-smoothstep(.58,1.02,abs(mod(along+4.,12.)-6.));
+				float liner = smoothstep(.3,2.1,wall_h)*(1.-smoothstep(3.8,5.9,wall_h));
+				float lintel_t = (5.6-local.y)/max(.12,r.y);
+				float cross_x = abs(x+lintel_t*dx);
+				float under = (1.-smoothstep(tunnel_side-.32,tunnel_side+.32,cross_x))*vault;
+				float conduit = smoothstep(.046,.19,abs(cross_x-2.38));
+				float vault_lamp = tube_spill(s+lintel_t*ds);
+				float scatter = 1.-smoothstep(.15,1.74,abs(wall_h-4.72));
+				indoor = vec3(.176,.204,.232)*(.87+.59*pool);
+				indoor += vec3(.765,.878,1.)*(.55*liner*tube_spill(along)+optic*unit*2.56);
+				indoor += vec3(.658,.773,.946)*scatter*(.14+.58*tube_spill(along));
+				indoor += vec3(.37,.42,.49)*under*(.41+.89*vault_lamp)*(.24+.76*conduit);
+			} else if (harbour_tube) {
 				// Fixed 1.84 m strips on 2 m centres. A second pair of
 				// compact amber fittings sits farther out every 12 m.
 				float u = s+t*ds;
@@ -287,6 +307,12 @@ void fragment() {
 			}
 			indoor *= (0.19 + 0.76 * fres + 0.32 * pane) * strength;
 			indoor += pigment * (0.12 + 0.11 * pool) * upright + flake * (0.32 + 0.32 * pool);
+			if (tunnel_side > .01) {
+				// The lamps remain on even in the daytime. Keep broad
+				// indirect light on the boot when the sun is behind it.
+				indoor += pigment*(.45+.24*pool)*(.52+.48*upright);
+				indoor += vec3(.092,.104,.132)*(.48+.52*pool)*shoulder;
+			}
 			radiance = mix(indoor, radiance, open_sky);
 		}
 	}

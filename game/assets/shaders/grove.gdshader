@@ -6,6 +6,7 @@ render_mode unshaded, cull_disabled, alpha_to_coverage;
 uniform sampler2D shop_spill : filter_linear, repeat_disable;
 uniform sampler2D land_height : filter_linear, repeat_disable;
 uniform bool hill_lamps = false;
+uniform bool viaduct_lamps = false;
 uniform vec4 halo_uv = vec4(0.);
 uniform sampler2D branch : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D dapple : filter_linear_mipmap, repeat_enable;
@@ -57,6 +58,14 @@ void vertex() {
 	light *= .66+.37*smoothstep(-.04,.66,VERTEX.y);
 	accent = (night || rain) ? vec3(0.) : beam*(.143+.164*twilight)*scatter*leaf*tip*crown;
 	if (night) light = vec3(.12,.17,.297)*(.81+.43*hemi);
+	if (viaduct_lamps && night) {
+		// Open sky on upper branches, bounce on the underside. Only the C1
+		// field carries the baked strength of a nearby carriageway lamp.
+		float edge = leaf * tip * (.44+.56*hemi);
+		vec3 pool = vec3(.84,.59,.317) * COLOR.a * (.63+.52*(1.-hemi));
+		light += pool + vec3(.145,.175,.222)*(.41+.67*hemi);
+		accent += vec3(.126,.195,.239)*edge + pool*(.153+.31*edge);
+	}
 	if (halo_uv.z > 0.0) {
 		vec2 parcel = (place.xz - halo_uv.xy) * halo_uv.zw;
 		// On the hillside the lamps are measured above the local pavement.

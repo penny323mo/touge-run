@@ -33,6 +33,8 @@
 | **引擎錄音 engine_low**（`engine_low.res`） | "racing car engine sound loops" by domasx2，opengameart.org/content/racing-car-engine-sound-loops（`loop_0.wav`；原素材 pdsounds.org 公有領域） | **CC0** | 係（同上；43.4 Hz ≈ 1,302 rpm） | 怠速至低轉 |
 | **輪胎尖叫錄音 skid_rec**（`skid_rec.res`） | "Car tire squeal skid loop" by audible-edge (Tom Haigh)，qubodup 上載，opengameart.org/content/car-tire-squeal-skid-loop | **CC-BY 3.0**。**必須署名**：已加 | 係（同上；交叉淡化成 2.65 秒循環） | 柏油路漂移／急煞 |
 | **UI 字型 Noto Sans TC**（`game/assets/fonts/ui_tc.ttf`） | github.com/google/fonts/tree/main/ofl/notosanstc（可變字型，2026-11-12 下載） | **SIL Open Font License 1.1**（© 2014-2021 Adobe，Reserved Font Name 'Source'） | 係（由 `tools/subset_font.sh` 定為 wght 600 並裁剪到 ASCII + 介面用到嘅漢字，約 106 KB） | 授權全文 `licenses/OFL-NotoSansTC.txt`。OFL 容許修改同隨軟件發佈；裁剪版冇用 Reserved Font Name 做字型檔名 |
+| **首都高 C1 封路計時**（TRK-18） | 國土地理院最適化向量地圖及基盤標高、國土數值情報高速道路 2025、東京都區部點雲和全國 Q 地圖／地質調查綜合中心標高、PLATEAU 2025 三區建物與橋樑 | [平面路線](../docs/specs/shuto/ALIGNMENT.md)、[垂直路線](../docs/specs/shuto/ELEVATION.md)及[建物資料](../docs/specs/shuto/ARCHITECTURE.md)逐項載明來源、授權和加工。公開署名見 [CREDITS.txt](../web/CREDITS.txt) | 係，按遊戲作取樣、接合、分層、簡化、材質及賽道安全調整 | 正向外回，反向為同一路面。未收錄參考實拍、其他遊戲資產或未加工的街景影像 |
+| **首都高指示牌** | 自製設計和鋼架。製圖採用 [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp)，© 2014–2021 Adobe | [SIL OFL 1.1](../tools/shuto/guidance/OFL.txt) | 工具含字型子集。遊戲只載入生成的像素圖集及表面 | [繪製與驗證](../docs/specs/shuto/GUIDANCE.md) |
 | 賽道 TRK-05 夕陽髮夾 / TRK-06 海岸公路 / TRK-07 午夜山道（路線、地形、海面、積水、白煙 / 火花 / 落雪 / 風線等特效） | `track_catalog.gd` 路線定義 + `tools/bake_tracks.gd` 程序生成；`sea.gdshader`、`road.gdshader`、`smoke.gdshader` 自寫 | 自製 | 係 | 冇新增第三方素材：三條賽道沿用已記錄嘅 Poly Haven 貼圖 / 天空（夕陽同夜間用 qwantani_dusk_2_puresky）。2026-11-13 核對：`game/assets/textures/ph/` 全部 18 個檔案都對得返 `polyhaven_manifest.json` |
 
 冇使用任何《頭文字D》素材。
