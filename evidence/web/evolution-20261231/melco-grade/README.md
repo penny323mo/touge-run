@@ -108,3 +108,9 @@ Mac WebKit 27.2，844 × 390 視窗、2532 × 1170 畫布、渲染比例 1.0、4
 [荃錦反向同版再跑](pace/release-confirm/twiskRev/summary.json)為 60.00 FPS，慢 1% 為 44.21，P95 / P99 為 21 / 22 ms，最長 30 ms。這一趟未重現之前 8 格的停頓。由於前一趟實測有停頓，不能把它從結果刪去，也不能宣稱提速。
 
 **R31.3　PARTIAL PASS · SELF-REVIEW**。五個指定條件及額外一場覆測達已定網頁門檻。履行整合前獨立覆核提出的兩項補測，保留前兩版失敗結果。最後的重算及人眼檢視由整合者執行。沒有實體 iPhone 測溫、觸控延時或真人試車驗收。
+
+## R31.3　GitHub Pages 上線核對
+
+[發布記錄](pages/workflow.json)對應 [main 及 gh-pages](pages/remote-refs.txt)。公開站當時回傳的[版本資料](pages/manifest.json)為引擎來源 eab29f15。[逐檔讀回](pages/http.json)核對 432 份內容，沒有差異。更新前已開啟的[舊分頁](pages/handoff/handoff.json)在切換後仍能取得上一代資源並駛至 44.05 km/h。測試屬於該次切換，下一代上線後不保證更早版本繼續保留。
+
+以 WebKit 27.2 新頁實際按選單，分別駕駛[澳門](pages/special_launch/macau-moving.png)、[尖東](pages/special_launch/harbour-moving.png)和[荃錦](pages/special_launch/twisk-moving.png)到 44.05、43.98、42.15 km/h。另用手機觸控模擬檢查輔助線、暫停、重開、還原和返回選單，見[澳門](pages/touch/macau.json)、[尖東](pages/touch/harbour.json)和[荃錦](pages/touch/twisk.json)。這些是起步與流程覆核，完整圈測量仍見上表。
