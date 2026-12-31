@@ -108,3 +108,9 @@ python3 -B "$R/recipe/signs.py" "$R"/views/{g0,g2,g4} | cmp - "$R/test/signs.jso
 | REGRESSIONS · REMAINING ISSUES | 晴天最長一格由 160 增至 202 ms。樓宇窗帶仍有重複感。實體 iPhone 的散熱、持續幀率、觸控延時及真人上手仍未量度。 |
 | NEXT PRIORITY | 直路、髮夾彎和高速轉向在不同車種下的表現，另核對江戶橋樓面及長幀。 |
 | VERDICT | PARTIAL PASS。本輪本機發布條件通過。整體畫質和裝置驗收仍然開放。跨部件整合及最終發布檢查為 SELF-REVIEW。 |
+
+## R32 公開頁覆核
+
+[部署工作](https://github.com/penny323mo/touge-run/actions/runs/52985450920)在 2026-12-31 14:54:46 UTC 完成。切換時 [main 為 b51e464，gh-pages 為 0299993](pages/remote-refs.txt)。[網站清單](pages/manifest.json)的遊戲原始碼是 b84efc53。連同清單及校驗檔在內，[448 個公開 HTTP 回應](pages/http.json)全部與部署檔一致。另有一個只在儲存庫內使用的 .nojekyll。錄影亦從 GitHub 下載，與本機 SHA-256 相同。
+
+[舊頁在切換後入場](pages/handoff/handoff.json)成功，澳門 44.05 km/h。新頁面以 WebKit 模擬觸控，分別開入[東京 44.40](pages/special_launch/tokyo-moving.png)、[尖東 43.98](pages/special_launch/harbour-moving.png)、[荃錦 42.15](pages/special_launch/twisk-moving.png)及[澳門 44.05 km/h](pages/special_launch/macau-moving.png)。各有六個[觸控事件](pages/touch/)。東京比較頁在 [WebKit](pages/tokyo_stills/webkit.json) 和 [Chromium](pages/tokyo_stills/chromium.json) 均成功讀取 14 張遊戲畫面。這次公開頁驗收的範圍是啟動、初段駕駛、操作及圖片讀回，整圈量度另見本機測試。
