@@ -28,7 +28,7 @@ func test_guia_wrap_and_shadow_witnesses() -> void:
 	# rays at both Alameda decks and the two São Francisco crossings.
 	var casts := {
 		"day": [1348., 1416., 1928., 2010.],
-		"dusk": [1357., 1425., 1887., 1967.],
+		"dusk": [1357., 1425., 1883., 1887., 1967.],
 		"dawn": [1342., 1411., 1952., 2057.],
 	}
 	for hour: String in casts:
@@ -59,7 +59,13 @@ func test_guia_wrap_and_shadow_witnesses() -> void:
 		if hour == "day":
 			check(map.sample(1357., 0.) < .1, "the daytime shadow falls before the first deck")
 		if hour == "dawn":
-			check(map.sample(1887., 0.) < .2, "the western viaduct shadow has moved away at dawn")
+			# At sunrise a ray from 1887 m now meets the upper edge of
+			# GuiaBanners1, 14.57 m away. The deck no longer shades either
+			# point. Check the open patch and the real pennant transition.
+			check(map.sample(1883., 0.) < .05, "western viaduct clears the uphill road at dawn")
+			var edge := map.sample(1887., 0.)
+			check(edge > .35 and edge < .7, "partial dawn shade on the edge of the Lisboa race board")
+			check(map.sample(1890., 0.) > .78, "solid centre of the race board shadow")
 
 
 func test_road_and_body_share_shadow_in_reverse_and_on_later_laps() -> void:
