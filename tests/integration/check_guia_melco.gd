@@ -23,6 +23,34 @@ func inspect_walls(lap: TrackPath,rev: bool) -> void:
 	var mesh := TriangleMesh.new()
 	mesh.create_from_faces((node.shape as ConcavePolygonShape3D).get_faces())
 	track.free()
+	# Compare both halves of the visible strip with the collision surface.
+	var road := TrackBuilder._ribbon(lap,-4.7,4.7,0.,0.,true,TrackBuilder._def)
+	var drawn: PackedVector3Array = road.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var max_grade := 0.
+	var max_gap := 0.
+	var centres := 0.
+	var samples := 0
+	for k in range(2284,2312):
+		var row := lap.count()-2-k if rev else k
+		var start := row*2
+		for half in 2:
+			var at := start + half
+			var a := drawn[at]
+			var b := drawn[at+1]
+			var c := drawn[at+2]
+			var normal := (b-a).cross(c-a).normalized()
+			max_grade = maxf(max_grade,rad_to_deg(acos(clampf(absf(normal.y),0.,1.))))
+			for w: Vector3 in [Vector3(.33,.33,.34),Vector3(.11,.69,.2),Vector3(.68,.17,.15)]:
+				var p := a*w.x + b*w.y + c*w.z
+				var hit := mesh.intersect_segment(p+Vector3.UP,p-Vector3.UP)
+				if hit.is_empty(): continue
+				max_gap = maxf(max_gap,absf(p.y-hit.position.y))
+				samples += 1
+		var axis := lap.positions[row]
+		var frac := (axis-drawn[start]).length() / drawn[start+1].distance_to(drawn[start])
+		centres = maxf(centres,drawn[start].lerp(drawn[start+1],frac).distance_to(axis))
+	print("GRADE reverse ",rev," rays ",samples," slope degrees ",max_grade," surface error m ",max_gap," centre error m ",centres)
+	check(samples==168 and max_grade<8. and max_gap<.003 and centres<.003,"driving surface and survey coincide")
 	var err := 0.
 	var through := 0
 	var rays := 0

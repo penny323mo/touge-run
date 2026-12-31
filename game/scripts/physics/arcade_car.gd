@@ -15,6 +15,7 @@ var assist_braking: bool = false   ## true on ticks where the corner-entry assis
 var _assist_idx: int = -1
 
 const GRAVITY := 9.81
+const FLOOR_STEP_COS := cos(deg_to_rad(1.5))
 const FALL_RESET_Y := -30.0
 const MAX_VISUAL_STEER := 0.3   ## rad (≈17°) shown on the front wheels
 const MAX_VISUAL_SPIN := 14.0   ## rad/s shown on the wheels (≈13°/frame at 60 fps)
@@ -276,6 +277,10 @@ func _physics_process(dt: float) -> void:
 
 	var on_floor := is_on_floor()
 	var target_up := get_floor_normal() if on_floor else Vector3.UP
+	# Guia has very short inside edges. A capsule can report the normal
+	# to a single edge, not the slope shared by the two axles.
+	if on_floor and runoff != null and global_basis.y.dot(target_up) < FLOOR_STEP_COS:
+		target_up = _road_normal(target_up)
 	# nlerp, not slerp: slerp builds a rotation axis from the cross product, which is numerically
 	# unstable when the two normals are almost parallel (i.e. nearly always on gentle roads).
 	_up = _up.lerp(target_up, 1.0 - exp(-10.0 * dt)).normalized()
@@ -330,6 +335,31 @@ func _physics_process(dt: float) -> void:
 		reset_to_spawn()
 	_update_telemetry(on_floor)
 	_update_visuals(dt)
+
+
+## A rounded tyre or capsule sliding over an edge can report the normal from
+## that edge to the shape. Pitching the entire chassis to this vector can
+## launch it. On abrupt changes, measure the plane across the wheelbase.
+func _road_normal(contact: Vector3) -> Vector3:
+	var axle := global_basis.z * spec.wheelbase * 0.5
+	var half_track := global_basis.x * spec.width * 0.38
+	var space := get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.new()
+	query.collision_mask = collision_mask
+	query.exclude = [get_rid()]
+	var ground := PackedVector3Array()
+	for offset: Vector3 in [-axle - half_track, -axle + half_track, axle - half_track, axle + half_track]:
+		var hub := global_position + offset
+		query.from = hub + Vector3.UP * 0.5
+		query.to = hub - Vector3.UP
+		var hit := space.intersect_ray(query)
+		if hit.is_empty() or (hit.normal as Vector3).y < cos(floor_max_angle):
+			return contact
+		ground.append(hit.position)
+	var side := (ground[1] - ground[0]) + (ground[3] - ground[2])
+	var forward := (ground[0] - ground[2]) + (ground[1] - ground[3])
+	var normal := side.cross(forward).normalized()
+	return normal if normal.y > cos(floor_max_angle) else contact
 
 
 ## Road-following assist: the car takes a share of the bend it is in (and of the one just ahead) by

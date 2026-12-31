@@ -14,6 +14,27 @@ const EXTRA := [
 ]
 
 
+# The inside kerb advances by only 13 cm near the tightest station.
+# Applying the full 2 m centre-line fall to it made a 25 degree ramp.
+# Fitted rise per lateral metre, fixed to the original survey direction.
+const BANK_START := 2285
+const BANK := [
+	-0.0017194, -0.0031100, -0.0044699, -0.0058151, -0.0072757,
+	-0.0093456, -0.0128814, -0.0172560, -0.0184000, -0.0191348,
+	-0.0127985, -0.0061968, -0.0014363, 0.0021239, 0.0055463,
+	0.0101487, 0.0148719, 0.0179632, 0.0191667, 0.0193277,
+	0.0182275, 0.0134365, 0.0099264, 0.0075774, 0.0056982,
+	0.0038915, 0.0021362,
+]
+
+
+static func crossfall(path: TrackPath, i: int, reverse: bool = false) -> float:
+	var k := (path.count()-1-i if reverse else i) - BANK_START
+	if k < 0 or k >= BANK.size():
+		return 0.
+	return -BANK[k] if reverse else BANK[k]
+
+
 static func inside(i: int) -> float:
 	return EXTRA[i-FIRST] if i >= FIRST and i < FIRST + EXTRA.size() else 0.
 
@@ -26,7 +47,8 @@ static func half_width(i: int, width: float) -> float:
 
 
 static func _rim(path: TrackPath, i: int) -> Vector3:
-	return path.positions[i] + path.right(i) * (path.rail(i, 1.) + .015) + Vector3.UP * .664
+	var r := path.right(i) + Vector3.UP * crossfall(path,i)
+	return path.positions[i] + r * (path.rail(i, 1.) + .015) + Vector3.UP * .664
 
 
 static func install(track: Node3D, path: TrackPath) -> void:

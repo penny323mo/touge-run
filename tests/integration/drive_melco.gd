@@ -52,12 +52,32 @@ func _pass(rev: bool) -> void:
 	var low := INF
 	var margin := INF
 	var captured := false
+	var space := car.get_world_3d().direct_space_state
+	var ray := PhysicsRayQueryParameters3D.new()
+	ray.exclude = [car.get_rid()]
+	ray.collision_mask = car.collision_mask
+	var last := INF
+	var rise := 0.
+	var max_gap := 0.
+	var count := 0
 	for tick in 2000:
 		var i := path.nearest_index(car.global_position,driver.index)
 		worst = maxi(worst,absi(i-driver.index))
 		station = length-path.distance_at(i) if rev else path.distance_at(i)
 		var offset := (car.global_position-path.positions[i]).dot(path.right(i))*sign_side
 		peak = maxf(peak,offset-path.rail(i))
+		if station>=4540. and station<=4628.:
+			ray.from = car.global_position + Vector3.UP*.3
+			ray.to = car.global_position - Vector3.UP*4.
+			var hit := space.intersect_ray(ray)
+			_check(not hit.is_empty(),"road beneath car during wide entry")
+			if not hit.is_empty():
+				var gap_m := car.global_position.y - float(hit.position.y)
+				if last != INF:
+					rise = maxf(rise,absf(gap_m-last))
+				max_gap = maxf(max_gap,gap_m)
+				last = gap_m
+				count += 1
 		# Probe corners and side midpoints of the nominal car rectangle.
 		# At an angle the front corner can touch well before the centre.
 		var outside := true
@@ -90,6 +110,8 @@ func _pass(rev: bool) -> void:
 	print("MELCO DRIVE reverse ",rev," station ",station," beyond centre ",peak," whole car m ",beyond,
 		" minimum kph across old rail ",low," margin ",margin," hits ",car.telemetry.wall_hits-hits,
 		" resets ",director.resets-resets," air ",air," step ",worst)
+	print("MELCO EDGE reverse ",rev," ground samples ",count," max gap m ",max_gap," height step m ",rise)
+	_check(count>190 and max_gap<.09 and rise<.06,"continuous ground on widened line")
 	_check(station<4508. if rev else station>4658.,"incomplete hairpin")
 	_check(beyond>=5. and low>21. and margin>.08,"former rail not fully usable")
 	_check(car.telemetry.wall_hits==hits and director.resets==resets and air<=1 and worst<=1,

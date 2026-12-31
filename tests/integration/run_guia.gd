@@ -218,6 +218,21 @@ func drive(rev: bool, id: String) -> void:
 	var previous := -2
 	var worst := 0
 	var min_clear := INF
+	# Floor contact can remain true even when a seam throws the cabin
+	# up by 25 cm for one frame. Sample the actual road below the car.
+	var probe := PhysicsRayQueryParameters3D.new()
+	probe.collision_mask = car.collision_mask
+	probe.exclude = [car.get_rid()]
+	var space := car.get_world_3d().direct_space_state
+	var last_height := INF
+	var rise := 0.
+	var peak_gap := 0.
+	var worst_tick := 0.
+	var unexpected_air := 0
+	var misses := 0
+	var samples := 0
+	var pin_samples := 0
+	var lap_m := float(main.get("lap_length"))
 	for step in 60 * 350:
 		if director.phase == RaceDirector.Phase.FINISHED:
 			break
@@ -225,6 +240,25 @@ func drive(rev: bool, id: String) -> void:
 		if stages.is_empty() or stages.back() != seconds:
 			stages.append(seconds)
 			check(lights.multimesh.visible_instance_count == [0,6,4,2][seconds], "countdown %d" % seconds)
+		if director.elapsed > .5:
+			var s := driver.progress()
+			var forward := lap_m-s if rev else s
+			probe.from = car.global_position + Vector3.UP*.3
+			probe.to = car.global_position - Vector3.UP*3.
+			var hit := space.intersect_ray(probe)
+			unexpected_air += int(not car.telemetry.on_ground)
+			if hit.is_empty():
+				misses += 1
+			else:
+				var gap := car.global_position.y - float(hit.position.y)
+				var diff := absf(gap-last_height) if last_height != INF else 0.
+				last_height = gap
+				worst_tick = maxf(worst_tick, diff)
+				samples += 1
+				if forward > 4500. and forward < 4630.:
+					pin_samples += 1
+					rise = maxf(rise, diff)
+					peak_gap = maxf(peak_gap, gap)
 		var prev := driver.index
 		main.call("_on_frame", driver.drive(car))
 		worst = maxi(worst, absi(driver.index - prev))
@@ -253,6 +287,10 @@ func drive(rev: bool, id: String) -> void:
 			check(absf(grade*Vector2(tangent.x,tangent.z).length()-tangent.y)<.0001,"probe elevation follows slope")
 		await physics_frame
 		await process_frame
+	print("CONTACT ", id, " reverse ", rev, " samples ", samples, " Melco ", pin_samples,
+		" peak m ",peak_gap," step m ",rise," full lap step m ",worst_tick," air ",unexpected_air," missed ",misses)
+	check(samples>6000 and pin_samples>100 and misses==0 and unexpected_air==0,"uninterrupted road contact")
+	check(peak_gap<.09 and rise<.06 and worst_tick<.06,"no chassis step over an inside edge")
 	check(seen.size() == 4, "passed all four race frames")
 	var key := TrackCatalog.run_key(TrackCatalog.MACAU, rev)
 	print("PANELS ", key, " ", id, " gates ", seen.keys(), " signal ", gates[0].centre, " finish ", gates[1].centre)
@@ -305,8 +343,10 @@ func check_screen(track: Node, lap: TrackPath) -> void:
 			var foot := net_points[start]-lap.positions[i]
 			var elbow := net_points[start+1]-lap.positions[i]
 			var lip := net_points[start+2]-lap.positions[i]
-			var actual_width := lap.rail(i,-1. if side==0 else 1.)
-			if absf(foot.dot(toward)-actual_width-.16) > .01 or absf(elbow.y-2.94) > .01 or absf(lip.y-3.27) > .01 or lip.dot(toward)<actual_width-.11:
+			var sign_side := -1. if side==0 else 1.
+			var actual_width := lap.rail(i,sign_side)
+			var rise := TrackCatalog.Melco.crossfall(lap,i)*sign_side*actual_width
+			if absf(foot.dot(toward)-actual_width-.16) > .01 or absf(foot.y-rise-.80) > .01 or absf(elbow.y-rise-2.94) > .01 or absf(lip.y-rise-3.27) > .01 or lip.dot(toward)<actual_width-.11:
 				miss += 1
 	check(miss == 0, "outward supports, inward return, consistent grade and centre clearance")
 	print("SCREEN posts ",frame_count," gap intrusions ",gaps," section errors ",miss)

@@ -86,9 +86,9 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	woods.mesh = grove.get_item_mesh(Grove.CROWN) as ArrayMesh
 	Grove.cells(track, woods, "GuiaHill", canopy)
 	track.set_meta("shutter_materials", [canopy, track.get_meta("road_material")])
-	_road_support(track, path)
-	_grid(track, path)
 	var forward := path.reversed() if def.get("reverse_sun", false) else path
+	_road_support(track, forward)
+	_grid(track, path)
 	TrackCatalog.Melco.install(track, forward)
 	_safety_screen(track, forward, theme)
 	_furniture(track, forward)
@@ -349,6 +349,7 @@ static func _safety_screen(track: Node3D, forward: TrackPath, theme: Dictionary)
 			var s := forward.distance_at(i)
 			var outward := forward.right(i) * side
 			var base := forward.positions[i] + outward * forward.rail(i,side)
+			base.y += TrackCatalog.Melco.crossfall(forward,i)*forward.rail(i,side)*side
 			# One catch screen follows the uphill edge of the shared divider,
 			# leaving the yellow nose and the lower arm open for sight lines.
 			var gap := side > 0.0 and s > 4584.0 and s < 4620.0
@@ -406,6 +407,7 @@ static func _road_support(track: Node3D, path: TrackPath) -> void:
 		for i in path.count():
 			var normal := path.right(i) * side
 			var top := path.positions[i] + normal * (path.rail(i,side) + 0.12)
+			top.y += TrackCatalog.Melco.crossfall(path,i)*(path.rail(i,side)+.12)*side
 			for j in 2:
 				var depth := j if side > 0.0 else 1-j
 				st.set_uv(Vector2(path.distance_at(i), 1.0-depth))

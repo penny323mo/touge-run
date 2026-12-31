@@ -569,6 +569,8 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 	for i in path.count():
 		var c := path.positions[i]
 		var r := path.right(i)
+		if guia and uv_metres:
+			r.y = TrackCatalog.Melco.crossfall(path,i,rev)
 		var normal := r.cross(path.forward(i)).normalized()
 		if not line.is_empty():
 			# Both edges carry the same guide sample. UV2.x remains the tunnel mask.
@@ -598,11 +600,12 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 			var cover := TrackCatalog.in_tunnel(course, s, -3.0) if course.has("tunnels") else false
 			st.set_uv2(Vector2(float(cover), path.rail(i)))
 		# right edge first: clockwise from above = Godot front face
-		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
+		var tangent := r.normalized() if r.y != 0. else r
+		st.set_tangent(Plane(tangent.x, tangent.y, tangent.z, 1.0))
 		st.set_normal(normal)
 		st.set_uv(Vector2(lat_b if uv_metres else 1.0, s))
 		st.add_vertex(c + r * lat_b + Vector3.UP * lift_b)
-		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
+		st.set_tangent(Plane(tangent.x, tangent.y, tangent.z, 1.0))
 		st.set_normal(normal)
 		st.set_uv(Vector2(lat_a if uv_metres else 0.0, s))
 		st.add_vertex(c + r * lat_a + Vector3.UP * lift_a)
@@ -707,6 +710,8 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 		var np := profile.size()
 		for i in path.count():
 			var base := path.positions[i] + path.right(i) * path.rail(i,side) * side
+			if _def.get("guia",false):
+				base.y += TrackCatalog.Melco.crossfall(path,i,rev)*path.rail(i,side)*side
 			var inward := -path.right(i) * side
 			var station := path.distance_at(i)
 			if not path.widths.is_empty() and _def.get("reverse_sun",false):
@@ -866,7 +871,20 @@ static func _collision(track: Node3D, path: TrackPath, caps: bool = true) -> voi
 			if LisboaRunoff.portal(path,rev,i,1.): b=c0+r0*path.rail(i,1.)
 			if LisboaRunoff.portal(path,rev,i+1,-1.): c=c1-r1*path.rail(i+1,-1.)
 			if LisboaRunoff.portal(path,rev,i+1,1.): d=c1+r1*path.rail(i+1,1.)
-		faces.append_array([a, c, b, b, c, d])
+		var bank0 := TrackCatalog.Melco.crossfall(path,i,rev) if apron != null else 0.
+		var bank1 := TrackCatalog.Melco.crossfall(path,i+1,rev) if apron != null else 0.
+		if bank0 != 0. or bank1 != 0.:
+			# Match the actual ribbon diagonal and its two side margins.
+			# A different diagonal makes the inside tyre climb a crease.
+			r0.y = bank0
+			r1.y = bank1
+			a = c0-r0*(path.rail(i,-1.)+.15)
+			b = c0+r0*(path.rail(i,1.)+.15)
+			c = c1-r1*(path.rail(i+1,-1.)+.15)
+			d = c1+r1*(path.rail(i+1,1.)+.15)
+			faces.append_array([a, c, d, a, d, b])
+		else:
+			faces.append_array([a, c, b, b, c, d])
 		# The Twisk safety edge alternates between a recessed upstand
 		# and a steel beam. Interpolate exactly as in the rendered strip.
 		for side: float in [-1.0, 1.0]:
