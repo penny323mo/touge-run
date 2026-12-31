@@ -80,9 +80,39 @@ func inspect_walls(lap: TrackPath,rev: bool) -> void:
 	check(through>=30 and err<.003,"new asphalt usable, steel and collision align")
 
 
+# Support meshes share the road's stations but the same station number
+# on Route Twisk must never pick up Melco's cross-slope.
+func inspect_support(path: TrackPath, label: String, bank_at_melco := false) -> void:
+	var assembly := Node3D.new()
+	GuiaScenery._road_support(assembly,path,bank_at_melco)
+	check(assembly.get_child_count()==2,label+" support sides")
+	var worst := 0.
+	var where := 0
+	for side in [-1,1]:
+		var face := assembly.get_child(0 if side<0 else 1) as MeshInstance3D
+		var points: PackedVector3Array = face.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		check(points.size()==2*path.count(),label+" support size")
+		for i in path.count():
+			var y := path.positions[i].y-.008
+			if bank_at_melco:
+				y+=TrackCatalog.Melco.crossfall(path,i)*(path.rail(i,side)+.12)*side
+			var error := absf(points[2*i+int(side<0)].y-y)
+			if error>worst:
+				worst=error
+				where=i
+	print("SUPPORT ",label," sections ",path.count()," max error m ",worst," index ",where)
+	check(worst<.0002,label+" support height")
+	assembly.free()
+
+
 func _initialize() -> void:
+	for id in ["TRK-16","TRK-17"]:
+		var def := TrackCatalog.get_def(id)
+		inspect_support(TrackCatalog.build_path(def),id)
+		inspect_support(TrackCatalog.build_path(def,true),id+"-REV")
 	var f := TrackCatalog.build_path(TrackCatalog.MACAU)
 	var r := TrackCatalog.build_path(TrackCatalog.MACAU,true)
+	inspect_support(f,"TRK-15",true)
 	var minimum := INF
 	var jumps := 0
 	var folds := 0

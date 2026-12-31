@@ -87,7 +87,7 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	Grove.cells(track, woods, "GuiaHill", canopy)
 	track.set_meta("shutter_materials", [canopy, track.get_meta("road_material")])
 	var forward := path.reversed() if def.get("reverse_sun", false) else path
-	_road_support(track, forward)
+	_road_support(track, forward, true)
 	_grid(track, path)
 	TrackCatalog.Melco.install(track, forward)
 	_safety_screen(track, forward, theme)
@@ -399,7 +399,8 @@ static func _stone() -> ShaderMaterial:
 
 ## The two arms overhang the same ground cells at Melco. A continuous
 ## retaining face meets the edge of the upper deck, even in the return view.
-static func _road_support(track: Node3D, path: TrackPath) -> void:
+## The Hong Kong routes also use these walls, without the Melco bank.
+static func _road_support(track: Node3D, path: TrackPath, bank_at_melco := false) -> void:
 	var material := _stone()
 	for side: float in [-1.0, 1.0]:
 		var st := SurfaceTool.new()
@@ -407,7 +408,8 @@ static func _road_support(track: Node3D, path: TrackPath) -> void:
 		for i in path.count():
 			var normal := path.right(i) * side
 			var top := path.positions[i] + normal * (path.rail(i,side) + 0.12)
-			top.y += TrackCatalog.Melco.crossfall(path,i)*(path.rail(i,side)+.12)*side
+			if bank_at_melco:
+				top.y += TrackCatalog.Melco.crossfall(path,i)*(path.rail(i,side)+.12)*side
 			for j in 2:
 				var depth := j if side > 0.0 else 1-j
 				st.set_uv(Vector2(path.distance_at(i), 1.0-depth))
