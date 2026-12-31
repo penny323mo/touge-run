@@ -1,0 +1,83 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "views": [
+    {
+      "width": 390,
+      "scroll": 390,
+      "heading": "江戶橋前 · 街道日照",
+      "x": 16,
+      "y": 136.828125,
+      "w": 358,
+      "h": 165.4375,
+      "images": [
+        "tokyo/4c88a0a4e064b29cf0af.png",
+        "tokyo/96af4014b9e43d4a50aa.png"
+      ],
+      "cut": 77,
+      "original": "tokyo/4c88a0a4e064b29cf0af.png"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "heading": "江戶橋前 · 街道日照",
+      "x": 16,
+      "y": 136.828125,
+      "w": 288,
+      "h": 133.078125,
+      "images": [
+        "tokyo/4c88a0a4e064b29cf0af.png",
+        "tokyo/96af4014b9e43d4a50aa.png"
+      ],
+      "cut": 77,
+      "original": "tokyo/4c88a0a4e064b29cf0af.png"
+    },
+    {
+      "width": 568,
+      "scroll": 568,
+      "heading": "江戶橋前 · 街道日照",
+      "x": 16,
+      "y": 18.703125,
+      "w": 378,
+      "h": 174.671875,
+      "images": [
+        "tokyo/4c88a0a4e064b29cf0af.png",
+        "tokyo/96af4014b9e43d4a50aa.png"
+      ],
+      "cut": 77,
+      "original": "tokyo/4c88a0a4e064b29cf0af.png"
+    },
+    {
+      "width": 844,
+      "scroll": 844,
+      "heading": "江戶橋前 · 街道日照",
+      "x": 16,
+      "y": 5,
+      "w": 654,
+      "h": 302.21875,
+      "images": [
+        "tokyo/4c88a0a4e064b29cf0af.png",
+        "tokyo/96af4014b9e43d4a50aa.png"
+      ],
+      "cut": 76,
+      "original": "tokyo/4c88a0a4e064b29cf0af.png"
+    }
+  ],
+  "loaded": [
+    "/touge-run/tokyo/96af4014b9e43d4a50aa.png",
+    "/touge-run/tokyo/4c88a0a4e064b29cf0af.png",
+    "/touge-run/tokyo/7d56306fd2f0498c2764.png",
+    "/touge-run/tokyo/36b31dadfacb829bb010.png",
+    "/touge-run/tokyo/e3a2c72c9c15a4b1ca55.png",
+    "/touge-run/tokyo/87511ca3505709878cdd.png",
+    "/touge-run/tokyo/810b04dcd1b09abf6eb5.png",
+    "/touge-run/tokyo/6b08a2a594cf5f005592.png",
+    "/touge-run/tokyo/384e5bfaeeaff508eca7.png",
+    "/touge-run/tokyo/a755753c93f027d1092d.png",
+    "/touge-run/tokyo/65ad2593ff4792cd8903.png",
+    "/touge-run/tokyo/c03b50ec5062947f0e3c.png",
+    "/touge-run/tokyo/1d3618aefc0eaa108460.png",
+    "/touge-run/tokyo/af57498e827b10f9dc4f.png"
+  ],
+  "errors": []
+}

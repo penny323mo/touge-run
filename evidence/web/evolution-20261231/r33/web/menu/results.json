@@ -1,0 +1,403 @@
+{
+  "hash": "07bce230efc3f07dad5135bef62e04fbced0113b6328721a91de533a3a5f28c5",
+  "built": "2026-12-31T15:26:05Z",
+  "checks": [
+    {
+      "id": "sprint",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_sprint.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_roadster.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_liner.pck"
+      ],
+      "pixels": {
+        "road": 98966,
+        "restore": 0,
+        "livery": 3471,
+        "reapply": 0
+      },
+      "race": {
+        "car": "sprint",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "roadster",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_roadster.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_apex.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_sprint.pck"
+      ],
+      "pixels": {
+        "road": 102765,
+        "restore": 0,
+        "livery": 1145,
+        "reapply": 0
+      },
+      "race": {
+        "car": "roadster",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "apex",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_apex.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_vector.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_roadster.pck"
+      ],
+      "pixels": {
+        "road": 101899,
+        "restore": 0,
+        "livery": 1756,
+        "reapply": 0
+      },
+      "race": {
+        "car": "apex",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "vector",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_vector.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_kart.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_apex.pck"
+      ],
+      "pixels": {
+        "road": 101410,
+        "restore": 0,
+        "livery": 1291,
+        "reapply": 0
+      },
+      "race": {
+        "car": "vector",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "kart",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_kart.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_formula.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_vector.pck"
+      ],
+      "pixels": {
+        "road": 104757,
+        "restore": 0,
+        "livery": 1859,
+        "reapply": 0
+      },
+      "race": {
+        "car": "kart",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "formula",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_formula.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_grandprix.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_kart.pck"
+      ],
+      "pixels": {
+        "road": 104184,
+        "restore": 0,
+        "livery": 1717,
+        "reapply": 0
+      },
+      "race": {
+        "car": "formula",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "grandprix",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_grandprix.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_moto.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_formula.pck"
+      ],
+      "pixels": {
+        "road": 105207,
+        "restore": 0,
+        "livery": 1357,
+        "reapply": 0
+      },
+      "race": {
+        "car": "grandprix",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "moto",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_moto.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_grandprix.pck"
+      ],
+      "pixels": {
+        "road": 102448,
+        "restore": 0
+      },
+      "race": {
+        "car": "moto",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "gt",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_coupe.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_moto.pck"
+      ],
+      "pixels": {
+        "road": 103316,
+        "restore": 0
+      },
+      "race": {
+        "car": "gt",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "coupe",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_coupe.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_muscle.pck",
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_coupe.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_muscle.pck"
+      ],
+      "pixels": {
+        "road": 99727,
+        "restore": 0,
+        "livery": 4239,
+        "paint": 14976,
+        "reload": 0,
+        "reapply": 0
+      },
+      "race": {
+        "car": "coupe",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "muscle",
+      "seen": [
+        "/touge-run/views/1910b32fa58f1fb04cea.jpg",
+        "/touge-run/views/21c864ac634257270372.jpg",
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_muscle.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_sedan.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_coupe.pck"
+      ],
+      "pixels": {
+        "road": 99894,
+        "restore": 0,
+        "livery": 2418,
+        "reapply": 0
+      },
+      "race": {
+        "car": "muscle",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "sedan",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_sedan.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_tofu.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_muscle.pck"
+      ],
+      "pixels": {
+        "road": 98601,
+        "restore": 0,
+        "livery": 2287,
+        "reapply": 0
+      },
+      "race": {
+        "car": "sedan",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "tofu",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_tofu.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_hyper.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_sedan.pck"
+      ],
+      "pixels": {
+        "road": 99100,
+        "restore": 0,
+        "retract": 2033,
+        "raised": 0
+      },
+      "race": {
+        "car": "tofu",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "hyper",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_hyper.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_pod.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_tofu.pck"
+      ],
+      "pixels": {
+        "road": 103136,
+        "restore": 0,
+        "livery": 977,
+        "reapply": 0
+      },
+      "race": {
+        "car": "hyper",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "pod",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_pod.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_liner.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_hyper.pck"
+      ],
+      "pixels": {
+        "road": 97959,
+        "restore": 0,
+        "livery": 3765,
+        "reapply": 0
+      },
+      "race": {
+        "car": "pod",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "liner",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_liner.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_sprint.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_pod.pck"
+      ],
+      "pixels": {
+        "road": 99662,
+        "restore": 0,
+        "livery": 2938,
+        "reapply": 0
+      },
+      "race": {
+        "car": "liner",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "malformed",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck"
+      ]
+    },
+    {
+      "id": "race",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_coupe.pck"
+      ],
+      "race": {
+        "car": "coupe",
+        "track": "TRK-01",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "daily",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_coupe.pck"
+      ],
+      "race": {
+        "car": "coupe",
+        "track": "RALLY",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    },
+    {
+      "id": "drift-roadster",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/course_trk02.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_roadster.pck"
+      ],
+      "race": {
+        "car": "roadster",
+        "track": "TRK-02",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": true
+      }
+    },
+    {
+      "id": "drift-moto",
+      "seen": [
+        "/touge-run/g_5f1cae89_1798730765436348000.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/course_trk02.pck",
+        "/touge-run/packs/g_5f1cae89_1798730765436348000/car_moto.pck"
+      ],
+      "race": {
+        "car": "moto",
+        "track": "TRK-02",
+        "version": "2026-12-31T15:26:05Z",
+        "drift": false
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,9 @@
+OPPONENT sprint sprint TRK-02 rev true rain seconds 76.5499999999969 speed 121.144111633301 hits 0 maxStep 1 distance 1603.47843242334 passed true
+OPPONENT roadster roadster TRK-02 rev true rain seconds 73.2999999999971 speed 137.190000915527 hits 0 maxStep 1 distance 1603.47843242334 passed true
+OPPONENT apex vector TRK-02 rev true rain seconds 71.6333333333306 speed 156.108430480957 hits 0 maxStep 1 distance 1603.47843242334 passed true
+OPPONENT vector apex TRK-02 rev true rain seconds 71.6666666666639 speed 154.766903686523 hits 0 maxStep 1 distance 1603.47843242334 passed true
+OPPONENT kart kart TRK-02 rev true rain seconds 76.8999999999969 speed 112.122180175781 hits 0 maxStep 1 distance 1603.47843242334 passed true
+OPPONENT formula formula TRK-02 rev true rain seconds 71.0833333333306 speed 166.402345275879 hits 0 maxStep 1 distance 1603.47843242334 passed true
+OPPONENT grandprix grandprix TRK-02 rev true rain seconds 69.966666666664 speed 190.237829589844 hits 0 maxStep 1 distance 1603.47843242334 passed true
+OPPONENT moto moto TRK-02 rev true rain seconds 70.1499999999973 speed 178.619677734375 hits 0 maxStep 1 distance 1603.47843242334 passed true
+OPPONENT failures 0

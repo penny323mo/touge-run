@@ -1,0 +1,51 @@
+{
+  "id": "formula-tokyo",
+  "engine": "27.2",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "hash": "07bce230efc3f07dad5135bef62e04fbced0113b6328721a91de533a3a5f28c5",
+  "sample": {
+    "track": "TRK-18",
+    "car": "formula",
+    "game": "2026-12-31T15:26:05Z",
+    "valid": true,
+    "speed": 53.76,
+    "hits": 0,
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "marks": {
+      "engine": 5172,
+      "packs": 10752,
+      "scene": 10920,
+      "built": 11487,
+      "warmed": 22985,
+      "driving": 25989
+    }
+  },
+  "packs": [
+    [
+      "g_5f1cae89_1798730765436348000.pck",
+      200
+    ],
+    [
+      "city.pck",
+      200
+    ],
+    [
+      "course_trk18.pck",
+      200
+    ],
+    [
+      "car_formula.pck",
+      200
+    ]
+  ],
+  "errors": []
+}

@@ -1,0 +1,61 @@
+{
+  "game": "2026-12-31T15:26:05Z",
+  "query": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&dir=rev",
+  "engine": "webkit",
+  "version": "27.2",
+  "canvas": [
+    2532,
+    1170
+  ],
+  "steps": [
+    [
+      16,
+      {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      }
+    ]
+  ],
+  "first": {
+    "fx": true,
+    "glow": false,
+    "msaa": 2,
+    "render_scale": 1,
+    "shadows": false
+  },
+  "last": {
+    "fx": true,
+    "glow": false,
+    "msaa": 2,
+    "render_scale": 1,
+    "shadows": false
+  },
+  "go": 8839,
+  "finish": 374638,
+  "rendered_ms": 374571,
+  "frames": 22456,
+  "avg": 59.95,
+  "low1": 43.65,
+  "p95": 20,
+  "p99": 21,
+  "max": 99,
+  "over25": 10,
+  "over50": 4,
+  "shader_links": 0,
+  "wall_hits": 0,
+  "errors": [],
+  "host_samples": 372,
+  "host_busy_mean_pct": 71.92,
+  "host_busy_p95_pct": 99.9,
+  "busy_over90": 202,
+  "swap_in_pages": 25736,
+  "swap_out_pages": 12040,
+  "pacing_gate": true,
+  "quality_held": true,
+  "stalls_during_busy_or_swapout": 3,
+  "stalls_in_other_intervals": 1,
+  "swapout_mib": 188.12
+}

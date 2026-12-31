@@ -1,0 +1,9 @@
+OPPONENT sprint sprint TRK-18 rev false  seconds 410.149999999956 speed 174.634565734863 hits 0 maxStep 1 distance 13870.5941981728 passed true
+OPPONENT roadster roadster TRK-18 rev false  seconds 386.516666666644 speed 197.630255126953 hits 0 maxStep 1 distance 13870.5941981728 passed true
+OPPONENT apex vector TRK-18 rev false  seconds 370.133333333325 speed 215.649261474609 hits 0 maxStep 1 distance 13870.5941981728 passed true
+OPPONENT vector apex TRK-18 rev false  seconds 371.449999999991 speed 213.500390625 hits 0 maxStep 1 distance 13870.5941981728 passed true
+OPPONENT kart kart TRK-18 rev false  seconds 465.133333333239 speed 113.508180999756 hits 0 maxStep 1 distance 13870.5941981728 passed true
+OPPONENT formula formula TRK-18 rev false  seconds 364.649999999997 speed 226.630796813965 hits 0 maxStep 1 distance 13870.5941981728 passed true
+OPPONENT grandprix grandprix TRK-18 rev false  seconds 354.700000000006 speed 258.483279418945 hits 0 maxStep 1 distance 13870.5941981728 passed true
+OPPONENT moto moto TRK-18 rev false  seconds 357.783333333337 speed 238.764358520508 hits 0 maxStep 1 distance 13870.5941981728 passed true
+OPPONENT failures 0

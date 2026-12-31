@@ -1,0 +1,88 @@
+{
+  "commit": "5f1cae894e28ed40218c1d45f81bd19a1136f3af",
+  "base_bytes": 25677816,
+  "events": {
+    "trk15": {
+      "count": 14,
+      "size": 26825940,
+      "files": {
+        "game/assets/models/trk15_arcades.res": "c455030b6c9d0ff10fff830732040541fde1f8915847a7d4ae11e2cec5f77dc0",
+        "game/assets/models/trk15_district.res": "cb4c792c8844280f9e9a56f8d6354aaf40b0d9a9b5256659725d895804c0462a",
+        "game/assets/models/trk15_dusk_facets.res": "a5f11c83fb8c462b248671cd193de7c3f10837e4f46128c799f60bd5e41defd0",
+        "game/assets/models/trk15_facets.res": "6cec4f1347b4393b95e732fbf57a1a7166debb7cafb0d493e7b7c52f5615ff6b",
+        "game/assets/models/trk15_landmarks.res": "14e8a0425329116da2f5e69431117229073634d34d082e1cbe9523f24277a6dd",
+        "game/assets/models/trk15_light.res": "7ea6b2e465377f48704faf90a2960ecb49569e95848cf495a67405f63169ad2a",
+        "game/assets/models/trk15_lit_facets.res": "77d1367edbb1014535b75a508bc331c871e2470b1a78701944bc44a37d7e16ee",
+        "game/assets/models/trk15_plan.res": "8fb208a230511ffa1aae094dbdc7c069a4cf73e80ce61bda3d3172d7b4994d9c",
+        "game/assets/models/trk15_porches.res": "53284cc58c9fc9ba94b0d80358d9f9a72549869006e5d8fe7cfb0ec033e32c02",
+        "game/assets/models/trk15_sun_dawn.res": "34dd41bbae48455834ae705b213811eb9fa5ea2ad79795ea0ed6454c30907aff",
+        "game/assets/models/trk15_sun_day.res": "54b83362d73438a5fec112c38d07016151274794d2aacc8da81ef612f3cd37b3",
+        "game/assets/models/trk15_sun_dusk.res": "72d0509c836a2fa86e85790bc465822ef7d4311e361fdd772a09d6b6b6347f26",
+        "game/assets/models/trk15_terrain.res": "14fb5a3bc78a905f58eec53cf08087855869f172ff233f138a99225d9408e679",
+        "game/assets/models/trk15_woods.res": "ca78974361fdbce5e34dcf7a20b322beb3d5ccd91856a9891e122621fac33988"
+      }
+    },
+    "trk16": {
+      "count": 15,
+      "size": 15057456,
+      "files": {
+        "game/assets/models/trk16_district.res": "136f573101d56db0a141779bce8623e168a08f040f78e9bc1d1bdeb91a4357b6",
+        "game/assets/models/trk16_hills.res": "58e17d92e7624250455c8c5da8384e4747ad9746f5d3906b605ede63a5cbe229",
+        "game/assets/models/trk16_landmarks.res": "55136bb816f9c0828f11afbd685d3867bb904858f6a51859eb1b8dce1b9ef132",
+        "game/assets/models/trk16_light.res": "8c90eb50dff1d8335806ae51a9625f298b77b8349d669d9248511ab9e408afde",
+        "game/assets/models/trk16_markings.res": "995289f9d341fc56a5159e5c6e4a44b17ff614f6d5135aef348c8e0a15a486f4",
+        "game/assets/models/trk16_skyline.res": "ca8f5aabc2ca528d83f7bb9ac92640b09cd8bbd21480591f81106360d6ffe64b",
+        "game/assets/models/trk16_street.res": "33b437af8f4486a0198c957037a10cfcf22bbda6cef6c553b62b50a705645ca5",
+        "game/assets/models/trk16_structures.res": "e13793139ad120738c30def5d4cd990936e0482d65e52bd336b6cd8d2be40622",
+        "game/assets/models/trk16_sun_dawn.res": "30ddaacf7b24ba3fe2bfe63757763d6a8f7d7d547eb4b4402ec67bb42c19aef6",
+        "game/assets/models/trk16_sun_day.res": "14c360bd53782abe27e20c606c535b7d3b60b3ac7fb303242ee47f848e745ca6",
+        "game/assets/models/trk16_sun_dusk.res": "6423c8d9ad75e0397558d8af85260d8d26f6247698a6ae1fe831639ddbf2d732",
+        "game/assets/models/trk16_terrain.res": "927e14ae2210cc77dd1f2db9e02d2a097f9a2f3bb92b1efffd08cd8478319150",
+        "game/assets/models/trk16_tunnel.res": "fa87d32d309a3978409b76bdbba14295ee864d8f6dfe892a8edb47afb0e89b2c",
+        "game/assets/models/trk16_viaduct.res": "42582b60c0cc5af27517fba3ece301810e5b09c31e83dac234ef2ce9b443e649",
+        "game/assets/models/trk16_woods.res": "d0f9e4b16acb46e1ba87a6f7a43127e476d9f9e02a1febe2ab4d1e01d6a009ef"
+      }
+    },
+    "trk17": {
+      "count": 11,
+      "size": 11980448,
+      "files": {
+        "game/assets/models/trk17_district.res": "816e68bb05cbf4925dced56d105a024cd54e28c0d76b9c0f489308d27afa1bbc",
+        "game/assets/models/trk17_hills.res": "d8c7444ad883e8882f372472ab02d7dd56b6fdacae13275cf03cb03a824f1404",
+        "game/assets/models/trk17_landmarks.res": "baa36d26b41a85641e110565482de04f4b1ff13c73c345e3fb81975a7260b729",
+        "game/assets/models/trk17_markings.res": "5f9d1b5a7a132580c6f9634f18ed435e947ef81bf7b6a2de2a1bbd3d239165dd",
+        "game/assets/models/trk17_street.res": "9ed6af2f358cb3f2fe789e74a73d874a9218f494a02f618ae3f1c370d9c38432",
+        "game/assets/models/trk17_sun_dawn.res": "0e10835fd8e0dbc3e45cccb57d850a4ea9458cd74fd8510ceab7efca32123f26",
+        "game/assets/models/trk17_sun_day.res": "960f1157768937a6b5175da9f051be714fd29acae70939b413a9ce58cb4d27cc",
+        "game/assets/models/trk17_sun_dusk.res": "ac69cf1199091086f7984fcb2f4dc6b00afdbf1d35295ca8bb9d5d35e421929f",
+        "game/assets/models/trk17_terrain.res": "7f8ec9fba408d5ac65b01afae8ce8666d4b326274f3d03f669339efcece30dee",
+        "game/assets/models/trk17_understory.res": "43cdc9f626862d3321dd50b7137784f388005382a701ab3164446bc51d9a1d2a",
+        "game/assets/models/trk17_woods.res": "e498cd73021870fabdca8cdcb41065cf9f8ef23de7e354be94eaf8b733f9960c"
+      }
+    },
+    "trk18": {
+      "count": 18,
+      "size": 28684588,
+      "files": {
+        "game/assets/models/trk18_boards.res": "af7014cc166702c5c0bfc46d9d0c07d5370c0029a30a9f27287453888acf1738",
+        "game/assets/models/trk18_bores.res": "d6cbf1a81a0bbfa199efd0e51b99c89f4119a870fe2e37532cb0d184b0b3ed68",
+        "game/assets/models/trk18_dawn_facets.res": "9918f7541bd8ef076f1582263e29f1032dc6d42bd3dbdd1cc38da5338a2ed385",
+        "game/assets/models/trk18_deck.res": "d76b195be489a753e36c9ea4507373d37ecdd46aa761b0c2ae70a6efcfaf6074",
+        "game/assets/models/trk18_district.res": "58b172980b2a8f0e5446c9abd415ef47814b5430fd14fc189168dbd1a8ea6f58",
+        "game/assets/models/trk18_dusk_facets.res": "438a6f812ffdf8ee752abcb1cbb82e3721ba144299a5e4f87357dd02ddd51662",
+        "game/assets/models/trk18_facets.res": "22fc3b6e592b5c1d503086061484205e3c414e963160ae42b4aa5e49b9d5688c",
+        "game/assets/models/trk18_guidance.res": "da2d6be3dc2c86f8d5c7348b2e6952dd86d94077fc09c66f4946dc2b25f76f0f",
+        "game/assets/models/trk18_landmarks.res": "11c1493548519d1482f86600b2cdaa71e8d28d9d63cae98b0c504584ed3789f5",
+        "game/assets/models/trk18_lit_facets.res": "b93ac9fcbba0407e169e9810e626c235232cf3f93f3031d99a8475c5cb54a26d",
+        "game/assets/models/trk18_return.res": "e3f7e7284f5ee7ee454a7a022f3d99e6d2809df5b9e6045572bc70a10af08702",
+        "game/assets/models/trk18_skyline.res": "fa730bdf17e76ad6c4595fbe5956dafd3cdde32e5c4a8d0bf0dcbbbcb2e7a361",
+        "game/assets/models/trk18_solar.res": "c30a0041dbc27b1f55df7c137adede7014a3ceb2e184e7d0557890cb03466ea6",
+        "game/assets/models/trk18_sun_dawn.res": "11af322413bdbcf56e53323b4cea4938e2830d2d2b7dd6e15b2bce9d6266326b",
+        "game/assets/models/trk18_sun_day.res": "6647962fb544d6eb3d112d13862ea9f9fa952b5bd3926e245e1f4078a7db04df",
+        "game/assets/models/trk18_sun_dusk.res": "1737c56666f77b1c3c949a790101240e2594371fdac88db6fe6de785f9df2c4c",
+        "game/assets/models/trk18_terrain.res": "3ecb3460d69b6025e74c5a58aebfdd8edf1db575a57a646cab56da54a398727b",
+        "game/assets/models/trk18_woods.res": "4c4d579a73f5777c8d8e3863171c2e239faec7edc4ff1bfde57c34e369eb6530"
+      }
+    }
+  }
+}

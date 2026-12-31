@@ -1,0 +1,25 @@
+{
+  "hash": "7a6123b2263af51493728dc50cd7b3b9c49366180e7b9a816160763f165cd43d",
+  "built": "2026-12-31T14:22:54Z",
+  "checks": [
+    {
+      "id": "gt",
+      "seen": [
+        "/touge-run/g_b84efc53_1798726974558441000.pck",
+        "/touge-run/packs/g_b84efc53_1798726974558441000/car_coupe.pck",
+        "/touge-run/packs/g_b84efc53_1798726974558441000/car_liner.pck"
+      ],
+      "pixels": {
+        "road": 103044,
+        "restore": 0
+      },
+      "race": {
+        "car": "gt",
+        "track": "TRK-01",
+        "version": "2026-12-31T14:22:54Z",
+        "drift": false
+      }
+    }
+  ],
+  "errors": []
+}

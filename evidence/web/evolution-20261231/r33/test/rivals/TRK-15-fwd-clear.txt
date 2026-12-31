@@ -1,0 +1,9 @@
+OPPONENT sprint sprint TRK-15 rev false  seconds 229.250000000075 speed 171.745202636719 hits 0 maxStep 1 distance 6119.00261462775 passed true
+OPPONENT roadster roadster TRK-15 rev false  seconds 216.416666666731 speed 200.082293701172 hits 0 maxStep 1 distance 6119.00261462775 passed true
+OPPONENT apex vector TRK-15 rev false  seconds 207.483333333391 speed 226.420697021484 hits 0 maxStep 1 distance 6119.00261462775 passed true
+OPPONENT vector apex TRK-15 rev false  seconds 208.150000000058 speed 223.730488586426 hits 0 maxStep 1 distance 6119.00261462775 passed true
+OPPONENT kart kart TRK-15 rev false  seconds 244.750000000087 speed 113.475819396973 hits 0 maxStep 1 distance 6119.00261462775 passed true
+OPPONENT formula formula TRK-15 rev false  seconds 204.633333333388 speed 239.648785400391 hits 0 maxStep 1 distance 6119.00261462775 passed true
+OPPONENT grandprix grandprix TRK-15 rev false  seconds 198.65000000005 speed 277.653790283203 hits 0 maxStep 1 distance 6119.00261462775 passed true
+OPPONENT moto moto TRK-15 rev false  seconds 200.000000000051 speed 253.306768798828 hits 0 maxStep 1 distance 6119.00261462775 passed true
+OPPONENT failures 0

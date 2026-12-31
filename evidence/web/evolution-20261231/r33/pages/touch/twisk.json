@@ -1,0 +1,55 @@
+{
+  "info": {
+    "id": "TRK-17",
+    "build": {
+      "build_id": "0.1.0-m0+5f1cae89",
+      "built_utc": "2026-12-31T15:26:05Z",
+      "commit": "5f1cae894e28ed40218c1d45f81bd19a1136f3af",
+      "dirty": false,
+      "godot": "4.7.2-stable (official)",
+      "mode": "release",
+      "pack_dir": "packs/g_5f1cae89_1798730765436348000/",
+      "version": "0.1.0-m0"
+    },
+    "initial": true
+  },
+  "log": [
+    {
+      "label": "pause",
+      "paused": true,
+      "line": true,
+      "phase": "RUNNING"
+    },
+    {
+      "label": "toggle",
+      "paused": true,
+      "line": false,
+      "phase": "RUNNING"
+    },
+    {
+      "label": "drive",
+      "paused": false,
+      "line": false,
+      "phase": "RUNNING"
+    },
+    {
+      "label": "restart",
+      "paused": false,
+      "line": false,
+      "phase": "COUNTDOWN"
+    },
+    {
+      "label": "new run",
+      "paused": false,
+      "line": false,
+      "phase": "RUNNING"
+    },
+    {
+      "label": "restore",
+      "paused": true,
+      "line": true,
+      "phase": "RUNNING"
+    }
+  ],
+  "errors": []
+}
