@@ -74,3 +74,11 @@ WebKit 27.2、iPhone 13 模擬視窗 844 × 390，3 倍像素、畫布 2532 × 1
 ## 驗收範圍
 
 玩法及模型屬本機通過。自動車手、關輔助進彎、正反向、觸控和七場 WebKit 記錄分開列出。客觀效能門檻通過，對偶發停頓的診斷為 PARTIAL PASS，真人操作及 AAA 畫質等值為 UNVERIFIED。以 GitHub Pages 正常讀回和仍開着的舊頁切換作最後的發行驗收。
+
+## GitHub Pages 實際讀回
+
+[發布記錄](pages/workflow.json)對應 [分支](pages/remote-refs.txt)的 `85efd81c`，遊戲源碼為 `c78f6f84`。從公開網址逐個讀回 [430 個檔案](pages/http.json)，沒有雜湊或下載錯誤。測試在沒有改寫網址或替代封包的情況下進行。
+
+- WebKit 27.2，844 × 390 視窗。由活動選單分別進入[尖東](pages/special_launch/harbour.json)、[荃錦](pages/special_launch/twisk.json)及[東望洋](pages/special_launch/macau.json)。三次分別載入相應的單一賽道封包，讀到 43.98、42.15 及 44.05 km/h。[尖東出發](pages/special_launch/harbour-moving.png) · [荃錦出發](pages/special_launch/twisk-moving.png) · [澳門出發](pages/special_launch/macau-moving.png)
+- 三條路線驗證暫停、輔助線選項、繼續及重新開始。[香港海旁](pages/touch/harbour.json) · [荃錦公路](pages/touch/twisk.json) · [澳門](pages/touch/macau.json)。換版前開啟的[舊頁](pages/handoff/handoff.json)於新版本發布後仍能載入原有內容包，跑到 44.05 km/h。
+- [主頁](pages/home/launcher.json)、[晴天](pages/day/direct-lap.json)及[夜間](pages/night/direct-lap.json)均留有操作紀錄。[WebKit](pages/studies/webkit.json)和[Chromium](pages/studies/chromium.json)核對研究頁，包括 130 幅相片。這些是頁面及短程操作檢查，完整圈速度數據見上方，實體手機仍未驗收。

@@ -1,0 +1,23 @@
+SCREEN posts 3035 gap intrusions 0 section errors 0
+CONTACT gt reverse false samples 12475 Melco 435 peak m 0.04605102539062 step m 0.04182243347168 full lap step m 0.04182243347168 air 0 missed 0
+PANELS TRK-15 gt gates [1, 0, 2, 3] signal (999.5756, 9.156328, -725.0901) finish (1053.333, 9.349091, -720.0737)
+RUN TRK-15 gt time 208433 valid true splits [59416, 140166] hits 0 resets 0 max step 1 min lateral margin 1.9650084066391
+GRID [3, 2, 1, 0] restart 2
+SCREEN posts 3035 gap intrusions 0 section errors 0
+CONTACT tofu reverse false samples 12651 Melco 455 peak m 0.05055999755859 step m 0.03975486755371 full lap step m 0.04140853881836 air 0 missed 0
+PANELS TRK-15 tofu gates [1, 0, 2, 3] signal (999.5756, 9.156328, -725.0901) finish (1053.333, 9.349091, -720.0737)
+RUN TRK-15 tofu time 211366 valid true splits [60149, 141916] hits 0 resets 0 max step 1 min lateral margin 1.94996104001999
+GRID [3, 2, 1, 0] restart 2
+SCREEN posts 3035 gap intrusions 0 section errors 0
+CONTACT gt reverse true samples 12468 Melco 436 peak m 0.05402755737305 step m 0.03850746154785 full lap step m 0.04398918151855 air 0 missed 0
+PANELS TRK-15-REV gt gates [1, 0, 2, 3] signal (1150.892, 9.006659, -710.972) finish (1097.135, 9.305342, -715.9872)
+RUN TRK-15-REV gt time 208316 valid true splits [71699, 152416] hits 0 resets 0 max step 1 min lateral margin 1.90757658958435
+GRID [3, 2, 1, 0] restart 2
+SCREEN posts 3035 gap intrusions 0 section errors 0
+CONTACT tofu reverse true samples 12638 Melco 450 peak m 0.05691146850586 step m 0.03862571716309 full lap step m 0.04254913330078 air 0 missed 0
+PANELS TRK-15-REV tofu gates [1, 0, 2, 3] signal (1150.892, 9.006659, -710.972) finish (1097.135, 9.305342, -715.9872)
+RUN TRK-15-REV tofu time 211150 valid true splits [72866, 154466] hits 0 resets 0 max step 1 min lateral margin 1.92105976104736
+GRID [3, 2, 1, 0] restart 2
+NIGHT reverse false RG8 atlas (1536.0, 1536.0)
+NIGHT reverse true RG8 atlas (1536.0, 1536.0)
+GUIA errors 0

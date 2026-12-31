@@ -1,0 +1,5 @@
+MELCO DRIVE reverse false station 4659.24055296819 beyond centre 1.49147987365723 whole car m 9.47487244606018 minimum kph across old rail 31.2894264221191 margin 0.61519678394583 hits 0 resets 0 air 0 step 1
+MELCO EDGE reverse false ground samples 587 max gap m 0.05488395690918 height step m 0.0288200378418
+MELCO DRIVE reverse true station 4507.26532463103 beyond centre 1.2241735458374 whole car m 5.67379353841146 minimum kph across old rail 31.2447429656982 margin 0.99558146149865 hits 0 resets 0 air 0 step 1
+MELCO EDGE reverse true ground samples 589 max gap m 0.0658130645752 height step m 0.04658699035645
+MELCO driving errors 0

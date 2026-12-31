@@ -303,3 +303,7 @@
 ## R31　香港兩線及澳門髮夾彎
 
 [澳門回頭彎八組對照與勾邊測試](../../../evidence/web/evolution-20261231/melco/README.md) · [香港兩線畫面、物理、完整圈及觸控](../../../evidence/web/evolution-20261231/r31/README.md) · [實景及駕駛遊戲觀察](../hong-kong/DRIVING_REFERENCES.md) · [尖東現地資料](../hong-kong/HARBOUR_FIELD.md) · [荃錦現地資料](../hong-kong/TWISK_FIELD.md) · [封裝對照](../../../evidence/web/evolution-20261231/r31/test/packs.json) · [原生回歸](../../../evidence/web/evolution-20261231/r31/test/regression-c78f6f84.log)
+
+## R31.1　澳門髮夾彎接地
+
+[原賽道幾何](../../../evidence/web/evolution-20261231/melco/README.md) · [R31 正式網頁讀回](../../../evidence/web/evolution-20261231/r31/pages/http.json) · [R31.1 完整證據](../../../evidence/web/evolution-20261231/melco-grade/README.md) · [改前](../../../evidence/web/evolution-20261231/melco-grade/before/contact.png) · [改後](../../../evidence/web/evolution-20261231/melco-grade/after/contact.png) · [慢鏡](../../../evidence/web/evolution-20261231/melco-grade/compare/Melco-GT.mp4) · [圈速和接地](../../../evidence/web/evolution-20261231/melco-grade/test/compared.json) · [WebKit 幀時間](../../../evidence/web/evolution-20261231/melco-grade/test/laps.json)
