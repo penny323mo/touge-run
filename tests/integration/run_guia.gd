@@ -46,7 +46,7 @@ func run() -> void:
 			if not (lap.rail(i) >= 3.499 and lap.rail(i) <= 7.001 and lap.positions[i].distance_to(lap.positions[i+1]) < 2.1):
 				fail += 1
 			for side: int in [-1, 1]:
-				var edge := lap.positions[i] + lap.right(i) * side * (lap.rail(i) - .9)
+				var edge := lap.positions[i] + lap.right(i) * side * (lap.rail(i,side) - .9)
 				if absi(i - lap.nearest_index(edge, i)) > 1:
 					fail += 1
 		check(fail == 0, "samples or arm jumps %d" % fail)
@@ -302,7 +302,8 @@ func check_screen(track: Node, lap: TrackPath) -> void:
 			var foot := net_points[start]-lap.positions[i]
 			var elbow := net_points[start+1]-lap.positions[i]
 			var lip := net_points[start+2]-lap.positions[i]
-			if absf(foot.dot(toward)-lap.rail(i)-.16) > .01 or absf(elbow.y-2.94) > .01 or absf(lip.y-3.27) > .01 or lip.dot(toward)<lap.rail(i)-.11:
+			var actual_width := lap.rail(i,-1. if side==0 else 1.)
+			if absf(foot.dot(toward)-actual_width-.16) > .01 or absf(elbow.y-2.94) > .01 or absf(lip.y-3.27) > .01 or lip.dot(toward)<actual_width-.11:
 				miss += 1
 	check(miss == 0, "outward supports, inward return, consistent grade and centre clearance")
 	print("SCREEN posts ",frame_count," gap intrusions ",gaps," section errors ",miss)

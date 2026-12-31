@@ -285,6 +285,7 @@ func _district(lots: Array) -> void:
 	tier.begin(Mesh.PRIMITIVE_TRIANGLES)
 	preload("res://tools/guia/lisboa_stand.gd").new(self).build_tier(tier)
 	cells[Vector2i(101,1)] = tier
+	preload("res://tools/guia/track_boards.gd").new(self).build(cells,road)
 	var library := MeshLibrary.new()
 	for key: Vector2i in cells:
 		var st: SurfaceTool = cells[key]
@@ -295,6 +296,8 @@ func _district(lots: Array) -> void:
 		library.set_item_mesh(id,mesh)
 		if key == Vector2i(101,1):
 			library.set_item_name(id,"LisboaTier")
+		if key.x == 106:
+			library.set_item_name(id,"GuiaBanners"+str(key.y))
 		if key.x == 102 and key.y in [0,2]:
 			library.set_item_name(id,"Alameda" if key.y == 0 else "SaoFrancisco")
 	save_data(library, "district")
@@ -522,6 +525,9 @@ func _clear_frontage(old: TreeField) -> void:
 					omit=true
 		# One trunk intersected the recessed gate behind the mosque wall.
 		if Vector2(loc.x-721.8,loc.z+1320.7).length_squared()<.4:
+			omit=true
+		# One surveyed trunk lies in the open Lisboa escape lane.
+		if Vector2(loc.x+650.311,loc.z+290.696).length_squared()<.01:
 			omit=true
 		# The west crane stands on the plaza in race configuration.
 		if Vector2(loc.x+639.768,loc.z+306.864).length_squared()<.01:

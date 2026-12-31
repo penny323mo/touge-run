@@ -9,6 +9,7 @@ signal was_reset
 
 @export var spec: CarSpec
 var look: Dictionary = {}   ## {"body", "paint"} — see CarCatalog
+var runoff: LisboaRunoff
 var assist_path: TrackPath    ## optional: enables the road-following assist
 var assist_braking: bool = false   ## true on ticks where the corner-entry assist is slowing the car
 var _assist_idx: int = -1
@@ -293,10 +294,16 @@ func _physics_process(dt: float) -> void:
 	state.v_lat = v.dot(right)
 	var slope_accel := -GRAVITY * fwd.y if on_floor else 0.0
 
-	var assist_yaw := _assist_yaw()
+	# Do not aim for the apex or apply corner scrub on the escape road.
+	var off_line := in_runoff()
+	var assist_yaw := 0.0 if off_line else _assist_yaw()
 	var v_before := state.speed()
-	CarDynamics.step(state, spec, input_frame, dt, on_floor, slope_accel, assist_yaw, _inside_yaw_limit())
-	_corner_scrub(dt, v_before)
+	CarDynamics.step(state, spec, input_frame, dt, on_floor, slope_accel, assist_yaw, Vector2(-INF, INF) if off_line else _inside_yaw_limit())
+	if off_line:
+		assist_braking = false
+		_assist_idx = -1
+	else:
+		_corner_scrub(dt, v_before)
 
 	if on_floor:
 		_vy = 0.0
@@ -394,6 +401,10 @@ func _corner_scrub(dt: float, v_before: float) -> void:
 		state.v_fwd *= f
 		state.v_lat *= f
 		assist_braking = true
+
+
+func in_runoff() -> bool:
+	return runoff != null and runoff.contains(global_position)
 
 
 func scraping_wall() -> bool:

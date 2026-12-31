@@ -341,6 +341,7 @@ static func _guia_lap() -> TrackPath:
 			var pt: Array = samples[i % samples.size()]
 			p.positions.append(Vector3(pt[0], pt[1], pt[2]))
 			p.widths.append(pt[3])
+			p.extra_side.append(-LisboaRunoff.hotel_verge(i))
 			p.headings.append(pt[4])
 			p.curvature.append(pt[5])
 			p.segment_index.append(0)

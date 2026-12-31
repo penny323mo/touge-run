@@ -253,6 +253,8 @@ func _ready() -> void:
 	_base_spec = car.spec.duplicate() as CarSpec
 	car.look = CarCatalog.player_look(car_def)
 	car.assist_path = track_path
+	if track_def.get("guia",false):
+		car.runoff = get_node("Track").get_meta("runoff")
 	car.transform = spawn
 	car.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(car)
@@ -912,6 +914,7 @@ func _add_rival() -> void:
 	rival.spec = CarCatalog.make_spec(rival_def, float(theme["grip"]))
 	rival.look = CarCatalog.look(rival_def, paint)
 	rival.assist_path = track_path
+	rival.runoff = car.runoff
 	rival.transform = track_path.transform_at(net.room.grid_s(3 - net.room.seat) if net != null else 22.0, Rival.GRID_LATERAL * (-1.0 if net != null and net.room.seat == NetRoom.Seat.TWO else 1.0), 0.05)
 	if chase != null:
 		rival.transform = track_path.transform_at(track_path.distance_at(track_path.nearest_index(car.global_position)) + (-Chase.LEAD_HEAD_M if chase.lead else Chase.HEAD_M), 0.0, 0.05)
@@ -950,7 +953,7 @@ func _physics_process(dt: float) -> void:
 		var idx := track_path.nearest_index(car.global_position, _progress_index, 5, 12)
 		var alignment := cos(car.state.heading - track_path.headings[idx])
 		var side_speed := car.get_real_velocity().dot(track_path.right(idx))
-		if _flow.observe(dt, idx, car.telemetry, alignment, car.scraping_wall() or _wall_hit_pending, _lateral(car, idx), side_speed):
+		if _flow.observe(dt, idx, car.telemetry, alignment, car.in_runoff() or car.scraping_wall() or _wall_hit_pending, _lateral(car, idx), side_speed):
 			if series != null and series.rule.has("target"):
 				series.observe(car.telemetry.speed_kmh, 0, _flow.best, _flow.clean + _flow.slides)
 				hud.series_ready = series.target_reached()
@@ -1105,6 +1108,12 @@ func _add_car_lights() -> void:
 
 # The static city never enters Godot's real-time shadow pass. The
 # direction-specific atlas still shades the car and road on desktop.
+func _vehicle_cover(vehicle: ArcadeCar, index: int) -> float:
+	var p := vehicle.global_position
+	var strip := _sun_map.vehicle(track_path, index, p)
+	return strip if vehicle.runoff == null else vehicle.runoff.vehicle_cover(p, strip, track_path, index)
+
+
 func _uses_road_sun() -> bool:
 	return not shadows_on or track_def.get("guia",false)
 
@@ -1399,7 +1408,7 @@ func _on_frame(frame: VehicleInputFrame) -> void:
 		frame = _auto.drive(car)               # dev aid ?auto=1: the test autopilot drives (browser end-to-end checks)
 		if director.elapsed < _auto_hold:      # ?autohold=0.5: the autopilot leaves the line late (finish-gap tests)
 			frame = VehicleInputFrame.new()
-	elif ControlPrefs.brake_level > 0 and _brake_plan != null and director != null and not director.input_locked():
+	elif ControlPrefs.brake_level > 0 and not car.in_runoff() and _brake_plan != null and director != null and not director.input_locked():
 		frame = ControlPrefs.with_auto_brake(frame, _brake_plan.assist_pedals(_progress_index, car.state.speed()))
 	if _menu_open:
 		frame = VehicleInputFrame.new()          # online pause menu over a running race: hands off
@@ -1470,6 +1479,8 @@ func recover_car() -> void:
 	if director.phase != RaceDirector.Phase.RUNNING:
 		return
 	var s := maxf(track_path.distance_at(_progress_index) - 6.0, 0.0)
+	if car.in_runoff():
+		s = car.runoff.reset_station(track_path.distance_at(_progress_index),lap_length,reverse)
 	car.reset_to_spawn(TrackBuilder.spawn_transform(track_path, s))
 	camera.snap_to_target()
 	director.add_reset_penalty()
@@ -1904,7 +1915,7 @@ func _update_advice(delta: float) -> void:
 	hud.corner_cue = {}
 	var show_line := _line_road != null and ControlPrefs.racing_line
 	var next := Vector4.ZERO
-	if (ControlPrefs.corner_cues or show_line) and _brake_plan != null and director != null and director.phase == RaceDirector.Phase.RUNNING and car.state.v_fwd > 0:
+	if (ControlPrefs.corner_cues or show_line) and not car.in_runoff() and _brake_plan != null and director != null and director.phase == RaceDirector.Phase.RUNNING and car.state.v_fwd > 0:
 		var speed := car.state.speed()
 		var cue := _brake_plan.corner_cue(_progress_index, speed, director.finish_s)
 		if ControlPrefs.corner_cues:
@@ -2115,7 +2126,11 @@ func _process(delta: float) -> void:
 func _update_run(delta: float) -> void:
 	if track_path == null or director == null or get_tree().paused:
 		return
-	_progress_index = track_path.nearest_index(car.global_position, _progress_index)
+	# The clock keeps running. Never credit a corner or a checkpoint
+	# by projecting the escape road onto a different part of the lap.
+	var off_line := car.in_runoff()
+	if not off_line:
+		_progress_index = track_path.nearest_index(car.global_position, _progress_index)
 	var s := track_path.distance_at(_progress_index)
 	_progress = s / track_path.length
 	hud.map_progress = _progress
@@ -2133,9 +2148,9 @@ func _update_run(delta: float) -> void:
 			_play(_beep)
 		hud.lap_text = Loc.t("LAP %d / %d") % [lap, laps]
 	if _sun_map != null and _uses_road_sun():
-		car.sun_cover = _sun_map.vehicle(track_path, _progress_index, car.global_position)
+		car.sun_cover = _vehicle_cover(car, _progress_index)
 		if rival != null and rival_driver != null:
-			rival.sun_cover = _sun_map.vehicle(track_path, rival_driver.index, rival.global_position)
+			rival.sun_cover = _vehicle_cover(rival, rival_driver.index)
 	if _wet_lighting != null:
 		_wet_lighting.update(s, car, rival)
 	if (_shop_lights != null and fx_on) or track_def.get("guia", false):
@@ -2163,7 +2178,7 @@ func _update_run(delta: float) -> void:
 				rival.set_light_frame(track_path, rival_driver.index, TrackBuilder.tunnel_metres(track_path, track_def, rival_driver.index))
 			rival.update_sky_reflection(rival_inside, delta)
 	if _coach != null and director.phase == RaceDirector.Phase.RUNNING and (not _practising or _practice.corner > 0):
-		_coach.observe(s, int((director.elapsed + delta) * 1000.0), car.state.speed() * 3.6, _wall_hit_pending or car.scraping_wall())
+		_coach.observe(s, int((director.elapsed + delta) * 1000.0), car.state.speed() * 3.6, off_line or _wall_hit_pending or car.scraping_wall())
 	if series != null and director.phase == RaceDirector.Phase.RUNNING:
 		series.observe(car.telemetry.speed_kmh, chase.passes if chase != null else 0)
 		var failure := series.failure(director.final_ms(), director.resets)
@@ -2178,9 +2193,9 @@ func _update_run(delta: float) -> void:
 		if series == null and director.valid and stage == null and traffic == null and not drift_run and not _practising:
 			ghost_rec.record(director.elapsed, car.global_position, car.state.heading)
 		var t := car.telemetry
-		var lat := absf((car.global_position - track_path.positions[_progress_index]).dot(track_path.right(_progress_index)))
-		drift_score.update(delta, t.drift_state == "DRIFTING", t.slip_angle_deg, t.speed_kmh, _wall_hit_pending or car.scraping_wall(),
-			track_path.rail(_progress_index) - lat - car.spec.width * 0.5)
+		var lat := (car.global_position - track_path.positions[_progress_index]).dot(track_path.right(_progress_index))
+		drift_score.update(delta, t.drift_state == "DRIFTING", t.slip_angle_deg, t.speed_kmh, off_line or _wall_hit_pending or car.scraping_wall(),
+			track_path.rail(_progress_index,lat) - absf(lat) - car.spec.width * 0.5)
 		if drift_run:
 			var left := DriftRules.limit_s(_pace_ms()) - director.elapsed
 			hud.drift_left_s = maxf(left, 0.0)
@@ -2258,7 +2273,7 @@ func _update_ghost(running: bool) -> void:
 	if ghost_node == null:
 		_build_ghost()
 	var t := _ghost_time()
-	ghost_node.visible = running and t >= 0.0 and t <= ghost_play.duration() + 0.5
+	ghost_node.visible = running and not car.in_runoff() and t >= 0.0 and t <= ghost_play.duration() + 0.5
 	hud.ghost_visible = ghost_node.visible
 	if not ghost_node.visible:
 		return
@@ -2283,7 +2298,7 @@ func _ghost_time() -> float:
 
 
 func _ghost_gap() -> float:
-	if ghost_play == null or director == null or director.phase != RaceDirector.Phase.RUNNING or director.elapsed < 1.0:
+	if ghost_play == null or director == null or director.phase != RaceDirector.Phase.RUNNING or director.elapsed < 1.0 or car.in_runoff():
 		return NAN
 	var t := _ghost_time()
 	if t < 0.0 or t > ghost_play.duration():

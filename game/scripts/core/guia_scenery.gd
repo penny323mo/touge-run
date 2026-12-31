@@ -92,6 +92,8 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	_safety_screen(track, forward, theme)
 	_furniture(track, forward)
 	_lisboa(track, forward, theme.get("rain",false))
+	var runoff := track.get_meta("runoff") as LisboaRunoff
+	runoff.install(track)
 
 
 ## The two compressed images live in course_trk15.pck. The world origin is
@@ -108,9 +110,12 @@ static func _install_light(track: Node3D, theme: Dictionary) -> void:
 	var channel := Vector3.ZERO
 	if RoadSun.available(theme):
 		channel = {"day": Vector3.RIGHT, "dusk": Vector3.UP, "dawn": Vector3.BACK}[RoadSun.light_key(theme)]
+	var pavement := survey.pavement
+	var bay := track.get_meta("runoff") as LisboaRunoff
+	bay.set_horizon(pavement, survey.uv, channel)
 	var params := {
 		"city_uv": survey.uv, "city_roofs": roofs, "sun_channel": channel,
-		"city_horizon": ImageTexture.create_from_image(survey.pavement),
+		"city_horizon": ImageTexture.create_from_image(pavement),
 	}
 	if theme.lamps_lit and track.has_meta("wet_lighting"):
 		var lamps: WetLighting = track.get_meta("wet_lighting")
@@ -339,10 +344,12 @@ static func _safety_screen(track: Node3D, forward: TrackPath, theme: Dictionary)
 		for i in count:
 			var s := forward.distance_at(i)
 			var outward := forward.right(i) * side
-			var base := forward.positions[i] + outward * forward.rail(i)
+			var base := forward.positions[i] + outward * forward.rail(i,side)
 			# Both arms at Melco share one low divider. The opening is in
 			# forward survey metres, even for a reverse run.
 			var gap := side > 0.0 and s > 4568.0 and s < 4620.0
+			if side < 0. and i > LisboaRunoff.FIRST and i < LisboaRunoff.LAST:
+				gap=true
 			for j in 3:
 				var inset := .16 if j < 2 else -.098
 				var height := .80 if j == 0 else (2.94 if j == 1 else 3.27)
@@ -394,7 +401,7 @@ static func _road_support(track: Node3D, path: TrackPath) -> void:
 		st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 		for i in path.count():
 			var normal := path.right(i) * side
-			var top := path.positions[i] + normal * (path.rail(i) + 0.12)
+			var top := path.positions[i] + normal * (path.rail(i,side) + 0.12)
 			for j in 2:
 				var depth := j if side > 0.0 else 1-j
 				st.set_uv(Vector2(path.distance_at(i), 1.0-depth))
@@ -573,8 +580,8 @@ static func set_grid_lights(track: Node, seconds: int) -> void:
 static func _lisboa_edge(path: TrackPath, metres: float, side: float, inset: float) -> Vector3:
 	var sample := metres / path.length * (path.count()-1)
 	var i := floori(sample)
-	var a := path.positions[i] + path.right(i)*side*(path.rail(i)-inset)
-	var b := path.positions[i+1] + path.right(i+1)*side*(path.rail(i+1)-inset)
+	var a := path.positions[i] + path.right(i)*side*(path.rail(i,side)-inset)
+	var b := path.positions[i+1] + path.right(i+1)*side*(path.rail(i+1,side)-inset)
 	return a.lerp(b, sample-i)
 
 
@@ -608,6 +615,8 @@ static func _lisboa(track: Node3D, path: TrackPath, wet: bool) -> void:
 		for part in 4:
 			var a := s+part*.25
 			var b := a+.25
+			if b+.56>path.distance_at(LisboaRunoff.FIRST) and a<path.distance_at(LisboaRunoff.LAST):
+				continue
 			_paint_quad(st, _lisboa_edge(path,a,-1,.17), _lisboa_edge(path,b,-1,.17),
 				_lisboa_edge(path,a+.56,-1,.17)+up*.87, _lisboa_edge(path,b+.56,-1,.17)+up*.87, shade,a,.25)
 			_paint_quad(st, _lisboa_edge(path,a+.56,-1,.17)+up*.87, _lisboa_edge(path,b+.56,-1,.17)+up*.87,

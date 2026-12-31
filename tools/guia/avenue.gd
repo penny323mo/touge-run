@@ -602,6 +602,7 @@ func crossing(cells: Dictionary) -> void:
 	_overpass(spans.z, spans.w)
 	_begin(cells,1)
 	_lisboa_arcade()
+	_hotel_paving()
 	_begin(cells,2)
 	_gallery(Vector2(-651.78,-373.43),Vector2(-681.02,-369.19),9.7)
 	_viaduct()
@@ -657,11 +658,13 @@ func _overpass(x: float, deck: float) -> void:
 	var spec := GuiaScenery.DECK
 	var u := Vector2(spec.y,1.).normalized()
 	var mid := Vector2(x,spec.x)
+	var screens := preload("res://tools/guia/race_screens.gd").new(writer)
 	var last := mid-88.*u
 	var y := 2.
 	for end: Vector2 in [Vector2(-65,3.4),Vector2(-38,6.66),Vector2(-spec.w,deck),Vector2(spec.w,deck),Vector2(40,6.85),Vector2(71,3.19),Vector2(118,1.45)]:
 		var pt := mid+u*end.x
 		_span(last,pt,y,end.y,spec.z,end.x==spec.w)
+		screens.hang(st,last,pt,y,end.y,mid,spec,x==GuiaScenery.CROSSINGS.x)
 		if absf(end.x)<=40.:
 			_pier(pt,u,end.y,spec.z)
 		last=pt
@@ -1492,6 +1495,11 @@ func _lisboa_arcade() -> void:
 		# return narrows as it approaches the pedestrian bridge.
 		var w := clampf(7.25+float(i)*.46,7.25,10.36)
 		var v := minf(w+.46,10.36)
+		# The west return runs alongside the escape lane. Narrow the
+		# outer footway continuously, leaving both hotel doors in place.
+		if i>=13:
+			w=maxf(7.4,10.36-float(i-13))
+			v=maxf(7.4,10.36-float(i-12))
 		var start := a+centre.direction_to(a)*w if curved else a+n*w
 		var end := b+centre.direction_to(b)*v if curved else b+n*v
 		var p := _xyz(start,3.58)
@@ -1608,7 +1616,7 @@ func _lisboa_arcade() -> void:
 		if j in [3,4,5]:
 			continue
 		var n := Vector2.from_angle((j+.5)*PI/18.)
-		var p := centre+n*(r+7.91)
+		var p := centre+n*(r+7.46)
 		var u := Vector2(-n.y,n.x)
 		_rib(p-u*2.43,p+u*2.43,3.17,4.08,.35,FACING)
 		_rib(p-u*2.41,p+u*2.41,4.,4.27,.46,ivory)
@@ -1654,3 +1662,22 @@ func _hedge(p: Vector2,u: Vector2,y: float,length: float,width: float,seed_id: i
 		st.add_vertex(left)
 		st.add_vertex(right)
 		st.add_vertex(_xyz(p,y+height))
+
+
+# Stone apron between the curved entrance steps and the race fence.
+# The slabs terminate below the outer rail. A radial seam closes the
+# two directions without leaving a dirt wedge across the front door.
+func _hotel_paving() -> void:
+	for i in 39:
+		var a:=Vector2.from_angle(PI*.5*i/39.)
+		var b:=Vector2.from_angle(PI*.5*(i+1)/39.)
+		var inside:=LisboaRunoff.HOTEL+a*25.5
+		var end:=LisboaRunoff.HOTEL+b*25.5
+		var r:=LisboaRunoff.RADII-Vector2(.023,.025)
+		var p:=LisboaRunoff.HOTEL+a*r
+		var q:=LisboaRunoff.HOTEL+b*r
+		_quad(_xyz(inside,3.545),_xyz(p,3.545),_xyz(q,3.545),_xyz(end,3.545),TRAVERTINE)
+		_quad(_xyz(p,3.545),_xyz(p,1.85),_xyz(q,1.85),_xyz(q,3.545),BASALT)
+		_beam(p-a*.24,q-b*.24,3.547,3.547,.17,.014,CHAMPAGNE)
+		if i%4==0:
+			_beam(inside,p-a*.41,3.546,3.546,.051,.013,BASALT)

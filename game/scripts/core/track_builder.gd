@@ -44,6 +44,8 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	track.name = "Track"
 	root.add_child(track)
 	_def = def
+	if def.get("guia",false):
+		track.set_meta("runoff",LisboaRunoff.new(path,def.get("reverse_sun",false)))
 	var hw := TrackCatalog.ROAD_WIDTH * 0.5
 	_road(track, path, hw, theme, def)
 	RoadSun.install(track, def, path, theme)
@@ -556,6 +558,8 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 	var line := PackedVector2Array()
+	var guia: bool = course.get("guia",false)
+	var rev: bool = course.get("reverse_sun",false)
 	if uv_metres and not course.is_empty():
 		line = RacingLine.profile(path, course.get("circuit", false))
 	for i in path.count():
@@ -572,15 +576,21 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 				var attack := absf(path.curvature[(i+12)%lap]) * .71
 				var exit_load := absf(path.curvature[posmod(i-4,lap)]) * .58
 				corner_load = smoothstep(.006,.042,maxf(absf(path.curvature[i]),maxf(attack,exit_load)))
-			st.set_color(Color(0.5 + line[i].x * 0.25, line[i].y, corner_load))
+			var width_code := 1.0
+			if guia:
+				width_code -= absf(path.extra_side[i])*.0625
+			st.set_color(Color(0.5 + line[i].x * 0.25, line[i].y, corner_load, width_code))
 		var s := path.distance_at(i) + path.uv_offset
 		if uv_metres and course.has("tunnels"):
 			# Interpolate the wet/dry transition at the portal per vertex. A wet
 			# approach remains visible from the dry interior and vice versa.
 			st.set_uv2(Vector2(1.0 if TrackCatalog.in_tunnel(course, s, -3.0) else 0.0, tunnel_metres(path, course, i)))
 		if uv_metres and not path.widths.is_empty():
-			lat_b = path.rail(i) + 0.15
-			lat_a = -lat_b
+			lat_b = path.rail(i,1.) + 0.15
+			lat_a = -path.rail(i,-1.) - 0.15
+			if guia and LisboaRunoff.portal(path,rev,i,1. if rev else -1.):
+				if rev: lat_b -= .15
+				else: lat_a += .15
 			st.set_uv2(Vector2(0.0, path.rail(i)))
 		# right edge first: clockwise from above = Godot front face
 		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
@@ -664,6 +674,8 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	track.set_meta("rail_material", rail_material)
 	if circuit and path.widths.is_empty():
 		_catch_fence(track, path)
+	var open := track.has_meta("runoff")
+	var rev: bool = _def.get("reverse_sun",false)
 	var post_xf: Array[Transform3D] = []
 	var refl_xf: Array[Transform3D] = []
 	# Inward projection and height, in metres. Keep collision clearances
@@ -681,15 +693,16 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		var np := profile.size()
 		for i in path.count():
-			var base := path.positions[i] + path.right(i) * path.rail(i) * side
+			var base := path.positions[i] + path.right(i) * path.rail(i,side) * side
 			var inward := -path.right(i) * side
 			var station := path.distance_at(i)
 			if not path.widths.is_empty() and _def.get("reverse_sun",false):
 				station = path.length-station
 			for k in np:
 				st.set_uv(Vector2(station + path.uv_offset, float(profile[k][1])))
-				st.set_uv2(Vector2(path.distance_at(i), side * path.rail(i)))
+				st.set_uv2(Vector2(path.distance_at(i), side * path.rail(i,side)))
 				st.add_vertex(base + inward * float(profile[k][0]) + Vector3.UP * float(profile[k][1]))
+			if open and LisboaRunoff.portal(path, rev, i, side): continue
 			if i % 2 == 0:
 				var basis := Basis(Vector3.UP, path.headings[i])
 				post_xf.append(Transform3D(basis, base + path.right(i) * 0.08 * side + Vector3.UP * 0.37))
@@ -700,6 +713,7 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 						marker = base + inward * (0.07 if concrete else 0.0) + Vector3.UP * (0.91 if concrete else 0.79)
 					refl_xf.append(Transform3D(basis, marker))
 		for i in path.count() - 1:
+			if open and LisboaRunoff.cut(path, rev, i, side): continue
 			for k in np - 1:
 				var a := i * np + k
 				var b := (i + 1) * np + k
@@ -800,6 +814,8 @@ static func _multimesh(n: String, mesh: Mesh, xf: Array[Transform3D], mat: Mater
 static func _collision(track: Node3D, path: TrackPath, caps: bool = true) -> void:
 	var body := StaticBody3D.new()
 	body.name = "TrackCollision"
+	var apron := track.get_meta("runoff") as LisboaRunoff if track.has_meta("runoff") else null
+	var rev: bool = _def.get("reverse_sun",false)
 	var faces := PackedVector3Array()
 	var n := path.count()
 	for i in n - 1:
@@ -808,18 +824,26 @@ static func _collision(track: Node3D, path: TrackPath, caps: bool = true) -> voi
 		var r0 := path.right(i)
 		var r1 := path.right(i + 1)
 		# drivable surface
-		var a := c0 - r0 * (path.rail(i) + 0.85)
-		var b := c0 + r0 * (path.rail(i) + 0.85)
-		var c := c1 - r1 * (path.rail(i + 1) + 0.85)
-		var d := c1 + r1 * (path.rail(i + 1) + 0.85)
+		var a := c0 - r0 * (path.rail(i,-1.) + 0.85)
+		var b := c0 + r0 * (path.rail(i,1.) + 0.85)
+		var c := c1 - r1 * (path.rail(i + 1,-1.) + 0.85)
+		var d := c1 + r1 * (path.rail(i + 1,1.) + 0.85)
+		if apron != null:
+			if LisboaRunoff.portal(path,rev,i,-1.): a=c0-r0*path.rail(i,-1.)
+			if LisboaRunoff.portal(path,rev,i,1.): b=c0+r0*path.rail(i,1.)
+			if LisboaRunoff.portal(path,rev,i+1,-1.): c=c1-r1*path.rail(i+1,-1.)
+			if LisboaRunoff.portal(path,rev,i+1,1.): d=c1+r1*path.rail(i+1,1.)
 		faces.append_array([a, c, b, b, c, d])
 		# rail walls (both sides), from below the road to 2.2 m
 		for side: float in [-1.0, 1.0]:
-			var w0 := c0 + r0 * path.rail(i) * side
-			var w1 := c1 + r1 * path.rail(i + 1) * side
+			if apron != null and LisboaRunoff.cut(path,rev,i,side): continue
+			var w0 := c0 + r0 * path.rail(i,side) * side
+			var w1 := c1 + r1 * path.rail(i + 1,side) * side
 			var lo := Vector3.DOWN * 0.6
 			var hi := Vector3.UP * 2.2
 			faces.append_array([w0 + lo, w0 + hi, w1 + lo, w1 + lo, w0 + hi, w1 + hi])
+	if apron != null:
+		apron.collision(faces)
 	# end caps so the car cannot leave either end of the road
 	for e: int in ([0, n - 1] if caps else []):
 		var c := path.positions[e]
@@ -873,7 +897,8 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: Sig
 		# its staggered, sodium-coloured street lights.
 		for j in (2 if stadium else 1):
 			var side := -1.0 if (k + j) % 2 == 0 else 1.0
-			var base := path.positions[at] + r * (path.rail(at) + 0.65) * side
+			if track.has_meta("runoff") and LisboaRunoff.portal(path,_def.get("reverse_sun",false),at,side): continue
+			var base := path.positions[at] + r * (path.rail(at,side) + 0.65) * side
 			var source := base - r * side * 0.85 + Vector3.UP * 6.4
 			var check_at := base + Vector3.UP*1.45 if not path.widths.is_empty() else base
 			if signs != null and signs.clearance(check_at) < 1.0:
@@ -1056,8 +1081,9 @@ static func chevron_places(path: TrackPath, max_radius: float, def: Dictionary =
 		last_s = s
 		last_segment = segment
 		var outer := signf(k)
+		if def.get("guia",false) and LisboaRunoff.portal(path,def.get("reverse_sun",false),i,outer): continue
 		var lift := 1.75 if path.widths.is_empty() else GUIA_PANEL_BOTTOM + .54
-		var pos := path.positions[i] + path.right(i) * (path.rail(i) + 0.69) * outer + Vector3.UP * lift
+		var pos := path.positions[i] + path.right(i) * (path.rail(i,outer) + 0.69) * outer + Vector3.UP * lift
 		# The front of a QuadMesh is +Z. Aim it at the incoming lane, including on reverse runs.
 		var toward := path.positions[path.index_at(s - 35.0)] - pos
 		var basis := Basis(Vector3.UP, atan2(toward.x, toward.z))
@@ -1130,7 +1156,7 @@ static func _brake_boards(track: Node3D, path: TrackPath, signs: SignVerge) -> v
 			var i := path.index_at(path.distance_at(ci) - float(m))
 			if i <= 0 or _in_tunnel(path, i):
 				continue
-			var base := path.positions[i] + path.right(i) * (path.rail(i) + 0.69) * outer
+			var base := path.positions[i] + path.right(i) * (path.rail(i,outer) + 0.69) * outer
 			var basis := Basis(Vector3.UP, path.headings[i])     # faces the oncoming driver
 			var pole_height := 1.4 if path.widths.is_empty() else GUIA_PANEL_BOTTOM + .15
 			var pole := basis.scaled_local(Vector3(1, pole_height/1.4, 1))

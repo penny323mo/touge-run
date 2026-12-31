@@ -76,12 +76,27 @@ void vertex() {
 	line_sample = vec3((COLOR.r - 0.5) * 4.0, COLOR.gb);
 }
 uniform bool variable_width = false;
+// On Guia, crown_map stores the world-space pavement survey. The
+// off-course shoulder has no address in the timed centreline atlas.
+uniform vec3 apron_sun = vec3(0.0);
+uniform vec2 open_limits = vec2(-10.0);
 uniform float grid_metres = -10.0;
 void fragment() {
 	float barrier = variable_width ? UV2.y : rail_offset;
 	float painted = variable_width ? barrier - 0.24 : half_width;
 
+	bool apron = variable_width && COLOR.a < .1;
 	float x = UV.x;
+	float forward_s = abs(UV.y-post_origin);
+	float lateral_sign = post_origin>1. ? -1. : 1.;
+	// Vary the physical outer boundary only, never the racing guide,
+	// the inside kerb or the survey station of the zebra crossing.
+	float west_extra = variable_width && !apron ? (1.-COLOR.a)*16. : 0.;
+	barrier += x*lateral_sign<0. ? west_extra : 0.;
+	if (variable_width) painted = barrier-.24;
+	// Fade the left gutter at the physical end of the steel beam.
+	float opening = (!apron && variable_width && x*lateral_sign < 0.)
+		? smoothstep(open_limits.x-.75,open_limits.x,forward_s)*(1.-smoothstep(open_limits.y,open_limits.y+.75,forward_s)) : 0.;
 	vec2 uv = UV * tile;
 	// Break up visible repetition: blend a second, differently scaled/offset sample by a slow mask.
 	vec2 uv2 = UV * tile * 0.61 + vec2(0.37, 0.19);
@@ -99,6 +114,8 @@ void fragment() {
 	// Dust and old oil collect where nobody drives: along both edges and in a faint strip mid-lane.
 	float gutter = smoothstep(painted - 0.018, painted + 0.018, abs(x));
 	float verge = smoothstep(painted - 1.15, painted - 0.1, abs(x));
+	gutter *= 1.-opening;
+	verge *= 1.-opening;
 	float grit = texture(dapple, wp.xz * 0.05 + vec2(0.61, 0.27)).r;
 	col = mix(col, col * vec3(0.74, 0.71, 0.66), verge * (0.45 + 0.4 * grit));
 	// Aggregate in the two polished wheel paths, broken by the albedo.
@@ -117,18 +134,30 @@ void fragment() {
 		float lane = 1.0-smoothstep(.079-aa,.079+aa,abs(abs(x)-barrier*.48));
 		centre = mix(centre, lane * dash * paint * min(wear,1.0), lanes);
 		edge = max(edge, smoothstep(5.0, 5.8, barrier) * (1.0-smoothstep(.062-aa,.062+aa,abs(abs(x)-barrier+.76))));
-		// Fixed to Guia survey metres, independent of lap direction.
-		float m = abs(UV.y-post_origin);
-		float inside = post_origin>1. ? -x : x;
-		float reserve = smoothstep(1817.,1822.,m)*(1.-smoothstep(1890.,1897.,m));
-		edge *= 1.-reserve*step(0.,inside);
-		centre *= smoothstep(1.9,3.7,abs(m-1860.92));
+		if (apron) {
+			// The old Amizade lanes reappear past the mouth. Two pairs
+			// of fading brake marks lead to the wider stopping area.
+			float run = -wp.x-652.;
+			float old = smoothstep(1.,15.,run);
+			edge *= old;
+			centre *= .55*old;
+			float track_a = wp.z+295.37-4.6*smoothstep(2.,62.,run);
+			float track_b = wp.z+293.45-1.65*smoothstep(14.,43.,run);
+			float rub = lisboa_strip(abs(track_a)-.795,.131,aa+end_aa);
+			float slip = lisboa_strip(abs(track_b)-.825,.112,aa+end_aa);
+			float lock = rub*(1.-smoothstep(45.,72.,run))+.7*slip*(1.-smoothstep(14.,39.,run));
+			col *= 1.-clamp(lock,0.,1.)*smoothstep(-4.,7.,run)*(.21+.43*grit);
+		} else {
+			float reserve = smoothstep(1817.,1822.,forward_s)*(1.-smoothstep(1890.,1897.,forward_s));
+			edge *= (1.-reserve*step(0.,x*lateral_sign))*(1.-opening);
+			centre *= smoothstep(1.9,3.7,abs(forward_s-1860.92));
+		}
 	}
 	edge *= paint;
 	col = mix(col, vec3(0.84, 0.84, 0.79), edge * 0.94);
 	col = mix(col, centre_color, centre * 0.9);
 	float rubber = 0.0;
-	if (variable_width) {
+	if (variable_width && !apron) {
 		// A few tenths of a metre of scatter around the actual path. Brake
 		// marks feather into a wider polished arc at the apex. These persist
 		// when the optional driving guide is switched off.
@@ -148,7 +177,7 @@ void fragment() {
 		tracks = max(tracks,rubber);
 		// This paint shares the road normals, sun, rubber wear, wet film
 		// and aid overlay. Compute filter widths before the local branch.
-		float m = abs(UV.y-post_origin);
+		float m = forward_s;
 		if (m>1804. && m<1898.) {
 			float across = post_origin>1. ? -x : x;
 			vec4 surface = lisboa_surface(col,vec2(across,m),barrier,vec2(aa,end_aa*9.),tex.g,grit,rubber);
@@ -203,7 +232,22 @@ void fragment() {
 		float column = tile_id * 64.0 + 32.0 + clamp(x * sign(shade_layout.x) * 6.25, -31.0, 31.0);
 		vec2 strip_uv = vec2(column * abs(shade_layout.x), (row - tile_id * 1016.0 + 4.0) / 1024.0);
 		float lod = clamp(log2(1.0 + end_aa * 48.0), 0.0, 2.0);
-		blocked = textureLod(road_shade, strip_uv, lod).r;
+		// Blend to the actual block where the hotel side extends beyond
+		// the 10 m strip. Keep the inside and the racing line unchanged.
+		float broad = 0.;
+		if (apron) {
+			broad = 1.;
+		} else {
+			blocked = textureLod(road_shade, strip_uv, lod).r;
+			if (open_limits.y > 0. && wp.x < -623. && wp.z > -341. && wp.z < -280.) {
+				broad = smoothstep(3.5,4.4,-x*lateral_sign) * smoothstep(-341.,-332.,wp.z)
+					* smoothstep(623.,633.,-wp.x);
+			}
+		}
+		if (broad > 0.) {
+			vec3 horizon = textureLod(crown_map,parcel_uv(wp.xz),0.).gba;
+			blocked = mix(blocked,smoothstep(.35,3.2,dot(horizon,apron_sun)*255.-wp.y),broad);
+		}
 		// A leaf extinguishes direct light, but cool diffuse skylight remains.
 		float penumbra = blocked * (1.0 - blocked);
 		blocked += penumbra * (grit - 0.50) * 1.45;
@@ -213,7 +257,8 @@ void fragment() {
 		// The 0.40–0.73 m W beam has an open lower section, interrupted
 		// only by its posts. Concrete barriers cast a solid shadow.
 		float across = abs(light_slope.x);
-		float dist = barrier - sign(light_slope.x) * x;
+		float sun_edge = variable_width ? UV2.y + (light_slope.x*lateral_sign<0. ? west_extra : 0.) : barrier;
+		float dist = sun_edge - sign(light_slope.x) * x;
 		float penumbra = aa + 0.027 + 0.012 * across;
 		float high = (solid_wall ? 0.85 : 0.73) * across;
 		float low = solid_wall ? 0.0 : 0.40 * across;
@@ -238,6 +283,7 @@ void fragment() {
 			float side = sign(light_slope.x) * (post_origin>1. ? -1. : 1.);
 			bool divider = side>0. && abs(station)>4568. && abs(station)<4620.;
 			if (!divider) rail = max(rail,max(pole*top,cable)*.72*near_detail*smoothstep(.04,.28,across));
+			if (!apron && side<0. && abs(station)>open_limits.x && abs(station)<open_limits.y) rail = 0.;
 		}
 		shade_amount = max(shade_amount, rail * rail_cast);
 	}

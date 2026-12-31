@@ -41,6 +41,7 @@ func build_cells(cells: Dictionary) -> void:
 	_sintra()
 	_subway()
 	_planting()
+	_amaral_approach()
 	_furniture()
 
 
@@ -331,6 +332,20 @@ func _planting() -> void:
 # Trees are kept as instances of the existing shaded mesh and included
 # in both shadow passes. Remove the generated anchors on subsequent bakes.
 const TREES := [
+	# Western end of the park. Keep the axes of the three walkways
+	# and the low exhibition pavilions open between groups of trees.
+	Vector4(-688.8,-278.62,8.14,.78),Vector4(-705.93,-276.71,6.43,.81),
+	Vector4(-714.,-276.43,8.96,.89),Vector4(-721.48,-276.92,7.43,.77),
+	Vector4(-736.43,-275.78,7.88,.75),Vector4(-746.72,-275.16,9.08,.93),
+	Vector4(-752.33,-275.91,6.79,.79),Vector4(-764.37,-276.32,8.21,.84),
+	Vector4(-776.56,-274.62,7.61,.93),Vector4(-783.69,-273.42,7.68,.69),
+	Vector4(-792.41,-263.63,8.71,.78),Vector4(-798.16,-274.41,8.14,.82),
+	Vector4(-806.18,-270.2,7.86,.78),Vector4(-803.21,-261.54,8.77,.81),
+	Vector4(-809.37,-256.86,7.81,.84),Vector4(-830.1,-277.61,9.06,.91),
+	Vector4(-834.44,-269.98,8.1,.74),Vector4(-843.86,-283.32,7.38,.89),
+	Vector4(-848.73,-278.08,9.72,.83),Vector4(-854.11,-289.05,8.6,.88),
+	Vector4(-823.03,-302.8,7.73,.81),Vector4(-831.78,-308.74,8.71,.87),
+	Vector4(-838.41,-312.05,8.32,.83),Vector4(-868.81,-298.77,8.73,.9),
 	Vector4(-667.0,-279.18,7.85,1.01),Vector4(-659.03,-274.95,6.73,.95),
 	Vector4(-650.12,-279.22,7.78,.89),Vector4(-677.86,-277.22,7.62,1.04),
 	Vector4(-657.84,-259.67,7.3,.85),Vector4(-655.87,-264.6,6.91,.82),
@@ -366,3 +381,66 @@ static func trees(field: TreeField) -> void:
 		for v: Vector3 in [axes.x,axes.y,axes.z,foot]:
 			field.transforms.append_array([v.x,v.y,v.z])
 		field.colors.append(Color(.872+.029*(j%4),.898+.037*(j%3),.768+.044*(j%2)))
+
+
+# Unlike the race lane, the municipal road continues behind the tyre
+# stacks. Carry it towards the actual bend of Amizade (41895759,
+# 206824071, 751603558) and the east link around the gardens (138279949).
+func _amaral_approach() -> void:
+	var westbound: Array=[Vector2(-770.08,-289.95),Vector2(-772.42,-289.95),Vector2(-775.36,-288.76),
+		Vector2(-798.81,-285.32),Vector2(-811.65,-285.56),Vector2(-822.36,-287.18),
+		Vector2(-832.86,-290.65),Vector2(-845.77,-297.56),Vector2(-855.01,-304.5),Vector2(-861.36,-308.98)]
+	_road(westbound,PackedFloat32Array([3.55,3.54,3.49,3.11,3.0,2.96,2.91,2.88,2.83,2.79]),5.91,false)
+	var link: Array=[Vector2(-798.46,-239.08),Vector2(-805.5,-241.23),Vector2(-811.53,-245.44),
+		Vector2(-815.97,-251.29),Vector2(-818.37,-258.21),Vector2(-818.51,-265.53),
+		Vector2(-816.36,-272.52),Vector2(-812.15,-278.5),Vector2(-808.31,-280.62)]
+	_road(link,PackedFloat32Array([2.68,2.71,2.74,2.78,2.81,2.86,2.91,2.93,2.97]),3.04,false)
+	# Fill the verge only beyond the fence. Drop the stonework down to
+	# meet the park paths and turn the access walk into the last crossing.
+	var path: Array=[Vector2(-633.89,-290.38)]
+	var level:=PackedFloat32Array([3.64])
+	for row: Vector4 in LisboaRunoff.sections():
+		path.append(Vector2(row.x,row.y+.43))
+		level.append(row.w+.11)
+	path.append(Vector2(-790.41,-279.11))
+	level.append(3.3)
+	_strip(path,level,-.21,2.32,PAVERS,1.95)
+	_strip(path,level,2.32,2.59,EDGE_STONE,1.95)
+	# A short access walk and low ledges on the city side.
+	for x: float in [-697.,-728.,-757.6]:
+		var a:=Vector2(x,-281.11-(x+750.)*.028)
+		var b:=Vector2(x,-269.32)
+		_strip([a,b],PackedFloat32Array([3.63,WALK]),-1.08,1.08,EDGE_STONE,.96)
+	for x: float in [-684.,-711.,-741.6,-769.8,-789.]:
+		var p:=Vector2(x,-279.33-(x+750.)*.031)
+		_box(p,14.14,.82,2.04,3.69,EDGE_STONE)
+		_hedge(p,14.,.68,3.69)
+	# The shelter on the north side of the next street is way 572077913.
+	var a:=Vector2(-805.63,-302.04)
+	var b:=Vector2(-795.77,-300.26)
+	var u:=a.direction_to(b)
+	var n:=Vector2(-u.y,u.x)
+	_beam(a+n*2.36,b+n*2.36,2.34,2.34,6.1,.95,PAVERS)
+	_beam(a+n*2.36,b+n*2.36,6.48,6.48,4.73,.25,METAL)
+	_beam(a+n*2.36,b+n*2.36,6.73,6.73,4.42,.08,LIMESTONE)
+	for i in 4:
+		var foot:=a.lerp(b,(i+.22)/3.44)+n*1.01
+		_post(foot,3.28,6.5,.094,IRON)
+		_beam(foot,foot+n*3.36,6.32,6.41,.105,.132,IRON)
+	_lamp(a+n*3.,b+n*3.,6.29,6.29,.16,.069)
+	for i in 2:
+		var p:=a+u*(2.48+4.92*i)+n*1.8
+		_beam(p-u*1.66,p+u*1.66,3.67,3.67,.58,.114,CLAY)
+		for side: float in [-1.,1.]:
+			_post(p+side*u,3.29,3.68,.083,IRON)
+	# Road lamps have separate, downward-facing luminaires. The street
+	# field, hotel and wet asphalt consume the same light survey.
+	for loc: Vector2 in [Vector2(-683.81,-283.82),Vector2(-714.7,-282.93),
+			Vector2(-745.26,-281.66),Vector2(-776.14,-279.5),Vector2(-808.,-294.15),Vector2(-831.2,-299.83)]:
+		var base:=3.2 if loc.x> -787. else 2.5
+		var reach:=Vector2(.1,-1. if loc.y> -290. else 1.)
+		_post(loc,base-.4,base+1.43,.123,IRON)
+		_post(loc,base+1.43,base+8.75,.072,METAL)
+		_beam(loc,loc+reach*2.45,base+8.6,base+9.24,.094,.099,METAL)
+		_beam(loc+reach*2.28,loc+reach*3.42,base+9.21,base+9.21,.405,.159,IRON)
+		_lamp(loc+reach*2.39,loc+reach*3.32,base+9.139,base+9.139,.342,.069)

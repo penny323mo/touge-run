@@ -14,6 +14,9 @@ var headings: PackedFloat32Array = PackedFloat32Array()
 var curvature: PackedFloat32Array = PackedFloat32Array()  ## 1/m, + = left
 var segment_index: PackedInt32Array = PackedInt32Array()
 var widths := PackedFloat32Array()  ## Optional centre-to-rail distances in metres.
+## Optional signed extension beyond the nominal half-width. Negative
+## widens the left only. Keep the timed centreline and inner kerb fixed.
+var extra_side := PackedFloat32Array()
 var length: float = 0.0
 var segments: Array = []
 var uv_offset: float = 0.0   ## m added to the along-road texture coordinate (a rally chunk continues the stage's)
@@ -71,8 +74,11 @@ static func from_segments(segs: Array, start: Vector3 = Vector3.ZERO, start_head
 	return p
 
 
-func rail(i: int) -> float:
-	return widths[i] if not widths.is_empty() else DEFAULT_RAIL
+func rail(i: int, side: float = 0.) -> float:
+	var w := widths[i] if not widths.is_empty() else DEFAULT_RAIL
+	if side != 0. and not extra_side.is_empty():
+		w += maxf(0.,signf(side)*extra_side[i])
+	return w
 
 
 ## Add the grid lead and finish run-out to the timed path only. The road,
@@ -89,6 +95,8 @@ func for_race(laps: int) -> TrackPath:
 		p.headings.append(headings[i])
 		p.curvature.append(curvature[i])
 		p.widths.append(widths[i])
+		if not extra_side.is_empty():
+			p.extra_side.append(extra_side[i])
 		p.segment_index.append(segment_index[i])
 	p.length = length * laps + distance_at(extra)
 	return p
@@ -105,6 +113,8 @@ func reversed() -> TrackPath:
 		p.curvature.append(-curvature[i])
 		if not widths.is_empty():
 			p.widths.append(widths[i])
+		if not extra_side.is_empty():
+			p.extra_side.append(-extra_side[i])
 		p.segment_index.append(segment_index[i])
 	return p
 
@@ -144,6 +154,7 @@ func append_from(next: TrackPath) -> void:
 func clear() -> void:
 	positions.clear()
 	widths.clear()
+	extra_side.clear()
 	headings.clear()
 	curvature.clear()
 	segment_index.clear()
