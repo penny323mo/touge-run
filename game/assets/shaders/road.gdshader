@@ -3,6 +3,8 @@ shader_type spatial;
 #include "street_profile.gdshaderinc"
 #include "horizon.gdshaderinc"
 #include "road_lisboa.gdshaderinc"
+#include "road_melco.gdshaderinc"
+#include "hk_road.gdshaderinc"
 uniform sampler2D reflection_sky : source_color, filter_linear_mipmap, repeat_enable;
 // Scanned asphalt (albedo / normal / roughness, CC0 Poly Haven "asphalt_02") + painted lines.
 // UV.x = lateral metres from the centre line, UV.y = metres along the road.
@@ -18,7 +20,7 @@ uniform float post_origin = 0.0;
 uniform bool solid_wall = false;
 uniform float rail_cast = 0.0;
 uniform sampler2D road_shade : filter_linear_mipmap, repeat_disable;
-uniform vec2 shade_layout = vec2(0.0);  // signed inverse width, forward length in metres
+#include "road_shadow.gdshaderinc"
 varying vec2 light_slope;
 #include "canopy_reflection.gdshaderinc"
 uniform vec3 to_sun = vec3(0.0, 1.0, 0.0);
@@ -76,6 +78,8 @@ void vertex() {
 	line_sample = vec3((COLOR.r - 0.5) * 4.0, COLOR.gb);
 }
 uniform bool variable_width = false;
+uniform int hk_route = 0;
+uniform vec2 harbour_span = vec2(0.);
 // On Guia, crown_map stores the world-space pavement survey. The
 // off-course shoulder has no address in the timed centreline atlas.
 uniform vec3 apron_sun = vec3(0.0);
@@ -89,10 +93,12 @@ void fragment() {
 	float x = UV.x;
 	float forward_s = abs(UV.y-post_origin);
 	float lateral_sign = post_origin>1. ? -1. : 1.;
-	// Vary the physical outer boundary only, never the racing guide,
-	// the inside kerb or the survey station of the zebra crossing.
-	float west_extra = variable_width && !apron ? (1.-COLOR.a)*16. : 0.;
-	barrier += x*lateral_sign<0. ? west_extra : 0.;
+	// Lisboa widens the hotel side, Melco opens the inside of the U.
+	// Both use the same fixed, signed survey independent of race direction.
+	bool melco = variable_width && hk_route==0 && forward_s>4500. && forward_s<4660.;
+	float extension = variable_width && !apron ? (1.-COLOR.a)*16. : 0.;
+	float extended_side = melco ? lateral_sign : -lateral_sign;
+	barrier += x*extended_side>0. ? extension : 0.;
 	if (variable_width) painted = barrier-.24;
 	// Fade the left gutter at the physical end of the steel beam.
 	float opening = (!apron && variable_width && x*lateral_sign < 0.)
@@ -127,6 +133,9 @@ void fragment() {
 	float aa = clamp(0.55 * fwidth(x), 0.018, 0.24);
 	float edge = (1.0 - smoothstep(0.085 - aa, 0.085 + aa, abs(abs(x) - (painted - 0.28)))) * clamp(wear, 0.0, 1.0);
 	float end_aa = clamp(fwidth(UV.y) / 18.0, 0.002, 0.25);
+	float raw_width = max(.001,fwidth(UV.y));
+	float street_yellow = 0.;
+	vec4 cross_section = vec4(0.);
 	float dash = mix(1.0, 1.0 - smoothstep(0.2 - end_aa, 0.2 + end_aa, abs(fract(UV.y / 9.0 + 0.3) - 0.5)), centre_dash);
 	float centre = (1.0 - smoothstep(0.09 - aa, 0.09 + aa, abs(x))) * clamp(wear, 0.0, 1.0) * dash * paint * centre_line;
 	if (variable_width) {
@@ -134,7 +143,33 @@ void fragment() {
 		float lane = 1.0-smoothstep(.079-aa,.079+aa,abs(abs(x)-barrier*.48));
 		centre = mix(centre, lane * dash * paint * min(wear,1.0), lanes);
 		edge = max(edge, smoothstep(5.0, 5.8, barrier) * (1.0-smoothstep(.062-aa,.062+aa,abs(abs(x)-barrier+.76))));
-		if (apron) {
+		if (hk_route == 1) {
+			// Solid twin centre lines follow both ramps into the underpass.
+			float pair = hk_line(abs(x)-.113,.056,aa);
+			float tube = smoothstep(94.,110.,forward_s)*(1.-smoothstep(456.,478.,forward_s));
+			vec2 ink = hk_junction(x*lateral_sign,forward_s,aa,raw_width);
+			// Reserve the first few metres beyond the grid for timing.
+			// A crossing occupied this footprint before the road was closed.
+			ink *= smoothstep(7.,9.,abs(UV.y-grid_metres));
+			float junction = smoothstep(.014,.115,ink.r);
+			street_yellow = clamp((ink.r-.125)*1.225,0.,1.)*clamp(wear,0.,1.);
+			centre = max(ink.g,mix(centre,pair*clamp(wear,0.,1.),tube)*(1.-junction));
+			edge *= 1.-junction;
+			col = mix(col,vec3(.285,.291,.293)*(.71+.78*tex.g+.13*grit),.42);
+		} else if (hk_route == 2) {
+			cross_section = hk_section(forward_s);
+			vec2 lines = twisk_lines(cross_section,x*lateral_sign,forward_s,barrier,aa,raw_width);
+			col = hk_pavement(col,cross_section,x*lateral_sign,forward_s,barrier,aa,raw_width,tex.g,grit);
+			centre = lines.x*clamp(wear,0.,1.);
+			edge = lines.y*clamp(wear,0.,1.);
+		} else if (melco) {
+			float printed = smoothstep(4506.,4515.,forward_s)*(1.-smoothstep(4630.,4641.,forward_s));
+			centre *= 1.-printed;
+			edge *= 1.-printed;
+			// The open junction is laid in lighter, fine-grained asphalt.
+			vec3 junction = vec3(.347,.318,.294)*(.77+.68*tex.g+.12*grit);
+			col = mix(col,junction,.57*printed);
+		} else if (apron) {
 			// The old Amizade lanes reappear past the mouth. Two pairs
 			// of fading brake marks lead to the wider stopping area.
 			float run = -wp.x-652.;
@@ -147,7 +182,7 @@ void fragment() {
 			float slip = lisboa_strip(abs(track_b)-.825,.112,aa+end_aa);
 			float lock = rub*(1.-smoothstep(45.,72.,run))+.7*slip*(1.-smoothstep(14.,39.,run));
 			col *= 1.-clamp(lock,0.,1.)*smoothstep(-4.,7.,run)*(.21+.43*grit);
-		} else {
+		} else if (hk_route == 0) {
 			float reserve = smoothstep(1817.,1822.,forward_s)*(1.-smoothstep(1890.,1897.,forward_s));
 			edge *= (1.-reserve*step(0.,x*lateral_sign))*(1.-opening);
 			centre *= smoothstep(1.9,3.7,abs(forward_s-1860.92));
@@ -156,6 +191,10 @@ void fragment() {
 	edge *= paint;
 	col = mix(col, vec3(0.84, 0.84, 0.79), edge * 0.94);
 	col = mix(col, centre_color, centre * 0.9);
+	if (hk_route == 1) {
+		col = mix(col,vec3(.99,.696,.074),street_yellow);
+		edge = max(edge,street_yellow);
+	}
 	float rubber = 0.0;
 	if (variable_width && !apron) {
 		// A few tenths of a metre of scatter around the actual path. Brake
@@ -178,9 +217,13 @@ void fragment() {
 		// This paint shares the road normals, sun, rubber wear, wet film
 		// and aid overlay. Compute filter widths before the local branch.
 		float m = forward_s;
-		if (m>1804. && m<1898.) {
+		if (hk_route == 0 && m>1804. && m<1898.) {
 			float across = post_origin>1. ? -x : x;
 			vec4 surface = lisboa_surface(col,vec2(across,m),barrier,vec2(aa,end_aa*9.),tex.g,grit,rubber);
+			col = surface.rgb;
+			edge = max(edge,surface.a);
+		} else if (melco) {
+			vec4 surface = melco_surface(col,wp.xz,x*lateral_sign,m,vec2(aa,raw_width*.5),grit,wear,rubber);
 			col = surface.rgb;
 			edge = max(edge,surface.a);
 		}
@@ -225,12 +268,8 @@ void fragment() {
 	float blocked = 0.0;
 	// Macau's large static meshes are excluded from the dynamic depth
 	// pass. The baked occluders are still needed with live car shadows.
-	if ((rail_cast > 0.0 || street_relief) && shade_layout.x != 0.0) {
-		float row = (shade_layout.x < 0.0 ? shade_layout.y - UV.y : UV.y) * 6.25;
-		row = clamp(row, 0.0, shade_layout.y * 6.25 - 0.001);
-		float tile_id = floor(row / 1016.0);
-		float column = tile_id * 64.0 + 32.0 + clamp(x * sign(shade_layout.x) * 6.25, -31.0, 31.0);
-		vec2 strip_uv = vec2(column * abs(shade_layout.x), (row - tile_id * 1016.0 + 4.0) / 1024.0);
+	if ((rail_cast > 0.0 || street_relief || hk_route != 0) && shade_layout.x != 0.0) {
+		vec2 strip_uv = road_shadow_uv(UV.y,x);
 		float lod = clamp(log2(1.0 + end_aa * 48.0), 0.0, 2.0);
 		// Blend to the actual block where the hotel side extends beyond
 		// the 10 m strip. Keep the inside and the racing line unchanged.
@@ -239,7 +278,9 @@ void fragment() {
 			broad = 1.;
 		} else {
 			blocked = textureLod(road_shade, strip_uv, lod).r;
-			if (open_limits.y > 0. && wp.x < -623. && wp.z > -341. && wp.z < -280.) {
+			if (melco) {
+				broad = smoothstep(4.32,4.93,x*lateral_sign);
+			} else if (open_limits.y > 0. && wp.x < -623. && wp.z > -341. && wp.z < -280.) {
 				broad = smoothstep(3.5,4.4,-x*lateral_sign) * smoothstep(-341.,-332.,wp.z)
 					* smoothstep(623.,633.,-wp.x);
 			}
@@ -257,7 +298,7 @@ void fragment() {
 		// The 0.40–0.73 m W beam has an open lower section, interrupted
 		// only by its posts. Concrete barriers cast a solid shadow.
 		float across = abs(light_slope.x);
-		float sun_edge = variable_width ? UV2.y + (light_slope.x*lateral_sign<0. ? west_extra : 0.) : barrier;
+		float sun_edge = variable_width ? UV2.y + (light_slope.x*extended_side>0. ? extension : 0.) : barrier;
 		float dist = sun_edge - sign(light_slope.x) * x;
 		float penumbra = aa + 0.027 + 0.012 * across;
 		float high = (solid_wall ? 0.85 : 0.73) * across;
@@ -270,7 +311,11 @@ void fragment() {
 		float rod = (1.0 - smoothstep(0.025, 0.095 + aa, spacing)) * near_detail;
 		rod *= smoothstep(-0.04, 0.04, h) * (1.0 - smoothstep(0.66, 0.8, h));
 		float rail = max(strip, solid_wall ? 0.0 : rod) * smoothstep(0.02, 0.21, across);
-		if (variable_width) {
+		if (hk_route == 2) {
+			int form = int(cross_section.g)/(light_slope.x*lateral_sign<0. ? 1 : 4)%4;
+			if (form!=1) rail *= .12;
+		}
+		if (variable_width && hk_route == 0) {
 			// The steel posts stand 20 cm outside the rail. Their shadows
 			// end at the elbow and meet the upper tension wire.
 			float z = (dist + .20) / max(.09,across);
@@ -461,10 +506,18 @@ void fragment() {
 	// lamps, never the rain or the exterior sky. Keep paint and guidance clear.
 	if (UV2.x > 0.0) {
 		float rows = 1.0 - smoothstep(0.14, 1.65, abs(abs(x) - 1.8));
-		float pool = mix(tube_spill(UV2.y), 0.62, smoothstep(0.08, 0.24, end_aa));
+		float metres = hk_route == 1 ? forward_s - harbour_span.x : UV2.y;
+		float pool = mix(tube_spill(metres), 0.62, smoothstep(0.08, 0.24, end_aa));
 		float stone = 0.26 + 0.67 * tex.g + 0.32 * grit;
 		vec3 wash = TUBE_WARM * (0.035 + 0.24 * pool * (0.35 + 0.65 * rows));
 		wash += TUBE_COOL * (0.05 + 0.21 * verge);
+		if (hk_route==1) {
+			// No direct sun under the fixed deck. Two continuous rows of
+			// warm-white tubes and inlaid amber lamps closer to the walls.
+			ALBEDO *= mix(vec3(1.),vec3(.49,.45,.408),UV2.x);
+			wash = TUBE_WARM*(.046+.32*pool*(.29+.71*verge));
+			wash += vec3(.99,.93,.826)*(.086+.088*rows);
+		}
 		EMISSION += wash * stone * UV2.x * (1.0 - 0.75 * max(edge, centre));
 	}
 	// Cut the shader's unshadowed direct highlight in the same place.

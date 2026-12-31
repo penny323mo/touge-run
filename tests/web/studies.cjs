@@ -38,6 +38,11 @@ async function check(mobile){
    assert.equal(await loc('#images image').count(),atlas.zones[r.zone].tiles.length)
    assert(!await loc('#offline').isVisible())
    assert.equal(+await loc('#seek').getAttribute('max'),Math.ceil(r.length))
+   const track={harbour_underpass:'TRK-16',twisk:'TRK-17'}[key]
+   assert.equal(await loc('#race').isVisible(),Boolean(track))
+   const href=await loc('#race').getAttribute('href')
+   if(track) assert.equal(new URL(href,site).searchParams.get('track'),track)
+   else assert.equal(href,null)
    assert.equal(await loc('#profilepin').count(),r.checks.ground_context.length?1:0)
    if(key==='harbour_underpass')await shot('map')
    const first=await loc('#dot').getAttribute('transform')

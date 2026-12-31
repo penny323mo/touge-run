@@ -14,8 +14,10 @@ var headings: PackedFloat32Array = PackedFloat32Array()
 var curvature: PackedFloat32Array = PackedFloat32Array()  ## 1/m, + = left
 var segment_index: PackedInt32Array = PackedInt32Array()
 var widths := PackedFloat32Array()  ## Optional centre-to-rail distances in metres.
+var closed_survey := false  ## A surveyed point-to-point road has widths too.
+var lamp_posts := PackedVector2Array()  ## Ordered path index, signed metres from centre.
 ## Optional signed extension beyond the nominal half-width. Negative
-## widens the left only. Keep the timed centreline and inner kerb fixed.
+## widens the left only, positive the right. The timed centreline stays fixed.
 var extra_side := PackedFloat32Array()
 var length: float = 0.0
 var segments: Array = []
@@ -84,7 +86,7 @@ func rail(i: int, side: float = 0.) -> float:
 ## Add the grid lead and finish run-out to the timed path only. The road,
 ## walls and scenery still close at sample zero without duplicated geometry.
 func for_race(laps: int) -> TrackPath:
-	if widths.is_empty():
+	if not closed_survey:
 		return repeated(laps)
 	var p := TrackPath.new()
 	var extra := index_at(22.0 + 40.0)
@@ -105,6 +107,10 @@ func for_race(laps: int) -> TrackPath:
 ## Same road driven the other way: start and finish swap, lefts become rights, climbs become descents.
 func reversed() -> TrackPath:
 	var p := TrackPath.new()
+	p.closed_survey = closed_survey
+	for j in range(lamp_posts.size() - 1, -1, -1):
+		var lamp := lamp_posts[j]
+		p.lamp_posts.append(Vector2(count() - 1 - lamp.x, -lamp.y))
 	p.segments = segments
 	p.length = length
 	for i in range(count() - 1, -1, -1):
@@ -152,7 +158,9 @@ func append_from(next: TrackPath) -> void:
 
 
 func clear() -> void:
+	lamp_posts.clear()
 	positions.clear()
+	closed_survey = false
 	widths.clear()
 	extra_side.clear()
 	headings.clear()

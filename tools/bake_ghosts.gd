@@ -27,7 +27,9 @@ func _run() -> void:
 	var driver := PathDriver.new(path)
 	driver.index = path.nearest_index(car.global_position)
 	var t := 0.0
-	while t < 330.0 and dir.phase != RaceDirector.Phase.FINISHED:
+	# The complete Twisk climb and descent needs more than seven minutes.
+	var timeout := maxf(330.0, path.length / 15.0)
+	while t < timeout and dir.phase != RaceDirector.Phase.FINISHED:
 		main.call("_on_frame", driver.drive(car))
 		await physics_frame
 		await process_frame

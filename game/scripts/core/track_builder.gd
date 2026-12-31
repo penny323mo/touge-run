@@ -8,6 +8,7 @@ const SIGN_OFFSET := RAIL_OFFSET + 0.69
 const SHOULDER_OUT := 4.7
 const COLLISION_HALF_WIDTH := 5.2
 const TEX_DIR := "res://game/assets/textures/"
+const HongKong := preload("res://game/scripts/core/hong_kong.gd")
 
 static var _tex_cache: Dictionary = {}
 
@@ -59,8 +60,10 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 	_chevrons(track, path, chevron_radius(theme), def, verge)
 	_brake_boards(track, path, verge)
 	_lamps(track, path, theme, verge)
-	if not path.widths.is_empty():
+	if def.get("guia", false):
 		GuiaScenery.install(track, path, theme, def)
+	elif def.get("hong_kong", false):
+		HongKong.install(track, path, theme, def)
 	elif bool((theme["bake"] as Dictionary).get("buildings", false)):
 		_street_furniture(track, path, int(theme["lamp_step"]), circuit)
 		_shopfronts(track, path, TrackCatalog.file_key(def), theme["fill_light"], def.get("reverse_sun", false))
@@ -68,14 +71,15 @@ static func build(root: Node3D, path: TrackPath, def: Dictionary, theme: Diction
 		_landmarks(track, path)
 	if float(theme["frost"]) > 0.0:
 		_snow_poles(track, path, verge)
-	for t: Array in def.get("tunnels", []):
-		_tunnel(track, path, float(t[0]), float(t[1]), theme)
+	if not def.get("hong_kong", false):
+		for t: Array in def.get("tunnels", []):
+			_tunnel(track, path, float(t[0]), float(t[1]), theme)
 	# Where the race director puts the line and the sector splits (RaceDirector.start: finish 40 m
 	# before the end of the raced road, two splits between the grid and the finish).
 	var laps := int(def.get("laps", 1))
 	var race_len := path.length * laps
 	var start_s := 22.0
-	var finish_s := race_len - FINISH_BEFORE_END_M if path.widths.is_empty() else race_len + start_s
+	var finish_s := race_len + start_s if path.closed_survey else race_len - FINISH_BEFORE_END_M
 	if circuit:
 		_gantry(track, path, fposmod(finish_s, path.length), "finish", "START / FINISH  起終點")
 	else:
@@ -573,8 +577,8 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 				# Smooth old rubber over the turn-in and braking zone. These
 				# three points are in road metres, independent of the camera.
 				var lap := path.count()-1
-				var attack := absf(path.curvature[(i+12)%lap]) * .71
-				var exit_load := absf(path.curvature[posmod(i-4,lap)]) * .58
+				var attack := absf(path.curvature[(i+12)%lap if path.closed_survey else mini(i+12,lap)]) * .71
+				var exit_load := absf(path.curvature[posmod(i-4,lap) if path.closed_survey else maxi(i-4,0)]) * .58
 				corner_load = smoothstep(.006,.042,maxf(absf(path.curvature[i]),maxf(attack,exit_load)))
 			var width_code := 1.0
 			if guia:
@@ -591,7 +595,8 @@ static func _ribbon(path: TrackPath, lat_a: float, lat_b: float, lift_a: float, 
 			if guia and LisboaRunoff.portal(path,rev,i,1. if rev else -1.):
 				if rev: lat_b -= .15
 				else: lat_a += .15
-			st.set_uv2(Vector2(0.0, path.rail(i)))
+			var cover := TrackCatalog.in_tunnel(course, s, -3.0) if course.has("tunnels") else false
+			st.set_uv2(Vector2(float(cover), path.rail(i)))
 		# right edge first: clockwise from above = Godot front face
 		st.set_tangent(Plane(r.x, r.y, r.z, 1.0))
 		st.set_normal(normal)
@@ -615,6 +620,8 @@ static func _road(track: Node3D, path: TrackPath, hw: float, theme: Dictionary, 
 	mat.set_shader_parameter("half_width", hw)
 	mat.set_shader_parameter("rail_offset", RAIL_OFFSET)
 	mat.set_shader_parameter("variable_width", not path.widths.is_empty())
+	if course.get("hong_kong",false):
+		HongKong.paint(track, course, mat)
 	var pitch := TrackPath.DS if path.widths.is_empty() else path.distance_at(1)
 	var from_other_end := not path.widths.is_empty() and bool(course.get("reverse_sun", false))
 	mat.set_shader_parameter("post_spacing", 2.0 * pitch)
@@ -660,21 +667,24 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	rail_material.shader = load("res://game/assets/shaders/circuit_wall.gdshader")
 	rail_material.set_shader_parameter("precast", concrete)
 	rail_material.set_shader_parameter("circuit", circuit)
-	rail_material.set_shader_parameter("guia", not path.widths.is_empty())
+	rail_material.set_shader_parameter("guia", _def.get("guia", false))
+	rail_material.set_shader_parameter("twisk", track.has_meta("twisk"))
 	rail_material.set_shader_parameter("to_sun", TrackTheme.sun_direction(theme))
 	rail_material.set_shader_parameter("daylight", RoadSun.available(theme))
 	rail_material.set_shader_parameter("night", night)
 	rail_material.set_shader_parameter("wet", bool(theme.get("rain", false)))
 	rail_material.set_shader_parameter("snow", float(theme["frost"]) > 0.0)
-	rail_material.set_shader_parameter("concrete", ph("concrete_pavement_diffuse_1k.jpg") if concrete else tex("dapple"))
+	var masonry := concrete or track.has_meta("twisk")
+	rail_material.set_shader_parameter("concrete", ph("concrete_pavement_diffuse_1k.jpg") if masonry else tex("dapple"))
 	if track.has_meta("road_sun"):
 		var road: ShaderMaterial = track.get_meta("road_material")
-		for field in ["shade_layout", "road_shade"]:
+		for field in ["shade_layout", "shade_tile", "road_shade"]:
 			rail_material.set_shader_parameter(field, road.get_shader_parameter(field))
 	track.set_meta("rail_material", rail_material)
 	if circuit and path.widths.is_empty():
 		_catch_fence(track, path)
 	var open := track.has_meta("runoff")
+	var sections := track.get_meta("twisk") as Image if track.has_meta("twisk") else null
 	var rev: bool = _def.get("reverse_sun",false)
 	var post_xf: Array[Transform3D] = []
 	var refl_xf: Array[Transform3D] = []
@@ -682,12 +692,15 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 	# and the open section under the formed steel beam unchanged.
 	var profile: Array = [[0.14, 0.0], [0.14, 0.135], [0.065, 0.33], [0.052, 0.815], [0.026, 0.85], [0.0, 0.85]] if concrete else \
 		[[0.0, 0.40], [0.055, 0.455], [0.0, 0.51], [0.03, 0.565], [0.0, 0.62], [0.055, 0.675], [0.0, 0.73]]
-	if not path.widths.is_empty():
+	if _def.get("guia", false):
 		profile = [[0.0, 0.0], [0.075, 0.1]]
 		for beam in 3:
 			var y := 0.1 + 0.25 * beam
 			profile.append_array([[0.125, y + 0.06], [0.065, y + 0.125], [0.125, y + 0.19], [0.075, y + 0.25]])
 		profile.append([0.0, 0.85])
+	var lip := HongKong.UPSTAND
+	var kerb_profile := [[.0,-.28], [.052,.087], [.02,.143], [-lip.x,.147],
+		[-lip.x,lip.y-.035], [-lip.x-.03,lip.y], [-lip.x-.23,lip.y]]
 	for side: float in [-1.0, 1.0]:
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -698,10 +711,19 @@ static func _rails(track: Node3D, path: TrackPath, theme: Dictionary) -> void:
 			var station := path.distance_at(i)
 			if not path.widths.is_empty() and _def.get("reverse_sun",false):
 				station = path.length-station
+			var kerb := sections != null and HongKong.profile(sections,path,i,side,rev)==lip
+			var section := kerb_profile if kerb else profile
+			if sections != null:
+				st.set_color(Color.BLACK if kerb else Color.WHITE)
 			for k in np:
-				st.set_uv(Vector2(station + path.uv_offset, float(profile[k][1])))
+				# The chamfer faces the gutter. The raised edge sits
+				# behind it, at the same offset as the collision face.
+				var lift := float(section[k][1])
+				var reach := float(section[k][0])
+				st.set_uv(Vector2(station + path.uv_offset, lift))
 				st.set_uv2(Vector2(path.distance_at(i), side * path.rail(i,side)))
-				st.add_vertex(base + inward * float(profile[k][0]) + Vector3.UP * float(profile[k][1]))
+				st.add_vertex(base + inward * reach + Vector3.UP * lift)
+			if kerb: continue
 			if open and LisboaRunoff.portal(path, rev, i, side): continue
 			if i % 2 == 0:
 				var basis := Basis(Vector3.UP, path.headings[i])
@@ -816,6 +838,7 @@ static func _collision(track: Node3D, path: TrackPath, caps: bool = true) -> voi
 	body.name = "TrackCollision"
 	var apron := track.get_meta("runoff") as LisboaRunoff if track.has_meta("runoff") else null
 	var rev: bool = _def.get("reverse_sun",false)
+	var sections := track.get_meta("twisk") as Image if track.has_meta("twisk") else null
 	var faces := PackedVector3Array()
 	var n := path.count()
 	for i in n - 1:
@@ -829,19 +852,38 @@ static func _collision(track: Node3D, path: TrackPath, caps: bool = true) -> voi
 		var c := c1 - r1 * (path.rail(i + 1,-1.) + 0.85)
 		var d := c1 + r1 * (path.rail(i + 1,1.) + 0.85)
 		if apron != null:
+			# Both arms of the hairpin meet at a single divider. Two
+			# 85 cm overhangs would overlap at different elevations.
+			if not path.extra_side.is_empty():
+				var inside := -1. if rev else 1.
+				if path.extra_side[i]*inside > 0.:
+					if rev: a = c0-r0*(path.rail(i,-1.)+.13)
+					else: b = c0+r0*(path.rail(i,1.)+.13)
+				if path.extra_side[i+1]*inside > 0.:
+					if rev: c = c1-r1*(path.rail(i+1,-1.)+.13)
+					else: d = c1+r1*(path.rail(i+1,1.)+.13)
 			if LisboaRunoff.portal(path,rev,i,-1.): a=c0-r0*path.rail(i,-1.)
 			if LisboaRunoff.portal(path,rev,i,1.): b=c0+r0*path.rail(i,1.)
 			if LisboaRunoff.portal(path,rev,i+1,-1.): c=c1-r1*path.rail(i+1,-1.)
 			if LisboaRunoff.portal(path,rev,i+1,1.): d=c1+r1*path.rail(i+1,1.)
 		faces.append_array([a, c, b, b, c, d])
-		# rail walls (both sides), from below the road to 2.2 m
+		# The Twisk safety edge alternates between a recessed upstand
+		# and a steel beam. Interpolate exactly as in the rendered strip.
 		for side: float in [-1.0, 1.0]:
 			if apron != null and LisboaRunoff.cut(path,rev,i,side): continue
 			var w0 := c0 + r0 * path.rail(i,side) * side
 			var w1 := c1 + r1 * path.rail(i + 1,side) * side
 			var lo := Vector3.DOWN * 0.6
-			var hi := Vector3.UP * 2.2
-			faces.append_array([w0 + lo, w0 + hi, w1 + lo, w1 + lo, w0 + hi, w1 + hi])
+			var hi0 := Vector3.UP * 2.2
+			var hi1 := hi0
+			if sections != null:
+				var e0 := HongKong.profile(sections,path,i,side,rev)
+				var e1 := HongKong.profile(sections,path,i+1,side,rev)
+				w0 += r0 * (e0.x * side)
+				w1 += r1 * (e1.x * side)
+				hi0 = Vector3.UP * e0.y
+				hi1 = Vector3.UP * e1.y
+			faces.append_array([w0 + lo, w0 + hi0, w1 + lo, w1 + lo, w0 + hi0, w1 + hi1])
 	if apron != null:
 		apron.collision(faces)
 	# end caps so the car cannot leave either end of the road
@@ -868,7 +910,7 @@ static func _cloud_shadow(theme: Dictionary) -> float:
 static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: SignVerge = null) -> void:
 	var lit: bool = theme["lamps_lit"]
 	var circuit := bool(_def.get("circuit", false))
-	var stadium := circuit and bool((theme["bake"] as Dictionary).get("buildings", false))
+	var stadium: bool = circuit and bool((theme["bake"] as Dictionary).get("buildings", false)) and not _def.get("hong_kong",false)
 	var tint := Color(0.74, 0.88, 1.0) if stadium else Color(1.0, 0.71, 0.38)
 	var wet: WetLighting
 	# The body and glass see the actual street lamps even on dry asphalt.
@@ -881,6 +923,31 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: Sig
 	var pools: Array[Transform3D] = []
 	var k := 0
 	var i := FIRST_LAMP
+	if not path.lamp_posts.is_empty():
+		# The mapped posts belong to the same pavement on both laps.
+		# Place the arm, lens and reflection together at the adjusted site.
+		for sample: Vector2 in path.lamp_posts:
+			var at := int(sample.x)
+			var axis := Basis(Vector3.UP, path.headings[at])
+			var outward := axis.x * signf(sample.y)
+			var base := path.positions[at] + axis.x * sample.y
+			if signs != null and signs.clearance(base + Vector3.UP*1.45) < .63:
+				continue
+			var height := 8.6 if circuit else 6.7
+			var reach := 1.78 if circuit else 1.27
+			var foot := base - Vector3.UP*.78
+			var tip := base + Vector3.UP*height
+			var source := tip - outward*reach
+			var pole := axis.scaled_local(Vector3(.81,(height+.78)/6.6,.81))
+			poles.append(Transform3D(pole, (foot+tip)*.5))
+			var arm := axis * Basis(Vector3.FORWARD, PI*.5)
+			poles.append(Transform3D(arm.scaled_local(Vector3(.55,reach/6.6,.55)), (tip+source)*.5))
+			heads.append(Transform3D(axis.scaled_local(Vector3(.49,1.12,1.26)), source))
+			var pool := path.positions[at] + axis.x * sample.y * .55 + Vector3.UP * .06
+			pools.append(Transform3D(axis.rotated(axis.x, -PI*.5), pool))
+			if lit and wet != null:
+				wet.add_lamp(path.distance_at(at), source)
+		i = path.count()
 	while i < path.count() - 5:
 		if _in_tunnel(path, i):
 			i += int(theme["lamp_step"])
@@ -898,6 +965,9 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: Sig
 		for j in (2 if stadium else 1):
 			var side := -1.0 if (k + j) % 2 == 0 else 1.0
 			if track.has_meta("runoff") and LisboaRunoff.portal(path,_def.get("reverse_sun",false),at,side): continue
+			# Both arms of the Melco hairpin share a narrow divider.
+			if track.has_meta("runoff") and path.extra_side[at]*side > 0. and side == (-1. if _def.get("reverse_sun",false) else 1.):
+				continue
 			var base := path.positions[at] + r * (path.rail(at,side) + 0.65) * side
 			var source := base - r * side * 0.85 + Vector3.UP * 6.4
 			var check_at := base + Vector3.UP*1.45 if not path.widths.is_empty() else base
@@ -1363,6 +1433,13 @@ const HEADWALL_HALF_W := 13.0   ## portal face: covers the hill's cut either sid
 ## Match the mesh's rounded portal sample and 2 m spacing, including on reversed stages.
 static func tunnel_metres(path: TrackPath, course: Dictionary, i: int) -> float:
 	for span: Array in course.get("tunnels", []):
+		# The real underpass is one fixed mesh in both directions. A
+		# synthetic tunnel below starts its rows at the nearest path sample.
+		if course.get("hong_kong",false):
+			var s := path.distance_at(i)
+			if s>=span[0] and s<=span[1]:
+				return span[1]-s if course.get("reverse_sun",false) else s-span[0]
+			continue
 		var start := path.index_at(span[0])
 		if i >= start and i <= path.index_at(span[1]):
 			return (i - start) * TrackPath.DS
@@ -1581,7 +1658,7 @@ static func _gantry(track: Node3D, path: TrackPath, s: float, kind: String, labe
 		sm.set_shader_parameter("stripe", Vector3(colour.r, colour.g, colour.b))
 		ban = sm
 	var by := h - band_h * 0.5 - 0.1
-	if not path.widths.is_empty():
+	if _def.get("guia", false):
 		GuiaScenery.register_gate(track, g.transform, by, width, band_h, 1 if cp else 2, leg)
 	for face_z: float in [-0.13, 0.13]:            # one quad per side so the banner reads from both directions
 		var q := MeshInstance3D.new()

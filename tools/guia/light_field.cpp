@@ -1,4 +1,4 @@
-// Off-line projection of the actual Macau meshes, in Godot XZ metres.
+// Off-line projection of the actual street meshes, in Godot XZ metres.
 // Reads the little-endian single precision stream written by light_field.gd.
 // Neither this program nor the working geometry is shipped to the browser.
 #include <algorithm>
@@ -39,11 +39,14 @@ uint8_t byte(float v) { return uint8_t(std::clamp(std::lround(v),0L,255L)); }
 
 struct Field {
     int w,h;
+    bool harbour;
     float x0,z0,pitch;
     struct Cell { float ground=0, roof=0, tint=0, canopy=0; };
     std::vector<Cell> cells;
     explicit Field(Input& src) {
-        if (src.get<std::array<char,4>>() != std::array<char,4>{'G','L','0','2'})
+        const auto tag=src.get<std::array<char,4>>();
+        harbour=tag==std::array<char,4>{'H','L','0','2'};
+        if (!harbour && tag!=std::array<char,4>{'G','L','0','2'})
             throw std::runtime_error("Stale geometry stream");
         w=src.get<int>(); h=src.get<int>();
         x0=src.get<float>(); z0=src.get<float>(); pitch=src.get<float>();
@@ -150,13 +153,13 @@ int main() try {
     Field f(src);
     const auto sun=src.block<V>(3);
     f.mesh(src,true);
-    for (int group=0;group<2;++group) {
+    for (int group=0;group<(f.harbour ? 3 : 2);++group) {
         const auto n=src.get<unsigned>();
         if (n==0 || n>10000) throw std::runtime_error("Missing city meshes");
         for (unsigned i=0;i<n;++i) f.mesh(src);
     }
     auto boxes=src.block<V>(src.get<unsigned>());
-    if (boxes.empty() || boxes.size()%4) throw std::runtime_error("Invalid paddock");
+    if (boxes.empty()!=f.harbour || boxes.size()%4) throw std::runtime_error("Invalid paddock");
     for (V& p:boxes) p=f.project(p);
     for (size_t i=0;i<boxes.size();i+=4) {
         f.triangle(boxes[i],boxes[i+1],boxes[i+2],.26f);

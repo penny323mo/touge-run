@@ -226,12 +226,12 @@ func set_shop_reflections(frontage: Texture2D, street: Vector2) -> void:
 
 ## Sample the road, not the car's heading. The world-space fragment position
 ## supplies continuous motion between samples, even while sliding sideways.
-func set_light_frame(path: TrackPath, i: int, metres: float) -> void:
+func set_light_frame(path: TrackPath, i: int, metres: float, fixed_tube: int = 0) -> void:
 	if _light_index == i:
 		return
 	_light_index = i
 	var c := path.positions[i]
-	var right := path.right(i)
+	var right := path.right(i)*(-1. if fixed_tube<0 else 1.)
 	var anchor := Vector4(c.x, c.y, c.z, metres)
 	var grade := 0.0
 	if _guia_probes:
@@ -243,6 +243,8 @@ func set_light_frame(path: TrackPath, i: int, metres: float) -> void:
 			coat.set_shader_parameter("guia_grade", grade)
 		coat.set_shader_parameter("road_anchor", anchor)
 		coat.set_shader_parameter("road_right", Vector2(right.x, right.z))
+		if fixed_tube!=0:
+			coat.set_shader_parameter("harbour_tube", true)
 
 
 func set_lamp_reflections(sources: PackedVector3Array, count: int, tint: Vector3) -> void:

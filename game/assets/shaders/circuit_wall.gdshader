@@ -4,7 +4,7 @@ render_mode cull_disabled;
 // of the road atlas. Unlit marks and active safety reflectors are separate.
 uniform sampler2D concrete : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D road_shade : filter_linear_mipmap, repeat_disable;
-uniform vec2 shade_layout = vec2(0.0);
+#include "road_shadow.gdshaderinc"
 uniform float cast_weight = 0.0;
 uniform vec3 to_sun;
 uniform bool daylight = false;
@@ -13,6 +13,8 @@ uniform bool precast = false;
 uniform bool circuit = false;
 uniform bool wet = false;
 uniform bool guia = false;
+uniform bool twisk = false;
+uniform vec2 harbour_span = vec2(0.);
 uniform bool snow = false;
 
 float gap(float position, float period) {
@@ -36,10 +38,7 @@ void fragment() {
 	vec3 ray = mat3(INV_VIEW_MATRIX) * reflect(-VIEW,n);
 	float shade = 0.0;
 	if (cast_weight > 0.0 && shade_layout.x != 0.0) {
-		float row = clamp(shade_layout.x < 0.0 ? shade_layout.y - UV2.x : UV2.x, 0.0, shade_layout.y-.001) * 6.25;
-		float tile = floor(row / 1016.0);
-		vec2 loc = vec2((tile*64.0 + 32.0 + clamp(UV2.y*sign(shade_layout.x)*6.25, -31.0, 31.0))*abs(shade_layout.x),
-			(row-tile*1016.0 + 4.0)/1024.0);
+		vec2 loc = road_shadow_uv(UV2.x,UV2.y);
 		shade = textureLod(road_shade,loc,clamp(log2(1.0+dx*6.25),0.0,2.0)).r;
 	}
 	float visible = 1.0-smoothstep(.055,.68,dx);
@@ -67,6 +66,8 @@ void fragment() {
 			// Folded steel in three runs, bolted through the troughs. Filter
 			// the black-yellow blocks down to their mean in the distance.
 			float yellow = smoothstep(-dx, dx, sin(s * PI * .39));
+			// The crash beam wraps the end of the Melco divider in yellow.
+			if (abs(UV2.y)>4.7 && s>4582. && s<4608.) yellow = 1.;
 			vec3 paint = mix(vec3(.052,.056,.064),vec3(.98,.654,.043),yellow);
 			float fold = gap(h - .10,.25);
 			float splice = line_aa(joint,.026,dx)*visible;
@@ -76,6 +77,12 @@ void fragment() {
 			base *= 1.0 - .46*line_aa(fold,.011,dy) - .14*splice;
 			base = mix(base,vec3(.42,.43,.414),.43*nick+.63*stud);
 			socket = 0.0;
+		} else if (harbour_span.y>0.) {
+			float tube = smoothstep(harbour_span.x-4.,harbour_span.x+3.,s)
+				*(1.-smoothstep(harbour_span.y-3.,harbour_span.y+4.,s));
+			float amber = line_aa(abs(joint-.22),.106,dx)*line_aa(abs(h-.713),.062,dy);
+			base = mix(base,vec3(.92,.61,.098),amber*visible);
+			base *= mix(vec3(1.),vec3(.97,.79,.57),tube);
 		} else if (circuit) {
 			float red = smoothstep(-dx,dx,sin(s*PI*.25));
 			base = mix(base,mix(vec3(.86,.025,.018),vec3(.88,.9,.93),red)*(.32+pores*.96),stripe);
@@ -95,6 +102,17 @@ void fragment() {
 			float roll = smoothstep(-.57,.18,ray.y) * (.25+.75*low);
 			EMISSION += vec3(.82,.9,1.)*roll*(night?.014:.027)*(1.-.66*shade);
 		}
+	} else if (twisk && COLOR.r<.5) {
+		float seam = line_aa(gap(s,h<.151 ? 1.2 : 3.6),.012,dx)*visible;
+		float moisture = texture(concrete,vec2(s*.047,h*1.35)).r;
+		float toe = smoothstep(.136,.33,h);
+		float crown = smoothstep(.446,.49,h);
+		stone = mix(vec3(.333,.327,.303),vec3(.46,.462,.442),toe);
+		stone *= (.54+.78*pores+.2*moisture)*(.64+low*.33);
+		stone *= (1.-.43*seam+.29*crown)*(wet?.63:1.);
+		EMISSION = stone * (night ? vec3(.046) : vec3(.13,.15,.17));
+		ROUGHNESS = wet ? .45 : .84;
+		SPECULAR = wet ? .43 : .21;
 	} else {
 		float join = line_aa(joint,.013,dx)*visible;
 		float overlap = line_aa(abs(joint-.033),.015,dx)*visible;
@@ -123,6 +141,7 @@ void fragment() {
 		float sunset = 1.0 - smoothstep(.17,.49,to_sun.y);
 		float glint = pow(max(dot(ray,to_sun),0.0),wet ? 58.0 : 34.0) * (1.0-shade);
 		vec3 key = mix(vec3(1.0,.95,.86),vec3(1.0,.53,.245),sunset);
-		EMISSION += key * glint * (precast ? (wet ? .24 : .046) : .47) * smoothstep(0.0,.31,wn.y+.08);
+		float highlight = precast || (twisk && COLOR.r<.5) ? (wet ? .24 : .046) : .47;
+		EMISSION += key * glint * highlight * smoothstep(0.0,.31,wn.y+.08);
 	}
 }

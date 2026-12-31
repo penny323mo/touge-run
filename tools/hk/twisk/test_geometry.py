@@ -1,0 +1,118 @@
+"""Small adversarial geometry tests, independent of the large survey batch."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import numpy as np
+import shapely as sh
+
+from earthworks import keyed_edge
+from geo import Road, xyz
+from landscape import Ground, triangulate
+from model import Mesh, UP, save_arrays
+from verify import check_objects, check_trees, exact_clearance, inspect_layer
+from woodland import root_flares, save_trees
+
+
+def floor(centre=10.):
+    points = np.array([[-8.,-12.],[-8.,2.],[0.,-5.],[8.,-12.],[8.,2.]])
+    height = np.array([10.,10.,centre,10.,10.])
+    return Ground(xyz(points,height).astype(np.float32),triangulate(points))
+
+
+class GeometryTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name)
+        self.csv = self.path/"road.csv"
+        self.csv.write_text("s,x,y,z,w,h,d\n0,0,10.3,0,1.8,0,0\n11436.279,0,10.3,-10,1.8,0,10\n")
+        self.road = Road(self.csv)
+        panels = self.road.panels(.75)
+        self.corridor = sh.STRtree(sh.polygons(panels[:,:,[0,2]]))
+
+    def test_middle_of_road_can_fail_even_when_all_four_corners_pass(self):
+        self.assertEqual(exact_clearance(floor(),self.road,.75)["min_m"],.3)
+        with self.assertRaisesRegex(ValueError,"Grading outside range"):
+            exact_clearance(floor(10.23),self.road,.75)
+
+    def test_wall_meets_low_point_between_end_supports(self):
+        points = np.array([[-5.,-5.],[5.,-5.]])
+        lower = keyed_edge(floor(8.),points,np.array([9.6,9.6]),.1)
+        np.testing.assert_allclose(lower,7.9)
+        upper = keyed_edge(floor(12.),points,np.array([10.6,10.6]),-.1)
+        np.testing.assert_allclose(upper,12.1)
+
+    def test_projected_vertical_face_cannot_cross_road(self):
+        face = np.array([[[-5.,12.,-3.],[5.,13.,-3.],[5.,12.,-3.]]])
+        with self.assertRaisesRegex(ValueError,"Solid crosses"):
+            check_objects(face,self.corridor)
+
+    def test_high_tree_has_trunk_clearance_and_low_tree_must_fail(self):
+        path = self.path/"trees.csv"
+        plants = np.array([[4.4,10,-3.,42.,4.,0,.7,.9,.8],[-4.4,10,-8.,4.,2.,0,.8,.7,.7]])
+        def verify():
+            save_trees(path,plants)
+            return check_trees(path,floor(),self.corridor,self.road,limits=(2,2))
+        self.assertEqual(verify()["overhead_crowns"],1)
+        plants[0,3] = 22.
+        with self.assertRaisesRegex(ValueError,"Low branches"):
+            verify()
+        plants[0,1] = 11.
+        with self.assertRaisesRegex(ValueError,"Tree root"):
+            verify()
+
+    def test_clearance_checks_both_arms_of_a_switchback(self):
+        self.csv.write_text("s,x,y,z,w,h,d\n0,0,7,0,1.8,0,0\n4000,0,7,-30,1.8,0,30\n"
+                            "5300,5,12,-35,1.8,-1.57,37\n7000,10,17,-30,1.8,-3.14,44\n"
+                            "11436.279,10,17,0,1.8,-3.14,74\n")
+        road = Road(self.csv)
+        # The nearest arm is lower. An overhead canopy must clear the higher one too.
+        pos = np.array([[4.,-10.],[4.,-10.]])
+        np.testing.assert_allclose(road.crown_ceiling(pos,np.array([2.,4.])),[7.,17.])
+
+    def test_downhill_root_buries_its_foot_without_moving_the_tree(self):
+        plan = np.array([[-8.,-12.],[-8.,2.],[8.,-12.],[8.,2.]])
+        bank = Ground(xyz(plan,10.+plan[:,0]*.91).astype(np.float32),triangulate(plan))
+        tree = np.array([[4.5,bank.sample([4.5,-5.]),-5.,8.,4.4,0,.7,.9,.8]])
+        original = tree.copy()
+        mesh = Mesh()
+        self.assertEqual(root_flares(mesh,self.road,bank,tree),1)
+        foot = mesh.arrays()["p"]
+        depth = bank.sample(foot[:,[0,2]])-foot[:,1]
+        self.assertEqual(len(np.unique(foot[depth>.11],axis=0)),4)
+        np.testing.assert_array_equal(original,tree)
+        self.assertEqual(root_flares(Mesh(),self.road,floor(),tree),0)
+
+    def test_retaining_finish_reserves_code_17_for_landmarks(self):
+        mesh = Mesh()
+        mesh.patch([[0,0,0],[1,0,0],[1,0,1],[0,0,1]],UP,[.3,.3,.3],17)
+        for name in ("landmarks","terrain","district"):
+            path = self.path/(name+".npz")
+            save_arrays(path,mesh.arrays())
+            if name=="landmarks":
+                _,report = inspect_layer(path,False)
+                self.assertEqual(report["materials"],{"17":2})
+            else:
+                with self.assertRaisesRegex(ValueError,"bad colour or material"):
+                    inspect_layer(path,name=="terrain")
+
+    def test_clockwise_faces_and_material_splits_survive_welding(self):
+        output = self.path/"fixture.npz"
+        mesh = Mesh()
+        for i in (0,1):
+            mesh.patch([[i,0,0],[i+1,0,0],[i+1,0,1],[i,0,1]],UP,[.5,.5,.5],i)
+        save_arrays(output,mesh.arrays())
+        _,report = inspect_layer(output,False)
+        self.assertEqual(report["vertices"],8)
+        self.assertEqual(report["materials"],{"0":2,"1":2})
+        with np.load(output) as archive:
+            values = {k:archive[k] for k in archive.files}
+        values["i"][0] = values["i"][0,::-1]
+        save_arrays(output,values)
+        with self.assertRaisesRegex(ValueError,"clockwise winding"):
+            inspect_layer(output,False)
+
+
+if __name__=="__main__":
+    unittest.main()

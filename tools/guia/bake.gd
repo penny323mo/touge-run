@@ -398,8 +398,6 @@ func _melco(st: SurfaceTool, ring: PackedVector2Array, id: int, base: float, h: 
 			for j in range(1,panes):
 				var v := a.lerp(b,float(j)/panes)
 				_rib(st,v,v+u*(.21 if j%5==0 else .074),n,bottom,roof-6.2,.22,Color("19212b"))
-	if works:
-		_markings(st)
 
 
 func _carpark(st: SurfaceTool,arc: PackedVector2Array) -> void:
@@ -420,33 +418,6 @@ func _carpark(st: SurfaceTool,arc: PackedVector2Array) -> void:
 			var y := 43.42+3.13*j
 			_rib(st,a,b,n,y,y+1.43,.64,Color("e4d6bf"))
 
-
-func _markings(st: SurfaceTool) -> void:
-	# The yellow paint follows the tip of the central barrier. Start the
-	# line on the approach, curve inside the bend, taper into the exit.
-	for i in range(2255,2309):
-		var row := PackedVector3Array()
-		for k in [i,i+1]:
-			var v: Array = road[k]
-			var x := 1.94 + .85 * smoothstep(2278,2296,k)
-			for off in [-.076,.076]:
-				row.append(Vector3(v[0]+cos(v[4])*(x+off),v[1]+.025,v[2]-sin(v[4])*(x+off)))
-		st.set_normal(Vector3.UP)
-		st.set_color(Color("e6ac31"))
-		st.set_uv(Vector2.ZERO)
-		for ix in [0,1,2,2,1,3]:
-			st.add_vertex(row[ix])
-	# Opposed white arrows seen on the approach in the overhead race view.
-	for side in [-1,1]:
-		var p: Array = road[2284]
-		var origin := Vector3(p[0], p[1]+.032, p[2])
-		var forward := (Vector3(road[2285][0],road[2285][1],road[2285][2])-origin+Vector3.UP*.032).normalized()
-		var across := forward.cross(Vector3.UP).normalized()
-		st.set_color(Color("dedacb"))
-		st.set_normal(Vector3.UP)
-		st.set_uv(Vector2.ZERO)
-		for v in [Vector2(-.12,-1.75),Vector2(.12,-1.75),Vector2(.12,.34),Vector2(.12,.34),Vector2(-.12,.34),Vector2(-.12,-1.75),Vector2(-.54,.34),Vector2(.54,.34),Vector2(0,1.85)]:
-			st.add_vertex(origin+across*(side*1.56+v.x)+forward*v.y*side)
 
 # Match the clear service apron in the 2024 FIA photograph. Only the
 # upper street side is open. Keep the wooded drop by the return lane.

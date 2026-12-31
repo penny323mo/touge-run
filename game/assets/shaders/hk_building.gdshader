@@ -1,0 +1,229 @@
+shader_type spatial;
+render_mode cull_disabled;
+#include "guia_light.gdshaderinc"
+#include "horizon.gdshaderinc"
+uniform sampler2D aggregate : filter_linear_mipmap, repeat_enable;
+uniform sampler2D crags : filter_linear_mipmap, repeat_enable;
+uniform sampler2D deck : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D glass_a : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D glass_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D housing : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D lights_a : filter_linear_mipmap, repeat_enable;
+uniform sampler2D lights_b : filter_linear_mipmap, repeat_enable;
+uniform bool urban;
+uniform bool lit;
+uniform bool wet;
+uniform bool night;
+uniform float twilight;
+uniform float sky_energy;
+uniform vec3 to_sun;
+varying vec3 wp;
+
+void vertex() { wp = VERTEX; }
+
+// Low-contrast seams at one physical scale, irrespective of facade UV seams.
+// Resolve to the mean colour in a very oblique or distant view.
+float joint(vec2 grid, vec2 footprint) {
+	vec2 width = max(vec2(.001),footprint);
+	vec2 d = abs(fract(grid+.5)-.5);
+	vec2 lines = (1.-smoothstep(vec2(.006),vec2(.013)+.61*width,d))*.025/(width+.025);
+	return max(lines.x,lines.y);
+}
+
+void fragment() {
+	vec3 view = mat3(INV_VIEW_MATRIX)*VIEW;
+	vec3 n = normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	if (dot(n,view)<0.) {
+		n = -n;
+		NORMAL = -NORMAL;
+	}
+	vec3 reflected = reflect(-view,n);
+	float fresnel = pow(1.-clamp(dot(n,view),0.,1.),3.);
+	vec2 area = max(vec2(.001),fwidth(UV));
+	float grain = texture(aggregate,UV*.274).r;
+	vec2 stone_uv = UV*vec2(.074,.119);
+	vec2 fall_uv = UV*vec2(.38,.063);
+	vec2 stone_x = dFdx(stone_uv), stone_y = dFdy(stone_uv);
+	vec2 fall_x = dFdx(fall_uv), fall_y = dFdy(fall_uv);
+	vec3 finish = COLOR.rgb;
+	int code = int(round(COLOR.a*255.));
+	float cover=0.;
+	float height=0.;
+	vec3 lamps = vec3(0.);
+	vec3 energy = vec3(1.);
+	if (city_uv.z>0.) energy = city_irradiance(wp,n,cover,height,lamps);
+	float window = 0.;
+	float metal = 0.;
+	float hard = 0.;
+	vec3 glow = vec3(0.);
+	float powered = lit ? (night ? 1. : .55) : 0.;
+	vec2 uv = UV/vec2(15.,12.);
+	vec2 dx = dFdx(uv);
+	vec2 dy = dFdy(uv);
+	float distant = smoothstep(49.,225.,-VERTEX.z);
+	if (code>=6 && code<=8) {
+		if (urban) {
+			// Blend the tight mullions into the reflected sky in the distance.
+			dx *= 1.+1.25*distant;
+			dy *= 1.+1.25*distant;
+			vec3 facade;
+			if (code==6) {
+				facade = textureGrad(glass_a,uv,dx,dy).rgb;
+				if (lit) glow = textureGrad(lights_a,uv,dx,dy).rgb*vec3(.74,.73,.7);
+			} else if (code==7) {
+				facade = textureGrad(glass_b,uv,dx,dy).rgb;
+				if (lit) glow = textureGrad(lights_b,uv,dx,dy).rgb*vec3(.8,.72,.58);
+			} else {
+				facade = textureGrad(housing,uv,dx,dy).rgb;
+			}
+			float value = dot(facade,vec3(.32,.57,.11));
+			window = 1.-smoothstep(.22,.53,value);
+			float glass = code==8 ? .12 : .44;
+			// The office atlas includes *lit* rooms in its colour map.
+			// Retain the mullions, suppress the tungsten patches on a
+			// sunlit facade, and let the reflected street span many bays.
+			if (code!=8 && !night) {
+				float bay = smoothstep(.082,.242,value);
+				float blinds = smoothstep(.42,.79,value);
+				float band = .5+.5*cos(UV.y*2.0944+.9);
+				band = mix(band,.5,smoothstep(.06,1.6,area.y));
+				vec3 pane = mix(vec3(.092,.122,.154),vec3(.221,.293,.348),bay);
+				pane += vec3(.09,.073,.051)*blinds+.028*band;
+				facade = mix(pane,facade,.055+.18*twilight);
+				window = mix(.25,.91,bay)-.14*blinds;
+				glass = .19;
+			}
+			vec3 wash = mix(vec3(.32,.36,.41),vec3(.48,.51,.54),smoothstep(7.,62.,height));
+			finish *= .102+.96*mix(facade,wash,distant*glass);
+			glow *= powered*.75;
+		} else {
+			// Distant village blocks share the mountain pack. Vary the
+			// aperture and shade of each bay without a city texture fetch.
+			vec2 bay = UV/vec2(2.45,3.);
+			vec2 d = abs(fract(bay)-.5);
+			vec2 aa = min(vec2(.26),area*.24);
+			vec2 frame = 1.-smoothstep(vec2(.32,.26)-aa,vec2(.34,.285)+aa,d);
+			window = frame.x*frame.y;
+			finish *= mix(vec3(1.),vec3(.28,.39,.46),window);
+			float bulb = fract(dot(floor(bay),vec2(.412,.631))+.041*floor(wp.x*.067));
+			glow = vec3(.72,.54,.36)*window*powered*smoothstep(.61,.72,bulb);
+		}
+	} else if (code==1) {
+		metal = .58;
+	} else if (code>=2 && code<=4) {
+		window = 1.;
+		if (code!=2) glow = (code==3 ? vec3(.81,.51,.245) : vec3(.37,.55,.66))*powered*(.23+finish*.59);
+	} else if (code==5 || code==12) {
+		glow = finish*powered*(code==5 ? 1.22 : .91);
+		hard = .36;
+	} else if (code==9) {
+		float shutter = cos(UV.y*67.)*(1.-smoothstep(.008,.082,area.y));
+		finish *= .83+.16*shutter;
+		metal = .19;
+	} else if (code==10 || code==11) {
+		vec2 grid = code==10 ? vec2(.71,1.53) : vec2(2.7,3.8);
+		finish *= (.85+.27*grain)*(1.-.38*joint(UV*grid,area*grid));
+		hard = code==11 ? .68 : .08;
+	} else if (code==17) {
+		// Along-wall UV in metres. Water follows the fall of the wall.
+		// Iron oxides and lichen gather at the weeps and by the gutter.
+		vec2 rock = textureGrad(crags,stone_uv,stone_x,stone_y).rg;
+		float streak = textureGrad(crags,fall_uv,fall_x,fall_y).g;
+		float toe = 1.-smoothstep(.48,1.69,UV.y);
+		float moss = smoothstep(.45,.74,rock.g*.47+streak*.42+toe*.24);
+		float runoff = smoothstep(.42,.77,streak)*smoothstep(.27,.65,rock.r+.15*toe);
+		finish *= (.48+.44*rock.r+.38*grain) * (1.-.33*runoff-.09*toe);
+		finish *= mix(vec3(1.),vec3(.49,.69,.36),moss);
+		finish *= .91+.14*rock.g;
+		if (wet) finish *= .71;
+		hard = .09+.15*runoff;
+	} else if (code==18) {
+		// Outside the portal, rain drains from the street down the joints.
+		float gap = abs(mod(UV.x+2.8,5.6)-2.8);
+		float seam = 1.-smoothstep(.009,.019+area.x,gap);
+		float runoff = textureGrad(crags,fall_uv,fall_x,fall_y).g;
+		float lip = 1.-smoothstep(.0,.38+.37*runoff,UV.y);
+		float damp = (1.-smoothstep(0.,.47,gap))*runoff+.77*lip;
+		finish *= (.76+.24*grain)*(1.-.53*seam-.22*damp);
+		finish *= mix(vec3(1.),vec3(.82,.835,.77),lip);
+		glow += finish*vec3(.106,.126,.149)*sky_energy*(1.-.4*lip);
+		hard = wet ? .17 : .04;
+	} else if (code>=13) {
+		// Sectioned inside faces of the Salisbury Road underpass.
+		if (code==13 || code==14) {
+			glow = finish*(code==13 ? 1.45 : 1.8);
+		} else {
+			// The warm fittings are 0.8 m long and start at 1.6 m
+			// past the portal. Their pools follow the surveyed curve.
+			float phase = cos((UV.x-2.)*.523599);
+			float lamp = .25*(1.+phase)*(1.+phase);
+			float form = 1.-smoothstep(.006,.015+area.x,abs(mod(UV.x+2.,4.)-2.));
+			if (code==15) {
+				float base = smoothstep(.28,.95,UV.y);
+				float beam = 1.-smoothstep(.65,4.7,abs(UV.y-2.65));
+				float diffuse = (.87+.19*grain)*(.75+.25*base)*(1.-.16*form);
+				finish *= diffuse*.32;
+				glow = COLOR.rgb*diffuse*(vec3(.401,.358,.29)
+					+ vec3(.27,.156,.054)*lamp*beam);
+				hard = .32;
+			} else {
+				finish *= .33-.07*form;
+				glow = COLOR.rgb*(vec3(.224,.195,.176)+vec3(.11,.066,.04)*lamp)*(1.-.38*form);
+				hard = .076;
+			}
+			lamps = vec3(0.);
+		}
+	} else {
+		finish *= .91+grain*.16;
+	}
+	float polish = max(window,max(metal,hard));
+	if (polish>.14 && code<13) {
+		// Reflect a sky opening only when the reflected ray clears the
+		// opposite block. Dark soffits do not reflect a bright blue sky.
+		float visible = smoothstep(-.16,.26,reflected.y);
+		vec3 across = vec3(.094,.11,.123)*(night?.28:1.);
+		if (city_uv.z>0.) {
+			vec4 roof = textureLod(city_roofs,city_coord(wp.xz+reflected.xz*24.),0.);
+			float wall = smoothstep(-1.,3.,roof.r*200.-wp.y-reflected.y*24.)*step(.012,roof.r);
+			visible *= 1.-wall;
+			across += wall*roof.g*vec3(.13,.11,.088)*(night?.31:1.);
+		}
+		vec3 bank = textureLod(deck,sky_uv(reflected,to_sun),3.2).rgb;
+		vec3 sky = sky_radiance(bank,reflected,to_sun,twilight)*sky_energy;
+		vec3 outside = mix(across,sky,visible);
+		float reflection = .23+.42*fresnel;
+		if (urban && (code==6 || code==7) && !night) {
+			reflection = .41+.32*fresnel;
+		}
+		glow += outside*reflection*polish*(1.-.25*distant);
+		finish *= 1.-.21*window;
+	}
+	// Diffuse light from the pavement and the sky on shaded faces.
+	// The underpass has its own ceiling lights and reflected light.
+	if (!night && (code<13 || code==17)) {
+		float back = 1.-smoothstep(-.27,.42,dot(n,to_sun));
+		float openness = .54+.46*smoothstep(-.45,.7,n.y);
+		float bounce = (.065+.32*back+.09*cover)*openness*(1.-.42*twilight);
+		vec3 sky_fill = vec3(.61,.78,1.)*(.94-.28*cover);
+		vec3 paving_fill = urban ? vec3(1.,.83,.665) : vec3(.72,.82,.57);
+		vec3 spill = mix(paving_fill,sky_fill,clamp(.57+.36*n.y+.13*back,0.,1.));
+		glow += finish*spill*(bounce*sky_energy);
+		if (!urban && code==17) {
+			vec3 diffuse = mix(finish,sqrt(max(finish,vec3(0.))),.32);
+			glow += diffuse*vec3(.22,.24,.24)*(.71+.83*back)*sky_energy;
+		}
+		if (urban && height<6.5) {
+			// Shop transoms and display lighting remain on by day.
+			float light = code==5 ? .28 : (code==12 ? .21 : .0);
+			glow += finish*(light*(.67+.33*back));
+			if (code==3 || code==4)
+				glow += (code==3 ? vec3(.095,.055,.025) : vec3(.044,.065,.083))
+					*(1.-smoothstep(3.8,6.5,height))*(.56+.44*cover);
+		}
+	}
+	ALBEDO = finish*energy*(wet && code<13 ? .89 : 1.);
+	EMISSION = glow+finish*lamps*.71;
+	METALLIC = metal;
+	SPECULAR = (.23+.27*polish)*(1.-.76*cover)*(1.-.33*distant);
+	ROUGHNESS = max(.18,(wet ? .69 : .86)-(.52-.12*distant)*polish);
+}

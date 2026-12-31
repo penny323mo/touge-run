@@ -4,6 +4,7 @@ extends RefCounted
 ## theme (see TrackTheme) and menu text. Segment format: see TrackPath.
 
 const ROAD_WIDTH := 7.0
+const Melco := preload("res://game/scripts/core/melco_corner.gd")
 
 const FOREST: Array = [
 	["S", 160.0, -0.01],
@@ -318,35 +319,48 @@ static func all() -> Array:
 	]
 
 
-## The special course has its own geodata bake. Keep the standard rotation
+## Special courses have their own geodata bakes. Keep the standard rotation
 ## stable for daily challenges, the procedural course oven and existing saves.
 const MACAU := {"id": "TRK-15", "name": "MACAU GUIA", "theme": "city", "segments": [],
-	"start_y": 3.0, "circuit": true, "laps": 1, "guia": true, "blurb": "Special race · 1 lap"}
+	"start_y": 3.0, "circuit": true, "laps": 1, "guia": true, "blurb": "Special race · 1 lap", "width_label": "7 - 14 m"}
+const HARBOUR := {"id": "TRK-16", "name": "TST HARBOUR", "theme": "city", "segments": [],
+	"start_y": 3.58, "circuit": true, "laps": 1, "hong_kong": true, "tunnels": [[225.345, 353.765]],
+	"blurb": "Hong Kong · 1 lap", "width_label": "6.4 - 14.6 m"}
+const TWISK := {"id": "TRK-17", "name": "ROUTE TWISK", "theme": "mountain", "segments": [],
+	"start_y": 30.87, "hong_kong": true, "blurb": "Hong Kong · 479 m summit", "width_label": "6.8 - 11.2 m"}
+const SPECIAL := [MACAU, HARBOUR, TWISK]
 
 
 static func selectable() -> Array:
-	return all() + [MACAU]
+	return all() + SPECIAL
 
 
-static var _guia: TrackPath
+static var _surveys := {}
 
 
-static func _guia_lap() -> TrackPath:
-	if _guia == null:
-		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://game/resources/guia.json"))
+static func _survey(def: Dictionary) -> TrackPath:
+	var guia: bool = def.get("guia", false)
+	var key := "guia" if guia else file_key(def)
+	if not _surveys.has(key):
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://game/resources/%s.json" % key))
 		var p := TrackPath.new()
 		p.length = data.length
+		p.closed_survey = def.get("circuit", false)
+		for lamp: Array in data.get("lamps", []):
+			p.lamp_posts.append(Vector2(lamp[0],lamp[1]))
 		var samples: Array = data.samples
-		for i in samples.size() + 1:
+		# Only Guia omits the repeated last sample in its source file.
+		for i in samples.size() + int(guia):
 			var pt: Array = samples[i % samples.size()]
 			p.positions.append(Vector3(pt[0], pt[1], pt[2]))
-			p.widths.append(pt[3])
-			p.extra_side.append(-LisboaRunoff.hotel_verge(i))
+			p.widths.append(Melco.half_width(i,pt[3]) if guia else pt[3])
+			if guia:
+				p.extra_side.append(Melco.inside(i) - LisboaRunoff.hotel_verge(i))
 			p.headings.append(pt[4])
 			p.curvature.append(pt[5])
 			p.segment_index.append(0)
-		_guia = p
-	return _guia
+		_surveys[key] = p
+	return _surveys[key]
 
 
 ## Standard courses: the listed ones plus the LONG version of each course that has one
@@ -373,8 +387,9 @@ static func variant(id: String, long_course: bool) -> String:
 
 
 static func get_def(id: String) -> Dictionary:
-	if id == MACAU.id:
-		return MACAU
+	for special: Dictionary in SPECIAL:
+		if id == special.id:
+			return special
 	for d: Dictionary in every():
 		if d["id"] == id:
 			return d
@@ -407,7 +422,7 @@ static func reversed_def(def: Dictionary, length: float) -> Dictionary:
 
 
 static func build_path(def: Dictionary, reverse: bool = false) -> TrackPath:
-	var p := _guia_lap() if def.get("guia", false) else TrackPath.from_segments(def["segments"], Vector3(0, float(def["start_y"]), 0), 0.0)
+	var p := _survey(def) if def.get("guia", false) or def.get("hong_kong", false) else TrackPath.from_segments(def["segments"], Vector3(0, float(def["start_y"]), 0), 0.0)
 	return p.reversed() if reverse else p
 
 

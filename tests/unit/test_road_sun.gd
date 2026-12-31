@@ -3,19 +3,20 @@ extends TestCase
 
 
 func test_sun_maps_match_each_course_and_time_of_day() -> void:
-	for course: Dictionary in TrackCatalog.every() + [TrackCatalog.MACAU]:
+	for course: Dictionary in TrackCatalog.every() + TrackCatalog.SPECIAL:
 		var key := TrackCatalog.file_key(course)
 		var path := TrackCatalog.build_path(course)
+		var tile := RoadSun.HONG_KONG if course.get("hong_kong", false) else RoadSun.STANDARD
 		for light: String in ["day", "dusk", "dawn"]:
 			var image := load("res://game/assets/models/%s_sun_%s.res" % [key, light]) as Image
-			check(image != null and image.get_size() == Vector2i(RoadSun.width_for(path.length), RoadSun.HEIGHT), key + light)
+			check(image != null and image.get_size() == Vector2i(RoadSun.width_for(path.length,tile), tile.y), key + light)
 			if image == null:
 				continue
 			check(image.get_format() == Image.FORMAT_R8 and image.get_width() <= 4096, "single channel, within mobile texture limit")
-			var step := RoadSun.WIDTH
+			var step := tile.x
 			for block in range(1, int(image.get_width() / step)):
 				var apron := RoadSun.BORDER * 2
-				var a := image.get_region(Rect2i((block - 1) * step, RoadSun.ROWS, step, apron))
+				var a := image.get_region(Rect2i((block - 1) * step, tile.y-apron, step, apron))
 				var b := image.get_region(Rect2i(block * step, 0, step, apron))
 				check(a.get_data() == b.get_data(), "%s same texels at strip %d" % [key, block])
 

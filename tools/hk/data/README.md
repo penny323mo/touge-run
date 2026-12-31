@@ -1,0 +1,5 @@
+# Survey extracts for the Hong Kong events
+
+Source: [Hong Kong SAR Government, CSDI Portal](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC). Intellectual property in the original data remains with the HKSAR Government and the relevant organisations, including the Transport Department, Lands Department, Highways Department and Civil Engineering and Development Department. The game modifies geometry and is not an official event or driving guide.
+
+See the [survey and route selection](../../../docs/specs/hong-kong/README.md), [urban observations](../../../docs/specs/hong-kong/HARBOUR_FIELD.md), [ridge observations](../../../docs/specs/hong-kong/TWISK_FIELD.md) and [attributions](../../../web/CREDITS.txt). Distances in the CSV tables are stations along the source Transport Department links, before connecting and resampling for racing. E/N use EPSG:2326. Heights are metres above Hong Kong Principal Datum. Measurements are a mix of mapped boundaries, bare earth elevation, heights cut through the untextured 3D meshes, and interpolations. The closed-course plan documents the limits of these data.

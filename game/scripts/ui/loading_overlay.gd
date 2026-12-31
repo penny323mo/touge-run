@@ -86,8 +86,8 @@ func _prepare(subtitle: String) -> void:
 		mx = mx.max(point)
 	var span := mx - mn
 	var centre := (mx + mn) * 0.5
-	# Guia closes on itself. Show the crest-to-low range instead of a zero net climb.
-	if track.get("guia", false):
+	# The closed surveys and the two-sided Twisk climb are best described by relief.
+	if not road.widths.is_empty():
 		_elevation = (Loc.t("ELEVATION  %+d m") % roundi(span.y)).replace("+", "")
 	else:
 		_elevation = Loc.t("ELEVATION  %+d m") % roundi(road.positions[-1].y - road.positions[0].y)

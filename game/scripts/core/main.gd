@@ -170,7 +170,11 @@ func _ready() -> void:
 		theme = TrackTheme.get_theme(track_def["theme"])          # each rally stage brings its own light
 	else:
 		theme = TrackTheme.with_conditions(track_def["theme"], GameConfig.time_of_day, GameConfig.weather)
-	if bool(track_def.get("circuit", false)):
+	if track_def.get("hong_kong", false):
+		theme["centre_line"] = 1.0
+		theme["centre_color"] = Color(.89, .88, .81)
+		theme["centre_dash"] = 1.0
+	elif bool(track_def.get("circuit", false)):
 		theme["centre_line"] = 0.0          # a race track has no centre line: white edges and kerbs only
 	_build_environment()
 	var spawn := Transform3D(Basis.IDENTITY, TestGroundBuilder.SPAWN)
@@ -294,7 +298,9 @@ func _ready() -> void:
 	camera.target = car
 	camera.process_mode = Node.PROCESS_MODE_PAUSABLE
 	camera.near = 0.1
-	camera.far = 900.0
+	camera.far = 900.
+	if track_def.get("hong_kong",false):
+		camera.far = 6400. if track_def.get("circuit",false) else 3450.
 	if rival != null:
 		camera.ignore = [rival.get_rid()]
 	add_child(camera)
@@ -381,7 +387,7 @@ func _ready() -> void:
 	else:
 		# Desktop can stay at its initial tier for the whole race. Bind
 		# the city's static light to the car and rail before the first draw.
-		if _sun_map != null and track_def.get("guia", false):
+		if _sun_map != null and _surveyed_cover():
 			set_shadows(shadows_on)
 		if high:
 			_quality_locked = true
@@ -710,6 +716,10 @@ func _warm_up() -> void:
 	# The overview is beyond the normal range of the cuts and the city.
 	# Include one real batch of each material for the headlight variants.
 	var distant: Dictionary = {}
+	if track_def.get("hong_kong", false):
+		for batch: GeometryInstance3D in get_node("Track").get_meta("hk_warm"):
+			distant[batch] = batch.visibility_range_end
+			batch.visibility_range_end = 0.0
 	if track_def.get("guia", false):
 		var track := get_node("Track")
 		# Spectators use per-instance colours and animation data. Even with
@@ -871,6 +881,21 @@ func _build_environment() -> void:
 		# Sky fill under a covered straight should preserve the red paint
 		# and the pavement even at the centre of a high-rise canyon.
 		env.ambient_light_energy *= 1.12 if theme.golden_hour else 1.31
+	elif track_def.get("hong_kong",false):
+		# The far bank is more than a kilometre away. Short-range
+		# exponential fog would erase it from the waterfront altogether.
+		env.fog_mode = Environment.FOG_MODE_DEPTH
+		var harbour: bool = track_def.get("circuit",false)
+		env.fog_depth_begin = 13.
+		env.fog_depth_end = 5250. if harbour else 3220.
+		env.fog_density = .91
+		env.fog_depth_curve = .72 if harbour else .81
+		if theme.get("rain",false):
+			env.fog_depth_end *= .39
+			env.fog_depth_curve = .61
+		elif theme.fill_light:
+			env.fog_depth_end *= .78
+			env.fog_density = .77
 	elif world_kind != "proving" and not GameConfig.rally and not theme.bake.buildings:
 		Landscape.apply_valley_air(env, theme)
 	env.fog_sky_affect = 0.32 if theme["fill_light"] else 0.08
@@ -1117,8 +1142,12 @@ func _vehicle_cover(vehicle: ArcadeCar, index: int) -> float:
 	return strip if vehicle.runoff == null else vehicle.runoff.vehicle_cover(p, strip, track_path, index)
 
 
+func _surveyed_cover() -> bool:
+	return track_def.get("guia",false) or track_def.get("hong_kong",false)
+
+
 func _uses_road_sun() -> bool:
-	return not shadows_on or track_def.get("guia",false)
+	return not shadows_on or _surveyed_cover()
 
 
 func _mobile_sun_cast() -> float:
@@ -1140,7 +1169,7 @@ func set_shadows(on: bool) -> void:
 	var direction := TrackTheme.sun_direction(theme)
 	# The vehicle shadow card is independent of the static occlusion
 	# falling onto its paint. A real-time vehicle never casts twice.
-	var city_cover: bool = _sun_map != null and track_def.get("guia",false) == true
+	var city_cover: bool = _sun_map != null and _surveyed_cover()
 	car.set_sun_shadow(direction, cast, city_cover)
 	if traffic != null:
 		traffic.set_lighting(track_def, _sun_map, direction, cast, theme["lamps_lit"])
@@ -2172,13 +2201,16 @@ func _update_run(delta: float) -> void:
 			var blend := 1.0 - exp(-6.0 * delta)
 			_headlight.light_energy = lerpf(_headlight.light_energy, power * (0.36 if inside else 1.0), blend)
 			_headlight.rotation.x = lerpf(_headlight.rotation.x, deg_to_rad(-11.0 if inside else -4.0), blend)
+		var fixed_tube := 0
+		if track_def.get("hong_kong",false):
+			fixed_tube = -1 if track_def.get("reverse_sun",false) else 1
 		if inside:
-			car.set_light_frame(track_path, _progress_index, TrackBuilder.tunnel_metres(track_path, track_def, _progress_index))
+			car.set_light_frame(track_path, _progress_index, TrackBuilder.tunnel_metres(track_path, track_def, _progress_index), fixed_tube)
 		car.update_sky_reflection(inside, delta)
 		if rival != null and rival_driver != null:
 			var rival_inside := TrackCatalog.in_tunnel(track_def, rival_driver.progress())
 			if rival_inside:
-				rival.set_light_frame(track_path, rival_driver.index, TrackBuilder.tunnel_metres(track_path, track_def, rival_driver.index))
+				rival.set_light_frame(track_path, rival_driver.index, TrackBuilder.tunnel_metres(track_path, track_def, rival_driver.index), fixed_tube)
 			rival.update_sky_reflection(rival_inside, delta)
 	if _coach != null and director.phase == RaceDirector.Phase.RUNNING and (not _practising or _practice.corner > 0):
 		_coach.observe(s, int((director.elapsed + delta) * 1000.0), car.state.speed() * 3.6, off_line or _wall_hit_pending or car.scraping_wall())

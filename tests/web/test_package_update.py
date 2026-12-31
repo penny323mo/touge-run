@@ -93,6 +93,11 @@ class Rotation(unittest.TestCase):
                     f.write_bytes(before)
                 seal(root, meta)
 
+    def test_roadbook_refresh_requires_the_survey_imagery(self):
+        with self.assertRaisesRegex(ValueError, "Roadbook imagery"):
+            assemble(self.site, self.raw, self.out, refresh_hong_kong=True)
+        self.assertFalse(self.out.exists())
+
     def test_never_stage_in_a_source_tree(self):
         for source in (self.raw, self.site):
             with self.assertRaisesRegex(ValueError, "outside both inputs"):

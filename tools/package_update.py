@@ -10,7 +10,8 @@ import tempfile
 from build_comparison import read, require
 from package_pages import active_runtime, inventory, verify
 from package_streets import export, game_rows, manifest_digest, release_tag
-from still_gallery import verify_gallery
+from still_gallery import gallery_rows, verify_gallery
+from package_studies import HK, render
 
 
 SHELL = {".nojekyll", "CREDITS.txt", "guia.json", "index.html", "touge_shell.css", "touge_shell.js"}
@@ -64,7 +65,23 @@ def inspect(root, published):
     return build
 
 
-def assemble(previous, game, target):
+def refresh_roadbook(stage, gallery):
+    """Refresh one page only, against the exact survey tiles shipped with it."""
+    images = read(HK / "data/imagery-sources.json")["sha256"]
+    atlas = read(HK / "atlas.json")
+    expected = {"landsdlogo.jpg"} | {
+        f"{zone['z']}-{x}-{y}.png" for zone in atlas["zones"].values() for x, y in zone["tiles"]
+    }
+    require(set(images) == expected and len(atlas["routes"]) == 8, "Unexpected roadbook coverage")
+    files = {row["path"]: row["sha256"] for row in gallery}
+    require(all(files.get("hk/"+name) == value for name, value in images.items()),
+            "Roadbook imagery does not match the supplied survey")
+    require((stage/"hk/sources.json").read_bytes() == (HK/"data/imagery-sources.json").read_bytes(),
+            "Roadbook source inventory changed")
+    render(stage, "hong-kong", "__ROUTES__", atlas)
+
+
+def assemble(previous, game, target, *, refresh_hong_kong=False):
     require(not (target.exists() or target.is_symlink()), "Refusing to overwrite output")
     require(not any(source.resolve() in target.resolve().parents for source in (previous, game)),
             "Place the output directory outside both inputs")
@@ -86,12 +103,18 @@ def assemble(previous, game, target):
             else:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(previous / row["path"], dest)
+        if refresh_hong_kong:
+            refresh_roadbook(stage, gallery)
         rows, sums, digest = inventory(stage)
         by_path = {r["path"]: r for r in rows}
-        require(all(by_path.get(r["path"]) == r for r in core + gallery + fallback), "Copy mismatch")
+        fixed = [r for r in gallery if not refresh_hong_kong or r["path"] != "hong-kong.html"]
+        require(all(by_path.get(r["path"]) == r for r in core + fixed + fallback), "Copy mismatch")
+        archive = gallery_rows(rows)
+        require(names(archive) == names(gallery), "Unexpected change to the gallery file list")
+        gallery_sha = manifest_digest(archive)
         payload = dict(new, files=rows, build_sha256=digest, total_bytes=sum(r["bytes"] for r in rows),
                        game_sha256=manifest_digest(core), previous_runtime=tag,
-                       archive_sha256=old["archive_sha256"], r28_gallery=old["r28_gallery"])
+                       archive_sha256=gallery_sha, r28_gallery=dict(count=len(archive), archive_sha256=gallery_sha))
         (stage / "SHA256SUMS").write_bytes(sums)
         (stage / "BUILD_MANIFEST.json").write_text(json.dumps(payload, indent=2) + "\n")
         sizes = [p.stat().st_size for p in stage.rglob("*") if p.is_file()]
@@ -105,5 +128,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("previous", "game", "target"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--refresh-hong-kong", action="store_true",
+                        help="Refresh the route selector and keep the verified imagery")
     args = parser.parse_args()
-    assemble(args.previous, args.game, args.target)
+    assemble(args.previous, args.game, args.target, refresh_hong_kong=args.refresh_hong_kong)

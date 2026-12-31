@@ -89,6 +89,7 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	_road_support(track, path)
 	_grid(track, path)
 	var forward := path.reversed() if def.get("reverse_sun", false) else path
+	TrackCatalog.Melco.install(track, forward)
 	_safety_screen(track, forward, theme)
 	_furniture(track, forward)
 	_lisboa(track, forward, theme.get("rain",false))
@@ -98,8 +99,8 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 
 ## The two compressed images live in course_trk15.pck. The world origin is
 ## independent of which way the vehicle is travelling and of distance driven.
-static func _install_light(track: Node3D, theme: Dictionary) -> void:
-	var survey := load(PREFIX + "light.res") as StreetSurvey
+static func _install_light(track: Node3D, theme: Dictionary, prefix: String = PREFIX) -> void:
+	var survey := load(prefix + "light.res") as StreetSurvey
 	var roofs := ImageTexture.create_from_image(survey.roofs)
 	var road: ShaderMaterial = track.get_meta("road_material")
 	track.set_meta("street_roofs", roofs)
@@ -111,8 +112,9 @@ static func _install_light(track: Node3D, theme: Dictionary) -> void:
 	if RoadSun.available(theme):
 		channel = {"day": Vector3.RIGHT, "dusk": Vector3.UP, "dawn": Vector3.BACK}[RoadSun.light_key(theme)]
 	var pavement := survey.pavement
-	var bay := track.get_meta("runoff") as LisboaRunoff
-	bay.set_horizon(pavement, survey.uv, channel)
+	if track.has_meta("runoff"):
+		var bay := track.get_meta("runoff") as LisboaRunoff
+		bay.set_horizon(pavement, survey.uv, channel)
 	var params := {
 		"city_uv": survey.uv, "city_roofs": roofs, "sun_channel": channel,
 		"city_horizon": ImageTexture.create_from_image(pavement),
@@ -124,6 +126,8 @@ static func _install_light(track: Node3D, theme: Dictionary) -> void:
 		params["lamp_tint"] = lamps.colour * (1.0 if theme.fill_light else .28)
 	track.set_meta("guia_light", params)
 	track.set_meta("guia_night", theme.fill_light)
+	if prefix != PREFIX:
+		return
 	var dome := "facets.res"
 	if theme.lamps_lit:
 		dome = "lit_facets.res" if theme.fill_light else "dusk_facets.res"
@@ -345,9 +349,9 @@ static func _safety_screen(track: Node3D, forward: TrackPath, theme: Dictionary)
 			var s := forward.distance_at(i)
 			var outward := forward.right(i) * side
 			var base := forward.positions[i] + outward * forward.rail(i,side)
-			# Both arms at Melco share one low divider. The opening is in
-			# forward survey metres, even for a reverse run.
-			var gap := side > 0.0 and s > 4568.0 and s < 4620.0
+			# One catch screen follows the uphill edge of the shared divider,
+			# leaving the yellow nose and the lower arm open for sight lines.
+			var gap := side > 0.0 and s > 4584.0 and s < 4620.0
 			if side < 0. and i > LisboaRunoff.FIRST and i < LisboaRunoff.LAST:
 				gap=true
 			for j in 3:

@@ -10,18 +10,21 @@ cd "$(dirname "$0")/../.."
 python3 -c "import shutil;u=shutil.disk_usage('/');print(round(u.used/u.total*100,1),'%')"
 mode=""
 guia=0
+hk=0
 for arg in "$@"; do
   case "$arg" in
     --guia) guia=1 ;;
+    --hong-kong) hk=1 ;;
     --check|--write)
       if [[ -n "$mode" && "$mode" != "$arg" ]]; then
         echo "Choose --check or --write" >&2
         exit 2
       fi
       mode="$arg" ;;
-    *) echo "Usage: tools/sunlight/build.sh [--guia] [--check|--write]" >&2; exit 2 ;;
+    *) echo "Usage: tools/sunlight/build.sh [--guia|--hong-kong] [--check|--write]" >&2; exit 2 ;;
   esac
 done
+if (( guia && hk )); then echo "Select one region" >&2; exit 2; fi
 batch=$(mktemp -d /Volumes/Ext/agent-tmp/TougeRun/sunlight.XXXXXXXX)
 trap 'rm -rf -- "$batch"' EXIT
 export TMPDIR="$batch" TOUGE_SUN_STAGE="$batch" CLANG_MODULE_CACHE_PATH="$batch/modules"
@@ -30,6 +33,7 @@ if [[ "$mode" == --write ]]; then export TOUGE_SUN_CHECK=0; fi
 "${CXX:-clang++}" -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic -Werror tools/sunlight/project.cpp -o "$batch/project"
 args=(--headless --path . --script tools/sunlight/bake.gd)
 if [[ "$guia" == 1 ]]; then args+=(-- --guia); fi
+if [[ "$hk" == 1 ]]; then args+=(-- --hong-kong); fi
 sunlight_stage() {
   TOUGE_SUN_MODE="$1" ./tools/godot.sh "${args[@]}" 2>&1 | tee "$batch/$1.log"
   if grep -Eq '^(SCRIPT )?ERROR' "$batch/$1.log"; then exit 1; fi
@@ -38,6 +42,7 @@ sunlight_stage export
 keys=()
 for f in "$batch"/trk*.course; do keys+=("$(basename "$f" .course)"); done
 if [[ "$guia" == 1 && "${keys[*]}" != trk15 ]]; then echo "Missing Guia geometry" >&2; exit 1; fi
+if [[ "$hk" == 1 && "${keys[*]}" != "trk16 trk17" ]]; then echo "Missing Hong Kong geometry" >&2; exit 1; fi
 "$batch/project" "$batch" "${keys[@]}"
 sunlight_stage pack
 if [[ "$TOUGE_SUN_CHECK" == 0 ]]; then

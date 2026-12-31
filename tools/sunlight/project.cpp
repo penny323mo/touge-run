@@ -12,7 +12,7 @@
 #include <vector>
 
 namespace {
-constexpr int W = 64, H = 1024, Border = 4, Rows = H - 2 * Border;
+constexpr int Border = 4;
 constexpr float Pitch = 0.16f, Cell = 5.f;
 
 struct Vec {
@@ -137,11 +137,11 @@ struct Sun {
     static constexpr int Side=100;
     using Depth=std::array<float,Side*Side>;
     std::unordered_map<Key,Depth> heights;
-    void reserve(const std::vector<Sample> &path) {
+    void reserve(const std::vector<Sample> &path, float radius) {
         for(const auto &station:path) {
             auto centre=project(station.centre);
-            for(int x=cell(centre.x-6.5f);x<=cell(centre.x+6.5f);++x)
-                for(int y=cell(centre.y-6.5f);y<=cell(centre.y+6.5f);++y) {
+            for(int x=cell(centre.x-radius);x<=cell(centre.x+radius);++x)
+                for(int y=cell(centre.y-radius);y<=cell(centre.y+radius);++y) {
                     auto pair=heights.try_emplace(key(x,y));
                     if(pair.second)pair.first->second.fill(-1e7f);
                 }
@@ -246,7 +246,9 @@ struct Sun {
 // Soften the continuous road ribbon first. Longitudinal taps wrap across
 // the grid line, lateral taps stop at the respective road edge. Only then
 // copy all four rows of each apron, including the unused final tile tail.
+template<int W, int H>
 void pack_loop(std::vector<uint8_t> &tex, std::vector<uint8_t> &road, int rows, int width) {
+    constexpr int Rows = H - 2 * Border;
     std::vector<uint8_t> across(road.size());
     auto filter=[](int a,int b,int c,int d,int e) { return uint8_t((a+4*b+6*c+4*d+e+8)>>4); };
     for (int row=0; row<rows; ++row) {
@@ -269,7 +271,9 @@ void pack_loop(std::vector<uint8_t> &tex, std::vector<uint8_t> &road, int rows, 
     }
 }
 
-void render(const std::string &out, const Sun &light, const std::vector<Sample> &path, float length, bool guia) {
+template<int W, int H>
+void render(const std::string &out, const Sun &light, const std::vector<Sample> &path, float length, bool closed, bool terrain) {
+    constexpr int Rows = H - 2 * Border;
     const int blocks = int(std::ceil(length / (Pitch * Rows)));
     const int width = blocks * W;
     if (blocks < 1 || width > 4096 || path.size() < 2)
@@ -277,18 +281,18 @@ void render(const std::string &out, const Sun &light, const std::vector<Sample> 
     std::vector<uint8_t> tex(width * H);
     int64_t coverage = 0;
     // Round only the loop boundary, keeping the original 16 cm pitch.
-    const int start = guia ? 0 : -Border;
-    const int stop = guia ? int(std::lround(length / Pitch)) : blocks * Rows + Border;
-    std::vector<uint8_t> road(guia ? W*stop : 0);
+    const int start = closed ? 0 : -Border;
+    const int stop = closed ? int(std::lround(length / Pitch)) : blocks * Rows + Border;
+    std::vector<uint8_t> road(closed ? W*stop : 0);
     for (int row = start; row < stop; ++row) {
         float index = std::clamp((row + .5f) * Pitch / length, 0.f, 1.f) * (path.size() - 1);
         size_t i = std::min(size_t(index), path.size() - 2);
         float f = index - i;
         Vec mid = light.project(path[i].centre * (1-f) + path[i+1].centre * f);
         Vec side = light.project(path[i].right * (1-f) + path[i+1].right * f);
-        // On Guia the ground itself is a caster. Lift the receiver above
+        // On surveyed roads the ground is a caster. Lift the receiver above
         // the four jittered rays and the 5 cm depth cell, in world up.
-        if (guia) mid=mid+light.project({0,.10f,0});
+        if (terrain) mid=mid+light.project({0,.10f,0});
         // Overlap the end of each strip for bilinear filtering and the two nearest mips.
         const int first = std::max(0, (row - Border + Rows) / Rows - 1);
         const int last = std::min(blocks - 1, (row + Border) / Rows);
@@ -299,7 +303,7 @@ void render(const std::string &out, const Sun &light, const std::vector<Sample> 
                               Vec{-.017f,.049f,0}, Vec{.017f,-.049f,0}})
                 hits += light.blocked(p + delta);
             coverage += hits;
-            if (guia) {
+            if (closed) {
                 road[row*W+x]=uint8_t((hits*218+2)/4);
                 continue;
             }
@@ -309,7 +313,7 @@ void render(const std::string &out, const Sun &light, const std::vector<Sample> 
             }
         }
     }
-    if (guia) pack_loop(tex,road,stop,width);
+    if (closed) pack_loop<W,H>(tex,road,stop,width);
     std::ofstream file(out, std::ios::binary);
     file.exceptions(std::ios::badbit | std::ios::failbit);
     file.write(reinterpret_cast<const char *>(tex.data()), tex.size());
@@ -322,20 +326,23 @@ void bake(const std::string &folder, const std::string &key, const Canopy &fores
     auto length = input.read<float>();
     std::array<Vec,3> directions{input.read<Vec>(),input.read<Vec>(),input.read<Vec>()};
     const bool guia=key=="trk15";
-    if (!(length>1 && length<=Pitch*Rows*64))
+    const bool hong_kong=key=="trk16" || key=="trk17";
+    const bool closed=guia || key=="trk16";
+    if (!(length>1 && length<=Pitch*(hong_kong ? 2040*42 : 1016*64)))
         throw std::runtime_error("Unsupported road length");
     auto count = input.count(100000);
     std::vector<Sample> path;
     for (unsigned i = 0; i < count; ++i)
         path.push_back(input.read<Sample>());
-    if (path.size()<2 || (guia && (path.front().centre-path.back().centre).dot(
+    if (path.size()<2 || (closed && (path.front().centre-path.back().centre).dot(
             path.front().centre-path.back().centre)>.0001f))
         throw std::runtime_error("Incomplete road path");
     std::array<std::vector<Transform>,4> groups;
     std::array<uint32_t,2> species{};
     for (int k : {0,1,2,3}) {
         count=input.read<uint32_t>();
-        if (count>1000000 || (guia && ((k==0 || k==2) != (count!=0))))
+        if (count>1000000 || (guia && ((k==0 || k==2) != (count!=0))) ||
+            (hong_kong && ((k==0 && !count) || (k>=2 && count))))
             throw std::runtime_error("Invalid road caster count");
         if (count && k<2)species[k]=input.read<uint32_t>();
         for(unsigned i=0;i<count;++i)groups[k].push_back(input.read<Transform>());
@@ -347,16 +354,18 @@ void bake(const std::string &folder, const std::string &key, const Canopy &fores
     // poles use exactly the same coordinate system as the four road taps.
     for(size_t t=0;t<times.size();++t) {
         Sun light(directions[t]);
-        light.reserve(path);
+        light.reserve(path,hong_kong ? 8.9f : 6.5f);
         for (int k : {0,1,2,3})for(const auto &xf:groups[k]) {
             if(k>=2)light.building(xf);
             else light.tree(xf,forest,forest.models.at(species[k]));
         }
-        if (guia) {
+        if (guia || hong_kong) {
             input.in.seekg(geometry);
             light.city(input);
         }
-        render(folder+"/"+key+"_sun_"+times[t]+".raw",light,path,length,guia);
+        const auto out=folder+"/"+key+"_sun_"+times[t]+".raw";
+        if (hong_kong) render<96,2048>(out,light,path,length,closed,true);
+        else render<64,1024>(out,light,path,length,closed,guia);
     }
     std::cout << std::endl;
 }

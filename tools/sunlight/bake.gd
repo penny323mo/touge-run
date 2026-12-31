@@ -17,6 +17,8 @@ func _initialize() -> void:
 		quit(1)
 		return
 	var courses: Array = [TrackCatalog.MACAU] if "--guia" in OS.get_cmdline_user_args() else TrackCatalog.every()
+	if "--hong-kong" in OS.get_cmdline_user_args():
+		courses = [TrackCatalog.HARBOUR, TrackCatalog.TWISK]
 	var writing := mode == "pack"
 	if not writing:
 		var library := load(Grove.LIBRARY) as MeshLibrary
@@ -50,7 +52,7 @@ func _initialize() -> void:
 		var path := TrackCatalog.build_path(course)
 		if writing:
 			for time: String in ["day", "dusk", "dawn"]:
-				_pack(key + "_sun_" + time, path.length)
+				_pack(key + "_sun_" + time, path.length, RoadSun.HONG_KONG if course.get("hong_kong",false) else RoadSun.STANDARD)
 		else:
 			_geometry(course, key, path)
 	print("Sunlight ", "packed" if writing else "geometry", " for ", courses.size(), " courses")
@@ -70,8 +72,8 @@ func _geometry(course: Dictionary, key: String, path: TrackPath) -> void:
 	out.store_32(path.count())
 	for i in path.count():
 		out.store_buffer(PackedVector3Array([path.positions[i], path.right(i)]).to_byte_array())
-	if course.get("guia", false):
-		_guia(out, path)
+	if course.get("guia", false) or course.get("hong_kong", false):
+		_survey(out, path, key)
 		_finish(out)
 		return
 	for name: String in ["trees", "trees_b", "buildings"]:
@@ -111,52 +113,59 @@ func _finish(out: FileAccess) -> void:
 	out.close()
 
 
-func _guia(out: FileAccess, path: TrackPath) -> void:
-	# One true closed lap, including the duplicate final station. The
-	# runtime uses the original transforms, not the standard Grove survey.
-	var grove := load(GuiaScenery.PREFIX + "woods.res") as TreeField
+func _survey(out: FileAccess, path: TrackPath, key: String) -> void:
+	var prefix := "res://game/assets/models/%s_" % key
+	var grove := load(prefix + "woods.res") as TreeField
 	if grove == null or grove.instance_count() == 0 or grove.transforms.size() != grove.instance_count() * 12:
-		push_error("Missing Guia tree field")
+		push_error("Missing tree field for " + key)
 		error = true
 		return
 	out.store_32(grove.instance_count())
 	out.store_32(Grove.CROWN)
 	out.store_buffer(grove.transforms.to_byte_array())
 	out.store_32(0) # no second species
-	var track := Node3D.new()
-	var paddock := GuiaScenery._paddock(track, path)
 	var slabs := PackedVector3Array()
-	for group in paddock.values():
-		for t: Transform3D in group:
-			if minf(t.basis.x.length(), t.basis.z.length()) >= 1.4:
-				slabs.append_array(PackedVector3Array([t.basis.x, t.basis.y, t.basis.z, t.origin]))
-	track.free()
-	if slabs.is_empty():
-		push_error("Missing Guia pit slabs")
-		error = true
-		return
+	if key == "trk15":
+		var track := Node3D.new()
+		var paddock := GuiaScenery._paddock(track, path)
+		for group in paddock.values():
+			for t: Transform3D in group:
+				if minf(t.basis.x.length(), t.basis.z.length()) >= 1.4:
+					slabs.append_array(PackedVector3Array([t.basis.x, t.basis.y, t.basis.z, t.origin]))
+		track.free()
+		if slabs.is_empty():
+			push_error("Missing Guia pit slabs")
+			error = true
+			return
 	out.store_32(slabs.size() / 4)
 	out.store_buffer(slabs.to_byte_array())
 	out.store_32(0) # no standard-course posts
 	out.store_buffer("GSA1".to_ascii_buffer())
-	for layer: String in ["district", "landmarks", "terrain"]:
-		var meshes := load(GuiaScenery.PREFIX + layer + ".res") as MeshLibrary
-		if meshes == null or meshes.get_item_list().is_empty():
-			push_error("Missing Guia " + layer)
-			error = true
-			return
-		var ids := meshes.get_item_list()
-		out.store_32(ids.size())
-		for id in ids:
-			var mesh := meshes.get_item_mesh(id) as ArrayMesh
+	var layers := [["district"], ["landmarks"], ["terrain"]]
+	if key == "trk16":
+		layers[0].append("structures")
+		layers[0].append("viaduct")
+		layers[1].append("tunnel")
+	for group: Array in layers:
+		var meshes: Array[ArrayMesh] = []
+		for layer: String in group:
+			var lib := load(prefix + layer + ".res") as MeshLibrary
+			if lib == null or lib.get_item_list().is_empty():
+				push_error("Missing " + key + " " + layer)
+				error = true
+				return
+			for id in lib.get_item_list():
+				meshes.append(lib.get_item_mesh(id) as ArrayMesh)
+		out.store_32(meshes.size())
+		for mesh: ArrayMesh in meshes:
 			if mesh == null or mesh.get_surface_count() == 0:
-				push_error("Missing mesh in Guia " + layer)
+				push_error("Missing mesh in " + key)
 				error = true
 				return
 			out.store_32(mesh.get_surface_count())
 			for surface in mesh.get_surface_count():
 				if mesh.surface_get_primitive_type(surface) != Mesh.PRIMITIVE_TRIANGLES:
-					push_error("Non-triangle surface in Guia " + layer)
+					push_error("Non-triangle surface in " + key)
 					error = true
 					return
 				var arrays := mesh.surface_get_arrays(surface)
@@ -169,17 +178,17 @@ func _guia(out: FileAccess, path: TrackPath) -> void:
 				out.store_buffer(points.to_byte_array())
 				if not indices.is_empty():
 					out.store_buffer(indices.to_byte_array())
-	print("Guia road casters ", grove.instance_count(), " trees and ", slabs.size() / 4, " pit slabs plus city and terrain")
+	print(key, " road casters ", grove.instance_count(), " trees and ", slabs.size() / 4, " pit slabs plus city and terrain")
 
 
-func _pack(label: String, length: float) -> void:
+func _pack(label: String, length: float, tile: Vector2i) -> void:
 	var data := FileAccess.get_file_as_bytes(work.path_join(label + ".raw"))
-	var width := RoadSun.width_for(length)
-	if data.size() != width * RoadSun.HEIGHT:
+	var width := RoadSun.width_for(length,tile)
+	if data.size() != width * tile.y:
 		push_error("Invalid sunlight map size for " + label)
 		error = true
 		return
-	var image := Image.create_from_data(width, RoadSun.HEIGHT, false, Image.FORMAT_R8, data)
+	var image := Image.create_from_data(width, tile.y, false, Image.FORMAT_R8, data)
 	var file := work.path_join(label + ".res")
 	# Keep unchanged imported resources byte-identical, including their UIDs.
 	var dest := "res://game/assets/models/" + label + ".res"

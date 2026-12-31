@@ -228,8 +228,8 @@ func drive(rev: bool, id: String) -> void:
 		var prev := driver.index
 		main.call("_on_frame", driver.drive(car))
 		worst = maxi(worst, absi(driver.index - prev))
-		var lateral := absf((car.global_position - path.positions[driver.index]).dot(path.right(driver.index)))
-		min_clear = minf(min_clear, path.rail(driver.index) - lateral - car.spec.width * .5)
+		var lateral := (car.global_position - path.positions[driver.index]).dot(path.right(driver.index))
+		min_clear = minf(min_clear, path.rail(driver.index,lateral) - absf(lateral) - car.spec.width * .5)
 		var active: int = car.get("_near_gate")
 		if previous != active:
 			var coat: ShaderMaterial = car.get("_coats")[0]
@@ -289,10 +289,13 @@ func check_screen(track: Node, lap: TrackPath) -> void:
 	for frame: MultiMeshInstance3D in track.find_children("GuiaFence*","MultiMeshInstance3D",false,false):
 		frame_count += frame.multimesh.instance_count
 	var gaps := 0
+	var shared := 0
 	for vertex: int in net_indices:
-		if vertex >= 3*lap.count() and stations[vertex].x > 4568.0 and stations[vertex].x < 4620.0:
-			gaps += 1
-	check(gaps == 0 and frame_count > 2900, "open Melco divider and steel post batches")
+		if vertex < 3*lap.count(): continue
+		var station := stations[vertex].x
+		if station > 4584. and station < 4620.: gaps += 1
+		if station > 4568. and station <= 4584.: shared += 1
+	check(gaps == 0 and shared >= 72 and frame_count > 2900, "Melco single upper fence, clear nose and steel post batches")
 	check(net_points.size() == lap.count()*6, "two three-point safety screens")
 	var miss := 0
 	for i in lap.count():

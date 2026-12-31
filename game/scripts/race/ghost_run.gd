@@ -5,7 +5,7 @@ extends RefCounted
 
 const RATE_HZ := 10.0
 const STRIDE := 4                 ## x, y, z, heading (rad)
-const MAX_SAMPLES := 6000         ## 10 minutes
+const MAX_SAMPLES := 12000        ## 20 minutes for the full Twisk crossing (< 192 KiB)
 
 var data: PackedFloat32Array = PackedFloat32Array()
 
@@ -103,7 +103,7 @@ static func wipe(run_key: String, car_id: String) -> void:
 
 static func wipe_all() -> int:
 	var n := 0
-	for def: Dictionary in TrackCatalog.every() + [TrackCatalog.MACAU]:
+	for def: Dictionary in TrackCatalog.every() + TrackCatalog.SPECIAL:
 		for rev: bool in [false, true]:
 			var key := TrackCatalog.run_key(def, rev)
 			for car: Dictionary in CarCatalog.all():

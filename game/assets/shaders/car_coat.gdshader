@@ -17,6 +17,7 @@ uniform float sun_cover = 0.0;
 #include "tunnel_light.gdshaderinc"
 uniform vec4 road_anchor = vec4(0.0); // centreline XYZ and metres along the street or tunnel
 uniform vec2 road_right = vec2(1.0, 0.0);
+uniform bool harbour_tube = false;
 uniform sampler2D shop_lights : filter_linear, repeat_disable;
 uniform vec2 street = vec2(0.0);
 uniform float twilight = 0.0;
@@ -273,6 +274,17 @@ void fragment() {
 			float vault = smoothstep(0.08, 0.65, r.y);
 			vec3 indoor = TUBE_WARM * (0.095 * pool + strip * 1.35 + 0.32 * vault * tube_spill(s + t * ds));
 			indoor += TUBE_COOL * (0.10 + 0.42 * side);
+			if (harbour_tube) {
+				// Fixed 1.84 m strips on 2 m centres. A second pair of
+				// compact amber fittings sits farther out every 12 m.
+				float u = s+t*ds;
+				float bay = abs(mod(u-.07,2.)-1.);
+				float bar = 1.-smoothstep(.79,1.,bay);
+				float warmth = 1.-smoothstep(.22,.91,abs(mod(u+4.,12.)-6.));
+				float flank = 1.-smoothstep(.09,.43+.16*blur,abs(abs(x+t*dx)-2.87));
+				indoor = TUBE_WARM*(.12*pool+.23*vault*tube_spill(u)+1.34*warmth*flank*vault);
+				indoor += vec3(.95,.91,.78)*(bar*footprint*1.56*vault+.29*side+.072);
+			}
 			indoor *= (0.19 + 0.76 * fres + 0.32 * pane) * strength;
 			indoor += pigment * (0.12 + 0.11 * pool) * upright + flake * (0.32 + 0.32 * pool);
 			radiance = mix(indoor, radiance, open_sky);

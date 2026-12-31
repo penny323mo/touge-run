@@ -9,14 +9,19 @@ const HEIGHT := 1024
 const BORDER := 4
 const ROWS := HEIGHT - 2 * BORDER
 const STEP := 0.16
+const STANDARD := Vector2i(WIDTH, HEIGHT)
+# 15.36 m across the multi-lane harbour. Taller columns fit all 11.38 km
+# of Route Twisk below a 4096 px texture limit at the same sample pitch.
+const HONG_KONG := Vector2i(96, 2048)
 
 var image: Image
 var length: float
 var reverse: bool
+var tile := STANDARD
 
 
-static func width_for(metres: float) -> int:
-	return ceili(metres / (STEP * ROWS)) * WIDTH
+static func width_for(metres: float, size: Vector2i = STANDARD) -> int:
+	return ceili(metres / (STEP * (size.y - BORDER*2))) * size.x
 
 
 static func available(theme: Dictionary) -> bool:
@@ -38,9 +43,11 @@ static func install(track: Node3D, course: Dictionary, path: TrackPath, theme: D
 	if not ResourceLoader.exists(file):
 		return
 	var data := load(file) as Image
-	if data == null or data.get_width() != width_for(path.length) or data.get_height() != HEIGHT:
+	var size := HONG_KONG if course.get("hong_kong", false) else STANDARD
+	if data == null or data.get_width() != width_for(path.length,size) or data.get_height() != size.y:
 		return
 	var map := RoadSun.new()
+	map.tile = size
 	map.image = data
 	map.length = path.length
 	map.reverse = course.get("reverse_sun", false)
@@ -48,6 +55,7 @@ static func install(track: Node3D, course: Dictionary, path: TrackPath, theme: D
 	if not data.has_mipmaps():
 		data.generate_mipmaps()
 	road.set_shader_parameter("road_shade", ImageTexture.create_from_image(data))
+	road.set_shader_parameter("shade_tile", Vector2(size))
 	road.set_shader_parameter("shade_layout", Vector2((-1.0 if map.reverse else 1.0) / data.get_width(), path.length))
 	track.set_meta("road_sun", map)
 
@@ -68,9 +76,11 @@ func sample(s: float, x: float) -> float:
 		s = length - s
 		x = -x
 	var row := clampf(s, 0.0, length - 0.0001) / STEP
-	var block := floori(row / ROWS)
-	var u := block * WIDTH + WIDTH * 0.5 + clampf(x / STEP, -28.0, 28.0)
-	var v := row - block * ROWS + BORDER
+	var rows := tile.y - 2*BORDER
+	var block := floori(row / rows)
+	var span := tile.x * .5
+	var u := block * tile.x + span + clampf(x / STEP, 4.-span, span-4.)
+	var v := row - block * rows + BORDER
 	var px := int(u)
 	var py := int(v)
 	return 0.25 * (image.get_pixel(px - 2, py - 2).r + image.get_pixel(px + 2, py - 2).r

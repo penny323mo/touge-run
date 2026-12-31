@@ -25,6 +25,10 @@ const AD_BOARDS: Array = [
 
 const ZH := {
 	"MACAU GUIA": "澳門東望洋",
+	"TST HARBOUR": "尖東海旁",
+	"ROUTE TWISK": "荃錦公路",
+	"Hong Kong · 1 lap": "香港特別賽 · 1 圈",
+	"Hong Kong · 479 m summit": "香港特別賽 · 山頂 479 米",
 	"Special race · 1 lap": "特別賽 · 1 圈",
 	"360° VIEW": "360° 睇車",
 	"ROAD": "山路", "STUDIO": "燈房",
