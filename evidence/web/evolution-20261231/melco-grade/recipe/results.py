@@ -26,7 +26,10 @@ def record(key, source):
     assert summary['engine']=='webkit' and not summary['errors'] and not summary['wall_hits']
     latest = not key.startswith('r31_')
     if latest:
-        assert summary['game']==build
+        expected = build
+        if key.startswith('approved'):
+            expected = json.loads((here/'test/approved-build.json').read_bytes())['built_utc']
+        assert summary['game']==expected
         assert packet['reverse']==('dir=rev' in packet['query'])
     frame_end = [packet['scales'][0][0]+t for t in accumulate(packet['dt'])]
     all_long = [[end,ms] for end,ms in zip(frame_end,packet['dt']) if ms>50]

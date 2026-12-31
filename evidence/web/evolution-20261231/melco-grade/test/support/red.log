@@ -1,0 +1,12 @@
+SUPPORT TRK-16 sections 1340 max error m 0.00000010299683 index 0
+SUPPORT TRK-16-REV sections 1340 max error m 0.00000010299683 index 0
+SUPPORT TRK-17 sections 5693 max error m 0.08850537109373 index 2304
+FAIL TRK-17 support height
+SUPPORT TRK-17-REV sections 5693 max error m 0.08063183593748 index 2304
+FAIL TRK-17-REV support height
+MELCO entry 10.6199998855591 exit 9.27896595001221 minimum 7.0 gap 1.47847962379456 jumps 0 folds 0 mismatch 0.00006103515625
+GRADE reverse false rays 168 slope degrees 6.71407972135872 surface error m 0.00004577636719 centre error m 0.0
+COLLISION reverse false rays 544 pass former wall 38 max error 0.0001364787604
+GRADE reverse true rays 168 slope degrees 6.71407972135872 surface error m 0.00004386901855 centre error m 0.0
+COLLISION reverse true rays 544 pass former wall 38 max error 0.0001364787604
+MELCO errors 2

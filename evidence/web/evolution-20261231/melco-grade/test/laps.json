@@ -103,6 +103,525 @@
       }
     ]
   },
+  "approved/guiaWet": {
+    "game": "2026-12-31T08:09:45Z",
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "avg": 59.98,
+    "low1": 42.68,
+    "p95": 20,
+    "p99": 22,
+    "max": 74,
+    "over50": 1,
+    "shader_links": 0,
+    "frames": 12535,
+    "finish": 209126,
+    "host_busy_mean_pct": 74.7,
+    "quality_held": true,
+    "pacing_gate": true,
+    "max_40_to_54_ms": 25,
+    "stalls": [
+      {
+        "frame_end_ms": 209014,
+        "ms": 74,
+        "progress": 0.9942,
+        "samples": [
+          {
+            "utc_ms": "1798705306922",
+            "idle_pct": "0.4",
+            "free_pages": "84897",
+            "compressions": "0",
+            "decompressions": "6678",
+            "swapins": "0",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 2,
+          "texSubImage2D": 0
+        }
+      }
+    ]
+  },
+  "approved/macau": {
+    "game": "2026-12-31T08:09:45Z",
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "avg": 59.98,
+    "low1": 43.48,
+    "p95": 20,
+    "p99": 22,
+    "max": 76,
+    "over50": 1,
+    "shader_links": 0,
+    "frames": 12489,
+    "finish": 208409,
+    "host_busy_mean_pct": 44.71,
+    "quality_held": true,
+    "pacing_gate": true,
+    "max_40_to_54_ms": 24,
+    "stalls": [
+      {
+        "frame_end_ms": 38314,
+        "ms": 76,
+        "progress": 0.2286,
+        "samples": [
+          {
+            "utc_ms": "1798704677657",
+            "idle_pct": "40.7",
+            "free_pages": "13497",
+            "compressions": "16351",
+            "decompressions": "12552",
+            "swapins": "0",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      }
+    ]
+  },
+  "approved/melcoRev": {
+    "game": "2026-12-31T08:09:45Z",
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&dir=rev",
+    "avg": 59.57,
+    "low1": 29.61,
+    "p95": 20,
+    "p99": 23,
+    "max": 219,
+    "over50": 16,
+    "shader_links": 0,
+    "frames": 12414,
+    "finish": 208313,
+    "host_busy_mean_pct": 60.35,
+    "quality_held": true,
+    "pacing_gate": false,
+    "max_40_to_54_ms": 22,
+    "stalls": [
+      {
+        "frame_end_ms": 101637,
+        "ms": 55,
+        "progress": 0.4484,
+        "samples": [
+          {
+            "utc_ms": "1798704968899",
+            "idle_pct": "0.0",
+            "free_pages": "11640",
+            "compressions": "181322",
+            "decompressions": "100686",
+            "swapins": "424",
+            "swapouts": "27140",
+            "pageouts": "136"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 102645,
+        "ms": 67,
+        "progress": 0.4519,
+        "samples": [
+          {
+            "utc_ms": "1798704969918",
+            "idle_pct": "0.0",
+            "free_pages": "11442",
+            "compressions": "175620",
+            "decompressions": "130132",
+            "swapins": "856",
+            "swapouts": "56928",
+            "pageouts": "1"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 102902,
+        "ms": 101,
+        "progress": 0.4529,
+        "samples": [
+          {
+            "utc_ms": "1798704969918",
+            "idle_pct": "0.0",
+            "free_pages": "11442",
+            "compressions": "175620",
+            "decompressions": "130132",
+            "swapins": "856",
+            "swapouts": "56928",
+            "pageouts": "1"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 102957,
+        "ms": 55,
+        "progress": 0.4529,
+        "samples": [
+          {
+            "utc_ms": "1798704969918",
+            "idle_pct": "0.0",
+            "free_pages": "11442",
+            "compressions": "175620",
+            "decompressions": "130132",
+            "swapins": "856",
+            "swapouts": "56928",
+            "pageouts": "1"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 103307,
+        "ms": 53,
+        "progress": 0.4539,
+        "samples": [
+          {
+            "utc_ms": "1798704969918",
+            "idle_pct": "0.0",
+            "free_pages": "11442",
+            "compressions": "175620",
+            "decompressions": "130132",
+            "swapins": "856",
+            "swapouts": "56928",
+            "pageouts": "1"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 103411,
+        "ms": 54,
+        "progress": 0.4539,
+        "samples": [
+          {
+            "utc_ms": "1798704969918",
+            "idle_pct": "0.0",
+            "free_pages": "11442",
+            "compressions": "175620",
+            "decompressions": "130132",
+            "swapins": "856",
+            "swapouts": "56928",
+            "pageouts": "1"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 103494,
+        "ms": 51,
+        "progress": 0.4549,
+        "samples": [
+          {
+            "utc_ms": "1798704969918",
+            "idle_pct": "0.0",
+            "free_pages": "11442",
+            "compressions": "175620",
+            "decompressions": "130132",
+            "swapins": "856",
+            "swapouts": "56928",
+            "pageouts": "1"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 103548,
+        "ms": 54,
+        "progress": 0.4549,
+        "samples": [
+          {
+            "utc_ms": "1798704969918",
+            "idle_pct": "0.0",
+            "free_pages": "11442",
+            "compressions": "175620",
+            "decompressions": "130132",
+            "swapins": "856",
+            "swapouts": "56928",
+            "pageouts": "1"
+          },
+          {
+            "utc_ms": "1798704970969",
+            "idle_pct": "0.0",
+            "free_pages": "13161",
+            "compressions": "199125",
+            "decompressions": "135807",
+            "swapins": "2746",
+            "swapouts": "19504",
+            "pageouts": "50"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 103882,
+        "ms": 75,
+        "progress": 0.4558,
+        "samples": [
+          {
+            "utc_ms": "1798704970969",
+            "idle_pct": "0.0",
+            "free_pages": "13161",
+            "compressions": "199125",
+            "decompressions": "135807",
+            "swapins": "2746",
+            "swapouts": "19504",
+            "pageouts": "50"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 108646,
+        "ms": 64,
+        "progress": 0.4763,
+        "samples": [
+          {
+            "utc_ms": "1798704975061",
+            "idle_pct": "2.9",
+            "free_pages": "13466",
+            "compressions": "189519",
+            "decompressions": "189880",
+            "swapins": "7809",
+            "swapouts": "6788",
+            "pageouts": "44"
+          },
+          {
+            "utc_ms": "1798704976068",
+            "idle_pct": "0.1",
+            "free_pages": "13100",
+            "compressions": "164980",
+            "decompressions": "148897",
+            "swapins": "2202",
+            "swapouts": "424",
+            "pageouts": "12"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 111727,
+        "ms": 55,
+        "progress": 0.4883,
+        "samples": [
+          {
+            "utc_ms": "1798704979096",
+            "idle_pct": "0.5",
+            "free_pages": "15008",
+            "compressions": "106929",
+            "decompressions": "101538",
+            "swapins": "3747",
+            "swapouts": "5092",
+            "pageouts": "0"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 124641,
+        "ms": 55,
+        "progress": 0.5445,
+        "samples": [
+          {
+            "utc_ms": "1798704991209",
+            "idle_pct": "0.6",
+            "free_pages": "10705",
+            "compressions": "109513",
+            "decompressions": "83966",
+            "swapins": "1982",
+            "swapouts": "11968",
+            "pageouts": "0"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 129695,
+        "ms": 56,
+        "progress": 0.5591,
+        "samples": [
+          {
+            "utc_ms": "1798704996248",
+            "idle_pct": "0.2",
+            "free_pages": "16510",
+            "compressions": "98238",
+            "decompressions": "86497",
+            "swapins": "3096",
+            "swapouts": "10468",
+            "pageouts": "230"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 164174,
+        "ms": 219,
+        "progress": 0.711,
+        "samples": [
+          {
+            "utc_ms": "1798705030473",
+            "idle_pct": "0.2",
+            "free_pages": "7791",
+            "compressions": "265660",
+            "decompressions": "261253",
+            "swapins": "1077",
+            "swapouts": "0",
+            "pageouts": "1"
+          },
+          {
+            "utc_ms": "1798705031474",
+            "idle_pct": "1.8",
+            "free_pages": "8099",
+            "compressions": "243424",
+            "decompressions": "246030",
+            "swapins": "850",
+            "swapouts": "0",
+            "pageouts": "2"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 171667,
+        "ms": 80,
+        "progress": 0.7604,
+        "samples": [
+          {
+            "utc_ms": "1798705038585",
+            "idle_pct": "6.3",
+            "free_pages": "9747",
+            "compressions": "299727",
+            "decompressions": "292218",
+            "swapins": "172",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 208251,
+        "ms": 81,
+        "progress": 0.9932,
+        "samples": [
+          {
+            "utc_ms": "1798705074800",
+            "idle_pct": "45.2",
+            "free_pages": "53515",
+            "compressions": "0",
+            "decompressions": "3255",
+            "swapins": "3150",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "near_melco": false,
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 2,
+          "texSubImage2D": 0
+        }
+      }
+    ]
+  },
   "final/guiaWet": {
     "game": "2026-12-31T07:13:44Z",
     "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",

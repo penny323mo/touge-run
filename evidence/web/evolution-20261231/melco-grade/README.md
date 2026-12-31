@@ -60,3 +60,21 @@ Mac WebKit 27.2，844 × 390 視窗、2532 × 1170 畫布、渲染比例 1.0、4
 ### 下一輪的驗證起點
 
 [診斷程式](recipe/entry.cjs)按實際圖元數及頂點陣列辨認葡京緩衝區的路面、鋼欄和鐵網。在 R31.1 [白天](test/entry/day-before.json)及[夜雨](test/entry/night-before.json)分別於開跑後 41.999 秒和 42.589 秒首次一起繪製。試驗時把這三項加入原有的開場暖機，[日晴](test/entry/day-trial.json)和[夜雨](test/entry/night-trial.json)均在起步前已有三項，進入葡京時不再首次提交。單獨數 444 個頂點會誤認其他物件，重算需同時檢查頂點陣列和繪製方式。診斷會影響時間，這幾份記錄不用於 FPS 比較，亦未證明消除卡頓。
+
+## 葡京載入檢查與香港回歸
+
+**R31.2 · d924875 · FAIL，沒有發布**。乾淨匯出和[分包](test/verified-packs.json)、[領跑圈](test/verified-ghosts.json)都核對成功。獨立於計時圈，在 [日晴](test/entry/day-verified.json)、[夜雨](test/entry/night-verified.json)及[反向](test/entry/reverse-verified.json)均確認三個路面組件在起步前已繪製。沒有拉長賽事視距，亦沒有增加暖機畫格。
+
+| 同設定完整網頁圈 | 平均 FPS | 慢 1% FPS | P95 / P99 ms | 最長 ms | >50 ms | 第 40 至 54 秒最長 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| [正向晴天](pace/approved/macau/summary.json) | 59.98 | 43.48 | 20 / 22 | 76 | 1 | 24 |
+| [正向夜雨](pace/approved/guiaWet/summary.json) | 59.98 | 42.68 | 20 / 22 | 74 | 1 | 25 |
+| [反向晴天](pace/approved/melcoRev/summary.json) | 59.57 | 29.61 | 20 / 23 | 219 | 16 | 22 |
+
+「approved」是測試資料夾名稱。反向未過慢 1% 門檻，[系統記錄](pace/approved/melcoRev/system.csv)同時有 6,248.52 MiB 記憶體換出。16 格裡有 15 格在主機繁忙或換出記憶體時出現，沒有一格在髮夾彎範圍。反向在 40 至 54 秒不經葡京。雖可確認首次繪製提早，未能證明停頓的唯一成因或整體效能改善。
+
+### 跨賽道覆核
+
+獨立覆核指出荃錦公路與東望洋共用支承面，兩條路的第 2,285 至 2,311 個取樣誤用了同一組橫坡。直接讀回兩側生成的頂點，[原版](test/support/red.log)正跑誤差最大 88.505 mm、反跑 80.632 mm。把橫坡限定於東望洋後，[兩側逐點重驗](test/support/green.log)香港兩條路、兩個方向都小於 0.005 mm。澳門仍跟隨原來的彎面。支承在護欄外，不影響香港的碰撞或車速。
+
+[原生拍攝方法](recipe/edges.sh)固定紅 GT、日晴、同一主鏡頭，[六個機位配對](test/support/views.json)均相符。[正向前](test/support/before-forward.png)及[後](test/support/after-forward.png)、[反向前](test/support/before-reverse.png)及[後](test/support/after-reverse.png)顯示正常追車視角。鏡頭主要看見車道和上方護欄，修正位置大部分被遮擋，亦有樹葉動態差異。數值取自網格，不以截圖差異量度高度。[香港原生四場](test/support/hk.log)與[澳門四場](test/support/run_guia.log)全數完賽、無撞欄或重置。[髮夾彎外線](test/support/drive_melco.log)與[葡京緩衝區](test/support/check_guia_runoff.log)另測。

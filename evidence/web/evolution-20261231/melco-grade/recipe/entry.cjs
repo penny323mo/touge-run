@@ -6,7 +6,8 @@ const fs = require('node:fs')
 const [base,dir,scene='day'] = process.argv.slice(2)
 assert(['127.0.0.1','localhost'].includes(new URL(base).hostname))
 const night = scene.startsWith('night')
-const query='?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time='+(night?'night&weather=rain':'day&weather=clear')
+const reverse = scene.startsWith('reverse')
+const query='?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time='+(night?'night&weather=rain':'day&weather=clear')+(reverse?'&dir=rev':'')
 ;(async()=>{
  const browser=await webkit.launch({executablePath:process.env.WK})
  const screen={width:844,height:390}
@@ -16,7 +17,7 @@ const query='?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time='+(night?'night&we
   const errors=[]
   p.on('pageerror',err=>errors.push(err.message))
   p.on('console',m=>{if(/SCRIPT ERROR|ERROR:|shader error|WebGL: CONTEXT_LOST/i.test(m.text()))errors.push(m.text().slice(0,120))})
-  await p.addInitScript(()=>{
+  await p.addInitScript(reverse=>{
    const proto=WebGL2RenderingContext.prototype
    const programs=new Map(), used=new Set(), drawn=new Set()
    const a=window.approach={surfaces:[],growth:[],newPrograms:[],newGeometry:[],slow:[],frames:[],loading:0,trace:[]}
@@ -80,19 +81,19 @@ const query='?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time='+(night?'night&we
     const now=performance.now(), s=window.__tougeRun
     if(s?.race?.phase==='RUNNING' && !s.paused){
      frameTime=s.race.time_ms
-     if(!measuring && frameTime>=35000){
+     if(!measuring && frameTime>=(reverse?133000:35000)){
       a.loading=used.size;measuring=true;last=now
      }
      if(measuring)a.frames.push([frameTime,now-last,n,s.run.progress])
      last=now;n=0
-     if(frameTime>54500){a.done=true;return}
+     if(frameTime>(reverse?166000:54500)){a.done=true;return}
     }
     requestAnimationFrame(tick)
    }
    requestAnimationFrame(tick)
-  })
+  },reverse)
   await p.goto(base+query,{waitUntil:'domcontentloaded',timeout:70000})
-  await p.waitForFunction(()=>window.approach?.done,null,{timeout:115000,polling:450})
+  await p.waitForFunction(()=>window.approach?.done,null,{timeout:reverse?265000:115000,polling:450})
   const data=await p.evaluate(()=>({...window.approach,build:window.__tougeRun.build.built_utc}))
   data.errors=errors
   const worst=data.frames.slice().sort((a,b)=>b[1]-a[1]).slice(0,5)
@@ -101,6 +102,13 @@ const query='?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time='+(night?'night&we
   assert.deepEqual(errors,[])
   assert(data.loading>0 && data.frames.length>400)
   for(const count of [1512,3024,444])assert(data.surfaces.some(x=>x[3]===count))
+  if (scene.includes('verified')) {
+    for (const count of [1512,3024,444]) assert(data.surfaces.some(x=>x[0]===0&&x[3]===count))
+    assert(!data.surfaces.some(x=>x[0]>0&&(x[3]===1512||x[3]===3024)))
+    assert(!data.surfaces.some(x=>x[0]>0&&x[3]===444&&x[0]>(reverse?115000:35000)))
+    assert.deepEqual(data.trace,[])
+    assert(data.frames.some(f=>f[3]>(reverse ? .66 : .25)))
+  }
   console.log('apron: first draws',JSON.stringify(data.surfaces.map(e=>[e[0],e[3],e[4]])))
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1})
