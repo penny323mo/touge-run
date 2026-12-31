@@ -1,0 +1,21 @@
+{
+  "samples": 6924,
+  "triangles": {
+    "deck": 93110,
+    "bores": 61662
+  },
+  "coping": {
+    "steps": 1488,
+    "max_m": 0.18991
+  },
+  "barrier_sections": 13848,
+  "open_river_edges": 2,
+  "sealed": {
+    "samples": 1427,
+    "minimum_m": 5.65,
+    "maximum_m": 5.83
+  },
+  "clearance_hits": 0,
+  "checked_height_m": 5.2,
+  "checked_width_tolerance_m": 0.002
+}

@@ -1,0 +1,552 @@
+{
+  "centre": "f486ca1b214ab9acecb565fc7cc974b211b513b634b2fad42a1aa31c1dddff08",
+  "elevation": "fe265270013180c0dbd902692a368d15b5063d8eebfcdff222733268f47ac459",
+  "faces": 414087,
+  "layers": {
+    "district": {
+      "buildings": 2877,
+      "facade_families": {
+        "20": 757,
+        "21": 578,
+        "22": 576,
+        "23": 40,
+        "24": 62,
+        "25": 396,
+        "26": 396,
+        "27": 72
+      },
+      "faces": 254337,
+      "faces_by_lower_distance_m": {
+        "0": 156030,
+        "50": 81064,
+        "100": 17243
+      },
+      "sha256": "d95025d9ab67e5f0c04ee25da85fd7626b2dfaea91d5be028dbcd03859fff8a9",
+      "vertices": 498682
+    },
+    "landmarks": {
+      "buildings": 31,
+      "faces": 109988,
+      "faces_by_lower_distance_m": {
+        "0": 57156,
+        "50": 8780,
+        "100": 7692,
+        "150": 10698,
+        "250": 1793,
+        "300": 4993,
+        "350": 7874,
+        "450": 1060,
+        "550": 5770,
+        "600": 4172
+      },
+      "sha256": "536b0eb103f16f56fe520529517b601c27bcf9c1e785a42af6f66dc7099870dc",
+      "vertices": 221264
+    },
+    "skyline": {
+      "buildings": 1997,
+      "facade_families": {
+        "20": 348,
+        "21": 454,
+        "22": 518,
+        "23": 99,
+        "24": 174,
+        "25": 147,
+        "26": 134,
+        "27": 123
+      },
+      "faces": 49762,
+      "faces_by_lower_distance_m": {
+        "100": 1903,
+        "150": 8207,
+        "200": 8558,
+        "250": 8956,
+        "300": 6197,
+        "350": 4223,
+        "400": 1823,
+        "450": 1821,
+        "500": 601,
+        "550": 1280,
+        "600": 1351,
+        "650": 243,
+        "700": 1066,
+        "750": 376,
+        "800": 708,
+        "850": 942,
+        "900": 237,
+        "950": 612,
+        "1000": 249,
+        "1050": 409
+      },
+      "sha256": "4b4defbd60a7e09eafc85746691a7a5794f78be3ecf13fc5ca91bfa28c756557",
+      "vertices": 91669
+    }
+  },
+  "sites": [
+    {
+      "base_tp_m": 2.2,
+      "centre_xz_m": [
+        25.31,
+        32.81
+      ],
+      "faces": 1640,
+      "height_m": 132.58,
+      "id": "2ba068a7",
+      "name": "Hamamatsucho offices",
+      "nearest_exposed_station_m": 0.0,
+      "side": "left",
+      "survey_edge_to_axis_m": 14.33,
+      "tiers": 2
+    },
+    {
+      "base_tp_m": 5.5,
+      "centre_xz_m": [
+        -746.54,
+        -272.47
+      ],
+      "faces": 1900,
+      "height_m": 102.06,
+      "id": "1867a421",
+      "name": "The Prince Park Tower Tokyo",
+      "nearest_exposed_station_m": 930.03984,
+      "side": "right",
+      "survey_edge_to_axis_m": 127.06,
+      "tiers": 2
+    },
+    {
+      "base_tp_m": 3.7,
+      "centre_xz_m": [
+        -636.27,
+        -455.3
+      ],
+      "faces": 4993,
+      "height_m": 40.43,
+      "id": "e1565e4f",
+      "name": "Zojoji",
+      "nearest_exposed_station_m": 954.04087,
+      "side": "right",
+      "survey_edge_to_axis_m": 315.18,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 18.4,
+      "centre_xz_m": [
+        -895.53,
+        -623.6
+      ],
+      "faces": 7154,
+      "height_m": 333.0,
+      "id": "7aff4a51",
+      "name": "Tokyo Tower",
+      "nearest_exposed_station_m": 1016.04353,
+      "side": "right",
+      "survey_edge_to_axis_m": 397.69,
+      "tiers": 3
+    },
+    {
+      "base_tp_m": 19.9,
+      "centre_xz_m": [
+        -2385.67,
+        -792.05
+      ],
+      "faces": 5770,
+      "height_m": 248.14,
+      "id": "6006c155",
+      "name": "Roppongi Hills",
+      "nearest_exposed_station_m": 2088.08945,
+      "side": "left",
+      "survey_edge_to_axis_m": 599.11,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 18.7,
+      "centre_xz_m": [
+        -1341.73,
+        -878.01
+      ],
+      "faces": 7667,
+      "height_m": 330.24,
+      "id": "433bc5b3",
+      "name": "Azabudai Hills Mori JP Tower",
+      "nearest_exposed_station_m": 2286.09793,
+      "side": "right",
+      "survey_edge_to_axis_m": 197.87,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 14.7,
+      "centre_xz_m": [
+        -1585.41,
+        -1296.64
+      ],
+      "faces": 1606,
+      "height_m": 224.48,
+      "id": "5545a210",
+      "name": "Roppongi Grand Tower",
+      "nearest_exposed_station_m": 2720.11653,
+      "side": "left",
+      "survey_edge_to_axis_m": 32.22,
+      "tiers": 1
+    },
+    {
+      "base_tp_m": 7.9,
+      "centre_xz_m": [
+        -1428.44,
+        -1278.16
+      ],
+      "faces": 3808,
+      "height_m": 215.42,
+      "id": "46d4fde0",
+      "name": "Izumi Garden",
+      "nearest_exposed_station_m": 2770.11867,
+      "side": "right",
+      "survey_edge_to_axis_m": 39.58,
+      "tiers": 5
+    },
+    {
+      "base_tp_m": 24.6,
+      "centre_xz_m": [
+        -2233.48,
+        -1469.19
+      ],
+      "faces": 2284,
+      "height_m": 233.34,
+      "id": "e9cf689b",
+      "name": "Tokyo Midtown",
+      "nearest_exposed_station_m": 2814.12055,
+      "side": "left",
+      "survey_edge_to_axis_m": 649.18,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 11.3,
+      "centre_xz_m": [
+        -1341.85,
+        -1623.83
+      ],
+      "faces": 6438,
+      "height_m": 145.39,
+      "id": "70d589f5",
+      "name": "Ark Hills",
+      "nearest_exposed_station_m": 3032.12989,
+      "side": "right",
+      "survey_edge_to_axis_m": 27.06,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 8.1,
+      "centre_xz_m": [
+        -1149.3,
+        -1876.36
+      ],
+      "faces": 2833,
+      "height_m": 195.8,
+      "id": "5114fe31",
+      "name": "Akasaka Intercity AIR",
+      "nearest_exposed_station_m": 3440.14737,
+      "side": "right",
+      "survey_edge_to_axis_m": 35.68,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 4.2,
+      "centre_xz_m": [
+        -757.83,
+        -1616.7
+      ],
+      "faces": 1060,
+      "height_m": 267.58,
+      "id": "fbf728df",
+      "name": "Toranomon Station Tower",
+      "nearest_exposed_station_m": 3454.14797,
+      "side": "right",
+      "survey_edge_to_axis_m": 476.91,
+      "tiers": 3
+    },
+    {
+      "base_tp_m": 4.5,
+      "centre_xz_m": [
+        -554.91,
+        -1534.59
+      ],
+      "faces": 1888,
+      "height_m": 235.14,
+      "id": "96c9d242",
+      "name": "Toranomon Hills",
+      "nearest_exposed_station_m": 3750.16065,
+      "side": "right",
+      "survey_edge_to_axis_m": 627.71,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 23.65,
+      "centre_xz_m": [
+        -493.19,
+        -4484.31
+      ],
+      "faces": 720,
+      "height_m": 42.0,
+      "id": "d4c6fe12",
+      "name": "Nippon Budokan",
+      "nearest_exposed_station_m": 6644.28463,
+      "side": "left",
+      "survey_edge_to_axis_m": 376.53,
+      "tiers": 1
+    },
+    {
+      "base_tp_m": 16.43,
+      "centre_xz_m": [
+        -198.66,
+        -4282.05
+      ],
+      "faces": 1754,
+      "height_m": 35.36,
+      "id": "051c4801",
+      "name": "Science Museum",
+      "nearest_exposed_station_m": 6804.29149,
+      "side": "left",
+      "survey_edge_to_axis_m": 76.03,
+      "tiers": 1
+    },
+    {
+      "base_tp_m": 9.3,
+      "centre_xz_m": [
+        -61.21,
+        -4169.06
+      ],
+      "faces": 1076,
+      "height_m": 24.16,
+      "id": "3dc2d170",
+      "name": "National Museum of Modern Art",
+      "nearest_exposed_station_m": 6832.29269,
+      "side": "right",
+      "survey_edge_to_axis_m": 25.85,
+      "tiers": 1
+    },
+    {
+      "base_tp_m": 2.8,
+      "centre_xz_m": [
+        193.49,
+        -4216.76
+      ],
+      "faces": 8472,
+      "height_m": 64.32,
+      "id": "b9cd8027",
+      "name": "Palaceside Building",
+      "nearest_exposed_station_m": 7068.3028,
+      "side": "right",
+      "survey_edge_to_axis_m": 7.04,
+      "tiers": 2
+    },
+    {
+      "base_tp_m": 2.2,
+      "centre_xz_m": [
+        135.99,
+        -4316.68
+      ],
+      "faces": 4559,
+      "height_m": 79.12,
+      "id": "36eafd32",
+      "name": "Takebashi crossing",
+      "nearest_exposed_station_m": 7104.30434,
+      "side": "left",
+      "survey_edge_to_axis_m": 10.31,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 0.7,
+      "centre_xz_m": [
+        635.47,
+        -3966.4
+      ],
+      "faces": 2594,
+      "height_m": 158.24,
+      "id": "d07a05ac",
+      "name": "Nikkei Building",
+      "nearest_exposed_station_m": 7772.33296,
+      "side": "right",
+      "survey_edge_to_axis_m": 130.4,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 3.0,
+      "centre_xz_m": [
+        715.02,
+        -3957.92
+      ],
+      "faces": 3736,
+      "height_m": 180.86,
+      "id": "29ca007f",
+      "name": "JA Building",
+      "nearest_exposed_station_m": 7834.33561,
+      "side": "right",
+      "survey_edge_to_axis_m": 67.3,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 3.9,
+      "centre_xz_m": [
+        857.31,
+        -3932.89
+      ],
+      "faces": 3072,
+      "height_m": 168.02,
+      "id": "1902e359",
+      "name": "Otemachi Grand Cube",
+      "nearest_exposed_station_m": 7950.34058,
+      "side": "right",
+      "survey_edge_to_axis_m": 48.88,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 3.5,
+      "centre_xz_m": [
+        945.38,
+        -3851.32
+      ],
+      "faces": 3198,
+      "height_m": 177.06,
+      "id": "71e4dcdd",
+      "name": "Otemachi South Tower",
+      "nearest_exposed_station_m": 7980.34187,
+      "side": "right",
+      "survey_edge_to_axis_m": 124.54,
+      "tiers": 3
+    },
+    {
+      "base_tp_m": 2.3,
+      "centre_xz_m": [
+        1470.51,
+        -3727.3
+      ],
+      "faces": 6178,
+      "height_m": 61.76,
+      "id": "55be59b9",
+      "name": "Bank of Japan",
+      "nearest_exposed_station_m": 8554.36646,
+      "side": "left",
+      "survey_edge_to_axis_m": 49.96,
+      "tiers": 6
+    },
+    {
+      "base_tp_m": 4.7,
+      "centre_xz_m": [
+        1641.32,
+        -3621.68
+      ],
+      "faces": 3290,
+      "height_m": 49.58,
+      "id": "6c22d3d1",
+      "name": "Nihombashi department store",
+      "nearest_exposed_station_m": 8866.37982,
+      "side": "left",
+      "survey_edge_to_axis_m": 77.01,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 0.9,
+      "centre_xz_m": [
+        2035.91,
+        -3426.41
+      ],
+      "faces": 5926,
+      "height_m": 91.18,
+      "id": "27d27cc1",
+      "name": "Edobashi riverfront",
+      "nearest_exposed_station_m": 9390.40227,
+      "side": "right",
+      "survey_edge_to_axis_m": 6.13,
+      "tiers": 3
+    },
+    {
+      "base_tp_m": 2.1,
+      "centre_xz_m": [
+        2125.98,
+        -3291.33
+      ],
+      "faces": 2166,
+      "height_m": 79.39,
+      "id": "60a2bd45",
+      "name": "Tokyo Stock Exchange",
+      "nearest_exposed_station_m": 9460.40527,
+      "side": "left",
+      "survey_edge_to_axis_m": 44.15,
+      "tiers": 5
+    },
+    {
+      "base_tp_m": 3.4,
+      "centre_xz_m": [
+        514.52,
+        -1374.14
+      ],
+      "faces": 928,
+      "height_m": 215.79,
+      "id": "76445d39",
+      "name": "Shiodome City Center",
+      "nearest_exposed_station_m": 12256.52505,
+      "side": "right",
+      "survey_edge_to_axis_m": 278.1,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 3.4,
+      "centre_xz_m": [
+        629.48,
+        -1260.66
+      ],
+      "faces": 3031,
+      "height_m": 211.37,
+      "id": "adbbc1eb",
+      "name": "Dentsu Headquarters",
+      "nearest_exposed_station_m": 12256.52505,
+      "side": "right",
+      "survey_edge_to_axis_m": 156.67,
+      "tiers": 2
+    },
+    {
+      "base_tp_m": 2.9,
+      "centre_xz_m": [
+        410.19,
+        -1264.05
+      ],
+      "faces": 865,
+      "height_m": 184.8,
+      "id": "c8cd1a8a",
+      "name": "Shiodome TV tower",
+      "nearest_exposed_station_m": 12256.52505,
+      "side": "right",
+      "survey_edge_to_axis_m": 262.23,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 1.8,
+      "centre_xz_m": [
+        410.97,
+        -871.35
+      ],
+      "faces": 4957,
+      "height_m": 166.53,
+      "id": "bd7748f9",
+      "name": "Shiodome apartments",
+      "nearest_exposed_station_m": 12498.53542,
+      "side": "right",
+      "survey_edge_to_axis_m": 36.08,
+      "tiers": 4
+    },
+    {
+      "base_tp_m": 1.8,
+      "centre_xz_m": [
+        503.12,
+        -227.2
+      ],
+      "faces": 4425,
+      "height_m": 201.01,
+      "id": "a9f2c24c",
+      "name": "Takeshiba offices",
+      "nearest_exposed_station_m": 13152.56344,
+      "side": "left",
+      "survey_edge_to_axis_m": 16.54,
+      "tiers": 4
+    }
+  ],
+  "source": "d36224c67712dae9f341b96c3d19ac05d0d6e48666870a49b5a29d7520943329"
+}
