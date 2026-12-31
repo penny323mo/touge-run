@@ -1,0 +1,17 @@
+GEOMETRY TRK-16 reverse false road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115
+SCENE TRK-16 reverse false lamps 64 districts 61 landmarks 11
+NARROWEST TRK-16 at 2358.82753648992
+RUN TRK-16 gt time 110616 valid true splits [30283, 70166] hits 0 resets 0 max step 1 min lateral margin 1.18320718288422
+GEOMETRY TRK-16 reverse true road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115
+SCENE TRK-16 reverse true lamps 64 districts 61 landmarks 11
+NARROWEST TRK-16-REV at 318.111601613144
+RUN TRK-16-REV gt time 110683 valid true splits [41766, 80116] hits 0 resets 0 max step 1 min lateral margin 1.2908494758606
+GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078
+SCENE TRK-17 reverse false lamps 380 districts 122 landmarks 78
+NARROWEST TRK-17 at 3686.12331457308
+RUN TRK-17 gt time 454766 valid true splits [154266, 300950] hits 0 resets 0 max step 1 min lateral margin 2.02079835414886
+GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078
+SCENE TRK-17 reverse true lamps 386 districts 122 landmarks 78
+NARROWEST TRK-17-REV at 8546.28590513879
+RUN TRK-17-REV gt time 455016 valid true splits [160200, 306100] hits 0 resets 0 max step 1 min lateral margin 1.88613286495209
+HONG KONG errors 0

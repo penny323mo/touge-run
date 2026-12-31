@@ -1,0 +1,225 @@
+{
+  "trk16": {
+    "features": [
+      [
+        28.75,
+        "crossing"
+      ],
+      [
+        722.22,
+        "marking"
+      ],
+      [
+        729.36,
+        "yellow_box_line"
+      ],
+      [
+        750.48,
+        "marking"
+      ],
+      [
+        814.25,
+        "marking"
+      ],
+      [
+        848.37,
+        "marking"
+      ],
+      [
+        915.85,
+        "marking"
+      ],
+      [
+        915.85,
+        "marking"
+      ],
+      [
+        954.69,
+        "marking"
+      ],
+      [
+        1033.98,
+        "marking"
+      ],
+      [
+        1050.41,
+        "marking"
+      ],
+      [
+        1078.68,
+        "marking"
+      ],
+      [
+        1164.9,
+        "yellow_box_area"
+      ],
+      [
+        1179.47,
+        "marking"
+      ],
+      [
+        1200.36,
+        "marking"
+      ],
+      [
+        1202.58,
+        "crossing"
+      ],
+      [
+        1208.05,
+        "crossing"
+      ],
+      [
+        1240.43,
+        "marking"
+      ],
+      [
+        1290.2,
+        "marking"
+      ],
+      [
+        1341.34,
+        "marking"
+      ],
+      [
+        1412.17,
+        "crossing"
+      ],
+      [
+        1416.55,
+        "marking"
+      ],
+      [
+        1419.6,
+        "crossing"
+      ],
+      [
+        1425.52,
+        "yellow_box_line"
+      ],
+      [
+        1516.3,
+        "marking"
+      ],
+      [
+        1518.18,
+        "crossing"
+      ],
+      [
+        1524.8,
+        "marking"
+      ],
+      [
+        1529.3,
+        "crossing"
+      ],
+      [
+        1529.3,
+        "crossing"
+      ],
+      [
+        1795.0,
+        "yellow_box_line"
+      ],
+      [
+        1912.78,
+        "marking"
+      ],
+      [
+        1915.17,
+        "marking"
+      ],
+      [
+        1915.94,
+        "yellow_box_area"
+      ],
+      [
+        1946.94,
+        "crossing"
+      ],
+      [
+        2146.02,
+        "crossing"
+      ],
+      [
+        2164.37,
+        "crossing"
+      ],
+      [
+        2171.55,
+        "marking"
+      ],
+      [
+        2222.55,
+        "marking"
+      ],
+      [
+        2254.13,
+        "marking"
+      ],
+      [
+        2400.3,
+        "marking"
+      ],
+      [
+        2401.67,
+        "crossing"
+      ],
+      [
+        2519.95,
+        "marking"
+      ],
+      [
+        2524.51,
+        "crossing"
+      ],
+      [
+        2540.92,
+        "crossing"
+      ],
+      [
+        2551.35,
+        "marking"
+      ],
+      [
+        2631.27,
+        "yellow_box_area"
+      ],
+      [
+        2637.93,
+        "marking"
+      ],
+      [
+        2695.05,
+        "crossing"
+      ],
+      [
+        2709.79,
+        "crossing"
+      ],
+      [
+        2721.57,
+        "yellow_box_line"
+      ]
+    ],
+    "height": 2296,
+    "width": 1968,
+    "blocks": 151,
+    "sections": 670,
+    "step": 0.05,
+    "station_count": 53579,
+    "bytes": 9037056,
+    "yellow_texels": 212044,
+    "white_texels": 32533
+  },
+  "trk17": {
+    "stations": 5720,
+    "double_solid": 7982,
+    "concrete": 2170,
+    "slow_forward": 34,
+    "slow_reverse": 36,
+    "profile_m": 11386,
+    "steel_l": 4075,
+    "steel_r": 1831
+  }
+}

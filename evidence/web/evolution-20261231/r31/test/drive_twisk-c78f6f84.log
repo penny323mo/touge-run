@@ -1,0 +1,15 @@
+TWISK PROFILE reverse false casts 1232 missing 0 overhead 0 worst m 0.00031995654106
+TWISK DRIVE reverse false at 6488 side -1.0 strike false hits 0 beyond old m 4.79676391283671 furthest 0.07539984703064 low kph 40.9307601928711 air 0 resets 0
+TWISK DRIVE reverse false at 6488 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.14849474906921 low kph 49.4069972991943 air 0 resets 0
+TWISK DRIVE reverse false at 4048 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.42199042320251 low kph 48.3137477874756 air 0 resets 0
+TWISK DRIVE reverse false at 6488 side 1.0 strike false hits 0 beyond old m 4.79678964614868 furthest 0.0765194606781 low kph 40.9317867279053 air 0 resets 0
+TWISK DRIVE reverse false at 6488 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.14640977859497 low kph 49.3564395904541 air 0 resets 0
+TWISK DRIVE reverse false at 4048 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.45549443244934 low kph 49.0251537322998 air 0 resets 0
+TWISK PROFILE reverse true casts 1232 missing 0 overhead 0 worst m 0.00031995654106
+TWISK DRIVE reverse true at 6488 side -1.0 strike false hits 0 beyond old m 4.87367102305094 furthest 0.07766100883484 low kph 42.0084297180176 air 0 resets 0
+TWISK DRIVE reverse true at 6488 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.14013054847717 low kph 51.0250980377197 air 0 resets 0
+TWISK DRIVE reverse true at 4048 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.51647427558899 low kph 52.4469451904297 air 0 resets 0
+TWISK DRIVE reverse true at 6488 side 1.0 strike false hits 0 beyond old m 4.87370802561442 furthest 0.07595035552978 low kph 42.0084743499756 air 0 resets 0
+TWISK DRIVE reverse true at 6488 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.14259627342224 low kph 51.0786529541016 air 0 resets 0
+TWISK DRIVE reverse true at 4048 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.27857425689697 low kph 51.0493572235107 air 0 resets 0
+TWISK edge errors 0

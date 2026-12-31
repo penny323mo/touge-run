@@ -1,0 +1,5 @@
+MELCO entry 7.0 exit 7.00896596908569 minimum 7.0 gap 7.35183954238892 jumps 0 folds 0 mismatch 0.00006103515625
+FAIL entry fan
+FAIL exit taper
+FAIL narrow divider
+MELCO errors 3

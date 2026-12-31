@@ -1,0 +1,21 @@
+TWISK PROFILE reverse false casts 1232 missing 0 overhead 616 worst m 0.22011419238581
+FAIL visible edge follows traffic hardware
+TWISK DRIVE reverse false at 6488 side -1.0 strike false hits 0 beyond old m 0.0 furthest -0.0191357421875 low kph 40.9305267333984 air 0 resets 0
+FAIL GT clear of former rail
+TWISK DRIVE reverse false at 6488 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.36597898483276 low kph 49.3970272064209 air 0 resets 0
+TWISK DRIVE reverse false at 4048 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.37016966819763 low kph 48.3254138946533 air 0 resets 0
+TWISK DRIVE reverse false at 6488 side 1.0 strike false hits 0 beyond old m 0.0 furthest -0.0198681640625 low kph 40.9318279266357 air 0 resets 0
+FAIL GT clear of former rail
+TWISK DRIVE reverse false at 6488 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.36392596244812 low kph 49.3462291717529 air 0 resets 0
+TWISK DRIVE reverse false at 4048 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.40146329879761 low kph 49.0215316772461 air 0 resets 0
+TWISK PROFILE reverse true casts 1232 missing 0 overhead 616 worst m 0.22011419239308
+FAIL visible edge follows traffic hardware
+TWISK DRIVE reverse true at 6488 side -1.0 strike false hits 0 beyond old m 0.0 furthest -0.0198886680603 low kph 42.0084297180176 air 0 resets 0
+FAIL GT clear of former rail
+TWISK DRIVE reverse true at 6488 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.35728743553162 low kph 51.0340141296387 air 0 resets 0
+TWISK DRIVE reverse true at 4048 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.46142485618591 low kph 52.44762840271 air 0 resets 0
+TWISK DRIVE reverse true at 6488 side 1.0 strike false hits 0 beyond old m 0.0 furthest -0.0656912612915 low kph 42.0084743499756 air 0 resets 0
+FAIL GT clear of former rail
+TWISK DRIVE reverse true at 6488 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.3599868106842 low kph 51.0875141143799 air 0 resets 0
+TWISK DRIVE reverse true at 4048 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.22217967987061 low kph 51.0473625183105 air 0 resets 0
+TWISK edge errors 6

@@ -1,0 +1,363 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "cases": {
+    "lap": {
+      "title": "東望洋・賽道選段 | Touge Run",
+      "laps": [
+        [
+          "day",
+          "clear"
+        ],
+        [
+          "dusk",
+          "clear"
+        ],
+        [
+          "night",
+          "rain"
+        ],
+        [
+          "dusk",
+          "clear"
+        ]
+      ],
+      "sections": [
+        850,
+        1640,
+        2390,
+        3420,
+        4430,
+        5570,
+        6010
+      ],
+      "overflow": 0,
+      "wide": 0
+    },
+    "drive": {
+      "title": "Touge Run　R10　七車對照",
+      "photos": [
+        [
+          "https://penny323mo.github.io/touge-run/views/45c4c56ebdcef4266d37.jpg",
+          844,
+          784
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/views/7ca7afdcf07860f4a060.jpg",
+          844,
+          784
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/views/96d7b0b148eb1c70f903.jpg",
+          844,
+          784
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/views/bb6d0584f8d3bf524fc7.jpg",
+          844,
+          784
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/views/826fd6063f50807b4150.jpg",
+          844,
+          784
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/views/b39ff9041110ee072afa.jpg",
+          844,
+          784
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/views/6053b3048678e6de53fa.jpg",
+          844,
+          784
+        ]
+      ],
+      "overflow": 0,
+      "wide": 0
+    },
+    "guia": {
+      "title": "東望洋街道賽 · 實機對照 | Touge Run",
+      "first": [
+        [
+          "https://penny323mo.github.io/touge-run/guia/b7aeeded559e9db3cb1c.png",
+          2532,
+          1170
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/guia/979b54d20f9c33b23a30.png",
+          2532,
+          1170
+        ]
+      ],
+      "next": [
+        [
+          "https://penny323mo.github.io/touge-run/guia/9df906eed80c2ede25bb.png",
+          2532,
+          1170
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/guia/1bab00c25f34fb10c725.png",
+          2532,
+          1170
+        ]
+      ],
+      "split": 81,
+      "overflow": 0
+    },
+    "mandarin": {
+      "title": "東方彎 · 友誼大馬路 · 遊戲實拍對照 | Touge Run",
+      "first": [
+        [
+          "https://penny323mo.github.io/touge-run/guia/58a1619c903cf9ce2e1f.png",
+          2532,
+          1170
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/guia/1c998b7ec1f14c311bad.png",
+          2532,
+          1170
+        ]
+      ],
+      "next": [
+        [
+          "https://penny323mo.github.io/touge-run/guia/4d1478c778c1be846a0d.png",
+          2532,
+          1170
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/guia/406fef455bb28c2a2c92.png",
+          2532,
+          1170
+        ]
+      ],
+      "split": 81,
+      "overflow": 0
+    },
+    "light": {
+      "title": "司警局・上落客區 · Touge Run",
+      "first": [
+        [
+          "https://penny323mo.github.io/touge-run/light/fe1ecebdbbcb15f93a7f.webp",
+          1280,
+          1280
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/light/265b143d0fbe8279fe82.webp",
+          1280,
+          1280
+        ]
+      ],
+      "next": [
+        [
+          "https://penny323mo.github.io/touge-run/light/238504f7af54c992f650.webp",
+          1280,
+          1280
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/light/2fbbbdc6ac47fa8d4cfe.webp",
+          1280,
+          1280
+        ]
+      ],
+      "split": 80,
+      "overflow": 0
+    },
+    "reflections": {
+      "title": "天橋底的兩盞燈 · Touge Run",
+      "first": [
+        [
+          "https://penny323mo.github.io/touge-run/reflections/1ec48d094ad0e69a1beb.webp",
+          2532,
+          1170
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/reflections/aeb66813b10028715080.webp",
+          2532,
+          1170
+        ]
+      ],
+      "next": [
+        [
+          "https://penny323mo.github.io/touge-run/reflections/4d0759e3cf579b384557.webp",
+          2532,
+          1170
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/reflections/e01aed1c794c8821c18d.webp",
+          2532,
+          1170
+        ]
+      ],
+      "split": 80,
+      "overflow": 0
+    },
+    "streets": {
+      "title": "東望洋街景對照 · Touge Run",
+      "first": [
+        [
+          "https://penny323mo.github.io/touge-run/streets/ae6f9220a47b16e54fe7.webp",
+          2532,
+          1170
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/streets/3a7d45a256a7c45b0255.webp",
+          2532,
+          1170
+        ]
+      ],
+      "next": [
+        [
+          "https://penny323mo.github.io/touge-run/streets/03f0dd77fc7437336cac.webp",
+          2532,
+          1170
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/streets/d52439d68ddb390ade35.webp",
+          2532,
+          1170
+        ]
+      ],
+      "split": 81,
+      "ground": [
+        [
+          "https://penny323mo.github.io/touge-run/streets/6b37e1be6f776b6b4051.webp",
+          1280,
+          1280
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/streets/4d170ed1be32584e305e.webp",
+          1280,
+          1280
+        ]
+      ],
+      "driver": [
+        [
+          "https://penny323mo.github.io/touge-run/streets/03f0dd77fc7437336cac.webp",
+          2532,
+          1170
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/streets/d52439d68ddb390ade35.webp",
+          2532,
+          1170
+        ]
+      ],
+      "overflow": 0
+    },
+    "sunset": {
+      "title": "Touge Run　R11　日落車流 · 山道實拍",
+      "first": [
+        [
+          "https://penny323mo.github.io/touge-run/sunset/6f685786075495887039.jpg",
+          844,
+          390
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/sunset/237698244f98eaf8d582.jpg",
+          844,
+          390
+        ]
+      ],
+      "next": [
+        [
+          "https://penny323mo.github.io/touge-run/sunset/8113b19c32785f107b90.jpg",
+          844,
+          390
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/sunset/bee82a074d53b8fafe75.jpg",
+          844,
+          390
+        ]
+      ],
+      "split": 81,
+      "overflow": 0
+    },
+    "pass": {
+      "title": "Touge Run　車流對照",
+      "sides": [
+        [
+          "https://penny323mo.github.io/touge-run/passes/7cf04c4fca1dcf142c5b.jpg",
+          1688,
+          780
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/passes/13a73d9957b0c68468cd.jpg",
+          1688,
+          780
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/passes/be303058604cd44f40e1.jpg",
+          1688,
+          780
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/passes/7622f57fa8bcb9c4e66e.jpg",
+          1688,
+          780
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/passes/d8790a20f7dc7c44a41a.jpg",
+          1688,
+          780
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/passes/e063ff08c4689bc673b2.jpg",
+          1688,
+          780
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/passes/07430ff19856a5de4e8f.jpg",
+          1688,
+          780
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/passes/193995eb9eda4a082ed6.jpg",
+          1688,
+          780
+        ]
+      ],
+      "overflow": 0
+    },
+    "compare": {
+      "title": "Touge Run　R10　車身與光影實拍比較",
+      "first": [
+        [
+          "https://penny323mo.github.io/touge-run/views/21c864ac634257270372.jpg",
+          844,
+          390
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/views/1910b32fa58f1fb04cea.jpg",
+          844,
+          390
+        ]
+      ],
+      "next": [
+        [
+          "https://penny323mo.github.io/touge-run/views/99c7a2bdb9e59ac43a86.jpg",
+          844,
+          390
+        ],
+        [
+          "https://penny323mo.github.io/touge-run/views/ff41f1f5fcfa04993cee.jpg",
+          844,
+          390
+        ]
+      ],
+      "split": 81,
+      "overflow": 0
+    },
+    "hong-kong": {
+      "title": "香港選線研究 · Touge Run",
+      "overflow": 0
+    },
+    "garage": {
+      "title": "點解紅色 GT 停喺 181？｜Touge Run 車庫研究",
+      "overflow": 0
+    }
+  },
+  "errors": [],
+  "movies": []
+}

@@ -1,0 +1,11 @@
+{
+  "harbour": {
+    "sea_rail_m": 496.42,
+    "kerb_rail_m": 1472.45,
+    "signals": 74
+  },
+  "twisk": {
+    "railing_m": 1209.51,
+    "runs": 43
+  }
+}

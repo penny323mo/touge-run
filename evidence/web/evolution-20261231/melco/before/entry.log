@@ -1,0 +1,9 @@
+MELCO DRIVE reverse false station 4547.25880577238 beyond centre 0.0 whole car m 0.0 minimum kph across old rail inf margin 0.02403421547876 hits 1 resets 0 air 0 step 1
+FAIL incomplete hairpin
+FAIL former rail not fully usable
+FAIL contact, reset, missing floor or jump between arms
+MELCO DRIVE reverse true station 4583.25293879961 beyond centre 0.0 whole car m 0.0 minimum kph across old rail inf margin 0.04067506639444 hits 1 resets 0 air 0 step 1
+FAIL incomplete hairpin
+FAIL former rail not fully usable
+FAIL contact, reset, missing floor or jump between arms
+MELCO driving errors 6

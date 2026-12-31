@@ -1,0 +1,4 @@
+MELCO entry 10.6199998855591 exit 9.27896595001221 minimum 7.0 gap 1.47847962379456 jumps 0 folds 0 mismatch 0.00006103515625
+COLLISION reverse false rays 544 pass former wall 38 max error 0.0001364787604
+COLLISION reverse true rays 544 pass former wall 38 max error 0.0001364787604
+MELCO errors 0

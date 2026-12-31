@@ -299,3 +299,7 @@
 [R28 上線換版](../../../evidence/web/evolution-20261230/r28/pages/handoff/handoff.json) · [R29 看台與頭燈](../../../evidence/web/evolution-20261230/r29/README.md) · [R30 規格](../../../evidence/web/evolution-20261231/r30/SPEC.md) · [正反同角度對照](../../../evidence/web/evolution-20261231/r30/README.md) · [路面](../../../evidence/web/evolution-20261231/r30/test/check_guia_apron-5d1b26fa.log) · [橋面](../../../evidence/web/evolution-20261231/r30/test/check_guia_screens-5d1b26fa.log) · [沿街](../../../evidence/web/evolution-20261231/r30/test/check_guia_track_boards-5d1b26fa.log) · [日出](../../../evidence/web/evolution-20261231/r30/test/dawn-new.log) · [回歸](../../../evidence/web/evolution-20261231/r30/test/regression-5d1b26fa.log)
 
 [路牌首次出現的時間段](../../../evidence/web/evolution-20261231/r30/test/approach.json) · [全圈晴天及夜雨](../../../evidence/web/evolution-20261231/r30/test/laps.json) · [長幀及主機負載](../../../evidence/web/evolution-20261231/r30/test/stalls.json) · [正反跑預繪](../../../evidence/web/evolution-20261231/r30/test/verified-preload.json)
+
+## R31　香港兩線及澳門髮夾彎
+
+[澳門回頭彎八組對照與勾邊測試](../../../evidence/web/evolution-20261231/melco/README.md) · [香港兩線畫面、物理、完整圈及觸控](../../../evidence/web/evolution-20261231/r31/README.md) · [實景及駕駛遊戲觀察](../hong-kong/DRIVING_REFERENCES.md) · [尖東現地資料](../hong-kong/HARBOUR_FIELD.md) · [荃錦現地資料](../hong-kong/TWISK_FIELD.md) · [封裝對照](../../../evidence/web/evolution-20261231/r31/test/packs.json) · [原生回歸](../../../evidence/web/evolution-20261231/r31/test/regression-c78f6f84.log)

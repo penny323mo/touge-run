@@ -1,0 +1,166 @@
+{
+  "16/terrain": [
+    {
+      "padding_m": 0.15,
+      "triangles": 13758,
+      "overlaps_checked": 11829,
+      "underside_m": 7.201556928918341,
+      "surface_m": -0.13494223786153722,
+      "intrusions": 0
+    },
+    {
+      "padding_m": 0.75,
+      "triangles": 13758,
+      "overlaps_checked": 15024,
+      "underside_m": 7.201546069868464,
+      "surface_m": -0.1349422378615372,
+      "intrusions": 0
+    }
+  ],
+  "16/structures": [
+    {
+      "padding_m": 0.15,
+      "triangles": 30586,
+      "overlaps_checked": 1751,
+      "underside_m": 5.200293654278666,
+      "surface_m": null,
+      "intrusions": 0
+    },
+    {
+      "padding_m": 0.75,
+      "triangles": 30586,
+      "overlaps_checked": 2274,
+      "underside_m": 5.108102430260852,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "16/street": [
+    {
+      "padding_m": 0.15,
+      "triangles": 52896,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    },
+    {
+      "padding_m": 0.75,
+      "triangles": 52896,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "16/tunnel": [
+    {
+      "padding_m": -0.12,
+      "triangles": 24454,
+      "overlaps_checked": 10276,
+      "underside_m": 5.224728641179583,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "16/district": [
+    {
+      "padding_m": 0.15,
+      "triangles": 179885,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "16/landmarks": [
+    {
+      "padding_m": 0.15,
+      "triangles": 76066,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "16/skyline": [
+    {
+      "padding_m": 0.15,
+      "triangles": 49563,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "16/viaduct": [
+    {
+      "padding_m": 0.15,
+      "triangles": 31440,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "16/hills": [
+    {
+      "padding_m": 0.15,
+      "triangles": 30232,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "17/terrain": [
+    {
+      "padding_m": 0.15,
+      "triangles": 175092,
+      "overlaps_checked": 62034,
+      "underside_m": null,
+      "surface_m": -0.24021842494793316,
+      "intrusions": 0
+    }
+  ],
+  "17/landmarks": [
+    {
+      "padding_m": 0.15,
+      "triangles": 81125,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "17/district": [
+    {
+      "padding_m": 0.15,
+      "triangles": 46506,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "17/hills": [
+    {
+      "padding_m": 0.15,
+      "triangles": 35815,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ],
+  "17/street": [
+    {
+      "padding_m": 0.15,
+      "triangles": 26844,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ]
+}
