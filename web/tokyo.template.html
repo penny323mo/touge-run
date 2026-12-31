@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101316">
-<title>東京首都高 C1 · 實機前後對照｜Touge Run</title>
+<title>東京首都高 C1 · 遊戲實拍對照｜Touge Run</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#ffd264;--fg:#f5f5ed;--line:#343a3f}
 body{margin:0;background:#101316;color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}
 main{max-width:1320px;margin:auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-header,section,nav,footer,.deck{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,section,nav,footer,.deck,.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header{min-height:48px;border-bottom:1px solid var(--line)}
 a{color:inherit;text-underline-offset:5px}
 header a{background:var(--gold);color:#17140c;text-decoration:none;font-weight:800;padding:9px 15px;white-space:nowrap}
@@ -20,7 +20,10 @@ code,.counter,.tag{font:600 12px/1.35 ui-monospace,monospace;letter-spacing:.06e
 code{color:var(--gold)}
 h1{margin:0;font-size:clamp(19px,2.4vw,32px);font-weight:850;letter-spacing:.02em}
 section{padding:19px 0 15px}
-.counter{font-size:16px;font-variant-numeric:tabular-nums}
+.counter{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stepper{gap:0;flex-shrink:0}
+.stepper button{font-size:24px;line-height:1;color:var(--gold);width:44px}
+.stepper button:active{background:#282a28}
 figure{position:relative;margin:0;background:#06090c;aspect-ratio:1584/732;isolation:isolate;overflow:hidden;--cut:50%}
 figure img{position:absolute;width:100%;height:100%;display:block;user-select:none;pointer-events:none}
 #old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
@@ -50,17 +53,22 @@ footer{align-items:flex-start;color:#a3adb7;font-size:13px;padding-top:14px}
 footer a{white-space:nowrap}
 [hidden]{display:none!important}
 @media(max-width:820px){#list{grid-template-columns:repeat(4,1fr)}.deck{align-items:flex-start;flex-wrap:wrap;padding:2px 0 12px;gap:3px}nav{width:100%}nav button{flex:1}#note{min-height:46px}#list button{padding:8px}section{padding:12px 0}.tag{font-size:11px;top:6px}#prior{left:6px}#next{right:6px}.bar:after{width:34px;line-height:34px}footer{flex-wrap:wrap}}
-@media(max-width:510px){#list{grid-template-columns:repeat(2,1fr)}#list button{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px}#list code{grid-column:1/-1}.logo{font-size:16px}header a{font-size:13px}header{padding-bottom:9px}.counter{font-size:13px}}
+@media(max-width:510px){section{gap:0}h1{font-size:17px}#list{grid-template-columns:repeat(2,1fr)}#list button{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px}#list code{grid-column:1/-1}.logo{font-size:16px}header a{font-size:13px}header{padding-bottom:9px}.counter{font-size:13px}}
+@media(max-width:375px){section{flex-wrap:wrap}section h1{font-size:16px}.stepper{margin-left:auto}}
 @media(orientation:landscape) and (min-width:522px) and (max-height:510px){main{display:grid;grid-template-columns:minmax(0,1fr) 146px;column-gap:12px;align-items:center;padding-top:max(5px,env(safe-area-inset-top))}header{grid-column:2;grid-row:1;min-height:35px;border:0}header a{padding:6px 8px;font-size:12px;text-align:center;width:100%}.logo{display:none}figure{grid-column:1;grid-row:1/5;width:100%}section{grid-column:2;grid-row:2;padding:6px 0;display:block}h1{font-size:16px;line-height:1.28}.counter{font-size:12px}#station{font-size:11px}.deck{grid-column:2;grid-row:3;display:block;padding:0}nav button{flex:1;padding:3px 0;font-size:13px}#note{font-size:12px;min-height:0;margin:5px 0 9px}#list{grid-column:1/3;grid-template-columns:repeat(7,1fr);margin-top:9px}#list button{font-size:13px;padding:6px}#list button span{font-size:11px}#list button code{font-size:10px;letter-spacing:0;white-space:nowrap}footer{grid-column:1/3}}
 </style>
 </head>
 <body>
-<main>
-<header><b class="logo">TOUGE RUN</b><a href="./?lang=zh&amp;track=TRK-18&amp;car=gt&amp;time=day&amp;weather=clear">駕駛東京 C1 ↗</a></header>
-<section><div><code id="station">TOKYO · C1</code><h1 id="heading">實機前後對照</h1></div><div class="counter" id="number"></div></section>
+<main data-pairs="__PAIRS__">
+<header><b class="logo">TOUGE RUN</b><a id="race" href="./?lang=zh&amp;track=TRK-18&amp;car=gt&amp;time=day&amp;weather=clear">駕駛東京 C1 ↗</a></header>
+<section><div><code id="station">TOKYO · C1</code><h1 id="heading">遊戲實拍對照</h1></div><div class="stepper">
+<button id="back" aria-label="上一個機位">‹</button>
+<span class="counter" id="number" aria-live="polite"></span>
+<button id="forward" aria-label="下一個機位">›</button>
+</div></section>
 <figure id="photo" aria-label="同一鏡位的遊戲截圖" aria-busy="true">
 <img id="fresh" alt="改動後"><img id="old" alt="改動前">
-<span class="tag" id="prior">之前</span><span class="tag" id="next">之後 · G4</span>
+<span class="tag" id="prior">之前</span><span class="tag" id="next">之後</span>
 <i aria-hidden="true" class="bar"></i>
 <input id="divider" aria-label="拖動比較前後畫面" type="range" min="0" max="100" value="50">
 </figure>
@@ -68,8 +76,8 @@ footer a{white-space:nowrap}
 <p id="note" role="status"></p>
 <nav aria-label="顯示方式"><button data-position="100">之前</button><button data-position="50">對比</button><button data-position="0">之後</button></nav>
 </div>
-<div id="list" role="group" aria-label="七個機位"></div>
-<footer><span>左右拖動畫面，或點「之前」「之後」切換。兩邊均為首都高開發版實拍，固定同一架紅色 GT、車位及追車鏡頭。1584 × 732，4× MSAA。<br>里程按遊戲主線計算。實際裝置的畫質會按效能調整。</span>
+<div id="list" role="group" aria-label="比較機位"></div>
+<footer><span>左右拖動畫面，或點「之前」「之後」切換。__HISTORY__G0–G4 為首都高早期光影測試。每組固定同一架紅色 GT、車位及追車鏡頭。1584 × 732，4× MSAA。<br>里程按遊戲主線計算。實際裝置的畫質會按效能調整。</span>
 <a id="original" target="_blank" rel="noopener">開啟修改後原圖 ↗</a></footer>
 </main>
 <script>
@@ -91,15 +99,27 @@ function split(value) {
 const two=n=>String(n).padStart(2,'0')
 slider.oninput=()=>split(slider.value)
 for(const b of document.querySelectorAll('[data-position]')) b.onclick=()=>split(b.dataset.position)
-let generation=0
+let generation=0, selected=0
+function select(i) {
+  const pos=(i+records.length)%records.length
+  history.replaceState(null,'','#'+records[pos].station)
+  show(pos)
+  if (box.getBoundingClientRect().top<0) window.scrollTo(0,0)
+}
+el('back').onclick=()=>select(selected-1)
+el('forward').onclick=()=>select(selected+1)
 async function show(i) {
   const r=records[i], serial=++generation
+  selected=i
   box.setAttribute('aria-busy','true')
   el('original').hidden=true
   el('station').textContent='C1 · '+r.station.toLocaleString('en-US')+' m · '+r.time
   el('heading').textContent=r.place+' · '+r.title
   el('number').textContent=two(i+1)+' / '+two(records.length)
   el('prior').textContent='之前 · '+r.before
+  el('next').textContent='之後 · '+r.after
+  const weather=r.time==='夜雨'?'night&weather=rain':'day&weather=clear'
+  el('race').href='./?lang=zh&track=TRK-18&car=gt&time='+weather
   el('note').textContent=r.note
   for(const [j,b] of [...el('list').children].entries()) b.setAttribute('aria-pressed',i===j)
   split(50)
@@ -126,10 +146,12 @@ records.forEach((r,i)=>{
     t.textContent=label
     b.append(t)
   }
-  b.onclick=()=>{history.replaceState(null,'','#'+r.station);show(i)}
+  b.onclick=()=>select(i)
   el('list').append(b)
 })
-show(Math.max(0,records.findIndex(r=>String(r.station)===location.hash.slice(1))))
+function openStation(){show(Math.max(0,records.findIndex(r=>String(r.station)===location.hash.slice(1))))}
+window.addEventListener('hashchange',openStation)
+openStation()
 </script>
 </body>
 </html>

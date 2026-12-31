@@ -39,7 +39,7 @@ def verify_gallery(site, manifest):
     garage = {p for p in names if GARAGE.fullmatch(p)}
     require(len(garage) in (0, 18), "Incomplete garage comparison")
     tokyo = {p for p in names if TOKYO.fullmatch(p)}
-    require(("tokyo.html" not in names and not tokyo) or ("tokyo.html" in names and len(tokyo)==14),
+    require(("tokyo.html" not in names and not tokyo) or ("tokyo.html" in names and len(tokyo) in (14,28)),
             "Incomplete C1 comparison")
     for page in PAGES | ({"tokyo.html"} & names):
         html = (Path(site) / page).read_text()
@@ -52,5 +52,9 @@ def verify_gallery(site, manifest):
         if page == "garage.html":
             require({p for p in media if GARAGE.fullmatch(p)} == garage, "Changed car photo references")
         if page=="tokyo.html":
-            require(set(media)==tokyo, "Changed C1 comparison references")
+            # The original seven-pair page predates the explicit pair count.
+            counts = re.findall(r'data-pairs="(\d+)"', html)
+            require(counts == [str(len(tokyo)//2)] or
+                    ("data-pairs" not in html and len(tokyo)==14), "Incomplete C1 comparison")
+            require(set(media)==tokyo and len(media)==len(tokyo), "Changed C1 comparison references")
     return rows

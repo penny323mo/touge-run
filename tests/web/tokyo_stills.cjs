@@ -34,11 +34,13 @@ async function exercise(name) {
   const shot=key=>phone.screenshot({path:path.join(output,name+'-'+key+'.png'),scale:'css'})
   const scenes=phone.locator('#list button')
   try {
-    await phone.goto(pageUrl.href+'#8844',{waitUntil:'domcontentloaded'})
+    await phone.goto(pageUrl.href+'#9020',{waitUntil:'domcontentloaded'})
     const entry=await read()
-    assert.match(entry.heading,/江戶橋/)
+    assert.match(entry.heading,/野村舊館/)
+    assert.equal(await phone.locator('#prior').textContent(),'之前 · R33')
+    assert.equal(await phone.locator('#next').textContent(),'之後 · R34')
     assert.equal(new Set(report.loaded).size,2,'the first visit should only need its own scenes')
-    assert.equal(await scenes.count(),7)
+    assert.equal(await scenes.count(),14)
     for(const [width,height] of [[390,844],[320,568],[568,320],[844,390]]) {
       await phone.setViewportSize({width,height})
       await phone.evaluate(()=>scrollTo(0,0))
@@ -46,7 +48,7 @@ async function exercise(name) {
       const row=await read()
       assert(row.scroll<=row.width && row.w>=270 && row.x>=0 && row.x+row.w<=width+1)
       assert(Math.abs(row.w/row.h-1584/732)<.01)
-      const tapTargets=await phone.locator('nav button').evaluateAll(bs=>bs.map(b=>[b.offsetWidth,b.offsetHeight]))
+      const tapTargets=await phone.locator('nav button,.stepper button').evaluateAll(bs=>bs.map(b=>[b.offsetWidth,b.offsetHeight]))
       assert(tapTargets.every(([w,h])=>w>=44 && h>=44),'before / compare / after need 44px targets')
       const b=await divider.boundingBox()
       await phone.touchscreen.tap(b.x+.75*b.width,b.y+.5*b.height)
@@ -56,11 +58,25 @@ async function exercise(name) {
       await shot(String(width))
       report.views.push({...row,cut:n})
     }
+    await phone.locator('#back').tap()
+    assert.match((await read()).heading,/汐留/)
+    await phone.locator('#forward').tap()
+    assert.match((await read()).heading,/野村舊館/)
+    await phone.evaluate(()=>location.hash='8844')
+    await phone.waitForFunction(()=>document.querySelector('h1').textContent.includes('江戶橋前'))
+    assert.match((await read()).heading,/江戶橋/)
+    assert.equal(await phone.locator('#next').textContent(),'之後 · G4')
     const photos=new Set()
-    for (let i=0;i<7;i++) {
+    for (let i=0;i<14;i++) {
       await scenes.nth(i).tap()
       const row=await read()
       assert.equal(row.original,row.images[0])
+      const target=new URL(await phone.locator('#race').getAttribute('href'),pageUrl)
+      assert.equal(target.searchParams.get('track'),'TRK-18')
+      const wet=(await phone.locator('#station').textContent()).includes('夜雨')
+      assert.equal(target.searchParams.get('time'),wet?'night':'day')
+      assert.equal(target.searchParams.get('weather'),wet?'rain':'clear')
+      assert.equal(await phone.locator('#next').textContent(),i<7?'之後 · R34':'之後 · G4')
       assert.equal(row.cut,'50%')
       for (const file of row.images) photos.add(file)
       for (const value of ['100','0','50']) {
@@ -69,8 +85,8 @@ async function exercise(name) {
         assert.equal((await read()).cut,value+'%')
       }
     }
-    assert.equal(photos.size,14)
-    await scenes.nth(0).tap()
+    assert.equal(photos.size,28)
+    await scenes.nth(5).tap()
     await ready()
     await phone.evaluate(()=>scrollTo(0,0))
     await shot('night')

@@ -81,7 +81,9 @@ def refresh_roadbook(stage, gallery):
     render(stage, "hong-kong", "__ROUTES__", atlas)
 
 
-def assemble(previous, game, target, *, refresh_hong_kong=False, add_tokyo=False, refresh_garage=False):
+def assemble(previous, game, target, *, refresh_hong_kong=False, add_tokyo=False,
+             refresh_garage=False, refresh_tokyo=False):
+    require(not (add_tokyo and refresh_tokyo), "Mutually exclusive Tokyo operations")
     require(not (target.exists() or target.is_symlink()), "Refusing to overwrite output")
     require(not any(source.resolve() in target.resolve().parents for source in (previous, game)),
             "Place the output directory outside both inputs")
@@ -106,16 +108,17 @@ def assemble(previous, game, target, *, refresh_hong_kong=False, add_tokyo=False
         if refresh_hong_kong:
             refresh_roadbook(stage, gallery)
         added = set()
-        if add_tokyo:
+        if add_tokyo or refresh_tokyo:
             from package_tokyo import publish
             proof = Path(__file__).resolve().parents[1]/"evidence/web/evolution-20261231/r32"
-            added = publish(stage, proof)
+            added = publish(stage, proof, refresh=(old,new) if refresh_tokyo else None)
         if refresh_garage:
             added.update(publish_garage(stage))
         rows, sums, digest = inventory(stage)
         by_path = {r["path"]: r for r in rows}
         fixed = [r for r in gallery if not (refresh_hong_kong and r["path"] == "hong-kong.html")
-                 and not (refresh_garage and r["path"] == "garage.html")]
+                 and not (refresh_garage and r["path"] == "garage.html")
+                 and not (refresh_tokyo and r["path"] == "tokyo.html")]
         require(all(by_path.get(r["path"]) == r for r in core + fixed + fallback), "Copy mismatch")
         archive = gallery_rows(rows)
         require(names(archive) == names(gallery) | added, "Unexpected change to the gallery file list")
@@ -140,6 +143,7 @@ if __name__ == "__main__":
                         help="Refresh the route selector and keep the verified imagery")
     parser.add_argument("--add-tokyo", action="store_true", help="Add the seven original C1 scene pairs once")
     parser.add_argument("--refresh-garage", action="store_true", help="Add the expansion drives and matched race photos once")
+    parser.add_argument("--refresh-tokyo", action="store_true", help="Retain the original seven pairs and add the river approaches")
     args = parser.parse_args()
     assemble(args.previous, args.game, args.target, refresh_hong_kong=args.refresh_hong_kong, add_tokyo=args.add_tokyo,
-             refresh_garage=args.refresh_garage)
+             refresh_garage=args.refresh_garage, refresh_tokyo=args.refresh_tokyo)

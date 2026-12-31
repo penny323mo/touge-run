@@ -7,7 +7,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from package_update import PARTS, SHELL, assemble, inspect, inventory, manifest_digest, verify
-from still_gallery import ICONS, PAGES, gallery_rows
+from package_tokyo import check_release, copy_frame, river_scenes
+from still_gallery import ICONS, PAGES, gallery_rows, verify_gallery
 
 
 def seal(root, meta):
@@ -50,6 +51,62 @@ def build(root, i, previous=False):
     else:
         (root / "vercel.json").write_text("{}")
     seal(root, meta)
+
+
+class Tokyo(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.build = dict(commit="c"*40, built_utc="2026-12-31T18:08:04Z")
+        self.frame = dict(track="TRK-18", road_m=9020, reverse=False, msaa=2, scale=1,
+                          size="(1584, 732)", time="day", weather="clear", hash="0"*64,
+                          scene=dict(self.build, mode="release", dirty=False),
+                          camera="follow", car="pose", sample=4510, fov=58)
+
+    def test_release_cannot_mix_test_images_or_rebuilds(self):
+        check_release(self.frame, self.build, 9020, "day-clear")
+        for change in (dict(commit="d"*40), dict(built_utc="2026-12-31T18:08:05Z"),
+                       dict(mode="debug"), dict(dirty=True)):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "release"):
+                scene = dict(self.frame["scene"], **change)
+                check_release(dict(self.frame, scene=scene), self.build, 9020, "day-clear")
+
+    def test_reject_unmatched_poses_before_copying(self):
+        folder = self.root / "release"
+        folder.mkdir()
+        for key, value in (("camera", "free"), ("car", "turned"), ("sample", 4511),
+                           ("fov", 65), ("msaa", 0), ("scale", .75), ("weather", "rain")):
+            changed = {**self.frame, key: value, "hash": "1"*64}
+            captures = {"TRK-18-day-clear-fwd-9020": [self.frame, changed]}
+            (folder / "photos.json").write_text(json.dumps(captures))
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "pose"):
+                river_scenes(self.root, self.root, self.build, self.build)
+        self.assertFalse((self.root / "tokyo").exists())
+
+    def test_reject_swapped_photo_and_folder_link(self):
+        file = self.root / "shot.png"
+        file.write_bytes(b"wrong")
+        with self.assertRaisesRegex(ValueError, "digest"):
+            copy_frame(self.root, file, self.frame)
+        (self.root / "tokyo").symlink_to(self.root)
+        with self.assertRaisesRegex(ValueError, "link"):
+            copy_frame(self.root, file, self.frame)
+
+    def test_no_silent_downgrade_to_legacy_photo_count(self):
+        for name in PAGES | ICONS:
+            (self.root / name).write_text("still")
+        (self.root / "tokyo").mkdir()
+        paths = [f"tokyo/{n:020x}.png" for n in range(14)]
+        for name in paths:
+            (self.root / name).write_text("still")
+        (self.root / "tokyo.html").write_text('<main data-pairs="14">' + json.dumps(paths))
+        rows = gallery_rows(inventory(self.root)[0])
+        sha = manifest_digest(rows)
+        manifest = dict(files=rows, archive_sha256=sha,
+                        r28_gallery=dict(archive_sha256=sha, count=len(rows)))
+        with self.assertRaisesRegex(ValueError, "Incomplete C1"):
+            verify_gallery(self.root, manifest)
 
 
 class Rotation(unittest.TestCase):
@@ -96,6 +153,14 @@ class Rotation(unittest.TestCase):
     def test_roadbook_refresh_requires_the_survey_imagery(self):
         with self.assertRaisesRegex(ValueError, "Roadbook imagery"):
             assemble(self.site, self.raw, self.out, refresh_hong_kong=True)
+        self.assertFalse(self.out.exists())
+
+    def test_river_study_requires_existing_tokyo_and_both_releases(self):
+        with self.assertRaisesRegex(ValueError, "original Tokyo"):
+            assemble(self.site, self.raw, self.out, refresh_tokyo=True)
+        self.assertFalse(self.out.exists())
+        with self.assertRaisesRegex(ValueError, "Tokyo operations"):
+            assemble(self.site, self.raw, self.out, refresh_tokyo=True, add_tokyo=True)
         self.assertFalse(self.out.exists())
 
     def test_never_stage_in_a_source_tree(self):
