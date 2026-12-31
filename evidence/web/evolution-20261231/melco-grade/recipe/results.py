@@ -29,6 +29,8 @@ def record(key, source):
         expected = build
         if key.startswith('approved'):
             expected = json.loads((here/'test/approved-build.json').read_bytes())['built_utc']
+        if key.startswith('release'):
+            expected = json.loads((here/'test/release-build.json').read_bytes())['built_utc']
         assert summary['game']==expected
         assert packet['reverse']==('dir=rev' in packet['query'])
     frame_end = [packet['scales'][0][0]+t for t in accumulate(packet['dt'])]
@@ -48,7 +50,7 @@ def record(key, source):
         nearby = {name:sum(1 for t in events if abs(t-end)<=750)
                   for name,events in packet['trace'].items() if isinstance(events,list)}
         row['stalls'].append(dict(frame_end_ms=end, ms=ms, progress=progress, samples=samples,
-                                  near_melco=(.73<=fraction<=.76),
+                                  near_melco=('TRK-15' in summary['query'] and .73<=fraction<=.76),
                                   webgl_events_within_750ms=nearby))
     output[key] = row
     print(key,*(row[k] for k in ('avg','low1','p95','p99','max','over50','shader_links','pacing_gate')))

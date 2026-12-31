@@ -610,3 +610,7 @@ TRK-04 手機追尾，日間晴、黃昏晴、夜間晴同雨夜。固定鏡頭�
 ## R31.1　澳門髮夾彎接地
 
 [數據](../../../evidence/web/evolution-20261231/melco-grade/README.md)按正逆及車型拆分。彎內斜率低於 8°，圖像、地板位置差小於 3 mm。彎內車架至地面單格變化低於 60 mm，最大垂直間隙低於 90 mm。GT 和 tofu 的整圈單格差亦低於 60 mm，圈時偏差低於 1%。關輔助兩向可越舊牆位，零重置、離地及撞牆。WebKit 另跑晴天、逆向、夜雨，保留長幀。
+
+## R31.3　東望洋外線、葡京及香港路肩
+
+一併檢查[接地與載入判準](../../../evidence/web/evolution-20261231/melco-grade/SPEC.md)、[12 組飄移對照](../../../evidence/web/evolution-20261231/melco-grade/slide/README.md)及[五圈重算](../../../evidence/web/evolution-20261231/melco-grade/recipe/check_release.py)。澳門日晴、夜雨和反向，荃錦正反向均須完賽、無罰時、無碰欄、無錯誤。原生解析度、4× MSAA，平均至少 57 FPS、慢 1% 至少 40、P95 不高於 21 ms、P99 不高於 25 ms。澳門第 40 至 54 秒無超過 50 ms 的畫格。全圈每一格超時仍要記錄。自動駕駛不能寫入最佳時間。

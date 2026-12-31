@@ -1,0 +1,458 @@
+{
+  "forward-0-inside": {
+    "csv_sha256": "f6818e12cc8379ae039c562790c42764d4fabac54a7f31387bbfe8a7e9c46ab7",
+    "frames": 928,
+    "trigger": 333,
+    "first_slide": 346,
+    "last_slide": 404,
+    "single_longest": 31,
+    "outside_frames": 0,
+    "outside_consecutive": 0,
+    "whole_consecutive": 0,
+    "near_frames": 0,
+    "sample": "control",
+    "interval": [
+      346.0,
+      404.0
+    ],
+    "stations": [
+      4567.5453,
+      4581.4633
+    ],
+    "speed": [
+      40.452,
+      59.4387
+    ],
+    "min_abs_slip": 8.0798,
+    "rail_gap_m": 0.9152,
+    "speed_at_trigger": 55.827,
+    "speed_half_second": 55.9343,
+    "pedal_frames": 15,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 2.81e-06,
+    "bank": 446,
+    "score": 21,
+    "hit": -1,
+    "lost": 0,
+    "completed": true
+  },
+  "forward-0-outer": {
+    "csv_sha256": "f9951d73737b1db550789865fbe2eac2d8667bea67c31559ebe782fe2abdcc3b",
+    "frames": 924,
+    "trigger": 333,
+    "first_slide": 344,
+    "last_slide": 356,
+    "single_longest": 13,
+    "outside_frames": 13,
+    "outside_consecutive": 13,
+    "whole_consecutive": 13,
+    "near_frames": 11,
+    "sample": "outside",
+    "interval": [
+      344.0,
+      356.0
+    ],
+    "stations": [
+      4567.2803,
+      4570.6214
+    ],
+    "speed": [
+      56.1712,
+      59.6998
+    ],
+    "min_abs_slip": 8.2921,
+    "rail_gap_m": 0.199,
+    "speed_at_trigger": 55.6845,
+    "speed_half_second": 55.8541,
+    "pedal_frames": 15,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 3.45e-06,
+    "bank": 398,
+    "score": 8,
+    "hit": -1,
+    "lost": 0,
+    "completed": true
+  },
+  "forward-0-wall": {
+    "csv_sha256": "5f0eb77d77bd5e3a48c71e7af96f340288205b22e89a4905b61a56bc1b6e1f35",
+    "frames": 361,
+    "trigger": 332,
+    "first_slide": 346,
+    "last_slide": 355,
+    "single_longest": 10,
+    "outside_frames": 10,
+    "outside_consecutive": 10,
+    "whole_consecutive": 3,
+    "near_frames": 5,
+    "sample": "outside",
+    "interval": [
+      346.0,
+      355.0
+    ],
+    "stations": [
+      4567.8743,
+      4570.6154
+    ],
+    "speed": [
+      60.9342,
+      65.2635
+    ],
+    "min_abs_slip": 8.7352,
+    "rail_gap_m": 0.0093,
+    "speed_at_trigger": 55.9058,
+    "speed_half_second": null,
+    "pedal_frames": 0,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 3.65e-06,
+    "bank": -1,
+    "score": 0,
+    "hit": 356,
+    "lost": 1,
+    "completed": false
+  },
+  "forward-5-inside": {
+    "csv_sha256": "383db03acdeed73159d57b039926e149155e3faaa4c0428034367f3285c1ffde",
+    "frames": 924,
+    "trigger": 332,
+    "first_slide": 345,
+    "last_slide": 403,
+    "single_longest": 31,
+    "outside_frames": 0,
+    "outside_consecutive": 0,
+    "whole_consecutive": 0,
+    "near_frames": 0,
+    "sample": "control",
+    "interval": [
+      345.0,
+      403.0
+    ],
+    "stations": [
+      4567.5507,
+      4581.4676
+    ],
+    "speed": [
+      40.4309,
+      59.3527
+    ],
+    "min_abs_slip": 8.0937,
+    "rail_gap_m": 0.95,
+    "speed_at_trigger": 55.7332,
+    "speed_half_second": 55.8841,
+    "pedal_frames": 15,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 2.63e-06,
+    "bank": 445,
+    "score": 21,
+    "hit": -1,
+    "lost": 0,
+    "completed": true
+  },
+  "forward-5-outer": {
+    "csv_sha256": "aea7a06ebe2fae413b73745c63e4bbe36d4486cb273f8b7f5bc0efda04a4ffcf",
+    "frames": 922,
+    "trigger": 333,
+    "first_slide": 344,
+    "last_slide": 356,
+    "single_longest": 13,
+    "outside_frames": 13,
+    "outside_consecutive": 13,
+    "whole_consecutive": 13,
+    "near_frames": 11,
+    "sample": "outside",
+    "interval": [
+      344.0,
+      356.0
+    ],
+    "stations": [
+      4567.2801,
+      4570.6215
+    ],
+    "speed": [
+      56.1735,
+      59.7012
+    ],
+    "min_abs_slip": 8.2776,
+    "rail_gap_m": 0.2173,
+    "speed_at_trigger": 55.6858,
+    "speed_half_second": 55.8585,
+    "pedal_frames": 15,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 2.25e-06,
+    "bank": 398,
+    "score": 8,
+    "hit": -1,
+    "lost": 0,
+    "completed": true
+  },
+  "forward-5-wall": {
+    "csv_sha256": "beeb5e4cd7a54e4696062c0d35431dd6334246994f356ba922174fb18e0b7c52",
+    "frames": 361,
+    "trigger": 332,
+    "first_slide": 346,
+    "last_slide": 355,
+    "single_longest": 10,
+    "outside_frames": 10,
+    "outside_consecutive": 10,
+    "whole_consecutive": 2,
+    "near_frames": 5,
+    "sample": "outside",
+    "interval": [
+      346.0,
+      355.0
+    ],
+    "stations": [
+      4567.8749,
+      4570.6149
+    ],
+    "speed": [
+      60.9343,
+      65.27
+    ],
+    "min_abs_slip": 8.7486,
+    "rail_gap_m": 0.0082,
+    "speed_at_trigger": 55.9045,
+    "speed_half_second": null,
+    "pedal_frames": 0,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 4.86e-06,
+    "bank": -1,
+    "score": 0,
+    "hit": 356,
+    "lost": 1,
+    "completed": false
+  },
+  "reverse-0-inside": {
+    "csv_sha256": "7b73d039bbaabff07079e06b2beef7a3a7f8e6c487dfef570846a429fc2b54e6",
+    "frames": 967,
+    "trigger": 685,
+    "first_slide": 698,
+    "last_slide": 758,
+    "single_longest": 32,
+    "outside_frames": 0,
+    "outside_consecutive": 0,
+    "whole_consecutive": 0,
+    "near_frames": 0,
+    "sample": "control",
+    "interval": [
+      698.0,
+      758.0
+    ],
+    "stations": [
+      4567.5716,
+      4552.6299
+    ],
+    "speed": [
+      55.1949,
+      55.9006
+    ],
+    "min_abs_slip": 8.1225,
+    "rail_gap_m": 0.5389,
+    "speed_at_trigger": 51.5915,
+    "speed_half_second": 55.8623,
+    "pedal_frames": 3,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 2.68e-06,
+    "bank": 800,
+    "score": 22,
+    "hit": -1,
+    "lost": 0,
+    "completed": true
+  },
+  "reverse-0-outer": {
+    "csv_sha256": "a97270786e8a86364f98961c8edae84577a64ea4e62ece7664356936bf5d8363",
+    "frames": 967,
+    "trigger": 686,
+    "first_slide": 697,
+    "last_slide": 747,
+    "single_longest": 20,
+    "outside_frames": 13,
+    "outside_consecutive": 13,
+    "whole_consecutive": 7,
+    "near_frames": 12,
+    "sample": "outside",
+    "interval": [
+      697.0,
+      709.0
+    ],
+    "stations": [
+      4568.1267,
+      4565.0531
+    ],
+    "speed": [
+      54.3643,
+      55.6507
+    ],
+    "min_abs_slip": 8.6097,
+    "rail_gap_m": 0.2758,
+    "speed_at_trigger": 51.1839,
+    "speed_half_second": 55.7087,
+    "pedal_frames": 2,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 1.03e-05,
+    "max_scoring_error": 3.37e-06,
+    "bank": 789,
+    "score": 19,
+    "hit": -1,
+    "lost": 0,
+    "completed": true
+  },
+  "reverse-0-wall": {
+    "csv_sha256": "d7babeac728e3f0fcd5e1a9fb336338ab7e793afe2e3c78c9fcfbdbf38c49e62",
+    "frames": 713,
+    "trigger": 686,
+    "first_slide": 699,
+    "last_slide": 707,
+    "single_longest": 9,
+    "outside_frames": 9,
+    "outside_consecutive": 9,
+    "whole_consecutive": 0,
+    "near_frames": 4,
+    "sample": "outside",
+    "interval": [
+      699.0,
+      707.0
+    ],
+    "stations": [
+      4567.5764,
+      4565.4078
+    ],
+    "speed": [
+      55.2358,
+      58.7908
+    ],
+    "min_abs_slip": 8.3225,
+    "rail_gap_m": 0.0033,
+    "speed_at_trigger": 51.2796,
+    "speed_half_second": null,
+    "pedal_frames": 0,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 3.76e-06,
+    "bank": -1,
+    "score": 0,
+    "hit": 708,
+    "lost": 1,
+    "completed": false
+  },
+  "reverse-5-inside": {
+    "csv_sha256": "b06df84d5e98207706fb09d722235f994864b47e1ffda930d2980699cb0ef8f9",
+    "frames": 963,
+    "trigger": 681,
+    "first_slide": 694,
+    "last_slide": 754,
+    "single_longest": 32,
+    "outside_frames": 0,
+    "outside_consecutive": 0,
+    "whole_consecutive": 0,
+    "near_frames": 0,
+    "sample": "control",
+    "interval": [
+      694.0,
+      754.0
+    ],
+    "stations": [
+      4567.5862,
+      4552.6534
+    ],
+    "speed": [
+      54.9601,
+      55.9046
+    ],
+    "min_abs_slip": 8.1965,
+    "rail_gap_m": 0.5748,
+    "speed_at_trigger": 51.3569,
+    "speed_half_second": 55.6332,
+    "pedal_frames": 3,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 2.74e-06,
+    "bank": 796,
+    "score": 22,
+    "hit": -1,
+    "lost": 0,
+    "completed": true
+  },
+  "reverse-5-outer": {
+    "csv_sha256": "bf318404bb07e1a7568e0fcd0ad113e21dd2c17c1307753e96e32cfd9f836d65",
+    "frames": 965,
+    "trigger": 684,
+    "first_slide": 695,
+    "last_slide": 751,
+    "single_longest": 26,
+    "outside_frames": 13,
+    "outside_consecutive": 13,
+    "whole_consecutive": 7,
+    "near_frames": 12,
+    "sample": "outside",
+    "interval": [
+      695.0,
+      707.0
+    ],
+    "stations": [
+      4568.0355,
+      4564.9515
+    ],
+    "speed": [
+      54.6285,
+      55.8262
+    ],
+    "min_abs_slip": 8.4338,
+    "rail_gap_m": 0.2382,
+    "speed_at_trigger": 51.4482,
+    "speed_half_second": 55.619,
+    "pedal_frames": 3,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 3.13e-06,
+    "bank": 793,
+    "score": 21,
+    "hit": -1,
+    "lost": 0,
+    "completed": true
+  },
+  "reverse-5-wall": {
+    "csv_sha256": "df389e73d0a908c97ea282f27d4d1d92fe8c8d9177d96e2a0e64923838fca81c",
+    "frames": 709,
+    "trigger": 683,
+    "first_slide": 696,
+    "last_slide": 703,
+    "single_longest": 8,
+    "outside_frames": 8,
+    "outside_consecutive": 8,
+    "whole_consecutive": 0,
+    "near_frames": 2,
+    "sample": "outside",
+    "interval": [
+      696.0,
+      703.0
+    ],
+    "stations": [
+      4567.6649,
+      4565.7716
+    ],
+    "speed": [
+      55.1039,
+      58.2264
+    ],
+    "min_abs_slip": 8.285,
+    "rail_gap_m": 0.0056,
+    "speed_at_trigger": 51.1534,
+    "speed_half_second": null,
+    "pedal_frames": 0,
+    "additional_brake_frames": 0,
+    "max_owned_speed_error_kmh": 6.9e-06,
+    "max_scoring_error": 4.34e-06,
+    "bank": -1,
+    "score": 0,
+    "hit": 704,
+    "lost": 1,
+    "completed": false
+  }
+}

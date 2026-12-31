@@ -307,3 +307,7 @@
 ## R31.1　澳門髮夾彎接地
 
 [原賽道幾何](../../../evidence/web/evolution-20261231/melco/README.md) · [R31 正式網頁讀回](../../../evidence/web/evolution-20261231/r31/pages/http.json) · [R31.1 完整證據](../../../evidence/web/evolution-20261231/melco-grade/README.md) · [改前](../../../evidence/web/evolution-20261231/melco-grade/before/contact.png) · [改後](../../../evidence/web/evolution-20261231/melco-grade/after/contact.png) · [慢鏡](../../../evidence/web/evolution-20261231/melco-grade/compare/Melco-GT.mp4) · [圈速和接地](../../../evidence/web/evolution-20261231/melco-grade/test/compared.json) · [WebKit 幀時間](../../../evidence/web/evolution-20261231/melco-grade/test/laps.json)
+
+## R31.3　東望洋外線、葡京及香港路肩
+
+[東望洋接地、慢鏡、荃錦支承及完整網頁圈](../../../evidence/web/evolution-20261231/melco-grade/README.md) · [飄移實拍與逐格資料](../../../evidence/web/evolution-20261231/melco-grade/slide/README.md) · [逐圈幀時間與主機狀況](../../../evidence/web/evolution-20261231/melco-grade/test/laps.json) · [舊版 Pages 公開讀回](../../../evidence/web/evolution-20261231/r31/pages/http.json) · [舊頁切換測試](../../../evidence/web/evolution-20261231/r31/pages/handoff/handoff.json)。

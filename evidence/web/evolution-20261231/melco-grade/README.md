@@ -78,3 +78,33 @@ Mac WebKit 27.2，844 × 390 視窗、2532 × 1170 畫布、渲染比例 1.0、4
 獨立覆核指出荃錦公路與東望洋共用支承面，兩條路的第 2,285 至 2,311 個取樣誤用了同一組橫坡。直接讀回兩側生成的頂點，[原版](test/support/red.log)正跑誤差最大 88.505 mm、反跑 80.632 mm。把橫坡限定於東望洋後，[兩側逐點重驗](test/support/green.log)香港兩條路、兩個方向都小於 0.005 mm。澳門仍跟隨原來的彎面。支承在護欄外，不影響香港的碰撞或車速。
 
 [原生拍攝方法](recipe/edges.sh)固定紅 GT、日晴、同一主鏡頭，[六個機位配對](test/support/views.json)均相符。[正向前](test/support/before-forward.png)及[後](test/support/after-forward.png)、[反向前](test/support/before-reverse.png)及[後](test/support/after-reverse.png)顯示正常追車視角。鏡頭主要看見車道和上方護欄，修正位置大部分被遮擋，亦有樹葉動態差異。數值取自網格，不以截圖差異量度高度。[香港原生四場](test/support/hk.log)與[澳門四場](test/support/run_guia.log)全數完賽、無撞欄或重置。[髮夾彎外線](test/support/drive_melco.log)與[葡京緩衝區](test/support/check_guia_runoff.log)另測。
+
+## R31.3　髮夾彎可以用盡幾多路面
+
+[正反向的追車及欄邊實拍](slide/README.md) · [發行版逐格覆核](test/release-drift.json) · [實測腳本與判準](slide/recipe/verify.py)
+
+使用最後的 `eab29f1` 匯出前原始碼測試紅 GT，一組完全關閉輔助，另一組轉向及煞車輔助各 5。每組分開跑內線、外線和主動撞欄。四次外線的車心都可以越過舊欄位，連續 13 個物理步仍有飄移分數，時速 54.36–59.70 km/h。車身外框八個採樣點全部在舊欄外的時間，正向為 13 步，反向為 7 步。四次刻意撞上現時鋼欄都中斷連段。測試只涵蓋指定路線的入彎或出彎，沒有證明可以在整段七米彎心貼外欄橫滑。
+
+兩輪各 12 組重播的遙測相同。數值來自實際物理與計分流程，與上面慢鏡中的固定攝影機、網頁整圈的幀率分開採集。舊存檔、賽道識別碼及排名資料沒有遷移。
+
+## 發行候選版　遊戲 eab29f1
+
+[乾淨匯出](test/release-build.json) · [逐檔比對三條賽道](test/release-packs.json) · [兩向領跑圈](test/release-ghosts.json) · [五場整圈及三次診斷重算](recipe/check_release.py)
+
+同一部 Mac、WebKit 27.2、橫向 844 × 390、DPR 3。畫布 2532 × 1170，比例 1、4× MSAA、標準行動裝置特效，沿用原本的動態畫質。從起步後量至完成，各場取樣的畫質沒有調低。這裡的「完成」表示遊戲到達 FINISHED，使用 auto=1、無影子車，測試圈不能進排行榜，亦沒有更新最佳成績。
+
+| 完整網頁圈 | 平均 FPS | 慢 1% FPS | P95 / P99 ms | 最長 ms | >50 ms | 40 至 54 秒最長 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| [澳門日晴](pace/release-art/macau/summary.json) | 60.00 | 45.05 | 20 / 21 | 27 | 0 | 24 |
+| [澳門夜雨](pace/release-art/guiaWet/summary.json) | 60.01 | 42.77 | 21 / 23 | 26 | 0 | 25 |
+| [澳門日晴反跑](pace/release-art/melcoRev/summary.json) | 59.97 | 43.00 | 21 / 22 | 128 | 1 | 23 |
+| [荃錦日晴](pace/release-art/twisk/summary.json) | 60.00 | 44.34 | 21 / 22 | 27 | 0 | — |
+| [荃錦日晴反跑](pace/release-art/twiskRev/summary.json) | 59.94 | 40.60 | 21 / 22 | 99 | 8 | — |
+
+澳門反向的 128 ms 位於進度 69.51%，同段主機有換出記憶體。三場澳門都在髮夾彎附近及第 40 至 54 秒內沒有超過 50 ms 的一格。荃錦反向 8 格超過 50 ms，最長 99 ms，在主機取樣中未見忙碌或換出。全部九格在前後 750 ms 內均未見本次追蹤的新程式連結或紋理上傳事件。未能據此排除 GPU 或其他系統因素。
+
+另以有 WebGL 攔截記錄的[日晴](test/entry/day-release.json)、[夜雨](test/entry/night-release.json)及[逆向](test/entry/reverse-release.json)診斷，三個目標組件在起步前已提交，沒有在葡京首次編譯或連結。逆向診斷 165.687 秒錄得 123 ms 的一格。診斷同時執行了其他開發工作，該格不能與獨立計時結果一起計算，亦無法宣稱消除卡頓。
+
+[荃錦反向同版再跑](pace/release-confirm/twiskRev/summary.json)為 60.00 FPS，慢 1% 為 44.21，P95 / P99 為 21 / 22 ms，最長 30 ms。這一趟未重現之前 8 格的停頓。由於前一趟實測有停頓，不能把它從結果刪去，也不能宣稱提速。
+
+**R31.3　PARTIAL PASS · SELF-REVIEW**。五個指定條件及額外一場覆測達已定網頁門檻。履行整合前獨立覆核提出的兩項補測，保留前兩版失敗結果。最後的重算及人眼檢視由整合者執行。沒有實體 iPhone 測溫、觸控延時或真人試車驗收。

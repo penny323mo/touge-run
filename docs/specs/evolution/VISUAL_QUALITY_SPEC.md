@@ -249,3 +249,7 @@ R11 f7634d00 封裝同實拍圖本身通過校驗。新開 Chromium 844 × 390�
 ## R31.1　澳門髮夾彎接地
 
 [同機位慢鏡](../../../evidence/web/evolution-20261231/melco-grade/compare/Melco-GT.mp4)以紅 GT 過黃線為基準。車尾應隨地面俯仰，地面、鋼欄、護網下沿保持同高。固定相機及天空，錄兩次 60 Hz 遊戲，不以鏡頭補償、隱藏輪胎或影片插幀處理。
+
+## R31.3　東望洋外線、葡京及香港路肩
+
+車身行經髮夾彎時，地面、路肩、鋼欄和接觸點應跟隨同一個彎面。用[固定機位慢鏡](../../../evidence/web/evolution-20261231/melco-grade/compare/Melco-GT.mp4)和[相同視角追車圖](../../../evidence/web/evolution-20261231/melco-grade/slide/README.md)檢查。香港支承面大部分在護欄後，須以頂點逐個核對高度。看不出路肩差異的配對圖也保留。

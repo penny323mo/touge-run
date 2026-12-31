@@ -1,0 +1,50 @@
+[
+ {
+  "name": "forward-5-inside",
+  "rev": false,
+  "lane": 0.35,
+  "level": 5,
+  "drive": 14.5,
+  "trigger": 4564,
+  "hold": 12,
+  "flick": -0.64,
+  "wall": false,
+  "save": true
+ },
+ {
+  "name": "forward-5-outer",
+  "rev": false,
+  "lane": 1.11,
+  "level": 5,
+  "drive": 14.5,
+  "trigger": 4564,
+  "hold": 12,
+  "flick": -0.64,
+  "wall": false,
+  "save": true
+ },
+ {
+  "name": "reverse-5-inside",
+  "rev": true,
+  "lane": 0.35,
+  "level": 5,
+  "drive": 14.5,
+  "trigger": 4571,
+  "hold": 12,
+  "flick": -0.64,
+  "wall": false,
+  "save": true
+ },
+ {
+  "name": "reverse-5-outer",
+  "rev": true,
+  "lane": 1.11,
+  "level": 5,
+  "drive": 14.5,
+  "trigger": 4571,
+  "hold": 12,
+  "flick": -0.64,
+  "wall": false,
+  "save": true
+ }
+]

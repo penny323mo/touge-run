@@ -102,7 +102,7 @@ const query='?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time='+(night?'night&we
   assert.deepEqual(errors,[])
   assert(data.loading>0 && data.frames.length>400)
   for(const count of [1512,3024,444])assert(data.surfaces.some(x=>x[3]===count))
-  if (scene.includes('verified')) {
+  if (scene.includes('verified') || scene.includes('release')) {
     for (const count of [1512,3024,444]) assert(data.surfaces.some(x=>x[0]===0&&x[3]===count))
     assert(!data.surfaces.some(x=>x[0]>0&&(x[3]===1512||x[3]===3024)))
     assert(!data.surfaces.some(x=>x[0]>0&&x[3]===444&&x[0]>(reverse?115000:35000)))
