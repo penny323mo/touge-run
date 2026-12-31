@@ -727,9 +727,11 @@ func _warm_up() -> void:
 		for batch: GeometryInstance3D in [
 			track.get_meta("guia_cut"), track.get_meta("guia_facade"),
 			track.get_meta("guia_crowd"), track.get_node("LisboaMarkings"),
-			# The unshaded, vertex-coloured turn boards need their own
-			# WebGL programs before the last straight into Lisboa.
-			track.get_node("RunoffSigns")
+			# Prime the actual apron surfaces while the overview is already
+			# visible. The normal 335 m range first admits all three at once
+			# on the approach, even if the shared shaders are already linked.
+			track.get_node("RunoffRoad"), track.get_node("RunoffBeams"),
+			track.get_node("RunoffWire"), track.get_node("RunoffSigns")
 		]:
 			distant[batch] = batch.visibility_range_end
 			batch.visibility_range_end = 0.0
