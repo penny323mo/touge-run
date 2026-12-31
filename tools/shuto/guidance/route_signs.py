@@ -32,7 +32,7 @@ ADVANCE = {
 # Route confirmation plates between the large assemblies. Keep the left-hand
 # windows on the viaduct free at the Tower and the round Palaceside stairs.
 SHIELDS = ((522, -1), (1072, -1), (1850, -1), (2166, 1), (2880, -1),
-           (3668, 1), (6376, -1), (7276, -1), (8170, 1), (9024, -1),
+           (3668, 1), (6376, -1), (7276, -1), (8170, 1), (8946, -1),
            (9810, 1), (12520, -1), (13230, -1), (13734, -1))
 
 
@@ -107,6 +107,22 @@ def shields(q, boards):
         if len(good):
             i = good[np.argmin(abs(q.s[good]-s))]
             yield i, side
+
+
+def nihonbashi(q):
+    """Snap the two bridge markers to one cross-section clear of the lamp."""
+    def deck_station(target, span):
+        near = np.flatnonzero((abs(q.s-target) <= span) & (q.kind == 'deck'))
+        times, lights, roofs = separations(q, q.s[near])
+        good = near[(times > 34.) & (lights > 7.) & (roofs > 28.)]
+        assert len(good), target
+        return good[np.argmin(abs(q.s[good]-target))]
+    # The ground datum projects to 9,024 m along the outer carriageway.
+    # Keep the crossbeam beyond the landmark and before the split timer.
+    bridge = deck_station(9024, 12.)
+    frame = deck_station(9072, 5.)
+    assert 46. <= q.s[frame]-q.s[bridge] <= 75.
+    return bridge, frame
 
 
 def bends(q):

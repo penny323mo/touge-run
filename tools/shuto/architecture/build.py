@@ -9,6 +9,8 @@ import numpy as np
 import shapely as sh
 
 from monuments import build as detail
+from nihonbashi import dia, nomura, tokiwabashi
+from quays import graphite, post_office, service_front
 from prepare import Course, SPECIAL
 from stock import Building, Skyline, Surface, read_data
 
@@ -37,6 +39,22 @@ def landmark_stats(b, course, mesh, start):
                 faces=mesh.count-count)
 
 
+RIVERSIDE = {
+    '27d27cc1': dia, '2972ed36': nomura, 'ec8404da': tokiwabashi,
+    '548a6371': graphite, 'd004543d': post_office,
+    '874ae7cd': service_front, 'c205096d': service_front,
+}
+
+
+def draw(mesh, b, sky=None):
+    if b.id in RIVERSIDE:
+        RIVERSIDE[b.id](mesh,b)
+    elif b.kind=='l':
+        detail(mesh,b)
+    else:
+        b.stock(mesh,sky)
+
+
 def bake(centre, profile, out, data=DATA):
     rows, src = read_data(data)
     out.mkdir(exist_ok=True,parents=True)
@@ -60,11 +78,10 @@ def bake(centre, profile, out, data=DATA):
                 continue
             b = Building(row,route)
             start = (mesh.count,len(mesh.panels),len(mesh.blocks))
+            draw(mesh,b,sky)
             if tag=='l':
-                detail(mesh,b)
                 report['sites'].append(landmark_stats(b,route,mesh,start))
             else:
-                b.stock(mesh,sky)
                 forms[b.mode] += 1
             count += 1
             histogram[int(b.d//50)*50] += mesh.count-start[0]

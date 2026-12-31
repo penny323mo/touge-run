@@ -79,9 +79,67 @@ PANELS = {
          (3060, 3430), (3540, 3610), (6835, 6980), (7132, 7370), (7610, 7750),
          (8065, 8190), (9484, 9710), (12580, 12850), (13208, 13573), (13770, 13847)],
     1: [(190, 515), (1030, 1296), (1560, 1890), (1960, 2070), (2784, 3032),
-        (3356, 3604), (7240, 7460), (8554, 8700), (8956, 9078), (9600, 9720),
+        (3356, 3604), (7240, 7460), (9600, 9720),
         (12680, 13162), (13470, 13642)]
 }
+
+
+def river_rail(t, mesh):
+    """Over the river the median opens onto the other deck and the quays.
+
+    Keep the continuous crash wall below. Add real gaps between the folded
+    steel rails so the sight line does not depend on alpha sorting or fog.
+    """
+    zinc = (.72,.737,.699)
+    green = (.45,.56,.54)
+    for start, end in ((8554.,8700.), (8956.,9078.)):
+        k = np.flatnonzero((t.s>=start) & (t.s<=end) & (t.kind=='deck'))
+        assert len(k)>54 and np.all(np.diff(k)==1)
+        along = t.s[k]
+        normal = t.r[k]
+        foot = t.p[k]+normal*(t.w[k,None]+.16)
+        # Two raised metal rails on the approach to the bank. A short
+        # run of screened rail marks the former Gofukubashi junction.
+        for y in ((1.10,1.41) if start<8800. else (1.13,)):
+            lower = foot+UP*y
+            upper = lower+UP*.128
+            mesh.strip(lower,upper,along,y,y+.128,-normal,zinc,CAP)
+            mesh.strip(upper,upper+normal*.176,along,y+.128,y+.128,UP,(.76,.77,.735),CAP)
+            back = normal*.176
+            mesh.strip(lower,lower+back,along,y,y,-UP,(.48,.5,.48),CAP)
+            mesh.strip(lower+back,upper+back,along,y,y+.128,normal,zinc,CAP)
+        length = int(np.searchsorted(along, 8990.)) if start>8900. else 0
+        for i,j in enumerate(k):
+            screened = i<=length and length>0
+            if not screened and i%2==1 and i!=len(k)-1:
+                continue
+            pos = foot[i]+normal[i]*.102
+            delta = t.f[j]*.065
+            h = 2.31 if screened else (1.442 if start<8800. else 1.173)
+            s = np.array([along[i]-.065,along[i]+.065])
+            strip = np.array([pos-delta,pos+delta])
+            colour = green if screened else zinc
+            mesh.strip(strip+UP*.917,strip+UP*h,s,.917,h,-normal[i],colour,CAP)
+            # At driver height the return on each post is more visible
+            # than its inner face. Both ends meet the folded steel section.
+            for side in (-1,1):
+                inner = pos+side*delta
+                across = np.array([inner,inner+normal[i]*.092])
+                u = np.full(2,along[i]+side*.065)
+                mesh.strip(across+UP*.916,across+UP*h,u,.916,h,t.f[j]*side,colour,CAP)
+        if not length:
+            continue
+        end_post = length+1
+        lintel = foot[:end_post]+normal[:end_post]*.078+UP*2.28
+        mesh.strip(lintel,lintel+UP*.082,along[:end_post],2.28,2.362,-normal[:end_post],green,CAP)
+        brim = lintel+UP*.082
+        mesh.strip(brim,brim+normal[:end_post]*.124,along[:end_post],
+                   2.362,2.362,UP,(.68,.749,.693),CAP)
+        # The photographs include temporary diagonal work-site braces.
+        # Only the open wire screen is part of this closed-course layout.
+        for h in (1.44,1.63,1.82,2.01,2.20):
+            cable = foot[:end_post]+normal[:end_post]*.095+UP*h
+            mesh.strip(cable,cable+UP*.035,along[:end_post],h,h+.035,-normal[:end_post],green,CAP)
 
 
 def deck(t):
@@ -111,6 +169,7 @@ def deck(t):
             mesh.strip(toe+.91*UP, toe+3.45*UP, t.s[k], .91, 3.45, -outer[k], (.567,.621,.63), SCREEN)
             mesh.strip(toe+3.45*UP, toe+3.45*UP-outer[k]*.094, t.s[k], 0., .094, UP,
                        (.57,.605,.64), CAP)
+    river_rail(t,mesh)
     return mesh
 
 

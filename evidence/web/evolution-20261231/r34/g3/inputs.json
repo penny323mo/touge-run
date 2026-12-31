@@ -1,0 +1,338 @@
+{
+  "files": {
+    "game/assets/models/trk18_boards.res": {
+      "after": [
+        "3ec234a75e9b3610d7f350fc386567e57d5d4f64ffac6f5bf180a188d809e6a5",
+        false
+      ],
+      "before": [
+        "af7014cc166702c5c0bfc46d9d0c07d5370c0029a30a9f27287453888acf1738",
+        false
+      ]
+    },
+    "game/assets/models/trk18_dawn_facets.res": {
+      "after": [
+        "f335bd14e583c697be3512a3259de2f67a04674fcb85100e5f07d8a68a549141",
+        false
+      ],
+      "before": [
+        "9918f7541bd8ef076f1582263e29f1032dc6d42bd3dbdd1cc38da5338a2ed385",
+        false
+      ]
+    },
+    "game/assets/models/trk18_deck.res": {
+      "after": [
+        "148810dae9140fdc0cf3de19ac4820c9d0c420d17aa5c6f459872c13c2bc9be5",
+        false
+      ],
+      "before": [
+        "d76b195be489a753e36c9ea4507373d37ecdd46aa761b0c2ae70a6efcfaf6074",
+        false
+      ]
+    },
+    "game/assets/models/trk18_district.res": {
+      "after": [
+        "d17a247a01b8d9ea78221b9ee1f9865bec133f791b822b13be99ca333aa3b367",
+        false
+      ],
+      "before": [
+        "58b172980b2a8f0e5446c9abd415ef47814b5430fd14fc189168dbd1a8ea6f58",
+        false
+      ]
+    },
+    "game/assets/models/trk18_dusk_facets.res": {
+      "after": [
+        "bfbefe339e9cccab5100c2d8b228254528e6d41f7c2b38fd82fadc44a1692a1f",
+        false
+      ],
+      "before": [
+        "438a6f812ffdf8ee752abcb1cbb82e3721ba144299a5e4f87357dd02ddd51662",
+        false
+      ]
+    },
+    "game/assets/models/trk18_facets.res": {
+      "after": [
+        "1862dd64589231d3a39fc288a88aa3774948c8a229005d20a8ae42e62f89def9",
+        false
+      ],
+      "before": [
+        "22fc3b6e592b5c1d503086061484205e3c414e963160ae42b4aa5e49b9d5688c",
+        false
+      ]
+    },
+    "game/assets/models/trk18_guidance.res": {
+      "after": [
+        "1d410d5f891c864b9afa8714727a62e513acc874618dbdf6c4a96236a58b1947",
+        false
+      ],
+      "before": [
+        "da2d6be3dc2c86f8d5c7348b2e6952dd86d94077fc09c66f4946dc2b25f76f0f",
+        false
+      ]
+    },
+    "game/assets/models/trk18_landmarks.res": {
+      "after": [
+        "0ae1288ca6e2272e8c80494067157c3c121a8e80ec711305cfe194d6557ac701",
+        false
+      ],
+      "before": [
+        "11c1493548519d1482f86600b2cdaa71e8d28d9d63cae98b0c504584ed3789f5",
+        false
+      ]
+    },
+    "game/assets/models/trk18_lit_facets.res": {
+      "after": [
+        "a8c31b42fa862426fe7111d0bdae784aaf284fb5589b8fbcfffed1bfbc08613b",
+        false
+      ],
+      "before": [
+        "b93ac9fcbba0407e169e9810e626c235232cf3f93f3031d99a8475c5cb54a26d",
+        false
+      ]
+    },
+    "game/assets/models/trk18_return.res": {
+      "after": [
+        "111fa335a791ea6fca6028f6f2e9fc2999e5cf76e8093e293a145c239c121e03",
+        false
+      ],
+      "before": [
+        "e3f7e7284f5ee7ee454a7a022f3d99e6d2809df5b9e6045572bc70a10af08702",
+        false
+      ]
+    },
+    "game/assets/models/trk18_skyline.res": {
+      "after": [
+        "ebe727890342c187c78b56b0ab6d77cbeab8d13ca0278bd7faa73685a1c6b9ed",
+        false
+      ],
+      "before": [
+        "fa730bdf17e76ad6c4595fbe5956dafd3cdde32e5c4a8d0bf0dcbbbcb2e7a361",
+        false
+      ]
+    },
+    "game/assets/models/trk18_solar.res": {
+      "after": [
+        "c7faa12ac29972277e83fd9c362ccc2562867b623f85a9fee41d3221e0ce0e76",
+        false
+      ],
+      "before": [
+        "c30a0041dbc27b1f55df7c137adede7014a3ceb2e184e7d0557890cb03466ea6",
+        false
+      ]
+    },
+    "game/assets/models/trk18_sun_dawn.res": {
+      "after": [
+        "993c6421a8e375e69ee951f79ce606414a09a57debb141e65dd9b115d60bbaa1",
+        false
+      ],
+      "before": [
+        "11af322413bdbcf56e53323b4cea4938e2830d2d2b7dd6e15b2bce9d6266326b",
+        false
+      ]
+    },
+    "game/assets/models/trk18_sun_day.res": {
+      "after": [
+        "5db7d241591c22068d9b97298406e912d1c6488bd05d635faaa3148b05193ca8",
+        false
+      ],
+      "before": [
+        "6647962fb544d6eb3d112d13862ea9f9fa952b5bd3926e245e1f4078a7db04df",
+        false
+      ]
+    },
+    "game/assets/models/trk18_sun_dusk.res": {
+      "after": [
+        "d548f0d55bc21851f810a43cc5dc04685c2801a36b503c7e044e6921e3883a3b",
+        false
+      ],
+      "before": [
+        "1737c56666f77b1c3c949a790101240e2594371fdac88db6fe6de785f9df2c4c",
+        false
+      ]
+    },
+    "tools/shuto/architecture/build.py": {
+      "after": [
+        "ea45a783710bd384f5f63c47a8ec4c10d00d9a6b77cb5dacd321f00cd576160e",
+        false
+      ],
+      "before": [
+        "2cba035714d42827b6f63e4dbf07b3fcf3b4b0c99d03b176b7883cddfd055a9d",
+        false
+      ]
+    },
+    "tools/shuto/architecture/data/plans.json.gz": {
+      "after": [
+        "53a371ce5e6e35625c4ca99646230a60277eadf0ecfe4ef6a754751c0841e345",
+        false
+      ],
+      "before": [
+        "ea4f4e12bae5d35fd677f96dfd6581fb201835d09111836db7c0d95ab1647fa4",
+        false
+      ]
+    },
+    "tools/shuto/architecture/data/source.json": {
+      "after": [
+        "109cd29ee0f8e83dafb81da044d59a3fb956cec60b6d8db0e2fca85e8cbfb9ce",
+        false
+      ],
+      "before": [
+        "6789593fc5acf4e81450711727913a78d572d311fe52e3d929680dfcb54c067d",
+        false
+      ]
+    },
+    "tools/shuto/architecture/finishes.py": {
+      "after": [
+        "df04c4f18599bc671427166817215dd80777690a0319b35f9e436403b222a7ae",
+        false
+      ],
+      "before": [
+        "7a432a038c822c31c1ee9922b180b2cc97142d56680580e851b0378c02a12295",
+        false
+      ]
+    },
+    "tools/shuto/architecture/monuments.py": {
+      "after": [
+        "e6a322be831eca9e738568e604edd434a8afc8a04c47ed1e2c8384ea25850628",
+        false
+      ],
+      "before": [
+        "93e1e6463f54e05d63c83bf5dc4851a9accef41b4cbbf72016f4332afabdeeac",
+        false
+      ]
+    },
+    "tools/shuto/architecture/nihonbashi.py": {
+      "after": [
+        "ecb73bd459ce471e90bef84637df75b05797c6fa194e3fc980a2192f8b55677a",
+        false
+      ],
+      "before": null
+    },
+    "tools/shuto/architecture/prepare.py": {
+      "after": [
+        "29b88b2833d55d07a913aa89377eff2e9ce8eadd87422f6384eb8f5f4877a94d",
+        false
+      ],
+      "before": [
+        "4cb5ba85eb7af6aeb0629014b264a531901be912bb351b87273c06172be1529c",
+        false
+      ]
+    },
+    "tools/shuto/architecture/quays.py": {
+      "after": [
+        "322f3d4d02a7eef0167983fb0d9d50e6593b26592e1de73f7127c914c154f7c8",
+        false
+      ],
+      "before": null
+    },
+    "tools/shuto/architecture/test_architecture.py": {
+      "after": [
+        "bdbdcf4a71398fa83eaa04f6f07543535018d3fb001dc1dbcc2e035c2b561035",
+        false
+      ],
+      "before": [
+        "8ec6ad4415354d2f8b29ef0878c1be49d5ad9f0f814591134cac766883b59a1e",
+        false
+      ]
+    },
+    "tools/shuto/guidance/audit.py": {
+      "after": [
+        "96a83621356b5088a3e43ac2f6c579dabce225b04af1d36ca74759603d575d68",
+        false
+      ],
+      "before": [
+        "ee2cf4a857e90cfc624f0408625d923c76a20eb939f6ee869820df93f4a1deed",
+        false
+      ]
+    },
+    "tools/shuto/guidance/build.py": {
+      "after": [
+        "1b5c6c0d05b7ee8aaa2c3c893d4989508056972e5cac92ddffe0b6389648a99d",
+        false
+      ],
+      "before": [
+        "5141114d9846f0640121ba040a3a4f9c70b4e6187d77025cc848debb9d313fe5",
+        false
+      ]
+    },
+    "tools/shuto/guidance/course.ttf": {
+      "after": [
+        "4dd38d99a724d58ca1bcf74cb04329eb30a4439800cd6d9ef97500f6c059e2e6",
+        false
+      ],
+      "before": [
+        "e7fb0354f615d0cf6d8f671a95a233d0811ce5b58c6bd9b85f0c317ee4b5ac59",
+        false
+      ]
+    },
+    "tools/shuto/guidance/hardware.py": {
+      "after": [
+        "4505d5fc8ec6009a150861a17a53dfe1c91eecc723171f250a125fdb913e363e",
+        false
+      ],
+      "before": [
+        "c208e9e167a4c5b89c25b7d3379ee11d4b0a9ae279b2a7d17c852cb63960d757",
+        false
+      ]
+    },
+    "tools/shuto/guidance/lettering.py": {
+      "after": [
+        "c75d6d33f3c33eb367311d8d62ecc40821aa58c0707852ba3035a8d4acd22110",
+        false
+      ],
+      "before": [
+        "6c3ed54a50991b6535d89245fd83f3af0da34af41cf9ed9f56a8f369d49cffaa",
+        false
+      ]
+    },
+    "tools/shuto/guidance/route_signs.py": {
+      "after": [
+        "6be5beee3487be75384d2a29d596b8fb471aa322f8279d8e5aeea432fb55d07a",
+        false
+      ],
+      "before": [
+        "9884b8049aa4b9f72d87184f2cc7320721a9d7deee149a869fae063c357b6a80",
+        false
+      ]
+    },
+    "tools/shuto/guidance/subset.py": {
+      "after": [
+        "8ecdf861f340857f64e83a0e34cfb9df1ad4afd3390e4cadee4ebf24852be094",
+        false
+      ],
+      "before": [
+        "fa7a0142da79f8ddcb17dd5441839806267c51ea6ec5d48e05f67d768be95cd7",
+        false
+      ]
+    },
+    "tools/shuto/guidance/test_guidance.py": {
+      "after": [
+        "3647cca4dabc4d9a76f0cf57de2a7c967d8e94bac6d2a600459139969e7ee3be",
+        false
+      ],
+      "before": [
+        "d9b0904e0471e83d20428326ec1be0d48dcd7166988a41c72ad01044dd751788",
+        false
+      ]
+    },
+    "tools/shuto/road/check.py": {
+      "after": [
+        "c0888633a6612dfaab2e289ff0b3efb9c286825b45b8fd990dec80cbe267d5ba",
+        false
+      ],
+      "before": [
+        "b4c868208a2aa21110a02b2a14be25c0048b6b68fd5ee1e6733b09dfb7d19ae6",
+        false
+      ]
+    },
+    "tools/shuto/road/structure.py": {
+      "after": [
+        "888d32dc8b11e1af25f34aa7ba581c18e77b1d2b097c5f3905d285fe827b8362",
+        false
+      ],
+      "before": [
+        "6809ee36a9f9e78123123edb7456452678d5c1539a818c236c3658781976f0b5",
+        false
+      ]
+    }
+  }
+}

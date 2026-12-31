@@ -171,6 +171,51 @@ def marker(mesh, q, i, side, direction):
     mesh.record('marker', station=round(q.s[i], 3), side=side, direction=direction)
 
 
+def bridge_markers(mesh, q, i, direction):
+    """Identify the road below without suggesting a driveable exit."""
+    f = Frame(mesh, q, i, direction)
+    for side, key, width in [(-1, 'bridge', 1.81), (1, 'origin', 2.36)]:
+        x = side*(q.w[i]+.56)
+        f.box((x, .744, 0.), (.36, .28, .29), STEEL)
+        f.box((x, 2.345, 0.), (.108, 3.30, .12), RAIL)
+        # Hang the wide side plates outboard. The post and brace
+        # stay over the fascia, clear of the full-height lane prism.
+        centre = side*(q.w[i]+.23+width*.50)
+        for h in (3.54, 3.87):
+            f.box((centre, h, .076), (width*.86, .06, .092), STEEL)
+        f.brace((x, 2.90), (centre, 3.54), .032, .058, RAIL)
+        f.board((centre, 3.70, .182), (width, width*52/mesh.rects[key][2], .08), key)
+        mesh.record('riverside', station=round(q.s[i], 3), side=side*direction,
+                    direction=direction, title=key)
+
+
+def confirmation(mesh, q, i, direction):
+    """White portal above the former exit. Both lanes stay on the ring."""
+    a = Frame(mesh, q, i, direction)
+    width = q.w[i]+.57
+    for side in (-1, 1):
+        x = side*width
+        a.box((x, .744, 0.), (.39, .28, .56), STEEL)
+        a.box((x, .836, 0.), (.42, .066, .613), RAIL)
+        a.box((x, 4.218, 0.), (.232, 6.876, .36), WHITE)
+        for h in (1.19, 5.51, 7.57):
+            a.box((x, h, 0.), (.25, .105, .39), RAIL)
+        a.brace((x, 6.48), (side*(width-.78), 7.27), 0., .24, WHITE)
+    a.box((0., 7.41, 0.), (2*width+.23, .47, .37), WHITE)
+    a.box((0., 7.21, 0.), (2*width+.25, .077, .441), RAIL)
+    a.box((0., 7.65, 0.), (2*width+.29, .081, .47), RAIL)
+    # Inspection brackets, with small projections visible from below.
+    for x in np.linspace(.35-width, width-.35, 13):
+        a.box((x, 7.45, 0.), (.064, .82, .403), RAIL)
+        a.box((x, 7.72, 0.), (.083, .153, .426), WHITE)
+    for x in (-1.71, -.69, .22, 1.74):
+        a.box((x, 6.47, .209), (.118, 1.97, .128), STEEL)
+    shield = 'shield' if direction == 1 else 'reverse_shield'
+    a.board((-1.235, 6.484, .358), (1.602, 1.928, .119), shield)
+    a.board((.854, 6.484, .358), (2.405, 1.928, .119), 'mainline')
+    mesh.record('confirmation', station=round(q.s[i], 3), direction=direction)
+
+
 def chevrons(mesh, q, lo, hi, side, direction):
     """Two adjacent wall sections per graphic. Preserve image handedness on either wall."""
     # On the right wall increasing station is visually left. Reverse the

@@ -11,7 +11,7 @@ from route_signs import NAMES
 
 UPSTREAM = 'c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f'
 LETTERS = ('0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
-           '都環外回り逆本線急カーブ注意減速'
+           '都環外回り逆本線急カーブ注意減速日国道路元標'
            + ''.join(NAMES))
 
 

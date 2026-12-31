@@ -150,17 +150,36 @@ def sightlines(q, scenes, groups, tri, uv, kind, normals, rects):
                 assert roof > 27. and abs(g['metres']-g['distance']) < 20.
                 assert g['destination'] not in {'新富町', '常磐橋', '汐留JCT', '神田橋JCT'}
                 assert len(printed) == 1+int(g['advisory'])
-            key = str(d)+'/'+g['name'] if is_gate else ('shield' if d==1 else 'reverse_shield')
-            assert np.allclose(uv[printed[0]], rectangle_uv(rects[key])[0])
+            shield = 'shield' if d == 1 else 'reverse_shield'
+            if is_gate:
+                keys = [str(d)+'/'+g['name']]
+            elif g['kind'] == 'confirmation':
+                minimum_cover_gap = min(minimum_cover_gap, roof)
+                assert roof > 27. and len(printed) == 2
+                keys = [shield, 'mainline']
+            elif g['kind'] == 'riverside':
+                assert len(printed) == 1 and g['title'] in ('bridge', 'origin')
+                keys = [g['title']]
+            else:
+                assert g['kind'] == 'marker' and len(printed) == 1
+                keys = [shield]
             assert np.min(normals[printed]@(-q.f[i]*d)) > .999
-            panel = printed[0]
-            corners = np.vstack([tri[panel], tri[panel+1, 2]])
-            assert (corners[1]-corners[0]) @ (q.r[i]*d) > 0
-            assert corners[0, 1] > corners[3, 1]
-            centre = corners.mean(axis=0)
-            aim = np.vstack((centre, centre+(corners-centre)*.90))
-            label = g.get('destination', f"shield-{round(start)}")
-            distances = (35, 60, 90, 120) if is_gate else (25, 40)
+            aims = []
+            for panel, key in zip(printed, keys):
+                assert np.allclose(uv[panel], rectangle_uv(rects[key])[0])
+                corners = np.vstack([tri[panel], tri[panel+1, 2]])
+                assert (corners[1]-corners[0]) @ (q.r[i]*d) > 0
+                assert corners[0, 1] > corners[3, 1]
+                centre = corners.mean(axis=0)
+                aims.append(np.vstack((centre, centre+(corners-centre)*.90)))
+            aim = np.concatenate(aims)
+            if is_gate or g['kind'] == 'confirmation':
+                label = g.get('destination', f"mainline-{round(start)}")
+                distances = (35, 60, 90, 120)
+            else:
+                label = f"shield-{round(start)}" if g['kind'] == 'marker' else g['title']
+                distances = (25, 40)
+        assert label not in samples, label
         samples[label] = []
         for distance in distances:
             eye = round(((start-d*distance) % q.length)/q.s[1])
@@ -181,6 +200,10 @@ def sightlines(q, scenes, groups, tri, uv, kind, normals, rects):
         views = {}
         turn = label.startswith('turn')
         category = 'arrow' if turn else ('badge' if label.startswith('shield') else 'gantry')
+        if label in ('bridge', 'origin'):
+            category = 'riverside'
+        elif label.startswith('mainline-'):
+            category = 'confirmation'
         for distance, height, first, in_view in checks:
             clear = in_view & visible[first:first+len(in_view)]
             # At least one of the first few outside-wall markers, or the text
@@ -189,7 +212,7 @@ def sightlines(q, scenes, groups, tri, uv, kind, normals, rects):
             tested = counts.setdefault(category, {}).setdefault(str(distance), [0, 0])
             tested[0] += int(passed)
             tested[1] += 1
-            required = 60 if category == 'gantry' else checks[0][0]
+            required = 60 if category in ('gantry', 'confirmation') else checks[0][0]
             if not passed and distance <= required:
                 raise AssertionError(('near view occluded', label, distance, height, clear))
             if passed:
@@ -284,6 +307,8 @@ def audit(source, road, out):
         panels = [g for g in groups if g['kind'] == 'turn']
         report[key] = dict(triangles=len(tri), stations=len(q.s)-1, intrusions=len(idx),
                            clearance_m=clear_cm/100, overhead=len(gates), sides=len(marks),
+                           confirmations=sum(g['kind']=='confirmation' for g in groups),
+                           riverside=sum(g['kind']=='riverside' for g in groups),
                            turns=len(panels), chevrons=sum(g['panels'] for g in panels), **sights)
         print(key, len(tri), 'triangles,', len(gates), 'frames,',
               clear_cm, 'cm clear,', sights['rays'], 'approach rays')

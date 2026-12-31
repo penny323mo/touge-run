@@ -5,6 +5,7 @@ import numpy as np
 import shapely as sh
 
 import finishes as mat
+from nihonbashi import copper_roofs
 from stock import (Wall,walls,tint,MATTE,METAL,GLASS,WARM,COOL,LIGHT,HIGH,OFFICE,
                    VENT,STONE,TILE,SIGN)
 
@@ -416,7 +417,6 @@ STYLE = {
     '1902e359': ('blade','9eafb6','385976',4.25),
     '71e4dcdd': ('blade','8498a6','37516a',4.25),
     'd07a05ac': ('bands','bec8c6','496273',4.32),
-    '27d27cc1': ('bands','858982','44535c',4.64),
     '60a2bd45': ('arc','bdb09c','525555',4.1),
     '76445d39': ('green','94aaa2','345e64',4.40),
     'adbbc1eb': ('sail','93a3ac','5a7a8b',4.08),
@@ -500,6 +500,8 @@ def heritage(m,b):
     """Recessed masonry bays, projecting pediments and aged copper coping."""
     low=b.base
     bank=b.id=='55be59b9'
+    if bank:
+        copper_roofs(m,b)
     for tier,(top,plans) in enumerate(b.levels):
         high=tier>=2
         for p in plans:
@@ -567,8 +569,6 @@ def highrise(m,b):
                     finish=mat.BALCONY if style=='apartment' else mat.RIBBON
                     if style in ('arc','screen'):
                         finish=mat.PIER
-                    if b.id=='27d27cc1':
-                        finish=mat.LOUVRE
                     cladding_col=cladding
                 else:
                     finish=mat.CURTAIN

@@ -1,0 +1,611 @@
+Thu Dec 31 18:02:14 UTC 2026
+72.6 %
+C1 audit [external-build]
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.986s
+
+OK
+{
+  "measured_m": 13846.53677692445,
+  "sampling": 2.0,
+  "cycle": true,
+  "clockwise": true,
+  "count": 6924,
+  "previous_m": 13998.881465124838,
+  "station_end_m": 13846.593169415211,
+  "gsi_2023_m": 13903.137882914818,
+  "gsi_2026_m": 13902.729901281058,
+  "gsi_hausdorff_m": 0.36728400091476515,
+  "tile_seams": [
+    0,
+    6
+  ],
+  "samples_by_surface": [
+    12417,
+    766,
+    698,
+    23
+  ],
+  "width_range_m": [
+    7.5,
+    12.35
+  ],
+  "sha256": {
+    "centre.csv": "f486ca1b214ab9acecb565fc7cc974b211b513b634b2fad42a1aa31c1dddff08",
+    "sections.csv": "45e55ae494c47e21ea2407a0213d96b1e07ea6bc8dfeddd02f5563a85350db6a",
+    "junctions.csv": "19f9435f88e65c4df99229be66cb11856dfba88684498af3c2f7ada411e55b27",
+    "access.csv": "68924fc158904029139aa29a924fcd95a62b0eb5b40755c3cb90e699fcb9f777"
+  }
+}
+6924 stations, closed at 13846.593 m
+{
+  "sha256": "fe265270013180c0dbd902692a368d15b5063d8eebfcdff222733268f47ac459",
+  "total_rows": 6924,
+  "cycle_m": 13846.59317,
+  "min_tp_m": -9.4392,
+  "max_tp_m": 27.0643,
+  "highest_at_m": 2782.11918,
+  "lowest_at_m": 12036.51563,
+  "min_grade": -0.0734734,
+  "max_grade": 0.05985,
+  "max_grade_step": 0.0036929,
+  "max_segment_grade_error": 0.0001251,
+  "surface_length_m": 13850.6497,
+  "selected_laser_residual": {
+    "n": 5049,
+    "median_m": 0.0078,
+    "p95_m": 0.0344,
+    "max_m": 0.2647
+  },
+  "held_out_laser": {
+    "blocks": 90,
+    "n": 270,
+    "median_m": 0.0176,
+    "p95_m": 0.1092,
+    "max_m": 0.2168
+  },
+  "plateau_deck_difference": {
+    "n": 2609,
+    "median_m": 0.4753,
+    "p95_m": 1.8275,
+    "max_m": 12.3282
+  },
+  "overlying_surface_count": 1230,
+  "min_separation_m": 5.5215,
+  "known_soffit_count": 177,
+  "min_estimated_clearance_m": 5.13,
+  "counts": {
+    "kind": {
+      "deck": 3932,
+      "surface": 67,
+      "cutting": 1497,
+      "tunnel": 1427
+    },
+    "source": {
+      "laser": 4516,
+      "laser_lower": 533,
+      "interpolated": 911,
+      "portal_blend": 513,
+      "theatre_section": 136,
+      "historical_grade": 314
+    },
+    "confidence": {
+      "high": 4516,
+      "medium": 1070,
+      "low": 1337
+    }
+  },
+  "low_confidence_intervals_m": [
+    [
+      1542.06606,
+      1582.06777
+    ],
+    [
+      1818.07788,
+      1838.07874
+    ],
+    [
+      1938.08302,
+      1942.0832
+    ],
+    [
+      2306.09879,
+      2634.11284
+    ],
+    [
+      2780.1191,
+      2848.12201
+    ],
+    [
+      3014.12912,
+      3048.13058
+    ],
+    [
+      3784.16211,
+      4514.19338
+    ],
+    [
+      4866.20846,
+      5108.21883
+    ],
+    [
+      5380.23048,
+      5990.25661
+    ],
+    [
+      6506.27872,
+      6624.28378
+    ],
+    [
+      10128.43389,
+      10130.43397
+    ],
+    [
+      10496.44965,
+      10506.45008
+    ],
+    [
+      11038.47287,
+      11058.47373
+    ],
+    [
+      11186.47921,
+      11202.4799
+    ],
+    [
+      11322.48504,
+      11380.48752
+    ],
+    [
+      11758.50372,
+      11770.50423
+    ],
+    [
+      11990.51366,
+      12352.52917
+    ]
+  ]
+}
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.189s
+
+OK
+district 2877 262752
+landmarks 31 115518
+skyline 1997 49762
+428032 faces
+district {'vertices': 515503, 'faces': 262752, 'min_area_m2': 0.0034526288509368896, 'max_normal_dot': -0.9999930262565613, 'material_faces': [53839, 71687, 6438, 590, 576, 0, 0, 0, 0, 6900, 77368, 594, 674, 0, 0, 0, 0, 0, 0, 0, 10508, 9960, 9242, 850, 2102, 4912, 4796, 1716], 'cell_size_m': 220, 'cells': 131, 'heaviest_cell': 11791, 'start_500m_cells': 15, 'start_500m_faces': 30569, 'clearance': {'overlaps': 0, 'extra_horizontal_m': 0.8925, 'nearest_station_m': 10856.46508}}
+landmarks {'vertices': 233746, 'faces': 115518, 'min_area_m2': 0.001000732183456421, 'max_normal_dot': -0.999992847442627, 'material_faces': [8285, 72937, 2710, 1276, 1334, 3040, 16, 8, 0, 2336, 17650, 1600, 574, 0, 0, 0, 0, 0, 0, 0, 630, 566, 194, 0, 1680, 522, 0, 160], 'cell_size_m': 255, 'cells': 51, 'heaviest_cell': 10546, 'start_500m_cells': 4, 'start_500m_faces': 4906, 'clearance': {'overlaps': 0, 'extra_horizontal_m': 1.114, 'nearest_station_m': 9378.40176}}
+skyline {'vertices': 91669, 'faces': 49762, 'min_area_m2': 0.08451271057128906, 'max_normal_dot': -0.999993085861206, 'material_faces': [13018, 0, 0, 0, 0, 0, 0, 0, 0, 4320, 550, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5900, 7110, 6990, 1378, 4626, 1840, 1528, 2502], 'cell_size_m': 650, 'cells': 65, 'heaviest_cell': 2630, 'start_500m_cells': 4, 'start_500m_faces': 4171, 'clearance': {'overlaps': 0, 'extra_horizontal_m': '>3', 'nearest_station_m': None}}
+clear intervals 5502 of 6923
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.048s
+
+OK
+footpaths 28334
+Kawabata path 152
+parkland 5049
+streets 11374
+Surveyed ground and deck mesh 239572
+{"sha256": "57364f1c243678a85dcd428312744ad9c612ce393e73a51ccce82992815b718b", "vertices": 348771, "triangles": 239572, "longest_edge_m": 63.022, "road_uv": {"street_triangles": 11374, "deck_triangles": 7696, "deck_lanes": {"1": 2800, "2": 4210, "4": 294, "5": 20, "6": 372}}, "promenade_triangles": 152, "materials": {"0": 151964, "1": 5049, "2": 22851, "3": 29304, "4": 3758, "5": 19070, "6": 7576}, "tested_cells": 6923, "clearance_hits": 0, "clearance_stations": [], "cover": {"stacked": {"observed": 670, "found": 670, "missing": [], "ranges": [{"start_m": 1446.1, "end_m": 2288.1, "min_gap_m": 5.664, "max_gap_m": 15.478}, {"start_m": 2652.1, "end_m": 3104.1, "min_gap_m": 5.718, "max_gap_m": 12.324}, {"start_m": 4804.2, "end_m": 4844.2, "min_gap_m": 8.993, "max_gap_m": 11.79}]}, "overpass": {"observed": 311, "found": 311, "missing": [], "ranges": [{"start_m": 6718.3, "end_m": 6734.3, "min_gap_m": 6.465, "max_gap_m": 7.194}, {"start_m": 9934.4, "end_m": 9952.4, "min_gap_m": 6.232, "max_gap_m": 6.318}, {"start_m": 10104.4, "end_m": 10148.4, "min_gap_m": 6.497, "max_gap_m": 6.576}, {"start_m": 10282.4, "end_m": 10312.4, "min_gap_m": 6.09, "max_gap_m": 6.11}, {"start_m": 10434.4, "end_m": 10440.4, "min_gap_m": 6.193, "max_gap_m": 6.266}, {"start_m": 10476.4, "end_m": 10524.5, "min_gap_m": 6.453, "max_gap_m": 7.876}, {"start_m": 10674.5, "end_m": 10694.5, "min_gap_m": 6.493, "max_gap_m": 7.298}, {"start_m": 10784.5, "end_m": 10810.5, "min_gap_m": 6.09, "max_gap_m": 6.127}, {"start_m": 10914.5, "end_m": 10928.5, "min_gap_m": 6.306, "max_gap_m": 6.665}, {"start_m": 11018.5, "end_m": 11078.5, "min_gap_m": 6.241, "max_gap_m": 7.121}, {"start_m": 11166.5, "end_m": 11220.5, "min_gap_m": 6.092, "max_gap_m": 6.109}, {"start_m": 11506.5, "end_m": 11524.5, "min_gap_m": 6.376, "max_gap_m": 6.425}, {"start_m": 11736.5, "end_m": 11788.5, "min_gap_m": 6.402, "max_gap_m": 6.493}, {"start_m": 11938.5, "end_m": 11950.5, "min_gap_m": 11.24, "max_gap_m": 11.641}, {"start_m": 12256.5, "end_m": 12388.5, "min_gap_m": 7.531, "max_gap_m": 13.458}, {"start_m": 12938.6, "end_m": 12944.6, "min_gap_m": 6.073, "max_gap_m": 6.886}, {"start_m": 13098.6, "end_m": 13104.6, "min_gap_m": 7.048, "max_gap_m": 7.881}, {"start_m": 13514.6, "end_m": 13538.6, "min_gap_m": 6.608, "max_gap_m": 7.326}]}}, "overhead": [[1422.1, 1422.1], [1434.1, 3112.1], [3126.1, 3126.1], [4794.2, 4862.2], [6718.3, 6734.3], [9934.4, 9952.4], [10104.4, 10148.4], [10282.4, 10312.4], [10422.4, 10422.4], [10434.4, 10440.4], [10466.4, 10466.4], [10476.4, 10524.5], [10674.5, 10694.5], [10784.5, 10810.5], [10914.5, 10928.5], [11018.5, 11080.5], [11166.5, 11220.5], [11506.5, 11524.5], [11736.5, 11788.5], [11938.5, 11950.5], [12232.5, 12388.5], [12400.5, 12400.5], [12936.6, 12946.6], [13098.6, 13104.6], [13512.6, 13540.6], [13552.6, 13552.6], [13690.6, 13690.6]], "additional_cover": [[1422.1, 1422.1], [1434.1, 1444.1], [2290.1, 2650.1], [3106.1, 3112.1], [3126.1, 3126.1], [4794.2, 4802.2], [4846.2, 4862.2], [10422.4, 10422.4], [10466.4, 10466.4], [11080.5, 11080.5], [12232.5, 12254.5], [12400.5, 12400.5], [12936.6, 12936.6], [12946.6, 12946.6], [13512.6, 13512.6], [13540.6, 13540.6], [13552.6, 13552.6], [13690.6, 13690.6]], "ground_rays": 20772, "missing_ground": [], "stress_hits": 0, "centre_min_gap_m": 5.664, "trees": 4104, "crown_margin_m": 1.045, "max_root_error_m": 0.00044}
+{"sha256": "57364f1c243678a85dcd428312744ad9c612ce393e73a51ccce82992815b718b", "vertices": 348771, "triangles": 239572, "longest_edge_m": 63.022, "road_uv": {"street_triangles": 11374, "deck_triangles": 7696, "deck_lanes": {"1": 2800, "2": 4210, "4": 294, "5": 20, "6": 372}}, "promenade_triangles": 152, "materials": {"0": 151964, "1": 5049, "2": 22851, "3": 29304, "4": 3758, "5": 19070, "6": 7576}, "tested_cells": 6923, "clearance_hits": 0, "clearance_stations": [], "cover": {"stacked": {"observed": 670, "found": 670, "missing": [], "ranges": [{"start_m": 1446.1, "end_m": 2288.1, "min_gap_m": 5.664, "max_gap_m": 15.478}, {"start_m": 2652.1, "end_m": 3104.1, "min_gap_m": 5.718, "max_gap_m": 12.324}, {"start_m": 4804.2, "end_m": 4844.2, "min_gap_m": 8.993, "max_gap_m": 11.79}]}, "overpass": {"observed": 311, "found": 311, "missing": [], "ranges": [{"start_m": 6718.3, "end_m": 6734.3, "min_gap_m": 6.465, "max_gap_m": 7.194}, {"start_m": 9934.4, "end_m": 9952.4, "min_gap_m": 6.232, "max_gap_m": 6.318}, {"start_m": 10104.4, "end_m": 10148.4, "min_gap_m": 6.497, "max_gap_m": 6.576}, {"start_m": 10282.4, "end_m": 10312.4, "min_gap_m": 6.09, "max_gap_m": 6.11}, {"start_m": 10434.4, "end_m": 10440.4, "min_gap_m": 6.193, "max_gap_m": 6.266}, {"start_m": 10476.4, "end_m": 10524.5, "min_gap_m": 6.453, "max_gap_m": 7.876}, {"start_m": 10674.5, "end_m": 10694.5, "min_gap_m": 6.493, "max_gap_m": 7.298}, {"start_m": 10784.5, "end_m": 10810.5, "min_gap_m": 6.09, "max_gap_m": 6.127}, {"start_m": 10914.5, "end_m": 10928.5, "min_gap_m": 6.306, "max_gap_m": 6.665}, {"start_m": 11018.5, "end_m": 11078.5, "min_gap_m": 6.241, "max_gap_m": 7.121}, {"start_m": 11166.5, "end_m": 11220.5, "min_gap_m": 6.092, "max_gap_m": 6.109}, {"start_m": 11506.5, "end_m": 11524.5, "min_gap_m": 6.376, "max_gap_m": 6.425}, {"start_m": 11736.5, "end_m": 11788.5, "min_gap_m": 6.402, "max_gap_m": 6.493}, {"start_m": 11938.5, "end_m": 11950.5, "min_gap_m": 11.24, "max_gap_m": 11.641}, {"start_m": 12256.5, "end_m": 12388.5, "min_gap_m": 7.531, "max_gap_m": 13.458}, {"start_m": 12938.6, "end_m": 12944.6, "min_gap_m": 6.073, "max_gap_m": 6.886}, {"start_m": 13098.6, "end_m": 13104.6, "min_gap_m": 7.048, "max_gap_m": 7.881}, {"start_m": 13514.6, "end_m": 13538.6, "min_gap_m": 6.608, "max_gap_m": 7.326}]}}, "overhead": [[1422.1, 1422.1], [1434.1, 3112.1], [3126.1, 3126.1], [4794.2, 4862.2], [6718.3, 6734.3], [9934.4, 9952.4], [10104.4, 10148.4], [10282.4, 10312.4], [10422.4, 10422.4], [10434.4, 10440.4], [10466.4, 10466.4], [10476.4, 10524.5], [10674.5, 10694.5], [10784.5, 10810.5], [10914.5, 10928.5], [11018.5, 11080.5], [11166.5, 11220.5], [11506.5, 11524.5], [11736.5, 11788.5], [11938.5, 11950.5], [12232.5, 12388.5], [12400.5, 12400.5], [12936.6, 12946.6], [13098.6, 13104.6], [13512.6, 13540.6], [13552.6, 13552.6], [13690.6, 13690.6]], "additional_cover": [[1422.1, 1422.1], [1434.1, 1444.1], [2290.1, 2650.1], [3106.1, 3112.1], [3126.1, 3126.1], [4794.2, 4802.2], [4846.2, 4862.2], [10422.4, 10422.4], [10466.4, 10466.4], [11080.5, 11080.5], [12232.5, 12254.5], [12400.5, 12400.5], [12936.6, 12936.6], [12946.6, 12946.6], [13512.6, 13512.6], [13540.6, 13540.6], [13552.6, 13552.6], [13690.6, 13690.6]], "ground_rays": 20772, "missing_ground": [], "stress_hits": 0, "centre_min_gap_m": 5.664, "trees": 4104, "crown_margin_m": 1.045, "max_root_error_m": 0.00044}
+C1 6923 sections, 6 tunnels, 21 crossings, radius 43.6
+deck 93928
+bores 61662
+{"samples": 6924, "triangles": {"deck": 93928, "bores": 61662}, "coping": {"steps": 1488, "max_m": 0.18991}, "barrier_sections": 13848, "open_river_edges": 2, "sealed": {"samples": 1427, "minimum_m": 5.65, "maximum_m": 5.83}, "clearance_hits": 0, "checked_height_m": 5.2, "checked_width_tolerance_m": 0.002}
+guidance 12604 triangles, 52 assemblies
+return 12580 triangles, 51 assemblies
+test_a_downshifted_panel_is_an_obstruction (__main__.SignChecks.test_a_downshifted_panel_is_an_obstruction) ... ok
+test_actual_ink_and_typeface_coverage (__main__.SignChecks.test_actual_ink_and_typeface_coverage) ... ok
+test_bridge_markers_and_confirmation (__main__.SignChecks.test_bridge_markers_and_confirmation) ... ok
+test_ink_side_and_continuous_arrow (__main__.SignChecks.test_ink_side_and_continuous_arrow) ... ok
+test_occlusion_accounts_for_height_and_endpoint (__main__.SignChecks.test_occlusion_accounts_for_height_and_endpoint) ... ok
+test_only_active_mainline_places (__main__.SignChecks.test_only_active_mainline_places) ... ok
+test_ring_direction_and_unmirrored_text (__main__.SignChecks.test_ring_direction_and_unmirrored_text) ... ok
+test_road_sun_at_each_chevron (__main__.SignChecks.test_road_sun_at_each_chevron) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.352s
+
+OK
+guidance 12604 triangles, 12 frames, 546 cm clear, 1640 approach rays
+return 12580 triangles, 12 frames, 546 cm clear, 1620 approach rays
+deck.npz cells 100 vertices 94566 triangles 93928
+bores.npz cells 61 vertices 62092 triangles 61662
+terrain.npz cells 260 vertices 348771 triangles 239572
+C1 lamps 271 trees 4104 spill >5% 199 peak 0.7085
+district.npz cells 131 vertices 515503 triangles 262752
+landmarks.npz cells 51 vertices 233746 triangles 115518
+skyline.npz cells 65 vertices 91669 triangles 49762
+guidance.npz cells 46 vertices 25208 triangles 12604
+return.npz cells 46 vertices 25160 triangles 12580
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started 專案初始化中 (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | 正在掃描檔案結構…[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | 正在載入全域類別名稱…[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | 正在驗證 GDExtension…[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | 正在建立自動載入腳本…[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | 初始化外掛程式...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | 開始掃描檔案...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started 註冊全域類別中... (156 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Trk01[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Chase[39m[0m
+[   1% ] [90m[1mupdate_scripts_classes[22m | PathDriver[39m[0m
+[   1% ] [90m[1mupdate_scripts_classes[22m | Rival[39m[0m
+[   2% ] [90m[1mupdate_scripts_classes[22m | RivalSound[39m[0m
+[   3% ] [90m[1mupdate_scripts_classes[22m | Traffic[39m[0m
+[   3% ] [90m[1mupdate_scripts_classes[22m | TrafficBody[39m[0m
+[   4% ] [90m[1mupdate_scripts_classes[22m | TrafficWake[39m[0m
+[   5% ] [90m[1mupdate_scripts_classes[22m | ChaseCamera[39m[0m
+[   5% ] [90m[1mupdate_scripts_classes[22m | SpeedFx[39m[0m
+[   6% ] [90m[1mupdate_scripts_classes[22m | BuildInfo[39m[0m
+[   7% ] [90m[1mupdate_scripts_classes[22m | ContentPacks[39m[0m
+[   7% ] [90m[1mupdate_scripts_classes[22m | GameConfig[39m[0m
+[   8% ] [90m[1mupdate_scripts_classes[22m | Grove[39m[0m
+[   8% ] [90m[1mupdate_scripts_classes[22m | GuiaScenery[39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  10% ] [90m[1mupdate_scripts_classes[22m | Landscape[39m[0m
+[  10% ] [90m[1mupdate_scripts_classes[22m | LisboaRunoff[39m[0m
+[  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | PassScenery[39m[0m
+[  13% ] [90m[1mupdate_scripts_classes[22m | QualityLadder[39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | RoadSun[39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | SaveService[39m[0m
+[  15% ] [90m[1mupdate_scripts_classes[22m | ScreenFit[39m[0m
+[  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  16% ] [90m[1mupdate_scripts_classes[22m | StreetSurvey[39m[0m
+[  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  17% ] [90m[1mupdate_scripts_classes[22m | TestGroundBuilder[39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | TrackBuilder[39m[0m
+[  19% ] [90m[1mupdate_scripts_classes[22m | TrackTheme[39m[0m
+[  19% ] [90m[1mupdate_scripts_classes[22m | TreeField[39m[0m
+[  20% ] [90m[1mupdate_scripts_classes[22m | VergeGrass[39m[0m
+[  21% ] [90m[1mupdate_scripts_classes[22m | WebBridge[39m[0m
+[  21% ] [90m[1mupdate_scripts_classes[22m | WetLighting[39m[0m
+[  22% ] [90m[1mupdate_scripts_classes[22m | ControlPrefs[39m[0m
+[  22% ] [90m[1mupdate_scripts_classes[22m | InputAdapter[39m[0m
+[  23% ] [90m[1mupdate_scripts_classes[22m | PedalLayout[39m[0m
+[  24% ] [90m[1mupdate_scripts_classes[22m | TouchControls[39m[0m
+[  24% ] [90m[1mupdate_scripts_classes[22m | TouchState[39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | VehicleInputFrame[39m[0m
+[  26% ] [90m[1mupdate_scripts_classes[22m | NetLink[39m[0m
+[  26% ] [90m[1mupdate_scripts_classes[22m | NetResult[39m[0m
+[  27% ] [90m[1mupdate_scripts_classes[22m | NetRoom[39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | NetSlots[39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | ArcadeCar[39m[0m
+[  29% ] [90m[1mupdate_scripts_classes[22m | CarCatalog[39m[0m
+[  29% ] [90m[1mupdate_scripts_classes[22m | CarDynamics[39m[0m
+[  30% ] [90m[1mupdate_scripts_classes[22m | CarFx[39m[0m
+[  31% ] [90m[1mupdate_scripts_classes[22m | CarSpec[39m[0m
+[  31% ] [90m[1mupdate_scripts_classes[22m | CarState[39m[0m
+[  32% ] [90m[1mupdate_scripts_classes[22m | CarVisualBuilder[39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  34% ] [90m[1mupdate_scripts_classes[22m | SkidTrail[39m[0m
+[  35% ] [90m[1mupdate_scripts_classes[22m | CarTrial[39m[0m
+[  35% ] [90m[1mupdate_scripts_classes[22m | CornerCoach[39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | CornerFlow[39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | DriftRules[39m[0m
+[  37% ] [90m[1mupdate_scripts_classes[22m | DriftScore[39m[0m
+[  38% ] [90m[1mupdate_scripts_classes[22m | GhostData[39m[0m
+[  38% ] [90m[1mupdate_scripts_classes[22m | GhostRun[39m[0m
+[  39% ] [90m[1mupdate_scripts_classes[22m | LapChallenge[39m[0m
+[  40% ] [90m[1mupdate_scripts_classes[22m | Medals[39m[0m
+[  40% ] [90m[1mupdate_scripts_classes[22m | MountainSeries[39m[0m
+[  41% ] [90m[1mupdate_scripts_classes[22m | Proximity[39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | RaceDirector[39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | RacingLine[39m[0m
+[  43% ] [90m[1mupdate_scripts_classes[22m | RallyGen[39m[0m
+[  43% ] [90m[1mupdate_scripts_classes[22m | RallyRules[39m[0m
+[  44% ] [90m[1mupdate_scripts_classes[22m | RallyStage[39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | SectorPractice[39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | TrackCatalog[39m[0m
+[  46% ] [90m[1mupdate_scripts_classes[22m | TrackLong[39m[0m
+[  47% ] [90m[1mupdate_scripts_classes[22m | TrackPath[39m[0m
+[  47% ] [90m[1mupdate_scripts_classes[22m | CarTelemetry[39m[0m
+[  48% ] [90m[1mupdate_scripts_classes[22m | GearDisplay[39m[0m
+[  49% ] [90m[1mupdate_scripts_classes[22m | PerformanceMonitor[39m[0m
+[  49% ] [90m[1mupdate_scripts_classes[22m | AssistStepper[39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | CameraPanel[39m[0m
+[  51% ] [90m[1mupdate_scripts_classes[22m | GarageOrbit[39m[0m
+[  52% ] [90m[1mupdate_scripts_classes[22m | GarageStudio[39m[0m
+[  52% ] [90m[1mupdate_scripts_classes[22m | Hud[39m[0m
+[  53% ] [90m[1mupdate_scripts_classes[22m | LoadingOverlay[39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | Loc[39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  55% ] [90m[1mupdate_scripts_classes[22m | PedalEditor[39m[0m
+[  56% ] [90m[1mupdate_scripts_classes[22m | SeriesBoard[39m[0m
+[  56% ] [90m[1mupdate_scripts_classes[22m | SeriesEmblem[39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | TouchFadePanel[39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | TrialBoard[39m[0m
+[  58% ] [90m[1mupdate_scripts_classes[22m | UiStyle[39m[0m
+[  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  59% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  61% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  64% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  66% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  74% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  77% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  79% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started 掃描動作中... (36 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | ui_tc.ttf[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | racer_albedo.jpg[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | tofu_palette.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | hydrant.glb[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | trash_can.glb[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | car_concept.glb[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | car_concept_8.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | car_concept_Disc_normal.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | car_concept_Mechanical_normal.png[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | car_concept_Mechanical_orm.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | car_concept_Tiretread_normal.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | facade002_color.jpg[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | facade002_emission.jpg[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | facade003_color.jpg[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | facade003_emission.jpg[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | facade006_color.jpg[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | asphalt_02_diffuse_1k.jpg[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | asphalt_02_nor_gl_1k.jpg[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | asphalt_02_rough_1k.jpg[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | asphalt_snow_diffuse_1k.jpg[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | brick_wall_006_diffuse_1k.jpg[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | concrete_pavement_diffuse_1k.jpg[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | concrete_tile_facade_diffuse_1k.jpg[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | forest_floor_diffuse_1k.jpg[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | forrest_ground_01_diffuse_1k.jpg[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | imp_island_tree_02.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | imp_jacaranda_tree.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | leafy_grass_diffuse_1k.jpg[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | rectangular_facade_tiles_02_diffuse_1k.jpg[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | sky_day.jpg[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | sky_dusk.jpg[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | sky_mist.jpg[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | sky_overcast.jpg[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | snow_02_diffuse_1k.jpg[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | city_roadside.png[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | touge-run-icon.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started （重新）匯入素材 (36 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[   2% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[   5% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[   8% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  10% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  13% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  16% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  18% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  21% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  24% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  27% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  29% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  32% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  35% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  37% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  40% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  43% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  45% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  48% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  51% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  54% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  56% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  59% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  62% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  64% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  67% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  70% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  72% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  75% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  78% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  81% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  83% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  86% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  89% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  91% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[  94% ] [90m[1mreimport[22m | 正在準備重新匯入檔案…[39m[0m
+[   0% ] [90m[1mreimport[22m | 執行預先重新匯入作業…[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Started 正在準備重新加載場景 (1 steps)[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | 正在分析場景 [空][39m[0m
+[  50% ] [90m[1mpreload_reimporting_scene[22m | 準備完成。[39m[0m
+[92m[ DONE ][39m [1mpreload_reimporting_scene[22m
+[0m
+[   0% ] [90m[1mreimport[22m | ui_tc.ttf[39m[0m
+[   2% ] [90m[1mreimport[22m | ui_tc.ttf[39m[0m
+[   5% ] [90m[1mreimport[22m | asphalt_snow_diffuse_1k.jpg[39m[0m
+[   8% ] [90m[1mreimport[22m | brick_wall_006_diffuse_1k.jpg[39m[0m
+[  10% ] [90m[1mreimport[22m | concrete_pavement_diffuse_1k.jpg[39m[0m
+[  13% ] [90m[1mreimport[22m | concrete_tile_facade_diffuse_1k.jpg[39m[0m
+[  16% ] [90m[1mreimport[22m | forest_floor_diffuse_1k.jpg[39m[0m
+[  18% ] [90m[1mreimport[22m | forrest_ground_01_diffuse_1k.jpg[39m[0m
+[  21% ] [90m[1mreimport[22m | imp_island_tree_02.png[39m[0m
+[  24% ] [90m[1mreimport[22m | imp_jacaranda_tree.png[39m[0m
+[  27% ] [90m[1mreimport[22m | leafy_grass_diffuse_1k.jpg[39m[0m
+[  29% ] [90m[1mreimport[22m | rectangular_facade_tiles_02_diffuse_1k.jpg[39m[0m
+[  32% ] [90m[1mreimport[22m | sky_day.jpg[39m[0m
+[  35% ] [90m[1mreimport[22m | sky_dusk.jpg[39m[0m
+[  37% ] [90m[1mreimport[22m | sky_mist.jpg[39m[0m
+[  40% ] [90m[1mreimport[22m | sky_overcast.jpg[39m[0m
+[  43% ] [90m[1mreimport[22m | snow_02_diffuse_1k.jpg[39m[0m
+[  45% ] [90m[1mreimport[22m | city_roadside.png[39m[0m
+[  48% ] [90m[1mreimport[22m | touge-run-icon.png[39m[0m
+[  51% ] [90m[1mreimport[22m | racer_albedo.jpg[39m[0m
+[  54% ] [90m[1mreimport[22m | tofu_palette.png[39m[0m
+[  56% ] [90m[1mreimport[22m | car_concept_8.png[39m[0m
+[  59% ] [90m[1mreimport[22m | car_concept_Disc_normal.png[39m[0m
+[  62% ] [90m[1mreimport[22m | car_concept_Mechanical_normal.png[39m[0m
+[  64% ] [90m[1mreimport[22m | car_concept_Mechanical_orm.png[39m[0m
+[  67% ] [90m[1mreimport[22m | car_concept_Tiretread_normal.png[39m[0m
+[  70% ] [90m[1mreimport[22m | facade002_color.jpg[39m[0m
+[  72% ] [90m[1mreimport[22m | facade002_emission.jpg[39m[0m
+[  75% ] [90m[1mreimport[22m | facade003_color.jpg[39m[0m
+[  78% ] [90m[1mreimport[22m | facade003_emission.jpg[39m[0m
+[  81% ] [90m[1mreimport[22m | facade006_color.jpg[39m[0m
+[  83% ] [90m[1mreimport[22m | asphalt_02_diffuse_1k.jpg[39m[0m
+[  86% ] [90m[1mreimport[22m | asphalt_02_nor_gl_1k.jpg[39m[0m
+[  89% ] [90m[1mreimport[22m | car_concept.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started 匯入場景 (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | 正在匯入場景…[39m[0m
+[   1% ] [90m[1mimport[22m | 正在執行自訂腳本...[39m[0m
+[  99% ] [90m[1mimport[22m | 正在儲存…[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  91% ] [90m[1mreimport[22m | trash_can.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started 匯入場景 (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | 正在匯入場景…[39m[0m
+[   1% ] [90m[1mimport[22m | 正在執行自訂腳本...[39m[0m
+[  99% ] [90m[1mimport[22m | 正在儲存…[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  94% ] [90m[1mreimport[22m | hydrant.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started 匯入場景 (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | 正在匯入場景…[39m[0m
+[   1% ] [90m[1mimport[22m | 正在執行自訂腳本...[39m[0m
+[  99% ] [90m[1mimport[22m | 正在儲存…[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  97% ] [90m[1mreimport[22m | 完成素材匯入...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started （重新）匯入素材 (36 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | 執行重新匯入後續處理作業…[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started 正在載入編輯器 (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | 正在載入編輯器佈局…[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | 正在載入面板…[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started 專案初始化中 (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | 正在掃描檔案結構…[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | 正在載入全域類別名稱…[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | 正在驗證 GDExtension…[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | 正在建立自動載入腳本…[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | 初始化外掛程式...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | 開始掃描檔案...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started 正在載入編輯器 (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | 正在載入編輯器佈局…[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | 正在載入面板…[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+trk18_deck cells 100 triangles 93928
+trk18_bores cells 61 triangles 61662
+trk18_terrain cells 260 triangles 239572
+Crown [P: (-0.543793, -0.028, -0.410952), S: (1.1366, 0.993905, 0.966659)] width 1.13660001754761
+Woods 4104
+trk18_district cells 131 triangles 262752
+trk18_landmarks cells 51 triangles 115518
+trk18_skyline cells 65 triangles 49762
+trk18_guidance cells 46 triangles 12604
+trk18_return cells 46 triangles 12580
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+C1 MATCH deck
+C1 MATCH bores
+C1 MATCH terrain
+C1 MATCH woods
+C1 MATCH district
+C1 MATCH landmarks
+C1 MATCH skyline
+C1 MATCH guidance
+C1 MATCH return
+C1 MATCH boards
+72.9 %
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+trk18 road casters 4104 trees and 0 pit slabs plus city and terrain
+Sunlight geometry for 1 courses
+trk18 71% 91% 92%
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Sunlight packed for 1 courses
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+938106 surfaces
+3456 samples, 1221 under 20 m, 2235 clear overhead
+
+C1 facets (2304, 1536) identical true
+C1 dusk_facets (2304, 1536) identical true
+C1 dawn_facets (2304, 1536) identical true
+C1 lit_facets (2304, 1536) identical true
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+938106 surfaces
+1.7 1 Solar 0 shade 5948 lit 5453 missed 1352 false 208 agreement 0.879639
+1.7 1 Solar 1 shade 8629 lit 2878 missed 625 false 180 agreement 0.934617
+1.7 1 Solar 2 shade 8877 lit 2045 missed 595 false 190 agreement 0.932946
+1856 x 1984 pitch 2.75 origin -2368 -4896 peak 349.281
+
+C1 solar (1856, 1984) identical true
+C1 offline check PASS
+Thu Dec 31 18:03:50 UTC 2026

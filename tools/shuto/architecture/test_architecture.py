@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 import shapely as sh
 
-from build import DATA
+from build import DATA, RIVERSIDE, draw
 import finishes as mat
 from monuments import TokyoTower
 from prepare import SPECIAL
@@ -34,12 +34,64 @@ class Architecture(unittest.TestCase):
         self.assertAlmostEqual(a.centroid.distance(b.centroid),104.,delta=2.)
         self.assertLess(abs(a.area-b.area),10.)
 
+    def test_bank_historic_roofs(self):
+        bank = Building(self.buildings['55be59b9'], None)
+        hall, tower = bank.levels[1:3]
+        self.assertTrue(23. < hall[0] < 25.)
+        self.assertTrue(31. < tower[0] < 33.)
+        self.assertGreater(sh.union_all(hall[1]).area-sh.union_all(tower[1]).area,3000.)
+
+    def test_river_landmarks(self):
+        # Roadside, not postcard, elevations. Retain the actual measured
+        # centre, stepped roof height and direction on the two narrow ends.
+        for key in RIVERSIDE:
+            b=Building(self.buildings[key],None)
+            surface=Surface()
+            draw(surface,b)
+            data=surface.arrays()
+            self.assertFalse(surface.slivers or surface.repeats)
+            p,c,n=data['p'],data['c'],data['n']
+            self.assertAlmostEqual(float(p[:,1].max()),b.roof,places=3)
+            plan=sh.union_all(b.levels[0][1])
+            self.assertTrue(sh.covers(plan.buffer(1.6),sh.multipoints(p[:,::2])))
+            if key=='27d27cc1':
+                # Continuous central glass on the short west end and a
+                # distinct historic base below the first survey setback.
+                west=n[:,0]<-.95
+                self.assertTrue(np.any(west & (p[:,1]>52.) & (c[:,3]==mat.CURTAIN)))
+                self.assertTrue(np.any(west & (p[:,1]<25.) & (c[:,3]==2)))
+                # Opaque ribbons rendered as solid unoccupied walls even at
+                # night. Test the glass beside the central office grid.
+                for finish in (2,3,4):
+                    lit = west & (p[:,1]>33.) & (p[:,1]<82.) & (c[:,3]==finish)
+                    self.assertTrue(np.any(lit))
+            if key in ('874ae7cd','c205096d'):
+                self.assertTrue(np.any((n[:,2]>.9) & (c[:,3]==b.mode)))
+            if key=='d004543d':
+                red = (c[:,0]>2*c[:,1]) & (c[:,0]>2*c[:,2])
+                self.assertGreater(float(np.ptp(p[red,1])),20.)
+            if key=='548a6371':
+                self.assertTrue(np.any((n[:,0]<-.94) & (c[:,3]==2)))
+                self.assertTrue(np.any(c[:,3]==VENT))
+            if key=='2972ed36':
+                # North-facing tile front, light upper storey and copper
+                # roof ridge. The high edge is on the west end of the block.
+                side=(n[:,2]<-.95)
+                self.assertTrue(np.any(side & (p[:,1]>9.) & (p[:,1]<25.) & (c[:,3]==mat.BRICK)))
+                self.assertTrue(np.any(side & (p[:,1]>25.) & (c[:,0]>.75)))
+                self.assertLess(p[np.argmax(p[:,1]),0],plan.centroid.x)
+            if key=='ec8404da':
+                # Darker lower glazing and curved metal-slab corner returns.
+                self.assertTrue(np.any((p[:,1]<36.) & (c[:,3]==mat.CURTAIN)))
+                self.assertGreater(len(set(np.round(n[np.abs(n[:,1])<.05,0],2))),22)
+
     def test_street_faces(self):
-        # A small street block, a hotel and the residential slab are
-        # distinct from the curtain wall in the background.
+        # The recessed galleries, vented office and dark return wall at
+        # the former merge use their own surveyed parcels and materials.
         for key,kind in [('851beefc',mat.RIBBON),('b3f803f9',mat.BALCONY),
-                         ('c39d5b96',mat.HOTEL),('c205096d',mat.MASONRY),
-                         ('874ae7cd',mat.BRICK)]:
+                         ('c39d5b96',mat.HOTEL),('c205096d',mat.CURTAIN),
+                         ('874ae7cd',mat.BALCONY),('548a6371',mat.BRICK),
+                         ('d004543d',mat.RIBBON),('925e25f4',mat.MASONRY)]:
             self.assertEqual(Building(self.buildings[key],None).mode,kind)
         self.assertTrue(mat.FINISH.keys()<=self.buildings.keys())
         self.assertEqual(set(mat.FACADE),set(range(20,28)))

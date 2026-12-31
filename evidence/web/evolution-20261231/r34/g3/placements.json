@@ -1,0 +1,1368 @@
+{
+  "rects": {
+    "1/芝公園": [
+      16,
+      16,
+      640,
+      200
+    ],
+    "1/一ノ橋": [
+      688,
+      16,
+      640,
+      200
+    ],
+    "1/霞が関": [
+      1360,
+      16,
+      640,
+      200
+    ],
+    "1/三宅坂": [
+      16,
+      248,
+      640,
+      200
+    ],
+    "1/代官町": [
+      688,
+      248,
+      640,
+      200
+    ],
+    "1/竹橋": [
+      1360,
+      248,
+      640,
+      200
+    ],
+    "1/神田橋": [
+      16,
+      480,
+      640,
+      200
+    ],
+    "1/江戸橋": [
+      688,
+      480,
+      640,
+      200
+    ],
+    "1/宝町": [
+      1360,
+      480,
+      640,
+      200
+    ],
+    "1/銀座": [
+      16,
+      712,
+      640,
+      200
+    ],
+    "1/汐留": [
+      688,
+      712,
+      640,
+      200
+    ],
+    "1/浜崎橋": [
+      1360,
+      712,
+      640,
+      200
+    ],
+    "-1/浜崎橋": [
+      16,
+      944,
+      640,
+      200
+    ],
+    "-1/汐留": [
+      688,
+      944,
+      640,
+      200
+    ],
+    "-1/銀座": [
+      1360,
+      944,
+      640,
+      200
+    ],
+    "-1/宝町": [
+      16,
+      1176,
+      640,
+      200
+    ],
+    "-1/江戸橋": [
+      688,
+      1176,
+      640,
+      200
+    ],
+    "-1/神田橋": [
+      1360,
+      1176,
+      640,
+      200
+    ],
+    "-1/竹橋": [
+      16,
+      1408,
+      640,
+      200
+    ],
+    "-1/代官町": [
+      688,
+      1408,
+      640,
+      200
+    ],
+    "-1/三宅坂": [
+      1360,
+      1408,
+      640,
+      200
+    ],
+    "-1/霞が関": [
+      16,
+      1640,
+      640,
+      200
+    ],
+    "-1/谷町": [
+      688,
+      1640,
+      640,
+      200
+    ],
+    "-1/芝公園": [
+      1360,
+      1640,
+      640,
+      200
+    ],
+    "shield": [
+      16,
+      1872,
+      128,
+      154
+    ],
+    "reverse_shield": [
+      1680,
+      1872,
+      128,
+      154
+    ],
+    "left": [
+      192,
+      1872,
+      416,
+      76
+    ],
+    "right": [
+      656,
+      1872,
+      416,
+      76
+    ],
+    "advisory": [
+      1120,
+      1872,
+      504,
+      80
+    ],
+    "mainline": [
+      1840,
+      1872,
+      192,
+      154
+    ],
+    "bridge": [
+      192,
+      1980,
+      174,
+      52
+    ],
+    "origin": [
+      656,
+      1980,
+      248,
+      52
+    ]
+  },
+  "guidance": [
+    {
+      "kind": "gantry",
+      "start": 0,
+      "end": 530,
+      "station": 136.006,
+      "destination": "芝公園",
+      "direction": 1,
+      "name": "芝公園",
+      "english": "Shibakoen",
+      "metres": 600,
+      "distance": 598.09,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 530,
+      "end": 1060,
+      "station": 1174.05,
+      "destination": "一ノ橋JCT",
+      "direction": 1,
+      "name": "一ノ橋",
+      "english": "Ichinohashi",
+      "metres": 500,
+      "distance": 505.55,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 1060,
+      "end": 1590,
+      "station": 3376.145,
+      "destination": "霞が関",
+      "direction": 1,
+      "name": "霞が関",
+      "english": "Kasumigaseki",
+      "metres": 600,
+      "distance": 600.96,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 1590,
+      "end": 2096,
+      "station": 4732.203,
+      "destination": "三宅坂JCT",
+      "direction": 1,
+      "name": "三宅坂",
+      "english": "Miyakezaka",
+      "metres": 200,
+      "distance": 200.2,
+      "bend": false,
+      "advisory": false,
+      "cut": true,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 2096,
+      "end": 2626,
+      "station": 6224.267,
+      "destination": "代官町",
+      "direction": 1,
+      "name": "代官町",
+      "english": "Daikancho",
+      "metres": 200,
+      "distance": 200.23,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 2626,
+      "end": 3156,
+      "station": 6832.293,
+      "destination": "竹橋JCT",
+      "direction": 1,
+      "name": "竹橋",
+      "english": "Takebashi",
+      "metres": 300,
+      "distance": 300.21,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 3156,
+      "end": 3710,
+      "station": 7622.327,
+      "destination": "神田橋",
+      "direction": 1,
+      "name": "神田橋",
+      "english": "Kandabashi",
+      "metres": 300,
+      "distance": 299.17,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 3710,
+      "end": 4278,
+      "station": 8884.381,
+      "destination": "江戸橋JCT",
+      "direction": 1,
+      "name": "江戸橋",
+      "english": "Edobashi",
+      "metres": 500,
+      "distance": 500.62,
+      "bend": true,
+      "advisory": true,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 4278,
+      "end": 4856,
+      "station": 9726.417,
+      "destination": "宝町",
+      "direction": 1,
+      "name": "宝町",
+      "english": "Takaracho",
+      "metres": 300,
+      "distance": 300.38,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 4856,
+      "end": 5362,
+      "station": 10866.466,
+      "destination": "銀座",
+      "direction": 1,
+      "name": "銀座",
+      "english": "Ginza",
+      "metres": 350,
+      "distance": 350.33,
+      "bend": false,
+      "advisory": false,
+      "cut": true,
+      "barrier": true
+    },
+    {
+      "kind": "gantry",
+      "start": 5362,
+      "end": 5906,
+      "station": 11896.51,
+      "destination": "汐留",
+      "direction": 1,
+      "name": "汐留",
+      "english": "Shiodome",
+      "metres": 300,
+      "distance": 298.99,
+      "bend": false,
+      "advisory": true,
+      "cut": true,
+      "barrier": true
+    },
+    {
+      "kind": "gantry",
+      "start": 5906,
+      "end": 6484,
+      "station": 12634.541,
+      "destination": "浜崎橋JCT",
+      "direction": 1,
+      "name": "浜崎橋",
+      "english": "Hamazakibashi",
+      "metres": 800,
+      "distance": 799.26,
+      "bend": true,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "marker",
+      "start": 6484,
+      "end": 6546,
+      "station": 522.022,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 6546,
+      "end": 6608,
+      "station": 1072.046,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 6608,
+      "end": 6670,
+      "station": 1850.079,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 6670,
+      "end": 6732,
+      "station": 2880.123,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 6732,
+      "end": 6794,
+      "station": 6376.273,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 6794,
+      "end": 6856,
+      "station": 7276.312,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 6856,
+      "end": 6918,
+      "station": 8170.35,
+      "side": 1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 6918,
+      "end": 6980,
+      "station": 8946.383,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 6980,
+      "end": 7042,
+      "station": 9810.42,
+      "side": 1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 7042,
+      "end": 7104,
+      "station": 12520.536,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 7104,
+      "end": 7166,
+      "station": 13230.567,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "marker",
+      "start": 7166,
+      "end": 7228,
+      "station": 13732.588,
+      "side": -1,
+      "direction": 1
+    },
+    {
+      "kind": "riverside",
+      "start": 7228,
+      "end": 7302,
+      "station": 9018.386,
+      "side": -1,
+      "direction": 1,
+      "title": "bridge"
+    },
+    {
+      "kind": "riverside",
+      "start": 7302,
+      "end": 7376,
+      "station": 9018.386,
+      "side": 1,
+      "direction": 1,
+      "title": "origin"
+    },
+    {
+      "kind": "confirmation",
+      "start": 7376,
+      "end": 7968,
+      "station": 9072.389,
+      "direction": 1
+    },
+    {
+      "kind": "turn",
+      "start": 7968,
+      "end": 8188,
+      "first": 370.016,
+      "last": 442.019,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 18
+    },
+    {
+      "kind": "turn",
+      "start": 8188,
+      "end": 8516,
+      "first": 890.038,
+      "last": 998.043,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 27
+    },
+    {
+      "kind": "turn",
+      "start": 8516,
+      "end": 8664,
+      "first": 1276.055,
+      "last": 1324.057,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 12
+    },
+    {
+      "kind": "turn",
+      "start": 8664,
+      "end": 8812,
+      "first": 1852.079,
+      "last": 1900.081,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 12
+    },
+    {
+      "kind": "turn",
+      "start": 8812,
+      "end": 8948,
+      "first": 3046.13,
+      "last": 3090.132,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 11
+    },
+    {
+      "kind": "turn",
+      "start": 8948,
+      "end": 9060,
+      "first": 3786.162,
+      "last": 3822.164,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 9
+    },
+    {
+      "kind": "turn",
+      "start": 9060,
+      "end": 9268,
+      "first": 4388.188,
+      "last": 4456.191,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 17
+    },
+    {
+      "kind": "turn",
+      "start": 9268,
+      "end": 9380,
+      "first": 4674.2,
+      "last": 4710.202,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 9
+    },
+    {
+      "kind": "turn",
+      "start": 9380,
+      "end": 9552,
+      "first": 6446.276,
+      "last": 6502.279,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 14
+    },
+    {
+      "kind": "turn",
+      "start": 9552,
+      "end": 9640,
+      "first": 7966.341,
+      "last": 7994.342,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 7
+    },
+    {
+      "kind": "turn",
+      "start": 9640,
+      "end": 9740,
+      "first": 8000.343,
+      "last": 8032.344,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 8
+    },
+    {
+      "kind": "turn",
+      "start": 9740,
+      "end": 9852,
+      "first": 9080.389,
+      "last": 9116.391,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 9
+    },
+    {
+      "kind": "turn",
+      "start": 9852,
+      "end": 10348,
+      "first": 9284.398,
+      "last": 9448.405,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 41
+    },
+    {
+      "kind": "turn",
+      "start": 10348,
+      "end": 10472,
+      "first": 9534.408,
+      "last": 9574.41,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 10
+    },
+    {
+      "kind": "turn",
+      "start": 10472,
+      "end": 10584,
+      "first": 9580.41,
+      "last": 9616.412,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 9
+    },
+    {
+      "kind": "turn",
+      "start": 10584,
+      "end": 10732,
+      "first": 10552.452,
+      "last": 10600.454,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 12
+    },
+    {
+      "kind": "turn",
+      "start": 10732,
+      "end": 10856,
+      "first": 10646.456,
+      "last": 10686.458,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 10
+    },
+    {
+      "kind": "turn",
+      "start": 10856,
+      "end": 11004,
+      "first": 10944.469,
+      "last": 10992.471,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 12
+    },
+    {
+      "kind": "turn",
+      "start": 11004,
+      "end": 11188,
+      "first": 11444.49,
+      "last": 11504.493,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 15
+    },
+    {
+      "kind": "turn",
+      "start": 11188,
+      "end": 11408,
+      "first": 11538.494,
+      "last": 11610.497,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 18
+    },
+    {
+      "kind": "turn",
+      "start": 11408,
+      "end": 11604,
+      "first": 12018.515,
+      "last": 12082.518,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 16
+    },
+    {
+      "kind": "turn",
+      "start": 11604,
+      "end": 11896,
+      "first": 12086.518,
+      "last": 12182.522,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 24
+    },
+    {
+      "kind": "turn",
+      "start": 11896,
+      "end": 12188,
+      "first": 12688.544,
+      "last": 12784.548,
+      "side": 1,
+      "direction": 1,
+      "arrow": "left",
+      "panels": 24
+    },
+    {
+      "kind": "turn",
+      "start": 12188,
+      "end": 12504,
+      "first": 13382.573,
+      "last": 13486.578,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 26
+    },
+    {
+      "kind": "turn",
+      "start": 12504,
+      "end": 12604,
+      "first": 13610.583,
+      "last": 13642.584,
+      "side": -1,
+      "direction": 1,
+      "arrow": "right",
+      "panels": 8
+    }
+  ],
+  "return": [
+    {
+      "kind": "gantry",
+      "start": 0,
+      "end": 592,
+      "station": 13634.584,
+      "destination": "浜崎橋JCT",
+      "direction": -1,
+      "name": "浜崎橋",
+      "english": "Hamazakibashi",
+      "metres": 200,
+      "distance": 200.78,
+      "bend": false,
+      "advisory": true,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 592,
+      "end": 1208,
+      "station": 12490.535,
+      "destination": "汐留",
+      "direction": -1,
+      "name": "汐留",
+      "english": "Shiodome",
+      "metres": 300,
+      "distance": 295.04,
+      "bend": false,
+      "advisory": true,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 1208,
+      "end": 1714,
+      "station": 11616.498,
+      "destination": "銀座",
+      "direction": -1,
+      "name": "銀座",
+      "english": "Ginza",
+      "metres": 400,
+      "distance": 399.7,
+      "bend": false,
+      "advisory": false,
+      "cut": true,
+      "barrier": true
+    },
+    {
+      "kind": "gantry",
+      "start": 1714,
+      "end": 2220,
+      "station": 10626.455,
+      "destination": "宝町",
+      "direction": -1,
+      "name": "宝町",
+      "english": "Takaracho",
+      "metres": 600,
+      "distance": 599.66,
+      "bend": false,
+      "advisory": false,
+      "cut": true,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 2220,
+      "end": 2836,
+      "station": 9684.415,
+      "destination": "江戸橋JCT",
+      "direction": -1,
+      "name": "江戸橋",
+      "english": "Edobashi",
+      "metres": 300,
+      "distance": 299.41,
+      "bend": false,
+      "advisory": true,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 2836,
+      "end": 3366,
+      "station": 8614.369,
+      "destination": "神田橋",
+      "direction": -1,
+      "name": "神田橋",
+      "english": "Kandabashi",
+      "metres": 700,
+      "distance": 692.87,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 3366,
+      "end": 3896,
+      "station": 7432.318,
+      "destination": "竹橋JCT",
+      "direction": -1,
+      "name": "竹橋",
+      "english": "Takebashi",
+      "metres": 300,
+      "distance": 299.82,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 3896,
+      "end": 4426,
+      "station": 6832.293,
+      "destination": "代官町",
+      "direction": -1,
+      "name": "代官町",
+      "english": "Daikancho",
+      "metres": 400,
+      "distance": 407.79,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 4426,
+      "end": 4956,
+      "station": 6132.263,
+      "destination": "三宅坂JCT",
+      "direction": -1,
+      "name": "三宅坂",
+      "english": "Miyakezaka",
+      "metres": 1200,
+      "distance": 1199.86,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 4956,
+      "end": 5462,
+      "station": 4726.202,
+      "destination": "霞が関",
+      "direction": -1,
+      "name": "霞が関",
+      "english": "Kasumigaseki",
+      "metres": 750,
+      "distance": 749.1,
+      "bend": false,
+      "advisory": false,
+      "cut": true,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 5462,
+      "end": 5992,
+      "station": 3344.143,
+      "destination": "谷町JCT",
+      "direction": -1,
+      "name": "谷町",
+      "english": "Tanimachi",
+      "metres": 400,
+      "distance": 394.14,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "gantry",
+      "start": 5992,
+      "end": 6522,
+      "station": 1384.059,
+      "destination": "芝公園",
+      "direction": -1,
+      "name": "芝公園",
+      "english": "Shibakoen",
+      "metres": 650,
+      "distance": 649.96,
+      "bend": false,
+      "advisory": false,
+      "cut": false,
+      "barrier": false
+    },
+    {
+      "kind": "marker",
+      "start": 6522,
+      "end": 6584,
+      "station": 522.022,
+      "side": -1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 6584,
+      "end": 6646,
+      "station": 1072.046,
+      "side": -1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 6646,
+      "end": 6708,
+      "station": 1850.079,
+      "side": -1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 6708,
+      "end": 6770,
+      "station": 2880.123,
+      "side": -1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 6770,
+      "end": 6832,
+      "station": 6376.273,
+      "side": -1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 6832,
+      "end": 6894,
+      "station": 7276.312,
+      "side": -1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 6894,
+      "end": 6956,
+      "station": 8170.35,
+      "side": 1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 6956,
+      "end": 7018,
+      "station": 8946.383,
+      "side": -1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 7018,
+      "end": 7080,
+      "station": 9810.42,
+      "side": 1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 7080,
+      "end": 7142,
+      "station": 13230.567,
+      "side": -1,
+      "direction": -1
+    },
+    {
+      "kind": "marker",
+      "start": 7142,
+      "end": 7204,
+      "station": 13732.588,
+      "side": -1,
+      "direction": -1
+    },
+    {
+      "kind": "riverside",
+      "start": 7204,
+      "end": 7278,
+      "station": 9018.386,
+      "side": 1,
+      "direction": -1,
+      "title": "bridge"
+    },
+    {
+      "kind": "riverside",
+      "start": 7278,
+      "end": 7352,
+      "station": 9018.386,
+      "side": -1,
+      "direction": -1,
+      "title": "origin"
+    },
+    {
+      "kind": "confirmation",
+      "start": 7352,
+      "end": 7944,
+      "station": 9072.389,
+      "direction": -1
+    },
+    {
+      "kind": "turn",
+      "start": 7944,
+      "end": 8164,
+      "first": 370.016,
+      "last": 442.019,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 18
+    },
+    {
+      "kind": "turn",
+      "start": 8164,
+      "end": 8492,
+      "first": 890.038,
+      "last": 998.043,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 27
+    },
+    {
+      "kind": "turn",
+      "start": 8492,
+      "end": 8640,
+      "first": 1276.055,
+      "last": 1324.057,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 12
+    },
+    {
+      "kind": "turn",
+      "start": 8640,
+      "end": 8788,
+      "first": 1852.079,
+      "last": 1900.081,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 12
+    },
+    {
+      "kind": "turn",
+      "start": 8788,
+      "end": 8924,
+      "first": 3046.13,
+      "last": 3090.132,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 11
+    },
+    {
+      "kind": "turn",
+      "start": 8924,
+      "end": 9036,
+      "first": 3786.162,
+      "last": 3822.164,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 9
+    },
+    {
+      "kind": "turn",
+      "start": 9036,
+      "end": 9244,
+      "first": 4388.188,
+      "last": 4456.191,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 17
+    },
+    {
+      "kind": "turn",
+      "start": 9244,
+      "end": 9356,
+      "first": 4674.2,
+      "last": 4710.202,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 9
+    },
+    {
+      "kind": "turn",
+      "start": 9356,
+      "end": 9528,
+      "first": 6446.276,
+      "last": 6502.279,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 14
+    },
+    {
+      "kind": "turn",
+      "start": 9528,
+      "end": 9616,
+      "first": 7966.341,
+      "last": 7994.342,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 7
+    },
+    {
+      "kind": "turn",
+      "start": 9616,
+      "end": 9716,
+      "first": 8000.343,
+      "last": 8032.344,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 8
+    },
+    {
+      "kind": "turn",
+      "start": 9716,
+      "end": 9828,
+      "first": 9080.389,
+      "last": 9116.391,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 9
+    },
+    {
+      "kind": "turn",
+      "start": 9828,
+      "end": 10324,
+      "first": 9284.398,
+      "last": 9448.405,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 41
+    },
+    {
+      "kind": "turn",
+      "start": 10324,
+      "end": 10448,
+      "first": 9534.408,
+      "last": 9574.41,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 10
+    },
+    {
+      "kind": "turn",
+      "start": 10448,
+      "end": 10560,
+      "first": 9580.41,
+      "last": 9616.412,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 9
+    },
+    {
+      "kind": "turn",
+      "start": 10560,
+      "end": 10708,
+      "first": 10552.452,
+      "last": 10600.454,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 12
+    },
+    {
+      "kind": "turn",
+      "start": 10708,
+      "end": 10832,
+      "first": 10646.456,
+      "last": 10686.458,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 10
+    },
+    {
+      "kind": "turn",
+      "start": 10832,
+      "end": 10980,
+      "first": 10944.469,
+      "last": 10992.471,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 12
+    },
+    {
+      "kind": "turn",
+      "start": 10980,
+      "end": 11164,
+      "first": 11444.49,
+      "last": 11504.493,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 15
+    },
+    {
+      "kind": "turn",
+      "start": 11164,
+      "end": 11384,
+      "first": 11538.494,
+      "last": 11610.497,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 18
+    },
+    {
+      "kind": "turn",
+      "start": 11384,
+      "end": 11580,
+      "first": 12018.515,
+      "last": 12082.518,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 16
+    },
+    {
+      "kind": "turn",
+      "start": 11580,
+      "end": 11872,
+      "first": 12086.518,
+      "last": 12182.522,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 24
+    },
+    {
+      "kind": "turn",
+      "start": 11872,
+      "end": 12164,
+      "first": 12688.544,
+      "last": 12784.548,
+      "side": 1,
+      "direction": -1,
+      "arrow": "right",
+      "panels": 24
+    },
+    {
+      "kind": "turn",
+      "start": 12164,
+      "end": 12480,
+      "first": 13382.573,
+      "last": 13486.578,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 26
+    },
+    {
+      "kind": "turn",
+      "start": 12480,
+      "end": 12580,
+      "first": 13610.583,
+      "last": 13642.584,
+      "side": -1,
+      "direction": -1,
+      "arrow": "left",
+      "panels": 8
+    }
+  ]
+}

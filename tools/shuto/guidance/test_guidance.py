@@ -37,7 +37,7 @@ class SignChecks(unittest.TestCase):
 
     def test_actual_ink_and_typeface_coverage(self):
         face = TTFont(Path(__file__).with_name('course.ttf'))
-        letters = ('都環外回り逆急カーブ減速C1OUTERREVERSE0123456789m'
+        letters = ('都環外回り逆急カーブ減速日本橋日本国道路元標C1OUTERREVERSEMAIN LINE0123456789m'
                    + ''.join(NAMES)+''.join(NAMES.values()))
         self.assertTrue(set(map(ord, letters)) <= set(face.getBestCmap()))
         for key, (x, y, w, h) in self.plan['rects'].items():
@@ -48,6 +48,27 @@ class SignChecks(unittest.TestCase):
                          white[28:108, 194:478], white[118:168, 193:473],
                          white[27:102, 497:623], white[118:170, 496:623]):
                 self.assertTrue(.055 < zone.mean() < .64, key)
+
+    def test_bridge_markers_and_confirmation(self):
+        for key, direction in [('guidance', 1), ('return', -1)]:
+            groups = self.plan[key]
+            pair = [g for g in groups if g['kind'] == 'riverside']
+            self.assertEqual(len(pair), 2)
+            self.assertEqual({g['title']: g['side']*direction for g in pair},
+                             {'bridge': -1, 'origin': 1})
+            self.assertEqual(pair[0]['station'], pair[1]['station'])
+            s = pair[0]['station']
+            self.assertLessEqual(abs(s-9024.), 12.)
+            gate, = [g for g in groups if g['kind'] == 'confirmation']
+            self.assertTrue(46. <= gate['station']-s <= 75.)
+            for g in groups:
+                if g['kind'] in ('marker', 'gantry'):
+                    self.assertGreaterEqual(abs(g['station']-s), 46.)
+                    self.assertGreaterEqual(abs(g['station']-gate['station']), 46.)
+        for title in ('bridge', 'origin', 'mainline'):
+            x, y, w, h = self.plan['rects'][title]
+            white = (self.im[y+9:y+h-9, x+14:x+w-14] > 184).all(axis=2)
+            self.assertTrue(.095 < white.mean() < .56, title)
 
     def test_ring_direction_and_unmirrored_text(self):
         # Check pixels in the final PNG. Reversing the UV would mirror C1 too.

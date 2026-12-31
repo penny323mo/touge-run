@@ -141,6 +141,41 @@ def advisory():
     return img.resize((504, 80), Image.Resampling.LANCZOS)
 
 
+def mainline():
+    """Short reassurance after the last merge. No arrows to closed exits."""
+    im = field(192, 154)
+    label(im, '本線', (30, 16, 162, 72))
+    label(im, 'MAIN LINE', (23, 79, 169, 101))
+    ImageDraw.Draw(im).polygon(coords(87, 108, 105, 108, 105, 122, 124, 122,
+                                      96, 141, 68, 122, 87, 122), fill=WHITE)
+    return im.resize((192, 154), Image.Resampling.LANCZOS)
+
+
+def bridge_plate(origin):
+    """Fit the two small roadside plates in the strip below the turn arrows."""
+    w = 248 if origin else 174
+    im = field(w, 52)
+    d = ImageDraw.Draw(im)
+    if origin:
+        # Routes radiate from the copper datum on the bridge below.
+        for i in range(7):
+            t = i*(2*np.pi/7)
+            x, y = 34+15*np.sin(t), 26-15*np.cos(t)
+            d.line(coords(34, 26, x, y), fill=WHITE, width=2*S)
+            d.ellipse(coords(x-2, y-2, x+2, y+2), fill=WHITE)
+        d.ellipse(coords(30, 22, 38, 30), fill=WHITE)
+        label(im, '日本国道路元標', (55, 11, 231, 41))
+    else:
+        # A simple arch and river parapet, legible even at the lower mips.
+        d.rectangle(coords(17, 21, 51, 34), fill=WHITE)
+        d.ellipse(coords(21, 24, 47, 46), fill='#09694e')
+        d.line(coords(17, 16, 51, 16), fill=WHITE, width=2*S)
+        for x in (18, 26, 34, 42, 50):
+            d.line(coords(x, 14, x, 24), fill=WHITE, width=2*S)
+        label(im, '日本橋', (57, 11, 156, 41))
+    return im.resize((w, 52), Image.Resampling.LANCZOS)
+
+
 def tile(g):
     return f'{g.direction}/{g.name}'
 
@@ -154,6 +189,9 @@ def rectangles(gates):
         'left': (192, 1872, 416, 76),
         'right': (656, 1872, 416, 76),
         'advisory': (1120, 1872, 504, 80),
+        'mainline': (1840, 1872, 192, 154),
+        'bridge': (192, 1980, 174, 52),
+        'origin': (656, 1980, 248, 52),
     }
 
 
@@ -162,7 +200,8 @@ def draw(out, gates):
     layout = rectangles(gates)
     images = {tile(g): plate(g) for g in gates}
     images.update(shield=shield(1), reverse_shield=shield(-1), left=warning(False),
-                  right=warning(True), advisory=advisory())
+                  right=warning(True), advisory=advisory(), mainline=mainline(),
+                  bridge=bridge_plate(False), origin=bridge_plate(True))
     used = Image.new('1', atlas.size)
     for key, image in images.items():
         x, y, w, h = layout[key]

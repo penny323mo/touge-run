@@ -28,6 +28,9 @@ def build(source, out):
             hardware.overhead(model, q, gate, cuts)
         for i, side in route_signs.shields(q, signs[direction]):
             hardware.marker(model, q, i, side, direction)
+        bridge, frame = route_signs.nihonbashi(q)
+        hardware.bridge_markers(model, q, bridge, direction)
+        hardware.confirmation(model, q, frame, direction)
         for a, b, side in route_signs.bends(q):
             hardware.chevrons(model, q, a, b, side, direction)
         model.export(out/(key+'.npz'))

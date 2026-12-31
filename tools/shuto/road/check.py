@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 from survey import Survey
-from structure import wall_height
+from structure import CAP, SCREEN, wall_height
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'structures'))
 from circuit import Circuit
@@ -55,6 +55,32 @@ def verify(src, out, resource):
                     assert np.max(abs(diff[:,:,(0,2)])) < .001
                     assert np.max(abs(diff[:,:,1]-[-.055,.92])) < .001
                 report['barrier_sections'] = 2*len(t.s)
+                # The two principal Nihonbashi sight lines retain the solid
+                # crash edge, with a raised open rail on the right only.
+                s, h = geo['uv'].T
+                for start,end in ((8554.,8700.), (8956.,9078.)):
+                    band = (s>start+.1) & (s<end-.1)
+                    assert not np.any(band & (geo['c'][:,3]==SCREEN))
+                    rail = band & (geo['c'][:,3]==CAP) & (h>1.10)
+                    assert rail.any()
+                    idx = np.searchsorted(t.s, s[rail]-.002).clip(0,len(t.s)-1)
+                    across = np.sum((geo['p'][rail]-t.p[idx])*t.r[idx],axis=1)
+                    assert np.all(across>t.w[idx])
+                    assert np.max(np.diff(np.unique(s[rail])))<4.1
+                    assert h[rail].max()<2.60
+                    # Feet must run into the cap, uprights into the lower
+                    # channel. Check the two transverse returns as well.
+                    posts = band & (geo['c'][:,3]==CAP) & (h>.91) & (h<.919)
+                    assert posts.any() and np.max(np.diff(np.unique(s[posts])))<4.1
+                    assert np.all(np.abs(geo['n'][posts,1])<.015)
+                    normals = geo['n'][posts]
+                    forward = t.f[np.searchsorted(t.s,s[posts]-.09).clip(0,len(t.s)-1)]
+                    tangent = np.sum(normals*forward,axis=1)
+                    assert tangent.min()<-.98 and tangent.max()>.98
+                    for edge in np.unique(s[posts]):
+                        above = h[rail & (s==edge)]
+                        assert above.size and above.max() > (1.41 if start<8800. else 1.13)
+                report['open_river_edges'] = 2
     report.update(clearance_hits=0, checked_height_m=5.2, checked_width_tolerance_m=.002)
     (out/'clearance.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))

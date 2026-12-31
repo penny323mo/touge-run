@@ -124,6 +124,14 @@ def tiers(row, footprint, maximum, category):
     crown_gap = delta if tower else max(7.,maximum*.1)
     if biggest>max(levels)+crown_gap:
         levels.append(biggest)
+    # At the Bank of Japan, numerous small pitched copper roof faces
+    # cover more land together than any single one of the four flat
+    # office tiers. Retain the measured median ridge of the main hall.
+    if row['id'].startswith('55be59b9-'):
+        pitched = [h for h,face in faces if 22.<h<26. and face.area>3.]
+        if len(pitched)<5:
+            raise ValueError('Missing historic Bank of Japan roof survey')
+        levels.append(float(np.median(pitched)))
     levels.sort()
     # A lightly sloped parapet can share a single high edge with its core.
     if base+maximum-levels[-1]<3.75:
