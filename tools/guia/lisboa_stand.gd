@@ -11,9 +11,29 @@ const SEAT := Color("49693c")
 const FRONT := -287.
 const PITCH := .75
 const RISE := .477
+# Opaque canvas uses the regular district shading. Only the overhead
+# membrane has the transmitted-light tag. The webs are duller than
+# the upright chords so the two sides do not flash in unison.
+const CANVAS := Color("ffc545")
+const SAFFRON := Color("f3ae2b")
+const EDGE_TAPE := Color("c6882b")
+const INK := Color("222937")
+const WEB := Color("7b796e")
+const CHORD := Color("b2afa2",.652)
+const TIE := Color("514d43")
+const PASSAGE := 3.22
+const SILL := -287.055
+const MAST := -287.55
 
 
-func build(batch: SurfaceTool) -> void:
+func build_front(batch: SurfaceTool) -> void:
+	st=batch
+	for j in 12:
+		_skirt(-643.+7.*j,j)
+	_passage()
+
+
+func build_tier(batch: SurfaceTool) -> void:
 	st=batch
 	for j in 12:
 		var x := -643.+7.*j
@@ -21,6 +41,19 @@ func build(batch: SurfaceTool) -> void:
 		_bay(x,j)
 		_canopy(x)
 		_upright(x+.082)
+		_ties(x)
+		# The central tie at Z -281.79 carries one recessed fitting per
+		# bay. Its luminous underside also lights the baked treads.
+		var centre := Vector2(x+3.5,-281.79)
+		var d := Vector2(.92,0.)
+		_beam(centre-d,centre+d,13.167,13.167,.34,.161,WEB)
+		d.x=.826
+		_lamp(centre-d,centre+d,13.128,13.128,.218,.039,DOWNLIGHT)
+	# The end chord and the middle stair use a short eccentric seat.
+	for j: int in [1,2,4,6,8,11,12]:
+		var joint := -643.+7.*j
+		var cross_x := joint+(-.08 if j==12 else .08)
+		_mast(joint-.31 if j==6 or j==12 else cross_x,cross_x)
 	_upright(-559.082)
 	# The outer truss completes the east end. The public walkway remains
 	# open behind the temporary skirt and beneath the yellow back panels.
@@ -73,8 +106,108 @@ func _bay(x: float,j: int) -> void:
 	for k in 5:
 		var post := Vector3(x+k*1.4,4.89,-287.12)
 		_steel(post,post+Vector3.UP*.79,.039)
-	# A continuous dark plinth backs only the front rail.
-	_beam(Vector2(x,-286.97),Vector2(x+7.,-286.97),2.2,2.2,.086,2.56,Color("2c3739"))
+
+
+# The four front openings line up with the two missing columns of
+# spectators in every third bay. No graphic is layered on top of
+# another face. Follow the shallow fold across each band of fabric.
+func _skirt(x: float,j: int) -> void:
+	var a := x+(1.35 if j%3==0 else .055)
+	var b := x+6.945
+	var base := CANVAS if j%3!=1 else SAFFRON
+	var foot := [0.,.075,.294,.362,.462,.52,.61,1.]
+	var head := [0.,.411,.585,.653,.736,.791,.843,1.]
+	var paints := [base,INK,base,INK,base,EDGE_TAPE,base]
+	if j%3==1:
+		# Leave a wider unprinted field between groups of racing stripes.
+		foot=[0.,.29,.402,.464,.623,.677,.746,1.]
+		head=[0.,.563,.652,.703,.816,.861,.907,1.]
+		paints=[base,EDGE_TAPE,base,INK,base,INK,base]
+	var y := [3.315,3.92,4.43,4.845]
+	var depth := [SILL,SILL-.052,SILL-.028,SILL]
+	for row in 3:
+		var t0 := inverse_lerp(3.315,4.845,y[row])
+		var t1 := inverse_lerp(3.315,4.845,y[row+1])
+		for k in paints.size():
+			var lo := lerpf(a,b,lerpf(foot[k],head[k],t0))
+			var hi := lerpf(a,b,lerpf(foot[k+1],head[k+1],t0))
+			var left := lerpf(a,b,lerpf(foot[k],head[k],t1))
+			var right := lerpf(a,b,lerpf(foot[k+1],head[k+1],t1))
+			_quad(Vector3(lo,y[row],depth[row]),Vector3(hi,y[row],depth[row]),
+					Vector3(right,y[row+1],depth[row+1]),Vector3(left,y[row+1],depth[row+1]),paints[k])
+	_beam(Vector2(a,SILL),Vector2(b,SILL),3.25,3.25,.085,.065,EDGE_TAPE)
+	_beam(Vector2(a,SILL),Vector2(b,SILL),4.845,4.845,.092,.06,Color("ffcf62"))
+	for edge: float in [a+.05,b-.05]:
+		_steel(Vector3(edge,PASSAGE,-287.033),Vector3(edge,4.87,-287.033),.021)
+
+
+# The race fence follows the curve. Form a continuous service walkway
+# outside it. Four western treads descend to grade at about 2.42 m.
+# The east end meets the existing 3.34 m subway landing along its
+# west face. Do not put a second end wall or steps through the slab.
+func _passage() -> void:
+	var span := Vector3.BACK*1.59
+	var edge := Vector3.BACK*.14
+	var last := Vector3(-644.36,2.12,-288.61)
+	for k in range(-4,2):
+		var x := -643.+(k+1)*.34 if k<0 else (-559. if k==0 else -558.485)
+		var h := PASSAGE-.163*absi(k) if k<=0 else 3.34
+		var p := Vector3(last.x,h,last.z)
+		var q := Vector3(x,h,last.z)
+		var a := Vector3(p.x,2.12,p.z)
+		var b := Vector3(q.x,2.12,q.z)
+		_quad(last,p,p+span,last+span,FLOOR)
+		_quad(p,q,q+edge,p+edge,Color("c3bba1"))
+		_quad(p+edge,q+edge,q+span,p+span,Color("787973"))
+		_quad(a,b,q,p,TREAD)
+		_quad(b+span,a+span,p+span,q+span,TREAD)
+		last=q
+
+
+# A triangular aluminium lattice, attached to the lower front chord.
+# Keep the four aisle mouths clear and the 50 m board's approach open.
+# Its panel is at x -583 and its back corner reaches z -287.15.
+func _mast(x: float,cross_x: float) -> void:
+	var p := Vector2(x,MAST)
+	var feet := [p+Vector2(-.202,.10),p+Vector2(.202,.10),p-Vector2(0.,.10)]
+	var bottom := 3.47
+	var top := 13.24
+	_box(p,.54,.51,PASSAGE,bottom,Color("787875"))
+	_box(p,.515,.49,top,13.39,WEB)
+	for side in 3:
+		var a: Vector2 = feet[side]
+		var b: Vector2 = feet[(side+1)%3]
+		writer._tube(st,_xyz(a,bottom),_xyz(a,top),.052,CHORD)
+		for k in 13:
+			var u := a if k%2==0 else b
+			var v := b if k%2==0 else a
+			var y0 := lerpf(bottom,top,k/13.)
+			var y1 := lerpf(bottom,top,(k+1)/13.)
+			writer._tube(st,_xyz(u,y0),_xyz(v,y1),.031,WEB)
+		for y: float in [bottom+.095,8.73,top-.095]:
+			writer._tube(st,_xyz(a,y),_xyz(b,y),.036,CHORD)
+	# Tie the mast to the transverse truss above the crowd, plus two
+	# short stays to the front roof rail. Do not run a stay over the road.
+	writer._tube(st,_xyz(feet[0],9.54),Vector3(cross_x,13.36,-281.79),.044,TIE)
+	for way: float in [-1.,1.]:
+		var end := x+way*3.29
+		if end < -643. or end > -559.:
+			continue
+		writer._tube(st,_xyz(feet[2],10.62),Vector3(end,13.38,-287.58),.038,WEB)
+
+
+# The two diagonal sets lie on different chords of each transverse
+# truss. Keep the original membrane, seating and rear walkway
+# independent of this lower bracing.
+func _ties(x: float) -> void:
+	var a := x+.08
+	var b := x+(6.92 if x==-566. else 7.08)
+	for half in 2:
+		var front := -287.58+5.79*half
+		var back := front+5.79
+		writer._tube(st,Vector3(a,13.36,front),Vector3(b,13.36,back),.034,TIE)
+		writer._tube(st,Vector3(a,13.936,back),Vector3(b,13.936,front),.037,WEB)
+	writer._tube(st,Vector3(a,13.36,-281.79),Vector3(b,13.36,-281.79),.054,WEB)
 
 
 func _upright(x: float) -> void:

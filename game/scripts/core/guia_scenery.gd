@@ -2,6 +2,9 @@ class_name GuiaScenery
 extends RefCounted
 ## A single georeferenced city, viewed from either direction. All district
 ## data lives in the optional Macau pack. Only race furniture is procedural.
+# Elevated seating behind the catch wall sees the sky and fixed lamps.
+# Reserve this visual layer for objects above the headlamp cut-off.
+const SHELTERED_TIER := 1 << 2
 const PREFIX := "res://game/assets/models/trk15_"
 # The offline street builder and the two close-range mirror planes share
 # the same centre lines. Each pair is world X and underside elevation.
@@ -57,6 +60,8 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 			mi.name = group + str(id)
 			mi.mesh = library.get_item_mesh(id)
 			mi.material_override = mat
+			if group == "district" and library.get_item_name(id) == "LisboaTier":
+				mi.layers = SHELTERED_TIER
 			# The imported podium is part of the hotel mesh, with no UV
 			# chart. Keep the rest of the landmarks on the shared material.
 			if group == "landmarks" and library.get_item_name(id) == "president-hotel":
@@ -458,7 +463,7 @@ static func _spectator_mesh() -> ArrayMesh:
 	return st.commit()
 
 
-static func _crowd_section(track: Node3D, mesh: Mesh, poses: Array[Transform3D], colours: Array[Color]) -> void:
+static func _crowd_section(track: Node3D, mesh: Mesh, poses: Array[Transform3D], colours: Array[Color], sheltered := false) -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
@@ -474,7 +479,11 @@ static func _crowd_section(track: Node3D, mesh: Mesh, poses: Array[Transform3D],
 	var group := MultiMeshInstance3D.new()
 	group.multimesh = mm
 	if track.has_meta("guia_light"):
-		group.material_override = _stand_finish(track,-1)
+		var material := _stand_finish(track,-1)
+		if sheltered:
+			group.layers = SHELTERED_TIER
+			material.set_shader_parameter("lisboa_tier",true)
+		group.material_override = material
 		if not poses.is_empty() and not track.has_meta("guia_crowd"):
 			track.set_meta("guia_crowd", group)
 	group.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -590,7 +599,6 @@ static func _lisboa(track: Node3D, path: TrackPath, wet: bool) -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var white := Color("dedad1")
 	var red := Color("ad2026")
-	var yellow := Color("eeb632")
 	var up := Vector3.UP
 	# Oblique outer barrier bands. Short subdivisions follow the guardrail
 	# arc and the lip leaves the existing catch fence in place.
@@ -604,15 +612,8 @@ static func _lisboa(track: Node3D, path: TrackPath, wet: bool) -> void:
 				_lisboa_edge(path,a+.56,-1,.17)+up*.87, _lisboa_edge(path,b+.56,-1,.17)+up*.87, shade,a,.25)
 			_paint_quad(st, _lisboa_edge(path,a+.56,-1,.17)+up*.87, _lisboa_edge(path,b+.56,-1,.17)+up*.87,
 				_lisboa_edge(path,a+.56,-1,-.09)+up*.87, _lisboa_edge(path,b+.56,-1,-.09)+up*.87, shade,a+.56,.25)
-	# Flat paint inside the turn. No change to wheel contact or collision.
-	for j in 72:
-		var s := 1819.0+j
-		var width := .55*smoothstep(0,10,j)*(1.0-smoothstep(62,72,j))
-		var next := .55*smoothstep(0,10,j+1)*(1.0-smoothstep(62,72,j+1))
-		_paint_quad(st,_lisboa_edge(path,s,1,.21)+up*.025,_lisboa_edge(path,s+1,1,.21)+up*.025,
-			_lisboa_edge(path,s,1,.21+width)+up*.025,_lisboa_edge(path,s+1,1,.21+next)+up*.025,white if j%2 else red,s,1.)
-		_paint_quad(st,_lisboa_edge(path,s,1,.19+width)+up*.034,_lisboa_edge(path,s+1,1,.19+next)+up*.034,
-			_lisboa_edge(path,s,1,.29+width)+up*.034,_lisboa_edge(path,s+1,1,.29+next)+up*.034,yellow,s,1.)
+	# The inside kerb and zebra crossing now live in the road surface.
+	# Keep only the vertical concrete barrier and its exposed top here.
 	var paint := ShaderMaterial.new()
 	paint.shader = load("res://game/assets/shaders/guia_markings.gdshader")
 	paint.set_shader_parameter("aggregate", TrackBuilder.ph("concrete_pavement_diffuse_1k.jpg"))
@@ -640,4 +641,4 @@ static func _lisboa(track: Node3D, path: TrackPath, wet: bool) -> void:
 				var turn := Basis(Vector3.UP,-PI*.5+rng.randf_range(-.39,.39))
 				poses.append(Transform3D(turn.scaled(Vector3(1,rng.randf_range(.85,1.15),1)),pos))
 				colours.append(FAN_COLOURS[rng.randi_range(0,FAN_COLOURS.size()-1)].darkened(.12+row*.019))
-	_crowd_section(track,_spectator_mesh(),poses,colours)
+	_crowd_section(track,_spectator_mesh(),poses,colours,true)

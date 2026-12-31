@@ -174,6 +174,35 @@ func _track_edge() -> void:
 	_expect(intrusions==0 and probes==25456,"footpath or kerb enters circuit")
 
 
+# The palm at the 206 m seam must disappear as a whole. Check the
+# packed triangles, including leaf tips on the other side of the seam.
+func _seam_palm() -> void:
+	var palm := AABB(Vector3(-621.,3.,-215.),Vector3(8.,9.,8.))
+	var lib := load("res://game/assets/models/trk15_district.res") as MeshLibrary
+	var groups := 0
+	for id in lib.get_item_list():
+		var mesh := lib.get_item_mesh(id)
+		if not mesh.get_aabb().intersects(palm): continue
+		var leaves := 0
+		var trunk := 0
+		for index in mesh.get_surface_count():
+			var data := mesh.surface_get_arrays(index)
+			var faces: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+			var paint: PackedColorArray = data[Mesh.ARRAY_COLOR]
+			var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+			for j in range(0,faces.size(),3):
+				var k := faces[j]
+				if not palm.has_point(points[k]): continue
+				var tint := paint[k]
+				if tint.g>tint.r and tint.g>tint.b: leaves+=1
+				if tint.to_html(false) in ["75644b","837961"]: trunk+=1
+		if not leaves and not trunk: continue
+		groups+=1
+		print("Seam palm ",id," leaves ",leaves," trunk ",trunk)
+		_expect(leaves==300 and trunk==12,"split palm in district")
+	_expect(groups==1,"missing or split palm at garden seam")
+
+
 func _initialize() -> void:
 	_read()
 	_heights()
@@ -181,5 +210,6 @@ func _initialize() -> void:
 	_stand()
 	_rooms()
 	_track_edge()
+	_seam_palm()
 	print("Guia Arts ",checks," checks, ",failures," failed")
 	quit(1 if failures else 0)

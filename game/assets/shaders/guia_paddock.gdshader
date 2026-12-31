@@ -4,6 +4,7 @@ shader_type spatial;
 uniform vec3 paint : source_color;
 uniform bool glazing;
 uniform bool crowd;
+uniform bool lisboa_tier;
 uniform bool night;
 varying vec3 wp;
 varying vec3 wn;
@@ -41,6 +42,16 @@ void vertex() {
 	wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 
+// The static steps receive the offline fixture bake. Moving spectators
+// use the same downward aperture, approximated by the closest two lamps.
+float tier_exposure(vec3 delta, vec3 n) {
+	float d2 = dot(delta,delta);
+	vec3 ray = delta*inversesqrt(max(.01,d2));
+	float wrap = clamp(.19+.81*dot(n,ray),0.,1.);
+	float cutoff = clamp(2.-d2/72.,0.,1.);
+	return wrap * ray.y*ray.y*ray.y * cutoff*cutoff / (d2+.72);
+}
+
 void fragment() {
 	float cover, height;
 	vec3 lamps;
@@ -55,6 +66,16 @@ void fragment() {
 	if (crowd) {
 		// Warm bounce from the seating and canopy, on shaded faces too.
 		float wrap = clamp(.66+.29*n.y+.14*n.z,.2,1.);
+		if (lisboa_tier && night) {
+			// Twelve 7 m bays. Clamp the first emitter to 0..10 so
+			// the end sections never receive a fictitious thirteenth light.
+			float bay = clamp(floor((wp.x+639.5)/7.),0.,10.);
+			vec3 delta = vec3(-639.5+7.*bay,13.108,-281.79)-wp;
+			float pool = tier_exposure(delta,n)+tier_exposure(delta+vec3(7.,0.,0.),n);
+			float energy = 1.-exp(-42.1*pool);
+			// Diffuse return from the gold fabric fills faces beneath the fixtures.
+			EMISSION += base * (vec3(1.1,.982,.857)*energy+vec3(.213,.174,.125)*wrap);
+		}
 		EMISSION += base*mix(vec3(.28,.26,.24),vec3(.43,.31,.204),cover)*wrap*(night?.28:1.);
 	}
 	if (glazing) {

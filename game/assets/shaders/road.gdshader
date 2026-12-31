@@ -2,6 +2,7 @@ shader_type spatial;
 #include "tunnel_light.gdshaderinc"
 #include "street_profile.gdshaderinc"
 #include "horizon.gdshaderinc"
+#include "road_lisboa.gdshaderinc"
 uniform sampler2D reflection_sky : source_color, filter_linear_mipmap, repeat_enable;
 // Scanned asphalt (albedo / normal / roughness, CC0 Poly Haven "asphalt_02") + painted lines.
 // UV.x = lateral metres from the centre line, UV.y = metres along the road.
@@ -116,6 +117,12 @@ void fragment() {
 		float lane = 1.0-smoothstep(.079-aa,.079+aa,abs(abs(x)-barrier*.48));
 		centre = mix(centre, lane * dash * paint * min(wear,1.0), lanes);
 		edge = max(edge, smoothstep(5.0, 5.8, barrier) * (1.0-smoothstep(.062-aa,.062+aa,abs(abs(x)-barrier+.76))));
+		// Fixed to Guia survey metres, independent of lap direction.
+		float m = abs(UV.y-post_origin);
+		float inside = post_origin>1. ? -x : x;
+		float reserve = smoothstep(1817.,1822.,m)*(1.-smoothstep(1890.,1897.,m));
+		edge *= 1.-reserve*step(0.,inside);
+		centre *= smoothstep(1.9,3.7,abs(m-1860.92));
 	}
 	edge *= paint;
 	col = mix(col, vec3(0.84, 0.84, 0.79), edge * 0.94);
@@ -139,6 +146,15 @@ void fragment() {
 		rubber = line_sample.y * (.54 + .46*grit) * (.16+.84*turn) * (.55*rubber_lane + trail);
 		col *= 1.0 - min(.49,rubber*.66);
 		tracks = max(tracks,rubber);
+		// This paint shares the road normals, sun, rubber wear, wet film
+		// and aid overlay. Compute filter widths before the local branch.
+		float m = abs(UV.y-post_origin);
+		if (m>1804. && m<1898.) {
+			float across = post_origin>1. ? -x : x;
+			vec4 surface = lisboa_surface(col,vec2(across,m),barrier,vec2(aa,end_aa*9.),tex.g,grit,rubber);
+			col = surface.rgb;
+			edge = max(edge,surface.a);
+		}
 		// Three rows of half-metre squares on the timed line. Filter to
 		// their mean at grazing angles, including on the approach to lap 2.
 		vec2 grid = vec2(x,UV.y-grid_metres)*2.0;

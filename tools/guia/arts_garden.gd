@@ -29,6 +29,7 @@ const BEND := [Vector2(-538.70,-288.30),
 const SEAM := -618.
 var west: SurfaceTool
 var east: SurfaceTool
+var drawing_palm := false
 
 
 func build_cells(cells: Dictionary) -> void:
@@ -43,8 +44,17 @@ func build_cells(cells: Dictionary) -> void:
 	_furniture()
 
 
+# Route the trunk and every folded frond to the same draw cell.
+func _palm(p: Vector2,y: float,h: float,seed_id: float) -> void:
+	st=west if p.x<SEAM else east
+	drawing_palm=true
+	super._palm(p,y,h,seed_id)
+	drawing_palm=false
+
+
 func _quad(a: Vector3,b: Vector3,c: Vector3,d: Vector3,paint: Color) -> void:
-	st=west if (a.x+b.x+c.x+d.x)*.25<SEAM else east
+	if not drawing_palm:
+		st=west if (a.x+b.x+c.x+d.x)*.25<SEAM else east
 	super._quad(a,b,c,d,paint)
 
 

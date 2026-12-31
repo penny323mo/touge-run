@@ -785,7 +785,7 @@ func _warm_lights(mid: Vector3, span: float) -> void:
 	fill.global_position = mid + Vector3.UP * 5.0
 	if _headlight != null:
 		var beam := SpotLight3D.new()
-		beam.light_cull_mask &= ~Grove.CANOPY_LAYER
+		beam.light_cull_mask &= ~(Grove.CANOPY_LAYER | GuiaScenery.SHELTERED_TIER)
 		beam.spot_range = span * 2.0
 		beam.spot_angle = 65.0
 		beam.rotation.x = -PI * 0.5
@@ -1068,7 +1068,7 @@ func _add_car_lights() -> void:
 		var beam := SpotLight3D.new()
 		_headlight = beam
 		beam.name = "Headlight"
-		beam.light_cull_mask &= ~Grove.CANOPY_LAYER
+		beam.light_cull_mask &= ~(Grove.CANOPY_LAYER | GuiaScenery.SHELTERED_TIER)
 		beam.position = Vector3(0, 0.78, -1.7)
 		beam.rotation_degrees = Vector3(-4.0, 0, 0)
 		beam.spot_range = 88.0 if unlit_stage else 55.0

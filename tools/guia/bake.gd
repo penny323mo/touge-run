@@ -279,6 +279,12 @@ func _district(lots: Array) -> void:
 	stand.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_reservoir_stand(stand)
 	cells[Vector2i(101,0)] = stand
+	# Only the upper tier is shielded from the cars. The apron and its
+	# low canvas stay with the street so the sweep of a beam is visible.
+	var tier := SurfaceTool.new()
+	tier.begin(Mesh.PRIMITIVE_TRIANGLES)
+	preload("res://tools/guia/lisboa_stand.gd").new(self).build_tier(tier)
+	cells[Vector2i(101,1)] = tier
 	var library := MeshLibrary.new()
 	for key: Vector2i in cells:
 		var st: SurfaceTool = cells[key]
@@ -287,6 +293,8 @@ func _district(lots: Array) -> void:
 		st.index()
 		var mesh := st.commit()
 		library.set_item_mesh(id,mesh)
+		if key == Vector2i(101,1):
+			library.set_item_name(id,"LisboaTier")
 		if key.x == 102 and key.y in [0,2]:
 			library.set_item_name(id,"Alameda" if key.y == 0 else "SaoFrancisco")
 	save_data(library, "district")
@@ -514,6 +522,9 @@ func _clear_frontage(old: TreeField) -> void:
 					omit=true
 		# One trunk intersected the recessed gate behind the mosque wall.
 		if Vector2(loc.x-721.8,loc.z+1320.7).length_squared()<.4:
+			omit=true
+		# The west crane stands on the plaza in race configuration.
+		if Vector2(loc.x+639.768,loc.z+306.864).length_squared()<.01:
 			omit=true
 		if ArtsGarden.displaced(loc) or frontages.occupied(Vector2(loc.x,loc.z)) or Terraces.reservoir_corridor(Vector2(loc.x,loc.z)):
 			omit = true
@@ -976,6 +987,7 @@ func _tube(st: SurfaceTool, a: Vector3, b: Vector3, radius: float, tint: Color) 
 func _lisboa(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
 	# New Kin Yip. Follow the mapped rounded corner instead of widening
 	# the building into the turn. The ribbons use original race graphics.
+	var ribbons := preload("res://tools/guia/lisboa_fascia.gd").new(self)
 	var steel := Color("45464a")
 	var silver := Color("b6bec0")
 	var glass := Color("174760")
@@ -985,7 +997,6 @@ func _lisboa(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
 	var shop := Color("254457")
 	shop.a = .927
 	var fascia := Color("193e39")
-	var gold := Color("d5a239")
 	var cream := Color("e6dbc1")
 	_block(st,ring,-3,roof,window)
 	for i in ring.size():
@@ -1036,20 +1047,8 @@ func _lisboa(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
 		_rib(st,a,b,n,10.51,11.38,.085,shop)
 		var near_corner := n.y > .55
 		if span > 12:
-			# Wide painted bands, not a downloaded advertising panel.
-			var sign := a.lerp(b,.48)
-			var ink := Color("1e3343")
-			var title := "澳 門   東 望 洋" if near_corner else "G U I A    /    M A C A U"
-			_letter(st,sign,n,8.63,1.51,title,ink,2.5,2.35)
-			_letter(st,sign,n,11.91,.94,"新 建 業 商 業 中 心",gold,1.46,1.31)
-			for end: int in [0,1]:
-				var start := a if end==0 else b-u*5.0
-				_rib(st,start+n*1.47,start+u*5.0+n*1.47,n,6.97,10.24,.035,gold)
-				for col in 6:
-					for row in 4:
-						if (row+col)%2 == 0:
-							var q := start+u*(col+row*.16)*.74+n*1.50
-							_rib(st,q,q+u*.74,n,6.97+row*.816,7.786+row*.816,.04,ink)
+			ribbons.hang(st,a,b,n)
+			_letter(st,a.lerp(b,.48),n,11.91,.94,"新 建 業 商 業 中 心",Color("edb856",.817),1.46,1.31)
 			if near_corner:
 				var entrance := a.lerp(b,.32)
 				for side: float in [-1.,1.]:
@@ -1057,7 +1056,9 @@ func _lisboa(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
 					_rib(st,edge-u*.44,edge+u*.44,n,2.53,6.98,1.67,Color("99221d"))
 				_rib(st,entrance-u*3.07,entrance+u*3.07,n,6.,6.97,1.67,Color("99221d"))
 				_letter(st,entrance,n,6.49,1.69,"新 建 業",cream,1.24,1.02)
-	preload("res://tools/guia/lisboa_stand.gd").new(self).build(st)
+	ribbons.wrap_corners(st,ring)
+	preload("res://tools/guia/lisboa_stand.gd").new(self).build_front(st)
+	preload("res://tools/guia/lisboa_recovery.gd").new(self).build(st)
 
 
 func _mong_son(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> void:
