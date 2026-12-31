@@ -1,0 +1,20 @@
+{
+  "closed": {
+    "steps": 12688,
+    "sha256": "ee8dbbfd19fc2d251ce532d7d39cdbba17919c21c75b33d689fc20142cdcfa42"
+  },
+  "all_new_but_old_collision": {
+    "steps": 12688,
+    "sha256": "ee8dbbfd19fc2d251ce532d7d39cdbba17919c21c75b33d689fc20142cdcfa42"
+  },
+  "open": {
+    "steps": 12687,
+    "sha256": "3a85ec4095237134a7e7814687ff199e566d74f0285a0bec2239d5a052829b8e"
+  },
+  "first_difference": {
+    "tick": 5,
+    "index": 11,
+    "height_m": 4.291534419831322e-06
+  },
+  "greatest_synchronous_position_difference_m": 0.7136722094908553
+}

@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Missing support 0 worst surface deviation m 0.00197410583496
+Triangle errors 0 samples 54264 near-ground intersections 0 groups {  }
+Join degrees 5.58035846700151 max reverse error m 0.00003051757812
+Widths at former edge, crossing, exit
+Section 928 m 1855.697524959 old 9.5658016204834 new 15.785801410675
+Section 930 m 1859.69687307314 old 9.49655818939209 new 15.7365579605103
+Section 932 m 1863.69622118727 old 9.46628570556641 new 18.4448852539062
+Section 936 m 1871.69491741555 old 9.41044998168945 new 12.7758500576019
+Section 946 m 1891.69165798622 old 9.29276561737061 new 9.29276561737061

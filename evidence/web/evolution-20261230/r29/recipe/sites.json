@@ -1,0 +1,141 @@
+{
+ "courtDay": [
+  "15",
+  1738,
+  "day"
+ ],
+ "standDay": [
+  "15",
+  1754,
+  "day"
+ ],
+ "entryDay": [
+  "15",
+  1774,
+  "day"
+ ],
+ "brakeDay": [
+  "15",
+  1802,
+  "day"
+ ],
+ "westEnd": [
+  "15",
+  1822,
+  "day"
+ ],
+ "turnDay": [
+  "15",
+  1836,
+  "day"
+ ],
+ "backEntry": [
+  "15",
+  4262,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "brakeNight": [
+  "15",
+  1802,
+  "night"
+ ],
+ "westNight": [
+  "15",
+  1822,
+  "night"
+ ],
+ "turnNight": [
+  "15",
+  1836,
+  "night"
+ ],
+ "standsDay": [
+  "15",
+  1778,
+  "day"
+ ],
+ "towerDay": [
+  "15",
+  1812,
+  "day"
+ ],
+ "hooksDay": [
+  "15",
+  1828,
+  "day"
+ ],
+ "wedgeDay": [
+  "15",
+  1844,
+  "day"
+ ],
+ "apexDay": [
+  "15",
+  1852,
+  "day"
+ ],
+ "exitDay": [
+  "15",
+  1860,
+  "day"
+ ],
+ "flagDay": [
+  "15",
+  1868,
+  "day"
+ ],
+ "apexNight": [
+  "15",
+  1850,
+  "night"
+ ],
+ "wetNight": [
+  "15",
+  1836,
+  "night",
+  "rain"
+ ],
+ "exitWet": [
+  "15",
+  1856,
+  "dusk",
+  "rain"
+ ],
+ "reverseDay": [
+  "15",
+  4210,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "reverseExit": [
+  "15",
+  4238,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "reverseWedge": [
+  "15",
+  4248,
+  "night",
+  "clear",
+  "&dir=rev"
+ ],
+ "reverseStand": [
+  "15",
+  4284,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "lowTurn": [
+  "15",
+  1840,
+  "day",
+  "clear",
+  "&quality=low"
+ ]
+}

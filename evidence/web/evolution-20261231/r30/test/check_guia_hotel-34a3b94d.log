@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+34a3b94d","built_utc":"2026-12-31T02:10:58Z","commit":"34a3b94d040b4e39d36062f95067aa91353eb16d","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_34a3b94d_1798683059121985000/","version":"0.1.0-m0"}
+[timing] frame 1: 396 ms after _ready start, - ms after START, this frame 16 ms
+Hotel day reverse false matches 5 named 1
+[TougeRun] boot {"build_id":"0.1.0-m0+34a3b94d","built_utc":"2026-12-31T02:10:58Z","commit":"34a3b94d040b4e39d36062f95067aa91353eb16d","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_34a3b94d_1798683059121985000/","version":"0.1.0-m0"}
+[timing] frame 1: 369 ms after _ready start, - ms after START, this frame 16 ms
+Hotel night reverse true matches 5 named 1
+Guia hotel failures 0

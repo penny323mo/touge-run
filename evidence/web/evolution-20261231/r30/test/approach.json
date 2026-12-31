@@ -1,0 +1,56 @@
+{
+  "window_ms": [
+    40000,
+    54000
+  ],
+  "rows": {
+    "dry": {
+      "dry30": {
+        "commit": "34a3b94d040b4e39d36062f95067aa91353eb16d",
+        "frames_in_window": 840,
+        "max_ms": 55,
+        "p99_ms": 22,
+        "over50": 1,
+        "full_lap_links": 6,
+        "full_lap_compilations": 12,
+        "full_lap_over50": 1,
+        "full_lap_max_ms": 55
+      },
+      "dry30signs": {
+        "commit": "5d1b26fa5a1e43513f1f16c20a7ec57ffb0e9fc9",
+        "frames_in_window": 840,
+        "max_ms": 23,
+        "p99_ms": 20,
+        "over50": 0,
+        "full_lap_links": 0,
+        "full_lap_compilations": 0,
+        "full_lap_over50": 0,
+        "full_lap_max_ms": 37
+      }
+    },
+    "wet": {
+      "wet30": {
+        "commit": "34a3b94d040b4e39d36062f95067aa91353eb16d",
+        "frames_in_window": 832,
+        "max_ms": 162,
+        "p99_ms": 19,
+        "over50": 1,
+        "full_lap_links": 9,
+        "full_lap_compilations": 18,
+        "full_lap_over50": 1,
+        "full_lap_max_ms": 162
+      },
+      "wet30signsb": {
+        "commit": "5d1b26fa5a1e43513f1f16c20a7ec57ffb0e9fc9",
+        "frames_in_window": 840,
+        "max_ms": 23,
+        "p99_ms": 20,
+        "over50": 0,
+        "full_lap_links": 0,
+        "full_lap_compilations": 0,
+        "full_lap_over50": 0,
+        "full_lap_max_ms": 25
+      }
+    }
+  }
+}

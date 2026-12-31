@@ -1,0 +1,6 @@
+1774 seat before {'on': 149.807, 'off': 23.11, 'again': 149.135, 'response': 126.36, 'repeat': 0.672, 'over215': 15.41} after {'on': 55.069, 'off': 48.188, 'again': 54.561, 'response': 6.627, 'repeat': 0.508, 'over215': 2.07}
+1774 lane response delta 0.0
+1812 seat before {'on': 131.378, 'off': 19.772, 'again': 131.36, 'response': 111.597, 'repeat': 0.018, 'over215': 7.48} after {'on': 38.725, 'off': 38.542, 'again': 38.058, 'response': -0.151, 'repeat': 0.667, 'over215': 0.0}
+1812 lane response delta 0.0
+1836 lane response delta 0.0
+1856 lane response delta 0.0

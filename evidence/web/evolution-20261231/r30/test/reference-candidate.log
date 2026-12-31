@@ -1,0 +1,4 @@
+RUN TRK-15 gt time 208433 valid true splits [59416, 140150] hits 0 resets 0 max step 1 min lateral margin 1.13130429267883
+RUN TRK-15 tofu time 211366 valid true splits [60149, 141933] hits 0 resets 0 max step 1 min lateral margin 1.57069650650024
+RUN TRK-15-REV gt time 208316 valid true splits [71716, 152416] hits 0 resets 0 max step 1 min lateral margin 1.28160622596741
+RUN TRK-15-REV tofu time 211150 valid true splits [72866, 154466] hits 0 resets 0 max step 1 min lateral margin 1.65024891853333

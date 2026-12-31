@@ -1,0 +1,55 @@
+{
+  "previous": 26145780,
+  "current": 26438900,
+  "added": 293120,
+  "payload": {
+    "game/assets/models/trk15_arcades.res": {
+      "bytes": 1894946,
+      "sha256": "d25dd5e1d2473f0e8b9d3da74c9a29b55fac436577fdaf901876822af166bd0a"
+    },
+    "game/assets/models/trk15_district.res": {
+      "bytes": 11949782,
+      "sha256": "8a7bf0c73ba2e6fd8362c8cee08d3bc2107e7428f3656a5a514237e8a60c03b4"
+    },
+    "game/assets/models/trk15_dusk_facets.res": {
+      "bytes": 1759381,
+      "sha256": "36b186d98198a88c096901a2c63f178a6ea7753827aa9b61c05b66d7d1046ceb"
+    },
+    "game/assets/models/trk15_facets.res": {
+      "bytes": 2052529,
+      "sha256": "9e173f1434906ccb03df76d794fd4623da149123d147c0d22f03be88a34ece26"
+    },
+    "game/assets/models/trk15_landmarks.res": {
+      "bytes": 2198761,
+      "sha256": "14e8a0425329116da2f5e69431117229073634d34d082e1cbe9523f24277a6dd"
+    },
+    "game/assets/models/trk15_light.res": {
+      "bytes": 1287063,
+      "sha256": "6e6707a6efb3e8fead59c5d2af3d97e58eb62e60ea2887c211cbe840ba376f18"
+    },
+    "game/assets/models/trk15_lit_facets.res": {
+      "bytes": 1350033,
+      "sha256": "9b605f08012e1d2a7645543437c8da9f6b8f1e929c44c6029cb80425072259ad"
+    },
+    "game/assets/models/trk15_porches.res": {
+      "bytes": 1308435,
+      "sha256": "c68844fc82aed5c31974665163f95057c19e690d42ca09daed1fbc41899e6ded"
+    },
+    "game/assets/models/trk15_sun_dawn.res": {
+      "bytes": 288428,
+      "sha256": "37d8e03ba1c9f82b0f608441a7683e4a8cd01117aee8d3d84c27dd88fa64380b"
+    },
+    "game/assets/models/trk15_sun_day.res": {
+      "bytes": 273969,
+      "sha256": "811b0627e7fb1fa8c6c67724adf854e9a35d027813a3124746c67df7617f6ef3"
+    },
+    "game/assets/models/trk15_sun_dusk.res": {
+      "bytes": 130453,
+      "sha256": "d77abf595c56a55b91e44d8fa7e75fa8895e52de28187a5400b8d3a37bad52ff"
+    },
+    "game/assets/models/trk15_woods.res": {
+      "bytes": 69488,
+      "sha256": "33f9b62d592057d1f2e4f5e3d7170b0b4b32385ba481ede0a60ba9dab6a11d84"
+    }
+  }
+}

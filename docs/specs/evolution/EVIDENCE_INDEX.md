@@ -293,3 +293,9 @@
 ### R28 · 街區、全圈與交付
 
 [原始問題及取捨](../../../evidence/web/evolution-20261230/r28/SPEC.md) · [同位置圖片與結果](../../../evidence/web/evolution-20261230/r28/README.md) · [塔身](../../../evidence/web/evolution-20261230/r28/test/tower-final.json) · [藝園](../../../evidence/web/evolution-20261230/r28/test/garden.json) · [完整圈](../../../evidence/web/evolution-20261230/r28/test/laps.json) · [新舊版本交接](../../../evidence/web/evolution-20261230/r28/lean/update/launcher.json) · [圖集 WebKit](../../../evidence/web/evolution-20261230/r28/lean/gallery/webkit.json) · [圖集 Chromium](../../../evidence/web/evolution-20261230/r28/lean/gallery/chromium.json) · [上一版公開站覆核](../../../evidence/web/evolution-20261230/r27/pages/README.md)。
+
+### R29–30 · 葡京彎及賽事布置
+
+[R28 上線換版](../../../evidence/web/evolution-20261230/r28/pages/handoff/handoff.json) · [R29 看台與頭燈](../../../evidence/web/evolution-20261230/r29/README.md) · [R30 規格](../../../evidence/web/evolution-20261231/r30/SPEC.md) · [正反同角度對照](../../../evidence/web/evolution-20261231/r30/README.md) · [路面](../../../evidence/web/evolution-20261231/r30/test/check_guia_apron-5d1b26fa.log) · [橋面](../../../evidence/web/evolution-20261231/r30/test/check_guia_screens-5d1b26fa.log) · [沿街](../../../evidence/web/evolution-20261231/r30/test/check_guia_track_boards-5d1b26fa.log) · [日出](../../../evidence/web/evolution-20261231/r30/test/dawn-new.log) · [回歸](../../../evidence/web/evolution-20261231/r30/test/regression-5d1b26fa.log)
+
+[路牌首次出現的時間段](../../../evidence/web/evolution-20261231/r30/test/approach.json) · [全圈晴天及夜雨](../../../evidence/web/evolution-20261231/r30/test/laps.json) · [長幀及主機負載](../../../evidence/web/evolution-20261231/r30/test/stalls.json) · [正反跑預繪](../../../evidence/web/evolution-20261231/r30/test/verified-preload.json)

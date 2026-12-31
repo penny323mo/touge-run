@@ -1,0 +1,3 @@
+FAIL  test_road_sun.gd::test_guia_wrap_and_shadow_witnesses  (88.0 ms)
+      ✗ the western viaduct shadow has moved away at dawn
+T1 SUMMARY: 277 PASS / 278 RUN / 1 FAIL

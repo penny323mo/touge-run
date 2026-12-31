@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+34a3b94d","built_utc":"2026-12-31T02:10:58Z","commit":"34a3b94d040b4e39d36062f95067aa91353eb16d","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_34a3b94d_1798683059121985000/","version":"0.1.0-m0"}
+[timing] frame 1: 461 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 470 ms after _ready start, - ms after START, this frame 16 ms
+Cue forward station 1809.70502164644 speed 42.6407680553759 guide 0.0
+Cue forward station 1829.70176221712 speed 42.5864914748654 guide 0.0
+Cue forward station 1843.6994806166 speed 42.3837001465857 guide 0.0
+Hotel arc rev false station 1911.6883985569 beyond former wall 1.23021507263184 whole car outside m 10.8101159731547 contacts 0 air 0 off 0
+Straight 90 km/h x -688.6396484375 z -295.831878662109 deepest 688.631652832031 air 0 hits 0 progress span 0 clock 3.68333333333332
+Return (-638.9603, 3.5902, -295.7986) v -5.99726968371863
+Exit sunlight 130 (-709.8185, 3.729739, -295.831) shadow 0.0
+Straight 130 km/h x -709.818542480469 z -295.830963134766 deepest 709.812438964844 air 0 hits 0 progress span 0 clock 3.99999999999999
+Recover (-621.0037, 3.550023, -295.8415) penalties 1
+Straight 160 km/h x -729.465698242188 z -295.830047607422 deepest 729.459045410156 air 0 hits 0 progress span 0 clock 4.31666666666666
+Recover (-621.0037, 3.548265, -295.8415) penalties 1
+Exit sunlight 181 (-742.2956, 3.636586, -295.8295) shadow 0.0
+Straight 181 km/h x -742.295593261719 z -295.829498291016 deepest 742.289611816406 air 0 hits 0 progress span 0 clock 4.51666666666666
+Recover (-621.0037, 3.548265, -295.8415) penalties 1
+Contact steer 0.0 at (-767.9672, 3.591907, -295.8345)
+Contact steer 1.0 at (-684.5347, 3.747093, -296.4552)
+Contact steer -1.0 at (-721.1486, 3.705233, -286.2854)
+Rejoin rev false distance 11.9980443424072 spawn (-621.0299, 3.542586, -295.8415)
+Continued 125.979465595277 hits 0
+[TougeRun] boot {"build_id":"0.1.0-m0+34a3b94d","built_utc":"2026-12-31T02:10:58Z","commit":"34a3b94d040b4e39d36062f95067aa91353eb16d","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_34a3b94d_1798683059121985000/","version":"0.1.0-m0"}
+[timing] frame 1: 499 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 505 ms after _ready start, - ms after START, this frame 16 ms
+Cue reverse station 1897.69068015743 speed 42.3766918028886 guide 0.0
+Cue reverse station 1879.69361364382 speed 42.2980268427734 guide 0.0
+Cue reverse station 1865.69589524434 speed 42.5882590677809 guide 0.0
+Hotel arc rev true station 1801.70632541817 beyond former wall 1.84738254547119 whole car outside m 19.4561580181122 contacts 0 air 0 off 0
+Rejoin rev true distance 11.9980443424074 spawn (-654.3693, 3.780458, -324.9134)
+Continued 125.979465595277 hits 0
+RUNOFF errors 0

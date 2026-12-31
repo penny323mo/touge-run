@@ -1,0 +1,251 @@
+{
+ "pitWall": [
+  "15",
+  26,
+  "day"
+ ],
+ "pitBend": [
+  "15",
+  112,
+  "day"
+ ],
+ "flyOver": [
+  "15",
+  1309,
+  "day"
+ ],
+ "green": [
+  "15",
+  1345,
+  "day"
+ ],
+ "guia": [
+  "15",
+  1376,
+  "day"
+ ],
+ "tower": [
+  "15",
+  1407,
+  "day"
+ ],
+ "hotel": [
+  "15",
+  1691,
+  "day"
+ ],
+ "motors": [
+  "15",
+  1765,
+  "day"
+ ],
+ "fork": [
+  "15",
+  1818,
+  "day"
+ ],
+ "open": [
+  "15",
+  1837,
+  "day"
+ ],
+ "apex": [
+  "15",
+  1850,
+  "day"
+ ],
+ "gold": [
+  "15",
+  1871,
+  "day"
+ ],
+ "uphill": [
+  "15",
+  2038,
+  "day"
+ ],
+ "melco": [
+  "15",
+  4609,
+  "day"
+ ],
+ "exit": [
+  "15",
+  4621,
+  "day"
+ ],
+ "wetTower": [
+  "15",
+  1398,
+  "night",
+  "rain",
+  ""
+ ],
+ "nightGate": [
+  "15",
+  1315,
+  "night",
+  "clear",
+  ""
+ ],
+ "downpour": [
+  "15",
+  1830,
+  "night",
+  "rain",
+  ""
+ ],
+ "rainExit": [
+  "15",
+  1868,
+  "night",
+  "rain",
+  ""
+ ],
+ "returnLights": [
+  "15",
+  4250,
+  "night",
+  "clear",
+  "&dir=rev"
+ ],
+ "hairpin": [
+  "15",
+  4600,
+  "night",
+  "clear",
+  ""
+ ],
+ "returnFly": [
+  "15",
+  4778,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "returnGuia": [
+  "15",
+  4708,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "returnLisboa": [
+  "15",
+  4222,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "returnMelco": [
+  "15",
+  1465,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "budget": [
+  "15",
+  1832,
+  "day",
+  "clear",
+  "&quality=low"
+ ],
+ "early": [
+  "15",
+  1790,
+  "day",
+  "clear",
+  ""
+ ],
+ "brake": [
+  "15",
+  1802,
+  "day",
+  "clear",
+  ""
+ ],
+ "turnHere": [
+  "15",
+  1826,
+  "day",
+  "clear",
+  ""
+ ],
+ "returnFar": [
+  "15",
+  4190,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "returnBraking": [
+  "15",
+  4210,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "returnApex": [
+  "15",
+  4240,
+  "day",
+  "clear",
+  "&dir=rev"
+ ],
+ "returnWet": [
+  "15",
+  4216,
+  "night",
+  "rain",
+  "&dir=rev"
+ ],
+ "nightEntry": [
+  "15",
+  1802,
+  "night",
+  "rain",
+  ""
+ ],
+ "apexAlt": [
+  "15",
+  1844,
+  "day"
+ ],
+ "uphillAlt": [
+  "15",
+  2044,
+  "day"
+ ],
+ "rainExitAlt": [
+  "15",
+  1871,
+  "night",
+  "rain",
+  ""
+ ],
+ "returnLightsAlt": [
+  "15",
+  4256,
+  "night",
+  "clear",
+  "&dir=rev"
+ ],
+ "turnInRain": [
+  "15",
+  1818,
+  "night",
+  "rain",
+  ""
+ ],
+ "parkExit": [
+  "15",
+  1890,
+  "day"
+ ],
+ "firstClimb": [
+  "15",
+  2022,
+  "day"
+ ]
+}

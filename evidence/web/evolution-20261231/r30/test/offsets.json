@@ -1,0 +1,72 @@
+{
+  "apex": {
+    "before": [
+      -645.87,
+      3.62,
+      -301.06
+    ],
+    "after": [
+      -645.91,
+      3.62,
+      -301.11
+    ],
+    "distance_m": 0.06403124237431464,
+    "reason": "excluded: stopped pose differs"
+  },
+  "uphill": {
+    "before": [
+      -652.07,
+      6.98,
+      -479.21
+    ],
+    "after": [
+      -652.07,
+      6.98,
+      -479.22
+    ],
+    "distance_m": 0.010000000000047748,
+    "reason": "excluded: stopped pose differs"
+  },
+  "rainExit": {
+    "before": [
+      -653.28,
+      3.72,
+      -317.02
+    ],
+    "after": [
+      -653.28,
+      3.72,
+      -317.01
+    ],
+    "distance_m": 0.009999999999990905,
+    "reason": "excluded: stopped pose differs"
+  },
+  "returnLights": {
+    "before": [
+      -644.29,
+      3.61,
+      -299.92
+    ],
+    "after": [
+      -644.29,
+      3.61,
+      -299.93
+    ],
+    "distance_m": 0.009999999999990905,
+    "reason": "excluded: stopped pose differs"
+  },
+  "uphillAlt": {
+    "before": [
+      -647.44,
+      7.24,
+      -483.01
+    ],
+    "after": [
+      -647.44,
+      7.24,
+      -483.02
+    ],
+    "distance_m": 0.009999999999990905,
+    "reason": "excluded: stopped pose differs"
+  }
+}

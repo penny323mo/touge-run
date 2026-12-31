@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M6
+
+Downlights [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+[TougeRun] boot {"build_id":"0.1.0-m0+a3b6295f","built_utc":"2026-12-31T00:49:56Z","commit":"a3b6295f50aeee2c277fd1690a796e0e2eea6278","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_a3b6295f_1798678196922722000/","version":"0.1.0-m0"}
+[timing] frame 1: 443 ms after _ready start, - ms after START, this frame 150 ms
+Checking 1024 seats on macOS
+Tier day reverse false static 1 seated 1 grid 8
+[TougeRun] boot {"build_id":"0.1.0-m0+a3b6295f","built_utc":"2026-12-31T00:49:56Z","commit":"a3b6295f50aeee2c277fd1690a796e0e2eea6278","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_a3b6295f_1798678196922722000/","version":"0.1.0-m0"}
+[timing] frame 1: 364 ms after _ready start, - ms after START, this frame 32 ms
+Checking 1024 seats on macOS
+Tier night reverse true static 1 seated 1 grid 8
+Guia tier failures 0

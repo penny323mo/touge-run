@@ -1,0 +1,55 @@
+{
+  "previous": 26145780,
+  "current": 26833956,
+  "added": 688176,
+  "payload": {
+    "game/assets/models/trk15_arcades.res": {
+      "bytes": 1902290,
+      "sha256": "5fbf009e858011e58c7934e123f17f2aadcbfa2f93a061c973b6dd0ab8928bab"
+    },
+    "game/assets/models/trk15_district.res": {
+      "bytes": 12309319,
+      "sha256": "81fd9830e04f630fe8b97b4562aa38215abf5606df602e2f0411fc90edd095c1"
+    },
+    "game/assets/models/trk15_dusk_facets.res": {
+      "bytes": 1766313,
+      "sha256": "e6d20634dabe75921d8f7ee3d7344c91128cc295019329e0d84827ab297d19cd"
+    },
+    "game/assets/models/trk15_facets.res": {
+      "bytes": 2060813,
+      "sha256": "2fc4e13cf1eebb2e2b65c90a14bba25a4c3a0001d4035fed3f44980e2393e1df"
+    },
+    "game/assets/models/trk15_landmarks.res": {
+      "bytes": 2198761,
+      "sha256": "14e8a0425329116da2f5e69431117229073634d34d082e1cbe9523f24277a6dd"
+    },
+    "game/assets/models/trk15_light.res": {
+      "bytes": 1288462,
+      "sha256": "2916abc1456edf619b710f32e43602a943c477a3716aecda28501a82e3e6cb7b"
+    },
+    "game/assets/models/trk15_lit_facets.res": {
+      "bytes": 1354565,
+      "sha256": "42dc28afbcde81bcef6428b46481e55d6e5288c8d151c0de64efacbaab621fe2"
+    },
+    "game/assets/models/trk15_porches.res": {
+      "bytes": 1310780,
+      "sha256": "5389cf65c00eb308293aae7887574b412d34c9d0b7fac8538a1e06a852ba67be"
+    },
+    "game/assets/models/trk15_sun_dawn.res": {
+      "bytes": 285981,
+      "sha256": "34dd41bbae48455834ae705b213811eb9fa5ea2ad79795ea0ed6454c30907aff"
+    },
+    "game/assets/models/trk15_sun_day.res": {
+      "bytes": 280407,
+      "sha256": "f95072b541ac912e68a9fa13048dbb32b4d3e2a63f909f4509e9b00b9f3e10d8"
+    },
+    "game/assets/models/trk15_sun_dusk.res": {
+      "bytes": 130490,
+      "sha256": "72d0509c836a2fa86e85790bc465822ef7d4311e361fdd772a09d6b6b6347f26"
+    },
+    "game/assets/models/trk15_woods.res": {
+      "bytes": 70184,
+      "sha256": "ca78974361fdbce5e34dcf7a20b322beb3d5ccd91856a9891e122621fac33988"
+    }
+  }
+}

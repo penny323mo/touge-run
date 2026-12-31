@@ -1,0 +1,569 @@
+{
+  "day-bridge1": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -110.059997558594,
+      5.44000005722046,
+      -297.0
+    ],
+    "fov": 50.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -157.369995117188,
+      8.0600004196167,
+      -295.769989013672
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "ce32e1550ee010a9033549e8c1e700b9cd3cfcb77bfa20bf0227f3fa42789611",
+      "07c9cc29cffe3b8c45cfd42ea288d4eac0de81e6800a9c29f246087984e48a93"
+    ]
+  },
+  "day-bridge2": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -174.809997558594,
+      5.53999996185303,
+      -297.019989013672
+    ],
+    "fov": 52.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -226.0,
+      8.32999992370605,
+      -295.820007324219
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "deea46530090f74209248f64efba3e5576110c7617af023fdde0bad55824eada",
+      "ee83738aa06c7c1ca7986539acc49ff6939757a129c4c22208241112d7a45b07"
+    ]
+  },
+  "day-cross": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -212.580001831055,
+      5.38000011444092,
+      -295.839996337891
+    ],
+    "fov": 53.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -151.0,
+      6.73000001907349,
+      -294.579986572266
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "8d83a2a05b1b860a80aa79589da39a10dcc9eb22bf1d57ae359a72e654b95ca2",
+      "ab63feb148bcdd748656db20bbd048c40d9aff3d5a4030ccf49318241511c049"
+    ]
+  },
+  "day-crosswalk": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -652.200012207031,
+      5.40999984741211,
+      -323.5
+    ],
+    "fov": 66.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -661.799987792969,
+      4.44000005722046,
+      -294.720001220703
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "3ec58a54ba3e0ea42243e8ca1c379bf6afc8a7f274472561a2efd169d02e5f9e",
+      "cbc8aa785381a1e7ab2d01507e9d283244d1e8e0d964ad979113dc209a235c87"
+    ]
+  },
+  "day-diverge": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -632.0,
+      21.1700000762939,
+      -288.0
+    ],
+    "fov": 48.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -659.0,
+      3.65000009536743,
+      -299.339996337891
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "f8ce12e9c8cdf88921437fca8099365cc9b28ae7e70db6e45cd1b0c3ea598651",
+      "8dc984cf758679ed8ab969c71647a1888a40a361950202f18e52ea0e97dc0d26"
+    ]
+  },
+  "day-end": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -713.0,
+      5.65000009536743,
+      -289.0
+    ],
+    "fov": 65.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -757.0,
+      3.24000000953674,
+      -288.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "6115a90a7e7d52a989937446766389cf970f58912c048cd088439e9aad0693ec",
+      "30c0aa0b38bba4231ac4636782e5f819b44ba0aaabf69764126caa2e2b644fc6"
+    ]
+  },
+  "day-fork": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -618.0,
+      5.51000022888184,
+      -295.820007324219
+    ],
+    "fov": 54.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -654.0,
+      4.21999979019165,
+      -295.480010986328
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "bf1a82438176c909d6ab556a588ee67cfbb1e064feb1e7c6647a1c0a00260860",
+      "7789f6a78a3eabcf9e84dc3313d6b0b81435723b899e1904efb7878a94d3fbc9"
+    ]
+  },
+  "day-mouth": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -642.0,
+      6.26000022888184,
+      -295.119995117188
+    ],
+    "fov": 60.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -695.0,
+      4.19999980926514,
+      -294.399993896484
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "7acfcaff7ebfe7468a4a7a491d2c281213fd46c275e395aaea1d4e319aaaa7f0",
+      "d0e8a9cd1f912727c4797d172377ff55c06ecc207723cab4ce707403bda1b0ea"
+    ]
+  },
+  "day-over": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -693.0,
+      121.0,
+      -290.0
+    ],
+    "fov": 52.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -693.0,
+      3.40000009536743,
+      -290.100006103516
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "6dc2b9c6ca845fa2c272ba06efb63528a8834aad342b5727a6d96b3910b24237",
+      "972154a6300c36a44ae3647e80dbec164c1d334e19feb847afb82906fa55c6d9"
+    ]
+  },
+  "day-packs": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -762.900024414062,
+      5.8899998664856,
+      -291.619995117188
+    ],
+    "fov": 60.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -770.0,
+      4.03000020980835,
+      -289.339996337891
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "b49b8c4adf62df11c444592df4402af8f83ffb7f0300d62826683f56fbaf7ab6",
+      "2c019d29ce38a5eed992e7fa65e90bdda05a278c7b1eaf6618066738288a47a5"
+    ]
+  },
+  "day-radius": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -659.0,
+      82.0,
+      -302.75
+    ],
+    "fov": 41.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -659.0,
+      3.74000000953674,
+      -302.850006103516
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "cfd610252529af11c2b07072bcfdacc1c169e65ec70f1c5b3302ccffa9822e6b",
+      "a85f3f81bd7056fc7ce2202afaee240e781c4293cfbf2f6533e644fe808e2d5c"
+    ]
+  },
+  "day-return": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -698.75,
+      5.51999998092651,
+      -291.649993896484
+    ],
+    "fov": 53.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -621.0,
+      5.6100001335144,
+      -296.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "afb48d3b185edf9ea468119ea2652d8a8d2270628aa92ce09231971f28e1fd28",
+      "56bf6e01ca69986dd512099ce3369164f5d3c31b063c99d9b259087e76ec6c4e"
+    ]
+  },
+  "day-sign": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -610.0,
+      5.28000020980835,
+      -294.600006103516
+    ],
+    "fov": 61.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -645.0,
+      9.51000022888184,
+      -304.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "81f4a7e788723e1228b77333f5d4ee275a84df0bf92de35f1cd7a077bccefa37",
+      "f99fb8c93a13d18b480befd010d1cf1e8c0bebbda6c2bfb49ec8b97d1dde17d0"
+    ]
+  },
+  "day-stop": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -752.0,
+      5.55000019073486,
+      -291.859985351562
+    ],
+    "fov": 60.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -686.0,
+      3.6800000667572,
+      -292.299987792969
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "9404150bd5d372e83c9985394d9ff00431f108bae38469ca80bb154c1e54680b",
+      "c60f9616bf6f57403fef96c58bbfd824319fc6a207e78a5952ee5f0eca68d358"
+    ]
+  },
+  "day-tower": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -673.0,
+      8.8100004196167,
+      -286.619995117188
+    ],
+    "fov": 61.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -659.0,
+      5.32000017166138,
+      -313.109985351562
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "058ee785ddfd931711c5123a1887f431e33ad138f97bfe7639e5fbaa939a01a5",
+      "60d0f59d7bfcff97468a44127a62733c32399d36b616020e92800d78b628a71b"
+    ]
+  },
+  "day-verge": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -638.400024414062,
+      6.82999992370605,
+      -297.839996337891
+    ],
+    "fov": 62.0,
+    "height": 1090,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -661.0,
+      5.09999990463257,
+      -306.390014648438
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "371961ae9bd159001259c6d0c2715c285689ad87cd7ff5420a13b4d847ba850e",
+      "05b677760f3a233fcdafe3d38d31279b176f88503d4d90d7006e4cfff5fe55f5"
+    ]
+  },
+  "night-bridge1": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -110.059997558594,
+      5.44000005722046,
+      -297.0
+    ],
+    "fov": 50.0,
+    "height": 1090,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -157.369995117188,
+      8.0600004196167,
+      -295.769989013672
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "5bf526999068bba372f9a1bff84ddfc457b9c8e6029cc26b9bbb937abe6c4b8e",
+      "f15833f45a40ba854524b3a0ebdaec20cb16908702444a8822960400112f9515"
+    ]
+  },
+  "night-bridge2": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -174.809997558594,
+      5.53999996185303,
+      -297.019989013672
+    ],
+    "fov": 52.0,
+    "height": 1090,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -226.0,
+      8.32999992370605,
+      -295.820007324219
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "64451f5692f910d2f298593da2b36f65f8c91b7a36bc5d83e991dda3c149fc61",
+      "bf3b9823df519817e1d71428d1819661ae573bdb1f3fac3b5a408423b78d2aa2"
+    ]
+  },
+  "night-end": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -713.0,
+      5.65000009536743,
+      -289.0
+    ],
+    "fov": 65.0,
+    "height": 1090,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -757.0,
+      3.24000000953674,
+      -288.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "d2130aec46112951cdd38e10707a7a80ba82abfc9fca31d461d957ad71c93373",
+      "0a4e24c6e1654a213cbdda374e3bfc25599ee8566475cf2cdc4b8583ca0d9f26"
+    ]
+  },
+  "night-fork": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -618.0,
+      5.51000022888184,
+      -295.820007324219
+    ],
+    "fov": 54.0,
+    "height": 1090,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -654.0,
+      4.21999979019165,
+      -295.480010986328
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "d37fa19b8231d0a8f95d065f318d5ab2fe15df51542107855d2886faae8e2a8b",
+      "9226ae5c78d0aec30d96571f0e7c3635cb026d2c13d7ad0237093aae117f2ebf"
+    ]
+  },
+  "night-mouth": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -642.0,
+      6.26000022888184,
+      -295.119995117188
+    ],
+    "fov": 60.0,
+    "height": 1090,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -695.0,
+      4.19999980926514,
+      -294.399993896484
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "b6ea129db3a0a90b3816a81dc2b249cdb05edf56b88d304b785f78e4ef5c23ee",
+      "f3cb448cd5ff1fff722e7af8dadc7ad80cb1dde384cf5929d5a6a5b9a5eb5c28"
+    ]
+  }
+}

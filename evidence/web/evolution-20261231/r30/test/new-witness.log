@@ -1,0 +1,7 @@
+PASS  test_road_sun.gd::test_sun_maps_match_each_course_and_time_of_day  (123.0 ms)
+PASS  test_road_sun.gd::test_guia_wrap_and_shadow_witnesses  (62.7 ms)
+PASS  test_road_sun.gd::test_road_and_body_share_shadow_in_reverse_and_on_later_laps  (18.3 ms)
+PASS  test_road_sun.gd::test_no_double_exposure_when_direct_sun_is_absent  (0.5 ms)
+PASS  test_road_sun.gd::test_dawn_keeps_saved_choices_and_uses_an_independent_low_sun  (0.2 ms)
+PASS  test_road_sun.gd::test_one_celestial_frame_for_sky_water_glass_and_traffic  (423.3 ms)
+T1 SUMMARY: 278 PASS / 278 RUN / 0 FAIL

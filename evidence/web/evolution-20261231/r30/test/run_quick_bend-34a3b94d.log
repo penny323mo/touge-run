@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+34a3b94d","built_utc":"2026-12-31T02:10:58Z","commit":"34a3b94d040b4e39d36062f95067aa91353eb16d","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_34a3b94d_1798683059121985000/","version":"0.1.0-m0"}
+[timing] frame 1: 406 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 411 ms after _ready start, - ms after START, this frame 16 ms
+QUICK TRK-15 T3 launch 1745.71545182027 gates 1825.70241410298 1873.69459147261 full attempt { "begin": 48833, "entry": 81, "low": 45, &"exit": 68, &"ms": 2966 } practice { "begin": 16, "entry": 43, "low": 43, &"exit": 43, &"ms": 3917 } time 3933
+PB retained 3933 failed { "begin": 16, "entry": 81, "low": 45, &"exit": 68, &"ms": 2950 } new best 2966
+QUICK errors 0

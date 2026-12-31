@@ -1,0 +1,77 @@
+{
+  "site": "https://penny323mo.github.io/touge-run/",
+  "current": "g_26f0a3a3_1798650709353909000",
+  "fallback": "g_e2cf9685_1798645760279022000",
+  "removed": [
+    {
+      "path": "guia/4ff340babce7e24d1111.mp4",
+      "previous_bytes": 21243784,
+      "status": 404
+    },
+    {
+      "path": "guia/5d75bda771ef9dffac76.mp4",
+      "previous_bytes": 23226084,
+      "status": 404
+    },
+    {
+      "path": "guia/810e732603f867a82852.mp4",
+      "previous_bytes": 25193441,
+      "status": 404
+    },
+    {
+      "path": "guia/fecc0d5657d3e03e7aaf.mp4",
+      "previous_bytes": 25852876,
+      "status": 404
+    },
+    {
+      "path": "macau-gt.mp4",
+      "previous_bytes": 94509424,
+      "status": 404
+    },
+    {
+      "path": "macau-reflections.mp4",
+      "previous_bytes": 37549365,
+      "status": 404
+    },
+    {
+      "path": "macau-streets.mp4",
+      "previous_bytes": 94487271,
+      "status": 404
+    },
+    {
+      "path": "passes/31ca8abaed6d2700c2b4.mp4",
+      "previous_bytes": 5789654,
+      "status": 404
+    },
+    {
+      "path": "passes/45b72da419628f0eb07f.mp4",
+      "previous_bytes": 5792973,
+      "status": 404
+    },
+    {
+      "path": "passes/a09a5b361ab2638caf4a.mp4",
+      "previous_bytes": 5793875,
+      "status": 404
+    },
+    {
+      "path": "passes/d5d116e0fef2291d89dc.mp4",
+      "previous_bytes": 5796885,
+      "status": 404
+    },
+    {
+      "path": "sunset/b0aff7174bff59617679.mp4",
+      "previous_bytes": 4640481,
+      "status": 404
+    },
+    {
+      "path": "sunset/d663ca590286bc54eb3f.mp4",
+      "previous_bytes": 6578667,
+      "status": 404
+    },
+    {
+      "path": "views/fb0b1d8a1d264101bde0.mp4",
+      "previous_bytes": 10308950,
+      "status": 404
+    }
+  ]
+}

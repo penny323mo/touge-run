@@ -1,0 +1,21 @@
+LISBOA reverse false distances [150, 100, 50]
+SCREEN posts 3031 gap intrusions 0 section errors 0
+PANELS TRK-15 gt gates [1, 0, 2, 3] signal (999.5756, 9.156328, -725.0901) finish (1053.333, 9.349091, -720.0737)
+RUN TRK-15 gt time 208433 valid true splits [59416, 140150] hits 0 resets 0 max step 1 min lateral margin 1.13130429267883
+GRID [3, 2, 1, 0] restart 2
+SCREEN posts 3031 gap intrusions 0 section errors 0
+PANELS TRK-15 tofu gates [1, 0, 2, 3] signal (999.5756, 9.156328, -725.0901) finish (1053.333, 9.349091, -720.0737)
+RUN TRK-15 tofu time 211366 valid true splits [60149, 141933] hits 0 resets 0 max step 1 min lateral margin 1.57069650650024
+GRID [3, 2, 1, 0] restart 2
+LISBOA reverse true distances [100, 50]
+SCREEN posts 3031 gap intrusions 0 section errors 0
+PANELS TRK-15-REV gt gates [1, 0, 2, 3] signal (1150.892, 9.006659, -710.972) finish (1097.135, 9.305342, -715.9872)
+RUN TRK-15-REV gt time 208316 valid true splits [71716, 152416] hits 0 resets 0 max step 1 min lateral margin 1.28160622596741
+GRID [3, 2, 1, 0] restart 2
+SCREEN posts 3031 gap intrusions 0 section errors 0
+PANELS TRK-15-REV tofu gates [1, 0, 2, 3] signal (1150.892, 9.006659, -710.972) finish (1097.135, 9.305342, -715.9872)
+RUN TRK-15-REV tofu time 211150 valid true splits [72866, 154466] hits 0 resets 0 max step 1 min lateral margin 1.65024891853333
+GRID [3, 2, 1, 0] restart 2
+NIGHT reverse false RG8 atlas (1536.0, 1536.0)
+NIGHT reverse true RG8 atlas (1536.0, 1536.0)
+GUIA errors 0

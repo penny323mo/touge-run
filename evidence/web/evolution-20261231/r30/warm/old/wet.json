@@ -1,0 +1,83 @@
+{
+  "engine": "27.2",
+  "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&s=1312&time=night&weather=rain",
+  "game": "2026-12-31T02:10:58Z",
+  "start": 0.213,
+  "end": 0.3354,
+  "before": 328,
+  "while_driving": [
+    {
+      "progress": 0.2503,
+      "time_ms": 8434,
+      "fingerprints": [
+        "804da87dc24ae5d3e98efb15638f7c0f3efa30322098cfa8d43bba89953a333a",
+        "b2381a494b44383fad18f6fdafaab1620979c1208732de334de7fc84c2f5abe4"
+      ]
+    },
+    {
+      "progress": 0.2503,
+      "time_ms": 8434,
+      "fingerprints": [
+        "89d3ba90c5e5594433e1d780f882961db493f31b674461798caec28dc552e0f4",
+        "69388746d6d5ed31cd1c8015b2773b4955bd76ac1667a5d28bea27dace7460ed"
+      ]
+    },
+    {
+      "progress": 0.2503,
+      "time_ms": 8434,
+      "fingerprints": [
+        "cd5c862e5ae7309e6873054e68762d20ed5306e477d0c8e064c9486b3ca5fb8b",
+        "eb5c12c212cdbff49690ea9621e58bc304c11de70edca58c3d7dd02b29de2916"
+      ]
+    },
+    {
+      "progress": 0.2503,
+      "time_ms": 8434,
+      "fingerprints": [
+        "70e722dc4eecadff2327cfb969ca1f3dbd8d1c0d9174faf8b53e73ff776be07b",
+        "7fd31a989cbc9220a242ca8cec44c8a37d3f58d86be1cd2ad63da8b8cbe73cf9"
+      ]
+    },
+    {
+      "progress": 0.2503,
+      "time_ms": 8434,
+      "fingerprints": [
+        "b172b93a6de7188a29bd9c5e6de39d6736ea1faf7b096e2f51dc061874fa8b3e",
+        "bfcc6d6f1960f0ef2bc2328b602583c35d0bba424c34ed448e771ab10aa31065"
+      ]
+    },
+    {
+      "progress": 0.2503,
+      "time_ms": 8434,
+      "fingerprints": [
+        "0886ddbf4d6d0080d9ee42ce00d38d5fbc5b70c50259ff9c9cb2af1c89f08530",
+        "922ece76bb00a1cd0253be3039124150d0f05a9950ee44052225bcd25daf3828"
+      ]
+    },
+    {
+      "progress": 0.2795,
+      "time_ms": 12699,
+      "fingerprints": [
+        "46ed3141de588738b5bcbde70a076d6572e478e10b7719a1d7c0a405cd4affe0",
+        "f3e2777720d3b9456a050188d6ada32a40516816086b750a4956b2f71405be1a"
+      ]
+    },
+    {
+      "progress": 0.2935,
+      "time_ms": 15099,
+      "fingerprints": [
+        "fc7ee3192a9b290fa1764b604ceba2e6d743fc3bafcf203466473712bf49055a",
+        "d7aff3a9ea5abbc5b59a16d9d2d684596e61ed1b470b325eff671775382e694c"
+      ]
+    },
+    {
+      "progress": 0.3036,
+      "time_ms": 18565,
+      "fingerprints": [
+        "748bef3502ff92d6cb14d61bb541309948e4dd7eabafe930e610da96f1772aaf",
+        "a5a89ee88108aa69094649038c3d99970c7f7ba9239d890ee87888dfe364e4cf"
+      ]
+    }
+  ],
+  "errors": []
+}
