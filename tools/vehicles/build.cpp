@@ -4,6 +4,9 @@
 #include "wheels.hpp"
 #include "fascia.hpp"
 #include "classic.hpp"
+#include "road_bodies.hpp"
+#include "open_wheel.hpp"
+#include "motorbike.hpp"
 #include <filesystem>
 #include <set>
 
@@ -133,6 +136,19 @@ int main(int argc, char **argv) {
                 v.p = v.p - Classic::hinge;
         writeCar(argv[1], "tofu", Classic::gear, classic.shell, classic.shadow(), classic.lamps,
                  Classic::hinge, -Classic::travel);
+        for (const auto &d : roadDesigns) {
+            demand(plates.insert(d.number).second, "duplicate road vehicle number");
+            RoadShell road(d);
+            road.build();
+            writeCar(argv[1], d.id, road.gear, road.body, road.caster(), road.film);
+        }
+        for (const auto &entry : openwheel::grids)
+            demand(plates.insert(entry.number).second, "duplicate race vehicle number");
+        openwheel::build(argv[1]);
+        demand(plates.insert(16).second, "duplicate MOTO R number");
+        Motorbike bike;
+        bike.build();
+        bike.write(argv[1]);
     } catch (const std::exception &e) {
         std::cerr << e.what() << "\n";
         return 1;

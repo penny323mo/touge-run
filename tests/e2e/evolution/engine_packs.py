@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
 import split_pck
 
 
-CARS = ('muscle', 'hyper', 'liner', 'coupe', 'sedan', 'pod')
+EXPANSION = ('sprint', 'roadster', 'apex', 'vector', 'kart', 'formula', 'grandprix', 'moto')
+CARS = ('muscle', 'hyper', 'liner', 'coupe', 'sedan', 'pod') + EXPANSION
 PREFIX = 'game/assets/audio/motors/'
 
 
@@ -43,13 +44,21 @@ def inspect(web, game, original):
         if len(data) > 96 * 1024 or data != (game / motors[0]['path']).read_bytes():
             raise ValueError('engine bytes do not match source')
         n = pack.stat().st_size
-        if n > base[pack.name]['bytes'] or digest(pack.read_bytes()) != current[pack.name]['sha256']:
-            raise ValueError('bad pack size or hash')
+        if car in EXPANSION:
+            # These packs did not exist in the eight-car release. Allow one
+            # 96 KiB note plus PCK headers, directory records and padding.
+            model = game / 'game/assets/models/cars' / car
+            budget = model.with_suffix('.scn').stat().st_size + model.with_name(car + '_shadow.res').stat().st_size
+            budget += 96 * 1024 + 1024
+        else:
+            budget = base[pack.name]['bytes']
+        if n > budget or n != current[pack.name]['bytes'] or digest(pack.read_bytes()) != current[pack.name]['sha256']:
+            raise ValueError('bad pack size or hash for ' + pack.name)
         seen.add(car)
-        print(car, len(data), n, base[pack.name]['bytes'])
+        print(car, len(data), n, budget)
     if seen != set(CARS):
         raise ValueError('missing full set of motors')
-    print(len(files), 'packs verified including base. Six model+motor pairs, zero unrelated motors.')
+    print(len(files), 'packs verified including base.', len(seen), 'model+motor pairs, zero unrelated motors.')
 
 
 if __name__ == '__main__':

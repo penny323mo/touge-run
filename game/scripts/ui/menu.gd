@@ -8,8 +8,8 @@ const GAME_SCENE := "res://game/scenes/boot/main.tscn"
 const ACCENT := Color(0.86, 0.12, 0.1)
 const AMBER := Color(0.95, 0.64, 0.07)       ## the road's centre line: the menu's second colour
 const INK := Color(0.045, 0.055, 0.075)      ## asphalt at dusk: panels and scrims
-const CAR_PITCH := 88.0                      ## row pitch of the car grid (2026-11-24: 76 gave 36 px tall buttons on a landscape phone)
-const CAR_STAT_PITCH := 20.0                 ## figure rows under the car list (car page)
+const CAR_PITCH := 90.0                      ## 82 high plus a gap between slanted plates
+const CAR_INFO := 90.0                       ## description, two pairs of ratings and colour caption
 const SLANT := 0.14                          ## every plate leans like a racing number board
 const BACKDROP_THEME := "mountain"            ## clear day: blue sky and clouds for the paint and glass to mirror
 const BACKDROP_SEED := 77
@@ -74,6 +74,11 @@ var _track_i: int = 0
 var _car_i: int = 0
 var _track_buttons: Array[Button] = []
 var _car_buttons: Array[Button] = []
+var _car_tabs: Array[Button] = []
+var _car_pages: Array[Array] = [[], []]      ## global catalogue indices, including inside each tab
+var _last_car: Array[int] = [-1, -1]
+var _class_choice: Dictionary[String, int] = {}
+var _can_drift := true
 var _map_pts: PackedVector2Array = PackedVector2Array()      ## the road raced (map units 0..1)
 var _map_all: PackedVector2Array = PackedVector2Array()      ## the whole road of the course, long version included (drawn faint)
 var _track_len: float = 0.0
@@ -336,7 +341,9 @@ func _aim_camera() -> void:
 		a = 0.0
 	var right := _spot_fwd.cross(Vector3.UP).normalized()
 	var direction := _spot_fwd * cos(a) + right * sin(a)
-	if page == Page.CAR and _orbit != null and _orbit.manual:
+	if page == Page.CAR and _orbit != null:
+		# Fit the moving roadside view to the same clear area as a manual drag.
+		# The parked angle from update_view already includes the camera swing.
 		_turntable.basis = _road_frame.rotated(_road_frame.y, _orbit.angle - a)
 		_bay.turn(_turntable)
 		var axis := (direction * cos(_orbit.elevation) + _road_frame.y * sin(_orbit.elevation)).normalized()
@@ -363,8 +370,13 @@ func _view_distance(frame: Basis) -> float:
 	var span := _orbit.size.x - (202.0 if full else 26.0)
 	var width := maxf(0.1, slope * span / maxf(1.0, _vp.size.y))
 	var height := slope * (0.719 if full else 0.695)
+	# In the portrait studio, the first rating bar sits 16 px above the
+	# footer. Leave room for the near bumper when the car is tilted.
+	var lower := slope * (1.0 - 1016.0 / size.y) if _phone_studio() else height
 	var shift := 0.0 if full else (size.x - _orbit.size.x) * slope / maxf(1.0, _vp.size.y)
-	var distance := 4.12 if full else 6.9
+	# Short vehicles and the shallow preview on a foldable need a closer lens.
+	var scale := clampf(_preview_half.z / 2.10, 0.60, 1.0)
+	var distance := (4.12 if full else (4.8 if _tall_car_page() else 5.7)) * scale
 	var basis := frame.transposed() * _turntable.basis
 	# Use the bonnet, roof and boot separately. A full-height box at
 	# the bumper made the head-on view look farther away than the side.
@@ -374,7 +386,7 @@ func _view_distance(frame: Basis) -> float:
 		var x := _preview_half.x if i & 1 else -_preview_half.x
 		var z := _preview_half.z if i & 2 else -_preview_half.z
 		var p := basis * Vector3(x, y + (0.118 if full else 0.0), z * (0.43 if roof else 1.0))
-		distance = maxf(distance, p.z + maxf(absf(p.x - shift * p.z) / width, absf(p.y) / height))
+		distance = maxf(distance, p.z + maxf(absf(p.x - shift * p.z) / width, absf(p.y) / (lower if p.y < 0.0 else height)))
 	return distance
 
 
@@ -382,7 +394,10 @@ func _process(delta: float) -> void:
 	if page != Page.CAR or not _orbit.manual:
 		_swing += delta * 0.22
 	if page == Page.CAR:
-		_orbit.update_view(delta, PARK_YAW + sin(_swing) * 0.5)
+		var park := PARK_YAW + sin(_swing) * 0.5
+		if _preview_half.z < 1.5:
+			park = 0.92 + sin(_swing) * 0.34
+		_orbit.update_view(delta, park)
 	_aim_camera()
 	if GameConfig.online:
 		_lobby_tick()
@@ -504,6 +519,69 @@ func _show_car_detail() -> void:
 	_place(_detail_button, Rect2(size.x - 370, 2, 171, 96 if _phone_studio() else 72))
 
 
+func _car_page(i: int) -> int:
+	return 0 if CarCatalog.class_id(_cars[i].id) == "classic" else 1
+
+
+func _build_car_picker() -> void:
+	for i in _cars.size():
+		var group := CarCatalog.class_id(_cars[i].id)
+		var tab := _car_page(i)
+		_car_pages[tab].append(i)
+		if _last_car[tab] < 0:
+			_last_car[tab] = i
+		if not _class_choice.has(group):
+			_class_choice[group] = i
+		var b := _button(_cars[i].name, 24)
+		b.clip_text = true
+		for state: String in ["normal", "hover", "pressed", "disabled"]:
+			b.get_theme_stylebox(state).content_margin_top = 23
+		b.draw.connect(_draw_car_number.bind(b, i, group))
+		b.pressed.connect(_select_car.bind(i))
+		_car_buttons.append(b)
+	for tab in _car_pages.size():
+		var b := _view_button("", _pick_car_page.bind(tab))
+		var active := b.get_theme_stylebox("normal").duplicate() as StyleBoxFlat
+		active.bg_color = Color("29313e")
+		active.border_color = AMBER
+		active.border_width_left = 0
+		active.border_width_bottom = 5
+		b.add_theme_stylebox_override("disabled", active)
+		b.add_theme_color_override("font_disabled_color", AMBER)
+		_car_tabs.append(b)
+
+
+func _draw_car_number(b: Button, i: int, group: String) -> void:
+	var caption := Loc.t(CarCatalog.class_label(group))
+	var ink := Color.WHITE if b.disabled else Color("bccde3")
+	var label := "%02d   /   %s" % [i + 1, caption]
+	b.draw_string(_font, Vector2(19, 29), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_font_size(_font, label, b.size.x - 34, 20, 16), ink)
+
+
+func _pick_car_page(tab: int) -> void:
+	_select_car(_last_car[tab])
+
+
+func _cycle_class(step: int) -> void:
+	var keys := _class_choice.keys()
+	var at := keys.find(CarCatalog.class_id(_cars[_car_i].id))
+	_select_car(_class_choice[keys[posmod(at + step, keys.size())]])
+
+
+func _refresh_car_picker() -> void:
+	var show := page == Page.CAR and not _orbit.enlarged
+	var tab := _car_page(_car_i)
+	for k in _car_tabs.size():
+		_car_tabs[k].visible = show and not _car_pages[k].is_empty()
+		_car_tabs[k].disabled = k == tab
+	for i in _car_buttons.size():
+		_car_buttons[i].visible = show and _car_page(i) == tab
+		_car_buttons[i].disabled = i == _car_i
+	if page == Page.CAR:
+		_start.disabled = GameConfig.drift and not _can_drift
+		_start.modulate.a = 0.45 if _start.disabled else 1.0
+
+
 func _cycle_car(step: int) -> void:
 	_select_car(posmod(_car_i + step, _cars.size()))
 
@@ -517,8 +595,6 @@ func _set_enlarged(value: bool) -> void:
 		_orbit.preset = -1
 	_compare.visible = not value
 	_start.visible = not value
-	for b in _car_buttons:
-		b.visible = not value
 	_layout()
 	_view_changed()
 
@@ -542,10 +618,10 @@ func _view_layout() -> void:
 		b.visible = full
 	if not _orbit.visible:
 		return
-	var bottom := _top() - 48.0 if _tall_car_page() else size.y - 112.0
+	var bottom := _showroom_bottom() if _tall_car_page() else size.y - 112.0
 	var width := size.x if _tall_car_page() else _car_rect(0).position.x - 14
 	_place(_orbit, Rect2(0, 76, size.x if full else width, (size.y - 180.0) if full else bottom - 76))
-	_place(_enlarge, Rect2(28, 86, 198, 72))
+	_place(_enlarge, Rect2(28, 76 if _tall_car_page() else 86, 198, 72))
 	if not full:
 		return
 	var phone := _phone_studio()
@@ -615,9 +691,12 @@ func _draw_portrait_view(dim: Color, clear: Color) -> void:
 		var y := footer + floorf(i / 2.0) * 63
 		var bar := Rect2(x + 118, y - 16, width - 118, 13)
 		_text(Loc.t(label), Vector2(x, y), 26, Color("e2e5ea"))
-		draw_rect(bar, Color("333c49"))
-		bar.size.x *= float(stats[label])
-		draw_rect(bar, Color.WHITE)
+		if label == "DRIFT" and not _can_drift:
+			_text(Loc.t("N/A"), Vector2(x + 118, y), 26, Color("bccde3"))
+		else:
+			draw_rect(bar, Color("333c49"))
+			bar.size.x *= float(stats[label])
+			draw_rect(bar, Color.WHITE)
 		i += 1
 	var colour := Loc.t(String(CarCatalog.paints(car.id)[CarCatalog.paint_index(car.id)][0]))
 	var caption := Loc.t("NOT SAVED") if _paint_failed else "%s   /   %s" % [Loc.t("COLOUR"), colour]
@@ -632,10 +711,7 @@ func _build_ui() -> void:
 			b.add_theme_color_override("font_color", AMBER)
 		b.pressed.connect(_select_track.bind(i))
 		_track_buttons.append(b)
-	for i in _cars.size():
-		var b := _button(_cars[i]["name"], 24)
-		b.pressed.connect(_select_car.bind(i))
-		_car_buttons.append(b)
+	_build_car_picker()
 	_compare = _button(Loc.t("TEST DRIVE"), 28)
 	_compare.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_compare.clip_text = true
@@ -798,8 +874,6 @@ func set_page(p: int) -> void:
 	_random_button.visible = page == Page.COURSE
 	_dir_button.visible = page == Page.COURSE
 	_len_button.visible = page == Page.COURSE
-	for b: Button in _car_buttons:
-		b.visible = page == Page.CAR
 	for b: Button in _main_buttons:
 		b.visible = page == Page.MAIN
 	for b: Button in _mode_buttons:
@@ -1202,6 +1276,8 @@ func advance() -> void:
 		Page.LEVEL:
 			set_page(Page.CAR)
 		Page.CAR:
+			if GameConfig.drift and not _can_drift:
+				return
 			if GameConfig.online:
 				set_page(Page.LOBBY)          # back to the room
 			elif GameConfig.rally:
@@ -1271,9 +1347,8 @@ func _paint_rect(i: int) -> Rect2:
 	if _orbit.enlarged:
 		var cell := minf(84.0, (size.x - 506.0) / MAX_PAINTS)
 		return Rect2(size.x - 18.0 - cell * (MAX_PAINTS - i), size.y - 96.0, cell - 10, 72.0)
-	var pw := _car_panel_w()
-	var w := minf(72.0, (pw - (MAX_PAINTS - 1) * 10.0) / MAX_PAINTS)
-	return Rect2(_car_rect(0).position.x + i * (w + 10.0), _top() + _car_rows() * CAR_PITCH + 14.0 + 30.0 + 4 * CAR_STAT_PITCH + 30.0, w, 64.0)
+	var span := (_car_panel_w() + 10.0) / MAX_PAINTS
+	return Rect2(_car_rect(0).position.x + i * span, _car_info_top() + CAR_INFO, span - 10, 70)
 
 
 func _pick_level(level: int) -> void:
@@ -1484,11 +1559,19 @@ func _layout() -> void:
 	if Loc.lang == "en":                    # English names differ a lot in length: one size for the whole list
 		for b: Button in _track_buttons:
 			b.add_theme_font_size_override("font_size", en_size)
-	for i in _car_buttons.size():
-		_car_buttons[i].clip_text = true
-		var cr := _car_rect(i)
-		_place(_car_buttons[i], cr)
-		_car_buttons[i].add_theme_font_size_override("font_size", fit_font_size(_font, _car_buttons[i].text, cr.size.x - 30.0, 24, 13))
+	if page == Page.CAR and not _orbit.enlarged:
+		var slot := (_car_panel_w() + 10.0) * 0.5
+		for k in _car_tabs.size():
+			var b := _car_tabs[k]
+			var label := Loc.t("CLASSIC" if k == 0 else "NEW MODELS")
+			b.text = "%s   /   %d" % [label, _car_pages[k].size()]
+			b.add_theme_font_size_override("font_size", fit_font_size(_font, b.text, slot - 40, 26, 16))
+			_place(b, Rect2(_car_rect(0).position.x + k * slot, _top(), slot - 10, CAR_PITCH - 8))
+		for i in _car_buttons.size():
+			var b := _car_buttons[i]
+			var cr := _car_rect(i)
+			b.add_theme_font_size_override("font_size", fit_font_size(_font, b.text, cr.size.x - 35, 26, 16))
+			_place(b, cr)
 	if not _paint_buttons.is_empty() and not _cars.is_empty():
 		_refresh_paints()                       # the swatches follow a resize too (a phone turned round)
 	var start_w := minf(340.0, vp.x - 2.0 * col_w - 76.0)
@@ -1508,6 +1591,7 @@ func _layout() -> void:
 	var slot_h := clampf((size.y - 130.0 - 30.0 - 14.0 * 2.0) / 3.0, 60.0, 96.0)
 	_grid(_slot_buttons, 1, Vector2(620.0, slot_h), maxf(124.0, _grid_top(3, slot_h)))
 	_refresh_lobby()
+	_refresh_car_picker()
 	# room page: a button column right of the room panel
 	var rp := _room_panel()
 	var bx := rp.end.x + 16.0
@@ -1575,7 +1659,7 @@ func _layout() -> void:
 		if _scene_fills():
 			_place(show, Rect2(0, 0, vp.x, vp.y))                   # the road scene is the backdrop of the page
 		else:
-			_place(show, Rect2(0, 70, vp.x, _top() - 118.0))      # stacked: car on top, lists underneath
+			_place(show, Rect2(0, 70, vp.x, _showroom_bottom() - 70.0))      # stacked: car on top, lists underneath
 		if _cam != null:
 			# car list on the right: the car moves left; upright title: clear of the signboard
 			_cam.h_offset = 1.5 if page == Page.CAR and _scene_fills() and not _orbit.enlarged else (-0.9 if page == Page.TITLE and ScreenFit.is_tall_canvas(vp) else 0.0)
@@ -1625,27 +1709,41 @@ func _scene_fills() -> bool:
 	return not (_tall_car_page() or (ScreenFit.is_tall_canvas(size) and page == Page.COURSE))
 
 
+## Stacked courses need a caption above their list. Garage tabs need only a gutter.
+func _showroom_bottom() -> float:
+	return _top() - (14.0 if _tall_car_page() else 48.0)
+
+
 ## Rectangle that fades from `c0` (left / top) to `c1` (right / bottom).
 func _fade(r: Rect2, c0: Color, c1: Color, vertical: bool = false) -> void:
 	var cols := PackedColorArray([c0, c0 if vertical else c1, c1, c1 if vertical else c0])
 	draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), cols)
 
 
-## Width of the car list panel on the car page (two columns of cars).
+## The roster uses the right-hand panel in landscape, the whole width when stacked.
 func _car_panel_w() -> float:
 	return size.x - 56.0 if _tall_car_page() else clampf(size.x * 0.36, 400.0, 500.0)
 
 
+func _car_cols() -> int:
+	return 4 if _tall_car_page() else 2
+
+
 func _car_rows() -> int:
-	return (_cars.size() + 1) / 2
+	return ceili(float(_car_pages[_car_page(_car_i)].size()) / _car_cols())
 
 
-## Cell of car `i`: two columns, on the right (or across the page on an upright canvas).
+func _car_info_top() -> float:
+	return _top() + (_car_rows() + 1) * CAR_PITCH
+
+
+## Convert a catalogue index to a cell only at layout time.
 func _car_rect(i: int) -> Rect2:
-	var pw := _car_panel_w()
-	var w := (pw - 10.0) * 0.5
-	var x0 := 28.0 if _tall_car_page() else size.x - pw - 28.0
-	return Rect2(x0 + (i % 2) * (w + 10.0), _top() + (i / 2) * CAR_PITCH, w, CAR_PITCH - 10.0)
+	var cols := _car_cols()
+	var index := _car_pages[_car_page(i)].find(i)
+	var slot := (_car_panel_w() + 10.0) / cols
+	var x0 := 28.0 if _tall_car_page() else size.x - _car_panel_w() - 28.0
+	return Rect2(x0 + (index % cols) * slot, _top() + (1 + index / cols) * CAR_PITCH, slot - 10.0, CAR_PITCH - 8.0)
 
 
 func _tall_car_page() -> bool:
@@ -1656,7 +1754,9 @@ func _tall_car_page() -> bool:
 ## the band above them instead of the middle column.
 func _top() -> float:
 	if _tall_car_page():
-		return 118.0 + clampf(size.y - 118.0 - _car_rows() * CAR_PITCH - 230.0 - 130.0, 200.0, 620.0)     # more room for the car
+		return size.y - (_car_rows() + 1) * CAR_PITCH - CAR_INFO - 210.0
+	if page == Page.CAR:
+		return 84.0 + maxf(0.0, size.y - 720.0) * 0.5
 	if page != Page.CAR and ScreenFit.is_tall_canvas(size):
 		return 118.0 + clampf(size.y - 118.0 - 6.0 * 84.0 - 180.0 - 120.0, 200.0, 460.0)
 	return 118.0
@@ -1777,10 +1877,13 @@ func _select_car(i: int) -> void:
 	_popups = null
 	_car_i = i
 	var spec := CarCatalog.make_spec(_cars[i])
-	_preview_half = Vector3(spec.width * 0.5 + 0.122, 0.756, spec.length * 0.5 + 0.107)
+	var half_height := 0.57 if CarCatalog.class_id(spec.car_id) == "kart" else 0.756
+	_preview_half = Vector3(spec.width * 0.5 + 0.122, half_height, spec.length * 0.5 + 0.107)
 	GameConfig.car_id = _cars[i]["id"]
-	for k in _car_buttons.size():
-		_car_buttons[k].disabled = k == i
+	_can_drift = spec.can_drift
+	_last_car[_car_page(i)] = i
+	_class_choice[CarCatalog.class_id(GameConfig.car_id)] = i
+	_refresh_car_picker()
 	_bay.clear_car()
 	for c in _turntable.get_children():
 		c.queue_free()
@@ -1932,6 +2035,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			advance()
 		elif key == KEY_ESCAPE or key == KEY_BACKSPACE:
 			go_back()
+		elif page == Page.CAR and key in [KEY_Q, KEY_E]:
+			_cycle_class(1 if key == KEY_E else -1)
 		elif page == Page.CAR and key == KEY_T and not _orbit.enlarged:
 			set_page(Page.TRIAL)
 		elif page == Page.TRIAL and key in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]:
@@ -1969,7 +2074,7 @@ func _draw() -> void:
 	var col_w := clampf(vp.x * 0.25, 280.0, 360.0)
 	var clear := Color(INK.r, INK.g, INK.b, 0.0)
 	if not _scene_fills():                    # upright car / course page: the scene is a band, the rest is solid
-		var band_end := 70.0 + _top() - 118.0
+		var band_end := _showroom_bottom()
 		draw_rect(Rect2(0, 0, vp.x, 70.0), INK)
 		draw_rect(Rect2(0, band_end, vp.x, vp.y - band_end), INK)
 		_fade(Rect2(0, band_end - 70.0, vp.x, 70.0), clear, INK, true)
@@ -2000,40 +2105,59 @@ func _draw() -> void:
 		_draw_settings_groups()
 	if page != Page.CAR and page != Page.COURSE:
 		return
-	_text(Loc.t("CAR"), Vector2(_car_rect(0).position.x if page == Page.CAR else vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
-	if page == Page.COURSE:
+	var hint := Loc.t("Enter = next   Esc = back   arrows = choose")
+	if page == Page.CAR:
+		_draw_car_info()
+		hint = Loc.t("Q / E = class    arrows = car    V = view    T = test    Enter = next    Esc = back")
+	else:
+		_text(Loc.t("CAR"), Vector2(vp.x - col_w - 28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 		_text(Loc.t("COURSE"), Vector2(28, _top() - 14.0), 16, Color(1, 1, 1, 0.5))
 		_draw_course_card(_course_list_width())
-
-	# car card: under the list on the car page; on the course page the list is gone, so name + figures only
-	var cx := vp.x - col_w - 28
-	var cy := _top() + _cars.size() * 84 + 14
-	if page == Page.CAR:
-		col_w = _car_panel_w()
-		cx = _car_rect(0).position.x
-		cy = _top() + _car_rows() * CAR_PITCH + 14
-	if page == Page.COURSE:
+		var cx := vp.x - col_w - 28
+		var cy := _top() + 52.0
 		_text(String(_cars[_car_i]["name"]), Vector2(cx, _top() + 26.0), 26, Color.WHITE)
-		cy = _top() + 52.0
-	_text(Loc.t(String(_cars[_car_i]["tag"])), Vector2(cx, cy + 6), 17, Color(1, 1, 1, 0.75))
-	var stats := CarCatalog.stats(_cars[_car_i])
-	var row := 0
-	var stat_pitch := CAR_STAT_PITCH if page == Page.CAR else 26.0
-	for label: String in stats:
-		var y := cy + 30 + row * stat_pitch
-		_text(Loc.t(label), Vector2(cx, y + 12), 15, Color(1, 1, 1, 0.6))
-		draw_rect(Rect2(cx + 76, y, col_w - 76, 12), Color(1, 1, 1, 0.1))
-		draw_rect(Rect2(cx + 76, y, (col_w - 76) * float(stats[label]), 12), Color.WHITE)
-		row += 1
-	if page == Page.CAR and _paint_buttons[0].visible:
-		if _paint_failed:
-			_text(Loc.t("NOT SAVED"), _paint_rect(0).position + Vector2(0, -8), 17, AMBER)
-		else:
-			_text(Loc.t("COLOUR"), _paint_rect(0).position + Vector2(0, -8), 15, Color(1, 1, 1, 0.6))
-	var hint := Loc.t("Enter = next   Esc = back   arrows = choose")
+		var tag := Loc.t(String(_cars[_car_i]["tag"]))
+		_text(tag, Vector2(cx, cy + 6), fit_font_size(_font, tag, col_w, 17, 10), Color(1, 1, 1, 0.75))
+		var stats := CarCatalog.stats(_cars[_car_i])
+		var row := 0
+		for label: String in stats:
+			_draw_rating(label, stats[label], Vector2(cx, cy + 30 + row * 26), col_w, 15)
+			row += 1
 	if DisplayServer.is_touchscreen_available():
 		hint = ""                             # a phone has no keys to press
 	_text(hint, Vector2(vp.x * 0.5 - _font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x * 0.5, vp.y - 14), 14, Color(1, 1, 1, 0.4))
+
+
+func _draw_car_info() -> void:
+	var x := _car_rect(0).position.x
+	var top := _car_info_top()
+	var width := _car_panel_w()
+	# Keep class-specific ratings legible on bright tarmac and in snow.
+	draw_rect(Rect2(x - 6, top - 4, width + 12, 90), Color(0.035, 0.055, 0.08, 0.88))
+	var blocked := GameConfig.drift and not _can_drift
+	var tag := Loc.t("Choose a drift car to continue" if blocked else String(_cars[_car_i].tag))
+	_text(tag, Vector2(x, top + 13), fit_font_size(_font, tag, width, 20, 13), AMBER if blocked else Color("e1e8ef"))
+	var stats := CarCatalog.stats(_cars[_car_i])
+	var slot := (width + 14.0) * 0.5
+	var i := 0
+	for label: String in stats:
+		_draw_rating(label, stats[label], Vector2(x + slot * (i % 2), top + 24 + (i / 2) * 22), slot - 14, 18)
+		i += 1
+	if _paint_buttons[0].visible:
+		var colour := _paint_buttons[CarCatalog.paint_index(GameConfig.car_id)].tooltip_text
+		var caption := Loc.t("NOT SAVED") if _paint_failed else "%s   /   %s" % [Loc.t("COLOUR"), colour]
+		_text(caption, _paint_rect(0).position + Vector2(0, -8), 18, AMBER)
+
+
+func _draw_rating(label: String, value: float, at: Vector2, width: float, fs: int) -> void:
+	_text(Loc.t(label), at + Vector2.DOWN * 12, fs, Color("bccde3"))
+	if label == "DRIFT" and value == 0.0:
+		_text(Loc.t("N/A"), at + Vector2(76, 12), fs, Color("bccde3"))
+		return
+	var bar := Rect2(at + Vector2.RIGHT * 76, Vector2(width - 76, 12))
+	draw_rect(bar, Color(1, 1, 1, 0.15))
+	bar.size.x *= value
+	draw_rect(bar, Color.WHITE)
 
 
 func _draw_course_card(col_w: float) -> void:

@@ -7,9 +7,12 @@ extends Node3D
 ## Reads the car's state only; never affects handling. Add as a child of the ArcadeCar.
 
 const AUDIO := "res://game/assets/audio/"
-const MOTOR_CARS := ["coupe", "muscle", "sedan", "hyper", "pod", "liner"]
+const MOTOR_CARS := ["coupe", "muscle", "sedan", "hyper", "pod", "liner",
+	"sprint", "roadster", "apex", "vector", "kart", "formula", "grandprix", "moto"]
 const MOTOR_RPM := 3000.0
 var _engine_note := "original"
+var _competition := false
+var _mechanical_ratio := 1.0
 
 var car: ArcadeCar
 var _engine: AudioStreamPlayer          ## original top layer or selected car exhaust
@@ -32,7 +35,7 @@ var after_flag := false
 var _vehicle_gain := 1.0
 var has_tunnels := false
 var in_tunnel := false
-var _smoke: Array[CPUParticles3D] = []    ## trail left in the air: rear left, rear right, front left, front right
+var _smoke: Array[CPUParticles3D] = []    ## one per tyre, rear axle first
 var _puff: Array[CPUParticles3D] = []
 var _spray: Array[CPUParticles3D] = []    ## wet road: fine water mist off the rear tyres     ## dense smoke right at each tyre (moves with the car), same order
 var _snow: Array[CPUParticles3D] = []     ## snow lumps thrown by each wheel (snow courses)
@@ -56,7 +59,8 @@ var rev_throttle: float = 0.0
 var _launch_t: float = 0.0
 ## Rubber marks left on the road by the rear tyres while they slide (drawn in world space).
 var marks_enabled: bool = true
-var _trails: Array[SkidTrail] = [SkidTrail.new(), SkidTrail.new()]
+var _trails: Array[SkidTrail] = []
+var _rear_x := PackedFloat32Array()
 var _marks: MeshInstance3D
 var _marks_mesh: ImmediateMesh
 const MARK_TINT := Color(0.03, 0.03, 0.035, 0.62)
@@ -80,15 +84,35 @@ func _ready() -> void:
 	if has_tunnels:
 		_echo = _player("tunnel", true)
 	_shift = _player("upshift", false)
+	_competition = not car.spec.transmission.is_empty()
+	if _competition:
+		_rpm = car.spec.idle_rpm
+		# Keep the shared mechanical bed moving at high rpm. The dedicated
+		# pressure loop always runs at full crank speed, even on the bike.
+		_mechanical_ratio = 0.5 if car.spec.redline_rpm > 10000.0 else 1.0
+		car.was_reset.connect(_reset_motor)
 	for note: String in ["exit_grip", "exit_drift", "exit_chain"]:
 		_exit_notes.append(_player(note, false))
 	car.wall_hit.connect(_on_wall_hit)
 	_sparks = _make_sparks()
 	add_child(_sparks)
-	var hx := car.spec.width * 0.5 - 0.15
+	var sides := [0.0] if car.spec.two_wheeler else [-1.0, 1.0]
 	for front: bool in [false, true]:
-		for sx: float in [-1.0, 1.0]:
+		var hx := car.spec.width * 0.5 - 0.15
+		if CarCatalog.class_id(car.spec.car_id) != "classic":
+			# Single-seaters use different front/rear track widths. Read the
+			# resting hub offsets before the bike starts to lean.
+			var hub := car.get_node_or_null("Visual/Wheels/FL" if front else "Visual/Wheels/RL") as Node3D
+			if hub != null:
+				hx = absf(hub.position.x)
+		for sx: float in sides:
 			var pos := Vector3(sx * hx, 0.12, car.spec.wheelbase * 0.5 * (-1.0 if front else 1.0))
+			if not front:
+				_rear_x.append(pos.x)
+				var strip := SkidTrail.new()
+				if car.spec.two_wheeler:
+					strip.half_width = 0.075
+				_trails.append(strip)
 			var p := _make_smoke()
 			if front:
 				p.amount = 18                  # the fronts scrub far less than the driven rears
@@ -259,7 +283,9 @@ func _road_sound(dt: float, t: CarTelemetry, throttle: float) -> float:
 	if _echo != null:
 		var send := _echo_mix * (0.13 + 0.18 * throttle) * smoothstep(3.0, 35.0, speed)
 		_echo.volume_db = linear_to_db(maxf(send * _vehicle_gain, 0.0001))
-		_echo.pitch_scale = clampf(_rpm / 2400.0, 0.4, 3.6)
+		_echo.pitch_scale = clampf(_rpm * _mechanical_ratio / 2400.0, 0.4, 4.0 if _competition else 3.6)
+	if _competition:
+		return _transmission_sound(dt, t, throttle)
 	# A single short transmission cut under load. Hysteresis prevents chatter
 	# when speed hovers on a gear boundary. No change to the simulated car.
 	_shift_hold = maxf(0.0, _shift_hold - dt)
@@ -273,6 +299,37 @@ func _road_sound(dt: float, t: CarTelemetry, throttle: float) -> float:
 	if gear > _gear or speed < GearDisplay.TOP_KMH[_gear - 1] - 2.0:
 		_gear = gear
 	return 1.0 - 0.44 * smoothstep(0.36, 0.46, _shift_hold)
+
+
+## The simulated gearbox already has hysteresis. Only a loaded, adjacent
+## forward shift earns a click. A jump to another gear on recovery does not.
+func _transmission_sound(dt: float, t: CarTelemetry, throttle: float) -> float:
+	var state := car.state
+	var loaded := throttle >= 0.65 and t.forward_speed_mps > 0.0 and t.on_ground and not after_flag
+	if state.gear != _gear:
+		_shift_hold = 0.0
+		if _gear > 0 and state.gear == _gear + 1 and state.shift_left > 0.0 and loaded:
+			_shift_hold = state.shift_left
+			_shift.pitch_scale = 0.83 + 0.026 * state.gear + (0.13 - car.spec.shift_time) * 3.0
+			_shift.volume_db = -16.5
+			if _shift.stream != null and DisplayServer.get_name() != "headless":
+				_shift.play()
+		_gear = state.gear
+	else:
+		_shift_hold = minf(state.shift_left, maxf(0.0, _shift_hold - dt)) if loaded else 0.0
+	return 0.46 if _shift_hold > 0.0 else 1.0
+
+
+func _reset_motor() -> void:
+	_rpm = car.spec.idle_rpm
+	_gear = 1
+	_shift_hold = 0.0
+	_shift.stop()
+	_throttle_was = 0.0
+	_pops_left = 0
+	_pop.stop()
+	_skid_level = 0.0
+	_rubber_gain = 0.0
 
 
 func reward_exit(flow: CornerFlow) -> void:
@@ -304,18 +361,27 @@ func _process(delta: float) -> void:
 	var t := car.telemetry
 	var kmh := t.speed_kmh
 	var inp := car.input_frame
-	var reverse := t.forward_speed_mps < -0.5
-	# Engine: pitch follows the displayed revs (so gear changes are audible), louder on throttle.
-	_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(kmh, reverse) + inp.throttle * 350.0, free_rev_rpm(rev_throttle)), 1.0 - exp(-10.0 * delta))
 	var load := maxf(inp.throttle, rev_throttle)
+	if _competition:
+		_rpm = step_motor_rpm(_rpm, delta, car.state, car.spec, rev_throttle)
+		if car.state.gear < 0:
+			load = inp.brake   # brake drives reverse
+	else:
+		var reverse := t.forward_speed_mps < -0.5
+		_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(kmh, reverse) + inp.throttle * 350.0, free_rev_rpm(rev_throttle)), 1.0 - exp(-10.0 * delta))
 	_vehicle_gain = lerpf(_vehicle_gain, 0.24 if after_flag else 1.0, 1.0 - exp(-18.0 * delta))
 	var voiced := _engine_note != "original"
-	var mix := engine_mix(_rpm, load, voiced) * _vehicle_gain * _road_sound(delta, t, load)
+	var bed_rpm := _rpm * _mechanical_ratio
+	var mix := engine_mix(bed_rpm, load, voiced) * _vehicle_gain * _road_sound(delta, t, load)
+	if _competition and voiced:
+		mix *= Vector3(0.72, 0.63, 1.07)
 	mix *= 1.0 - 0.45 * clampf(_skid_level * 1.5, 0.0, 1.0)   # the squeal comes through
-	var k := 1.0 - exp(-8.0 * delta)
-	_eng_low.pitch_scale = clampf(_rpm / ENG_LOW_RPM, 0.5, 2.4)
-	_eng_mid.pitch_scale = clampf(_rpm / ENG_MID_RPM, 0.45, 3.2)
-	_engine.pitch_scale = clampf(_rpm / MOTOR_RPM, 0.29, 3.0) if voiced else clampf(_rpm / 2400.0, 0.4, 3.6)
+	# A 43 ms sequential cut needs a faster attack than the classic crossfade.
+	var fade := (62.0 if _shift_hold > 0.0 else 14.0) if _competition else 8.0
+	var k := 1.0 - exp(-fade * delta)
+	_eng_low.pitch_scale = clampf(bed_rpm / ENG_LOW_RPM, 0.5, 2.4)
+	_eng_mid.pitch_scale = clampf(bed_rpm / ENG_MID_RPM, 0.45, 3.6 if _competition else 3.2)
+	_engine.pitch_scale = clampf(_rpm / MOTOR_RPM, 0.29, 5.0 if _competition else 3.0) if voiced else clampf(bed_rpm / 2400.0, 0.4, 3.6)
 	_eng_low.volume_db = lerpf(_eng_low.volume_db, linear_to_db(maxf(mix.x, 0.0001)), k)
 	_eng_mid.volume_db = lerpf(_eng_mid.volume_db, linear_to_db(maxf(mix.y, 0.0001)), k)
 	_engine.volume_db = lerpf(_engine.volume_db, linear_to_db(maxf(mix.z, 0.0001)), k)
@@ -360,7 +426,7 @@ func _process(delta: float) -> void:
 	var carry := v_local / maxf(spd, 0.1) if spd > 1.0 else Vector3(0, 0, 1)
 	for i in _smoke.size():
 		var p := _smoke[i]
-		p.emitting = rear if i < 2 else front
+		p.emitting = rear if i < _trails.size() else front
 		_puff[i].emitting = p.emitting and (sliding or _launch_t > 0.0) and not loose_surface
 		if p.emitting:
 			# Rubber leaves as a low wake. Keep loose powder higher and shorter.
@@ -371,7 +437,7 @@ func _process(delta: float) -> void:
 			p.damping_max = spd * 0.4 + 2.0
 	for i in _snow.size():
 		var hard := sliding or inp.brake > 0.5
-		_snow[i].emitting = t.on_ground and kmh > 20.0 and (i < 2 or hard)
+		_snow[i].emitting = t.on_ground and kmh > 20.0 and (i < _trails.size() or hard)
 	_lay_marks(mark_strength(_skid_level, kmh, t.on_ground, sliding))
 
 
@@ -387,10 +453,9 @@ func _lay_marks(strength: float) -> void:
 	if not marks_enabled:
 		strength = 0.0
 	var xf := car.global_transform
-	var hx := car.spec.width * 0.5 - 0.15
 	var changed := false
-	for i in 2:
-		var wheel := xf * Vector3((-hx if i == 0 else hx), 0.035, car.spec.wheelbase * 0.5)
+	for i in _trails.size():
+		var wheel := xf * Vector3(_rear_x[i], 0.035, car.spec.wheelbase * 0.5)
 		changed = _trails[i].lay(wheel, xf.basis.x, strength) or changed
 	if changed:
 		_redraw_marks()
@@ -467,11 +532,12 @@ static func engine_mix(rpm_v: float, load: float, voiced: bool = false) -> Vecto
 
 ## Throttle snapped shut at high revs: a short run of exhaust pops (the touge crackle on lift-off).
 func _overrun_pops(throttle: float, delta: float) -> void:
-	if after_flag:
+	if after_flag or (_competition and (car.state.gear < 1 or car.state.v_fwd <= CarDynamics.STOP_SPEED)):
 		_throttle_was = 0.0
 		_pops_left = 0
 		return
-	if _throttle_was > 0.7 and throttle < 0.15 and _rpm > 4200.0 and _pop.stream != null:
+	var threshold := 0.56 * car.spec.redline_rpm if _competition else 4200.0
+	if _throttle_was > 0.7 and throttle < 0.15 and _rpm > threshold and _pop.stream != null:
 		_pops_left = randi_range(2, 4)
 		_pop_t = randf_range(0.03, 0.09)
 	_throttle_was = throttle
@@ -609,8 +675,20 @@ static func spray_from_kmh() -> float:
 	return 70.0
 
 
+## Follow the actual crank on the player and simulated rival. Settle 95%
+## of a gear change during its own torque interruption.
+static func step_motor_rpm(previous: float, delta: float, state: CarState, spec: CarSpec, line_throttle := 0.0) -> float:
+	var target := maxf(spec.idle_rpm, state.rpm)
+	if line_throttle > 0.0:
+		target = maxf(target, free_rev_rpm(line_throttle, spec))
+	var rate := 3.0 / spec.shift_time if state.shift_left > 0.0 and spec.shift_time > 0.0 else 24.0
+	return lerpf(previous, target, 1.0 - exp(-rate * delta))
+
+
 ## Engine speed while free-revving on the line: idle at no throttle, near the limiter at full.
-static func free_rev_rpm(throttle: float) -> float:
+static func free_rev_rpm(throttle: float, spec: CarSpec = null) -> float:
+	if spec != null and not spec.transmission.is_empty():
+		return 0.0 if throttle <= 0.0 else lerpf(spec.idle_rpm, 0.85 * spec.redline_rpm, clampf(throttle, 0.0, 1.0))
 	return 0.0 if throttle <= 0.0 else lerpf(1500.0, 6800.0, clampf(throttle, 0.0, 1.0))
 
 
@@ -671,8 +749,17 @@ func _contact_point() -> Vector3:
 
 func _on_wall_hit(impact_speed: float) -> void:
 	if impact_speed > 2.5:
-		_sparks.global_position = _contact_point() + Vector3.UP * 0.15
-		_sparks.amount = 6 + int(clampf(impact_speed, 0.0, 14.0) * 2.8)
+		var point := _contact_point()
+		if car.spec.two_wheeler:
+			# A metal footpeg scrapes the rail below the rider, even when the
+			# wall solver reports a contact on the top edge of the body proxy.
+			var local := car.to_local(point)
+			local.y = clampf(local.y, 0.14, 0.32)
+			_sparks.global_position = car.to_global(local)
+			_sparks.amount = 4 + int(minf(impact_speed, 14.0) * 1.4)
+		else:
+			_sparks.global_position = point + Vector3.UP * 0.15
+			_sparks.amount = 6 + int(clampf(impact_speed, 0.0, 14.0) * 2.8)
 		_sparks.restart()
 	if _impact.stream == null or DisplayServer.get_name() == "headless":
 		return

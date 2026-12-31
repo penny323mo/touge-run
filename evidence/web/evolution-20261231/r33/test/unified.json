@@ -1,0 +1,114 @@
+{
+  "baseline": "c78f6f84d150df2bc8482ca1904265e34a60656d",
+  "files": 88,
+  "receipts": "8ec254e6a5d23a92b5a785b44fef3fce1fb1842525e17fbbd0480ea785ccfedf",
+  "type": "isolated native Godot 4.7.2 headless, simulated 60 Hz, no browser, FPS or device result",
+  "scope": "R31 inherited geometry before the grade revision. Dev source only, not the released or combined version.",
+  "first": "300/302. Font and GRAND PRIX translation-key checks failed.",
+  "summary": {
+    "unified": [
+      "T1 SUMMARY: 302 PASS / 302 RUN / 0 FAIL"
+    ],
+    "car_picker": [
+      "CAR PICKER  6664 checks, 0 failures"
+    ],
+    "menu": [
+      "T2-MENU SUMMARY: 1 PASS / 1 RUN / 0 FAIL"
+    ],
+    "run_series": [
+      "T2-SERIES SUMMARY: 1 PASS / 1 RUN / 0 FAIL"
+    ],
+    "run_versus": [
+      "T2-VERSUS SUMMARY: 1 PASS / 1 RUN / 0 FAIL"
+    ],
+    "run_drift": [
+      "T2-DRIFT SUMMARY: 1 PASS / 1 RUN / 0 FAIL"
+    ],
+    "final-grid": [
+      "GARAGE GRID 288 checks, 0 failures"
+    ],
+    "chase": [
+      "GARAGE GRID 208 checks, 0 failures"
+    ]
+  },
+  "opponents": [
+    "OPPONENT sprint sprint TRK-02 rev false  seconds 76.1833333333303 speed 118.173655700684 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT roadster roadster TRK-02 rev false  seconds 73.0166666666638 speed 137.446229553223 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT apex vector TRK-02 rev false  seconds 71.1333333333306 speed 157.701887512207 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT vector apex TRK-02 rev false  seconds 71.2333333333306 speed 156.732261657715 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT kart kart TRK-02 rev false  seconds 76.0166666666636 speed 112.264350128174 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT formula formula TRK-02 rev false  seconds 70.5666666666639 speed 169.474548339844 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT grandprix grandprix TRK-02 rev false  seconds 69.2999999999974 speed 201.898168945313 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT moto moto TRK-02 rev false  seconds 69.616666666664 speed 185.41495513916 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT sprint sprint TRK-02 rev true rain seconds 76.5499999999969 speed 121.144111633301 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT roadster roadster TRK-02 rev true rain seconds 73.2999999999971 speed 137.190000915527 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT apex vector TRK-02 rev true rain seconds 71.6333333333306 speed 156.108430480957 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT vector apex TRK-02 rev true rain seconds 71.6666666666639 speed 154.766903686523 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT kart kart TRK-02 rev true rain seconds 76.8999999999969 speed 112.122180175781 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT formula formula TRK-02 rev true rain seconds 71.0833333333306 speed 166.402345275879 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT grandprix grandprix TRK-02 rev true rain seconds 69.966666666664 speed 190.237829589844 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT moto moto TRK-02 rev true rain seconds 70.1499999999973 speed 178.619677734375 hits 0 maxStep 1 distance 1603.47843242334 passed true",
+    "OPPONENT sprint sprint TRK-15 rev false  seconds 229.266666666741 speed 171.74533996582 hits 0 maxStep 1 distance 6119.00261462775 passed true",
+    "OPPONENT roadster roadster TRK-15 rev false  seconds 216.416666666731 speed 200.082431030273 hits 0 maxStep 1 distance 6119.00261462775 passed true",
+    "OPPONENT apex vector TRK-15 rev false  seconds 207.500000000057 speed 226.420573425293 hits 0 maxStep 1 distance 6119.00261462775 passed true",
+    "OPPONENT vector apex TRK-15 rev false  seconds 208.166666666724 speed 223.730488586426 hits 0 maxStep 1 distance 6119.00261462775 passed true",
+    "OPPONENT kart kart TRK-15 rev false  seconds 244.73333333342 speed 113.475874328613 hits 0 maxStep 1 distance 6119.00261462775 passed true",
+    "OPPONENT formula formula TRK-15 rev false  seconds 204.666666666722 speed 239.648867797852 hits 0 maxStep 1 distance 6119.00261462775 passed true",
+    "OPPONENT grandprix grandprix TRK-15 rev false  seconds 198.633333333384 speed 277.65348815918 hits 0 maxStep 1 distance 6119.00261462775 passed true",
+    "OPPONENT moto moto TRK-15 rev false  seconds 200.000000000051 speed 253.306631469727 hits 0 maxStep 1 distance 6119.00261462775 passed true"
+  ],
+  "grid": [
+    "PAIR gt muscle kph 60.8717834472656 61.2768836975098",
+    "PAIR coupe sedan kph 57.1096561431885 57.4972469329834",
+    "PAIR muscle tofu kph 59.4451469421387 59.8396179199219",
+    "PAIR sedan hyper kph 52.0853336334229 52.4465023040771",
+    "PAIR tofu pod kph 54.5577621459961 54.9341468811035",
+    "PAIR hyper liner kph 59.6182914733887 60.0310821533203",
+    "PAIR pod gt kph 55.8133380889893 56.1940830230713",
+    "PAIR liner coupe kph 56.8111541748047 57.2041660308838",
+    "PAIR sprint sprint kph 34.4953914642334 34.7679141998291",
+    "PAIR roadster roadster kph 50.8614017486572 51.2404197692871",
+    "PAIR apex vector kph 57.5083396911621 57.8784828186035",
+    "PAIR vector apex kph 59.2269515991211 59.6300674438477",
+    "PAIR kart kart kph 39.3936973571777 39.6756889343262",
+    "PAIR formula formula kph 63.4845314025879 63.9012702941895",
+    "PAIR grandprix grandprix kph 81.0396469116211 81.5184173583984",
+    "PAIR moto moto kph 70.1944244384766 70.6105041503906"
+  ],
+  "chase": [
+    "CHASE false sprint sprint kph 34.495401763916 34.8016147613525",
+    "CHASE true sprint sprint kph 33.1843208312988 33.435880279541",
+    "CHASE false roadster roadster kph 50.8614086151123 51.3119750976563",
+    "CHASE true roadster roadster kph 49.5528785705566 49.8997753143311",
+    "CHASE false apex vector kph 57.5083499908447 58.0168968200684",
+    "CHASE true apex vector kph 56.2018043518066 56.5860717773438",
+    "CHASE false vector apex kph 59.2269515991211 59.7503540039063",
+    "CHASE true vector apex kph 57.9212882995606 58.321753692627",
+    "CHASE false kart kart kph 39.3937042236328 39.7350803375244",
+    "CHASE true kart kart kph 38.1122692108154 38.3658336639404",
+    "CHASE false formula formula kph 63.484538269043 64.0451843261719",
+    "CHASE true formula formula kph 62.1798294067383 62.6108711242676",
+    "CHASE false grandprix grandprix kph 81.0396881103516 81.7464866638184",
+    "CHASE true grandprix grandprix kph 79.7502914428711 80.2967514038086",
+    "CHASE false moto moto kph 70.1944313049316 70.8086288452148",
+    "CHASE true moto moto kph 68.9008186340332 69.3654647827149"
+  ],
+  "eligibility": [
+    "SOLO gt drift true",
+    "SOLO coupe drift true",
+    "SOLO muscle drift true",
+    "SOLO sedan drift true",
+    "SOLO tofu drift true",
+    "SOLO hyper drift true",
+    "SOLO pod drift true",
+    "SOLO liner drift true",
+    "SOLO sprint drift true",
+    "SOLO roadster drift true",
+    "SOLO apex drift false",
+    "SOLO vector drift false",
+    "SOLO kart drift false",
+    "SOLO formula drift false",
+    "SOLO grandprix drift false",
+    "SOLO moto drift false"
+  ]
+}

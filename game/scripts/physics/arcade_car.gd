@@ -18,6 +18,8 @@ const GRAVITY := 9.81
 const FLOOR_STEP_COS := cos(deg_to_rad(1.5))
 const FALL_RESET_Y := -30.0
 const MAX_VISUAL_STEER := 0.3   ## rad (≈17°) shown on the front wheels
+const BIKE_STEER := 0.08       ## clearance between the front tyre and fork
+const BIKE_CROWN := 0.082      ## tread arc radius in tools/vehicles/motorbike.hpp
 const MAX_VISUAL_SPIN := 14.0   ## rad/s shown on the wheels (≈13°/frame at 60 fps)
 const GROUND_PRESS := 1.0  ## m/s into the floor while grounded
 
@@ -33,6 +35,8 @@ var _wheels_all: Array[Node3D] = []
 var _wheel_spin: float = 0.0
 var _tyre_radius: float
 var _body_mesh: Node3D
+var _wheel_set: Node3D
+var _body_travel := 1.0
 var _coats: Array[ShaderMaterial] = []
 var _paint: Array[StandardMaterial3D] = []
 var _day_colours: Array[Color] = []
@@ -97,7 +101,16 @@ func _ready() -> void:
 					_paint.append(material)
 					_day_colours.append(material.albedo_color)
 					_day_roughness.append(material.roughness)
-	for w: Node3D in visual_root.get_node("Wheels").get_children():
+	_wheel_set = visual_root.get_node("Wheels")
+	# Keep the lowest splitter or tray above the road when braking mid-corner.
+	match look.get("body", ""):
+		"sprint", "roadster":
+			_body_travel = 0.65
+		"apex", "vector":
+			_body_travel = 0.45
+		"kart", "formula", "grandprix":
+			_body_travel = 0.18
+	for w: Node3D in _wheel_set.get_children():
 		_wheels_all.append(w)
 		if w.name.begins_with("F"):
 			_wheels_front.append(w)
@@ -438,20 +451,28 @@ func _assist_yaw() -> float:
 ## more than the road needs, tightening to exactly the road's rate as the car nears the inside edge.
 func _inside_yaw_limit() -> Vector2:
 	var lim := Vector2(-INF, INF)
-	if assist_path == null or spec.assist_strength < 0.3 or _assist_idx < 0 or state.v_fwd < 5.0:
+	if assist_path == null or spec.assist_strength < ControlPrefs.MID_ASSIST_STRENGTH or _assist_idx < 0 or state.v_fwd < 5.0 \
+			or input_frame.drift or state.drift_state != CarState.Drift.GRIP:
 		return lim                              # normal assist: the player can over-rotate and hit the inside rail
-	var ahead := mini(_assist_idx + 3, assist_path.count() - 1)
+	var ahead := mini(_assist_idx + 4, assist_path.count() - 1)
 	var k := assist_path.curvature[_assist_idx]
 	if absf(assist_path.curvature[ahead]) > absf(k):
 		k = assist_path.curvature[ahead]
-	if absf(k) < 0.01:
+	if k * input_frame.steer >= 0.0:
+		return lim
+	if absf(k) < 0.01 and absf(k) * state.v_fwd * state.v_fwd < 0.4 * spec.lateral_limit(state.v_fwd):
 		return lim
 	var lat := (global_position - assist_path.positions[_assist_idx]).dot(assist_path.right(_assist_idx))
 	var inside := -lat * signf(k)                       # metres towards the inside of the bend
 	# ...and also once the nose already points well inside the road direction (over-rotation).
 	var nose_in := wrapf(state.heading - assist_path.headings[_assist_idx], -PI, PI) * signf(k)
-	var tighten := maxf(smoothstep(0.4, 2.4, inside), smoothstep(deg_to_rad(12.0), deg_to_rad(32.0), nose_in))
-	var allowed := absf(state.v_fwd * k) * lerpf(1.8, 0.9, tighten) + 0.15 * (1.0 - tighten)
+	var margin := assist_path.rail(_assist_idx, lat) - spec.width * 0.5 - inside
+	var projected := margin - (state.v_fwd * 0.32 + spec.length * 0.5) * maxf(0.0, sin(nose_in))
+	var tighten := 1.0 - smoothstep(0.45, 1.75, projected)
+	if tighten <= 0.0:
+		return lim
+	var follow := absf(assist_path.curvature[mini(_assist_idx + 1, ahead)]) * state.v_fwd
+	var allowed := lerpf(absf(state.v_fwd * k) * 1.8 + 0.15, follow * 0.8, tighten)
 	if k > 0.0:
 		lim.y = allowed
 	else:
@@ -603,6 +624,10 @@ func reset_to_spawn(t: Transform3D = spawn_transform) -> void:
 	_crash_time = 0.0
 	_assist_idx = -1
 	state.reset(t.basis.get_euler().y)
+	if _wheel_set != null and spec.two_wheeler:
+		_bank_motorcycle(0.0)
+		for wheel in _wheels_front:
+			wheel.rotation.y = 0.0
 	telemetry.resets += 1
 	was_reset.emit()
 
@@ -626,6 +651,16 @@ func _update_telemetry(on_floor: bool) -> void:
 	telemetry.boost = state.boost_time > 0.0
 
 
+## The tyre has a rounded shoulder. Rolling the chassis around the centre of
+## that arc keeps both tyres on the road at full lean. The shadow card stays
+## on the road plane. The rider, caster and front fork move with the frame.
+func _bank_motorcycle(angle: float) -> void:
+	var pivot := Vector3.UP * BIKE_CROWN
+	var bank := Basis(Vector3.BACK, angle)
+	_body_mesh.transform = Transform3D(bank, pivot - bank * pivot)
+	_wheel_set.transform = _body_mesh.transform
+
+
 func _update_visuals(dt: float) -> void:
 	_shade_paint(dt)
 	# Visual wheel rotation. At 60 fps a 5-spoke rim strobes ("wagon-wheel" effect) once it turns more
@@ -643,7 +678,8 @@ func _update_visuals(dt: float) -> void:
 			(disc.material_override as StandardMaterial3D).albedo_color.a = blur * 0.82
 	# Shown steering lock is capped: at the physical 31° the front wheels of this tight-arched body
 	# swing out through the wings and read as bent/deformed wheels. Handling is unaffected.
-	var shown := clampf(state.steer_angle, -MAX_VISUAL_STEER, MAX_VISUAL_STEER)
+	var lock := BIKE_STEER if spec.two_wheeler else MAX_VISUAL_STEER
+	var shown := clampf(state.steer_angle, -lock, lock)
 	for w in _wheels_front:
 		w.rotation.y = shown
 	# Body roll / pitch: visual only.
@@ -662,5 +698,8 @@ func _update_visuals(dt: float) -> void:
 			(get_meta("tail_material") as StandardMaterial3D).emission_energy_multiplier = 1.95 if braking else float(get_meta("tail_rest", 0.9))
 			if has_meta("back_glass"):
 				(get_meta("back_glass") as ShaderMaterial).set_shader_parameter("stop_light", braking)
-	_body_mesh.rotation.z = lerpf(_body_mesh.rotation.z, roll, k)
-	_body_mesh.rotation.x = lerpf(_body_mesh.rotation.x, pitch, k)
+	if spec.two_wheeler:
+		_bank_motorcycle(state.lean_angle)
+		return
+	_body_mesh.rotation.z = lerpf(_body_mesh.rotation.z, roll * _body_travel, k)
+	_body_mesh.rotation.x = lerpf(_body_mesh.rotation.x, pitch * _body_travel, k)

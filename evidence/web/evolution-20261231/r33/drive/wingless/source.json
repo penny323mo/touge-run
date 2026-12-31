@@ -1,0 +1,7 @@
+{
+  "game/scripts/ai/path_driver.gd": "ce01b8e19dbdfdd7de7e2c39fca9842726121b1ca2d64f12ef0a80c24cc5b541",
+  "game/scripts/physics/car_spec.gd": "51bebe2a36bb52b5c0fc9ef20ce521b488445420ec3e7d8b7aa24b651283453b",
+  "game/scripts/physics/race_powertrain.gd": "9af5977a79ce39ace3d1ba1db370c85729860d09fa6efc0312c9d8c13c2f8de3",
+  "game/scripts/race/racing_line.gd": "a17e398b11e26b5e8183b13845f53c8c5ccc371d2b403a0881fa25180f22c158",
+  "game/scripts/physics/car_catalog.gd": "7a8f59119eb92bedf2ed4200ff348fd7e6aa8e4d8291fd41e0478442557a1f0f"
+}

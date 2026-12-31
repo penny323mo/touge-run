@@ -7,7 +7,7 @@ extends Resource
 @export var display_name: String = "Proto A"
 
 @export_group("Body")
-@export var mass_estimate: float = 1150.0          ## kg (informational in the arcade model)
+@export var mass_estimate: float = 1150.0          ## kg including rider. Legacy cars use authored acceleration directly.
 @export var length: float = 4.2                    ## m
 @export var width: float = 1.75                    ## m
 @export var wheelbase: float = 2.45                ## m
@@ -25,6 +25,31 @@ extends Resource
 @export var drag: float = 0.0012                   ## 1/m  (a = drag · v²)
 @export var rolling_resistance: float = 0.15       ## m/s²
 @export var overspeed_cap: float = 1.15            ## hard cap = max_speed · overspeed_cap (downhill)
+
+@export_group("Competition drivetrain")
+## An empty transmission selects the classic acceleration curve.
+@export var wheel_kw := 0.0                        ## effective power at the wheels in kW
+@export var transmission := PackedFloat32Array()  ## m/s at the redline, indexed from first gear
+@export var redline_rpm := 8000.0
+@export var idle_rpm := 900.0
+@export var shift_time := .07                     ## s of reduced drive per shift
+@export var steering_reference := 0.0            ## m/s at high-speed steering lock, zero follows max_speed
+@export var trail_reserve := 0.40                   ## fraction of braking available at peak corner load
+@export var rack_gain := 0.0                     ## partial-lock steering gain in tight, slow turns
+@export var aero_grip := 0.0                      ## additional lateral m/s² at 200 km/h
+@export var aero_brake := 0.0                     ## additional brake m/s² at 200 km/h
+@export var engine_braking := 0.0                 ## m/s² on lift at the shift point
+@export var can_drift := true                     ## includes manual entry, excess slip and exit boost
+@export var two_wheeler := false
+@export var lean_rate := 0.0                      ## radians/s, includes rider movement
+@export var lean_limit := 0.0                     ## radians with the machine and rider together
+@export var corner_drag := 0.0                    ## m/s² at full lateral load, e.g. a locked kart axle
+
+
+var power_w_kg: float:
+	get:
+		return wheel_kw * 1000.0 / mass_estimate if mass_estimate > 0.0 else 0.0
+
 
 @export_group("Steering")
 @export var steering_response: float = 2.2         ## rad/s steer-angle slew rate
@@ -74,6 +99,24 @@ extends Resource
 @export var wall_scrape: float = 2.8               ## 1/s speed decay while grinding along a wall (rail riding costs dearly)
 @export var wall_yaw_damping: float = 0.5          ## yaw-rate multiplier on wall hit
 @export var wall_align_rate: float = 2.4           ## rad/s the nose is deflected along a wall it is pressed into
+
+
+const AERO_RATIO := 0.018  ## speed in m/s divided by 200 km/h
+const AERO_CAP := 1.6
+
+
+## Squared airspeed multiplier. The cap limits extrapolation beyond the fastest setup.
+func aero_factor(speed: float) -> float:
+	var fraction := clampf(speed * AERO_RATIO, 0.0, AERO_CAP)
+	return fraction * fraction
+
+
+func lateral_limit(speed: float) -> float:
+	return max_lateral_accel + aero_grip * aero_factor(speed)
+
+
+func service_limit(speed: float) -> float:
+	return brake_force + aero_brake * aero_factor(speed)
 
 
 func accel_multiplier(speed_ratio: float) -> float:

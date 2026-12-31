@@ -188,7 +188,12 @@ func _check_coachwork(id: String, car: ArcadeCar, second: ArcadeCar, shell: Mesh
 	check(absf(box.size.z - car.spec.length) < 0.25 and absf(box.size.x - car.spec.width) < 0.25, id + " fits the catalog envelope")
 	var wheels := car.get_node("Visual/Wheels")
 	var radius := float(car.visual_root.get_meta("wheel_radius", 0.0))
-	check(wheels.get_child_count() == 4 and radius > 0.25 and radius < 0.42, id + " four independent rolling wheels")
+	var hubs := ["FL", "RL"] if car.spec.two_wheeler else ["FL", "FR", "RL", "RR"]
+	check(wheels.get_child_count() == hubs.size(), id + " independent rolling wheels")
+	if CarCatalog.class_id(id) == "classic":
+		check(radius > 0.25 and radius < 0.42, id + " existing tyre sizes")
+	else:
+		near(radius, car.spec.wheel_radius, 0.0001, id + " exact authored tyre size")
 	var indices := shell.mesh.get_faces().size()
 	var film := car.get_node_or_null("Visual/Body/RaceFilm") as MeshInstance3D
 	if id == "tofu":
@@ -227,6 +232,8 @@ func _check_coachwork(id: String, car: ArcadeCar, second: ArcadeCar, shell: Mesh
 					inside = inside and down.y < 0.645 and down.z > -2.007
 				check(inside, "lowered optics stay behind the front sheet metal")
 			check(raised[0] and raised[1], "both high rectangular headlamps are up")
+	elif car.spec.two_wheeler:
+		check(film == null and not CarCatalog.supports_livery(id), "fixed rider suit and graphics")
 	else:
 		check(film != null, id + " has a race livery on request")
 	check(second.get_node_or_null("Visual/Body/RaceFilm") == null, id + " no decal draw on plain paint")
@@ -237,13 +244,15 @@ func _check_coachwork(id: String, car: ArcadeCar, second: ArcadeCar, shell: Mesh
 	car.state.v_fwd = 1.0
 	car.state.steer_angle = 0.21
 	car._update_visuals(0.02)
-	for name: String in ["FL", "FR", "RL", "RR"]:
+	for name: String in hubs:
 		var hub := wheels.get_node(name) as Node3D
 		var part := hub.get_node("Spin/" + name) as MeshInstance3D
 		var expected_z := car.spec.wheelbase * (-0.5 if name.begins_with("F") else 0.5)
-		check(is_equal_approx(hub.position.z, expected_z) and (hub.position.x > 0.0) == name.ends_with("R"), id + " " + name + " on the correct axle")
+		var side := 0.0 if car.spec.two_wheeler else (1.0 if name.ends_with("R") else -1.0)
+		check(is_equal_approx(hub.position.z, expected_z) and signf(hub.position.x) == side, id + " " + name + " on the correct axle")
 		check(absf(hub.position.y + part.mesh.get_aabb().position.y) < 0.001 and is_equal_approx(hub.position.y, radius), id + " " + name + " sits on the road")
-		check(is_equal_approx(hub.rotation.y, 0.21 if name.begins_with("F") else 0.0), id + " " + name + " steering pivot")
+		var shown := 0.08 if car.spec.two_wheeler else 0.21
+		check(is_equal_approx(hub.rotation.y, shown if name.begins_with("F") else 0.0), id + " " + name + " steering pivot")
 		check(absf((hub.get_node("Spin") as Node3D).rotation.x * radius + 0.02) < 0.0001, id + " rolling distance uses the actual tyre diameter")
 		check(part.mesh.get_surface_count() == 2 and part.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, id + " " + name + " wheel cost")
 		indices += part.mesh.get_faces().size()

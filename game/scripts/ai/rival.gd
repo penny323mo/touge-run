@@ -16,13 +16,23 @@ const BAND_START_M := 25.0       ## the pace starts to change beyond this gap
 const BAND_FULL_M := 90.0        ## ...and is fully changed at this gap
 const CONTACT_LEN := 4.3         ## m, bumper to bumper
 const CONTACT_WIDTH := 1.95      ## m, door to door
-const PERFORMANCE_KEYS_KEPT := ["length", "width", "wheelbase", "wheel_radius"]
+const BODY_KEYS := ["length", "width", "wheelbase", "wheel_radius", "eye_height", "eye_back", "two_wheeler"]
 
 
-## A different car from the player's (never a mirror match); `roll` varies it from course to course.
-## It gets its own body but the player's performance figures, so every car choice is a fair race.
+## Pick another shell within the player's class, with the same performance.
+## Keep the original eight in order so existing course/rival pairings survive.
+## A one-model class races an identical chassis in a contrasting colour.
 static func pick_def(player_def: Dictionary, roll: int) -> Dictionary:
-	var all := CarCatalog.all()
+	var group := CarCatalog.class_id(player_def.id)
+	var all: Array = []
+	if group == "classic":
+		all = CarCatalog.classics()
+	else:
+		for candidate: Dictionary in CarCatalog.expansion():
+			if CarCatalog.class_id(candidate.id) == group:
+				all.append(candidate)
+		if all.size() == 1:
+			return player_def.duplicate(true)
 	var mine := 0
 	for i in all.size():
 		if all[i]["id"] == player_def["id"]:
@@ -30,13 +40,28 @@ static func pick_def(player_def: Dictionary, roll: int) -> Dictionary:
 	var other: Dictionary = (all[GameConfig.random_other_index(all.size(), mine, roll)] as Dictionary).duplicate(true)
 	var spec := {}
 	for k: String in (other["spec"] as Dictionary):
-		if PERFORMANCE_KEYS_KEPT.has(k):
+		if BODY_KEYS.has(k):
 			spec[k] = other["spec"][k]
 	for k: String in (player_def["spec"] as Dictionary):
-		if not PERFORMANCE_KEYS_KEPT.has(k):
+		if not BODY_KEYS.has(k):
 			spec[k] = player_def["spec"][k]
 	other["spec"] = spec
 	return other
+
+
+## Use the player's actual body colour, including an alternate saved paint.
+## Only used by local opponents. The network peer always owns its own look.
+static func contrast_paint(id: String, colour: Color) -> int:
+	var palette := CarCatalog.paints(id)
+	var best := 0
+	var distance := -1.0
+	for i in palette.size():
+		var delta: Color = palette[i][1] - colour
+		var d := Vector3(delta.r, delta.g, delta.b).length_squared()
+		if d > distance:
+			distance = d
+			best = i
+	return best
 
 
 static func level(versus: int) -> Dictionary:

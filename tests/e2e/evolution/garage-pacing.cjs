@@ -2,6 +2,7 @@
 // direct changes to the car. Diagnostic GL hooks are optional; compare
 // first use and repeats separately in every fresh, local browser profile.
 const { chromium, webkit, devices } = require('playwright')
+const { cycleFrom } = require('./garage-catalog.cjs')
 const fs = require('node:fs'),
   path = require('node:path'),
   assert = require('node:assert/strict')
@@ -145,7 +146,7 @@ async function run(name) {
       await p.waitForTimeout(900)
       await check('mode', w / 2 - 199, 228, 920)
       const width = Math.min(500, Math.max(400, w * 0.36))
-      await check('select-coupe', w - 28 - width * 0.25, 155, 1550)
+      await check('select-coupe', w - 28 - width * 0.25, 215, 1550)
       await check('open', 110, 122, 1550)
     } else {
       await p.waitForFunction(() =>
@@ -154,9 +155,8 @@ async function run(name) {
       await p.waitForTimeout(1750)
     }
     await check('orbit', 563, 660)
-    const cars = ['muscle', 'sedan', 'tofu', 'hyper', 'pod', 'liner', 'gt']
-    if (bundled) cars.unshift('coupe')
-    else cars.push('coupe')
+    const cars = cycleFrom(bundled ? 'gt' : 'coupe')
+    report.order = [...cars]
     if (firstOnly) cars.splice(cars.indexOf('tofu') + 1)
     const roomX = w - (bundled ? 268 : 457)
     for (let lap = 1; lap <= 2; lap++) {

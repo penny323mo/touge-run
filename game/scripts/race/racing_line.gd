@@ -62,7 +62,7 @@ static func pressure(plan: PathDriver, at: int, speed: float, cue: Dictionary) -
 	var limit := plan.corner_speed(plan.path.curvature[at])
 	if not cue.is_empty():
 		var target := float(cue.target) / 3.6
-		limit = minf(limit, sqrt(target * target + 2.0 * plan.brake_decel * float(cue.metres)))
+		limit = minf(limit, plan.entry_speed(target, float(cue.metres)))
 	var lift := 0.5 if cue.get("lift", false) else 0.0
 	return maxf(lift, smoothstep(0.2, 3.0, speed - limit))
 

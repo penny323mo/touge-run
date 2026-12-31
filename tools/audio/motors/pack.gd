@@ -12,7 +12,8 @@ func _initialize() -> void:
 		push_error("Use tools/audio/motors/build.sh")
 		quit(2)
 		return
-	for id: String in ["muscle", "hyper", "sedan", "coupe", "pod", "liner"]:
+	for id: String in ["muscle", "hyper", "sedan", "coupe", "pod", "liner",
+			"sprint", "roadster", "apex", "vector", "kart", "formula", "grandprix", "moto"]:
 		var data := FileAccess.get_file_as_bytes(dir.path_join(id + ".s16"))
 		var path := (OUTPUT if check else dir.path_join("scenes/")) + id + ".res"
 		if not _verify_track(path, data, check):

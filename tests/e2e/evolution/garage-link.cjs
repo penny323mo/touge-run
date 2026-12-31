@@ -5,7 +5,7 @@ const fs = require('node:fs'),
   path = require('node:path'),
   assert = require('node:assert/strict')
 const [base, dir, ...requested] = process.argv.slice(2)
-const ids = ['gt', 'coupe', 'muscle', 'sedan', 'tofu', 'hyper', 'pod', 'liner']
+const { fleet: ids } = require('./garage-catalog.cjs')
 assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname))
 // Read back the browser's lossless screenshot, never the game's internal
 // preference. This catches the case where the switch changes but the mesh
@@ -79,6 +79,7 @@ async function main() {
       audit.checks.push(output)
       try {
         const gallery = id === 'muscle' && process.env.VIEW_ONLY !== '1'
+        const driftProbe = id === 'drift-moto' || id === 'drift-roadster'
         if (gallery) {
           await p.goto(new URL('compare.html#fleet-muscle-side', base).href)
           await p.waitForFunction(() => document.getElementById('b').naturalWidth > 0)
@@ -94,7 +95,9 @@ async function main() {
                 ? 'garage=muscle&track=TRK-01&car=coupe'
                 : id === 'daily'
                   ? 'garage=muscle&daily=1'
-                  : 'garage=' + id
+                  : driftProbe
+                    ? 'track=TRK-02&drift=1&car=' + id.slice(6)
+                    : 'garage=' + id
           await p.goto(base + '?' + q, { waitUntil: 'domcontentloaded', timeout: 60000 })
         }
         await p.waitForFunction(() => !document.querySelector('#launch'), null, { timeout: 60000 })
@@ -108,13 +111,17 @@ async function main() {
             car: window.__tougeRun.car,
             track: window.__tougeRun.track,
             version: window.__tougeRun.build.built_utc,
+            drift: window.__tougeRun.drift_run.on,
           }))
           assert.equal(x.version, manifest.built_utc)
           output.race = x
-          if (id !== 'daily') assert.equal(x.car, id === 'race' ? 'coupe' : id)
+          if (driftProbe) {
+            assert.equal(x.car, id.slice(6))
+            assert.equal(x.drift, id === 'drift-roadster')
+          } else if (id !== 'daily') assert.equal(x.car, id === 'race' ? 'coupe' : id)
           await shot('race')
         }
-        if (id === 'race' || id === 'daily') {
+        if (id === 'race' || id === 'daily' || driftProbe) {
           await race()
           continue
         }
@@ -137,7 +144,8 @@ async function main() {
         assert(!(await p.evaluate(() => window.__tougeRun?.race?.phase === 'RUNNING')))
         if (id !== 'gt') assert(seen.some((s) => s.endsWith('/car_' + id + '.pck')))
         if (process.env.VIEW_ONLY !== '1' || process.env.SWITCHES === '1') {
-          const roomX = id === 'gt' ? 689 : 596
+          const fixed = id === 'gt' || id === 'moto'
+          const roomX = fixed ? 689 : 596
           const studio = await sample('bay')
           await tap(roomX, 19, 650)
           const road = await sample('road')
@@ -170,8 +178,9 @@ async function main() {
             const up = await sample('raised')
             output.pixels.raised = await difference(p, studio, up, nose)
             assert(output.pixels.raised < 80, 'headlights did not return to their original position')
-          } else if (id !== 'gt') {
-            const door = [255, 165, 260, 104]
+          } else if (!fixed) {
+            // Open-wheel vehicles carry markings on wings and sidepods.
+            const door = ['kart', 'formula', 'grandprix'].includes(id) ? rect : [255, 165, 260, 104]
             await tap(689, 20, 670)
             const plain = await sample('plain')
             output.pixels.livery = await difference(p, studio, plain, door)

@@ -1,0 +1,70 @@
+{
+  "total": 305,
+  "failed": 0,
+  "results": [
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 5.553,
+      "notes": [],
+      "pass": true,
+      "test": "test_g01_catalog_entry_identity"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 110.898,
+      "notes": [],
+      "pass": true,
+      "test": "test_g02_g03_launch_and_gears"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 2.847,
+      "notes": [],
+      "pass": true,
+      "test": "test_g04_downforce_and_steering_scale"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 10.315,
+      "notes": [],
+      "pass": true,
+      "test": "test_g05_g06_no_accidental_reverse_or_boost"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 0.531,
+      "notes": [],
+      "pass": true,
+      "test": "test_g07_bike_transitions_and_rear_pedal"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 1.889,
+      "notes": [],
+      "pass": true,
+      "test": "test_assist_speed_solves_the_same_grip_limit_as_the_car"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 0.889,
+      "notes": [],
+      "pass": true,
+      "test": "test_line_and_assist_allow_a_fast_sweeper_only_when_there_is_grip"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 3.454,
+      "notes": [],
+      "pass": true,
+      "test": "test_brake_map_matches_integrated_service_force_across_the_speed_cap"
+    }
+  ]
+}

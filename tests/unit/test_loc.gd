@@ -29,6 +29,8 @@ func test_catalog_text_is_translated() -> void:
 		check(Loc.ZH.has(d["name"]) and Loc.ZH.has(d["blurb"]), "course text missing: %s" % d["name"])
 	for d: Dictionary in CarCatalog.all():
 		check(Loc.ZH.has(d["tag"]), "car tag missing: %s" % d["tag"])
+		var group := CarCatalog.class_label(CarCatalog.class_id(d.id))
+		check(Loc.ZH.has(group), "car class missing: %s" % group)
 
 
 func test_help_card_lines_are_translated() -> void:

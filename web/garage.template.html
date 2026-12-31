@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101316">
-<title>點解紅色 GT 停喺 181？｜Touge Run 車庫研究</title>
+<title>東望洋試車日｜Touge Run 車庫</title>
 <style>
 :root{color-scheme:dark;--bg:#101316;--panel:#181d21;--line:#354048;--paper:#faf8ef;--muted:#b0bbc1;--stock:#ffbe52;--limit:#f1f3fb;--power:#58e1ca;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -22,8 +22,8 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,figure{margin:0}button,input{cur
 .cover img,.cover:before{position:absolute;inset:0 0 0 auto;width:66%;height:100%;z-index:-2;object-fit:cover;object-position:50% 65%}
 .cover:before{content:"";z-index:-1;background:linear-gradient(90deg,#1b2025 0%,rgba(27,32,37,.92) 12%,transparent 68%),linear-gradient(0deg,#080b0fcc,transparent 28%)}
 .copy{padding:26px 34px 28px;width:59%}
-h1{font-size:clamp(35px,4.15vw,59px);line-height:1.16;letter-spacing:-.055em;margin:10px 0 15px}
-h1 em{font-family:Arial,sans-serif;font-size:1.38em;line-height:.9;font-style:italic;font-weight:950;letter-spacing:-.08em;color:var(--stock);padding:0 .09em}
+#title{font-size:clamp(35px,4.15vw,59px);line-height:1.16;letter-spacing:-.055em;margin:10px 0 15px}
+#title em{font-family:Arial,sans-serif;font-size:1.38em;line-height:.9;font-style:italic;font-weight:950;letter-spacing:-.08em;color:var(--stock);padding:0 .09em}
 .copy p{max-width:32em;color:#e2e5e6;font-size:15px;text-wrap:pretty}.copy strong{color:#fff;white-space:nowrap}
 .film{position:absolute;right:22px;bottom:15px;font-weight:680;text-shadow:0 2px 8px #000;font-size:14px}
 .film b{color:var(--stock);margin-right:7px}
@@ -115,7 +115,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
  .copy{padding:16px 13px 40px;width:100%}.copy p{max-width:82%;font-size:13px}
  .cover img,.cover:before{width:100%}.cover img{object-position:25% 64%}
  .cover:before{background:linear-gradient(90deg,#15191dec 0%,#15191d82 65%,transparent 92%),linear-gradient(0deg,#080b0fe8,#080b0fb0 34%,transparent 72%)}
- h1{font-size:31px;line-height:1.12;max-width:8em;margin:10px 0 12px}h1 em{font-size:1.44em}h1 span{display:block}
+ #title{font-size:31px;line-height:1.12;max-width:8em;margin:10px 0 12px}#title em{font-size:1.44em}#title span{display:block}
  .switch button{min-height:44px;padding:7px 2px;font-size:13px}.heading{gap:10px;margin-bottom:11px}
  .readouts strong{font-size:clamp(20px,6vw,28px)}.key,#runs .key{font-size:13px;gap:5px}
  #chart{height:239px}.controls{gap:13px}.hint{font-size:13px}.segment button{font-size:15px}
@@ -130,11 +130,104 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
  figure{padding-inline:8px}.readouts>div{padding-left:6px}.key,#runs .key{font-size:12px}
  #runs td,#runs th{font-size:12px;padding-inline:2px}#runs time{font-size:11px}
  #fleet tbody th{font-size:11px}#fleet td{font-size:11px}#fleet thead th{font-size:11px}
- #chart{height:221px}.top nav a{font-size:12px}h1{font-size:29px}
+ #chart{height:221px}.top nav a{font-size:12px}#title{font-size:29px}
 }
 @media(orientation:landscape) and (max-height:530px){
  .top{height:45px}.copy{padding:18px 22px}.block{margin-top:18px}#chart{height:clamp(182px,55svh,243px)}
  figure{padding-block:9px 2px}.readouts strong{font-size:21px}
+}
+/* Macau: the same race position from two cameras. */
+.paddock{padding:14px 0 26px;border-top:1px solid var(--line)}
+.pit-heading,.paddock figcaption,#test-drive{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pit-heading a{font-size:14px;color:var(--muted);text-underline-offset:5px}
+.pit-heading a:hover{text-decoration:underline;color:var(--paper)}
+#choices{display:grid;grid-template-columns:repeat(9,1fr);margin:14px 0 20px;gap:3px}
+#choices button{min-height:54px;border-bottom:2px solid var(--line);font:800 clamp(12px,1.1vw,16px)/1.3 Arial,sans-serif;color:#b0bbc1;letter-spacing:-.025em}
+#choices button span{display:block;margin:0 0 3px;font:500 11px/1.2 var(--mono);letter-spacing:.09em}
+#choices button:hover{background:var(--panel);border-color:#b0bbc1}
+#choices [aria-pressed=true]{border-color:var(--stock);background:#ffbe5210;color:var(--stock)}
+.pit-layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(333px,1fr);gap:clamp(20px,2.5vw,36px);align-items:start}
+.pit-photo{background:#191f23;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden}
+#pit-car{width:100%;height:auto;display:block}
+.paddock figcaption{margin:10px 0 0}
+.paddock figcaption span{font:500 13px/1.6 var(--mono);color:var(--muted);text-align:right}
+#car-title{margin:6px 0 8px;font:italic 950 clamp(32px,3.85vw,52px)/1 Arial,sans-serif;letter-spacing:-.048em}
+#category{color:var(--stock)}
+#driving-tip{color:#d6dfe3;font-size:15px;line-height:1.5;min-height:3em;text-wrap:pretty}
+#test-drive{margin:16px 0 22px;background:var(--stock);color:#131518;font-size:16px;font-weight:800;padding:10px 18px;min-height:48px;border-radius:4px}
+#test-drive span:last-child{font:24px/1 Arial,sans-serif}
+#test-drive:hover{background:#ffd286}
+#protocols button{flex:1;padding:7px 4px}
+#protocols button[aria-pressed=true]{color:var(--paper);background:#2a333b;border-color:#707e87}
+.paddock .lap-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:12px 0 0}
+.lap-data div{padding-top:8px;border-top:1px solid var(--line)}
+.lap-data dt{font-size:13px;font-weight:500;color:var(--muted)}
+.lap-data dd{font:650 26px/1.32 var(--mono);letter-spacing:-.055em;margin:1px 0 0;color:var(--paper)}
+.lap-data small{font:12px/1.2 var(--mono);letter-spacing:0}
+#roll-on{color:var(--power)}
+.paddock details{margin:20px 0 0}
+#study{scroll-margin-top:14px}
+@media(max-width:1020px){
+ #choices{grid-template-columns:repeat(3,1fr);margin:9px 0 12px;gap:2px 5px}
+ #choices button{display:flex;align-items:center;gap:9px;justify-content:center;min-height:44px;font-size:13px}
+ #choices button span{margin:0}
+ .pit-layout{gap:16px;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr)}
+ .paddock figcaption{flex-wrap:wrap;gap:8px}.paddock figcaption span{font-size:12px}
+}
+@media(max-width:760px){
+ .pit-layout{display:block}
+ .paddock figcaption{margin-top:6px}
+ #car-facts{margin-top:15px}
+ #car-title{font-size:clamp(28px,8vw,39px);max-width:none;letter-spacing:-.04em}
+ #driving-tip{min-height:0;font-size:14px}
+ #test-drive{margin:12px 0 18px}
+ .pit-heading a{font-size:12px}.pit-heading .tag{letter-spacing:0}
+ .paddock .lap-data{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ #choices button{gap:3px;font-size:clamp(11px,3.05vw,14px);letter-spacing:-.028em}
+ #choices button span{display:none}
+ #angles button{font-size:13px;padding:7px 11px;min-height:42px}
+ .paddock figcaption span{font-size:11px;max-width:38%}
+ .pit-heading{gap:7px}.pit-heading a{white-space:nowrap}
+}
+@media(max-width:360px){
+ .pit-heading .tag,.pit-heading a{font-size:11px}
+ #choices button{font-size:10.5px}
+ .paddock figcaption span{font-size:11px;max-width:42%}
+ #angles button{padding:7px 8px}
+ #protocols button{font-size:13px}
+}
+#garage a{color:var(--stock);display:inline-block;padding:7px 0}
+@media(orientation:landscape) and (max-height:520px) and (min-width:555px){
+ .top{height:46px}
+ .paddock{padding-top:0}
+ .pit-heading{display:none}
+ #choices{grid-template-columns:repeat(9,minmax(0,1fr));margin:1px 0 11px;gap:2px}
+ #choices button{min-height:44px;font-size:clamp(10px,1.42vw,13px);padding:0 1px;line-height:1.08}
+ #choices button span{display:none}
+ .pit-layout{display:grid;grid-template-columns:minmax(0,min(56%,calc((100vh - 161px) * 1.77778))) minmax(260px,1fr);gap:13px}
+ .pit-layout figure{padding:0;border:0;background:none}
+ #car-facts{margin:0}
+ #car-title{font-size:clamp(25px,4vw,38px);margin:3px 0 6px}
+ #driving-tip{font-size:14px;min-height:0}
+ #test-drive{margin:12px 0;min-height:44px}
+ #angles button,#protocols button{min-height:44px;font-size:13px;padding:5px}
+ #photo-mark{font-size:11px}
+ .paddock figcaption{margin-top:6px}
+}
+@media(max-width:480px) and (max-height:700px){
+ .top{height:44px}
+ .paddock{padding-top:0}.pit-heading{display:none}
+ #choices{margin:0 0 10px}
+ .pit-layout figure{padding:0;border:0;background:none}
+ #car-facts{margin-top:8px;display:flex;flex-direction:column}
+ #nameplate{display:contents}
+ #driving-tip{order:2;padding:0 0 16px}
+ #protocols,.lap-data{order:3}
+ #category{display:none}
+ #car-title{margin:1px 0 2px}
+ #test-drive{margin:7px 0 10px;min-height:44px}
 }
 </style>
 </head>
@@ -144,11 +237,49 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
 <a class="brand" href="./"><b>///</b> TOUGE RUN</a>
 <nav aria-label="延伸閱讀"><a href="lap.html">澳門全圈</a><a href="hong-kong.html">香港選線　↗</a></nav>
 </header>
-<section class="cover" aria-labelledby="title">
-<img src="macau-gt.jpg" alt="" fetchpriority="high">
+<section class="paddock" id="drive" aria-label="東望洋車庫">
+<div class="pit-heading">
+<div class="tag">澳門東望洋　 /　 試車日</div>
+<a href="#study">紅色 GT 點解停喺 181？　↓</a>
+</div>
+<div id="choices" role="group" aria-label="揀車"></div>
+<div class="pit-layout">
+<figure>
+<div class="pit-photo"><img id="pit-car" width="1280" height="720" alt="" fetchpriority="high"></div>
+<figcaption>
+<div class="switch" id="angles" role="group" aria-label="睇車角度"><button data-angle="trackside" aria-pressed="true">追拍</button><button data-angle="chase" aria-pressed="false">駕駛畫面</button></div>
+<span id="photo-mark"></span>
+</figcaption>
+</figure>
+<div id="car-facts">
+<div id="nameplate" aria-live="polite">
+<div id="category" class="label"></div>
+<h1 id="car-title"></h1>
+<p id="driving-tip"></p>
+</div>
+<a id="test-drive" href="./?lang=zh&amp;track=TRK-15&amp;car=apex&amp;weather=clear&amp;time=day"><span>試車</span><span aria-hidden="true">↗</span></a>
+<div class="switch" id="protocols" role="group" aria-label="選擇車手輸入"><button data-style="paced" aria-pressed="true">主動煞車　5 / 5</button><button data-style="flat" aria-pressed="false">全程油門　10 / 10</button></div>
+<dl class="lap-data">
+<div><dt>0–100 km/h</dt><dd><span id="launch"></span> <small>秒</small></dd></div>
+<div><dt>單圈峰值</dt><dd><span id="top-speed"></span> <small>km/h</small></dd></div>
+<div><dt>葡京彎前煞車點</dt><dd><span id="first-brake"></span> <small>米</small></dd></div>
+<div><dt>煞車前百米增速</dt><dd><span id="roll-on"></span> <small>km/h</small></dd></div>
+</dl>
+</div>
+</div>
+<details>
+<summary>兩組車手輸入有咩分別？</summary>
+<p>數據取自東望洋黃昏乾地完整模擬圈。5 / 5 同 10 / 10 分別係轉向及煞車輔助級數。第一組車手會判斷入彎速度、收油同煞車。第二組車手全程踩油，只負責轉向，交畀輔助系統煞車。兩組同時改咗車手操作同輔助，唔可以單靠結果判斷邊一級最快。</p>
+<p>煞車點係由起點計嘅里程。數字愈細，開始煞車嘅位置就愈早。增速取自煞車前最後約 100 米連續全油嘅一段。相片喺日間晴天另跑兩次，按相同嘅位置、車身方向同車速對齊。追拍用額外鏡頭，駕駛畫面保留跟車鏡頭同儀表。</p>
+<p>撳「試車」會用你自己嘅輔助設定進入日間晴天嘅東望洋。切換數據唔會改你嘅設定。</p>
+</details>
+</section>
+
+<section id="study" class="cover" aria-labelledby="title">
+<img src="macau-gt.jpg" alt="" loading="lazy">
 <div class="copy">
 <div class="tag">車庫研究　01　 /　 MACAU GUIA</div>
-<h1 id="title">點解紅色 GT <span>停喺 <em>181</em>？</span></h1>
+<h2 id="title">點解紅色 GT <span>停喺 <em>181</em>？</span></h2>
 <p>乾地全油去到 <strong id="terminal"></strong>，推力啱啱抵消風阻同滾動阻力。儀表四捨五入，就見到 181。</p>
 </div>
 <a class="film" href="lap.html"><b>▶</b> 睇東望洋全圈</a>
@@ -220,16 +351,15 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
 <table id="fleet" aria-label="八架原版車實測排名"><thead></thead><tbody></tbody></table>
 <p id="fleet-note"></p>
 </section>
-<section id="garage" aria-labelledby="proposal-title">
-<div class="tag">研究提案　 /　 未加入遊戲</div>
-<h2 id="proposal-title">下一批車，點樣揀？</h2>
+<section id="garage" aria-labelledby="tips-title">
+<div class="tag">新車試駕　 /　 09–16</div>
+<h2 id="tips-title">由邊架試起？</h2>
 <dl>
-<div><dt>街車同跑車</dt><dd>先試紅色 GT 同一架街車。保留起步手感，睇中後段仲有幾多力再加速。</dd></div>
-<div><dt>F3 類同頂級方程式</dt><dd>先試輕量單座車，再試 F1 類。車速愈高，下壓力、走線同煞車提示愈重要。</dd></div>
-<div><dt>電單車</dt><dd>過彎要控制傾角，煞車要分前後輪。鏡頭要跟到車手轉向，又睇得清彎口。</dd></div>
-<div><dt>卡丁車</dt><dd>用短軸距、低視點跑技術短道，較量邊個出彎保留到更多速度。</dd></div>
+<div><dt><a href="#apex">APEX GT　↗</a></dt><dd>想知去到 181 之後仲有幾多力，先試呢架，再換返紅 GT 比較葡京彎嘅煞車點。</dd></div>
+<div><dt><a href="#formula">FORMULA R　↗</a></dt><dd>初試單座車可以先用呢架，熟習高速彎之後再挑戰 GRAND PRIX。</dd></div>
+<div><dt><a href="#moto">MOTO R　↗</a></dt><dd>留意車手點樣由一邊傾向另一邊，試吓入連續彎之前提早轉重心。</dd></div>
+<div><dt><a href="#kart">KART 125　↗</a></dt><dd>短軸距、低視點，適合練習收窄入彎線，同時保留出彎速度。</dd></div>
 </dl>
-<p class="note">建議按車級對賽，新舊物理版本分開計時，保留舊紀錄同鬼車。</p>
 </section>
 </div>
 <footer><a href="./">返回遊戲　↗</a><a href="lap.html">澳門全圈影片　↗</a><a href="hong-kong.html">香港選線研究　↗</a></footer>
@@ -362,6 +492,80 @@ const good=tests.filter(t=>t.valid).length
 $('#method').textContent='原生 Godot 每秒模擬 60 次，圖表每秒取 20 個樣本。12 圈中有 '+good+' 圈有效，無撞欄或重置。乾地試驗要求兩段峰值都超過 210 km/h，末段全油仲要加到最少 4 km/h。兩款調校都通過，雨天另作比較。'
 fleetMode('flat')
 setCase(0)
+function initGarage(){
+ const lineup={
+  gt:['01','CONCEPT GT','經典組','用紅 GT 定基準。直路去到 181 左右，提早望向下一個彎，留意自己幾時開始煞車。'],
+  sprint:['09','SPRINT RS','街車','入彎前輕收油，等車頭轉入，再逐步補油。適合用嚟熟習松山段。'],
+  roadster:['10','ROADSTER S','開篷跑車','收油後車頭轉得快。用細幅度修正方向，出彎先踩盡油門。'],
+  apex:['11','APEX GT','前置 GT','起步同紅 GT 接近，過咗 100 先拉開。去到葡京彎記得提早煞車。'],
+  vector:['12','VECTOR GT','中置 GT','車尾反應快。入彎之前煞定，過彎心後再順住軚角加油。'],
+  kart:['13','KART 125','卡丁車','單速、短軸距。直路追唔返幾多，試吓用一條順線保住出彎速度。'],
+  formula:['14','FORMULA R','初階方程式','高速彎有下壓力幫手，慢落嚟就要靠車胎。入髮夾彎之前預留多啲位。'],
+  grandprix:['15','GRAND PRIX','頂級方程式','直路最快，高速時煞車亦最有力。車速一跌，下壓力會減少，慢彎要提早收慢。'],
+  moto:['16','MOTO R','電單車','轉向時要預留傾側時間。用主煞車減速，過連續彎時早少少回正。']
+ }
+ const runs=study.current
+ let id='apex',angle='trackside',style='paced'
+ function press(group,key,value){
+  for(const button of $(group).querySelectorAll('button')){
+   button.setAttribute('aria-pressed',String(button.dataset[key]===value))
+  }
+ }
+ function selectLap(next){
+  style=next
+  const data=runs[id][style]
+  $('#launch').textContent=fmt(data.start)
+  $('#top-speed').textContent=fmt(data.peak,1)
+  $('#first-brake').textContent=metres(data.brake)
+  $('#roll-on').textContent=(data.gain>0?'+':'')+fmt(data.gain)
+  press('#protocols','style',style)
+ }
+ function selectAngle(next){
+  angle=next
+  const image=$('#pit-car'),row=runs[id]
+  image.alt=lineup[id][1]+' 喺東望洋起步直路嘅'+(angle==='chase'?'跟車鏡頭及儀表':'追拍相片')
+  image.src=row[angle]
+  $('#photo-mark').textContent=row.at+' m　'+fmt(row.speed,1)+' km/h'
+  press('#angles','angle',angle)
+ }
+ function selectCar(next){
+  id=Object.hasOwn(lineup,next)?next:'apex'
+  const [number,name,category,note]=lineup[id]
+  $('#car-title').textContent=name
+  $('#category').textContent=number+'　/　'+category
+  $('#driving-tip').textContent=note
+  $('#test-drive').href='./?lang=zh&track=TRK-15&time=day&weather=clear&car='+id
+  $('#test-drive span').textContent='試駕 '+name+'　·　東望洋'
+  press('#choices','car',id)
+  selectAngle(angle)
+  selectLap(style)
+ }
+ for(const [key,[number,name]] of Object.entries(lineup)){
+  const button=document.createElement('button'),n=document.createElement('span')
+  n.textContent=number
+  button.append(n,name)
+  button.dataset.car=key
+  button.addEventListener('click',()=>{
+   selectCar(key)
+   history.replaceState(null,'','#'+key)
+  })
+  $('#choices').append(button)
+ }
+ for(const button of $('#angles').querySelectorAll('button'))button.addEventListener('click',()=>selectAngle(button.dataset.angle))
+ for(const button of $('#protocols').querySelectorAll('button'))button.addEventListener('click',()=>selectLap(button.dataset.style))
+ for(const jump of document.querySelectorAll("#garage a"))jump.addEventListener("click",()=>{
+  selectCar(jump.hash.slice(1))
+  $("#drive").scrollIntoView()
+ })
+ function route(){
+  const key=location.hash.slice(1)
+  if(Object.hasOwn(lineup,key))selectCar(key)
+ }
+ window.addEventListener('hashchange',route)
+ selectCar(location.hash.slice(1))
+}
+initGarage()
+
 if('ResizeObserver' in window)new ResizeObserver(plot).observe(chart)
 else window.addEventListener('resize',plot)
 </script>

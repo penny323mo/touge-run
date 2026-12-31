@@ -1,0 +1,10 @@
+{
+  "main_laps": 100,
+  "no_slide": 6,
+  "form_entries": {
+    "zero": 96,
+    "classic_low": 96,
+    "grip_entry": 48
+  },
+  "highest_entry_load": 0.956711806383887
+}

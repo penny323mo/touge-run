@@ -5,7 +5,7 @@ const fs = require('node:fs'),
   assert = require('node:assert/strict')
 const [base, dir, ...only] = process.argv.slice(2)
 assert(['127.0.0.1', 'localhost'].includes(new URL(base).hostname))
-const fleet = ['gt', 'coupe', 'muscle', 'sedan', 'tofu', 'hyper', 'pod', 'liner']
+const { classics, fleet } = require('./garage-catalog.cjs')
 const viewport = { width: 844, height: 390 }
 ;(async () => {
   const b = await webkit.launch()
@@ -40,11 +40,21 @@ const viewport = { width: 844, height: 390 }
     await p.waitForTimeout(700)
     await p.touchscreen.tap(297, 123)
     await p.waitForTimeout(850)
+    let tab = 0
     for (const name of only.length ? only : fleet) {
       const i = fleet.indexOf(name)
       assert(i >= 0)
-      await p.touchscreen.tap(622 + (i % 2) * 141, 85 + Math.floor(i / 2) * 48)
+      const next = Math.floor(i / classics.length)
+      if (next !== tab) {
+        await p.touchscreen.tap(622 + next * 141, 68)
+        await p.waitForTimeout(400)
+        tab = next
+      }
+      const slot = i % classics.length
+      await p.touchscreen.tap(622 + (slot % 2) * 141, 116 + Math.floor(slot / 2) * 49)
       await p.waitForTimeout(1220)
+      if (name !== 'gt')
+        assert(packs.some(([file, status]) => file === 'car_' + name + '.pck' && status === 200), name)
       await shot(name)
       console.log(name, packs.length, errors.length)
     }

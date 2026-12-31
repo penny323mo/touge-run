@@ -1,9 +1,7 @@
 class_name CarVisualBuilder
 extends RefCounted
-## Procedural original coupe ("Proto A"): lofted low-poly body, glasshouse, wheels with arches,
-## lamps, wing, contact shadow, headlight. Original design — no real-world badge or model copied.
-## Also adds the collision shapes. Visual nodes never take part in collision.
-## Final art (Blender source, per §5.1 / AC-016) is still M4; this is the interim first-pass look.
+## Assembles the GT, prepared road and race models, or a procedural fallback.
+## Contact shadows and visual wheel pivots stay separate from physics shapes.
 
 const MODEL_PATH := "res://game/assets/models/car_concept.glb"
 const CARS_DIR := "res://game/assets/models/cars/"
@@ -834,7 +832,8 @@ static func _contact_shadow(visual: Node3D, spec: CarSpec) -> void:
 	if wheel != null:
 		sm.set_shader_parameter("wheel_centre", Vector2(absf(wheel.position.x), absf(wheel.position.z)) * 2.0 / q.size)
 		# Soft penumbra outside the tread. Scale in metres, independent of body length.
-		sm.set_shader_parameter("footprint", Vector2(0.24, float(visual.get_meta("wheel_radius", spec.wheel_radius))) * 2.0 / q.size)
+		var tread := 0.13 if spec.two_wheeler else 0.24
+		sm.set_shader_parameter("footprint", Vector2(tread, float(visual.get_meta("wheel_radius", spec.wheel_radius))) * 2.0 / q.size)
 	blob.material_override = sm
 	visual.add_child(blob)
 
@@ -875,6 +874,17 @@ static func _collision(car: CharacterBody3D, spec: CarSpec) -> void:
 	# Side/wall contact: a box raised off the ground so it never touches the road surface.
 	var cap_r := 0.35
 	for side: float in [-1.0, 1.0]:
+		# The single-track rig follows the road with its front and rear tyres.
+		# Its narrow frame cannot accommodate two side-by-side capsules.
+		if spec.two_wheeler:
+			var tyre := CollisionShape3D.new()
+			tyre.name = "GroundWheel%s" % ("F" if side < 0.0 else "R")
+			var sphere := SphereShape3D.new()
+			sphere.radius = spec.wheel_radius
+			tyre.shape = sphere
+			tyre.position = Vector3(0.0, spec.wheel_radius, side * spec.wheelbase * 0.5)
+			car.add_child(tyre)
+			continue
 		var cc := CollisionShape3D.new()
 		cc.name = "GroundCapsule%s" % ("L" if side < 0 else "R")
 		var cap := CapsuleShape3D.new()

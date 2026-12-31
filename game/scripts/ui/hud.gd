@@ -97,7 +97,14 @@ var chase_gap_m: float = NAN      ## chase battle: metres to the rival (+ = it i
 
 var _font: Font
 var _speed_kmh: float = 0.0
-var _rpm: float = 900.0
+const GEAR_NORMAL := Color("ffc14f")
+const GEAR_WARNING := Color("ff6047")
+const GEAR_SHIFT := Color("e4f5ff")
+const SHIFT_FRACTION := GearDisplay.SHIFT_RPM / GearDisplay.REDLINE_RPM
+var _rpm := GearDisplay.IDLE_RPM
+var _rpm_scale := GearDisplay.MAX_RPM
+var _gear_color := GEAR_NORMAL
+var _live_gearbox := false
 var _results_at_ms: int = 0
 var _prime_drive := false
 var _prime_finish := false
@@ -369,11 +376,42 @@ func set_route_window(path: TrackPath, index: int) -> void:
 		_route_pts.append(Vector2(0.5 + right / 400.0, 0.82 - fwd / 400.0))
 
 
-func show_state(t: CarTelemetry, perf: Dictionary, _touch_dbg: String, run_time: float, finished: bool, progress: float, build_text: String) -> void:
+func _update_tachometer(t: CarTelemetry, state: CarState, spec: CarSpec) -> void:
+	var gears := spec.transmission.size() if state != null and spec != null else 0
+	if gears == 0:
+		# Start the classic filter at idle when leaving a high-revving car.
+		if _live_gearbox:
+			_rpm = GearDisplay.IDLE_RPM
+		_live_gearbox = false
+		_rpm_scale = GearDisplay.MAX_RPM
+		var reverse := t.forward_speed_mps < -0.5
+		_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(t.speed_kmh, reverse), free_rev_rpm), 0.25)
+		_gear_text = "R" if reverse else str(GearDisplay.gear_for(t.speed_kmh))
+		_gear_color = GEAR_WARNING if _rpm >= GearDisplay.SHIFT_RPM else GEAR_NORMAL
+		return
+	# Read the crank and its gear together, even when sliding or skipping gears.
+	_live_gearbox = true
+	_rpm_scale = spec.redline_rpm
+	_rpm = maxf(spec.idle_rpm, state.rpm)
+	if countdown > 0:
+		_rpm = maxf(_rpm, free_rev_rpm)
+	_gear_text = "R" if state.gear < 0 else str(state.gear)
+	_gear_color = GEAR_NORMAL
+	if state.gear > 0 and gears > 1:
+		if state.shift_left > 0.0:
+			_gear_color = GEAR_SHIFT
+		elif state.gear < gears and _rpm >= _rpm_scale * SHIFT_FRACTION:
+			_gear_color = GEAR_WARNING
+
+
+func _rev_lights() -> int:
+	return ceili(clampf(_rpm / _rpm_scale, 0.0, 1.0) * 15.0)
+
+
+func show_state(t: CarTelemetry, perf: Dictionary, _touch_dbg: String, run_time: float, finished: bool,
+		progress: float, build_text: String, state: CarState = null, spec: CarSpec = null) -> void:
 	_speed_kmh = t.speed_kmh
-	var reverse := t.forward_speed_mps < -0.5
-	_rpm = lerpf(_rpm, maxf(GearDisplay.rpm_for(t.speed_kmh, reverse), free_rev_rpm), 0.25)
-	_gear_text = "R" if reverse else str(GearDisplay.gear_for(t.speed_kmh))
+	_update_tachometer(t, state, spec)
 	_drift = t.drift_state == "DRIFTING" or t.drift_state == "INITIATING"
 	_boost = t.boost
 	_time_s = run_time
@@ -854,7 +892,7 @@ func _prime_drive_glyphs() -> void:
 	var at := Vector2(4, 90)
 	# The glyph cache includes subpixel placement. Prime the very same centred
 	# digit as the dial, otherwise each first upshift uploads the entire atlas.
-	for gear: String in ["1", "2", "3", "4", "5", "R"]:
+	for gear: String in ["1", "2", "3", "4", "5", "6", "7", "8", "R"]:
 		_draw_gear(gear)
 	draw_string(_font, at, digits + " km/h", HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
 	if _prime_contest and GameConfig.traffic:
@@ -1484,17 +1522,14 @@ func _draw_gear(value: String) -> void:
 func _draw_cluster(at: Vector2, k: float) -> void:
 	draw_set_transform(at, 0.0, Vector2.ONE * k)
 	_instrument(Vector2.ZERO, 222, 117, 17)
-	var rpm := clampf(_rpm / GearDisplay.MAX_RPM, 0.0, 1.0)
-	var redline := _rpm >= GearDisplay.SHIFT_RPM
-	var count := ceili(rpm * 15.0)
+	var count := _rev_lights()
 	for i in 15:
 		var hot := i >= 12
 		var shade := Color("ff5549") if hot else (Color("ffbc3d") if i >= 9 else Color("e4f5ff"))
 		if i >= count:
 			shade = Color("76332e") if hot else Color("34465a")
 		_plate(Rect2(12 + 13.4 * i, 10, 10.0, 12.0), shade, false)
-	var in_gear := Color("ff6047") if redline else Color("ffc14f")
-	_plate(Rect2(155, 35, 52, 59), in_gear, false)
+	_plate(Rect2(155, 35, 52, 59), _gear_color, false)
 	_draw_gear(_gear_text)
 	_panel_line("km/h", Vector2(20, 107), 110, Color("bcd3e6"), 21, HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_set_transform_matrix(Transform2D(Vector2(k, 0), Vector2(-0.105 * k, k), at))

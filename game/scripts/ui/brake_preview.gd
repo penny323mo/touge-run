@@ -21,7 +21,7 @@ static func simulate(level: int) -> Dictionary:
 	var driver := PathDriver.new(path)
 	var spec := CarCatalog.make_spec(CarCatalog.get_def("gt"))
 	ControlPrefs.apply_to_spec(spec, spec.duplicate())
-	driver.configure_assist(spec)
+	driver.configure_assist(spec, level)
 	var state := CarState.new()
 	state.v_fwd = 120.0 / 3.6
 	var metres := 0.0

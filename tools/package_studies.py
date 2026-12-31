@@ -34,6 +34,54 @@ def garage():
     return dict(summary=summary,traces=traces)
 
 
+
+FLEET = ROOT/"evidence/web/evolution-20261231/r33"
+IDS = ("gt", "sprint", "roadster", "apex", "vector", "kart", "formula", "grandprix", "moto")
+
+
+def publish_garage(stage):
+    """Keep the twelve original trials and append two measured runs per car."""
+    folder = stage/"garage"
+    folder.mkdir()
+    pictures = read(FLEET/"gallery/photos.json")
+    groups = read(FLEET/"test/laps.json")
+    report = garage()
+    current = report["current"] = {}
+    added = set()
+    for car in IDS:
+        item = current[car] = {}
+        shots = pictures[car]
+        for key in ("tick", "m", "kmh", "vehicle", "controls"):
+            require(shots["trackside"][key] == shots["chase"][key], "Unmatched views of " + car)
+        item["at"] = round(shots["chase"]["m"])
+        item["speed"] = round(shots["chase"]["kmh"], 1)
+        for view in ("trackside", "chase"):
+            shot = shots[view]
+            data = (FLEET/"gallery"/f"{car}-{view}.webp").read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            require(digest == shot["sha256"] and shot["id"] == car and shot["track"] == "TRK-15"
+                    and shot["time"] == "day" and shot["weather"] == "clear" and shot["controls"] == [5, 5]
+                    and data[:4] == b"RIFF" and data[8:12] == b"WEBP", "Bad garage image " + car)
+            url = item[view] = f"garage/{digest[:20]}.webp"
+            added.add(url)
+            (stage/url).write_bytes(data)
+        for mode, group, level in (("paced", "e7guia", 5), ("flat", "e7flat", 10)):
+            lap, = (r for r in groups[group] if r["id"] == car and r["track"] == "TRK-15"
+                    and r["steer"] == r["brake"] == level and not r["reverse"]
+                    and r["weather"] == "clear" and r["time"] == "dusk" and r["input"] == mode)
+            suffix = "-flat" if mode == "flat" else ""
+            file = FLEET/"drive"/group/f"{car}-TRK-15-fwd-{level}-{level}-clear{suffix}.json"
+            require(hashlib.sha256(file.read_bytes()).hexdigest() == lap["sha256"]
+                    and lap["finish"] and lap["valid"] and not lap["issues"] and not lap["hits"]
+                    and not lap["resets"], "Invalid Macau run " + car)
+            entry = lap["straights"][1]
+            item[mode] = dict(peak=round(lap["max_kmh"], 1), start=round(lap["t100"], 2),
+                              brake=entry["brake_m"], gain=entry["gain_kmh"], ms=lap["ms"])
+    require(len(added) == 2 * len(IDS), "Duplicate car photographs")
+    render(stage, "garage", "__STUDY__", report)
+    return added
+
+
 def package_studies(tiles, stage):
     atlas = read(HK/"atlas.json")
     source = read(HK/"data/imagery-sources.json")
@@ -52,4 +100,4 @@ def package_studies(tiles, stage):
         (folder/name).write_bytes(data)
     (folder/"sources.json").write_bytes((HK/"data/imagery-sources.json").read_bytes())
     render(stage, "hong-kong", "__ROUTES__", atlas)
-    render(stage, "garage", "__STUDY__", garage())
+    publish_garage(stage)

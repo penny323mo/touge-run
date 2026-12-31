@@ -10,7 +10,17 @@ def summarise(path):
     actions = {a['id']: a for a in d['runs']}
     cold = [a for k, a in actions.items() if k.endswith('1')]
     again = [a for k, a in actions.items() if k.endswith('2')]
-    if len(cold) != len(again) or len(cold) != 10 or d['errors']:
+    # Older captures have no 'order' field and contained eight cars.
+    expected = 10
+    if 'order' in d:
+        order = d['order']
+        if len(set(order)) != 16 or len(order) != 16:
+            raise ValueError(f'{path} incorrect vehicle count')
+        expected = len(order) + 2
+        for n in [1, 2]:
+            if any(f'{key}{n}' not in actions for key in order + ['road', 'bay']):
+                raise ValueError(f'{path} missing second pass or vehicle')
+    if len(cold) != len(again) or len(cold) != expected or d['errors']:
         raise ValueError(f'{path} incomplete capture')
     # First rAF after the initial shader links is a proxy for setup, not
     # input-to-photon latency. The launch overlay itself can close earlier.

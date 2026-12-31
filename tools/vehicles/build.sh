@@ -3,7 +3,7 @@
 # geometry and material assignments with the existing distributable scenes.
 set -euo pipefail
 program=build
-models=(coupe muscle sedan hyper pod liner tofu)
+models=(coupe muscle sedan hyper pod liner tofu sprint roadster apex vector kart formula grandprix moto)
 export TOUGE_TRAFFIC_ONLY=0
 if [[ "${1:-}" == --traffic ]]; then
   shift

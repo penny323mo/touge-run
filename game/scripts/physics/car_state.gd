@@ -7,6 +7,14 @@ extends RefCounted
 
 enum Drift { GRIP, INITIATING, DRIFTING, RECOVERY }
 
+## Physics owns forward gears, reverse, revs and motorcycle roll.
+## Classic cars retain their independent speed-based display.
+var gear := 1
+var rpm := 0.0
+var shift_left := 0.0
+var lean_angle := 0.0  ## radians, positive left
+var front_brake := 0.0  ## m/s² at each contact patch on the motorcycle
+var rear_brake := 0.0
 var v_fwd: float = 0.0
 var v_lat: float = 0.0
 var yaw_rate: float = 0.0
@@ -22,6 +30,12 @@ var boost_time: float = 0.0    ## s of drift-exit boost left
 
 
 func reset(p_heading: float = 0.0) -> void:
+	gear = 1
+	rpm = 0.0
+	shift_left = 0.0
+	lean_angle = 0.0
+	front_brake = 0.0
+	rear_brake = 0.0
 	v_fwd = 0.0
 	v_lat = 0.0
 	yaw_rate = 0.0
@@ -41,7 +55,7 @@ func speed() -> float:
 
 
 func is_finite_state() -> bool:
-	for v: float in [v_fwd, v_lat, yaw_rate, heading, steer_angle]:
+	for v: float in [v_fwd, v_lat, yaw_rate, heading, steer_angle, rpm, shift_left, lean_angle, front_brake, rear_brake]:
 		if is_nan(v) or is_inf(v):
 			return false
 	return true

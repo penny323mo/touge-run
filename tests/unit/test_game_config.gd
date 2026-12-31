@@ -6,9 +6,13 @@ func test_daily_link_reproduces_stage_and_car() -> void:
 	GameConfig.start_daily("2026-12-02")
 	var car := GameConfig.car_id
 	var seed_value := GameConfig.rally_seed
-	GameConfig.car_id = "pod"
+	GameConfig.car_id = "grandprix"
 	GameConfig.start_daily("2026-12-02")
 	check(GameConfig.car_id == car and GameConfig.rally_seed == seed_value and GameConfig.rally and not GameConfig.online, "same date restores the same car and rally")
+	for day in ["2026-12-01", "2026-12-02", "2026-12-03", "2028-02-29"]:
+		GameConfig.start_daily(day)
+		var seed_id := int(day.replace("-", ""))
+		check(GameConfig.car_id == ["gt", "tofu", "coupe"][seed_id % 3], day + " unchanged three-car daily schedule")
 	GameConfig.set_mode_index(0)
 	GameConfig.car_id = "gt"
 	GameConfig.rally_seed = 0
@@ -106,10 +110,14 @@ func test_long_versions_of_the_point_to_point_courses() -> void:
 
 
 func test_bonnet_camera_sits_at_eye_height_over_the_bonnet() -> void:
+	const LOW_SEATS := {"kart": 0.78, "formula": 0.95, "grandprix": 0.92, "vector": 0.99}
 	for def: Dictionary in CarCatalog.all():
 		var spec := CarCatalog.make_spec(def)
 		var o := ChaseCamera.hood_offset(spec)
-		check(o.y >= 1.0 and o.y <= 1.45, "%s: camera %.2f m above the road (driver's eye, not bumper)" % [def["id"], o.y])
+		if LOW_SEATS.has(spec.car_id):
+			near(o.y, LOW_SEATS[spec.car_id], 0.001, spec.car_id + " camera at the measured seat height")
+		else:
+			check(o.y >= 1.0 and o.y <= 1.45, "%s: camera %.2f m above the road (driver's eye, not bumper)" % [def["id"], o.y])
 		check(o.z < 0.0 and -o.z < spec.length * 0.5, "%s: camera over the bonnet, inside the car's length" % def["id"])
 
 

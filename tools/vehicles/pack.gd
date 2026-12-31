@@ -1,8 +1,9 @@
 extends SceneTree
 ## Import the local, little-endian C++ export into the game's existing
-## one-shell, four-wheel scene format. No procedural work in the Web game.
+## single-shell scene format with independent wheels. No procedural work in the Web game.
 const FOLDER := "res://game/assets/models/cars/"
-const CARS := ["coupe", "muscle", "sedan", "hyper", "pod", "liner", "tofu"]
+const CARS := ["coupe", "muscle", "sedan", "hyper", "pod", "liner", "tofu",
+	"sprint", "roadster", "apex", "vector", "kart", "formula", "grandprix", "moto"]
 const TRAFFIC := ["traffic_a", "traffic_b", "liftback"]
 var street := OS.get_environment("TOUGE_TRAFFIC_ONLY") == "1"
 var models: Array = TRAFFIC if street else CARS
@@ -78,7 +79,7 @@ func _matches(scene_path: String, caster_path: String, body: Node3D, caster: Mes
 	if saved == null or not _same_mesh(caster, load(caster_path) as Mesh):
 		return false
 	var actual := saved.instantiate() as Node3D
-	var ok: bool = actual.get_meta("street", false) == street and actual.get_child_count() == 5 and actual.get_meta("coachwork", 0) == 1
+	var ok: bool = actual.get_meta("street", false) == street and actual.get_child_count() == body.get_child_count() and actual.get_meta("coachwork", 0) == 1
 	ok = ok and actual.get_meta("wheel_radius", 0.0) == body.get_meta("wheel_radius")
 	ok = ok and actual.has_meta("race_film") == body.has_meta("race_film")
 	if body.has_meta("race_film"):
@@ -115,7 +116,9 @@ func _pack(path: String) -> void:
 	var triangles := 0
 	var shadow: Mesh
 	var parts := ["Body", "FL", "FR", "RL", "RR", "Caster"]
-	if street:
+	if id == "moto":
+		parts = ["Body", "FL", "RL", "Caster"]
+	elif street:
 		root_car.set_meta("street", true)
 	else:
 		parts.append("Popups" if id == "tofu" else "RaceFilm")

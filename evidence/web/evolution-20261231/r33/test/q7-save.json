@@ -1,0 +1,46 @@
+{
+  "legacy": "f4c99dfd226ea98949065e80b0d4b37b049185ba8561e3913d69295be1f1b3f8",
+  "merged": "f4c99dfd226ea98949065e80b0d4b37b049185ba8561e3913d69295be1f1b3f8",
+  "seed": {
+    "assists": [
+      7,
+      4,
+      false,
+      true
+    ],
+    "classic": 8,
+    "failures": [],
+    "new": 0,
+    "save_hash": "edf977ab21ec9c39a127fd009baf318e7de191adebda25710ee0e2ae55786505",
+    "stage": "seed",
+    "weekly_badges": 1
+  },
+  "expand": {
+    "assists": [
+      7,
+      4,
+      false,
+      true
+    ],
+    "classic": 8,
+    "failures": [],
+    "new": 8,
+    "save_hash": "b30bd492afe23484e936f980c61aa3884626ab239f35c451b8832c958efc7fc5",
+    "stage": "expand",
+    "weekly_badges": 1
+  },
+  "load": {
+    "assists": [
+      7,
+      4,
+      false,
+      true
+    ],
+    "classic": 8,
+    "failures": [],
+    "new": 8,
+    "save_hash": "b30bd492afe23484e936f980c61aa3884626ab239f35c451b8832c958efc7fc5",
+    "stage": "load",
+    "weekly_badges": 1
+  }
+}

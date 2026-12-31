@@ -209,10 +209,15 @@ func test_every_track_is_valid() -> void:
 
 
 func test_car_catalog_specs_are_sane() -> void:
+	var targets := {"sprint": 198, "roadster": 242, "apex": 280, "vector": 273,
+		"kart": 130, "formula": 300, "grandprix": 345, "moto": 295}
 	for def: Dictionary in CarCatalog.all():
 		for grip: float in [1.0, 0.72]:
 			var s := CarCatalog.make_spec(def, grip)
-			check(s.max_speed > 30.0 and s.max_speed < 60.0, "%s top speed sane" % def["id"])
+			if targets.has(def.id):
+				near(s.max_speed * 3.6, targets[def.id], 0.01, def.id + " matching speed envelope")
+			else:
+				check(s.max_speed > 30.0 and s.max_speed < 60.0, "%s classic top speed sane" % def.id)
 			check(s.drift_grip < s.normal_grip, "%s drift grip below normal grip" % def["id"])
 			check(s.max_lateral_accel > 5.0, "%s can corner (grip %.2f)" % [def["id"], grip])
 	check(CarCatalog.make_spec(CarCatalog.get_def("gt"), 0.72).brake_force < CarCatalog.make_spec(CarCatalog.get_def("gt")).brake_force, "snow reduces braking")

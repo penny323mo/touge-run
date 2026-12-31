@@ -177,6 +177,7 @@ func _ready() -> void:
 	elif bool(track_def.get("circuit", false)):
 		theme["centre_line"] = 0.0          # a race track has no centre line: white edges and kerbs only
 	_build_environment()
+	var player_spec := CarCatalog.make_spec(car_def, float(theme["grip"]))
 	var spawn := Transform3D(Basis.IDENTITY, TestGroundBuilder.SPAWN)
 	if world_kind == "proving":
 		TestGroundBuilder.build(self)
@@ -215,6 +216,9 @@ func _ready() -> void:
 		if _first_query and web.query_param("drift") != "":
 			GameConfig.drift = web.query_param("drift") == "1"
 		if GameConfig.drift:
+			# Incompatible deep links keep the vehicle and fall back to a
+			# timed run. The picker prevents the same combination up front.
+			GameConfig.drift = player_spec.can_drift
 			GameConfig.versus = 0
 			GameConfig.traffic = false
 			GameConfig.chase = false
@@ -253,7 +257,7 @@ func _ready() -> void:
 
 	car = ArcadeCar.new()
 	car.name = "Car"
-	car.spec = CarCatalog.make_spec(car_def, float(theme["grip"]))
+	car.spec = player_spec
 	_base_spec = car.spec.duplicate() as CarSpec
 	car.look = CarCatalog.player_look(car_def)
 	car.assist_path = track_path
@@ -953,6 +957,8 @@ func _add_rival() -> void:
 	if net != null:                    # the other player's own car and colour
 		rival_def = CarCatalog.get_def(String(net.room.peer.get("car", "gt")))
 		paint = int(net.room.peer.get("paint", 0))
+	elif rival_def.id == car_def.id:
+		paint = Rival.contrast_paint(car_def.id, car.look.paint)
 	rival = ArcadeCar.new()
 	rival.name = "Rival"
 	rival.spec = CarCatalog.make_spec(rival_def, float(theme["grip"]))
@@ -1487,7 +1493,7 @@ func _apply_controls(save: bool) -> void:
 	if (ControlPrefs.brake_level > 0 or ControlPrefs.corner_cues or ControlPrefs.racing_line) and track_path != null:
 		if _brake_plan == null:
 			_brake_plan = PathDriver.new(track_path)
-		_brake_plan.configure_assist(car.spec)
+		_brake_plan.configure_assist(car.spec, ControlPrefs.brake_level)
 	web.tilt_enable(ControlPrefs.tilt)
 	if not ControlPrefs.tilt:
 		_tilt_state = "off"
@@ -2057,7 +2063,7 @@ func _process(delta: float) -> void:
 	var finished := director != null and director.phase == RaceDirector.Phase.FINISHED
 	hud.new_record = new_record and finished
 	hud.countdown = director.countdown_number() if director != null else 0
-	hud.free_rev_rpm = CarFx.free_rev_rpm(car_fx.rev_throttle) if car_fx != null else 0.0
+	hud.free_rev_rpm = CarFx.free_rev_rpm(car_fx.rev_throttle, car.spec) if car_fx != null else 0.0
 	hud.go_flash = director != null and director.phase == RaceDirector.Phase.RUNNING and director.timing_gate < 0.0 and director.elapsed < 0.9
 	hud.penalty_ms = director.penalty_ms if director != null else 0
 	# Keep both displays on race time. A pass or a touch must never
@@ -2095,7 +2101,8 @@ func _process(delta: float) -> void:
 		hud.ghost_gap_s = NAN
 	var clock_progress := director.timed_progress() if director != null and stage == null and not _practising else _progress
 	hud.show_state(car.telemetry, stats, input_adapter.touch.debug_string(),
-		(director.final_ms() / 1000.0) if director != null else 0.0, finished, clock_progress, BuildInfo.short_label(build))
+		(director.final_ms() / 1000.0) if director != null else 0.0, finished, clock_progress, BuildInfo.short_label(build),
+		car.state, car.spec)
 	_publish_timer += delta
 	if _publish_timer >= 0.25:
 		_publish_timer = 0.0

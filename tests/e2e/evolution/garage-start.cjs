@@ -5,6 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const assert = require('node:assert/strict')
 const [base, dir] = process.argv.slice(2)
+const { cycleFrom } = require('./garage-catalog.cjs')
 assert.equal(new URL(base).hostname, '127.0.0.1')
 
 async function test(browser, engine, car, manifest) {
@@ -64,9 +65,10 @@ async function test(browser, engine, car, manifest) {
         .map((m) => [m.name, Math.round(m.startTime)]),
     )
     assert.deepEqual(errors, [])
-    // The existing carousel starts its two neighbours once the requested
-    // car is mounted. GT is bundled, so Liner has one unbundled neighbour.
-    const neighbours = car === 'liner' ? ['car_pod.pck'] : ['car_sedan.pck', 'car_hyper.pck']
+    // Paging the picker does not truncate the 360-degree carousel. GT is
+    // bundled; the final car prefetches just its unbundled neighbour.
+    const order = cycleFrom(car)
+    const neighbours = [order[0], order.at(-2)].filter((id) => id !== 'gt').map((id) => 'car_' + id + '.pck')
     assert.deepEqual(requests.filter((u) => u.startsWith('car_')).sort(), [pack, ...neighbours].sort())
     const expected = manifest.files.find((f) => f.path.endsWith('/' + pack))
     assert(expected)
@@ -91,7 +93,7 @@ async function test(browser, engine, car, manifest) {
     const browser =
       engine === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chromium' })
     try {
-      for (const car of ['liner', 'tofu']) await test(browser, engine, car, manifest)
+      for (const car of ['liner', 'tofu', 'moto']) await test(browser, engine, car, manifest)
     } finally {
       await browser.close()
     }

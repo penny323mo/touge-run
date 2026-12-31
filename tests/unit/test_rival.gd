@@ -1,22 +1,77 @@
 extends TestCase
 
 
-func test_rival_is_another_car_with_the_players_performance() -> void:
-	for def: Dictionary in CarCatalog.all():
-		for roll in 9:
+func test_rival_shares_performance_within_the_same_vehicle_class() -> void:
+	var garage := CarCatalog.all()
+	for def: Dictionary in garage:
+		var eligible := {}
+		for candidate: Dictionary in garage:
+			if candidate.id != def.id and CarCatalog.class_id(candidate.id) == CarCatalog.class_id(def.id):
+				eligible[candidate.id] = true
+		if eligible.is_empty():
+			eligible[def.id] = true
+		var mine := CarCatalog.make_spec(def)
+		var seen := {}
+		for roll in garage.size():
 			var r := Rival.pick_def(def, roll)
-			check(r["id"] != def["id"], "%s never races itself (roll %d)" % [def["id"], roll])
-			var mine := CarCatalog.make_spec(def)
+			var pair := "%s vs %s (roll %d)" % [def.id, r.id, roll]
+			check(eligible.has(r.id), pair + " in the same class")
+			seen[r.id] = true
 			var theirs := CarCatalog.make_spec(r)
 			check(is_equal_approx(theirs.max_speed, mine.max_speed) and is_equal_approx(theirs.engine_accel, mine.engine_accel)
-				and is_equal_approx(theirs.max_lateral_accel, mine.max_lateral_accel), "%s vs %s: same speed, power and grip" % [def["id"], r["id"]])
-			var own := CarCatalog.make_spec(CarCatalog.get_def(r["id"]))
-			check(is_equal_approx(theirs.width, own.width) and is_equal_approx(theirs.wheelbase, own.wheelbase), "%s keeps its own body size" % r["id"])
-	var seen := {}
-	for roll in 9:
-		seen[Rival.pick_def(CarCatalog.get_def("gt"), roll)["id"]] = true
-	check(seen.size() == CarCatalog.all().size() - 1, "every other car turns up as the rival (%d)" % seen.size())
+				and is_equal_approx(theirs.max_lateral_accel, mine.max_lateral_accel), pair + " same speed, power and grip")
+			check(theirs.transmission == mine.transmission and theirs.redline_rpm == mine.redline_rpm and theirs.can_drift == mine.can_drift,
+				pair + " same gearbox, redline and drift rules")
+			var own := CarCatalog.make_spec(CarCatalog.get_def(r.id))
+			check(theirs.two_wheeler == own.two_wheeler and is_equal_approx(theirs.width, own.width)
+				and is_equal_approx(theirs.wheelbase, own.wheelbase) and is_equal_approx(theirs.wheel_radius, own.wheel_radius),
+				pair + " keeps its own chassis")
+		check(seen == eligible, def.id + " meets every eligible rival")
 	check(not CarCatalog.get_def("gt")["spec"].has("width"), "the catalogue entry itself is left untouched")
+
+
+func test_single_model_classes_have_a_contrasting_opponent() -> void:
+	var count := 0
+	for def: Dictionary in CarCatalog.expansion():
+		var rival := Rival.pick_def(def, 0)
+		if rival.id != def.id:
+			continue
+		count += 1
+		for paint in CarCatalog.paints(def.id).size():
+			var player_colour: Color = CarCatalog.look(def, paint).paint
+			var contrast := Rival.contrast_paint(def.id, player_colour)
+			var opponent: Color = CarCatalog.look(rival, contrast).paint
+			check(contrast >= 0 and contrast < CarCatalog.paints(def.id).size(), def.id + " has a valid opposing colour")
+			check(absf(player_colour.r - opponent.r) + absf(player_colour.g - opponent.g) + absf(player_colour.b - opponent.b) > .75,
+				def.id + " identifiable single-make opponent")
+	check(count == 6, "one class each for the street car, roadster, kart, two formulae and motorbike")
+
+
+func test_versus_preloads_the_actual_rival_without_changing_the_schedule() -> void:
+	var prior := [GameConfig.car_id, GameConfig.track_id, GameConfig.reverse, GameConfig.versus, GameConfig.online, GameConfig.rally]
+	GameConfig.online = false
+	GameConfig.rally = false
+	GameConfig.versus = 2
+	var classic := CarCatalog.classics()
+	var courses := TrackCatalog.all()
+	for def: Dictionary in CarCatalog.all():
+		GameConfig.car_id = def.id
+		for i in [0, 1, courses.size() - 1]:
+			GameConfig.track_id = courses[i].id
+			for rev in [false, true]:
+				GameConfig.reverse = rev
+				var roll: int = i + int(rev)
+				var expected := String(Rival.pick_def(def, roll).id)
+				check(ContentPacks.other_car_id() == expected, def.id + " loads the selected opponent")
+				var k := classic.find(def)
+				if k >= 0:
+					check(expected == classic[GameConfig.random_other_index(classic.size(), k, roll)].id, "same opponents as before expansion")
+	GameConfig.car_id = prior[0]
+	GameConfig.track_id = prior[1]
+	GameConfig.reverse = prior[2]
+	GameConfig.versus = prior[3]
+	GameConfig.online = prior[4]
+	GameConfig.rally = prior[5]
 
 
 func test_pace_follows_the_gap_and_the_level() -> void:

@@ -9,6 +9,7 @@ const STEP_M := 0.55              ## a new point every this far
 const HALF_WIDTH := 0.105         ## m: a mark a little narrower than the tyre
 const FADE_TAIL := 0.35           ## the oldest share of the strip fades to nothing
 
+var half_width := HALF_WIDTH
 var points: Array = []            ## {"l": Vector3, "r": Vector3, "a": float, "start": bool}
 var _last: Vector3 = Vector3.INF
 var _open: bool = false           ## the tyre is laying rubber right now
@@ -22,7 +23,7 @@ func lay(pos: Vector3, side: Vector3, strength: float) -> bool:
 		return false
 	if _open and pos.distance_to(_last) < STEP_M:
 		return false
-	points.append({"l": pos - side * HALF_WIDTH, "r": pos + side * HALF_WIDTH, "a": clampf(strength, 0.0, 1.0), "start": not _open})
+	points.append({"l": pos - side * half_width, "r": pos + side * half_width, "a": clampf(strength, 0.0, 1.0), "start": not _open})
 	if points.size() > CAPACITY:
 		points.pop_front()
 		points[0]["start"] = true            # the strip now begins here

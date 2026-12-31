@@ -11,6 +11,8 @@ extends RefCounted
 ##   5. longitudinal engine / brake / reverse / drag / rolling / slope
 ## All relaxations use exp(-k·dt) so results converge as dt changes (AC-004).
 
+const Powertrain := preload("res://game/scripts/physics/race_powertrain.gd")
+
 const STOP_SPEED := 0.3        ## m/s considered standstill
 const REVERSE_HOLD := 0.3      ## s at standstill before brake turns into reverse
 const PARK_HOLD_SLOPE := 1.5   ## m/s² slope accel below which a stopped car stays parked
@@ -23,11 +25,18 @@ static func step(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float
 		return
 	s.state_time += dt
 	var steer_cmd := -input.steer  # + = left
-	var speed_ratio := clampf(absf(s.v_fwd) / spec.max_speed, 0.0, 1.0)
+	var reference := spec.steering_reference if spec.steering_reference > 0.0 else spec.max_speed
+	var speed_ratio := clampf(absf(s.v_fwd) / reference, 0.0, 1.0)
 
 	# 1. Steering slew with speed-sensitive limit.
 	var limit := lerpf(spec.steering_limit, spec.steering_limit_high_speed, speed_ratio)
-	s.steer_angle = move_toward(s.steer_angle, steer_cmd * limit, spec.steering_response * dt)
+	var wheel_cmd := steer_cmd
+	if spec.rack_gain > 0.0:
+		# Quicker rack near walking speed. An intermediate input needs to turn a
+		# long car in a hairpin, while full lock and motorway feel stay unchanged.
+		var boost := spec.rack_gain * (1.0 - smoothstep(10.0, 20.0, absf(s.v_fwd)))
+		wheel_cmd += steer_cmd * (1.0 - absf(steer_cmd)) * boost
+	s.steer_angle = move_toward(s.steer_angle, wheel_cmd * limit, spec.steering_response * dt)
 	s.steer_angle = clampf(s.steer_angle, -limit, limit)
 
 	if not on_ground:
@@ -43,7 +52,11 @@ static func step(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float
 	s.slip_angle = beta
 
 	# 2. Drift state machine.
-	_update_drift_state(s, spec, input, steer_cmd, beta, dt)
+	if spec.can_drift:
+		_update_drift_state(s, spec, input, steer_cmd, beta, dt)
+	else:
+		s.drift_state = CarState.Drift.GRIP
+		s.boost_time = 0.0
 	var drifting := s.drift_state == CarState.Drift.DRIFTING or s.drift_state == CarState.Drift.INITIATING
 	var grip := _grip(s, spec, input, steer_cmd, beta)
 	s.grip_now = grip
@@ -60,10 +73,12 @@ static func step(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float
 		# Weight transfer, arcade style: off the throttle the nose bites and the car turns in harder;
 		# trail braking adds a little more. At full throttle the limit is the plain one.
 		var turn_in := (1.0 - input.throttle) * spec.lift_turn_in + input.brake * spec.brake_turn_in
-		var gcap := spec.max_lateral_accel * (1.0 + turn_in) / v_abs
+		var gcap := spec.lateral_limit(speed) * (1.0 + turn_in) / v_abs
 		r_target = clampf(r_target, -gcap, gcap)
 	# Optional road-aware limit (x = most negative, y = most positive yaw rate) from the host.
 	r_target = clampf(r_target, yaw_limit.x, yaw_limit.y)
+	if spec.two_wheeler:
+		r_target = clampf(Powertrain.bank(s, spec, r_target, dt), yaw_limit.x, yaw_limit.y)
 	var max_slip := deg_to_rad(spec.max_slip_angle_deg)
 	if absf(beta) > max_slip * 0.8 and signf(r_target) == signf(beta):
 		# Anti-spin: near the slip cap, yaw may not push the slide further.
@@ -83,7 +98,10 @@ static func step(s: CarState, spec: CarSpec, input: VehicleInputFrame, dt: float
 		s.v_lat *= exp(-2.0 * spec.normal_grip * dt)
 
 	# 5. Longitudinal.
-	_longitudinal(s, spec, input, dt, slope_accel)
+	if not spec.transmission.is_empty():
+		Powertrain.advance(s, spec, input, dt, slope_accel, STOP_SPEED, REVERSE_HOLD, PARK_HOLD_SLOPE)
+	else:
+		_longitudinal(s, spec, input, dt, slope_accel)
 
 
 static func _update_drift_state(s: CarState, spec: CarSpec, input: VehicleInputFrame,

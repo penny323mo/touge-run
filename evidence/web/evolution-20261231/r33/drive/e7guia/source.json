@@ -1,0 +1,11 @@
+{
+  "game/scripts/ai/path_driver.gd": "eb5040e3f48386c0b554778e7519ef78a5f4932340675eafda24d2bd4a4e8f16",
+  "game/scripts/core/main.gd": "6c73a20931548b6700337cb61017c0618f4f9cdc3e72f09d1ad6cd27b0afda55",
+  "game/scripts/physics/arcade_car.gd": "5c12fa45412ed2a0843da42a06589923c6a3f3391880bc72d436189649e081ff",
+  "game/scripts/ui/brake_preview.gd": "09cb2d5109357a433703e7c08d7f2c5c2a8cf95c33852d3e0e3bbc014e7e72ea",
+  "game/scripts/physics/car_spec.gd": "06888fa4bc5649f2771ed2e2e990963c2068a0015b74ce5932f80b44c428472e",
+  "game/scripts/physics/race_powertrain.gd": "9af5977a79ce39ace3d1ba1db370c85729860d09fa6efc0312c9d8c13c2f8de3",
+  "game/scripts/race/racing_line.gd": "188ab2ecd3e60408621a769f9dd9d3451d0c3976deb317533c82233606fc2404",
+  "game/scripts/physics/car_catalog.gd": "7a8f59119eb92bedf2ed4200ff348fd7e6aa8e4d8291fd41e0478442557a1f0f",
+  "recipe/drive.gd": "aef1c85f578bed301f3151d447cd40e3987941dcbd1b425a3272217671d1e2aa"
+}

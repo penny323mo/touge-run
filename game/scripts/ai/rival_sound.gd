@@ -22,12 +22,20 @@ var _clear: AudioStreamPlayer2D
 var clearance_count := 0
 var _pan := 0.0
 var _rpm: float = 900.0
+var _has_motor := false
 
 
 func _ready() -> void:
 	# This lightweight 2D voice is positioned around the viewport centre.
 	# Keep the manual distance model; the projected position only sets pan.
-	_engine = _voice("Engine", AUDIO if rival != null else PASS_AUDIO)
+	# Only the local AI has a simulated gearbox. A remote opponent sends
+	# poses, so retain its existing voice. Never request another car pack.
+	var motor: AudioStreamWAV
+	if rival != null and rival.is_physics_processing() and not rival.spec.transmission.is_empty():
+		motor = CarFx.motor_loop(rival.spec.car_id)
+		_has_motor = motor != null
+		_rpm = rival.spec.idle_rpm
+	_engine = _voice("Engine", AUDIO if rival != null else PASS_AUDIO, motor)
 	if rival == null:
 		_clear = _voice("Release", CLEAR_AUDIO)
 	set_process(rival != null)
@@ -36,7 +44,7 @@ func _ready() -> void:
 		_engine.play()
 
 
-func _voice(label: String, file: String) -> AudioStreamPlayer2D:
+func _voice(label: String, file: String, motor: AudioStreamWAV = null) -> AudioStreamPlayer2D:
 	var player := AudioStreamPlayer2D.new()
 	player.name = label
 	player.max_distance = 1000000.0
@@ -44,7 +52,9 @@ func _voice(label: String, file: String) -> AudioStreamPlayer2D:
 	player.panning_strength = 1.0 if rival != null else 1.78
 	player.position = get_viewport().get_visible_rect().size * 0.5
 	player.volume_db = -60.0
-	if ResourceLoader.exists(file):
+	if motor != null:
+		player.stream = motor
+	elif ResourceLoader.exists(file):
 		player.stream = load(file)
 	add_child(player)
 	return player
@@ -64,8 +74,14 @@ func _process(delta: float) -> void:
 		closing = (listener.velocity - rival.velocity).dot(to / dist)      # + = the gap is shrinking
 	var kmh := rival.telemetry.speed_kmh
 	var throttle := rival.input_frame.throttle
-	_rpm = lerpf(_rpm, GearDisplay.rpm_for(kmh, false) + throttle * 350.0, 1.0 - exp(-10.0 * delta))
-	_engine.pitch_scale = pitch_for(_rpm, closing)
+	if _has_motor:
+		_rpm = CarFx.step_motor_rpm(_rpm, delta, rival.state, rival.spec)
+		_engine.pitch_scale = _rpm / CarFx.MOTOR_RPM * clampf(1.0 + closing / 340.0, 0.9, 1.1)
+		if rival.state.shift_left > 0.0:
+			throttle *= 0.21
+	else:
+		_rpm = lerpf(_rpm, GearDisplay.rpm_for(kmh, false) + throttle * 350.0, 1.0 - exp(-10.0 * delta))
+		_engine.pitch_scale = pitch_for(_rpm, closing)
 	var sound_db := volume_db_for(dist, throttle) + near_pan_db(_pan, dist)
 	_engine.volume_db = lerpf(_engine.volume_db, sound_db - (14.0 if after_flag else 0.0), 1.0 - exp(-8.0 * delta))
 

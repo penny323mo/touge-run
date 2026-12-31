@@ -1,4 +1,4 @@
-// Bake a pressure track for the six original cars. The recordings of low
+// Bake a pressure track for each voiced car. The recordings of low
 // and medium revs stay in the mix. No DSP, new audio channels or C++
 // runtime are required on the phone.
 #include <algorithm>
@@ -80,6 +80,33 @@ const std::array<Motor, 6> motors = {
       .10,
       .38,
       .81}}};
+
+// The same 720-degree reference also fits a two-stroke single: fire
+// once per revolution. Timing offsets include collector travel. The
+// motorcycle has unequal firing intervals (270, 180, 90, 180 degrees).
+const std::array<Motor, 8> competition = {
+    {// Compact triple. Soft low pulses and a breathy inlet.
+     {"sprint", {{1, .0}, {.74, 1.97}, {.91, .32}}, 82, 225, .70, .28, 1.13, 1.16},
+     // 4-2-1 roadster, centre pair routed through longer runners.
+     {"roadster", {{1, .06}, {.91, 1.4}, {.97, 1.36}, {.86, .21}}, 140, 328, 1.49, .17, .96, 1.11},
+     // Front-engine GT: split, uneven banks and a deep collector.
+     {"apex",
+      {{1, .2}, {.48, 2.65}, {.9, .05}, {.49, 2.22}, {1, .31}, {.44, 2.61}, {.98, .32}, {.46, 2.58}},
+      107, 221, .6, .14, .91, 1.11},
+     // Short-tail GT: two offset three-into-one collectors, open intake.
+     {"vector",
+      {{1, 0}, {.84, 2.09}, {.94, .06}, {.86, 2.11}, {1, .13}, {.89, 2.04}},
+      239, 478, 1.37, .14, .51, .94},
+     // Expansion-chamber return pulse on the kart's single-cylinder pipe.
+     {"kart", {{1, 0}, {.97, .08}}, 120, 260, 1.63, .23, 1.38, 1.71},
+     // Close, even four, bark from the individual trumpets above the cockpit.
+     {"formula", {{1, 0}, {.95, .58}, {.98, .09}, {.9, .66}}, 286, 610, 1.36, .145, .56, 1.12},
+     // Ten narrow pulses at full speed, little silencing.
+     {"grandprix",
+      {{1, .08}, {.94, .36}, {.94, .05}, {.89, .28}, {1, .12},
+       {.96, .31}, {.94, .04}, {.92, .32}, {.99, .07}, {.93, .26}},
+      259, 739, 1.1, .12, .25, .92},
+     {"moto", {{1, 0}, {.83, 5}, {.95, 5}, {.93, 0}}, 156, 389, 1.12, .12, .64, 1.18}}};
 
 double rms(const Buffer &a) {
     return std::sqrt(std::inner_product(a.begin(), a.end(), a.begin(), 0.0) / frames);
@@ -165,7 +192,23 @@ Buffer air(const Motor &m) {
     return band;
 }
 
-void bake(const Motor &m, const std::string &folder) {
+// The fastest new engines play back at up to 14,500 / 3,000 speed.
+// Remove the ultrasonic tail of the saturation offline, before resampling.
+// The kernel wraps both ends of the loop so there is no start transient.
+void band_limit(Buffer &signal) {
+    constexpr int radius = 24;
+    constexpr double cutoff = 3150.0 / rate;
+    const Buffer source = signal;
+    signal.fill(0.0);
+    for (int k = -radius; k <= radius; ++k) {
+        const double sinc = k == 0 ? 2 * cutoff : 2 * std::sin(tau * cutoff * k) / (tau * k);
+        const double window = .5 + .5 * std::cos(tau * k / (2 * radius));
+        for (int i = 0; i < frames; ++i)
+            signal[i] += sinc * window * source[(i + frames + k) % frames];
+    }
+}
+
+void bake(const Motor &m, const std::string &folder, bool high_speed = false) {
     auto signal = pressure(m);
     const auto rush = air(m);
     for (int i = 0; i < frames; i++) {
@@ -175,6 +218,8 @@ void bake(const Motor &m, const std::string &folder) {
         signal[i] = std::tanh(m.saturation * (signal[i] * tremolo + (.145 + 1.24 * m.breath) * rush[i] *
                                                                         (.67 + .38 * std::abs(signal[i]))));
     }
+    if (high_speed)
+        band_limit(signal);
     normalize(signal);
     double peak = 0, step = 0;
     std::ofstream file(folder + "/" + m.car + ".s16", std::ios::binary);
@@ -204,6 +249,8 @@ int main(int argc, char **argv) {
     try {
         for (const auto &m : motors)
             bake(m, argv[1]);
+        for (const auto &m : competition)
+            bake(m, argv[1], true);
     } catch (const std::exception &e) {
         std::cerr << e.what() << "\n";
         return 1;

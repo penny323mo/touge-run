@@ -1,13 +1,15 @@
 class_name CarTrial
 extends RefCounted
-## One continuous, flat, dry test. All cars follow the same line with the same
-## steering controller. No scene, player preferences, ghost or record writes.
+## The replay follows a fixed line with the same steering controller for all cars.
+## A separate full-throttle straight measures 400 m and sustained speed.
+## Both run on dry, level ground without player assists, ghosts or save writes.
 const HZ := 60
 const DT := 1.0 / HZ
 const STRAIGHT := 200.0
 const SPLIT := 100.0
 const RADIUS := 24.0
 const HUNDRED := 100.0 / 3.6
+const FLAT_TICKS := 120 * HZ
 
 var trace := PackedVector3Array()  # planar x, z and speed in m/s, at 60 Hz
 var acceleration := 0.0
@@ -16,6 +18,13 @@ var hairpin := 0.0
 var exit_kmh := 0.0
 var braking := 0.0
 var brake_tick := -1
+var sprint_400 := 0.0
+var flat_kmh := 0.0
+var _spec: CarSpec
+var _flat := CarState.new()
+var _gas := VehicleInputFrame.make(0.0, 1.0, 0.0)
+var _metres := 0.0
+var _ticks := 0
 
 
 static func course() -> TrackPath:
@@ -24,6 +33,7 @@ static func course() -> TrackPath:
 
 func _init(def: Dictionary) -> void:
 	var spec := CarCatalog.make_spec(def)
+	_spec = spec
 	var road := course()
 	var s := CarState.new()
 	var pos := Vector2.ZERO
@@ -75,3 +85,22 @@ func _init(def: Dictionary) -> void:
 		trace.append(Vector3(pos.x, pos.y, velocity.length()))
 		if brake_tick >= 0 and s.v_fwd <= 0.0:
 			break
+
+
+## Advance in small batches so switching a car never blocks on a two-minute run.
+## Timing and distance use the simulated clock, independently of display rate.
+func advance_straight(steps: int = FLAT_TICKS) -> bool:
+	var end := mini(_ticks + steps, FLAT_TICKS)
+	while _ticks < end:
+		var before := _flat.v_fwd
+		CarDynamics.step(_flat, _spec, _gas, DT)
+		if sprint_400 == 0.0:
+			var distance := (before + _flat.v_fwd) * 0.5 * DT
+			if _metres + distance >= 400.0:
+				sprint_400 = (_ticks + (400.0 - _metres) / distance) * DT
+			_metres += distance
+		_ticks += 1
+	if _ticks == FLAT_TICKS:
+		flat_kmh = _flat.v_fwd * 3.6
+		return true
+	return false

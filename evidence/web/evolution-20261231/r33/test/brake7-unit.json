@@ -1,0 +1,94 @@
+{
+  "total": 308,
+  "failed": 0,
+  "results": [
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 4.934,
+      "notes": [],
+      "pass": true,
+      "test": "test_g01_catalog_entry_identity"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 133.008,
+      "notes": [],
+      "pass": true,
+      "test": "test_g02_g03_launch_and_gears"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 3.349,
+      "notes": [],
+      "pass": true,
+      "test": "test_g04_downforce_and_steering_scale"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 12.919,
+      "notes": [],
+      "pass": true,
+      "test": "test_g05_g06_no_accidental_reverse_or_boost"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 0.414,
+      "notes": [],
+      "pass": true,
+      "test": "test_g07_bike_transitions_and_rear_pedal"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 3.28,
+      "notes": [],
+      "pass": true,
+      "test": "test_assist_speed_solves_the_same_grip_limit_as_the_car"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 1.525,
+      "notes": [],
+      "pass": true,
+      "test": "test_line_and_assist_allow_a_fast_sweeper_only_when_there_is_grip"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 4.125,
+      "notes": [],
+      "pass": true,
+      "test": "test_brake_map_matches_integrated_service_force_across_the_speed_cap"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 9.004,
+      "notes": [],
+      "pass": true,
+      "test": "test_inner_guard_only_catches_a_dangerous_inward_input"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 0.751,
+      "notes": [],
+      "pass": true,
+      "test": "test_braking_replans_when_the_player_switches_drift_assist"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 0.457,
+      "notes": [],
+      "pass": true,
+      "test": "test_an_upcoming_hairpin_cannot_relax_the_limit_of_a_current_bend"
+    }
+  ]
+}

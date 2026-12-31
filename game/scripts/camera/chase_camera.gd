@@ -29,6 +29,12 @@ var _fov_v: float = 58.0   ## designed vertical FOV before the screen-shape corr
 var _tall: float = 0.0
 
 
+func _ready() -> void:
+	# The screen is beyond the helmet. Clip only the rider's visor.
+	if target != null and target.spec != null and target.spec.two_wheeler:
+		near = maxf(near, 0.205)
+
+
 func load_preferences() -> void:
 	set_framing(Vector3i(SaveService.number("cam_distance", DEFAULT_FRAME.x),
 		SaveService.number("cam_height", DEFAULT_FRAME.y), SaveService.number("cam_ahead", DEFAULT_FRAME.z)),
@@ -52,12 +58,35 @@ func save_preferences() -> bool:
 		"cam_ahead": framing.z, "cam_steady": steady, "hood_view": hood})
 
 
+## Account for the overhang of the single-seat wings and the much shorter
+## kart and bike. Leave saved distance and height steps unchanged.
+func chase_arm() -> Vector2:
+	var arm := Vector2(distance, height)
+	if target.spec.two_wheeler:
+		return arm - Vector2(1.62, 0.65)
+	match target.spec.car_id:
+		"kart":
+			return arm - Vector2(1.82, 0.77)
+		"formula", "grandprix":
+			return arm + Vector2((target.spec.length - 4.22) * 0.5, 0.0)
+	return arm
+
+
 ## Keep the rear tyres in frame even at the highest, closest setting.
 ## The normal speed-dependent field of view takes over once it is wider.
 func chase_fov(ratio: float) -> float:
-	var pitch := atan2(height - 0.75, distance + look_ahead)
-	var rear := atan2(height - 0.2, distance - target.spec.length * 0.5)
-	var minimum := 2.0 * rad_to_deg(rear - pitch) + 3.0
+	var depth := distance
+	var elevation := height
+	var lip := 0.2
+	var low := target.spec.car_id in ["formula", "grandprix"]
+	if low or target.spec.two_wheeler or target.spec.car_id == "kart":
+		var arm := chase_arm()
+		depth = arm.x
+		elevation = arm.y
+		lip = 0.05
+	var pitch := atan2(elevation - 0.75, depth + look_ahead)
+	var rear := atan2(elevation - lip, depth - target.spec.length * 0.5)
+	var minimum := 2.0 * rad_to_deg(rear - pitch) + (8.3 if low else 3.0)
 	return clampf(lerpf(fov_min, fov_max, ratio), minimum, ScreenFit.MAX_FOV)
 
 
@@ -129,19 +158,29 @@ func _physics_process(dt: float) -> void:
 ## the nose, at about a driver's eye height (eye_height per car, measured with tools/car_profile.gd so it
 ## clears each body's bonnet). The bonnet stays in the bottom of the picture like a real bonnet cam.
 static func hood_offset(spec: CarSpec) -> Vector3:
+	# Look over the kart's steering hoop. Its nose is below the old sightline.
+	if spec.car_id == "kart":
+		return Vector3(0.0, spec.eye_height, -0.015)
 	return Vector3(0.0, spec.eye_height, -(spec.length * 0.5 - spec.eye_back))
 
 
 func _hood_view(dt: float) -> void:
-	var b := target.global_transform.basis
-	var fwd := -b.z
+	var frame := target.global_transform
+	var horizon := frame.basis.y
+	if target.spec.two_wheeler:
+		# Move the eye with the helmet. Keep most of the horizon level.
+		frame = target.body_transform()
+		horizon = target.visual_root.global_basis.y
+		if not steady:
+			horizon = horizon.rotated(frame.basis.z, target.state.lean_angle * 0.10)
+	var fwd := -frame.basis.z
 	# Lean the view a little into the slide so the road stays on screen while the nose points away.
 	var vel := target.velocity
 	if vel.length() > 3.0 and target.state.drift_state != CarState.Drift.GRIP:
 		fwd = fwd.lerp(vel.normalized(), 0.3).normalized()
 	_dir = Vector3(fwd.x, 0.0, fwd.z).normalized()
-	global_position = target.global_transform * hood_offset(target.spec)
-	look_at(global_position + fwd * 12.0 - b.y * 0.35, b.y)
+	global_position = frame * hood_offset(target.spec)
+	look_at(global_position + fwd * 12.0 - horizon * 0.35, horizon)
 	var ratio := clampf(target.state.speed() / target.spec.max_speed, 0.0, 1.0)
 	_fov_v = lerpf(_fov_v, lerpf(fov_min + 8.0, fov_max + 6.0, ratio), 1.0 - exp(-3.0 * dt))
 	var vp := get_viewport().get_visible_rect().size
@@ -170,7 +209,8 @@ func _update_aim(dt: float) -> void:
 
 
 func _desired_position() -> Vector3:
-	return target.global_position - _dir.rotated(Vector3.UP, deg_to_rad(orbit_deg)) * distance + Vector3.UP * (height + 0.9 * _tall)
+	var arm := chase_arm()
+	return target.global_position - _dir.rotated(Vector3.UP, deg_to_rad(orbit_deg)) * arm.x + Vector3.UP * (arm.y + 0.9 * _tall)
 
 
 func _look_point() -> Vector3:

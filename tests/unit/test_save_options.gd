@@ -27,6 +27,26 @@ func test_best_splits_round_trip_and_delta_text() -> void:
 	SaveService.wipe()
 
 
+func test_expanded_garage_times_do_not_overwrite_classic_records() -> void:
+	SaveService.wipe()
+	SaveService.save_result("TRK-15", "gt", 200000, 1250, [57000, 125000])
+	var next_ms := 195000
+	for car: Dictionary in CarCatalog.expansion():
+		var result := SaveService.save_result("TRK-15", car.id, next_ms, 0, [50000, 115000])
+		check(result.ok and result.time, car.id + " separate personal best")
+		next_ms -= 1000
+	SaveService._loaded = false
+	SaveService._data = {}
+	check(SaveService.best_ms("TRK-15", "gt") == 200000 and SaveService.best_drift("TRK-15", "gt") == 1250,
+		"faster models leave the original GT records intact")
+	check(int(SaveService.best_splits("TRK-15", "gt")[0]) == 57000, "GT sectors still belong to the GT")
+	next_ms = 195000
+	for car: Dictionary in CarCatalog.expansion():
+		check(SaveService.best_ms("TRK-15", car.id) == next_ms, car.id + " has a unique key after reload")
+		next_ms -= 1000
+	SaveService.wipe()
+
+
 func test_clear_records_keeps_options() -> void:
 	SaveService.wipe()
 	SaveService.submit("TRK-01", "gt", 80000)

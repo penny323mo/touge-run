@@ -5,15 +5,20 @@ const RUBBER := Color(0.016, 0.02, 0.026)
 const GRAPHITE := Color(0.095, 0.113, 0.135)
 const ALLOY := Color(0.48, 0.53, 0.58)
 const STEPS := 13
-const FLEET := {"coupe": 2, "muscle": 3, "sedan": 4, "tofu": 5, "hyper": 6, "pod": 7, "liner": 8}
+const FLEET := {"coupe": 2, "muscle": 3, "sedan": 4, "tofu": 5, "hyper": 6, "pod": 7, "liner": 8,
+	"sprint": 9, "roadster": 10, "apex": 11, "vector": 12, "kart": 13, "formula": 14, "grandprix": 15, "moto": 16}
 static var _plates := {}
 
 
 ## Plain reflective TR-01 number plate. Mipmaps keep the dark glyphs stable
 ## at the ~26 CSS pixels of a phone chase view.
 static func plate(number := 1) -> ImageTexture:
-	if _plates.has(number):
-		return _plates[number]
+	if not _plates.has(number):
+		_plates[number] = ImageTexture.create_from_image(_plate_image(number))
+	return _plates[number]
+
+
+static func _plate_image(number: int) -> Image:
 	var img := Image.create_empty(112, 28, false, Image.FORMAT_RGB8)
 	var ink := Color("102031")
 	img.fill(ink)
@@ -24,8 +29,8 @@ static func plate(number := 1) -> ImageTexture:
 		[14, 17, 1, 2, 4, 8, 31], [30, 1, 1, 14, 1, 1, 30],
 		[2, 6, 10, 18, 31, 2, 2], [31, 16, 16, 30, 1, 1, 30],
 		[14, 16, 16, 30, 17, 17, 14], [31, 1, 2, 4, 8, 8, 8],
-		[14, 17, 17, 14, 17, 17, 14]]
-	var glyphs := [[31, 31, 4, 4, 4, 4, 4], [30, 17, 17, 30, 20, 18, 17], DIGITS[0], DIGITS[number]]
+		[14, 17, 17, 14, 17, 17, 14], [14, 17, 17, 15, 1, 2, 28]]
+	var glyphs := [[31, 31, 4, 4, 4, 4, 4], [30, 17, 17, 30, 20, 18, 17], DIGITS[floori(number / 10.0)], DIGITS[number % 10]]
 	img.fill_rect(Rect2i(54, 12, 7, 4), ink)
 	for i in glyphs.size():
 		var x := 20 + 17 * i + (10 if i >= 2 else 0)
@@ -41,8 +46,7 @@ static func plate(number := 1) -> ImageTexture:
 		atlas.blit_rect(img, Rect2i(0, 0, 112, 28), Vector2i.ZERO)
 		img = atlas
 	img.generate_mipmaps()
-	_plates[number] = ImageTexture.create_from_image(img)
-	return _plates[number]
+	return img
 
 
 static func fit(body: Node3D, lamp: StandardMaterial3D) -> void:

@@ -1,0 +1,114 @@
+{
+  "total": 304,
+  "failed": 2,
+  "results": [
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 6.493,
+      "notes": [],
+      "pass": true,
+      "test": "test_g01_catalog_entry_identity"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 126.234,
+      "notes": [],
+      "pass": true,
+      "test": "test_g02_g03_launch_and_gears"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 2.791,
+      "notes": [],
+      "pass": true,
+      "test": "test_g04_downforce_and_steering_scale"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 11.799,
+      "notes": [],
+      "pass": true,
+      "test": "test_g05_g06_no_accidental_reverse_or_boost"
+    },
+    {
+      "failures": [],
+      "file": "test_race_powertrain.gd",
+      "ms": 0.697,
+      "notes": [],
+      "pass": true,
+      "test": "test_g07_bike_transitions_and_rear_pedal"
+    },
+    {
+      "failures": [
+        "grandprix grip at R8",
+        "grandprix grip at R35",
+        "grandprix grip at R120",
+        "grandprix grip at R250",
+        "grandprix grip at R520",
+        "grandprix grip at R1200",
+        "grandprix grip at R8",
+        "grandprix grip at R35",
+        "grandprix grip at R120",
+        "grandprix grip at R250",
+        "grandprix grip at R520",
+        "grandprix grip at R1200",
+        "formula grip at R8",
+        "formula grip at R35",
+        "formula grip at R120",
+        "formula grip at R250",
+        "formula grip at R520",
+        "formula grip at R1200",
+        "formula grip at R8",
+        "formula grip at R35",
+        "formula grip at R120",
+        "formula grip at R250",
+        "formula grip at R520",
+        "formula grip at R1200",
+        "vector grip at R8",
+        "vector grip at R35",
+        "vector grip at R120",
+        "vector grip at R250",
+        "vector grip at R520",
+        "vector grip at R1200",
+        "vector grip at R8",
+        "vector grip at R35",
+        "vector grip at R120",
+        "vector grip at R250",
+        "vector grip at R520",
+        "vector grip at R1200",
+        "apex grip at R8",
+        "apex grip at R35",
+        "apex grip at R120",
+        "apex grip at R250",
+        "apex grip at R520",
+        "apex grip at R1200",
+        "apex grip at R8",
+        "apex grip at R35",
+        "apex grip at R120",
+        "apex grip at R250",
+        "apex grip at R520",
+        "apex grip at R1200"
+      ],
+      "file": "test_race_powertrain.gd",
+      "ms": 2.166,
+      "notes": [],
+      "pass": false,
+      "test": "test_assist_speed_solves_the_same_grip_limit_as_the_car"
+    },
+    {
+      "failures": [
+        "aero holds a dry 120 m turn at 180 km/h",
+        "no brake on a safe approach"
+      ],
+      "file": "test_race_powertrain.gd",
+      "ms": 1.13,
+      "notes": [],
+      "pass": false,
+      "test": "test_line_and_assist_allow_a_fast_sweeper_only_when_there_is_grip"
+    }
+  ]
+}
