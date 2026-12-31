@@ -397,8 +397,10 @@ func _amaral_approach() -> void:
 	_road(link,PackedFloat32Array([2.68,2.71,2.74,2.78,2.81,2.86,2.91,2.93,2.97]),3.04,false)
 	# Fill the verge only beyond the fence. Drop the stonework down to
 	# meet the park paths and turn the access walk into the last crossing.
-	var path: Array=[Vector2(-633.89,-290.38)]
-	var level:=PackedFloat32Array([3.64])
+	# The first fence bay is also the main track shoulder. Stay
+	# beyond its 0.85 m return before tapering onto the park walk.
+	var path: Array=[Vector2(-634.15,-289.53),Vector2(-641.5,-289.41)]
+	var level:=PackedFloat32Array([3.64,3.696])
 	for row: Vector4 in LisboaRunoff.sections():
 		path.append(Vector2(row.x,row.y+.43))
 		level.append(row.w+.11)

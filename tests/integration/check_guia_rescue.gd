@@ -138,10 +138,11 @@ func _front() -> void:
 	_expect(blocked==0,"50 m sign, "+str(blocked)+" blocked lines")
 
 
-func _edge(i: int,side: float) -> Vector3:
+func _edge(i: int,side: float,margin: float) -> Vector3:
 	var p: Array = road[i]
 	var normal := Vector3(cos(p[4]),0.,-sin(p[4]))
-	return Vector3(p[0],p[1],p[2])+normal*side*(p[3]+.85)
+	var extension:=LisboaRunoff.hotel_verge(i) if side<0. else 0.
+	return Vector3(p[0],p[1],p[2])+normal*side*(p[3]+extension+margin)
 
 
 # Clip triangles, including vertical and very thin ones, rather than
@@ -153,12 +154,16 @@ func _overlap(face: PackedVector3Array,planes: Array) -> bool:
 	return true
 
 
-func _sweep() -> void:
+# Street architecture must remain outside the full service margin.
+# Cloth attached directly to the wire (0.16 m behind the wall) must
+# clear the actual crash wall too. Clip every triangle in both cases.
+func _sweep(attached: bool) -> void:
+	var margin:=.06 if attached else .85
 	var slabs: Array[AABB] = []
 	var prisms: Array[Array] = []
 	var control := 0
 	for i in range(FIRST,END):
-		var rim := PackedVector3Array([_edge(i,-1.),_edge(i,1.),_edge(i+1,1.),_edge(i+1,-1.)])
+		var rim := PackedVector3Array([_edge(i,-1.,margin),_edge(i,1.,margin),_edge(i+1,1.,margin),_edge(i+1,-1.,margin)])
 		var mid := (rim[0]+rim[1]+rim[2]+rim[3])*.25
 		var low := minf(rim[0].y,rim[2].y)-.22
 		var box := AABB(Vector3(mid.x,low,mid.z),UP*(26.5-low))
@@ -191,6 +196,7 @@ func _sweep() -> void:
 	var landing := AABB(Vector3(-558.49,1.93,-288.96),Vector3(2.50,1.42,5.72))
 	var below := 0
 	for id in lib.get_item_list():
+		if (lib.get_item_name(id)=="GuiaBanners1")!=attached: continue
 		var mesh := lib.get_item_mesh(id)
 		if not region.intersects(mesh.get_aabb()): continue
 		var points := mesh.get_faces()
@@ -202,15 +208,15 @@ func _sweep() -> void:
 				if not slabs[k].intersects(span): continue
 				clipped+=1
 				if not _overlap(points.slice(j,j+3),prisms[k]): continue
-				if landing.encloses(span) and span.end.y<slabs[k].position.y+.18:
+				if not attached and landing.encloses(span) and span.end.y<slabs[k].position.y+.18:
 					below+=1
 					break
 				overlaps+=1
 				if overlaps<=3: print("District intrusion ",lib.get_item_name(id)," ",FIRST+k," ",points.slice(j,j+3))
 				break
-	print("Lisboa corridor ",slabs.size()," strips, ",control," controls, ",near," nearby faces, ",
+	print("Lisboa corridor ",margin," m, ",slabs.size()," strips, ",control," controls, ",near," nearby faces, ",
 			clipped," face-strip clips, ",below," buried landing faces, ",overlaps," intruding faces")
-	_expect(near>1000 and clipped>0 and control==END-FIRST and below<=7 and overlaps==0,"race road or 85 cm rail margin")
+	_expect(near>1000 and clipped>0 and control==END-FIRST and below<=7 and overlaps==0,"raceway panel at wall" if attached else "race road or 85 cm rail margin")
 
 
 func _initialize() -> void:
@@ -227,6 +233,7 @@ func _initialize() -> void:
 		Vector3(-641.214,16.130,-307.692),Vector3(-642.482,19.122,-308.034)],
 		Vector3(-.27,0.,1.).normalized(),"Yellow")
 	_front()
-	_sweep()
+	_sweep(false)
+	_sweep(true)
 	print("Guia Rescue ",checks," checks, ",failures," failed")
 	quit(1 if failures else 0)

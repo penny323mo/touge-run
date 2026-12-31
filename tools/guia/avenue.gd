@@ -1500,8 +1500,17 @@ func _lisboa_arcade() -> void:
 		if i>=13:
 			w=maxf(7.4,10.36-float(i-13))
 			v=maxf(7.4,10.36-float(i-12))
-		var start := a+centre.direction_to(a)*w if curved else a+n*w
-		var end := b+centre.direction_to(b)*v if curved else b+n*v
+		# Set the raised kerb back from the new guard. Retain a lower
+		# bed underneath the joint so there is no crack to the terrain.
+		var out_a := centre.direction_to(a) if curved else n
+		var out_b := centre.direction_to(b) if curved else n
+		var curb := [10.36,10.36,10.36,10.36,10.36,10.05,9.67,9.36,9.12,8.73,8.47,8.31,8.08,7.94,7.86,7.56,7.4]
+		var start := a+out_a*minf(w,curb[mini(i,16)])
+		var end := b+out_b*minf(v,curb[mini(i+1,16)])
+		if i>=4 and i<16:
+			var low_a := _xyz(a+out_a*w,3.15)
+			var low_b := _xyz(b+out_b*v,3.15)
+			_quad(_xyz(a,3.15),_xyz(b,3.15),low_b,low_a,TRAVERTINE)
 		var p := _xyz(start,3.58)
 		var q := _xyz(end,3.58)
 		_quad(_xyz(a,3.58),_xyz(b,3.58),q,p,TRAVERTINE)
@@ -1674,8 +1683,14 @@ func _hotel_paving() -> void:
 		var inside:=LisboaRunoff.HOTEL+a*25.5
 		var end:=LisboaRunoff.HOTEL+b*25.5
 		var r:=LisboaRunoff.RADII-Vector2(.023,.025)
-		var p:=LisboaRunoff.HOTEL+a*r
-		var q:=LisboaRunoff.HOTEL+b*r
+		# In the service strip, step down to a continuous stone bed
+		# beneath the barrier. No raised nosing crosses the shoulder.
+		var edge_a:=LisboaRunoff.HOTEL+a*r
+		var edge_b:=LisboaRunoff.HOTEL+b*r
+		var p:=edge_a-a*(1.16*(1.-smoothstep(17.,22.,float(i))))
+		var q:=edge_b-b*(1.16*(1.-smoothstep(17.,22.,float(i+1))))
+		if i<22:
+			_quad(_xyz(inside,3.235),_xyz(edge_a,3.235),_xyz(edge_b,3.235),_xyz(end,3.235),TRAVERTINE)
 		_quad(_xyz(inside,3.545),_xyz(p,3.545),_xyz(q,3.545),_xyz(end,3.545),TRAVERTINE)
 		_quad(_xyz(p,3.545),_xyz(p,1.85),_xyz(q,1.85),_xyz(q,3.545),BASALT)
 		_beam(p-a*.24,q-b*.24,3.547,3.547,.17,.014,CHAMPAGNE)
