@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0f12">
 <title>東方彎 · 友誼大馬路 · 遊戲實拍對照 | Touge Run</title>
-<link rel="icon" href="g_cc6d4adb_1798610431946730000.icon.png">
-<link rel="apple-touch-icon" href="g_cc6d4adb_1798610431946730000.apple-touch-icon.png">
+<link rel="icon" href="gallery.icon.png">
+<link rel="apple-touch-icon" href="gallery.apple-touch-icon.png">
 <style>
 :root{color-scheme:dark;--ink:#f4f4ef;--muted:#acb4bf;--mark:#ffc23d;--rule:#31373e;--cut:50%}
 *{box-sizing:border-box}
@@ -91,24 +91,16 @@ footer{border-top:1px solid var(--rule);flex-wrap:wrap;padding:19px 0 36px;margi
 <h2 id="name"></h2><p id="note"></p>
 <div class="row"><a id="originalA">R22 原圖 ↗</a><a id="originalB">R23 原圖 ↗</a></div></div>
 <a id="sample">由呢度試跑 · 不計紀錄　↗</a></section>
-<div class="row"><a href="lap.html">晴天黃昏完整一圈 · 連原聲下載　↗</a></div><section id="watch"><div class="title"><h2>行車實錄</h2>
-<div class="switch" role="group" aria-label="實錄版本"><button data-film="0">舊版</button><button data-film="1" aria-pressed="true">新版</button></div></div>
-<p class="muted">揀路段直接播放，切換版本會保留播放位置。兩段都係自動駕駛實錄，錄影無聲。</p>
-<video controls playsinline preload="none" aria-label="澳門賽道行車實錄"></video>
-<div class="chapters" role="group" aria-label="跳到行車片段">
-<button>日間直路</button><button>駛過酒店</button><button>日落入彎</button><button>雨夜行車</button>
-</div>
-</section>
-<p class="muted">試跑會進入最新遊戲版本。　<a href="guia.html">葡京彎、髮夾彎同起步區 · R21 → R22　↗</a></p>
+<div class="row"><a href="lap.html">揀天氣跑全圈或分段練習　↗</a></div><p class="muted">試跑會進入最新遊戲版本。　<a href="guia.html">葡京彎、髮夾彎同起步區 · R21 → R22　↗</a></p>
 <footer><div>WebKit 手機模擬 · 追車視角 · 原圖 2532 × 1170<br>同車同位置，倒數後時間、雨點同觀眾動作會略有差異。</div><span id="build" class="mono"></span></footer>
 </main>
 <script>
 'use strict'
-const {views,films,engine,builds} = {"views": [{"key": "sunset", "name": "東方彎黃昏", "note": "夕陽照到左邊雅辰嘅米色外牆，右邊係華都嘅轉角浮雕同石柱。前方紅色大樓係世貿中心。", "images": ["guia/1c998b7ec1f14c311bad.png", "guia/58a1619c903cf9ce2e1f.png"], "query": "?lang=zh&track=TRK-15&car=gt&s=935&time=dusk&weather=clear&ghost=0", "metres": 935}, {"key": "sweep", "name": "酒店街口", "note": "留意左右兩邊嘅建築輪廓。GT 尾窗保留雲層倒影，日光反射唔再蓋住成幅玻璃。", "images": ["guia/406fef455bb28c2a2c92.png", "guia/4d1478c778c1be846a0d.png"], "query": "?lang=zh&track=TRK-15&car=gt&s=918&time=day&weather=clear&ghost=0", "metres": 918}, {"key": "arrival", "name": "雅辰入口", "note": "左邊圍網後面有石門牌、樹籬同車道。再望遠啲可以見到門廊同棕櫚。", "images": ["guia/247d725aca04a13e9f1b.png", "guia/ae5bf9fda2933e1c6f8c.png"], "query": "?lang=zh&track=TRK-15&car=gt&s=880&time=day&weather=clear&ghost=0", "metres": 880}, {"key": "mandarin", "name": "南方大廈", "note": "右邊住宅裙樓嘅窗台同商舖簷篷沿街轉向，地下入口退入柱廊。", "images": ["guia/b3e3524b967bda1f9108.png", "guia/9487502ca5ea76e86bd6.png"], "query": "?lang=zh&track=TRK-15&car=gt&s=968&time=day&weather=clear&ghost=0", "metres": 968}, {"key": "bend", "name": "入彎視線", "note": "順住護欄望向右彎，世貿中心嘅紅色窗框喺左邊街角上方。", "images": ["guia/edc1a7f7dea5c9304487.png", "guia/11379b72d15a167418d4.png"], "query": "?lang=zh&track=TRK-15&car=gt&s=1015&time=day&weather=clear&ghost=0", "metres": 1015}, {"key": "teahouse", "name": "華都夜景", "note": "右邊轉角有兩面招牌。夜間窗格分開亮燈，外牆同樓板保持暗色。", "images": ["guia/b35ac0a63a5720da826b.png", "guia/e840f59f49ad16b9dab5.png"], "query": "?lang=zh&track=TRK-15&car=gt&s=889&time=night&weather=clear&ghost=0", "metres": 889}, {"key": "rain", "name": "酒店夜雨", "note": "留意車頭燈掠過兩邊低層時，柱廊、門框同店內燈光有咩分別。", "images": ["guia/22819df9c7e6bca148f6.png", "guia/66a2f64225a19f173455.png"], "query": "?lang=zh&track=TRK-15&car=gt&s=944&time=night&weather=rain&ghost=0", "metres": 944}, {"key": "lookingBack", "name": "反向出彎", "note": "從反方向接近酒店街，住宅嘅低座轉角同簷篷會喺左邊出現。", "images": ["guia/94fd11ce013b60483eaf.png", "guia/072c5009715c00509ded.png"], "query": "?lang=zh&track=TRK-15&car=gt&s=5000&time=day&weather=clear&ghost=0&dir=rev", "metres": 5000}], "films": ["guia/5d75bda771ef9dffac76.mp4", "guia/4ff340babce7e24d1111.mp4"], "engine": "27.2", "builds": ["37082163bedc", "ca682c044c8c"]}
+const {views,engine,builds} = {"views":[{"key":"sunset","name":"東方彎黃昏","note":"夕陽照到左邊雅辰嘅米色外牆，右邊係華都嘅轉角浮雕同石柱。前方紅色大樓係世貿中心。","images":["guia/1c998b7ec1f14c311bad.png","guia/58a1619c903cf9ce2e1f.png"],"query":"?lang=zh&track=TRK-15&car=gt&s=935&time=dusk&weather=clear&ghost=0","metres":935},{"key":"sweep","name":"酒店街口","note":"留意左右兩邊嘅建築輪廓。GT 尾窗保留雲層倒影，日光反射唔再蓋住成幅玻璃。","images":["guia/406fef455bb28c2a2c92.png","guia/4d1478c778c1be846a0d.png"],"query":"?lang=zh&track=TRK-15&car=gt&s=918&time=day&weather=clear&ghost=0","metres":918},{"key":"arrival","name":"雅辰入口","note":"左邊圍網後面有石門牌、樹籬同車道。再望遠啲可以見到門廊同棕櫚。","images":["guia/247d725aca04a13e9f1b.png","guia/ae5bf9fda2933e1c6f8c.png"],"query":"?lang=zh&track=TRK-15&car=gt&s=880&time=day&weather=clear&ghost=0","metres":880},{"key":"mandarin","name":"南方大廈","note":"右邊住宅裙樓嘅窗台同商舖簷篷沿街轉向，地下入口退入柱廊。","images":["guia/b3e3524b967bda1f9108.png","guia/9487502ca5ea76e86bd6.png"],"query":"?lang=zh&track=TRK-15&car=gt&s=968&time=day&weather=clear&ghost=0","metres":968},{"key":"bend","name":"入彎視線","note":"順住護欄望向右彎，世貿中心嘅紅色窗框喺左邊街角上方。","images":["guia/edc1a7f7dea5c9304487.png","guia/11379b72d15a167418d4.png"],"query":"?lang=zh&track=TRK-15&car=gt&s=1015&time=day&weather=clear&ghost=0","metres":1015},{"key":"teahouse","name":"華都夜景","note":"右邊轉角有兩面招牌。夜間窗格分開亮燈，外牆同樓板保持暗色。","images":["guia/b35ac0a63a5720da826b.png","guia/e840f59f49ad16b9dab5.png"],"query":"?lang=zh&track=TRK-15&car=gt&s=889&time=night&weather=clear&ghost=0","metres":889},{"key":"rain","name":"酒店夜雨","note":"留意車頭燈掠過兩邊低層時，柱廊、門框同店內燈光有咩分別。","images":["guia/22819df9c7e6bca148f6.png","guia/66a2f64225a19f173455.png"],"query":"?lang=zh&track=TRK-15&car=gt&s=944&time=night&weather=rain&ghost=0","metres":944},{"key":"lookingBack","name":"反向出彎","note":"從反方向接近酒店街，住宅嘅低座轉角同簷篷會喺左邊出現。","images":["guia/94fd11ce013b60483eaf.png","guia/072c5009715c00509ded.png"],"query":"?lang=zh&track=TRK-15&car=gt&s=5000&time=day&weather=clear&ghost=0&dir=rev","metres":5000}],"engine":"27.2","builds":["37082163bedc","ca682c044c8c"]}
 const byId = id => document.getElementById(id)
 const frame = byId('frame'), slider = frame.querySelector('input'), handle = frame.querySelector('.line')
-const places = byId('places'), video = document.querySelector('video')
-let selected = 0, request = 0, movie = 1, position = 0, resume = false
+const places = byId('places')
+let selected = 0, request = 0
 function split(n) {
   slider.value = n
   frame.style.setProperty('--cut', n + '%')
@@ -144,7 +136,6 @@ async function show(index) {
     await Promise.all([before.decode(),after.decode()])
     if (request !== token) return
     status.hidden = true
-    video.poster = data.images[movie]
   } catch {
     if (request === token) {
       status.textContent = '相片未能載入。請再揀一次路段，或者用下方原圖連結。'
@@ -159,47 +150,6 @@ for (const [i,v] of views.entries()) {
 }
 byId('back').onclick = () => show(selected-1)
 byId('next').onclick = () => show(selected+1)
-document.querySelectorAll('[data-film]').forEach(b => b.onclick = () => {
-  const n = Number(b.dataset.film)
-  if (n === movie) return
-  if (video.readyState > 0) {
-    position = video.currentTime
-    resume = !video.paused
-  }
-  movie = n
-  video.poster = views[selected].images[n]
-  video.src = films[n]
-  document.querySelectorAll('[data-film]').forEach(item => item.setAttribute('aria-pressed',Number(item.dataset.film) === n))
-  if (position > 0 || resume) {
-    video.load()
-    if (resume) video.play().catch(() => {})
-  }
-})
-// Both films consist of four equal-length, independently encoded drives.
-const chapters = Array.from(document.querySelectorAll('.chapters button'))
-let pendingChapter = null
-function seekChapter() {
-  if (pendingChapter === null || !Number.isFinite(video.duration)) return
-  video.currentTime = pendingChapter * video.duration / chapters.length + .04
-  pendingChapter = null
-}
-chapters.forEach((button,i) => button.onclick = () => {
-  pendingChapter = i
-  position = 0
-  if (video.readyState > 0) seekChapter()
-  video.play().catch(() => {})
-})
-video.addEventListener('timeupdate', () => {
-  const i = Math.min(chapters.length-1,Math.floor(video.currentTime / video.duration * chapters.length))
-  chapters.forEach((button,j) => button.setAttribute('aria-current',i === j))
-})
-video.addEventListener('loadedmetadata', () => {
-  if (pendingChapter !== null) seekChapter()
-  else if (position > 0) video.currentTime = Math.min(position,video.duration)
-  position = 0
-  resume = false
-})
-video.src = films[movie]
 byId('build').textContent = 'WebKit ' + engine + '　/　' + builds.join(' → ')
 function fromLink() {
   const index = views.findIndex(v => '#'+v.key === location.hash)

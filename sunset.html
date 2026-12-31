@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101315">
 <title>Touge Run　R11　日落車流 · 山道實拍</title>
-<link rel="apple-touch-icon" href="g_cc6d4adb_1798610431946730000.apple-touch-icon.png">
+<link rel="apple-touch-icon" href="gallery.apple-touch-icon.png">
 <link rel="preload" as="image" href="sunset/6f685786075495887039.jpg">
 <style>
 :root{color-scheme:dark;--night:#101315;--panel:#1a1e21;--rule:#373d40;--ink:#f7f5ef;--amber:#ffc069;--quiet:#b4bdc0;--red:#ed442d}
@@ -125,8 +125,8 @@ p{color:var(--quiet);margin:7px 0 0;line-height:1.55;font-size:15px;max-width:48
 <header>
  <a href="./" class="logo" aria-label="Touge Run 主頁"><b>TOUGE</b> RUN</a>
  <span class="series">山道疾走　／　實拍比較</span>
- <button id="toggle" aria-pressed="false">行車實錄</button>
- <a class="start" id="race" href="./?lang=zh&amp;track=TRK-01&amp;car=gt&amp;time=dusk&amp;weather=clear&amp;traffic=1">日落開跑 <span aria-hidden="true">↗</span></a>
+ 
+ <a class="start" style="margin-left:auto" id="race" href="./?lang=zh&amp;track=TRK-01&amp;car=gt&amp;time=dusk&amp;weather=clear&amp;traffic=1">日落開跑 <span aria-hidden="true">↗</span></a>
 </header>
 <div class="grid">
  <section class="show" aria-labelledby="legend">
@@ -137,7 +137,7 @@ p{color:var(--quiet);margin:7px 0 0;line-height:1.55;font-size:15px;max-width:48
     <span class="bar"></span>
     <input type="range" min="0" max="100" value="31" id="split" aria-label="左右拖動比較，向左顯示更多新版">
    </div>
-   <video id="movie" playsinline controls preload="none" hidden aria-label="日落車流實際行車畫面"></video>
+   
    <div id="busy" role="status">載入實拍畫面</div>
   </div>
   <div class="rail">
@@ -151,21 +151,21 @@ p{color:var(--quiet);margin:7px 0 0;line-height:1.55;font-size:15px;max-width:48
    </div>
    <div class="raw"><a id="original" target="_blank" rel="noopener">舊版原圖 ↗</a><a id="current" target="_blank" rel="noopener">新版原圖 ↗</a></div>
   </div>
-  <a id="motion" href="sunset/b0aff7174bff59617679.mp4" target="_blank" rel="noopener">▶ 10 秒行車對照 <span>上 R10 · 下 R11　↗</span></a>
+  
  </section>
  <nav id="choices" aria-label="比較場景"></nav>
 </div>
-<a href="pass.html" style="display:inline-flex;align-items:center;min-height:46px;color:var(--amber)">聽 R12 車流聲畫對照 ↗</a><footer class="footer">
+<a href="pass.html" style="display:inline-flex;align-items:center;min-height:46px;color:var(--amber)">睇 R12 車流對照 ↗</a><footer class="footer">
  <span>WebKit 手機模擬 · 844 × 390 · 遊戲引擎實拍</span>
- <nav class="media-links" aria-label="R10 實錄"><a href="compare.html">R10 車款比較 ↗</a><a href="drive.html">七車行駛實錄 ↗</a></nav>
+ <nav class="media-links" aria-label="R10 實拍"><a href="compare.html">R10 車款比較 ↗</a><a href="drive.html">七車試駕相片 ↗</a></nav>
 </footer>
 <noscript>請開啟 JavaScript 使用實拍比較。</noscript>
 </main>
 <script>
-const data = {"views":[{"id":"summit","title":"山道斜陽","text":"路旁嘅樹蔭落到路面，望遠啲可以見到有層次嘅山脊。","track":"TRK-01","metres":90,"files":["sunset/237698244f98eaf8d582.jpg","sunset/6f685786075495887039.jpg"],"ms":[5631,5601],"fov":[58,58]},{"id":"backroad","title":"山城遠景","text":"順住電線行，留意樹同遠處樓群之間嘅距離。","track":"TRK-01","metres":215,"files":["sunset/bee82a074d53b8fafe75.jpg","sunset/8113b19c32785f107b90.jpg"],"ms":[5649,5630],"fov":[58,58]},{"id":"straight","title":"晴天山路","text":"同一段路轉返日光，睇清護坡、路邊同陰影入面嘅白線。","track":"TRK-01","metres":62,"files":["sunset/1454e06675ce9a6657e9.jpg","sunset/788fa5a2571cf3107822.jpg"],"ms":[5639,5600],"fov":[58,58]},{"id":"downtown","title":"城中黃昏","text":"兩旁店舖分開咗招牌、櫥窗同室內燈。低角度陽光由樓隙之間照入街。","track":"TRK-04","metres":72,"files":["sunset/2752ff87f137b1cb1af1.jpg","sunset/8d620e6d674743a55e32.jpg"],"ms":[5537,5553],"fov":[58,58]},{"id":"showcase","title":"雨夜街景","text":"轉到側後方睇車窗、店舖同濕路反光，雨夜冇疊加日照。","track":"TRK-04","metres":65,"files":["sunset/6fc7a7aa9a3707fc6c8c.jpg","sunset/fb2d186637f63dacd883.jpg"],"ms":[5666,5699],"fov":[58,58]},{"id":"gridSaloon","title":"街車近鏡","text":"兩次都用車頭視角。右邊架車換咗車身、輪圈同燈組。","track":"TRK-01","metres":107,"files":["sunset/d4c7b8d8eeff28441a8c.jpg","sunset/a86e849b4298b244b3c1.jpg"],"ms":[819,829],"fov":[65.2743,65.2743]}],"film":{"source":"sunset/d663ca590286bc54eb3f.mp4","seconds":27.6},"before":"cbc0c86e9b9c11d0e3466b0ca4b7195aa539a6801ed158473847e231c5e1cca7","after":"421f311a56b49270ab67959532cf3e92e5fb127c63e2efd50c596b8adc9ccc33"}
+const data = {"views":[{"id":"summit","title":"山道斜陽","text":"路旁嘅樹蔭落到路面，望遠啲可以見到有層次嘅山脊。","track":"TRK-01","metres":90,"files":["sunset/237698244f98eaf8d582.jpg","sunset/6f685786075495887039.jpg"],"ms":[5631,5601],"fov":[58,58]},{"id":"backroad","title":"山城遠景","text":"順住電線行，留意樹同遠處樓群之間嘅距離。","track":"TRK-01","metres":215,"files":["sunset/bee82a074d53b8fafe75.jpg","sunset/8113b19c32785f107b90.jpg"],"ms":[5649,5630],"fov":[58,58]},{"id":"straight","title":"晴天山路","text":"同一段路轉返日光，睇清護坡、路邊同陰影入面嘅白線。","track":"TRK-01","metres":62,"files":["sunset/1454e06675ce9a6657e9.jpg","sunset/788fa5a2571cf3107822.jpg"],"ms":[5639,5600],"fov":[58,58]},{"id":"downtown","title":"城中黃昏","text":"兩旁店舖分開咗招牌、櫥窗同室內燈。低角度陽光由樓隙之間照入街。","track":"TRK-04","metres":72,"files":["sunset/2752ff87f137b1cb1af1.jpg","sunset/8d620e6d674743a55e32.jpg"],"ms":[5537,5553],"fov":[58,58]},{"id":"showcase","title":"雨夜街景","text":"轉到側後方睇車窗、店舖同濕路反光，雨夜冇疊加日照。","track":"TRK-04","metres":65,"files":["sunset/6fc7a7aa9a3707fc6c8c.jpg","sunset/fb2d186637f63dacd883.jpg"],"ms":[5666,5699],"fov":[58,58]},{"id":"gridSaloon","title":"街車近鏡","text":"兩次都用車頭視角。右邊架車換咗車身、輪圈同燈組。","track":"TRK-01","metres":107,"files":["sunset/d4c7b8d8eeff28441a8c.jpg","sunset/a86e849b4298b244b3c1.jpg"],"ms":[819,829],"fov":[65.2743,65.2743]}],"before":"cbc0c86e9b9c11d0e3466b0ca4b7195aa539a6801ed158473847e231c5e1cca7","after":"421f311a56b49270ab67959532cf3e92e5fb127c63e2efd50c596b8adc9ccc33"}
 const el = id => document.getElementById(id)
-const rows = data.views, choices = el('choices'), split = el('split'), video = el('movie')
-let current = 0, selection = 0, playing = false
+const rows = data.views, choices = el('choices'), split = el('split')
+let current = 0, selection = 0
 function setCut(v) {
  const value = Math.min(100,Math.max(0,Number(v)))
  split.value = value
@@ -182,27 +182,6 @@ function describe(i) {
  el('track').textContent=String(i+1).padStart(2,'0')+' / 06　·　'+row.track+'　'+row.metres+' m'
  el('caption').textContent=row.text
 }
-function showVideo(on) {
- playing=on
- el('toggle').textContent=on?'實拍比較':'行車實錄'
- el('toggle').setAttribute('aria-pressed',on)
- video.hidden=!on
- el('photo').hidden=on
- document.querySelector('.rail').hidden=on
- document.querySelector('.raw').hidden=on
- if(on){
-   ++selection
-   el('busy').hidden=true
-   for (const btn of choices.children) btn.removeAttribute('aria-current')
-   el('track').textContent='TRK-01　/　'+data.film.seconds+' s　·　原速無聲'
-   el('legend').textContent='日落車流'
-   el('caption').textContent='內置試車手連續行車。追近前車時提示由黃轉紅。接觸會斷連，之後連續兩次貼身超車會見到 ×2。'
-   if(!video.getAttribute('src')) video.src=data.film.source
-   video.play().catch(()=>{})
- }else{
-   video.pause()
- }
-}
 function imageReady(url) {
  return new Promise((resolve,reject)=>{
    const img=new Image()
@@ -217,7 +196,6 @@ function imageReady(url) {
  })
 }
 async function select(i) {
- showVideo(false)
  const turn=++selection, row=rows[i]
  current=i
  el('busy').textContent='載入實拍畫面'
@@ -267,12 +245,12 @@ rows.forEach((row,i)=>{
  button.onclick=()=>select(i)
  choices.append(button)
 })
-el('toggle').onclick=()=>playing?select(current):showVideo(true)
+
 el('before').onclick=()=>setCut(100)
 el('after').onclick=()=>setCut(0)
 el('both').onclick=()=>setCut(50)
 split.oninput=()=>setCut(split.value)
-video.onerror=()=>{ if(playing) el('caption').textContent='播唔到片段，仍然可以睇返各場景原圖。' }
+
 select(0)
 </script>
 </body>
