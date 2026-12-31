@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[TougeRun] boot {"build_id":"0.1.0-m0+26f0a3a3","built_utc":"2026-12-30T17:11:48Z","commit":"26f0a3a3a00423a84d57bc129fea02f9fa4c94cf","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_26f0a3a3_1798650709353909000/","version":"0.1.0-m0"}
+[timing] frame 1: 386 ms after _ready start, - ms after START, this frame 16 ms
+[timing] frame 5: 393 ms after _ready start, - ms after START, this frame 16 ms
+PHONE hitch 68233 tier 4
+PHONE pause 68199 tier 4
+PHONE dropped 68199 tier 4
+PHONE smooth 68199 tier 2
+PHONE errors 0

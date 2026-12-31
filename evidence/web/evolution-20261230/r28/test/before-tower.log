@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Presidente piers 31.02 1
+FAIL expected twelve ribs surrounding eleven reveals
+Presidente piers 39.27 13
+FAIL expected twelve ribs surrounding eleven reveals
+Presidente piers 58.5 13
+FAIL expected twelve ribs surrounding eleven reveals
+Presidente piers 66.75 13
+FAIL expected twelve ribs surrounding eleven reveals
+Presidente gold transoms -13.77 [25.3374996185303, 28.2374992370605, 31.1375007629395, 34.0374984741211, 36.9375, 39.8375015258789, 42.7374992370605, 45.6375007629395, 48.5374984741211, 51.4375, 54.3375015258789, 57.2374992370605, 60.1375007629395, 63.0374984741211, 65.9375]
+FAIL expected five main transoms
+FAIL wrong start of crown
+Presidente gold transoms 0.17 [25.3374996185303, 28.2374992370605, 31.1375007629395, 34.0374984741211, 36.9375, 39.8375015258789, 42.7374992370605, 45.6375007629395, 48.5374984741211, 51.4375, 54.3375015258789, 57.2374992370605, 60.1375007629395, 63.0374984741211, 65.9375]
+FAIL expected five main transoms
+FAIL wrong start of crown
+Presidente gold transoms 13.64 [46.1749992370605]
+FAIL expected five main transoms
+FAIL wrong start of crown
+Presidente return brackets 0
+FAIL missing curved bracket row
+Presidente 17 checks, 11 failed

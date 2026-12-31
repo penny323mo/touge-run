@@ -1,0 +1,160 @@
+{
+  "goldDay": {
+    "sha256": [
+      "427ad8a606e3bb412ed4301fe053075829e1223df67ed8ca673f9f7199269980",
+      "b6d63dc690c13b54a2ec6470ba517d04170f63b754037339305c14cc384a444e",
+      "5c1257cb2a616a779bacdc9cd0faefc4970b78c2f016b24d439bcb612857e4eb"
+    ],
+    "regions": {
+      "west": {
+        "earlier": 64.13,
+        "repeat": 32.68,
+        "earlier_only": 34.46
+      },
+      "east": {
+        "earlier": 23.44,
+        "repeat": 23.73,
+        "earlier_only": 2.29
+      }
+    }
+  },
+  "kamDay": {
+    "sha256": [
+      "e889e52c8c54285a594671bb6d5717421c6c4d3fad27705e49170e03656fa941",
+      "7b7e88c5283632db2a161e72ca9dc6dfe8d5bbc4e7c4ffbb8248a77afa415a30",
+      "951ad6a0368c0b32f439972abaf6fbb165be1d239a654df48036df6e8b08a91a"
+    ],
+    "regions": {
+      "west": {
+        "earlier": 50.18,
+        "repeat": 12.01,
+        "earlier_only": 38.44
+      },
+      "east": {
+        "earlier": 22.37,
+        "repeat": 35.0,
+        "earlier_only": 9.57
+      }
+    }
+  },
+  "courtDay": {
+    "sha256": [
+      "31134d4694f17bab07744615145ddb66969f5d8fc8648b75331109556b7af358",
+      "c57a292439d39576042b2d450167df96b10a53a3d03b6e7d0d0c10c8383d3f9e",
+      "cf92397d5240b01eeca13df9f318860c6e43f391e993a859ad640d0f2d587234"
+    ],
+    "regions": {
+      "west": {
+        "earlier": 53.91,
+        "repeat": 0.08,
+        "earlier_only": 53.83
+      },
+      "east": {
+        "earlier": 6.18,
+        "repeat": 0.13,
+        "earlier_only": 6.09
+      }
+    }
+  },
+  "turnDay": {
+    "sha256": [
+      "df2f46671af8a6b67b4a25a07071a62e0307360a900e9c8c61f083545030ab2e",
+      "4ccdde337e7ea97b322bb5079b9fc915fbbaea739ae09b8f2e91052694b427fd",
+      "f2d37646aa08f9875883dfd05406b2eb315b69d77bb073cff720625ab505bc91"
+    ],
+    "regions": {
+      "west": {
+        "earlier": 49.65,
+        "repeat": 9.32,
+        "earlier_only": 41.46
+      },
+      "east": {
+        "earlier": 41.35,
+        "repeat": 51.04,
+        "earlier_only": 8.27
+      }
+    }
+  },
+  "backDay": {
+    "sha256": [
+      "a920e19ea9fd39816cac32b0e1c650793e09e92fd4a029d437a7d26914574e77",
+      "166becfee20b3d166b9a5c260ae064ecd64b764cff7e0a7d61754aecae982e27",
+      "eb26e057e679c442c207e86c54175dba061fa3be5a9b0a6e60f32f630abdf12e"
+    ],
+    "regions": {
+      "west": {
+        "earlier": 20.57,
+        "repeat": 3.99,
+        "earlier_only": 19.18
+      },
+      "east": {
+        "earlier": 18.43,
+        "repeat": 0.17,
+        "earlier_only": 18.27
+      }
+    }
+  },
+  "backEntry": {
+    "excluded": "repeat position differs",
+    "positions": [
+      [
+        -632.99,
+        3.57,
+        -296.23
+      ],
+      [
+        -632.99,
+        3.58,
+        -296.23
+      ],
+      [
+        -632.99,
+        3.57,
+        -296.23
+      ]
+    ],
+    "sha256": [
+      "feadaaf594413dfd5753ba3d849274b3075feeb8aa22da338e19311fce8bf702",
+      "040741d5011d16f914508ff4026025b03d1f6d75219c9856b81af5a0d7e26ea6",
+      "4d7896ad3166e3f8828559a895def6e06a3901dd50981d9a054a6358d3300eb6"
+    ]
+  },
+  "turnNight": {
+    "sha256": [
+      "f209255cad6ff3ed620db271666777abbebba539e71905ca9390491e5e2834ec",
+      "c6c022a3b4ef26f341ab0a540e12a341bc0b4d85a830c75b943f69f8b83ce1eb",
+      "d4237ffa1235bf286220db0e23110a773b32f3ce9e8902b9659be74685140f88"
+    ],
+    "regions": {
+      "west": {
+        "earlier": 36.18,
+        "repeat": 2.17,
+        "earlier_only": 34.27
+      },
+      "east": {
+        "earlier": 33.82,
+        "repeat": 36.13,
+        "earlier_only": 11.63
+      }
+    }
+  },
+  "copperNight": {
+    "sha256": [
+      "68c1eae50e28e9d23e8a0c9ca2ed4fd53efa28c60585f5aa230bf9ac690c8627",
+      "72b550702871d28c6ba1c1cdfbf5bd21979b6ba97b71cd548a3be342c051b87d",
+      "391d961f694d7d961cc998d64c85a91cc0fcfc5c8bd99a502b6b38fca2a54ce7"
+    ],
+    "regions": {
+      "west": {
+        "earlier": 22.87,
+        "repeat": 2.42,
+        "earlier_only": 21.06
+      },
+      "east": {
+        "earlier": 0.28,
+        "repeat": 0.23,
+        "earlier_only": 0.17
+      }
+    }
+  }
+}

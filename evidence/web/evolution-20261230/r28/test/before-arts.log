@@ -1,0 +1,62 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Roof -741.0, -264.0 = 14.9999923706055
+FAIL wrong foot or height (-741.0, 7.62, -264.0)
+Roof -691.0, -265.899993896484 = 11.9499969482422
+FAIL wrong foot or height (-691.0, 7.32, -265.9)
+Roof -638.0, -267.0 = 27.9300003051758
+FAIL wrong foot or height (-638.0, 7.49, -267.0)
+Roof -584.0, -268.5 = 11.8300094604492
+FAIL wrong foot or height (-584.0, 7.49, -268.5)
+Roof -520.299987792969, -264.100006103516 = 9.52999114990234
+Roof -552.0, -363.0 = 73.3399963378906
+FAIL wrong foot or height (-552.0, 73.11, -363.0)
+Roof -522.0, -463.0 = 68.5299987792969
+FAIL wrong foot or height (-522.0, 68.3, -463.0)
+Marquee centre and wing 18.3800048828125 18.3800048828125
+FAIL marquee wings
+FAIL missing second display face
+FAIL missing second display face
+Lake tower -628.35400390625 97.129997253418
+FAIL curved roof profile (-628.354, 81.42, -199.087)
+Lake tower -665.325012207031 97.129997253418
+FAIL curved roof profile (-665.325, 84.27, -147.685)
+Lake tower -714.966003417969 14.4000091552734
+FAIL curved roof profile (-714.966, 95.03, -104.153)
+Lake bands 0 copper 0 gaps 0
+FAIL missing band, glazing or roof overlap
+Lake bands 0 copper 0 gaps 608
+FAIL missing band, glazing or roof overlap
+FAIL solid back wall
+FAIL solid back wall
+FAIL solid back wall
+FAIL solid back wall
+FAIL upper flight does not descend
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL open guard at subway
+FAIL broken park spine
+FAIL broken park spine
+FAIL broken park spine
+Foshan bay 0 windows 0
+Foshan bay 1 windows 0
+Foshan bay 2 windows 0
+Foshan bay 3 windows 0
+Foshan bay 4 windows 0
+Foshan bay 5 windows 0
+Foshan bay 6 windows 0
+Foshan bay 7 windows 0
+FAIL Foshan bays, group heights or recesses
+Guia Arts 91 checks, 38 failed

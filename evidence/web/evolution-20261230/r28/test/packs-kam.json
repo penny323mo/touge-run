@@ -1,0 +1,55 @@
+{
+  "previous": 25199268,
+  "current": 25306420,
+  "added": 107152,
+  "payload": {
+    "game/assets/models/trk15_arcades.res": {
+      "bytes": 1856111,
+      "sha256": "9885bec952671f12ddeeeb7d8e9bf29ea0e82c1d7cf3e281b64d81c5b7b63524"
+    },
+    "game/assets/models/trk15_district.res": {
+      "bytes": 10955131,
+      "sha256": "175d92aa4395b955f87be5dc05efbebf12f44d353ec0ec82d881d50e9fe7117e"
+    },
+    "game/assets/models/trk15_dusk_facets.res": {
+      "bytes": 1755685,
+      "sha256": "06f58cbcc80c84b4f6176c68170b3001593c8e26bff9e5ac50a5b5d7c164d80d"
+    },
+    "game/assets/models/trk15_facets.res": {
+      "bytes": 2045681,
+      "sha256": "f61c65b2853a79907f6d11beb0ad4d745099d161bfc6ec2f02e2466ee9e2b280"
+    },
+    "game/assets/models/trk15_landmarks.res": {
+      "bytes": 2143822,
+      "sha256": "7060501787a8bfc32b94a3befda4c13329164bef65bffba46fb035cd9efad5e6"
+    },
+    "game/assets/models/trk15_light.res": {
+      "bytes": 1280145,
+      "sha256": "a5491796646d5e02c24037bf9574c06878c22cce9a15ee852e6c89195d418df0"
+    },
+    "game/assets/models/trk15_lit_facets.res": {
+      "bytes": 1352201,
+      "sha256": "dcbc6086d327fc7b85c6ac200072fd1b7f1abf35337ce36c08dd9feb6373652c"
+    },
+    "game/assets/models/trk15_porches.res": {
+      "bytes": 1283944,
+      "sha256": "9b2fc09b9d05b989a4c8922572bbc3a2276552260dfc7c2264a2e04ad133a2e7"
+    },
+    "game/assets/models/trk15_sun_dawn.res": {
+      "bytes": 283752,
+      "sha256": "3ec52e0f5f9836e8910c8f88e210fdc8bdfad2ad045567560e19872b6c624f77"
+    },
+    "game/assets/models/trk15_sun_day.res": {
+      "bytes": 275285,
+      "sha256": "a1606a5bfa18fde020bf1af4d05527359b167b27fc6a459652e7fb75b2ade8b2"
+    },
+    "game/assets/models/trk15_sun_dusk.res": {
+      "bytes": 130453,
+      "sha256": "d77abf595c56a55b91e44d8fa7e75fa8895e52de28187a5400b8d3a37bad52ff"
+    },
+    "game/assets/models/trk15_woods.res": {
+      "bytes": 68601,
+      "sha256": "3e29347e11195608261a7b1dca34316e68d4cbd001d74911615a4d04befb4b84"
+    }
+  }
+}

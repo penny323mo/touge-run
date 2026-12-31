@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Kam lift head 71.1899948120117 terrace 71.1899948120117
+FAIL roof terrace absent
+Kam lift head 65.7600021362305 terrace 65.7600021362305
+FAIL roof terrace absent
+Kam lift head 71.2299957275391 terrace 71.2299957275391
+FAIL roof terrace absent
+Kam lift head 71.0599975585938 terrace 71.0599975585938
+FAIL roof terrace absent
+Kam balconies 17
+FAIL wrong number of balcony returns
+Kam balconies 17
+Kam balconies 17
+FAIL wrong number of balcony returns
+FAIL missing or repeated east gallery
+FAIL missing or repeated east gallery
+FAIL missing or repeated east gallery
+FAIL missing or repeated east gallery
+FAIL missing or repeated east gallery
+FAIL missing or repeated east gallery
+FAIL missing Pou pier
+FAIL missing Pou pier
+FAIL missing Pou pier
+FAIL east balcony wrapped across the whole court
+FAIL missing Pou pier
+FAIL missing Pou pier
+FAIL missing Pou pier
+FAIL missing Pou pier
+FAIL missing Pou pier
+FAIL missing Pou pier
+Guia Kam 44 checks, 22 failed

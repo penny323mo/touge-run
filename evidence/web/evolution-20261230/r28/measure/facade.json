@@ -1,0 +1,1523 @@
+{
+  "p02-detail.jpg": {
+    "sha256": "fbe9eace48560395be94bc0987ed03f0abcafd805a69b65de5db251c7b56909b",
+    "width": 4080,
+    "height": 3060,
+    "window_quad": [
+      [
+        1614,
+        918
+      ],
+      [
+        2505,
+        634
+      ],
+      [
+        1511,
+        1973
+      ],
+      [
+        2522,
+        1912
+      ]
+    ],
+    "roof_top": [
+      [
+        1606,
+        674
+      ],
+      [
+        2494,
+        327
+      ]
+    ],
+    "landmark_sensitivity_px": 6,
+    "scan": {
+      "thresholds": [
+        148,
+        150
+      ],
+      "inner_ribs_per_mille": [
+        [
+          76,
+          92
+        ],
+        [
+          153,
+          169
+        ],
+        [
+          232,
+          249
+        ],
+        [
+          313,
+          331
+        ],
+        [
+          398,
+          416
+        ],
+        [
+          485,
+          504
+        ],
+        [
+          576,
+          596
+        ],
+        [
+          671,
+          691
+        ],
+        [
+          769,
+          791
+        ],
+        [
+          872,
+          894
+        ]
+      ],
+      "major_bands_per_mille": [
+        [
+          105,
+          119
+        ],
+        [
+          277,
+          293
+        ],
+        [
+          458,
+          475
+        ],
+        [
+          649,
+          665
+        ],
+        [
+          852,
+          868
+        ]
+      ],
+      "window_columns": 11,
+      "main_bands": 5,
+      "median_rib_width_over_pitch": 0.2229,
+      "median_band_height_over_visible_window_field": 0.017,
+      "threshold_minus_plus_8_columns_bands": [
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          5
+        ]
+      ]
+    },
+    "crown_fraction_and_sensitivity_w_e": [
+      [
+        0.1878,
+        0.1786,
+        0.1971
+      ],
+      [
+        0.1937,
+        0.1861,
+        0.2013
+      ]
+    ],
+    "letter_extents_per_mille_of_crown_by_threshold": {
+      "98": {
+        "u": [
+          105,
+          861
+        ],
+        "v": [
+          587,
+          887
+        ],
+        "width": 756,
+        "height": 300
+      },
+      "112": {
+        "u": [
+          101,
+          861
+        ],
+        "v": [
+          585,
+          889
+        ],
+        "width": 760,
+        "height": 304
+      },
+      "123": {
+        "u": [
+          101,
+          861
+        ],
+        "v": [
+          585,
+          891
+        ],
+        "width": 760,
+        "height": 306
+      }
+    },
+    "podium": {
+      "x": 2344,
+      "top": 1918,
+      "panel_start": 1993,
+      "lobby_top": 2355,
+      "crease_y": [
+        1935,
+        1962,
+        1991
+      ],
+      "cap_fraction": 0.1716
+    },
+    "window_row_check": {
+      "x": 2450,
+      "head_y": [
+        660,
+        738,
+        806,
+        878,
+        951,
+        1024,
+        1099,
+        1175,
+        1253,
+        1332,
+        1413,
+        1495,
+        1579,
+        1665,
+        1753,
+        1843
+      ],
+      "crossbar_centres_y": [
+        785,
+        1002,
+        1230,
+        1472,
+        1729
+      ],
+      "group_sizes": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "min_5_by_5_median_strip": [
+        1,
+        10,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        5,
+        1
+      ]
+    },
+    "lobby_visual_proxy": {
+      "x_half_open": [
+        1850,
+        2010
+      ],
+      "podium_top": 1951,
+      "soffit": 2353,
+      "scan_stop": 2460,
+      "thresholds": [
+        21,
+        23,
+        25
+      ],
+      "first_bright_y": [
+        2438,
+        2438,
+        2439
+      ],
+      "dark_strip_fraction_of_podium": [
+        0.2114,
+        0.2114,
+        0.2139
+      ]
+    }
+  },
+  "p04-detail.jpg": {
+    "sha256": "c44f42c6ddf0e33a85d18706013a2d53c33bb57227359718978915d139425669",
+    "width": 3280,
+    "height": 2464,
+    "window_quad": [
+      [
+        804,
+        481
+      ],
+      [
+        1371,
+        393
+      ],
+      [
+        749,
+        1147
+      ],
+      [
+        1360,
+        1123
+      ]
+    ],
+    "roof_top": [
+      [
+        794,
+        308
+      ],
+      [
+        1378,
+        203
+      ]
+    ],
+    "landmark_sensitivity_px": 5,
+    "scan": {
+      "thresholds": [
+        148,
+        150
+      ],
+      "inner_ribs_per_mille": [
+        [
+          80,
+          99
+        ],
+        [
+          164,
+          183
+        ],
+        [
+          249,
+          269
+        ],
+        [
+          335,
+          356
+        ],
+        [
+          422,
+          443
+        ],
+        [
+          512,
+          533
+        ],
+        [
+          603,
+          624
+        ],
+        [
+          694,
+          716
+        ],
+        [
+          788,
+          811
+        ],
+        [
+          884,
+          907
+        ]
+      ],
+      "major_bands_per_mille": [
+        [
+          111,
+          126
+        ],
+        [
+          288,
+          306
+        ],
+        [
+          470,
+          490
+        ],
+        [
+          660,
+          680
+        ],
+        [
+          855,
+          877
+        ]
+      ],
+      "window_columns": 11,
+      "main_bands": 5,
+      "median_rib_width_over_pitch": 0.2444,
+      "median_band_height_over_visible_window_field": 0.021,
+      "threshold_minus_plus_8_columns_bands": [
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          5
+        ]
+      ]
+    },
+    "crown_fraction_and_sensitivity_w_e": [
+      [
+        0.2062,
+        0.1943,
+        0.2181
+      ],
+      [
+        0.2065,
+        0.1957,
+        0.2174
+      ]
+    ],
+    "letter_extents_per_mille_of_crown_by_threshold": {
+      "98": {
+        "u": [
+          129,
+          875
+        ],
+        "v": [
+          603,
+          879
+        ],
+        "width": 746,
+        "height": 276
+      },
+      "112": {
+        "u": [
+          127,
+          875
+        ],
+        "v": [
+          601,
+          881
+        ],
+        "width": 748,
+        "height": 280
+      },
+      "123": {
+        "u": [
+          121,
+          879
+        ],
+        "v": [
+          601,
+          883
+        ],
+        "width": 758,
+        "height": 282
+      }
+    },
+    "podium": {
+      "x": 1195,
+      "top": 1128,
+      "panel_start": 1168,
+      "lobby_top": 1354,
+      "crease_y": [
+        1138,
+        1152,
+        1166
+      ],
+      "cap_fraction": 0.177
+    },
+    "window_row_check": {
+      "x": 1329,
+      "head_y": [
+        409,
+        455,
+        497,
+        539,
+        582,
+        625,
+        668,
+        711,
+        756,
+        802,
+        847,
+        893,
+        941,
+        987,
+        1036,
+        1085
+      ],
+      "crossbar_centres_y": [
+        484,
+        612,
+        744,
+        880,
+        1023
+      ],
+      "group_sizes": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "min_5_by_5_median_strip": [
+        2,
+        2,
+        12,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        4,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "lobby_visual_proxy": {
+      "x_half_open": [
+        991,
+        1080
+      ],
+      "podium_top": 1131,
+      "soffit": 1358,
+      "scan_stop": 1412,
+      "thresholds": [
+        25,
+        28,
+        31
+      ],
+      "first_bright_y": [
+        1403,
+        1403,
+        1403
+      ],
+      "dark_strip_fraction_of_podium": [
+        0.1982,
+        0.1982,
+        0.1982
+      ]
+    },
+    "east_side": {
+      "near_strip_x": [
+        1409,
+        1424
+      ],
+      "narrow_strip_x": [
+        1448,
+        1465
+      ],
+      "narrow_opening_y_approx": [
+        497,
+        539,
+        577,
+        615,
+        656,
+        695,
+        737,
+        775,
+        820,
+        862,
+        904,
+        945,
+        990,
+        1035,
+        1078,
+        1121,
+        1166
+      ],
+      "crown_diagonal_xy": [
+        [
+          1380,
+          258
+        ],
+        [
+          1482,
+          470
+        ]
+      ],
+      "clear_recess_centres_x": [
+        1395,
+        1411,
+        1426,
+        1440
+      ],
+      "crown_xy_median_gray": [
+        [
+          1386,
+          270,
+          116
+        ],
+        [
+          1395,
+          289,
+          67
+        ],
+        [
+          1402,
+          304,
+          121
+        ],
+        [
+          1411,
+          322,
+          57
+        ],
+        [
+          1418,
+          337,
+          121
+        ],
+        [
+          1426,
+          354,
+          58
+        ],
+        [
+          1433,
+          368,
+          126
+        ],
+        [
+          1440,
+          383,
+          60
+        ],
+        [
+          1446,
+          395,
+          127
+        ]
+      ]
+    }
+  },
+  "p01.jpg": {
+    "sha256": "1f2d22476586e46fdfdb645e0354c9638f7a1d16eed1f4ae5bde6426b2ea35b8",
+    "width": 960,
+    "height": 721,
+    "window_quad": [
+      [
+        478,
+        238
+      ],
+      [
+        615,
+        180
+      ],
+      [
+        469,
+        404
+      ],
+      [
+        625,
+        389
+      ]
+    ],
+    "roof_top": [
+      [
+        473,
+        201
+      ],
+      [
+        614,
+        130
+      ]
+    ],
+    "landmark_sensitivity_px": 2,
+    "scan": {
+      "thresholds": [
+        141,
+        138
+      ],
+      "inner_ribs_per_mille": [
+        [
+          68,
+          85
+        ],
+        [
+          144,
+          162
+        ],
+        [
+          223,
+          242
+        ],
+        [
+          306,
+          325
+        ],
+        [
+          393,
+          416
+        ],
+        [
+          485,
+          504
+        ],
+        [
+          576,
+          599
+        ],
+        [
+          675,
+          699
+        ],
+        [
+          778,
+          804
+        ],
+        [
+          886,
+          914
+        ]
+      ],
+      "major_bands_per_mille": [
+        [
+          98,
+          113
+        ],
+        [
+          269,
+          286
+        ],
+        [
+          449,
+          469
+        ],
+        [
+          640,
+          659
+        ],
+        [
+          839,
+          860
+        ]
+      ],
+      "window_columns": 11,
+      "main_bands": 5,
+      "median_rib_width_over_pitch": 0.2444,
+      "median_band_height_over_visible_window_field": 0.02,
+      "threshold_minus_plus_8_columns_bands": [
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          5
+        ]
+      ]
+    },
+    "crown_fraction_and_sensitivity_w_e": [
+      [
+        0.1823,
+        0.1626,
+        0.202
+      ],
+      [
+        0.1931,
+        0.1776,
+        0.2085
+      ]
+    ]
+  },
+  "p03.jpg": {
+    "sha256": "b2f08fff382b18d9bdf6338cd8cde0b56bb2afe163a28586f02f78717a03ab76",
+    "width": 500,
+    "height": 667,
+    "window_quad": [
+      [
+        152,
+        175
+      ],
+      [
+        363,
+        78
+      ],
+      [
+        154,
+        441
+      ],
+      [
+        403,
+        401
+      ]
+    ],
+    "roof_top": [
+      [
+        142,
+        113
+      ],
+      [
+        355,
+        1
+      ]
+    ],
+    "landmark_sensitivity_px": 2,
+    "scan": {
+      "thresholds": [
+        141,
+        138
+      ],
+      "inner_ribs_per_mille": [
+        [
+          67,
+          82
+        ],
+        [
+          144,
+          159
+        ],
+        [
+          223,
+          240
+        ],
+        [
+          306,
+          323
+        ],
+        [
+          391,
+          409
+        ],
+        [
+          481,
+          499
+        ],
+        [
+          573,
+          592
+        ],
+        [
+          669,
+          689
+        ],
+        [
+          769,
+          791
+        ],
+        [
+          875,
+          897
+        ]
+      ],
+      "major_bands_per_mille": [
+        [
+          101,
+          115
+        ],
+        [
+          273,
+          288
+        ],
+        [
+          453,
+          469
+        ],
+        [
+          642,
+          659
+        ],
+        [
+          843,
+          861
+        ]
+      ],
+      "window_columns": 11,
+      "main_bands": 5,
+      "median_rib_width_over_pitch": 0.2111,
+      "median_band_height_over_visible_window_field": 0.017,
+      "threshold_minus_plus_8_columns_bands": [
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          5
+        ]
+      ]
+    },
+    "crown_fraction_and_sensitivity_w_e": [
+      [
+        0.189,
+        0.1768,
+        0.2012
+      ],
+      [
+        0.1925,
+        0.1825,
+        0.2025
+      ]
+    ],
+    "podium": {
+      "x": 360,
+      "top": 405,
+      "panel_start": 424,
+      "lobby_top": 515,
+      "crease_y": [
+        409,
+        416,
+        423
+      ],
+      "cap_fraction": 0.1727
+    }
+  },
+  "p05.jpg": {
+    "sha256": "f8aca58f651449760a2aacdfecc62ea1e6e6481434c07e3ff457d1a205867118",
+    "width": 960,
+    "height": 720,
+    "window_quad": [
+      [
+        576,
+        166
+      ],
+      [
+        790,
+        56
+      ],
+      [
+        579,
+        411
+      ],
+      [
+        827,
+        384
+      ]
+    ],
+    "roof_top": [
+      [
+        565,
+        111
+      ],
+      null
+    ],
+    "landmark_sensitivity_px": 2,
+    "scan": {
+      "thresholds": [
+        141,
+        138
+      ],
+      "inner_ribs_per_mille": [
+        [
+          53,
+          67
+        ],
+        [
+          124,
+          140
+        ],
+        [
+          199,
+          216
+        ],
+        [
+          279,
+          297
+        ],
+        [
+          363,
+          381
+        ],
+        [
+          451,
+          471
+        ],
+        [
+          545,
+          566
+        ],
+        [
+          644,
+          667
+        ],
+        [
+          750,
+          774
+        ],
+        [
+          863,
+          888
+        ]
+      ],
+      "major_bands_per_mille": [
+        [
+          101,
+          118
+        ],
+        [
+          274,
+          293
+        ],
+        [
+          455,
+          474
+        ],
+        [
+          643,
+          664
+        ],
+        [
+          842,
+          862
+        ]
+      ],
+      "window_columns": 11,
+      "main_bands": 5,
+      "median_rib_width_over_pitch": 0.2247,
+      "median_band_height_over_visible_window_field": 0.02,
+      "threshold_minus_plus_8_columns_bands": [
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          5
+        ]
+      ]
+    },
+    "crown_fraction_and_sensitivity_w_e": [
+      [
+        0.1833,
+        0.17,
+        0.1967
+      ],
+      null
+    ],
+    "podium": {
+      "x": 767,
+      "top": 384,
+      "panel_start": 404,
+      "lobby_top": 487,
+      "crease_y": [
+        390,
+        396,
+        403
+      ],
+      "cap_fraction": 0.1942
+    }
+  },
+  "day-plaza.png": {
+    "sha256": "1e400e9ccd5aa009eabd8632d591447fa807bb52d59f795c0e5b9a840b25b2e7",
+    "width": 1600,
+    "height": 1200,
+    "window_quad": [
+      [
+        638,
+        327
+      ],
+      [
+        942,
+        211
+      ],
+      [
+        581,
+        771
+      ],
+      [
+        944,
+        729
+      ]
+    ],
+    "roof_top": [
+      [
+        632,
+        259
+      ],
+      [
+        941,
+        127
+      ]
+    ],
+    "landmark_sensitivity_px": 2,
+    "scan": {
+      "thresholds": [
+        180,
+        180
+      ],
+      "inner_ribs_per_mille": [
+        [
+          60,
+          74
+        ],
+        [
+          131,
+          145
+        ],
+        [
+          204,
+          219
+        ],
+        [
+          280,
+          295
+        ],
+        [
+          358,
+          373
+        ],
+        [
+          438,
+          454
+        ],
+        [
+          521,
+          537
+        ],
+        [
+          607,
+          623
+        ],
+        [
+          695,
+          712
+        ],
+        [
+          786,
+          804
+        ],
+        [
+          881,
+          899
+        ]
+      ],
+      "major_bands_per_mille": [
+        [
+          41,
+          50
+        ],
+        [
+          148,
+          158
+        ],
+        [
+          318,
+          330
+        ],
+        [
+          500,
+          512
+        ],
+        [
+          695,
+          706
+        ],
+        [
+          903,
+          915
+        ]
+      ],
+      "window_columns": 12,
+      "main_bands": 6,
+      "median_rib_width_over_pitch": 0.208,
+      "median_band_height_over_visible_window_field": 0.0125,
+      "threshold_minus_plus_8_columns_bands": [
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          6
+        ]
+      ]
+    },
+    "crown_fraction_and_sensitivity_w_e": [
+      [
+        0.1328,
+        0.125,
+        0.1406
+      ],
+      [
+        0.1395,
+        0.1329,
+        0.1462
+      ]
+    ],
+    "letter_extents_per_mille_of_crown_by_threshold": {
+      "125": {
+        "u": [
+          71,
+          877
+        ],
+        "v": [
+          528,
+          872
+        ],
+        "width": 806,
+        "height": 344
+      },
+      "150": {
+        "u": [
+          71,
+          877
+        ],
+        "v": [
+          526,
+          872
+        ],
+        "width": 806,
+        "height": 346
+      },
+      "175": {
+        "u": [
+          71,
+          877
+        ],
+        "v": [
+          522,
+          872
+        ],
+        "width": 806,
+        "height": 350
+      }
+    },
+    "podium": {
+      "x": 866,
+      "top": 738,
+      "panel_start": 766,
+      "lobby_top": 931,
+      "crease_y": [
+        751,
+        763
+      ],
+      "cap_fraction": 0.1451
+    },
+    "window_row_check": {
+      "x": 922,
+      "head_y": [
+        221,
+        248,
+        276,
+        303,
+        331,
+        361,
+        390,
+        422,
+        452,
+        483,
+        516,
+        550,
+        584,
+        619,
+        655,
+        691
+      ],
+      "crossbar_centres_y": [
+        241,
+        296,
+        383,
+        476,
+        577,
+        685
+      ],
+      "group_sizes": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        1
+      ],
+      "min_5_by_5_median_strip": [
+        23,
+        7,
+        0,
+        7,
+        0,
+        0,
+        7,
+        0,
+        0,
+        7,
+        0,
+        0,
+        7,
+        0,
+        0,
+        7
+      ]
+    },
+    "lobby_visual_proxy": {
+      "x_half_open": [
+        846,
+        886
+      ],
+      "podium_top": 738,
+      "soffit": 931,
+      "scan_stop": 983,
+      "thresholds": [
+        65,
+        75,
+        80
+      ],
+      "first_bright_y": [
+        962,
+        962,
+        962
+      ],
+      "dark_strip_fraction_of_podium": [
+        0.1606,
+        0.1606,
+        0.1606
+      ]
+    },
+    "east_side": {
+      "near_strip_x": [
+        966,
+        978
+      ],
+      "narrow_strip_x": [
+        993,
+        1024
+      ],
+      "narrow_opening_y_approx": [
+        282,
+        306,
+        332,
+        359,
+        387,
+        415,
+        444,
+        474,
+        504,
+        534,
+        566,
+        598,
+        631,
+        665,
+        699,
+        734
+      ]
+    }
+  },
+  "day-wide.png": {
+    "sha256": "e355f7adffbae311e244b769e7758fa47d6a059b1076911ef2addc58d44b63ae",
+    "width": 1600,
+    "height": 1200,
+    "window_quad": [
+      [
+        399,
+        202
+      ],
+      [
+        652,
+        161
+      ],
+      [
+        351,
+        555
+      ],
+      [
+        628,
+        540
+      ]
+    ],
+    "roof_top": [
+      [
+        392,
+        141
+      ],
+      [
+        655,
+        94
+      ]
+    ],
+    "landmark_sensitivity_px": 2,
+    "scan": {
+      "thresholds": [
+        180,
+        180
+      ],
+      "inner_ribs_per_mille": [
+        [
+          62,
+          77
+        ],
+        [
+          140,
+          155
+        ],
+        [
+          219,
+          235
+        ],
+        [
+          300,
+          315
+        ],
+        [
+          381,
+          397
+        ],
+        [
+          463,
+          479
+        ],
+        [
+          547,
+          563
+        ],
+        [
+          632,
+          648
+        ],
+        [
+          718,
+          734
+        ],
+        [
+          805,
+          821
+        ],
+        [
+          893,
+          910
+        ]
+      ],
+      "major_bands_per_mille": [
+        [
+          46,
+          55
+        ],
+        [
+          160,
+          170
+        ],
+        [
+          337,
+          347
+        ],
+        [
+          520,
+          530
+        ],
+        [
+          710,
+          721
+        ],
+        [
+          907,
+          918
+        ]
+      ],
+      "window_columns": 12,
+      "main_bands": 6,
+      "median_rib_width_over_pitch": 0.2048,
+      "median_band_height_over_visible_window_field": 0.011,
+      "threshold_minus_plus_8_columns_bands": [
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          6
+        ]
+      ]
+    },
+    "crown_fraction_and_sensitivity_w_e": [
+      [
+        0.1473,
+        0.1377,
+        0.157
+      ],
+      [
+        0.1502,
+        0.1413,
+        0.1592
+      ]
+    ],
+    "letter_extents_per_mille_of_crown_by_threshold": {
+      "125": {
+        "u": [
+          73,
+          883
+        ],
+        "v": [
+          536,
+          882
+        ],
+        "width": 810,
+        "height": 346
+      },
+      "150": {
+        "u": [
+          73,
+          883
+        ],
+        "v": [
+          536,
+          882
+        ],
+        "width": 810,
+        "height": 346
+      },
+      "175": {
+        "u": [
+          73,
+          883
+        ],
+        "v": [
+          532,
+          884
+        ],
+        "width": 810,
+        "height": 352
+      }
+    },
+    "podium": {
+      "x": 574,
+      "top": 543,
+      "panel_start": 562,
+      "lobby_top": 669,
+      "crease_y": [
+        551,
+        559
+      ],
+      "cap_fraction": 0.1508
+    },
+    "lobby_visual_proxy": {
+      "x_half_open": [
+        547,
+        580
+      ],
+      "podium_top": 543,
+      "soffit": 669,
+      "scan_stop": 713,
+      "thresholds": [
+        65,
+        75,
+        80
+      ],
+      "first_bright_y": [
+        689,
+        689,
+        689
+      ],
+      "dark_strip_fraction_of_podium": [
+        0.1587,
+        0.1587,
+        0.1587
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "previous": 25199268,
+  "current": 26145780,
+  "added": 946512,
+  "payload": {
+    "game/assets/models/trk15_arcades.res": {
+      "bytes": 1885957,
+      "sha256": "68f518496682055d733b4941534c29baa553e28ccddc4832f46938da4d2ec6bb"
+    },
+    "game/assets/models/trk15_district.res": {
+      "bytes": 11701650,
+      "sha256": "6e6fc9e233ef62d04798965768b5fe28e1861429cdc026488840a197c5a4d2d8"
+    },
+    "game/assets/models/trk15_dusk_facets.res": {
+      "bytes": 1752237,
+      "sha256": "224301a137079601073681ddbebcffbbbf71038b1ff60b5a54e3fbd9268db82e"
+    },
+    "game/assets/models/trk15_facets.res": {
+      "bytes": 2041281,
+      "sha256": "73685974be830275d258e2dcceaad1c1ac0bafc2b9fb62b4c2c2ec9f467a2974"
+    },
+    "game/assets/models/trk15_landmarks.res": {
+      "bytes": 2198761,
+      "sha256": "14e8a0425329116da2f5e69431117229073634d34d082e1cbe9523f24277a6dd"
+    },
+    "game/assets/models/trk15_light.res": {
+      "bytes": 1286773,
+      "sha256": "54b76fcf16ae4f45e3485032fca891a2a5849289560fc996efe2c4e1eb1c9013"
+    },
+    "game/assets/models/trk15_lit_facets.res": {
+      "bytes": 1346505,
+      "sha256": "2772130c25df17d949ac312f4b9255367b941c6c1d023a3682d2482339e6f760"
+    },
+    "game/assets/models/trk15_porches.res": {
+      "bytes": 1294620,
+      "sha256": "5d151af84e3a644d4b0c70dff0d9be240264521bd28dd7a40b9e7810fd199658"
+    },
+    "game/assets/models/trk15_sun_dawn.res": {
+      "bytes": 288428,
+      "sha256": "37d8e03ba1c9f82b0f608441a7683e4a8cd01117aee8d3d84c27dd88fa64380b"
+    },
+    "game/assets/models/trk15_sun_day.res": {
+      "bytes": 273969,
+      "sha256": "dec2fe6ed94f2817b7c8cd84e10e956b9fb623642575e8f4b74a28704ebc3000"
+    },
+    "game/assets/models/trk15_sun_dusk.res": {
+      "bytes": 130453,
+      "sha256": "d77abf595c56a55b91e44d8fa7e75fa8895e52de28187a5400b8d3a37bad52ff"
+    },
+    "game/assets/models/trk15_woods.res": {
+      "bytes": 69536,
+      "sha256": "7b687a7b8a1af8e4b65195e259de14303645ca2586c7f458cebde4fb7277781d"
+    }
+  }
+}

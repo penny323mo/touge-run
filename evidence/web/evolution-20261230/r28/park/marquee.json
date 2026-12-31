@@ -1,0 +1,170 @@
+{
+  "way": 422413328,
+  "ring": [
+    [
+      -748.02,
+      -216.53
+    ],
+    [
+      -742.86,
+      -216.65
+    ],
+    [
+      -742.48,
+      -202.45
+    ],
+    [
+      -747.64,
+      -202.33
+    ]
+  ],
+  "centre": [
+    -745.25,
+    -209.49
+  ],
+  "length": 14.20508,
+  "width": 5.1614,
+  "normal_xz": [
+    0.99964,
+    -0.02675
+  ],
+  "faces": [
+    66.39436,
+    246.39436
+  ],
+  "photo_focal_px": 665.64024,
+  "geotag_views": {
+    "03": {
+      "xz": [
+        -700.14,
+        -270.35
+      ],
+      "heading": 221.58,
+      "range_m": 75.75521,
+      "bearing": 194.47345,
+      "heading_delta": -27.10655,
+      "project_x": 139.27867,
+      "base_extent": [
+        68.78702,
+        211.12581
+      ],
+      "visible_extent": [
+        29,
+        211
+      ],
+      "ratio": 1.27864,
+      "centre_error_deg": 1.29942,
+      "tip_y": 95,
+      "assumed_horizon_y": [
+        449,
+        489
+      ],
+      "height_sensitivity_m": [
+        39.47914,
+        44.8522
+      ]
+    },
+    "17": {
+      "xz": [
+        -546.11,
+        -271.22
+      ],
+      "heading": 249.71,
+      "range_m": 208.48821,
+      "bearing": 230.70472,
+      "heading_delta": -19.00528,
+      "project_x": 250.73307,
+      "base_extent": [
+        223.37356,
+        277.27562
+      ],
+      "visible_extent": [
+        255,
+        342
+      ],
+      "ratio": 1.61404,
+      "centre_error_deg": -3.75323,
+      "tip_y": 321,
+      "assumed_horizon_y": [
+        432,
+        458
+      ],
+      "height_sensitivity_m": [
+        34.68128,
+        42.5243
+      ]
+    }
+  },
+  "display_rectification": {
+    "lake_768x768": {
+      "screen_corners": [
+        [
+          358,
+          272
+        ],
+        [
+          454,
+          307
+        ],
+        [
+          457,
+          440
+        ],
+        [
+          360,
+          423
+        ]
+      ],
+      "tip": [
+        359,
+        46
+      ],
+      "foot": [
+        368,
+        582
+      ],
+      "multiple": 3.59445,
+      "height_m": 40.53673,
+      "screen_bottom_m": 11.53631,
+      "one_component_sensitivity": [
+        39.77196,
+        41.54953
+      ]
+    },
+    "upper_550x976": {
+      "screen_corners": [
+        [
+          293,
+          517
+        ],
+        [
+          440,
+          468
+        ],
+        [
+          420,
+          640
+        ],
+        [
+          272,
+          707
+        ]
+      ],
+      "tip": [
+        338,
+        159
+      ],
+      "foot": [
+        217,
+        893
+      ],
+      "multiple": 3.72476,
+      "height_m": 42.0063,
+      "screen_bottom_m": 9.97788,
+      "one_component_sensitivity": [
+        40.93819,
+        43.18745
+      ]
+    }
+  }
+}

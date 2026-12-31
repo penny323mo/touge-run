@@ -1,0 +1,299 @@
+{
+  "day-exit": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -505.0,
+      5.57999992370605,
+      -284.100006103516
+    ],
+    "fov": 61.0,
+    "height": 1200,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -553.0,
+      15.0,
+      -306.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "4cfcb96ef3a8208edf51282e042fc6155c5336ddb59514765900c99b55344de5",
+      "9832869947202ebc5cf277d6c7b348f30bca7d51ed3d0c1436866d91cc2dfce9"
+    ]
+  },
+  "day-grid": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -482.0,
+      5.17999982833862,
+      -265.0
+    ],
+    "fov": 66.0,
+    "height": 1200,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -541.0,
+      34.0,
+      -322.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "98d9db0e1c924308901ed131d0d7ddd38bc504782a53eec6db83c62330a3bfd6",
+      "664fbe81ac95d621b642e3088cb56d8d0a6f2d3bcfd0c757396f782ebb4cb207"
+    ]
+  },
+  "day-kam": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -519.0,
+      6.5,
+      -287.0
+    ],
+    "fov": 77.0,
+    "height": 1200,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -548.0,
+      32.0,
+      -316.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "0cc026241d78afd736b509f00d3c3dc88697d2153beac1edce240335facbdf62",
+      "28fa40e04a8f213357e51aa20409a0ac0cde13e8e6e18fdfa695876e45c2890f"
+    ]
+  },
+  "day-plaza": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -442.736999511719,
+      4.15999984741211,
+      -240.0
+    ],
+    "fov": 57.5270004272461,
+    "height": 1200,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 2.651,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -489.593994140625,
+      36.9070014953613,
+      -309.513000488281
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "8b778dd81431dd32221c724687ff8a1ba17c09ebc77b69fe6b49bfda0a143e28",
+      "0e853dfa53764db74a3806834ecda9b72f92966f2cfdda9900e6cdcea91a7712"
+    ]
+  },
+  "day-upper": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -454.0,
+      5.69999980926514,
+      -289.0
+    ],
+    "fov": 74.0,
+    "height": 1200,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -492.0,
+      51.0,
+      -314.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "da70e6b24ac8d8c143e537903ba4bfe931dbc874d8a7b1f875c91a42b2f1d8cf",
+      "60a6dc50c901d507f281e0fb11872a7e63169a79199f769192b9887a59d9049a"
+    ]
+  },
+  "day-wide": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -442.863006591797,
+      4.13100004196167,
+      -239.115997314453
+    ],
+    "fov": 79.1969985961914,
+    "height": 1200,
+    "hour": "day",
+    "msaa": 4,
+    "roll": 0.509,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -461.269012451172,
+      20.4500007629395,
+      -325.688995361328
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "f06bedcb89f17bc6162b93e70f6e4868eaeaa6ea7d6b18a1881fa9b96a9f6b07",
+      "e20a36beeab78c64fbfbf1f2a8128a3df5357304cd938848b17ea79bb76f4ff0"
+    ]
+  },
+  "night-exit": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -505.0,
+      5.57999992370605,
+      -284.100006103516
+    ],
+    "fov": 61.0,
+    "height": 1200,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -553.0,
+      15.0,
+      -306.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "36179aa292d37794c6b6ca1e53380f435a38c886161a18170322c4f166c7736a",
+      "659f616f4254416d0f84dbdf18535f96b43eaa6bbe243411629a092ba7ce98e7"
+    ]
+  },
+  "night-grid": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -482.0,
+      5.17999982833862,
+      -265.0
+    ],
+    "fov": 66.0,
+    "height": 1200,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -541.0,
+      34.0,
+      -322.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "4e0fe2819978311c2745b98fc196a37f84588adc88000cba9676a169a508cdc2",
+      "9e668f8804efa6047461a4ef1b2b3c75e3ef7969165c388f31d2a08aa2e2c588"
+    ]
+  },
+  "night-kam": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -519.0,
+      6.5,
+      -287.0
+    ],
+    "fov": 77.0,
+    "height": 1200,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 0.0,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -548.0,
+      32.0,
+      -316.0
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "ca2f9adbe1dfc51d93ccc3b45542fbc71ea4fab80916903597f5b847e1f1a76a",
+      "08fb83b330520c57eadf502f508f7cf6512b8fb6c1364bc64bf36122bfe40a57"
+    ]
+  },
+  "night-plaza": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -442.736999511719,
+      4.15999984741211,
+      -240.0
+    ],
+    "fov": 57.5270004272461,
+    "height": 1200,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 2.651,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -489.593994140625,
+      36.9070014953613,
+      -309.513000488281
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "961f59a321f6b0ba189ea56441ad2186a42bcfad590c2ede5aaf7d6365e04af7",
+      "5ea5d8860ad017044ac44149c357b598e25840e2d510810a4bceea9cc21b3761"
+    ]
+  },
+  "night-wide": {
+    "engine": "4.7.2-stable (official)",
+    "eye": [
+      -442.863006591797,
+      4.13100004196167,
+      -239.115997314453
+    ],
+    "fov": 79.1969985961914,
+    "height": 1200,
+    "hour": "night",
+    "msaa": 4,
+    "roll": 0.509,
+    "scale": 1.0,
+    "scene_dirty": false,
+    "target": [
+      -461.269012451172,
+      20.4500007629395,
+      -325.688995361328
+    ],
+    "track": "TRK-15",
+    "weather": "clear",
+    "width": 1600,
+    "hashes": [
+      "63b26cba2135c6aeaac053242589149c7cd848e16e525deed1f75b4614f85538",
+      "a99e2a8a1a09f46eb72301ff3cadd73539604507051065b4f0a2126936c64b5b"
+    ]
+  }
+}

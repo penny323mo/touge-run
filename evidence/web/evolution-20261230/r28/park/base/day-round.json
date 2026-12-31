@@ -1,0 +1,25 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "eye": [
+    -477.600006103516,
+    5.07999992370605,
+    -236.419998168945
+  ],
+  "fov": 66.0,
+  "height": 1200,
+  "hour": "day",
+  "msaa": 4,
+  "roll": 0.0,
+  "scale": 1.0,
+  "scene_commit": "e2cf9685f72a8adfebb130f4612ca004b825144b",
+  "scene_dirty": false,
+  "sha256": "065e835081180d0ec2f1c91eea9236a6e480c149ab1d47561939af8128ec193f",
+  "target": [
+    -501.0,
+    13.0,
+    -201.0
+  ],
+  "track": "TRK-15",
+  "weather": "clear",
+  "width": 1600
+}

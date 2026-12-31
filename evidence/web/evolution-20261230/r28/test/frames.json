@@ -1,0 +1,4657 @@
+{
+  "sengDay": {
+    "source_sha256": [
+      "e0c92d3644f6346a45e1dac2ce4a55001dcd5d414e807433bf1d2658242af847",
+      "f77fd11c983fafe7ef84050b52778ee8ddccd429cc8b377df2da5fc5ef638f61"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1624&time=day&weather=clear&ghost=0",
+    "pos": [
+      -421.04,
+      3.31,
+      -296.14
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          78.8,
+          82.22,
+          77.52
+        ],
+        [
+          78.78,
+          82.21,
+          77.51
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 144,
+      "percent_12": 0.6,
+      "different": 6866
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          68.73,
+          85.39,
+          88.58
+        ],
+        [
+          85.49,
+          90.6,
+          81.93
+        ]
+      ],
+      "median_delta": 34.0,
+      "max_delta": 212,
+      "percent_12": 72.62,
+      "different": 120741
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          60.46,
+          71.18,
+          83.56
+        ],
+        [
+          99.48,
+          92.77,
+          90.98
+        ]
+      ],
+      "median_delta": 46.0,
+      "max_delta": 186,
+      "percent_12": 82.74,
+      "different": 120941
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          87.65,
+          89.99,
+          82.1
+        ],
+        [
+          87.65,
+          89.99,
+          82.1
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 1,
+      "percent_12": 0.0,
+      "different": 617
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          104.29,
+          101.62,
+          95.45
+        ],
+        [
+          104.29,
+          101.62,
+          95.45
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          56.6,
+          63.71,
+          75.42
+        ],
+        [
+          55.8,
+          63.03,
+          74.99
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 31,
+      "percent_12": 3.17,
+      "different": 6383
+    }
+  },
+  "frontDay": {
+    "source_sha256": [
+      "da9b4b215b9d22b62805a7f9c09bddba12cdd6a0351b117f061afe17bd3a22e6",
+      "a70d6018e88cd8346a7b1852978499745b59749fac9cad600b1e044fb93394ce"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1668&time=day&weather=clear&ghost=0",
+    "pos": [
+      -465.03,
+      3.31,
+      -296.07
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          28.02,
+          40.86,
+          29.64
+        ],
+        [
+          28.0,
+          40.84,
+          29.61
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 202,
+      "percent_12": 19.35,
+      "different": 81519
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          57.79,
+          74.72,
+          60.44
+        ],
+        [
+          56.09,
+          71.52,
+          55.82
+        ]
+      ],
+      "median_delta": 8.0,
+      "max_delta": 212,
+      "percent_12": 42.29,
+      "different": 98695
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          39.99,
+          59.97,
+          45.62
+        ],
+        [
+          39.33,
+          55.31,
+          38.4
+        ]
+      ],
+      "median_delta": 17.0,
+      "max_delta": 213,
+      "percent_12": 59.4,
+      "different": 108457
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          22.99,
+          34.36,
+          26.65
+        ],
+        [
+          22.96,
+          34.25,
+          26.63
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 202,
+      "percent_12": 20.65,
+      "different": 44447
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          113.15,
+          110.35,
+          103.86
+        ],
+        [
+          113.15,
+          110.35,
+          103.86
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 1,
+      "percent_12": 0.0,
+      "different": 2
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          66.06,
+          69.55,
+          75.23
+        ],
+        [
+          65.78,
+          69.27,
+          75.11
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 23,
+      "percent_12": 0.99,
+      "different": 4921
+    }
+  },
+  "goldDay": {
+    "source_sha256": [
+      "427ad8a606e3bb412ed4301fe053075829e1223df67ed8ca673f9f7199269980",
+      "5c1257cb2a616a779bacdc9cd0faefc4970b78c2f016b24d439bcb612857e4eb"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1690&time=day&weather=clear&ghost=0",
+    "pos": [
+      -487.03,
+      3.32,
+      -296.04
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          39.65,
+          51.5,
+          41.18
+        ],
+        [
+          39.34,
+          50.85,
+          41.16
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 225,
+      "percent_12": 20.87,
+      "different": 67822
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          67.27,
+          88.66,
+          74.95
+        ],
+        [
+          72.4,
+          89.87,
+          73.46
+        ]
+      ],
+      "median_delta": 18.0,
+      "max_delta": 216,
+      "percent_12": 59.13,
+      "different": 113438
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          54.15,
+          71.98,
+          61.97
+        ],
+        [
+          60.23,
+          70.35,
+          56.78
+        ]
+      ],
+      "median_delta": 25.0,
+      "max_delta": 212,
+      "percent_12": 64.13,
+      "different": 118184
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          39.6,
+          52.18,
+          42.28
+        ],
+        [
+          38.9,
+          50.75,
+          42.19
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 218,
+      "percent_12": 23.44,
+      "different": 39491
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          104.61,
+          101.86,
+          95.57
+        ],
+        [
+          104.61,
+          101.86,
+          95.57
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 5,
+      "percent_12": 0.0,
+      "different": 8219
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          65.03,
+          69.07,
+          75.88
+        ],
+        [
+          64.4,
+          68.6,
+          75.93
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 52,
+      "percent_12": 3.58,
+      "different": 5528
+    }
+  },
+  "kamDay": {
+    "source_sha256": [
+      "e889e52c8c54285a594671bb6d5717421c6c4d3fad27705e49170e03656fa941",
+      "951ad6a0368c0b32f439972abaf6fbb165be1d239a654df48036df6e8b08a91a"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1718&time=day&weather=clear&ghost=0",
+    "pos": [
+      -515.02,
+      3.34,
+      -296
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          42.49,
+          59.05,
+          48.71
+        ],
+        [
+          44.32,
+          59.62,
+          48.78
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 235,
+      "percent_12": 16.02,
+      "different": 101819
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          90.13,
+          98.12,
+          97.75
+        ],
+        [
+          114.54,
+          115.3,
+          106.59
+        ]
+      ],
+      "median_delta": 47.0,
+      "max_delta": 233,
+      "percent_12": 64.6,
+      "different": 97445
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          88.71,
+          98.07,
+          110.14
+        ],
+        [
+          86.15,
+          91.86,
+          85.42
+        ]
+      ],
+      "median_delta": 12.0,
+      "max_delta": 220,
+      "percent_12": 50.18,
+      "different": 89177
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          41.23,
+          59.84,
+          41.57
+        ],
+        [
+          39.52,
+          58.6,
+          40.86
+        ]
+      ],
+      "median_delta": 3.0,
+      "max_delta": 188,
+      "percent_12": 22.37,
+      "different": 92811
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          106.01,
+          103.39,
+          97.26
+        ],
+        [
+          106.01,
+          103.39,
+          97.26
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          57.34,
+          65.0,
+          78.08
+        ],
+        [
+          56.77,
+          65.02,
+          79.89
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 49,
+      "percent_12": 17.57,
+      "different": 9703
+    }
+  },
+  "courtDay": {
+    "source_sha256": [
+      "31134d4694f17bab07744615145ddb66969f5d8fc8648b75331109556b7af358",
+      "cf92397d5240b01eeca13df9f318860c6e43f391e993a859ad640d0f2d587234"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1738&time=day&weather=clear&ghost=0",
+    "pos": [
+      -535.02,
+      3.37,
+      -295.97
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          43.49,
+          56.8,
+          54.81
+        ],
+        [
+          42.86,
+          56.21,
+          54.39
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 233,
+      "percent_12": 14.93,
+      "different": 78918
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          90.0,
+          90.38,
+          92.48
+        ],
+        [
+          95.0,
+          96.34,
+          85.91
+        ]
+      ],
+      "median_delta": 33.0,
+      "max_delta": 240,
+      "percent_12": 60.66,
+      "different": 105261
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          88.62,
+          100.84,
+          101.28
+        ],
+        [
+          98.58,
+          102.28,
+          97.1
+        ]
+      ],
+      "median_delta": 20.0,
+      "max_delta": 223,
+      "percent_12": 53.91,
+      "different": 98204
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          41.25,
+          50.93,
+          59.21
+        ],
+        [
+          41.28,
+          50.84,
+          59.28
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 128,
+      "percent_12": 6.18,
+      "different": 17026
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          117.42,
+          114.58,
+          107.87
+        ],
+        [
+          117.42,
+          114.58,
+          107.87
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          56.57,
+          63.81,
+          76.25
+        ],
+        [
+          54.5,
+          62.4,
+          76.56
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 55,
+      "percent_12": 17.5,
+      "different": 11954
+    }
+  },
+  "standDay": {
+    "source_sha256": [
+      "c9c00ac5e3866000a194345655a21d99d2044cd09c283012c82138d21c3ef016",
+      "547ca823d5d3b0c960b722af0e8948fa8993f37a52447f773671bc5844cf3042"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1754&time=day&weather=clear&ghost=0",
+    "pos": [
+      -551.02,
+      3.39,
+      -295.95
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          54.34,
+          66.61,
+          66.07
+        ],
+        [
+          54.27,
+          66.66,
+          66.14
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 232,
+      "percent_12": 8.49,
+      "different": 116251
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          55.2,
+          45.06,
+          42.76
+        ],
+        [
+          60.21,
+          49.01,
+          43.95
+        ]
+      ],
+      "median_delta": 4.0,
+      "max_delta": 240,
+      "percent_12": 34.87,
+      "different": 99157
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          48.55,
+          47.02,
+          51.13
+        ],
+        [
+          43.31,
+          39.58,
+          40.19
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 241,
+      "percent_12": 27.18,
+      "different": 78772
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          28.44,
+          49.05,
+          43.8
+        ],
+        [
+          28.54,
+          49.07,
+          43.8
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 232,
+      "percent_12": 13.41,
+      "different": 87587
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          17.72,
+          23.02,
+          30.71
+        ],
+        [
+          17.71,
+          23.02,
+          30.71
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 4,
+      "percent_12": 0.0,
+      "different": 10048
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          56.86,
+          63.85,
+          76.13
+        ],
+        [
+          51.11,
+          58.67,
+          71.93
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 66,
+      "percent_12": 25.79,
+      "different": 14195
+    }
+  },
+  "entryDay": {
+    "source_sha256": [
+      "186455e8c129aca7a61d1c59c1806ddb96a891f859b2bbb5572db2bb5a94d0c8",
+      "efa0507cca028f55d2f12be0e83373527dc73588698b58a172cea4f58eb389f3"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1774&time=day&weather=clear&ghost=0",
+    "pos": [
+      -571.01,
+      3.43,
+      -295.91
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          78.83,
+          83.53,
+          90.49
+        ],
+        [
+          78.83,
+          83.66,
+          90.74
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 161,
+      "percent_12": 1.52,
+      "different": 87248
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          61.55,
+          51.12,
+          50.72
+        ],
+        [
+          67.64,
+          56.26,
+          54.0
+        ]
+      ],
+      "median_delta": 3.0,
+      "max_delta": 244,
+      "percent_12": 30.77,
+      "different": 86621
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          47.0,
+          45.35,
+          48.44
+        ],
+        [
+          38.55,
+          34.49,
+          34.41
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 240,
+      "percent_12": 23.12,
+      "different": 67869
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          67.44,
+          77.92,
+          89.02
+        ],
+        [
+          67.33,
+          78.05,
+          89.36
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 46,
+      "percent_12": 0.07,
+      "different": 53025
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          32.31,
+          37.99,
+          45.56
+        ],
+        [
+          32.31,
+          37.99,
+          45.56
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          55.73,
+          64.54,
+          78.95
+        ],
+        [
+          50.85,
+          59.87,
+          74.76
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 67,
+      "percent_12": 20.86,
+      "different": 13557
+    }
+  },
+  "brakeDay": {
+    "source_sha256": [
+      "d439d780758bcc1b56507a34930fdbe6575839ecc177c8eeb1ff67bec553cf6e",
+      "bd5f7f9ce906ed386b33dc9da205f4da59653b240e3e7e7477840499ca880bbc"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1802&time=day&weather=clear&ghost=0",
+    "pos": [
+      -599.01,
+      3.49,
+      -295.87
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          103.38,
+          98.93,
+          89.91
+        ],
+        [
+          104.31,
+          99.77,
+          90.62
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 171,
+      "percent_12": 8.29,
+      "different": 102671
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          57.24,
+          53.12,
+          56.3
+        ],
+        [
+          59.43,
+          54.15,
+          54.58
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 217,
+      "percent_12": 26.46,
+      "different": 86442
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          31.1,
+          26.6,
+          29.23
+        ],
+        [
+          42.81,
+          35.13,
+          33.5
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 244,
+      "percent_12": 26.77,
+      "different": 76835
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          100.3,
+          96.51,
+          83.66
+        ],
+        [
+          102.09,
+          98.15,
+          85.18
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 137,
+      "percent_12": 3.93,
+      "different": 59950
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          36.4,
+          41.63,
+          48.52
+        ],
+        [
+          36.4,
+          41.63,
+          48.52
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 4,
+      "percent_12": 0.0,
+      "different": 7985
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          55.62,
+          65.85,
+          82.03
+        ],
+        [
+          53.78,
+          63.76,
+          79.53
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 61,
+      "percent_12": 9.1,
+      "different": 7892
+    }
+  },
+  "turnDay": {
+    "source_sha256": [
+      "df2f46671af8a6b67b4a25a07071a62e0307360a900e9c8c61f083545030ab2e",
+      "f2d37646aa08f9875883dfd05406b2eb315b69d77bb073cff720625ab505bc91"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1836&time=day&weather=clear&ghost=0",
+    "pos": [
+      -632.99,
+      3.57,
+      -296.23
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          57.72,
+          69.0,
+          44.86
+        ],
+        [
+          57.91,
+          69.2,
+          44.91
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 221,
+      "percent_12": 29.61,
+      "different": 131746
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          69.05,
+          87.46,
+          79.92
+        ],
+        [
+          77.56,
+          99.76,
+          85.04
+        ]
+      ],
+      "median_delta": 13.0,
+      "max_delta": 225,
+      "percent_12": 52.92,
+      "different": 104611
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          108.02,
+          117.85,
+          127.28
+        ],
+        [
+          104.48,
+          117.09,
+          115.81
+        ]
+      ],
+      "median_delta": 11.0,
+      "max_delta": 223,
+      "percent_12": 49.65,
+      "different": 76968
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          49.11,
+          70.48,
+          39.04
+        ],
+        [
+          48.94,
+          70.37,
+          38.93
+        ]
+      ],
+      "median_delta": 7.0,
+      "max_delta": 229,
+      "percent_12": 41.35,
+      "different": 99767
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          97.99,
+          96.59,
+          92.29
+        ],
+        [
+          97.99,
+          96.59,
+          92.29
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          59.56,
+          64.83,
+          76.71
+        ],
+        [
+          59.23,
+          64.54,
+          76.45
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 60,
+      "percent_12": 0.08,
+      "different": 5379
+    }
+  },
+  "sengNight": {
+    "source_sha256": [
+      "e1efc9fc067703201ea2e06182cd716da0e1db981e022b0111d44bbb81823cec",
+      "aeb2c7846cde20f9b9b6a8f08f1cefb50740047f5005b8cf6258422e4ce3f7da"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1609&time=night&weather=clear&ghost=0",
+    "pos": [
+      -407.04,
+      3.31,
+      -296.16
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          38.59,
+          36.07,
+          48.17
+        ],
+        [
+          38.58,
+          36.07,
+          48.16
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 6,
+      "percent_12": 0.0,
+      "different": 720
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          34.41,
+          46.28,
+          89.66
+        ],
+        [
+          35.08,
+          45.39,
+          86.08
+        ]
+      ],
+      "median_delta": 4.0,
+      "max_delta": 223,
+      "percent_12": 37.7,
+      "different": 89722
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          39.67,
+          50.86,
+          82.54
+        ],
+        [
+          42.86,
+          52.73,
+          82.64
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 201,
+      "percent_12": 26.17,
+      "different": 47492
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          34.31,
+          32.28,
+          43.96
+        ],
+        [
+          34.31,
+          32.28,
+          43.96
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 1,
+      "percent_12": 0.0,
+      "different": 19
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          14.48,
+          23.31,
+          43.89
+        ],
+        [
+          14.48,
+          23.31,
+          43.89
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          9.19,
+          27.07,
+          68.12
+        ],
+        [
+          8.85,
+          26.9,
+          68.04
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 35,
+      "percent_12": 1.05,
+      "different": 3433
+    }
+  },
+  "goldNight": {
+    "source_sha256": [
+      "d18cc7e89c89edceb3a7844bd64e70152d3f1df2b7cf175c1f381b6af2723d08",
+      "0e911d7e0f3bd64b18082b713d9f06e8ae532b0e3d82cd5e299563f5b9f003d8"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1690&time=night&weather=clear&ghost=0",
+    "pos": [
+      -487.03,
+      3.32,
+      -296.04
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          37.19,
+          39.42,
+          47.57
+        ],
+        [
+          37.19,
+          39.44,
+          47.58
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 227,
+      "percent_12": 5.62,
+      "different": 54822
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          25.33,
+          39.93,
+          69.4
+        ],
+        [
+          26.17,
+          40.07,
+          68.33
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 217,
+      "percent_12": 24.97,
+      "different": 87020
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          26.87,
+          40.6,
+          62.49
+        ],
+        [
+          24.64,
+          37.82,
+          59.65
+        ]
+      ],
+      "median_delta": 5.0,
+      "max_delta": 216,
+      "percent_12": 32.61,
+      "different": 112224
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          23.36,
+          25.86,
+          33.64
+        ],
+        [
+          23.34,
+          25.87,
+          33.65
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 66,
+      "percent_12": 5.58,
+      "different": 30550
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          13.15,
+          21.45,
+          41.0
+        ],
+        [
+          13.15,
+          21.45,
+          41.0
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          12.7,
+          28.26,
+          64.64
+        ],
+        [
+          11.96,
+          27.78,
+          64.62
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 55,
+      "percent_12": 2.28,
+      "different": 4793
+    }
+  },
+  "kamNight": {
+    "source_sha256": [
+      "6375bfdd68ccb9610e0009c7c0d546021a4f07eca928b51a7feedd033f70bad4",
+      "72b8bf1e256f7809cac48a3aeecb14a1e8c1a037a34b74f940893cfb579b2af8"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1718&time=night&weather=clear&ghost=0",
+    "pos": [
+      -515.02,
+      3.34,
+      -296
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          51.55,
+          70.95,
+          84.53
+        ],
+        [
+          51.37,
+          70.59,
+          84.25
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 231,
+      "percent_12": 19.7,
+      "different": 100468
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          49.66,
+          56.09,
+          91.7
+        ],
+        [
+          55.37,
+          60.51,
+          95.2
+        ]
+      ],
+      "median_delta": 29.0,
+      "max_delta": 232,
+      "percent_12": 59.2,
+      "different": 97463
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          36.15,
+          46.56,
+          87.62
+        ],
+        [
+          23.35,
+          33.39,
+          69.49
+        ]
+      ],
+      "median_delta": 8.0,
+      "max_delta": 207,
+      "percent_12": 46.43,
+      "different": 89216
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          20.97,
+          39.8,
+          50.9
+        ],
+        [
+          22.16,
+          40.46,
+          51.2
+        ]
+      ],
+      "median_delta": 3.0,
+      "max_delta": 226,
+      "percent_12": 29.93,
+      "different": 92199
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          14.31,
+          22.94,
+          43.07
+        ],
+        [
+          14.31,
+          22.94,
+          43.07
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          12.17,
+          28.25,
+          68.04
+        ],
+        [
+          11.64,
+          28.32,
+          69.16
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 39,
+      "percent_12": 2.02,
+      "different": 9385
+    }
+  },
+  "courtNight": {
+    "source_sha256": [
+      "7f68f8e5bd6856b68f662e78dfa9e1b7937a342e4b87d2106a19326244ca5b77",
+      "141157d95d0534b57c4b38bc83d4873b4c381b01b78457c58f016eb813df206f"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1738&time=night&weather=clear&ghost=0",
+    "pos": [
+      -535.02,
+      3.37,
+      -295.97
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          33.35,
+          42.94,
+          60.16
+        ],
+        [
+          33.1,
+          42.71,
+          60.03
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 231,
+      "percent_12": 5.3,
+      "different": 69150
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          77.11,
+          81.94,
+          106.1
+        ],
+        [
+          86.62,
+          85.57,
+          97.03
+        ]
+      ],
+      "median_delta": 32.0,
+      "max_delta": 230,
+      "percent_12": 62.09,
+      "different": 104537
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          25.1,
+          33.28,
+          65.92
+        ],
+        [
+          37.54,
+          42.66,
+          70.3
+        ]
+      ],
+      "median_delta": 25.0,
+      "max_delta": 223,
+      "percent_12": 53.47,
+      "different": 96909
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          14.26,
+          20.58,
+          38.47
+        ],
+        [
+          14.24,
+          20.58,
+          38.46
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 212,
+      "percent_12": 1.32,
+      "different": 14435
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          28.98,
+          37.69,
+          56.92
+        ],
+        [
+          28.98,
+          37.69,
+          56.92
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          5.88,
+          20.25,
+          60.09
+        ],
+        [
+          6.22,
+          20.92,
+          60.84
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 44,
+      "percent_12": 1.94,
+      "different": 12348
+    }
+  },
+  "brakeNight": {
+    "source_sha256": [
+      "bf9a8ca45c5452130d191b29dc75a975ad582077eb2f832e12323f1a80a180c4",
+      "4147e63557ef5214da8c4e891d3bf8e8da1e5638233e03eb784d231b31cb6447"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1802&time=night&weather=clear&ghost=0",
+    "pos": [
+      -599.01,
+      3.49,
+      -295.87
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          62.98,
+          65.15,
+          75.06
+        ],
+        [
+          63.08,
+          65.27,
+          75.16
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 221,
+      "percent_12": 2.84,
+      "different": 75724
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          63.44,
+          64.78,
+          79.23
+        ],
+        [
+          71.59,
+          70.41,
+          79.55
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 227,
+      "percent_12": 27.86,
+      "different": 81853
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          32.35,
+          34.73,
+          44.92
+        ],
+        [
+          33.5,
+          33.36,
+          42.67
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 198,
+      "percent_12": 24.94,
+      "different": 71504
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          34.39,
+          35.9,
+          43.43
+        ],
+        [
+          34.76,
+          36.28,
+          43.81
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 62,
+      "percent_12": 1.91,
+      "different": 34996
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          30.88,
+          39.79,
+          59.45
+        ],
+        [
+          31.03,
+          39.94,
+          59.61
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 5,
+      "percent_12": 0.0,
+      "different": 12989
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          15.03,
+          33.16,
+          76.5
+        ],
+        [
+          15.01,
+          32.93,
+          75.1
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 36,
+      "percent_12": 5.4,
+      "different": 4920
+    }
+  },
+  "dusk": {
+    "source_sha256": [
+      "b5f881b3bce67fec8ad83b0db63b3b3a1ee549978151fb927dd9cbff6731c037",
+      "11e34280553e7e04bb1239b822a7b9d2650f5623413c4a856843d3e76843603a"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1718&time=dusk&weather=clear&ghost=0",
+    "pos": [
+      -515.02,
+      3.34,
+      -296
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          64.45,
+          64.07,
+          45.74
+        ],
+        [
+          66.04,
+          64.59,
+          45.81
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 230,
+      "percent_12": 29.12,
+      "different": 103342
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          117.84,
+          103.0,
+          79.8
+        ],
+        [
+          143.88,
+          117.01,
+          84.72
+        ]
+      ],
+      "median_delta": 54.0,
+      "max_delta": 223,
+      "percent_12": 66.61,
+      "different": 97964
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          124.77,
+          113.97,
+          98.69
+        ],
+        [
+          123.3,
+          98.2,
+          67.86
+        ]
+      ],
+      "median_delta": 17.0,
+      "max_delta": 214,
+      "percent_12": 55.47,
+      "different": 89465
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          66.23,
+          62.6,
+          34.59
+        ],
+        [
+          64.55,
+          61.31,
+          33.88
+        ]
+      ],
+      "median_delta": 7.0,
+      "max_delta": 201,
+      "percent_12": 42.73,
+      "different": 94990
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          2.19,
+          2.93,
+          6.93
+        ],
+        [
+          2.19,
+          2.93,
+          6.93
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          28.46,
+          35.82,
+          50.94
+        ],
+        [
+          28.06,
+          35.85,
+          52.18
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 29,
+      "percent_12": 5.96,
+      "different": 9461
+    }
+  },
+  "rain": {
+    "source_sha256": [
+      "94d5629596ffde4b90a29ff8c038998d5be0ff4351258ba442dd0d1cd0efdc2a",
+      "83cf10c9d43a3faab3597a5d0605694cd5032d6799b367703ac391130abf149f"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1738&time=night&weather=rain&ghost=0",
+    "pos": [
+      -535.02,
+      3.37,
+      -295.97
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          41.84,
+          54.88,
+          84.87
+        ],
+        [
+          41.33,
+          54.37,
+          84.53
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 228,
+      "percent_12": 4.78,
+      "different": 68708
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          81.47,
+          88.79,
+          121.18
+        ],
+        [
+          90.46,
+          92.83,
+          116.38
+        ]
+      ],
+      "median_delta": 24.0,
+      "max_delta": 219,
+      "percent_12": 60.48,
+      "different": 105906
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          27.96,
+          38.38,
+          76.46
+        ],
+        [
+          42.85,
+          50.71,
+          87.75
+        ]
+      ],
+      "median_delta": 21.0,
+      "max_delta": 198,
+      "percent_12": 54.28,
+      "different": 98688
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          21.95,
+          33.02,
+          63.49
+        ],
+        [
+          21.95,
+          33.02,
+          63.53
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 204,
+      "percent_12": 1.82,
+      "different": 15974
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          25.53,
+          34.62,
+          59.37
+        ],
+        [
+          25.86,
+          34.97,
+          59.71
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 182,
+      "percent_12": 15.61,
+      "different": 20090
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          9.08,
+          27.77,
+          73.32
+        ],
+        [
+          9.52,
+          28.47,
+          74.14
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 50,
+      "percent_12": 2.27,
+      "different": 12536
+    }
+  },
+  "low": {
+    "source_sha256": [
+      "559866a156c677c059915fcb59152b2b252e9a571a28977ace84f975f78588e7",
+      "5906e26a2ab3de0423aea705212c7ec416b71981635264ef2b2db4a8edf0ab63"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1718&time=day&weather=clear&ghost=0&quality=low",
+    "pos": [
+      -515.02,
+      3.34,
+      -296
+    ],
+    "quality": {
+      "fx": false,
+      "glow": false,
+      "msaa": 0,
+      "render_scale": 0.418964177370071,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          41.33,
+          57.92,
+          47.62
+        ],
+        [
+          43.23,
+          58.61,
+          47.79
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 231,
+      "percent_12": 10.63,
+      "different": 104339
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          88.92,
+          96.68,
+          96.41
+        ],
+        [
+          112.86,
+          113.5,
+          105.15
+        ]
+      ],
+      "median_delta": 46.0,
+      "max_delta": 223,
+      "percent_12": 67.43,
+      "different": 100261
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          88.31,
+          97.77,
+          109.97
+        ],
+        [
+          85.2,
+          90.59,
+          84.78
+        ]
+      ],
+      "median_delta": 18.0,
+      "max_delta": 213,
+      "percent_12": 51.14,
+      "different": 90330
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          40.36,
+          59.19,
+          40.57
+        ],
+        [
+          38.53,
+          57.83,
+          39.91
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 146,
+      "percent_12": 13.96,
+      "different": 93058
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          107.3,
+          104.62,
+          98.32
+        ],
+        [
+          107.3,
+          104.62,
+          98.32
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          56.6,
+          64.26,
+          77.35
+        ],
+        [
+          56.03,
+          64.28,
+          79.15
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 45,
+      "percent_12": 17.19,
+      "different": 9777
+    }
+  },
+  "backFront": {
+    "source_sha256": [
+      "b4f748b82cca371a5337f618ac233b71b3b27a60426a1c38df43d3eaffe4caa1",
+      "eba4ec2df71cd9f97da0a452caa779f3bcf29868ed3e65baffed88a40b2529b9"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=4294&time=day&weather=clear&ghost=0&dir=rev",
+    "pos": [
+      -601.01,
+      3.49,
+      -295.87
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          66.93,
+          63.31,
+          59.45
+        ],
+        [
+          63.18,
+          59.72,
+          55.95
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 222,
+      "percent_12": 24.78,
+      "different": 121123
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          81.46,
+          87.72,
+          91.5
+        ],
+        [
+          81.26,
+          87.56,
+          91.34
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 217,
+      "percent_12": 1.41,
+      "different": 65368
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          63.83,
+          72.8,
+          82.08
+        ],
+        [
+          63.64,
+          72.57,
+          81.85
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 66,
+      "percent_12": 0.01,
+      "different": 53283
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          53.53,
+          46.35,
+          42.55
+        ],
+        [
+          46.81,
+          40.96,
+          38.35
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 215,
+      "percent_12": 23.16,
+      "different": 74279
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          69.69,
+          71.87,
+          74.45
+        ],
+        [
+          69.69,
+          71.87,
+          74.44
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 9,
+      "percent_12": 0.0,
+      "different": 13711
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          46.69,
+          51.2,
+          60.75
+        ],
+        [
+          43.53,
+          48.23,
+          57.68
+        ]
+      ],
+      "median_delta": 3.0,
+      "max_delta": 56,
+      "percent_12": 23.76,
+      "different": 15393
+    }
+  },
+  "backDay": {
+    "source_sha256": [
+      "a920e19ea9fd39816cac32b0e1c650793e09e92fd4a029d437a7d26914574e77",
+      "eb26e057e679c442c207e86c54175dba061fa3be5a9b0a6e60f32f630abdf12e"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=4334&time=day&weather=clear&ghost=0&dir=rev",
+    "pos": [
+      -561.01,
+      3.41,
+      -295.93
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          120.89,
+          124.04,
+          109.54
+        ],
+        [
+          119.02,
+          128.06,
+          110.22
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 231,
+      "percent_12": 39.13,
+      "different": 108019
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          93.76,
+          102.29,
+          55.33
+        ],
+        [
+          93.58,
+          102.16,
+          55.26
+        ]
+      ],
+      "median_delta": 3.0,
+      "max_delta": 214,
+      "percent_12": 33.77,
+      "different": 99638
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          88.62,
+          94.23,
+          58.87
+        ],
+        [
+          88.1,
+          94.0,
+          58.67
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 213,
+      "percent_12": 20.57,
+      "different": 72616
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          145.17,
+          131.37,
+          116.34
+        ],
+        [
+          131.6,
+          123.15,
+          103.87
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 227,
+      "percent_12": 18.43,
+      "different": 36134
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          52.7,
+          55.68,
+          59.96
+        ],
+        [
+          52.69,
+          55.68,
+          59.96
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 7,
+      "percent_12": 0.0,
+      "different": 14462
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          47.42,
+          51.48,
+          60.94
+        ],
+        [
+          48.02,
+          52.39,
+          61.62
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 49,
+      "percent_12": 8.99,
+      "different": 13677
+    }
+  },
+  "backNight": {
+    "source_sha256": [
+      "ee86752c57886a342fba3524a790f2df67cd184aba38b76ae958ef377929f5e8",
+      "c14750142d7115dcfa861e500659c5be3e4d7f90b7b648c0213379c677eb4c3f"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=4334&time=night&weather=clear&ghost=0&dir=rev",
+    "pos": [
+      -561.01,
+      3.41,
+      -295.93
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          45.5,
+          53.69,
+          92.23
+        ],
+        [
+          38.02,
+          50.48,
+          98.14
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 228,
+      "percent_12": 32.84,
+      "different": 89767
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          43.66,
+          36.15,
+          44.61
+        ],
+        [
+          43.37,
+          35.96,
+          44.49
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 150,
+      "percent_12": 2.08,
+      "different": 53821
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          33.3,
+          30.53,
+          41.95
+        ],
+        [
+          33.19,
+          30.54,
+          41.72
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 243,
+      "percent_12": 3.97,
+      "different": 46825
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          56.51,
+          51.61,
+          84.65
+        ],
+        [
+          50.41,
+          45.66,
+          77.63
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 204,
+      "percent_12": 16.24,
+      "different": 27079
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          19.97,
+          32.7,
+          57.35
+        ],
+        [
+          19.97,
+          32.7,
+          57.35
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 8,
+      "percent_12": 0.0,
+      "different": 12685
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          8.19,
+          18.26,
+          50.93
+        ],
+        [
+          8.44,
+          18.88,
+          51.33
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 129,
+      "percent_12": 0.93,
+      "different": 10943
+    }
+  },
+  "backGold": {
+    "source_sha256": [
+      "dd9f31bd644329187b70a63242877886cf1483585be384ed7a7a5322cedac6b9",
+      "65e089741397794aebdf266e7ba1027e559b7dbda104f70ed3fc231ce07079f6"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=4398&time=day&weather=clear&ghost=0&dir=rev",
+    "pos": [
+      -497.02,
+      3.33,
+      -296.03
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          53.56,
+          75.64,
+          48.58
+        ],
+        [
+          53.67,
+          75.74,
+          48.74
+        ]
+      ],
+      "median_delta": 7.0,
+      "max_delta": 232,
+      "percent_12": 40.51,
+      "different": 146173
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          66.28,
+          87.57,
+          51.8
+        ],
+        [
+          66.26,
+          87.69,
+          51.71
+        ]
+      ],
+      "median_delta": 5.0,
+      "max_delta": 209,
+      "percent_12": 38.09,
+      "different": 90110
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          43.27,
+          68.66,
+          38.9
+        ],
+        [
+          43.48,
+          69.12,
+          39.0
+        ]
+      ],
+      "median_delta": 8.0,
+      "max_delta": 228,
+      "percent_12": 45.24,
+      "different": 84250
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          34.68,
+          60.22,
+          31.14
+        ],
+        [
+          34.95,
+          60.46,
+          31.4
+        ]
+      ],
+      "median_delta": 15.0,
+      "max_delta": 232,
+      "percent_12": 58.04,
+      "different": 121040
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          51.99,
+          54.92,
+          59.15
+        ],
+        [
+          51.99,
+          54.92,
+          59.15
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          46.34,
+          48.14,
+          53.34
+        ],
+        [
+          46.48,
+          48.27,
+          53.41
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 34,
+      "percent_12": 0.28,
+      "different": 998
+    }
+  },
+  "backEnd": {
+    "source_sha256": [
+      "b139fdfd260bae81129c807e29d7ca74ee9527f29e3919c03832674ded4409d5",
+      "354cc2fd018b101a8259304189db8149c272a73b39e4a0177fb8b32e63ae0065"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=4484&time=day&weather=clear&ghost=0&dir=rev",
+    "pos": [
+      -411.04,
+      3.31,
+      -296.15
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          71.75,
+          80.35,
+          89.34
+        ],
+        [
+          71.76,
+          80.36,
+          89.36
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 182,
+      "percent_12": 0.16,
+      "different": 1332
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          111.04,
+          131.41,
+          97.66
+        ],
+        [
+          110.4,
+          131.01,
+          97.01
+        ]
+      ],
+      "median_delta": 7.0,
+      "max_delta": 232,
+      "percent_12": 43.14,
+      "different": 83829
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          107.14,
+          127.18,
+          98.01
+        ],
+        [
+          106.61,
+          126.82,
+          97.49
+        ]
+      ],
+      "median_delta": 7.0,
+      "max_delta": 232,
+      "percent_12": 42.15,
+      "different": 86541
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          56.45,
+          67.05,
+          73.02
+        ],
+        [
+          56.46,
+          67.05,
+          73.02
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 3,
+      "percent_12": 0.0,
+      "different": 495
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          65.03,
+          67.35,
+          70.27
+        ],
+        [
+          65.03,
+          67.35,
+          70.27
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          42.86,
+          53.05,
+          72.61
+        ],
+        [
+          42.86,
+          53.05,
+          72.61
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 4,
+      "percent_12": 0.0,
+      "different": 254
+    }
+  },
+  "pj": {
+    "source_sha256": [
+      "8c145e2aa168c742719d7f0003f706a7c9aed44ed16e2c96ddc02696d0263fb1",
+      "edfb3f2fb6303487a1ef835c71b8002f598c4e568dcfaab5898d65bcc4493d27"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1204&time=night&weather=clear&ghost=0",
+    "pos": [
+      -1.11,
+      3.87,
+      -296.77
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          54.49,
+          51.39,
+          62.22
+        ],
+        [
+          54.46,
+          51.36,
+          62.21
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 21,
+      "percent_12": 0.02,
+      "different": 13765
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          21.09,
+          36.09,
+          52.68
+        ],
+        [
+          21.11,
+          36.21,
+          52.72
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 231,
+      "percent_12": 23.38,
+      "different": 84726
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          16.27,
+          36.29,
+          44.52
+        ],
+        [
+          16.25,
+          36.41,
+          44.53
+        ]
+      ],
+      "median_delta": 7.0,
+      "max_delta": 136,
+      "percent_12": 37.32,
+      "different": 118209
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          50.14,
+          45.54,
+          50.18
+        ],
+        [
+          50.1,
+          45.51,
+          50.16
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 19,
+      "percent_12": 0.02,
+      "different": 7859
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          14.39,
+          23.23,
+          43.92
+        ],
+        [
+          14.39,
+          23.23,
+          43.92
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          14.21,
+          27.51,
+          63.01
+        ],
+        [
+          14.21,
+          27.52,
+          63.01
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 1,
+      "percent_12": 0.0,
+      "different": 8
+    }
+  },
+  "bridge": {
+    "source_sha256": [
+      "4312f1a0e5c6897761dbc22778e7a10fb43244ab89dfdcec2508a489a6f8a21c",
+      "bc0245d4d9de75f7b31a2c306d563067cb38eddd6020971ef01c976da145eed9"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1418&time=day&weather=clear&ghost=0",
+    "pos": [
+      -215.07,
+      3.52,
+      -296.45
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          74.17,
+          78.88,
+          79.09
+        ],
+        [
+          74.22,
+          78.88,
+          79.06
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 208,
+      "percent_12": 7.49,
+      "different": 57341
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          37.29,
+          53.87,
+          52.79
+        ],
+        [
+          37.36,
+          53.55,
+          52.35
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 159,
+      "percent_12": 12.39,
+      "different": 59257
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          26.04,
+          34.86,
+          47.59
+        ],
+        [
+          26.06,
+          34.89,
+          47.63
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 136,
+      "percent_12": 1.46,
+      "different": 12386
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          66.99,
+          71.21,
+          82.61
+        ],
+        [
+          66.95,
+          71.08,
+          82.46
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 159,
+      "percent_12": 0.82,
+      "different": 13472
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          18.34,
+          23.46,
+          30.8
+        ],
+        [
+          18.34,
+          23.46,
+          30.8
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 3,
+      "percent_12": 0.0,
+      "different": 5985
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          41.01,
+          42.96,
+          46.65
+        ],
+        [
+          41.0,
+          42.96,
+          46.64
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 6,
+      "percent_12": 0.0,
+      "different": 702
+    }
+  },
+  "hill": {
+    "source_sha256": [
+      "649e9898c8dd7b3e7dbcb7173813b7637a652d554f297be07c16c8defadc340a",
+      "744da3b4f554f3544baa7e7f889cdf0d58cfb566e57926e8c6b40ea98683a1d1"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=3350&time=day&weather=clear&ghost=0",
+    "pos": [
+      427.74,
+      25.69,
+      -847.67
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          145.51,
+          152.49,
+          165.87
+        ],
+        [
+          145.6,
+          152.55,
+          165.98
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 166,
+      "percent_12": 2.09,
+      "different": 7283
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          51.96,
+          84.61,
+          43.84
+        ],
+        [
+          51.97,
+          84.63,
+          43.82
+        ]
+      ],
+      "median_delta": 17.0,
+      "max_delta": 225,
+      "percent_12": 61.78,
+      "different": 125376
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          52.88,
+          81.16,
+          44.45
+        ],
+        [
+          53.01,
+          81.3,
+          44.55
+        ]
+      ],
+      "median_delta": 18.0,
+      "max_delta": 222,
+      "percent_12": 60.39,
+      "different": 117158
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          125.84,
+          135.38,
+          151.95
+        ],
+        [
+          125.84,
+          135.38,
+          151.95
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          54.87,
+          57.69,
+          62.26
+        ],
+        [
+          54.87,
+          57.69,
+          62.26
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          34.08,
+          38.15,
+          63.45
+        ],
+        [
+          34.08,
+          38.15,
+          63.45
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 1,
+      "percent_12": 0.0,
+      "different": 16
+    }
+  },
+  "approach": {
+    "source_sha256": [
+      "b3fa8f34b1c9822648c0e073a44ef41196515192b9c10509ee555be2df80ebf2",
+      "079b84c76bd6bbbb2bd1939ab4b636e417d4b1ab82a8d7067ed19f5f3bbdfdb7"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1536&time=day&weather=clear&ghost=0",
+    "pos": [
+      -333.05,
+      3.36,
+      -296.27
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          138.46,
+          145.38,
+          137.98
+        ],
+        [
+          138.58,
+          145.42,
+          137.95
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 232,
+      "percent_12": 4.48,
+      "different": 43412
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          87.22,
+          103.05,
+          107.09
+        ],
+        [
+          85.82,
+          101.5,
+          105.06
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 196,
+      "percent_12": 3.59,
+      "different": 13915
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          73.43,
+          93.22,
+          98.43
+        ],
+        [
+          73.45,
+          93.24,
+          98.45
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 25,
+      "percent_12": 0.02,
+      "different": 8402
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          188.04,
+          184.84,
+          177.57
+        ],
+        [
+          188.03,
+          184.83,
+          177.56
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 231,
+      "percent_12": 0.04,
+      "different": 1730
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          18.54,
+          23.46,
+          30.42
+        ],
+        [
+          18.54,
+          23.46,
+          30.42
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          57.9,
+          66.28,
+          80.29
+        ],
+        [
+          57.91,
+          66.26,
+          80.24
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 13,
+      "percent_12": 0.01,
+      "different": 928
+    }
+  },
+  "rotunda": {
+    "source_sha256": [
+      "50af87655f650ca01ec8efb7244de676dfe020b9f45bd746682c92ba797a4c1e",
+      "b3c134e79db41d0053a841b86b1511938e91f9d220cd544a9d9018ed7a374253"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1562&time=day&weather=clear&ghost=0",
+    "pos": [
+      -359.05,
+      3.34,
+      -296.23
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          49.16,
+          70.96,
+          51.16
+        ],
+        [
+          49.25,
+          71.03,
+          51.35
+        ]
+      ],
+      "median_delta": 7.0,
+      "max_delta": 231,
+      "percent_12": 40.82,
+      "different": 132218
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          93.03,
+          101.68,
+          101.23
+        ],
+        [
+          89.8,
+          97.18,
+          94.9
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 203,
+      "percent_12": 10.9,
+      "different": 29759
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          73.3,
+          84.35,
+          80.67
+        ],
+        [
+          73.29,
+          84.33,
+          80.65
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 42,
+      "percent_12": 0.54,
+      "different": 17072
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          40.83,
+          68.44,
+          34.05
+        ],
+        [
+          41.09,
+          68.7,
+          34.42
+        ]
+      ],
+      "median_delta": 16.0,
+      "max_delta": 229,
+      "percent_12": 60.26,
+      "different": 116965
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          103.78,
+          101.14,
+          95.04
+        ],
+        [
+          103.78,
+          101.14,
+          95.04
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 3,
+      "percent_12": 0.0,
+      "different": 2441
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          60.88,
+          68.85,
+          82.72
+        ],
+        [
+          60.85,
+          68.82,
+          82.75
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 16,
+      "percent_12": 0.27,
+      "different": 1558
+    }
+  },
+  "eastEnd": {
+    "source_sha256": [
+      "8e219cf075c729d5266316d210ab8af62b544fa6cd99a93f13605cf57aa002a9",
+      "aa6b19d53dc964a2c175df7a00e9f512dd186c68d0739f493d7008d0df49c83a"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1590&time=day&weather=clear&ghost=0",
+    "pos": [
+      -387.04,
+      3.32,
+      -296.19
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          55.55,
+          76.95,
+          57.8
+        ],
+        [
+          55.63,
+          77.02,
+          57.93
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 198,
+      "percent_12": 22.96,
+      "different": 105400
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          91.53,
+          102.79,
+          109.12
+        ],
+        [
+          89.2,
+          96.09,
+          98.13
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 220,
+      "percent_12": 30.21,
+      "different": 53625
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          78.23,
+          92.57,
+          94.76
+        ],
+        [
+          78.49,
+          92.74,
+          94.92
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 95,
+      "percent_12": 2.22,
+      "different": 19317
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          56.62,
+          79.66,
+          52.62
+        ],
+        [
+          56.8,
+          79.84,
+          52.86
+        ]
+      ],
+      "median_delta": 3.0,
+      "max_delta": 198,
+      "percent_12": 34.46,
+      "different": 78897
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          107.57,
+          104.94,
+          98.81
+        ],
+        [
+          107.57,
+          104.94,
+          98.81
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          61.86,
+          69.33,
+          82.66
+        ],
+        [
+          61.58,
+          69.16,
+          82.65
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 34,
+      "percent_12": 1.42,
+      "different": 2196
+    }
+  },
+  "copper": {
+    "source_sha256": [
+      "9307164fc068f6c41c60fa27aebf991fb1b12be494c4950b1b91ff2b3465466c",
+      "0c1386e6cd73301121b7c369a6784ec30959cab32c039dad25697a6bdaade146"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1650&time=day&weather=clear&ghost=0",
+    "pos": [
+      -447.03,
+      3.3,
+      -296.1
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          62.16,
+          72.2,
+          58.85
+        ],
+        [
+          62.16,
+          72.14,
+          58.86
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 195,
+      "percent_12": 12.01,
+      "different": 52023
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          67.03,
+          86.5,
+          80.53
+        ],
+        [
+          66.67,
+          80.29,
+          67.09
+        ]
+      ],
+      "median_delta": 8.0,
+      "max_delta": 205,
+      "percent_12": 46.07,
+      "different": 109330
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          46.44,
+          64.68,
+          53.48
+        ],
+        [
+          46.91,
+          58.73,
+          42.66
+        ]
+      ],
+      "median_delta": 13.0,
+      "max_delta": 216,
+      "percent_12": 52.1,
+      "different": 120620
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          80.26,
+          84.63,
+          73.32
+        ],
+        [
+          80.28,
+          84.64,
+          73.33
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 106,
+      "percent_12": 1.25,
+      "different": 5557
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          113.68,
+          110.96,
+          104.5
+        ],
+        [
+          113.68,
+          110.96,
+          104.5
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 0,
+      "percent_12": 0.0,
+      "different": 0
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          63.45,
+          67.74,
+          75.6
+        ],
+        [
+          62.73,
+          67.33,
+          75.47
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 31,
+      "percent_12": 3.66,
+      "different": 7426
+    }
+  },
+  "copperNight": {
+    "source_sha256": [
+      "68c1eae50e28e9d23e8a0c9ca2ed4fd53efa28c60585f5aa230bf9ac690c8627",
+      "391d961f694d7d961cc998d64c85a91cc0fcfc5c8bd99a502b6b38fca2a54ce7"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1650&time=night&weather=clear&ghost=0",
+    "pos": [
+      -447.03,
+      3.3,
+      -296.1
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          31.29,
+          32.13,
+          38.39
+        ],
+        [
+          31.62,
+          32.28,
+          38.44
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 169,
+      "percent_12": 4.02,
+      "different": 48605
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          33.16,
+          42.63,
+          77.72
+        ],
+        [
+          29.85,
+          39.06,
+          72.07
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 210,
+      "percent_12": 26.71,
+      "different": 97806
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          23.82,
+          29.42,
+          51.75
+        ],
+        [
+          20.77,
+          26.19,
+          47.48
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 210,
+      "percent_12": 22.87,
+      "different": 107242
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          19.12,
+          17.61,
+          22.27
+        ],
+        [
+          19.11,
+          17.61,
+          22.27
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 100,
+      "percent_12": 0.28,
+      "different": 4415
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          22.94,
+          31.64,
+          51.28
+        ],
+        [
+          22.94,
+          31.64,
+          51.27
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 5,
+      "percent_12": 0.0,
+      "different": 7664
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          7.34,
+          21.07,
+          57.85
+        ],
+        [
+          6.97,
+          20.85,
+          57.66
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 50,
+      "percent_12": 1.07,
+      "different": 6583
+    }
+  },
+  "westEnd": {
+    "source_sha256": [
+      "5b04c56f1678682aac07deffccc9c2f58d46fcf15e467817519f0738b025b62d",
+      "e40364f7ece400198775d0382272082e4135b12fbc7572e4603e636c667cee1c"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1822&time=day&weather=clear&ghost=0",
+    "pos": [
+      -619,
+      3.54,
+      -295.84
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          108.56,
+          109.04,
+          94.94
+        ],
+        [
+          111.34,
+          111.75,
+          97.45
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 217,
+      "percent_12": 17.94,
+      "different": 121195
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          75.07,
+          77.47,
+          81.86
+        ],
+        [
+          75.41,
+          79.38,
+          80.72
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 223,
+      "percent_12": 23.06,
+      "different": 70333
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          59.53,
+          57.94,
+          61.93
+        ],
+        [
+          48.4,
+          44.65,
+          46.55
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 226,
+      "percent_12": 24.03,
+      "different": 68505
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          140.36,
+          137.88,
+          127.07
+        ],
+        [
+          144.37,
+          141.68,
+          130.68
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 180,
+      "percent_12": 11.41,
+      "different": 68518
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          16.57,
+          20.23,
+          25.33
+        ],
+        [
+          16.57,
+          20.23,
+          25.33
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 2,
+      "percent_12": 0.0,
+      "different": 1635
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          59.93,
+          68.08,
+          83.22
+        ],
+        [
+          58.6,
+          66.37,
+          80.81
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 61,
+      "percent_12": 6.89,
+      "different": 7983
+    }
+  },
+  "backEntry": {
+    "source_sha256": [
+      "feadaaf594413dfd5753ba3d849274b3075feeb8aa22da338e19311fce8bf702",
+      "4d7896ad3166e3f8828559a895def6e06a3901dd50981d9a054a6358d3300eb6"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=4262&time=day&weather=clear&ghost=0&dir=rev",
+    "pos": [
+      -632.99,
+      3.57,
+      -296.23
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          59.67,
+          49.44,
+          42.62
+        ],
+        [
+          56.32,
+          47.0,
+          41.17
+        ]
+      ],
+      "median_delta": 3.0,
+      "max_delta": 214,
+      "percent_12": 29.92,
+      "different": 145589
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          129.09,
+          120.95,
+          112.17
+        ],
+        [
+          132.35,
+          123.81,
+          114.42
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 216,
+      "percent_12": 12.35,
+      "different": 72849
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          119.14,
+          120.03,
+          112.96
+        ],
+        [
+          119.41,
+          120.26,
+          113.42
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 141,
+      "percent_12": 22.31,
+      "different": 83666
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          46.56,
+          41.08,
+          37.85
+        ],
+        [
+          45.11,
+          39.4,
+          36.04
+        ]
+      ],
+      "median_delta": 2.0,
+      "max_delta": 213,
+      "percent_12": 25.53,
+      "different": 89968
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          48.99,
+          51.88,
+          56.49
+        ],
+        [
+          48.99,
+          51.89,
+          56.5
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 11,
+      "percent_12": 0.0,
+      "different": 16428
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          46.42,
+          52.11,
+          62.36
+        ],
+        [
+          41.3,
+          47.66,
+          59.34
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 67,
+      "percent_12": 23.67,
+      "different": 12998
+    }
+  },
+  "westNight": {
+    "source_sha256": [
+      "0d7570fe72e29347d9c29a93b565232f59ad7489cb224ca9bf848ec11ff0d815",
+      "7d1b90c6e2d2288677e5577af51f431dc55596f94be00b847c1ac09793d05d88"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1822&time=night&weather=clear&ghost=0",
+    "pos": [
+      -619,
+      3.54,
+      -295.84
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          45.08,
+          49.84,
+          61.92
+        ],
+        [
+          45.29,
+          50.05,
+          62.12
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 223,
+      "percent_12": 2.9,
+      "different": 82317
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          38.92,
+          43.87,
+          68.82
+        ],
+        [
+          34.58,
+          39.07,
+          64.8
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 232,
+      "percent_12": 16.78,
+      "different": 64645
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          20.08,
+          25.81,
+          47.17
+        ],
+        [
+          23.8,
+          27.2,
+          43.7
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 210,
+      "percent_12": 18.33,
+      "different": 65586
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          33.17,
+          37.27,
+          46.83
+        ],
+        [
+          33.41,
+          37.56,
+          47.13
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 209,
+      "percent_12": 0.31,
+      "different": 44874
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          11.32,
+          18.44,
+          35.54
+        ],
+        [
+          11.32,
+          18.44,
+          35.53
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 2,
+      "percent_12": 0.0,
+      "different": 1119
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          8.31,
+          24.52,
+          67.93
+        ],
+        [
+          8.28,
+          24.07,
+          66.18
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 51,
+      "percent_12": 6.75,
+      "different": 4756
+    }
+  },
+  "turnNight": {
+    "source_sha256": [
+      "f209255cad6ff3ed620db271666777abbebba539e71905ca9390491e5e2834ec",
+      "d4237ffa1235bf286220db0e23110a773b32f3ce9e8902b9659be74685140f88"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1836&time=night&weather=clear&ghost=0",
+    "pos": [
+      -632.99,
+      3.57,
+      -296.23
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          45.6,
+          54.16,
+          60.91
+        ],
+        [
+          45.86,
+          54.47,
+          61.22
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 203,
+      "percent_12": 21.93,
+      "different": 111114
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          25.11,
+          34.03,
+          63.65
+        ],
+        [
+          11.6,
+          20.62,
+          54.62
+        ]
+      ],
+      "median_delta": 1.0,
+      "max_delta": 216,
+      "percent_12": 27.71,
+      "different": 94325
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          32.05,
+          43.39,
+          84.95
+        ],
+        [
+          21.39,
+          31.26,
+          71.79
+        ]
+      ],
+      "median_delta": 3.0,
+      "max_delta": 214,
+      "percent_12": 36.18,
+      "different": 74215
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          21.82,
+          39.08,
+          45.65
+        ],
+        [
+          21.93,
+          39.41,
+          45.98
+        ]
+      ],
+      "median_delta": 5.0,
+      "max_delta": 198,
+      "percent_12": 33.82,
+      "different": 96665
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          17.72,
+          29.58,
+          53.35
+        ],
+        [
+          17.64,
+          29.5,
+          53.29
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 4,
+      "percent_12": 0.0,
+      "different": 11345
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          15.9,
+          31.39,
+          70.28
+        ],
+        [
+          15.67,
+          31.27,
+          70.16
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 14,
+      "percent_12": 0.01,
+      "different": 5298
+    }
+  },
+  "eveRain": {
+    "source_sha256": [
+      "62c030b7ba036d43c658bcd04b01b247811cae316e8adf370d2c1ed13ac718e3",
+      "0e0629a6e63387f9973535df3bace616a9f785072b52c5157d0ec3ac6811629a"
+    ],
+    "query": "?lang=zh&track=TRK-15&car=gt&s=1690&time=dusk&weather=rain&ghost=0",
+    "pos": [
+      -487.03,
+      3.32,
+      -296.04
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "right": {
+      "n": 201600,
+      "channel_means": [
+        [
+          82.42,
+          71.21,
+          85.69
+        ],
+        [
+          82.55,
+          71.17,
+          85.98
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 140,
+      "percent_12": 11.96,
+      "different": 60636
+    },
+    "left": {
+      "n": 138600,
+      "channel_means": [
+        [
+          110.75,
+          96.23,
+          108.87
+        ],
+        [
+          114.75,
+          98.75,
+          110.81
+        ]
+      ],
+      "median_delta": 6.0,
+      "max_delta": 157,
+      "percent_12": 36.71,
+      "different": 111292
+    },
+    "west": {
+      "n": 129600,
+      "channel_means": [
+        [
+          91.48,
+          82.55,
+          92.15
+        ],
+        [
+          97.36,
+          85.36,
+          94.16
+        ]
+      ],
+      "median_delta": 9.0,
+      "max_delta": 164,
+      "percent_12": 44.27,
+      "different": 114148
+    },
+    "east": {
+      "n": 129600,
+      "channel_means": [
+        [
+          63.01,
+          55.16,
+          66.6
+        ],
+        [
+          63.21,
+          55.02,
+          67.17
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 129,
+      "percent_12": 15.49,
+      "different": 36528
+    },
+    "near_road": {
+      "n": 28386,
+      "channel_means": [
+        [
+          49.17,
+          52.76,
+          86.59
+        ],
+        [
+          48.6,
+          52.19,
+          86.12
+        ]
+      ],
+      "median_delta": 7.0,
+      "max_delta": 192,
+      "percent_12": 37.84,
+      "different": 25731
+    },
+    "rear_glass": {
+      "n": 21834,
+      "channel_means": [
+        [
+          64.15,
+          62.28,
+          91.38
+        ],
+        [
+          63.27,
+          61.71,
+          91.39
+        ]
+      ],
+      "median_delta": 0.0,
+      "max_delta": 40,
+      "percent_12": 3.33,
+      "different": 5008
+    }
+  }
+}

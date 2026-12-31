@@ -1,0 +1,55 @@
+{
+  "previous": 25199268,
+  "current": 26179156,
+  "added": 979888,
+  "payload": {
+    "game/assets/models/trk15_arcades.res": {
+      "bytes": 1885006,
+      "sha256": "ff034f1673508cc5426f0b237244d564a33d8a4dd048e9c7764ed0c0c248827c"
+    },
+    "game/assets/models/trk15_district.res": {
+      "bytes": 11733200,
+      "sha256": "c7a0418bde4b54a2361f7b5213046d931856e2fd813836235493ad5e49e69877"
+    },
+    "game/assets/models/trk15_dusk_facets.res": {
+      "bytes": 1751405,
+      "sha256": "d6b445e62de8797e93893c142810b26a0753b05d6f530908b77229cbf3b053bb"
+    },
+    "game/assets/models/trk15_facets.res": {
+      "bytes": 2040589,
+      "sha256": "91358d116292fe0bb2ca0d1b08bb54f60b165c2562b521ef0c655036c8d87cbf"
+    },
+    "game/assets/models/trk15_landmarks.res": {
+      "bytes": 2198761,
+      "sha256": "14e8a0425329116da2f5e69431117229073634d34d082e1cbe9523f24277a6dd"
+    },
+    "game/assets/models/trk15_light.res": {
+      "bytes": 1287829,
+      "sha256": "919bb33e100d5281a018b0883fd3f9820cc640594ffc6a9a96c1045274d07677"
+    },
+    "game/assets/models/trk15_lit_facets.res": {
+      "bytes": 1345133,
+      "sha256": "db60700a1a5bc2c45c3738cd13d97651f3e85abd481117d277854e3b51a6821f"
+    },
+    "game/assets/models/trk15_porches.res": {
+      "bytes": 1297909,
+      "sha256": "a8bf83edd343ea1d7a1700b6f5a51c4b8e081132c78e6126957b153ef11bcb7e"
+    },
+    "game/assets/models/trk15_sun_dawn.res": {
+      "bytes": 289733,
+      "sha256": "5a0c6a3339d1a8b69d53c2207273d11ccd5e98cbf53a0e0a921b5f33d954ed5f"
+    },
+    "game/assets/models/trk15_sun_day.res": {
+      "bytes": 274002,
+      "sha256": "aee554e1330d5a554689a2b629d3c51e99da7712c69ddcf94c2c9d1b0c18e218"
+    },
+    "game/assets/models/trk15_sun_dusk.res": {
+      "bytes": 130453,
+      "sha256": "d77abf595c56a55b91e44d8fa7e75fa8895e52de28187a5400b8d3a37bad52ff"
+    },
+    "game/assets/models/trk15_woods.res": {
+      "bytes": 69546,
+      "sha256": "dd89900d16d1bb827833002e6daa881cbc79a06af087b84ae2d0a56f0e71fa9a"
+    }
+  }
+}

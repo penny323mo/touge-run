@@ -1,0 +1,45 @@
+{
+  "kind": "webkit",
+  "version": "27.2",
+  "builds": [
+    "ca682c044c8c",
+    "c0ecaadc4f66"
+  ],
+  "film": "882cacc4432af283b43847f308d910e9e57335daf11bb43f9df52f79fac12ed5",
+  "downloaded": null,
+  "shots": [
+    "waldo909",
+    "policeBack",
+    "starPodMoon",
+    "fork",
+    "postOffice",
+    "day-pj",
+    "night-star"
+  ],
+  "jumps": [
+    [
+      51.409,
+      51.61425679166093
+    ],
+    [
+      154.604,
+      154.80323541667434
+    ],
+    [
+      0,
+      0.21014537499286234
+    ],
+    [
+      71.991,
+      72.19007699999749
+    ],
+    [
+      208.785,
+      208.97824791667168
+    ]
+  ],
+  "cut": 77,
+  "drag": null,
+  "ended": true,
+  "errors": []
+}
