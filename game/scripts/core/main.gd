@@ -716,7 +716,10 @@ func _warm_up() -> void:
 		# the same shader, the pit boxes do not warm their WebGL program.
 		for batch: GeometryInstance3D in [
 			track.get_meta("guia_cut"), track.get_meta("guia_facade"),
-			track.get_meta("guia_crowd"), track.get_node("LisboaMarkings")
+			track.get_meta("guia_crowd"), track.get_node("LisboaMarkings"),
+			# The unshaded, vertex-coloured turn boards need their own
+			# WebGL programs before the last straight into Lisboa.
+			track.get_node("RunoffSigns")
 		]:
 			distant[batch] = batch.visibility_range_end
 			batch.visibility_range_end = 0.0

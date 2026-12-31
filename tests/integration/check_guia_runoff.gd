@@ -269,6 +269,8 @@ func _wide_line(rev: bool) -> void:
 	print("Hotel arc rev ",rev," station ",station," beyond former wall ",beyond," whole car outside m ",metres,
 		" contacts ",car.telemetry.wall_hits-hits," air ",airborne," off ",off)
 	_check(sample==marks.size(),"missing approach samples")
+	var signs:=scene.get_node("Track/RunoffSigns") as MeshInstance3D
+	_check(signs.visible and signs.visibility_range_end==335.,"restore turn board range after warm-up and restart")
 	_check(metres>5. and beyond>1.2 and (station<1804. if rev else station>1909.),"new lane not usable")
 	_check(car.telemetry.wall_hits==hits and director.resets==resets and airborne<=1 and off==0,"unwanted diversion")
 
