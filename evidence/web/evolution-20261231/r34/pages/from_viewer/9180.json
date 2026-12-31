@@ -1,0 +1,46 @@
+{
+  "station": 9180,
+  "engine": "27.2",
+  "hash": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+  "packs": [
+    [
+      "/touge-run/g_073ae1ed_1798740484942265000.pck",
+      200
+    ],
+    [
+      "/touge-run/packs/g_073ae1ed_1798740484942265000/city.pck",
+      200
+    ],
+    [
+      "/touge-run/packs/g_073ae1ed_1798740484942265000/course_trk18.pck",
+      200
+    ]
+  ],
+  "errors": [],
+  "label": "江戶橋 · 雨夜玻璃",
+  "href": "./?lang=zh&track=TRK-18&car=gt&time=night&weather=rain",
+  "sample": {
+    "game": "2026-12-31T18:08:04Z",
+    "valid": true,
+    "track": "TRK-18",
+    "car": "gt",
+    "reverse": false,
+    "speed": 48.7,
+    "hits": 0,
+    "weather": {
+      "lamp_sources": 8,
+      "rain": true,
+      "sheltered": false,
+      "street_mist": 0,
+      "street_tail": 0,
+      "time": "night"
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  }
+}

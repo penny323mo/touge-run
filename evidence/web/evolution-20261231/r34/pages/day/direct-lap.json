@@ -1,0 +1,112 @@
+{
+  "target": "https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-15&car=gt&time=day&weather=clear&v=073ae1ed",
+  "engine": "27.2",
+  "grid": {
+    "version": "2026-12-31T18:08:04Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "rev": false,
+    "time": "day",
+    "rain": false,
+    "race": {
+      "countdown": 3,
+      "final_ms": 0,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "COUNTDOWN",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 0,
+      "valid": true
+    },
+    "practice": false,
+    "paused": true,
+    "speed": 0,
+    "pos": [
+      0,
+      0,
+      0
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  },
+  "moving": {
+    "version": "2026-12-31T18:08:04Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "rev": false,
+    "time": "day",
+    "rain": false,
+    "race": {
+      "countdown": 0,
+      "final_ms": 2216,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0.0033,
+      "splits": [],
+      "time_ms": 2216,
+      "valid": true
+    },
+    "practice": false,
+    "paused": false,
+    "speed": 67.87,
+    "pos": [
+      1032.51,
+      3.22,
+      -722.02
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  },
+  "pause": {
+    "version": "2026-12-31T18:08:04Z",
+    "track": "TRK-15",
+    "car": "gt",
+    "rev": false,
+    "time": "day",
+    "rain": false,
+    "race": {
+      "countdown": 0,
+      "final_ms": 2249,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0.0036,
+      "splits": [],
+      "time_ms": 2249,
+      "valid": true
+    },
+    "practice": false,
+    "paused": true,
+    "speed": 68.81,
+    "pos": [
+      1031.88,
+      3.22,
+      -722.08
+    ],
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  },
+  "packs": [
+    "/touge-run/g_073ae1ed_1798740484942265000.pck",
+    "/touge-run/packs/g_073ae1ed_1798740484942265000/city.pck",
+    "/touge-run/packs/g_073ae1ed_1798740484942265000/course_trk15.pck"
+  ],
+  "errors": []
+}

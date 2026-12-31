@@ -1,0 +1,51 @@
+{
+  "id": "grandprix-panel",
+  "engine": "27.2",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "hash": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+  "sample": {
+    "track": "TRK-15",
+    "car": "grandprix",
+    "game": "2026-12-31T18:08:04Z",
+    "valid": true,
+    "speed": 53.41,
+    "hits": 0,
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "marks": {
+      "engine": 4451,
+      "packs": 13528,
+      "scene": 13682,
+      "built": 14431,
+      "warmed": 18332,
+      "driving": 21354
+    }
+  },
+  "packs": [
+    [
+      "g_073ae1ed_1798740484942265000.pck",
+      200
+    ],
+    [
+      "city.pck",
+      200
+    ],
+    [
+      "course_trk15.pck",
+      200
+    ],
+    [
+      "car_grandprix.pck",
+      200
+    ]
+  ],
+  "errors": []
+}

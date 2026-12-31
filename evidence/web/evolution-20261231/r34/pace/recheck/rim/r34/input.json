@@ -1,0 +1,515 @@
+{
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+  "before": [
+    {
+      "type": "renderer",
+      "secs": 0.032907,
+      "rssKiB": 60976
+    },
+    {
+      "type": "renderer",
+      "secs": 4.967933,
+      "rssKiB": 935040
+    },
+    {
+      "type": "renderer",
+      "secs": 0.076962,
+      "rssKiB": 113984
+    },
+    {
+      "type": "GPU",
+      "secs": 3.78375,
+      "rssKiB": 384960
+    }
+  ],
+  "after": [
+    {
+      "type": "renderer",
+      "secs": 0.032918,
+      "rssKiB": 51600
+    },
+    {
+      "type": "renderer",
+      "secs": 7.888952,
+      "rssKiB": 720144
+    },
+    {
+      "type": "renderer",
+      "secs": 0.077151,
+      "rssKiB": 88832
+    },
+    {
+      "type": "GPU",
+      "secs": 5.968618,
+      "rssKiB": 323952
+    }
+  ],
+  "elapsedMs": 9500,
+  "turning": {
+    "brake": 0,
+    "drift": false,
+    "frame_id": 555,
+    "pause": false,
+    "reset": false,
+    "steer": 0.477316891041148,
+    "throttle": 1
+  },
+  "released": {
+    "brake": 0,
+    "drift": false,
+    "frame_id": 571,
+    "pause": false,
+    "reset": false,
+    "steer": 0,
+    "throttle": 0
+  },
+  "trace": [
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 11445.699999988079,
+      "samples": [
+        {
+          "elapsed": 23.80000001192093,
+          "high": 4,
+          "low": 80.2
+        }
+      ],
+      "done": 23.80000001192093
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 11897.100000023842,
+      "samples": [
+        {
+          "elapsed": 21.399999976158142,
+          "high": 47.4,
+          "low": 4.9
+        }
+      ],
+      "done": 21.399999976158142
+    },
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 12295.699999988079,
+      "samples": [
+        {
+          "elapsed": 19.600000023841858,
+          "high": 3.7,
+          "low": 80.2
+        }
+      ],
+      "done": 19.600000023841858
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 12697.699999988079,
+      "samples": [
+        {
+          "elapsed": 18.900000035762787,
+          "high": 47.6,
+          "low": 4.9
+        }
+      ],
+      "done": 18.900000035762787
+    },
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 13094.899999976158,
+      "samples": [
+        {
+          "elapsed": 20.30000001192093,
+          "high": 3.7,
+          "low": 80.1
+        }
+      ],
+      "done": 20.30000001192093
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 13495,
+      "samples": [
+        {
+          "elapsed": 26.100000023841858,
+          "high": 47.4,
+          "low": 4.7
+        }
+      ],
+      "done": 26.100000023841858
+    },
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 13898.399999976158,
+      "samples": [
+        {
+          "elapsed": 18.30000001192093,
+          "high": 4,
+          "low": 80.2
+        }
+      ],
+      "done": 18.30000001192093
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 14296.300000011921,
+      "samples": [
+        {
+          "elapsed": 21.5,
+          "high": 47.6,
+          "low": 4.9
+        }
+      ],
+      "done": 21.5
+    },
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 14696.600000023842,
+      "samples": [
+        {
+          "elapsed": 20.299999952316284,
+          "high": 4.2,
+          "low": 80.2
+        }
+      ],
+      "done": 20.299999952316284
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 15096.899999976158,
+      "samples": [
+        {
+          "elapsed": 20.80000001192093,
+          "high": 47.5,
+          "low": 4.9
+        }
+      ],
+      "done": 20.80000001192093
+    },
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 15495.5,
+      "samples": [
+        {
+          "elapsed": 20.30000001192093,
+          "high": 3.8,
+          "low": 80.1
+        }
+      ],
+      "done": 20.30000001192093
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 15894.300000011921,
+      "samples": [
+        {
+          "elapsed": 22.5,
+          "high": 47.5,
+          "low": 4.9
+        }
+      ],
+      "done": 22.5
+    },
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 16295.600000023842,
+      "samples": [
+        {
+          "elapsed": 20.099999964237213,
+          "high": 4.1,
+          "low": 80.1
+        }
+      ],
+      "done": 20.099999964237213
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 16697,
+      "samples": [
+        {
+          "elapsed": 18.100000023841858,
+          "high": 47.6,
+          "low": 5
+        }
+      ],
+      "done": 18.100000023841858
+    },
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 17096.899999976158,
+      "samples": [
+        {
+          "elapsed": 17.600000023841858,
+          "high": 4.2,
+          "low": 80.2
+        }
+      ],
+      "done": 17.600000023841858
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 17495.899999976158,
+      "samples": [
+        {
+          "elapsed": 18.900000035762787,
+          "high": 47.5,
+          "low": 5
+        }
+      ],
+      "done": 18.900000035762787
+    },
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 17895.80000001192,
+      "samples": [
+        {
+          "elapsed": 19.099999964237213,
+          "high": 4.2,
+          "low": 80.1
+        }
+      ],
+      "done": 19.099999964237213
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 18294.399999976158,
+      "samples": [
+        {
+          "elapsed": 20.600000023841858,
+          "high": 46.6,
+          "low": 3.3
+        }
+      ],
+      "done": 20.600000023841858
+    },
+    {
+      "type": "touchstart",
+      "trusted": true,
+      "at": 18696.80000001192,
+      "samples": [
+        {
+          "elapsed": 18.19999998807907,
+          "high": 2.8,
+          "low": 79.6
+        }
+      ],
+      "done": 18.19999998807907
+    },
+    {
+      "type": "touchend",
+      "trusted": true,
+      "at": 19095.80000001192,
+      "samples": [
+        {
+          "elapsed": 20.30000001192093,
+          "high": 46.9,
+          "low": 3.4
+        }
+      ],
+      "done": 20.30000001192093
+    }
+  ],
+  "game": "2026-12-31T18:08:04Z",
+  "track": "TRK-18",
+  "fade": 75,
+  "controls": [
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 27,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 59,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 75,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 107,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 123,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 155,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 171,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 203,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 219,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 251,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 267,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 299,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 315,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 347,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 363,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 395,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 411,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 443,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 459,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 1
+    },
+    {
+      "brake": 0,
+      "drift": false,
+      "frame_id": 491,
+      "pause": false,
+      "reset": false,
+      "steer": 0,
+      "throttle": 0
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.6"
+}

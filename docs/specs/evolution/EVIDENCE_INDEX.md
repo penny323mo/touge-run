@@ -319,3 +319,7 @@
 ## R33　十六車車庫及高速入彎
 
 [十六車報告及前後實跑數據](../../../evidence/web/evolution-20261231/r33/README.md) · [澳門同步起步影片](../../../evidence/web/evolution-20261231/r33/compare/README.md) · [原生路線重算](../../../evidence/web/evolution-20261231/r33/recipe/release.py) · [原始失敗和最終圈](../../../evidence/web/evolution-20261231/r33/test/laps.json) · [瀏覽器重算](../../../evidence/web/evolution-20261231/r33/recipe/web_results.py) · [WebKit 整圈及車庫幀距](../../../evidence/web/evolution-20261231/r33/pace) · [公開站 475 檔核對](../../../evidence/web/evolution-20261231/r33/pages/http.json) · [實際觸控與重開](../../../evidence/web/evolution-20261231/r33/pages/touch)。
+
+## R34　東京 C1 沿河街景及實跑驗證
+
+[R34 交付](../../../evidence/web/evolution-20261231/r34/README.md) · [真實場景來源](../shuto/EDOBASHI.md) · [三圈及公開檔案](../../../evidence/web/evolution-20261231/r34/release/verification.json) · [兩次重跑、八次進場、觸控讀回](../../../evidence/web/evolution-20261231/r34/pace/recheck/result.json) · [影片摘要](../../../evidence/web/evolution-20261231/r34/compare/SHA256SUMS) · [發布工作](../../../evidence/web/evolution-20261231/r34/pages/workflow.json)。

@@ -1,0 +1,135 @@
+{
+  "bday": {
+    "avg": 59.95,
+    "low1": 42.12,
+    "p95": 20,
+    "p99": 21,
+    "max": 159,
+    "over50": 2,
+    "quality_held": true,
+    "host_busy_mean_pct": 78.69,
+    "swapout_mib": 1126.36,
+    "wall_hits": 0,
+    "penalty_ms": 0,
+    "pass": true,
+    "total_samples": 384,
+    "idle_under_10": 251,
+    "river": {
+      "samples": 21,
+      "max_calls": 333,
+      "max_primitives": 447912,
+      "median_primitives": 352121,
+      "over50_ms_and_approx_m": []
+    },
+    "by_phase": {
+      "callback": 0,
+      "between": 2,
+      "mixed_or_unknown": 0
+    },
+    "external_gl_events": 0
+  },
+  "aday": {
+    "avg": 59.98,
+    "low1": 43.05,
+    "p95": 21,
+    "p99": 22,
+    "max": 144,
+    "over50": 1,
+    "quality_held": true,
+    "host_busy_mean_pct": 35.75,
+    "swapout_mib": 1532.75,
+    "wall_hits": 0,
+    "penalty_ms": 0,
+    "pass": true,
+    "total_samples": 383,
+    "idle_under_10": 1,
+    "river": {
+      "samples": 21,
+      "max_calls": 333,
+      "max_primitives": 447908,
+      "median_primitives": 352356,
+      "over50_ms_and_approx_m": []
+    },
+    "by_phase": {
+      "callback": 0,
+      "between": 1,
+      "mixed_or_unknown": 0
+    },
+    "external_gl_events": 0
+  },
+  "navigation_to_driving_ms": {
+    "r33/clear": [
+      8249,
+      8158
+    ],
+    "r33/rain": [
+      8472,
+      8626
+    ],
+    "r34/clear": [
+      7877,
+      7930
+    ],
+    "r34/rain": [
+      8658,
+      8907
+    ]
+  },
+  "gas_pad": {
+    "input": {
+      "full_green_pixel_detections": 0,
+      "attempts": 10
+    },
+    "rim-first": {
+      "browser": "159.0.8154.6",
+      "input_matches": 13,
+      "events": 20,
+      "down": {
+        "median_ms": 24.7,
+        "max_ms": 27.7
+      },
+      "up": {
+        "median_ms": 25.7,
+        "max_ms": 29.2
+      },
+      "process_rss_mib": [
+        461.06,
+        385.06
+      ]
+    },
+    "rim/r34": {
+      "browser": "159.0.8154.6",
+      "input_matches": 20,
+      "events": 20,
+      "down": {
+        "median_ms": 19.85,
+        "max_ms": 23.8
+      },
+      "up": {
+        "median_ms": 20.7,
+        "max_ms": 26.1
+      },
+      "process_rss_mib": [
+        1459.92,
+        1156.77
+      ]
+    },
+    "rim/r33": {
+      "browser": "159.0.8154.6",
+      "input_matches": 20,
+      "events": 20,
+      "down": {
+        "median_ms": 23.35,
+        "max_ms": 25.3
+      },
+      "up": {
+        "median_ms": 22.35,
+        "max_ms": 26.1
+      },
+      "process_rss_mib": [
+        1483.58,
+        1598.78
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "game": "2026-12-31T18:08:04Z",
+  "query": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+  "telemetry_changes": 1405,
+  "callback_count": 44940,
+  "observed_capacity_bytes": [
+    183435264
+  ],
+  "stalls": [
+    {
+      "t": 222417,
+      "elapsed_ms": 144,
+      "progress": 0.6051,
+      "windows": [
+        {
+          "type": "between",
+          "ms": 130,
+          "overlap_ms": 130,
+          "state_change": null
+        }
+      ],
+      "gl_within_750ms": {
+        "compileShader": 0,
+        "linkProgram": 0,
+        "texImage2D": 0,
+        "texSubImage2D": 0
+      }
+    }
+  ]
+}

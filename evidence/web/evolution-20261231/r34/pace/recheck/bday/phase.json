@@ -1,0 +1,49 @@
+{
+  "game": "2026-12-31T18:08:04Z",
+  "query": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+  "telemetry_changes": 1405,
+  "callback_count": 44916,
+  "observed_capacity_bytes": [
+    183435264
+  ],
+  "stalls": [
+    {
+      "t": 171773,
+      "elapsed_ms": 129,
+      "progress": 0.4666,
+      "windows": [
+        {
+          "type": "between",
+          "ms": 119,
+          "overlap_ms": 119,
+          "state_change": null
+        }
+      ],
+      "gl_within_750ms": {
+        "compileShader": 0,
+        "linkProgram": 0,
+        "texImage2D": 0,
+        "texSubImage2D": 0
+      }
+    },
+    {
+      "t": 295909,
+      "elapsed_ms": 159,
+      "progress": 0.7948,
+      "windows": [
+        {
+          "type": "between",
+          "ms": 146,
+          "overlap_ms": 146,
+          "state_change": null
+        }
+      ],
+      "gl_within_750ms": {
+        "compileShader": 0,
+        "linkProgram": 0,
+        "texImage2D": 0,
+        "texSubImage2D": 0
+      }
+    }
+  ]
+}
