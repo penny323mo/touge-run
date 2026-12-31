@@ -1,0 +1,43 @@
+Ran 4 tests in 2.311s
+OK
+Ran 10 tests in 0.098s
+OK
+Ran 16 tests in 0.046s
+OK
+C1 6923 sections, 6 tunnels, 21 crossings, radius 43.6
+guidance 11864 triangles, 49 assemblies
+return 11840 triangles, 48 assemblies
+Ran 7 tests in 0.387s
+OK
+guidance 11864 triangles, 12 frames, 546 cm clear, 1520 approach rays
+return 11840 triangles, 12 frames, 546 cm clear, 1500 approach rays
+C1 lamps 271 trees 4104 spill >5% 199 peak 0.7085
+trk18_deck cells 100 triangles 92132
+trk18_bores cells 61 triangles 61662
+trk18_terrain cells 260 triangles 239572
+trk18_district cells 131 triangles 250238
+trk18_landmarks cells 51 triangles 104933
+trk18_skyline cells 65 triangles 49762
+trk18_guidance cells 46 triangles 11864
+trk18_return cells 45 triangles 11840
+C1 MATCH deck
+C1 MATCH bores
+C1 MATCH terrain
+C1 MATCH woods
+C1 MATCH district
+C1 MATCH landmarks
+C1 MATCH skyline
+C1 MATCH guidance
+C1 MATCH return
+C1 MATCH boards
+trk18 road casters 4104 trees and 0 pit slabs plus city and terrain
+trk18 71% 91% 92%
+C1 facets (2304, 1536) identical true
+C1 dusk_facets (2304, 1536) identical true
+C1 dawn_facets (2304, 1536) identical true
+C1 lit_facets (2304, 1536) identical true
+1.7 1 Solar 0 shade 5996 lit 5443 missed 1360 false 182 agreement 0.881211
+1.7 1 Solar 1 shade 8543 lit 2794 missed 656 false 158 agreement 0.93301
+1.7 1 Solar 2 shade 8884 lit 2100 missed 603 false 186 agreement 0.932982
+C1 solar (1856, 1984) identical true
+C1 offline check PASS

@@ -1,0 +1,12 @@
+test_a_downshifted_panel_is_an_obstruction (__main__.SignChecks.test_a_downshifted_panel_is_an_obstruction) ... ok
+test_actual_ink_and_typeface_coverage (__main__.SignChecks.test_actual_ink_and_typeface_coverage) ... ok
+test_ink_side_and_continuous_arrow (__main__.SignChecks.test_ink_side_and_continuous_arrow) ... ok
+test_occlusion_accounts_for_height_and_endpoint (__main__.SignChecks.test_occlusion_accounts_for_height_and_endpoint) ... ok
+test_only_active_mainline_places (__main__.SignChecks.test_only_active_mainline_places) ... ok
+test_ring_direction_and_unmirrored_text (__main__.SignChecks.test_ring_direction_and_unmirrored_text) ... ok
+test_road_sun_at_each_chevron (__main__.SignChecks.test_road_sun_at_each_chevron) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.263s
+
+OK

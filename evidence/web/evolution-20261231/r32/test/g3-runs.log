@@ -1,0 +1,13 @@
+C1 physical 13846.59317 high 27.0643005371094 low -9.43920040130615 bores 1427 bridges 981
+C1 SCENE false deck 100 district 131 towers 51 tunnels 61
+RUN TRK-18 gt time 374633 splits [123516, 245183] valid true hits 0 resets 0 max step 1 margin 2.42364793896675 at 6434.27563598007 top 158.42548828125
+C1 SCENE true deck 100 district 131 towers 51 tunnels 61
+RUN TRK-18-REV gt time 374649 splits [132399, 253850] valid true hits 0 resets 0 max step 1 margin 2.42379501342773 at 9430.40398621262 top 158.404985046387
+C1 errors 0
+C1 SCENE false deck 100 district 131 towers 51 tunnels 61
+RAIN reverse false bridges 21 tunnels 6 leaks 0 outside 15240 lamp delta 0.00006023359583
+RUN TRK-18 tofu time 380466 splits [125766, 248916] valid true hits 0 resets 0 max step 1 margin 2.60773489236832 at 6434.27563598007 top 152.253424072266
+C1 SCENE true deck 100 district 131 towers 51 tunnels 61
+RAIN reverse true bridges 21 tunnels 6 leaks 0 outside 15256 lamp delta 0.00006023359674
+RUN TRK-18-REV tofu time 380399 splits [134799, 257883] valid true hits 0 resets 0 max step 1 margin 2.64189735412598 at 9430.40398621262 top 151.341380310059
+C1 errors 0

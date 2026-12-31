@@ -311,3 +311,7 @@
 ## R31.3　東望洋外線、葡京及香港路肩
 
 [東望洋接地、慢鏡、荃錦支承及完整網頁圈](../../../evidence/web/evolution-20261231/melco-grade/README.md) · [飄移實拍與逐格資料](../../../evidence/web/evolution-20261231/melco-grade/slide/README.md) · [逐圈幀時間與主機狀況](../../../evidence/web/evolution-20261231/melco-grade/test/laps.json) · [舊版 Pages 公開讀回](../../../evidence/web/evolution-20261231/r31/pages/http.json) · [舊頁切換測試](../../../evidence/web/evolution-20261231/r31/pages/handoff/handoff.json)。
+
+## R32　東京首都高 C1
+
+[驗收報告](../../../evidence/web/evolution-20261231/r32/README.md) · [600 格相同車位及鏡頭影片](../../../evidence/web/evolution-20261231/r32/compare/C1-GT.mp4) · [全部原生畫面](../../../evidence/web/evolution-20261231/r32/views/) · [內容包](../../../evidence/web/evolution-20261231/r32/test/packs.json) · [四個原生整圈](../../../evidence/web/evolution-20261231/r32/test/release-native.log) · [網頁載入](../../../evidence/web/evolution-20261231/r32/test/loading.json) · [下載恢復](../../../evidence/web/evolution-20261231/r32/local-launch/course_recovery/) · [WebKit 整圈](../../../evidence/web/evolution-20261231/r32/test/laps.json) · [腳本及量度方法](../../../evidence/web/evolution-20261231/r32/recipe/)。

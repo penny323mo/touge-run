@@ -1,0 +1,514 @@
+{
+  "final/shuto": {
+    "game": "2026-12-31T14:22:54Z",
+    "query": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "avg": 59.96,
+    "low1": 42.12,
+    "p95": 21,
+    "p99": 22,
+    "max": 202,
+    "over25": 5,
+    "over50": 2,
+    "shader_links": 0,
+    "frames": 22460,
+    "finish": 374614,
+    "rendered_ms": 374587,
+    "host_busy_mean_pct": 43.7,
+    "busy_over90": 4,
+    "swapout_mib": 0.0,
+    "quality_held": true,
+    "pacing_gate": true,
+    "wall_hits": 0,
+    "errors": [],
+    "edo_window": {
+      "start_ms": 231573,
+      "end_ms": 243259,
+      "samples": 696,
+      "max_ms": 119,
+      "over50": 1
+    },
+    "marks": {
+      "touge-engine": 677,
+      "touge-packs": 2035,
+      "touge-scene": 2161,
+      "touge-built": 2634,
+      "touge-warmed": 5028,
+      "touge-driving": 8028
+    },
+    "msaa": 2,
+    "render_scale": 1,
+    "penalty_ms": 0,
+    "peak_kmh": 158.41,
+    "stalls": [
+      {
+        "frame_end_ms": 36997,
+        "ms": 202,
+        "progress": 0.0949,
+        "samples": [
+          {
+            "utc_ms": "1798727570318",
+            "idle_pct": "63.9",
+            "free_pages": "48758",
+            "compressions": "0",
+            "decompressions": "757",
+            "swapins": "0",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 232934,
+        "ms": 119,
+        "progress": 0.6332,
+        "samples": [
+          {
+            "utc_ms": "1798727766493",
+            "idle_pct": "52.4",
+            "free_pages": "20779",
+            "compressions": "20794",
+            "decompressions": "5999",
+            "swapins": "20",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      }
+    ],
+    "pass": true
+  },
+  "final/shutoRev": {
+    "game": "2026-12-31T14:22:54Z",
+    "query": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&dir=rev",
+    "avg": 59.97,
+    "low1": 42.63,
+    "p95": 21,
+    "p99": 22,
+    "max": 135,
+    "over25": 8,
+    "over50": 2,
+    "shader_links": 0,
+    "frames": 22467,
+    "finish": 374634,
+    "rendered_ms": 374653,
+    "host_busy_mean_pct": 69.46,
+    "busy_over90": 193,
+    "swapout_mib": 0.0,
+    "quality_held": true,
+    "pacing_gate": true,
+    "wall_hits": 0,
+    "errors": [],
+    "edo_window": {
+      "start_ms": 135607,
+      "end_ms": 146278,
+      "samples": 636,
+      "max_ms": 95,
+      "over50": 1
+    },
+    "marks": {
+      "touge-engine": 863,
+      "touge-packs": 2266,
+      "touge-scene": 2420,
+      "touge-built": 2985,
+      "touge-warmed": 5849,
+      "touge-driving": 8846
+    },
+    "msaa": 2,
+    "render_scale": 1,
+    "penalty_ms": 0,
+    "peak_kmh": 158.14,
+    "stalls": [
+      {
+        "frame_end_ms": 139500,
+        "ms": 95,
+        "progress": 0.3512,
+        "samples": [
+          {
+            "utc_ms": "1798728452946",
+            "idle_pct": "0.0",
+            "free_pages": "28500",
+            "compressions": "33797",
+            "decompressions": "47725",
+            "swapins": "4",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 240756,
+        "ms": 135,
+        "progress": 0.6306,
+        "samples": [
+          {
+            "utc_ms": "1798728553595",
+            "idle_pct": "0.2",
+            "free_pages": "33672",
+            "compressions": "12686",
+            "decompressions": "14249",
+            "swapins": "0",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      }
+    ],
+    "pass": true
+  },
+  "final/shutoWet": {
+    "game": "2026-12-31T14:22:54Z",
+    "query": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "avg": 60.0,
+    "low1": 43.95,
+    "p95": 21,
+    "p99": 22,
+    "max": 32,
+    "over25": 1,
+    "over50": 0,
+    "shader_links": 0,
+    "frames": 22571,
+    "finish": 376056,
+    "rendered_ms": 376187,
+    "host_busy_mean_pct": 57.46,
+    "busy_over90": 0,
+    "swapout_mib": 0.0,
+    "quality_held": true,
+    "pacing_gate": true,
+    "wall_hits": 0,
+    "errors": [],
+    "edo_window": {
+      "start_ms": 232525,
+      "end_ms": 244225,
+      "samples": 702,
+      "max_ms": 25,
+      "over50": 0
+    },
+    "marks": {
+      "touge-engine": 809,
+      "touge-packs": 2231,
+      "touge-scene": 2384,
+      "touge-built": 2910,
+      "touge-warmed": 6733,
+      "touge-driving": 9754
+    },
+    "msaa": 2,
+    "render_scale": 1,
+    "penalty_ms": 0,
+    "peak_kmh": 157.99,
+    "stalls": [],
+    "pass": true
+  },
+  "g2/shuto": {
+    "game": "2026-12-31T13:33:55Z",
+    "query": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "avg": 59.97,
+    "low1": 42.18,
+    "p95": 21,
+    "p99": 22,
+    "max": 160,
+    "over25": 6,
+    "over50": 1,
+    "shader_links": 0,
+    "frames": 22464,
+    "finish": 374613,
+    "rendered_ms": 374569,
+    "host_busy_mean_pct": 51.84,
+    "busy_over90": 0,
+    "swapout_mib": 0.0,
+    "quality_held": true,
+    "pacing_gate": true,
+    "wall_hits": 0,
+    "errors": [],
+    "edo_window": {
+      "start_ms": 231603,
+      "end_ms": 243289,
+      "samples": 693,
+      "max_ms": 160,
+      "over50": 1
+    },
+    "marks": {
+      "touge-engine": 777,
+      "touge-packs": 8970,
+      "touge-scene": 9106,
+      "touge-built": 9579,
+      "touge-warmed": 18565,
+      "touge-driving": 21564
+    },
+    "msaa": 2,
+    "render_scale": 1,
+    "penalty_ms": 0,
+    "peak_kmh": 158.21,
+    "stalls": [
+      {
+        "frame_end_ms": 236661,
+        "ms": 160,
+        "progress": 0.6442,
+        "samples": [
+          {
+            "utc_ms": "1798725607380",
+            "idle_pct": "49.4",
+            "free_pages": "17489",
+            "compressions": "1148",
+            "decompressions": "7587",
+            "swapins": "0",
+            "swapouts": "0",
+            "pageouts": "0"
+          },
+          {
+            "utc_ms": "1798725608380",
+            "idle_pct": "55.1",
+            "free_pages": "21955",
+            "compressions": "2802",
+            "decompressions": "3707",
+            "swapins": "0",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      }
+    ],
+    "pass": true
+  },
+  "g2/shutoRev": {
+    "game": "2026-12-31T13:33:55Z",
+    "query": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&dir=rev",
+    "avg": 59.95,
+    "low1": 41.37,
+    "p95": 21,
+    "p99": 22,
+    "max": 181,
+    "over25": 10,
+    "over50": 5,
+    "shader_links": 0,
+    "frames": 22461,
+    "finish": 374630,
+    "rendered_ms": 374674,
+    "host_busy_mean_pct": 41.85,
+    "busy_over90": 0,
+    "swapout_mib": 703.62,
+    "quality_held": true,
+    "pacing_gate": true,
+    "wall_hits": 0,
+    "errors": [],
+    "edo_window": {
+      "start_ms": 135611,
+      "end_ms": 146244,
+      "samples": 638,
+      "max_ms": 22,
+      "over50": 0
+    },
+    "marks": {
+      "touge-engine": 807,
+      "touge-packs": 9011,
+      "touge-scene": 9142,
+      "touge-built": 9586,
+      "touge-warmed": 12038,
+      "touge-driving": 15041
+    },
+    "msaa": 2,
+    "render_scale": 1,
+    "penalty_ms": 0,
+    "peak_kmh": 158.14,
+    "stalls": [
+      {
+        "frame_end_ms": 153229,
+        "ms": 64,
+        "progress": 0.3881,
+        "samples": [
+          {
+            "utc_ms": "1798726332220",
+            "idle_pct": "41.4",
+            "free_pages": "19550",
+            "compressions": "53917",
+            "decompressions": "14406",
+            "swapins": "3",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 233111,
+        "ms": 181,
+        "progress": 0.6086,
+        "samples": [
+          {
+            "utc_ms": "1798726411708",
+            "idle_pct": "66.2",
+            "free_pages": "13707",
+            "compressions": "1225",
+            "decompressions": "6655",
+            "swapins": "4",
+            "swapouts": "0",
+            "pageouts": "0"
+          },
+          {
+            "utc_ms": "1798726412710",
+            "idle_pct": "52.1",
+            "free_pages": "18199",
+            "compressions": "12171",
+            "decompressions": "17082",
+            "swapins": "0",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 288760,
+        "ms": 63,
+        "progress": 0.7601,
+        "samples": [
+          {
+            "utc_ms": "1798726468044",
+            "idle_pct": "63.9",
+            "free_pages": "13851",
+            "compressions": "14759",
+            "decompressions": "9171",
+            "swapins": "20",
+            "swapouts": "0",
+            "pageouts": "0"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 306126,
+        "ms": 60,
+        "progress": 0.8099,
+        "samples": [
+          {
+            "utc_ms": "1798726485164",
+            "idle_pct": "49.2",
+            "free_pages": "11397",
+            "compressions": "43575",
+            "decompressions": "14795",
+            "swapins": "8",
+            "swapouts": "1724",
+            "pageouts": "36"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      },
+      {
+        "frame_end_ms": 306180,
+        "ms": 54,
+        "progress": 0.8109,
+        "samples": [
+          {
+            "utc_ms": "1798726485164",
+            "idle_pct": "49.2",
+            "free_pages": "11397",
+            "compressions": "43575",
+            "decompressions": "14795",
+            "swapins": "8",
+            "swapouts": "1724",
+            "pageouts": "36"
+          }
+        ],
+        "webgl_events_within_750ms": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        }
+      }
+    ],
+    "pass": true
+  },
+  "g2/shutoWet": {
+    "game": "2026-12-31T13:33:55Z",
+    "query": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "avg": 60.0,
+    "low1": 43.54,
+    "p95": 21,
+    "p99": 22,
+    "max": 32,
+    "over25": 2,
+    "over50": 0,
+    "shader_links": 0,
+    "frames": 22573,
+    "finish": 376057,
+    "rendered_ms": 376222,
+    "host_busy_mean_pct": 46.87,
+    "busy_over90": 0,
+    "swapout_mib": 0.0,
+    "quality_held": true,
+    "pacing_gate": true,
+    "wall_hits": 0,
+    "errors": [],
+    "edo_window": {
+      "start_ms": 232557,
+      "end_ms": 244257,
+      "samples": 702,
+      "max_ms": 23,
+      "over50": 0
+    },
+    "marks": {
+      "touge-engine": 829,
+      "touge-packs": 9028,
+      "touge-scene": 9154,
+      "touge-built": 9618,
+      "touge-warmed": 29220,
+      "touge-driving": 32236
+    },
+    "msaa": 2,
+    "render_scale": 1,
+    "penalty_ms": 0,
+    "peak_kmh": 158.01,
+    "stalls": [],
+    "pass": true
+  }
+}

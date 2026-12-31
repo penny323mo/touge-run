@@ -1,0 +1,103 @@
+{
+  "excluded_for_wrong_url": [
+    "base-18-clear-2.json"
+  ],
+  "millis": {
+    "chromium-TRK-15": {
+      "base": {
+        "n": 3,
+        "median": {
+          "engine": 663,
+          "load": 8462,
+          "scene": 961,
+          "warm": 2111,
+          "countdown": 3016,
+          "drive": 15292
+        }
+      },
+      "512": {
+        "n": 3,
+        "median": {
+          "engine": 711,
+          "load": 5434,
+          "scene": 1048,
+          "warm": 2381,
+          "countdown": 2999,
+          "drive": 12676
+        }
+      }
+    },
+    "chromium-TRK-18": {
+      "base": {
+        "n": 3,
+        "median": {
+          "engine": 747,
+          "load": 8877,
+          "scene": 790,
+          "warm": 2244,
+          "countdown": 3016,
+          "drive": 15670
+        }
+      },
+      "512": {
+        "n": 3,
+        "median": {
+          "engine": 864,
+          "load": 5897,
+          "scene": 841,
+          "warm": 2269,
+          "countdown": 2999,
+          "drive": 13170
+        }
+      }
+    },
+    "webkit-TRK-15": {
+      "base": {
+        "n": 1,
+        "median": {
+          "engine": 639,
+          "load": 8233,
+          "scene": 814,
+          "warm": 2613,
+          "countdown": 3001,
+          "drive": 15300
+        }
+      },
+      "512": {
+        "n": 1,
+        "median": {
+          "engine": 646,
+          "load": 1307,
+          "scene": 802,
+          "warm": 2689,
+          "countdown": 3017,
+          "drive": 8461
+        }
+      }
+    },
+    "webkit-TRK-18": {
+      "base": {
+        "n": 3,
+        "median": {
+          "engine": 724,
+          "load": 8724,
+          "scene": 631,
+          "warm": 3866,
+          "countdown": 2999,
+          "drive": 16841
+        }
+      },
+      "512": {
+        "n": 3,
+        "median": {
+          "engine": 671,
+          "load": 1369,
+          "scene": 610,
+          "warm": 2451,
+          "countdown": 3004,
+          "drive": 8056
+        }
+      }
+    }
+  }
+}

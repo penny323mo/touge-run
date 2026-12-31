@@ -1,0 +1,31 @@
+{
+  "camera": "[X: (0.153597, 0.0, -0.988134), Y: (-0.147338, 0.988821, -0.022902), Z: (0.977087, 0.149107, 0.15188), O: (-1516.415, 17.207, -294.6079)]",
+  "car": "[X: (0.153604, 0.0, -0.988133), Y: (0.007361, 0.999972, 0.001144), Z: (0.988106, -0.007449, 0.153594), O: (-1522.146, 14.557, -295.4987)]",
+  "cover": 0.0,
+  "dome_grid": "(72.0, 48.0)",
+  "fov": 58.0,
+  "hash": "5d669cfb465a48285ebf1bd7ba7ca89e3afcd171b8cf433d6a9d46fd81d44fcb",
+  "msaa": 2,
+  "pitch_m": 4.0065373755787,
+  "reverse": false,
+  "road_m": 1620.0,
+  "road_right": "(0.153604, -0.988133)",
+  "sample": 810,
+  "scale": 1.0,
+  "scene": {
+    "build_id": "C1-g3-3fa4ea294dea",
+    "built_utc": "2026-12-31T13:34:53Z",
+    "commit": "dev-C1-g3",
+    "dirty": true,
+    "godot": "4.7.2-stable (official)",
+    "mode": "development",
+    "pack_dir": "",
+    "version": "0.1.0-m0"
+  },
+  "shelter": true,
+  "size": "(1584, 732)",
+  "station_m": 1620.06940166113,
+  "time": "day",
+  "track": "TRK-18",
+  "weather": "clear"
+}

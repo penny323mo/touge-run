@@ -1,0 +1,390 @@
+{
+  "images": {
+    "g0/TRK-18-day-clear-fwd-10445.png": "384e5bfaeeaff508eca7d20bcd40f34e278c710a1e56f847ac500d2c9205d4ed",
+    "g0/TRK-18-day-clear-fwd-11465.png": "c03b50ec5062947f0e3c33c95cf1ece6a9c218f3c683c7f9f786b526ba79f423",
+    "g0/TRK-18-day-clear-fwd-12020.png": "b9e76a588ef6f48d5b437ca4e8354d4008e0c1a0eb3b0fbb3825dd342ce693e2",
+    "g0/TRK-18-day-clear-fwd-12590.png": "50de64b6de6fcba732ef873f51996a8d423b2d101e44a43bb7f81f6607072186",
+    "g0/TRK-18-day-clear-fwd-1620.png": "e3a2c72c9c15a4b1ca5565646b9c573c41492020bb0bfcee99b2b23a243f5dbd",
+    "g0/TRK-18-day-clear-fwd-835.png": "a46437f4fdd18da25a8ecdaa60204e79a8d7f8d1beb9b57ab0e133b6bb4da03a",
+    "g0/TRK-18-day-clear-fwd-8844.png": "bbaba1d9dfce5a564b004b950d6bd07403b0e564591630a749541494c19b4194",
+    "g0/TRK-18-day-clear-fwd-9290.png": "067e03142d2e37cea1924002755ba2ab4859b16827ab2bbada1263adaa6e30b7",
+    "g0/TRK-18-night-rain-fwd-12020.png": "42d2af2a9f10e53de4900a1d00cca2202cbec4a8b176d76ce89437c5bd7f6fd8",
+    "g0/TRK-18-night-rain-fwd-12590.png": "7d56306fd2f0498c2764e232b860751f57374fbf5e81cb2324882b181c4643fd",
+    "g0/TRK-18-night-rain-fwd-8844.png": "9c83a5572e1a6b2d76c3d871ad555c9394ddd90cab6952a659a8b1486f79562d",
+    "g1/TRK-18-night-rain-fwd-6390.png": "6b08a2a594cf5f005592b4d30bbaf32f6cdfa17a0fd9a96fa707b7969d5be0c4",
+    "g1/TRK-18-night-rain-fwd-8070.png": "41c9456654a1393d34546a5c6eae4737746194329a9f3d8196387d6618627d69",
+    "g1/TRK-18-night-rain-fwd-835.png": "27219b9083220f7f53a9aa7c8138b55f36d9954fd45af17b4366ed329af9b50e",
+    "g2/TRK-18-day-clear-fwd-12020.png": "1d3618aefc0eaa1084609b26e365a50c3453d7dcbb54321463d91a3d5479ea2d",
+    "g2/TRK-18-day-clear-fwd-12590.png": "a60fb3a47114b88a801bfc9ccfa53ffaddde9dddb8d31f7bab208564de3c0d3c",
+    "g2/TRK-18-day-clear-fwd-13460.png": "9702065d88a6f70f3b247fec68e35eb1dabb61dd21fe313ffdd90f57632989f8",
+    "g2/TRK-18-day-clear-fwd-8844.png": "65f136dcef3412d9385aca24b50abc5ccae28a57cd74c390febc3f435b7c954c",
+    "g2/TRK-18-day-clear-fwd-9290.png": "f06c05e5fa344549d0bbbf40a8601bca94d6e1d67e8c147f94e161a656e5cee4",
+    "g2/TRK-18-night-rain-fwd-12020.png": "1536143afcac5bb8c520af172d25376b8232de14cb2bd0dab3497f7d656ce49b",
+    "g2/TRK-18-night-rain-fwd-12590.png": "e0a80669c7bca70c602a66b85313a25e55558564b8f26354e8b1c9b6d0d2901f",
+    "g2/TRK-18-night-rain-fwd-8844.png": "b945bbb8d6ae86966af968710751dc66ee02f7b826ce16d4759569ac7a9fa403",
+    "g3/TRK-18-dawn-clear-fwd-835.png": "d1a29a3c1a07325ac389b2549f8168c89124046127159c943862fa9ac0c7bf0e",
+    "g3/TRK-18-day-clear-fwd-10445.png": "4d231d0096a6c1d68baf52895aaf92df7a9792810ab9107f3c5a4dbf69ea070f",
+    "g3/TRK-18-day-clear-fwd-11465.png": "f43a86b3a4c5cc9383221ba5691508239220af03f60aa83f3d700ea338e47765",
+    "g3/TRK-18-day-clear-fwd-12020.png": "687759ecd342f89c5e12c3f8c7e6a70c555dd4452b90cab7389083a4339addfb",
+    "g3/TRK-18-day-clear-fwd-12590.png": "fe5106292b0387886ee09306c9de2663dfec9a7c3ac44cf7cb8792ac2323d5c6",
+    "g3/TRK-18-day-clear-fwd-13460.png": "1d2b95ac09547601ef14cd4aee716a626cb9ee00e19def8e65983c454b873d35",
+    "g3/TRK-18-day-clear-fwd-1620.png": "5d669cfb465a48285ebf1bd7ba7ca89e3afcd171b8cf433d6a9d46fd81d44fcb",
+    "g3/TRK-18-day-clear-fwd-835.png": "9cc2822a23d2e9fc76732a303927f3fbfa8197d0dd058ad9d9281498d37781da",
+    "g3/TRK-18-day-clear-fwd-8844.png": "96af4014b9e43d4a50aae74cb335f2e66b1f19caa30c8958816ac988b52c0904",
+    "g3/TRK-18-day-clear-fwd-9290.png": "6630cd5dc2e3a7a95da3f887b0027116d4d754dce98d57ffed32f4b4a00fb4b3",
+    "g3/TRK-18-dusk-clear-rev-8844.png": "323ca0c2a35fbae695cc52bfd93a87435f1d4862e67f607d86be2221f68ecb16",
+    "g3/TRK-18-night-rain-fwd-6390.png": "d197546266e15d9de71b89a8d378cb2f570abf21a3d51de32c3dd8179cbb6cd0",
+    "g3/TRK-18-night-rain-fwd-8070.png": "163805e3f1ddffc757bee1281ced82b5f18f80d82e78844bbca3efb06d6e7634",
+    "g3/TRK-18-night-rain-fwd-835.png": "dc774561b5a4da9d778120ac5c205dc4f095f52c6a476b725d434533fdf8808d",
+    "g4/TRK-18-dawn-clear-fwd-835.png": "68cc806eddb3dacf918774258fe2bdb620efbbe1885b3ec9f580e67abe0cad83",
+    "g4/TRK-18-day-clear-fwd-10445.png": "a755753c93f027d1092d246a3b879da0a54c16d0e1eea8124d02188e62861491",
+    "g4/TRK-18-day-clear-fwd-11465.png": "65ad2593ff4792cd890322f77e32be4a0e245d6da3a4e43bb5d8311b0ca1507e",
+    "g4/TRK-18-day-clear-fwd-12020.png": "af57498e827b10f9dc4f91658cd4f1eb6a804726bd87831a6b738035e52842e9",
+    "g4/TRK-18-day-clear-fwd-12590.png": "548e9c43de8f195400220c6c5536242d3a7c8e2500c404288c6f7db94884f72c",
+    "g4/TRK-18-day-clear-fwd-13460.png": "f2e5c62b425896de5d02e5484ebf637f1ea72c4c307c0559f0839171695a3cdf",
+    "g4/TRK-18-day-clear-fwd-1620.png": "87511ca3505709878cdd883a51e002c02361df488a6d08aa132fe63eec34854f",
+    "g4/TRK-18-day-clear-fwd-835.png": "be90ee829fa413234e52acf4aca7eefb7fb5df14e6750795ecab11f094ffdb71",
+    "g4/TRK-18-day-clear-fwd-8844.png": "4c88a0a4e064b29cf0af6e2941bbf2c3b5fa3e70dc6dad8b0e76419b4cb968f1",
+    "g4/TRK-18-day-clear-fwd-9290.png": "610ae5c75ca7f6ade312c1a75687a9fba350510c31959c46860fce3bc74668db",
+    "g4/TRK-18-dusk-clear-rev-8844.png": "6a5313a17dcf796742f51a37995931b269c4b96e7d011219ccc598e96647941a",
+    "g4/TRK-18-night-rain-fwd-12020.png": "855cd365dd02dc8ffabc4fb5c17d175c5336e5e9cdbd84615c4e116f7213f6f5",
+    "g4/TRK-18-night-rain-fwd-12590.png": "36b31dadfacb829bb0107857c57c06a673eab572913fca99741e30a77b1a54b1",
+    "g4/TRK-18-night-rain-fwd-6390.png": "810b04dcd1b09abf6eb593b135546ab0f2f4cbc32664da52968af684a18010d7",
+    "g4/TRK-18-night-rain-fwd-8070.png": "8ee1401d9c52d0823da0317f8c922d18ca00d565a63b75e159f6bd01b8486a35",
+    "g4/TRK-18-night-rain-fwd-835.png": "55e3167be68d4fda8cada0640593fea486549ad4d8f615591e7ad42598c65102",
+    "g4/TRK-18-night-rain-fwd-8844.png": "01894dac7b6e445ad139a885fa2141d88b12848ba727bfc1f83e83c60115f768"
+  },
+  "checks": [
+    {
+      "frame": "TRK-18-day-clear-fwd-9290",
+      "polygon": [
+        [
+          0,
+          399
+        ],
+        [
+          274,
+          355
+        ],
+        [
+          274,
+          411
+        ],
+        [
+          0,
+          526
+        ]
+      ],
+      "pixels": 25107,
+      "sRGB_8bit": {
+        "g2": {
+          "p10_p50_p90": [
+            46.15,
+            217.7,
+            244.0
+          ],
+          "near_white": 0.35253,
+          "near_black": 0.0,
+          "red": 0.36743,
+          "changed_12_levels": 0.0
+        },
+        "g3": {
+          "p10_p50_p90": [
+            35.3,
+            191.78,
+            220.78
+          ],
+          "near_white": 0.0,
+          "near_black": 0.0,
+          "red": 0.36556,
+          "changed_12_levels": 0.7392
+        },
+        "g4": {
+          "p10_p50_p90": [
+            44.66,
+            215.71,
+            221.49
+          ],
+          "near_white": 0.0,
+          "near_black": 0.0,
+          "red": 0.36388,
+          "changed_12_levels": 0.41562
+        }
+      }
+    },
+    {
+      "frame": "TRK-18-day-clear-fwd-12020",
+      "polygon": [
+        [
+          2,
+          420
+        ],
+        [
+          286,
+          326
+        ],
+        [
+          286,
+          364
+        ],
+        [
+          2,
+          553
+        ]
+      ],
+      "pixels": 24330,
+      "sRGB_8bit": {
+        "g2": {
+          "p10_p50_p90": [
+            25.3,
+            55.03,
+            240.71
+          ],
+          "near_white": 0.41587,
+          "near_black": 0.0,
+          "red": 0.16679,
+          "changed_12_levels": 0.0
+        },
+        "g3": {
+          "p10_p50_p90": [
+            10.42,
+            53.86,
+            81.36
+          ],
+          "near_white": 0.0,
+          "near_black": 4e-05,
+          "red": 0.0,
+          "changed_12_levels": 0.60349
+        },
+        "g4": {
+          "p10_p50_p90": [
+            25.3,
+            54.72,
+            184.63
+          ],
+          "near_white": 0.0,
+          "near_black": 0.0,
+          "red": 0.17065,
+          "changed_12_levels": 0.60341
+        }
+      }
+    },
+    {
+      "frame": "TRK-18-day-clear-fwd-13460",
+      "polygon": [
+        [
+          0,
+          441
+        ],
+        [
+          280,
+          349
+        ],
+        [
+          280,
+          422
+        ],
+        [
+          0,
+          553
+        ]
+      ],
+      "pixels": 25921,
+      "sRGB_8bit": {
+        "g2": {
+          "p10_p50_p90": [
+            25.24,
+            234.78,
+            234.78
+          ],
+          "near_white": 0.00856,
+          "near_black": 0.0,
+          "red": 0.22677,
+          "changed_12_levels": 0.0
+        },
+        "g3": {
+          "p10_p50_p90": [
+            2.55,
+            28.87,
+            28.87
+          ],
+          "near_white": 0.0,
+          "near_black": 0.2378,
+          "red": 0.0,
+          "changed_12_levels": 0.84966
+        },
+        "g4": {
+          "p10_p50_p90": [
+            19.98,
+            135.22,
+            136.79
+          ],
+          "near_white": 0.0,
+          "near_black": 0.0,
+          "red": 0.01651,
+          "changed_12_levels": 0.84943
+        }
+      }
+    },
+    {
+      "frame": "TRK-18-day-clear-fwd-8844",
+      "polygon": [
+        [
+          296,
+          22
+        ],
+        [
+          538,
+          152
+        ],
+        [
+          538,
+          314
+        ],
+        [
+          296,
+          416
+        ]
+      ],
+      "pixels": 67393,
+      "sRGB_8bit": {
+        "g3": {
+          "p10_p50_p90": [
+            72.26,
+            144.97,
+            161.97
+          ],
+          "near_white": 0.0,
+          "near_black": 0.0,
+          "red": 0.0,
+          "changed_12_levels": 0.0
+        },
+        "g4": {
+          "p10_p50_p90": [
+            37.01,
+            83.94,
+            104.78
+          ],
+          "near_white": 0.0,
+          "near_black": 0.0,
+          "red": 0.0,
+          "changed_12_levels": 0.99338
+        }
+      }
+    },
+    {
+      "frame": "TRK-18-night-rain-fwd-6390",
+      "polygon": [
+        [
+          1264,
+          79
+        ],
+        [
+          1557,
+          65
+        ],
+        [
+          1557,
+          197
+        ],
+        [
+          1264,
+          197
+        ]
+      ],
+      "pixels": 36472,
+      "sRGB_8bit": {
+        "g1": {
+          "p10_p50_p90": [
+            1.0,
+            1.0,
+            39.43
+          ],
+          "near_white": 0.0,
+          "near_black": 0.84574,
+          "red": 0.0,
+          "changed_12_levels": 0.0
+        },
+        "g3": {
+          "p10_p50_p90": [
+            8.88,
+            16.26,
+            39.43
+          ],
+          "near_white": 0.0,
+          "near_black": 0.04305,
+          "red": 0.0,
+          "changed_12_levels": 0.8248
+        },
+        "g4": {
+          "p10_p50_p90": [
+            8.88,
+            16.26,
+            39.43
+          ],
+          "near_white": 0.0,
+          "near_black": 0.04242,
+          "red": 0.0,
+          "changed_12_levels": 0.82984
+        }
+      }
+    },
+    {
+      "frame": "TRK-18-night-rain-fwd-835",
+      "polygon": [
+        [
+          1301,
+          268
+        ],
+        [
+          1543,
+          223
+        ],
+        [
+          1543,
+          316
+        ],
+        [
+          1301,
+          307
+        ]
+      ],
+      "pixels": 15946,
+      "sRGB_8bit": {
+        "g1": {
+          "p10_p50_p90": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "near_white": 0.0,
+          "near_black": 0.95077,
+          "red": 0.0,
+          "changed_12_levels": 0.0
+        },
+        "g3": {
+          "p10_p50_p90": [
+            12.6,
+            18.11,
+            25.56
+          ],
+          "near_white": 0.0,
+          "near_black": 0.01022,
+          "red": 0.0,
+          "changed_12_levels": 0.9482
+        },
+        "g4": {
+          "p10_p50_p90": [
+            12.6,
+            18.26,
+            25.27
+          ],
+          "near_white": 0.0,
+          "near_black": 0.00916,
+          "red": 0.0,
+          "changed_12_levels": 0.94782
+        }
+      }
+    }
+  ]
+}

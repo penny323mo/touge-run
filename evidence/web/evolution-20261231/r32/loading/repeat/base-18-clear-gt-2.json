@@ -1,0 +1,79 @@
+{
+  "race": "base-18-clear-gt-2",
+  "engine": "webkit",
+  "version": "27.2",
+  "q": "?track=TRK-18&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+  "track": "TRK-18",
+  "car": "gt",
+  "build": "2026-12-31T14:16:05Z",
+  "quality": {
+    "fx": true,
+    "glow": false,
+    "msaa": 2,
+    "render_scale": 1,
+    "shadows": false
+  },
+  "speed": 31.52,
+  "canvas": [
+    2532,
+    1170
+  ],
+  "marks": {
+    "engine": 724,
+    "packs": 9448,
+    "scene": 9580,
+    "built": 10079,
+    "warmed": 12623,
+    "driving": 15627
+  },
+  "requests": [
+    [
+      "g_uncommit_1798726565647988000.pck",
+      61,
+      139,
+      25642112,
+      25642112
+    ],
+    [
+      "city.pck",
+      885,
+      895,
+      4348916,
+      4348916
+    ],
+    [
+      "course_trk18.pck",
+      2057,
+      2103,
+      28684588,
+      28684588
+    ]
+  ],
+  "stages": {
+    "engine": 724,
+    "load": 8724,
+    "scene": 631,
+    "warm": 2544,
+    "countdown": 3004,
+    "drive": 15627
+  },
+  "errors": [],
+  "packs": [
+    [
+      "g_uncommit_1798726565647988000.pck",
+      200
+    ],
+    [
+      "city.pck",
+      200
+    ],
+    [
+      "course_trk18.pck",
+      200
+    ]
+  ],
+  "consolePacks": [
+    "[packs] city: 4348916 bytes",
+    "[packs] course_trk18: 28684588 bytes"
+  ]
+}

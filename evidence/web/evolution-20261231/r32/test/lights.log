@@ -1,0 +1,24 @@
+C1 physical 13846.59317 high 27.0643005371094 low -9.43920040130615 bores 1427 bridges 981
+C1 LIGHT day layers 4 lit trees 199
+C1 SCENE false deck 100 district 131 towers 51 tunnels 61
+C1 LIGHT day layers 4 lit trees 199
+C1 SCENE true deck 100 district 131 towers 51 tunnels 61
+C1 errors 0
+C1 physical 13846.59317 high 27.0643005371094 low -9.43920040130615 bores 1427 bridges 981
+C1 LIGHT dawn layers 4 lit trees 199
+C1 SCENE false deck 100 district 131 towers 51 tunnels 61
+C1 LIGHT dawn layers 4 lit trees 199
+C1 SCENE true deck 100 district 131 towers 51 tunnels 61
+C1 errors 0
+C1 physical 13846.59317 high 27.0643005371094 low -9.43920040130615 bores 1427 bridges 981
+C1 LIGHT dusk layers 4 lit trees 199
+C1 SCENE false deck 100 district 131 towers 51 tunnels 61
+C1 LIGHT dusk layers 4 lit trees 199
+C1 SCENE true deck 100 district 131 towers 51 tunnels 61
+C1 errors 0
+C1 physical 13846.59317 high 27.0643005371094 low -9.43920040130615 bores 1427 bridges 981
+C1 LIGHT night layers 4 lit trees 199
+C1 SCENE false deck 100 district 131 towers 51 tunnels 61
+C1 LIGHT night layers 4 lit trees 199
+C1 SCENE true deck 100 district 131 towers 51 tunnels 61
+C1 errors 0
