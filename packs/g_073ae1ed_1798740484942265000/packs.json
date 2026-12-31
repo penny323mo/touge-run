@@ -1,11 +1,19 @@
 {
+ "car_apex": 1024472,
  "car_coupe": 1194716,
+ "car_formula": 1144464,
+ "car_grandprix": 1217352,
  "car_hyper": 1183468,
+ "car_kart": 1053704,
  "car_liner": 1222988,
+ "car_moto": 1333944,
  "car_muscle": 1151664,
  "car_pod": 1215860,
+ "car_roadster": 908356,
  "car_sedan": 1213388,
+ "car_sprint": 959856,
  "car_tofu": 473244,
+ "car_vector": 987648,
  "city": 4348916,
  "course_trk01l": 2271748,
  "course_trk02": 894292,
@@ -30,7 +38,7 @@
  "course_trk15": 26825940,
  "course_trk16": 15057456,
  "course_trk17": 11980448,
- "course_trk18": 28684588,
+ "course_trk18": 29187244,
  "snow": 1399348,
  "traffic": 581312
 }

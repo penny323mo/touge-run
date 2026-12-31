@@ -1,14 +1,14 @@
 {
-  "build_id": "0.1.0-m0+5f1cae89",
-  "commit": "5f1cae894e28ed40218c1d45f81bd19a1136f3af",
+  "build_id": "0.1.0-m0+073ae1ed",
+  "commit": "073ae1ed691ddd16bd99b620a5493fbeae3e02d1",
   "dirty_tracked_files": 0,
   "untracked_input_files": 0,
-  "built_utc": "2026-12-31T15:26:05Z",
+  "built_utc": "2026-12-31T18:08:04Z",
   "godot": "4.7.2.stable.official.ed1daf0bf",
   "export_mode": "release",
   "preset": "Web (single-thread, Compatibility/WebGL2)",
-  "build_sha256": "07bce230efc3f07dad5135bef62e04fbced0113b6328721a91de533a3a5f28c5",
-  "total_bytes": 783100531,
+  "build_sha256": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+  "total_bytes": 815881963,
   "files": [
     {
       "path": ".nojekyll",
@@ -34,6 +34,46 @@
       "path": "drive.html",
       "sha256": "d7fdc0bc97f4e5e4a1081e451daa116273939c0faee96cd0bfdd05785942cde0",
       "bytes": 8836
+    },
+    {
+      "path": "g_073ae1ed_1798740484942265000.apple-touch-icon.png",
+      "sha256": "e540ef8a0013de916678599048ae1caaf3f143a641d7d3ff8e8e51c29b3cf60c",
+      "bytes": 44320
+    },
+    {
+      "path": "g_073ae1ed_1798740484942265000.audio.position.worklet.js",
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+      "bytes": 2973
+    },
+    {
+      "path": "g_073ae1ed_1798740484942265000.audio.worklet.js",
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "bytes": 7298
+    },
+    {
+      "path": "g_073ae1ed_1798740484942265000.icon.png",
+      "sha256": "127be85f64697c5bb9640a73a1a3c1b4149fc44a5c3851ac90b2167b32bc745b",
+      "bytes": 154083
+    },
+    {
+      "path": "g_073ae1ed_1798740484942265000.js",
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+      "bytes": 279815
+    },
+    {
+      "path": "g_073ae1ed_1798740484942265000.pck",
+      "sha256": "c4162ded03e91659493e0000d87358d9c4eefc0cdc2b737131b1eb91838f9aa6",
+      "bytes": 25677816
+    },
+    {
+      "path": "g_073ae1ed_1798740484942265000.png",
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+      "bytes": 21443
+    },
+    {
+      "path": "g_073ae1ed_1798740484942265000.wasm",
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+      "bytes": 39514754
     },
     {
       "path": "g_5f1cae89_1798730765436348000.apple-touch-icon.png",
@@ -72,46 +112,6 @@
     },
     {
       "path": "g_5f1cae89_1798730765436348000.wasm",
-      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
-      "bytes": 39514754
-    },
-    {
-      "path": "g_b84efc53_1798726974558441000.apple-touch-icon.png",
-      "sha256": "e540ef8a0013de916678599048ae1caaf3f143a641d7d3ff8e8e51c29b3cf60c",
-      "bytes": 44320
-    },
-    {
-      "path": "g_b84efc53_1798726974558441000.audio.position.worklet.js",
-      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
-      "bytes": 2973
-    },
-    {
-      "path": "g_b84efc53_1798726974558441000.audio.worklet.js",
-      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-      "bytes": 7298
-    },
-    {
-      "path": "g_b84efc53_1798726974558441000.icon.png",
-      "sha256": "127be85f64697c5bb9640a73a1a3c1b4149fc44a5c3851ac90b2167b32bc745b",
-      "bytes": 154083
-    },
-    {
-      "path": "g_b84efc53_1798726974558441000.js",
-      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
-      "bytes": 279815
-    },
-    {
-      "path": "g_b84efc53_1798726974558441000.pck",
-      "sha256": "6d6fb112299b0b7cf121117782c474fb9460eadd873b4f4982188d9c49e5f199",
-      "bytes": 25642224
-    },
-    {
-      "path": "g_b84efc53_1798726974558441000.png",
-      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
-      "bytes": 21443
-    },
-    {
-      "path": "g_b84efc53_1798726974558441000.wasm",
       "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
       "bytes": 39514754
     },
@@ -1092,7 +1092,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "08a0e3d9d0556b7071498994b93f47a673f9db5b8768aceb14babc024d0ca4d7",
+      "sha256": "fe82fe6629236bed6e94820673b78a159d4e64a85a163bcb650fafbd0fc66f19",
       "bytes": 20168
     },
     {
@@ -1184,6 +1184,221 @@
       "path": "mandarin.html",
       "sha256": "2b1d5667331a4e9f07a8eb3c23f27d125cc06ad4e84e568ba055481afecc706d",
       "bytes": 12982
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_apex.pck",
+      "sha256": "ac8f92a0ae07d78bfc357cab5df34bc16644c037a6f7639755c959eeb230e86e",
+      "bytes": 1024472
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_coupe.pck",
+      "sha256": "14d7c5516b7c2adfdfd5c93f916863c8ce9117539d7db7dab208d9a36a37c29a",
+      "bytes": 1194716
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_formula.pck",
+      "sha256": "bbc26ef11a83db292739e63d5df32732a5b66e0ea15bcd7d0e565cf0752e7069",
+      "bytes": 1144464
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_grandprix.pck",
+      "sha256": "6bfe451ed35074e8892473e323873f8a09a6a6ee1243e605e4fa239a50633ec6",
+      "bytes": 1217352
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_hyper.pck",
+      "sha256": "fd7bd8bd930ee17162807e0ec9269b125aee40e61791557bafc912e9be330dc1",
+      "bytes": 1183468
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_kart.pck",
+      "sha256": "154ef670bdc298e914c413c7ad8245e57e6e2cbb3cb626b652c507e388a2e614",
+      "bytes": 1053704
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_liner.pck",
+      "sha256": "b5ea7e374a3217ce743654d99ed6d2a7587103bf18ce146c94988dfca95b73a8",
+      "bytes": 1222988
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_moto.pck",
+      "sha256": "92dbdd24fccd6fad7df2644682dd9ab716787b474a5683107d84c84f47e27fae",
+      "bytes": 1333944
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_muscle.pck",
+      "sha256": "17c1196ca4a275329fbc3cdb634095eed7d93d2a342b1036f0812e55a1f16d5e",
+      "bytes": 1151664
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_pod.pck",
+      "sha256": "b445950d5bdb5005af283bf41d3dc564fd5b47df540eba584cf672a50336171d",
+      "bytes": 1215860
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_roadster.pck",
+      "sha256": "955d9c945f324d412db217b6d97102dabf0d23afe1f9a8cc36f5326ce8013663",
+      "bytes": 908356
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_sedan.pck",
+      "sha256": "b8b4c8cfabcbba1789d8ea0ae9f3129fe0cffb6a0e1b9bf41f4897bcfabbe995",
+      "bytes": 1213388
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_sprint.pck",
+      "sha256": "4318bc27053a04a1b5df84710b17c66a8e93179b0afd810c77275007b634a235",
+      "bytes": 959856
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_tofu.pck",
+      "sha256": "3f19339d018048d6b41a99b2c2fd5d395c66cf733936b8e7f9a038511706c1dc",
+      "bytes": 473244
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/car_vector.pck",
+      "sha256": "72dfb1215d4f25204b3c35acd2233fee41d2ecf70bc91b304cf3b1084566ccc1",
+      "bytes": 987648
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/city.pck",
+      "sha256": "baf04b7d884b1e6e6604727499b79efce10f900b574d1f2c6682c1ff900b54cc",
+      "bytes": 4348916
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk01l.pck",
+      "sha256": "c94ce1017e2ae0eb500b095812a31aa36627d8b8defed2c67fecbde6625f077e",
+      "bytes": 2271748
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk02.pck",
+      "sha256": "ce8de88136b72c0192282161607fb0a63a678a4943494b06c9b789b621344d63",
+      "bytes": 894292
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk02l.pck",
+      "sha256": "063d9d525efde23ff9297361cd4079b63505f6d3eee3ffd768f258af5ee7a37c",
+      "bytes": 2615988
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk03.pck",
+      "sha256": "d5a3b74db8b099b4f8e131ae53810b764208401737fce4326d5cd38a123a06cf",
+      "bytes": 1019004
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk03l.pck",
+      "sha256": "9966503a7e55296d3f016a7e4f8659212410f89288911859fadd14e7f25a5151",
+      "bytes": 2127048
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk04.pck",
+      "sha256": "127ec2db73443d3f1774de8b63cd1c4b7b75ed5c874e2d0a5ca66fd35e8f9fc7",
+      "bytes": 582752
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk04l.pck",
+      "sha256": "ba6d3cb0295c72cb6056342f379b01bb1fdceb16f9563dabfad4a1026f81cd30",
+      "bytes": 1555388
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk05.pck",
+      "sha256": "59f6d46681a76adcc455c6c899422ff548c57169b65652a88a911302915997d5",
+      "bytes": 1038776
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk05l.pck",
+      "sha256": "ae1c5e2bf64a6bf15fcdf4097b540375b6cab423fdce3aac56f442b5a6b662ca",
+      "bytes": 2257124
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk06.pck",
+      "sha256": "535fababa58c62717670e4f082c1a37b3e17e694661b5e30905c6f3f6d23a8e4",
+      "bytes": 1097048
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk06l.pck",
+      "sha256": "29507f740a915689333ec1d27aae2b1e0e2fb917872dd6d09aa728e70d70767a",
+      "bytes": 2044052
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk07.pck",
+      "sha256": "ba94cbc36dfc300a7f4256ab807783d1a0140daad26abd4b57158c3d94fff505",
+      "bytes": 994968
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk07l.pck",
+      "sha256": "fe9c1ef91314d1e60695e0022ecbd17647d5c4b592a2b021392170f87199be48",
+      "bytes": 2426564
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk08.pck",
+      "sha256": "c1a4ddf54b30153984f8c0c15cf1299e172cfcb1d33d0e7dd38c46ad4ef700fa",
+      "bytes": 2232952
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk09.pck",
+      "sha256": "a16886f2a9a3963e5657ab4c26d0e3ba7a382dc3a356e963d93fb8401a4753fa",
+      "bytes": 1021976
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk10.pck",
+      "sha256": "b91726799cc71e3c151d08fa123d08655cce418f8e500420ceb478acaecac695",
+      "bytes": 765536
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk11.pck",
+      "sha256": "ebea1ebf6ad86bcf9b350d56dd7b09ca183f14c00ec5a90d6952c2d5547f926d",
+      "bytes": 1076440
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk12.pck",
+      "sha256": "0540d4136bf07a670451d4d6e8821eebe3901aba0db60900adc111918623dd20",
+      "bytes": 987448
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk13.pck",
+      "sha256": "9f1649afc32919127e2168973d0c027e53c73cc44093453eeea41a41d94aa8cb",
+      "bytes": 1179032
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk14.pck",
+      "sha256": "a2cb4a7092381986beeae123b9fe49722792acdba8d25d1858bb7cdf9dd724eb",
+      "bytes": 1074764
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk15.pck",
+      "sha256": "38447abb735f8db86c2d04706cf4ca3b6d37ff773ff926f6faa71308b0199154",
+      "bytes": 26825940
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk16.pck",
+      "sha256": "311839ac884af1f8ecf8763899ab5828233a422345a8d4d58072ec9a41ee7d0a",
+      "bytes": 15057456
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk17.pck",
+      "sha256": "ff629abf960cf788beb03b7e9ddf69dee4ba949f79abd9acb40b4add53757c7f",
+      "bytes": 11980448
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/course_trk18.pck",
+      "sha256": "3d8f8d0a981fe3eb849d17138b4c647db9c535ed3fd78b3432205b79f1b34503",
+      "bytes": 29187244
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/packs.json",
+      "sha256": "17fb56a49f0f7f8c0fd02a815a8209c5e3d4e39ec612eda68e65a6f6bc772e3a",
+      "bytes": 1035
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/snow.pck",
+      "sha256": "b3cc36cf4cbe51095e8c45025b547f296c4f84bffdc70303d043e8e74b97df93",
+      "bytes": 1399348
+    },
+    {
+      "path": "packs/g_073ae1ed_1798740484942265000/traffic.pck",
+      "sha256": "7e558ebe0076475cb49026eb8a6a5824887d009b4da970f1cd58e5d57d29598c",
+      "bytes": 581312
     },
     {
       "path": "packs/g_5f1cae89_1798730765436348000/car_apex.pck",
@@ -1397,181 +1612,6 @@
     },
     {
       "path": "packs/g_5f1cae89_1798730765436348000/traffic.pck",
-      "sha256": "7e558ebe0076475cb49026eb8a6a5824887d009b4da970f1cd58e5d57d29598c",
-      "bytes": 581312
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/car_coupe.pck",
-      "sha256": "14d7c5516b7c2adfdfd5c93f916863c8ce9117539d7db7dab208d9a36a37c29a",
-      "bytes": 1194716
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/car_hyper.pck",
-      "sha256": "fd7bd8bd930ee17162807e0ec9269b125aee40e61791557bafc912e9be330dc1",
-      "bytes": 1183468
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/car_liner.pck",
-      "sha256": "b5ea7e374a3217ce743654d99ed6d2a7587103bf18ce146c94988dfca95b73a8",
-      "bytes": 1222988
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/car_muscle.pck",
-      "sha256": "17c1196ca4a275329fbc3cdb634095eed7d93d2a342b1036f0812e55a1f16d5e",
-      "bytes": 1151664
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/car_pod.pck",
-      "sha256": "b445950d5bdb5005af283bf41d3dc564fd5b47df540eba584cf672a50336171d",
-      "bytes": 1215860
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/car_sedan.pck",
-      "sha256": "b8b4c8cfabcbba1789d8ea0ae9f3129fe0cffb6a0e1b9bf41f4897bcfabbe995",
-      "bytes": 1213388
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/car_tofu.pck",
-      "sha256": "3f19339d018048d6b41a99b2c2fd5d395c66cf733936b8e7f9a038511706c1dc",
-      "bytes": 473244
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/city.pck",
-      "sha256": "baf04b7d884b1e6e6604727499b79efce10f900b574d1f2c6682c1ff900b54cc",
-      "bytes": 4348916
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk01l.pck",
-      "sha256": "c94ce1017e2ae0eb500b095812a31aa36627d8b8defed2c67fecbde6625f077e",
-      "bytes": 2271748
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk02.pck",
-      "sha256": "ce8de88136b72c0192282161607fb0a63a678a4943494b06c9b789b621344d63",
-      "bytes": 894292
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk02l.pck",
-      "sha256": "063d9d525efde23ff9297361cd4079b63505f6d3eee3ffd768f258af5ee7a37c",
-      "bytes": 2615988
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk03.pck",
-      "sha256": "d5a3b74db8b099b4f8e131ae53810b764208401737fce4326d5cd38a123a06cf",
-      "bytes": 1019004
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk03l.pck",
-      "sha256": "9966503a7e55296d3f016a7e4f8659212410f89288911859fadd14e7f25a5151",
-      "bytes": 2127048
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk04.pck",
-      "sha256": "127ec2db73443d3f1774de8b63cd1c4b7b75ed5c874e2d0a5ca66fd35e8f9fc7",
-      "bytes": 582752
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk04l.pck",
-      "sha256": "ba6d3cb0295c72cb6056342f379b01bb1fdceb16f9563dabfad4a1026f81cd30",
-      "bytes": 1555388
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk05.pck",
-      "sha256": "59f6d46681a76adcc455c6c899422ff548c57169b65652a88a911302915997d5",
-      "bytes": 1038776
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk05l.pck",
-      "sha256": "ae1c5e2bf64a6bf15fcdf4097b540375b6cab423fdce3aac56f442b5a6b662ca",
-      "bytes": 2257124
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk06.pck",
-      "sha256": "535fababa58c62717670e4f082c1a37b3e17e694661b5e30905c6f3f6d23a8e4",
-      "bytes": 1097048
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk06l.pck",
-      "sha256": "29507f740a915689333ec1d27aae2b1e0e2fb917872dd6d09aa728e70d70767a",
-      "bytes": 2044052
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk07.pck",
-      "sha256": "ba94cbc36dfc300a7f4256ab807783d1a0140daad26abd4b57158c3d94fff505",
-      "bytes": 994968
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk07l.pck",
-      "sha256": "fe9c1ef91314d1e60695e0022ecbd17647d5c4b592a2b021392170f87199be48",
-      "bytes": 2426564
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk08.pck",
-      "sha256": "c1a4ddf54b30153984f8c0c15cf1299e172cfcb1d33d0e7dd38c46ad4ef700fa",
-      "bytes": 2232952
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk09.pck",
-      "sha256": "a16886f2a9a3963e5657ab4c26d0e3ba7a382dc3a356e963d93fb8401a4753fa",
-      "bytes": 1021976
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk10.pck",
-      "sha256": "b91726799cc71e3c151d08fa123d08655cce418f8e500420ceb478acaecac695",
-      "bytes": 765536
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk11.pck",
-      "sha256": "ebea1ebf6ad86bcf9b350d56dd7b09ca183f14c00ec5a90d6952c2d5547f926d",
-      "bytes": 1076440
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk12.pck",
-      "sha256": "0540d4136bf07a670451d4d6e8821eebe3901aba0db60900adc111918623dd20",
-      "bytes": 987448
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk13.pck",
-      "sha256": "9f1649afc32919127e2168973d0c027e53c73cc44093453eeea41a41d94aa8cb",
-      "bytes": 1179032
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk14.pck",
-      "sha256": "a2cb4a7092381986beeae123b9fe49722792acdba8d25d1858bb7cdf9dd724eb",
-      "bytes": 1074764
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk15.pck",
-      "sha256": "38447abb735f8db86c2d04706cf4ca3b6d37ff773ff926f6faa71308b0199154",
-      "bytes": 26825940
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk16.pck",
-      "sha256": "311839ac884af1f8ecf8763899ab5828233a422345a8d4d58072ec9a41ee7d0a",
-      "bytes": 15057456
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk17.pck",
-      "sha256": "ff629abf960cf788beb03b7e9ddf69dee4ba949f79abd9acb40b4add53757c7f",
-      "bytes": 11980448
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/course_trk18.pck",
-      "sha256": "fb35d72bd06095b8dc208cac2316a36cc5717bbd9d90500c8a98b31320ffa58f",
-      "bytes": 28684588
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/packs.json",
-      "sha256": "4e74b0fcb76fac66a1ee610dc8be88215be46f4a2f4a79fb30fd7fde6af2916d",
-      "bytes": 846
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/snow.pck",
-      "sha256": "b3cc36cf4cbe51095e8c45025b547f296c4f84bffdc70303d043e8e74b97df93",
-      "bytes": 1399348
-    },
-    {
-      "path": "packs/g_b84efc53_1798726974558441000/traffic.pck",
       "sha256": "7e558ebe0076475cb49026eb8a6a5824887d009b4da970f1cd58e5d57d29598c",
       "bytes": 581312
     },
@@ -2072,8 +2112,13 @@
     },
     {
       "path": "tokyo.html",
-      "sha256": "ef4a75c76dfae089cce114f72bdfa26ae3e9aeb57b246a8517aa7464281a4b91",
-      "bytes": 10570
+      "sha256": "ed49a5a7e300f8cd5489c0bc7ce7e36b10ab862d455503836eb9dfe88d8044ff",
+      "bytes": 13550
+    },
+    {
+      "path": "tokyo/0b9b7baea820f1cff859.png",
+      "sha256": "0b9b7baea820f1cff859a5a15d90e2d0fe73ad8b458b7a9a67d38943ef63c707",
+      "bytes": 1726949
     },
     {
       "path": "tokyo/1d3618aefc0eaa108460.png",
@@ -2091,14 +2136,44 @@
       "bytes": 1561339
     },
     {
+      "path": "tokyo/4b954f67c114b207fdb3.png",
+      "sha256": "4b954f67c114b207fdb3afcda728be21b9eb4e07836e529bdcdf09ab33a9486e",
+      "bytes": 1690349
+    },
+    {
+      "path": "tokyo/4bfaa66ce812643cb07c.png",
+      "sha256": "4bfaa66ce812643cb07cd70eb37e8c6d7910d1dcd27d8f1a13647e5b6460ab01",
+      "bytes": 1730344
+    },
+    {
       "path": "tokyo/4c88a0a4e064b29cf0af.png",
       "sha256": "4c88a0a4e064b29cf0af6e2941bbf2c3b5fa3e70dc6dad8b0e76419b4cb968f1",
       "bytes": 1711686
     },
     {
+      "path": "tokyo/6152c2732034422a28ea.png",
+      "sha256": "6152c2732034422a28ead35ec6af4f727a670cfe483d3a119e9b3f9818c86c11",
+      "bytes": 1427985
+    },
+    {
       "path": "tokyo/65ad2593ff4792cd8903.png",
       "sha256": "65ad2593ff4792cd890322f77e32be4a0e245d6da3a4e43bb5d8311b0ca1507e",
       "bytes": 1719930
+    },
+    {
+      "path": "tokyo/67f450f0a9ea966646b5.png",
+      "sha256": "67f450f0a9ea966646b52230202a0ef6f9e4907fc7e542915b823f931fa04506",
+      "bytes": 1792816
+    },
+    {
+      "path": "tokyo/683518a5808bad2424f1.png",
+      "sha256": "683518a5808bad2424f1c9ebfba4d8b59a094778e45d7f948de7fc3ee132b9d3",
+      "bytes": 1818177
+    },
+    {
+      "path": "tokyo/68eb7baf68a9bd4979ed.png",
+      "sha256": "68eb7baf68a9bd4979ed16edfc192cfe841bd2494c919cae4dfc707d60d99b5d",
+      "bytes": 1736654
     },
     {
       "path": "tokyo/6b08a2a594cf5f005592.png",
@@ -2116,6 +2191,11 @@
       "bytes": 1438911
     },
     {
+      "path": "tokyo/82f42e643744e0af2aab.png",
+      "sha256": "82f42e643744e0af2aabdecea676b2f425ab3b3be2b9c68c059916db62d80edf",
+      "bytes": 1691595
+    },
+    {
       "path": "tokyo/87511ca3505709878cdd.png",
       "sha256": "87511ca3505709878cdd883a51e002c02361df488a6d08aa132fe63eec34854f",
       "bytes": 1644351
@@ -2126,9 +2206,19 @@
       "bytes": 1724790
     },
     {
+      "path": "tokyo/a19cf70082643a701bc8.png",
+      "sha256": "a19cf70082643a701bc83f08a36f6e825ca07b6aa207962d458fb79a80862eda",
+      "bytes": 1753765
+    },
+    {
       "path": "tokyo/a755753c93f027d1092d.png",
       "sha256": "a755753c93f027d1092d246a3b879da0a54c16d0e1eea8124d02188e62861491",
       "bytes": 1475710
+    },
+    {
+      "path": "tokyo/a93300c5e283469600f2.png",
+      "sha256": "a93300c5e283469600f2c05d1acba2cbae51824eb167eab4a30ee6c5a4d0c940",
+      "bytes": 1395290
     },
     {
       "path": "tokyo/af57498e827b10f9dc4f.png",
@@ -2144,6 +2234,26 @@
       "path": "tokyo/e3a2c72c9c15a4b1ca55.png",
       "sha256": "e3a2c72c9c15a4b1ca5565646b9c573c41492020bb0bfcee99b2b23a243f5dbd",
       "bytes": 1683725
+    },
+    {
+      "path": "tokyo/e5cda647b84b4b34dd41.png",
+      "sha256": "e5cda647b84b4b34dd414b3656186779b768334cef096bd28a5d6cff26e4f126",
+      "bytes": 1747779
+    },
+    {
+      "path": "tokyo/f97b7c816550886e91ce.png",
+      "sha256": "f97b7c816550886e91ce578f6dc26352d263f6405bd8dcce59482df7b317f9bc",
+      "bytes": 1679269
+    },
+    {
+      "path": "tokyo/fa584b5c2d0452c4a574.png",
+      "sha256": "fa584b5c2d0452c4a574a2b58d3d318bf9003be0f135e4937ae157ae4bcf2fe6",
+      "bytes": 1718371
+    },
+    {
+      "path": "tokyo/fec92bde0c79b7d8e651.png",
+      "sha256": "fec92bde0c79b7d8e6519b472d241deb81496bf545183eb001874d0cec66a975",
+      "bytes": 1700876
     },
     {
       "path": "touge_shell.css",
@@ -2381,11 +2491,11 @@
       "bytes": 181413
     }
   ],
-  "game_sha256": "3c2291c09f780ebfc3c625d9dddce88f42e8e28b38587b79c242a64db702bffb",
-  "previous_runtime": "g_b84efc53_1798726974558441000",
-  "archive_sha256": "46ec065137ea2457e90c2afd2cfb3a1bb3ce955c0014af0b8a867de9ebdc2deb",
+  "game_sha256": "6529500924b3d52f8307bbcf9ab6f329dc39679e9a23f5b7453b10b002f055de",
+  "previous_runtime": "g_5f1cae89_1798730765436348000",
+  "archive_sha256": "eac636af014695550d7b33c4c9d5054b9d2b78a41d0e436ab85872f7f5439aa7",
   "r28_gallery": {
-    "count": 373,
-    "archive_sha256": "46ec065137ea2457e90c2afd2cfb3a1bb3ce955c0014af0b8a867de9ebdc2deb"
+    "count": 387,
+    "archive_sha256": "eac636af014695550d7b33c4c9d5054b9d2b78a41d0e436ab85872f7f5439aa7"
   }
 }
