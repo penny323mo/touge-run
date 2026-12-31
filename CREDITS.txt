@@ -42,3 +42,15 @@ Race width, elevation and trackside facilities are design estimates. Unofficial 
 Surrounding relief only. Elevation is filtered to suppress roof spikes and blend into the road cut.
 produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf
+
+Hong Kong — Tsim Sha Tsui and Route Twisk
+Adapted street geometry, terrain, non-textured building and infrastructure forms, elevations, markings and boundaries.
+Source: The Government of the Hong Kong Special Administrative Region, CSDI Portal.
+Intellectual property in the original data belongs to the HKSAR Government and the relevant organisations, including the Transport Department, Lands Department, Highways Department and Civil Engineering and Development Department.
+https://portal.csdi.gov.hk/csdi-webpage/doc/TNC
+https://portal.csdi.gov.hk/csdi-webpage/dataset/td_rcd_1638949160594_2844
+https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1742809441342_98380
+https://portal.csdi.gov.hk/csdi-webpage/dataset/cedd_rcd_1629267205233_87895
+香港特別行政區政府空間數據共享平台提供路網、地形、道路及三維模型資料。
+香港特別行政區政府、運輸署、地政總署、路政署、土木工程拓展署及相關機構保有原始資料的知識產權。
+遊戲把上述資料改編為虛構封閉賽道，並加入原創賽事布置，不能用作實地導航。

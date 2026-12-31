@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c1215">
-<title>香港選線研究 · Touge Run</title>
+<title>香港賽道與實景路書 · Touge Run</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1215;--line:#2a3439;--paper:#f5f4ec;--green:#d3fa58;--aqua:#66e4e0;--muted:#a5b5ba;--panel:#121b1f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:0 max(28px,env(safe-area-inset-right)) 42px max(28px,env(safe-area-inset-left))}
@@ -44,10 +44,12 @@ details{margin-top:26px;border-block:1px solid var(--line);padding:16px 0}summar
 @media(max-width:860px){main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.columns{grid-template-columns:1fr;gap:19px}.tabs{display:none}#picker{display:block;margin-bottom:14px}select{width:100%;height:46px;min-height:46px}.intro{padding:15px 0 12px}.top{min-height:54px}.top .mono{display:none}#map{height:clamp(345px,52svh,540px)}#distance{min-width:80px}.tray{padding:10px 12px}.num{font-size:25px}.profilehead{align-items:center}.profilehead small{font-size:12px}aside .row{margin-bottom:14px;padding-bottom:12px}.intro .sub{font-size:13px}}
 @media(max-height:510px) and (orientation:landscape){#map{height:76svh}.columns{grid-template-columns:minmax(0,1.45fr) minmax(265px,1fr);gap:15px}aside .row{gap:5px}.num{font-size:19px}.marker strong{font-size:16px}.marker .mono{font-size:12px}.credit{font-size:9px}}
 @media(max-width:375px){.marker strong{font-size:15px}.marker .mono{font-size:11px}.num{font-size:20px}.top{font-size:13px}}
+#race:not([hidden]){display:inline-flex;align-items:center;min-height:44px;margin-top:13px;padding:8px 20px;color:#0c1710;font-weight:750;background:var(--green);border-radius:4px}
+#race:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
 </style>
 <main>
-<header class="top"><a class="brand" href="./"><b>///</b> TOUGE RUN</a><span class="mono">FIELD NOTES　/　HK</span><a href="lap.html">澳門全圈及分段練習　↗</a></header>
-<div class="intro"><span class="eyebrow">香港　／　實景選線研究</span><h1 id="title"></h1><p class="sub">封閉賽事構想，尚未加入遊戲。可以拖動里程，或者點航拍圖上嘅路線。</p></div>
+<header class="top"><a class="brand" href="./"><b>///</b> TOUGE RUN</a><span class="mono">FIELD NOTES　/　HK</span><a href="lap.html">澳門全圈影片　↗</a></header>
+<div class="intro"><span class="eyebrow">香港　／　實景路書</span><h1 id="title"></h1><p class="sub" id="status"></p><a id="race" hidden>開始比賽　↗</a></div>
 <nav class="tabs" aria-label="候選路線"></nav>
 <div id="picker"><select aria-label="選擇香港候選路線"></select></div>
 <div class="columns">
@@ -174,6 +176,16 @@ function choose(){
   }
  }
  $('#title').textContent=plan[0];$('#event').textContent=plan[1];$('#headline').textContent=plan[2]
+ const race=({harbour_underpass:['16','尖東海旁','2.679'],twisk:['17','荃錦公路','11.384']})[name]
+ $('#race').hidden=!race
+ if(race){
+  $('#status').textContent='航拍圖沿原路網量度。遊戲已修順彎位，賽道全長 '+race[2]+' 公里。'
+  $('#race').textContent='出賽　'+race[1]+'　↗'
+  $('#race').href='./?lang=zh&track=TRK-'+race[0]+'&car=gt&time=day&weather=clear'
+ }else{
+  $('#status').textContent='候選路線，尚未開放比賽。拖動里程，或者點航拍圖上嘅路線。'
+  $('#race').removeAttribute('href')
+ }
  $('#summary').textContent=plan[3];$('#limit').textContent=plan[4]
  $('#length').innerHTML=km(data.length)+' <em>km</em>';$('#count').textContent=data.segments
  $('#geo').textContent='每 10 米取樣，共 '+fmt(data.checks.samples)+' 點。對照 OpenStreetMap 最近嘅汽車道路，95% 樣本嘅平面距離不超過 '+data.checks.distance_to_osm_m.p95+' 米。呢個只用嚟檢查位置，未能證明車道、立交層次或現時通車安排。'
