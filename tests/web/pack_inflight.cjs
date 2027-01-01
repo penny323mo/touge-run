@@ -59,14 +59,16 @@ async function run(browser,mode) {
   const frames=()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
   try {
     await p.goto(site+'?lang=zh'+(swap?'':'&track=TRK-'+(stop?'17':'18')+'&car=gt&time=day&weather=clear'),{waitUntil:'domcontentloaded'})
-    if(swap)await p.locator('[data-launch=macau]').tap()
-    await wait(()=>since,'missing early request')
     if(swap) {
+      await p.locator('[data-launch=macau]').tap()
+      await p.waitForTimeout(200)
+      assert.deepEqual(requests,[],'no course before the engine files arrive')
       await p.locator('[data-launch=tokyo]').tap()
-      await wait(()=>closed!=null,'old selection still downloading')
+      assert.deepEqual(requests,[])
       unlock()
     } else if(stop) {
       await mark('engine')
+      await wait(()=>since,'missing early request')
       await p.waitForFunction(()=>!document.getElementById('launch'))
       await frames()
       await shot('loading')
@@ -79,6 +81,7 @@ async function run(browser,mode) {
       assert.equal(requests.filter(n=>n===blocked).length,1)
     } else {
       await mark('pack_error')
+      assert(since,'course must be released when the city fails')
       await wait(()=>closed!=null,'course connection still open at error')
       if(!city)assert(closed>=18500 && closed<22500,'unexpected deadline '+closed)
       await frames()
@@ -93,6 +96,7 @@ async function run(browser,mode) {
       await p.keyboard.up('ArrowUp')
       result=await p.evaluate(()=>({track:window.__tougeRun.track,speed:window.__tougeRun.telemetry.speed_kmh}))
       assert.equal(result.track,'TRK-18')
+      if (swap)assert(!requests.includes(blocked))
       assert.equal(requests.filter(n=>n==='course_trk18.pck').length,swap?1:2)
       assert.equal(requests.filter(n=>n==='city.pck').length,city?2:1)
       await shot('driving')

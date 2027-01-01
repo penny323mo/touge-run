@@ -12,6 +12,16 @@
   const courses = {macau:'TRK-15', harbour:'TRK-16', twisk:'TRK-17', tokyo:'TRK-18'};
   // A previously cached shell may not have the optional early loader.
   const chooseCourse = window.__tougeCourseLoader?.('__TOUGE_PACK_TAG__') || (() => {});
+  // WebAssembly and the base pack share the player's connection with the
+  // course. Starting all three at once can spend the whole 20s course timeout
+  // before Godot gets to it. Overlap engine setup, not its downloads.
+  let gameFilesReady = false;
+  function filesReady() {
+    if (gameFilesReady) return;
+    gameFilesReady = true;
+    if (!direct) chooseCourse(courses[choice]);
+    else if (!query.get('daily') && query.get('rally') !== '1') chooseCourse(query.get('track'));
+  }
   const marks = {};
   const text = (zh, en) => english ? en : zh;
   const mark = key => {
@@ -40,7 +50,7 @@
   function select(button) {
     if (failed || direct || claimed) return;
     choice = button.dataset.launch;
-    chooseCourse(courses[choice]);
+    if (gameFilesReady) chooseCourse(courses[choice]);
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     status.textContent = text('準備中', 'Preparing') + ' · ' + button.textContent;
     mark('selected');
@@ -98,11 +108,14 @@
         downloaded = current;
         watchDownload();
       }
-      if (!total) return;
+      if (!(total > 0)) return;
       progress.max = total;
       progress.value = current;
       output.textContent = Math.min(100, Math.floor(current * 100 / total)) + '%';
-      if (current >= total && !choice) status.textContent = text('啟動引擎', 'Starting engine');
+      if (current >= total) {
+        filesReady();
+        if (!choice) status.textContent = text('啟動引擎', 'Starting engine');
+      }
     },
     take(lang) {
       if (claimed) return '';
@@ -115,6 +128,7 @@
         labels();
         clearTimeout(stall);
         mark('engine');
+        filesReady(); // Fallback when the transfer length is unknown.
       }
       if (!choice && !direct) return 'pending';
       claimed = true;
@@ -131,5 +145,4 @@
   };
   watchDownload();
   if (!direct) mark('menu');
-  else if (!query.get('daily') && query.get('rally') !== '1') chooseCourse(query.get('track'));
 }());

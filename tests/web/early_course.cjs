@@ -7,7 +7,7 @@ const href='https://example.test/touge-run/'
 const pathFor=id=>new URL('packs/'+tag+'/course_trk'+id+'.pck',href).href
 const shell=read('touge_shell.js')
 const section=shell.slice(shell.indexOf('  var fetchOriginal ='),shell.indexOf('  // An invited preview'))
-function launch(search,saveData=false,answer=()=>new Response('GDPC')) {
+function launch(search,saveData=false,answer=()=>new Response('GDPC'),ready=true) {
   const calls=[], deadlines=new Map()
   const buttons=['macau','harbour','twisk','tokyo','mode','quick','daily','series','settings'].map(launch=>({
     dataset:{launch,zh:launch}, setAttribute(){}, addEventListener(type,handler){this.click=handler}
@@ -27,6 +27,7 @@ function launch(search,saveData=false,answer=()=>new Response('GDPC')) {
   const ctx=vm.createContext(globals)
   vm.runInContext(section,ctx)
   vm.runInContext(read('launch.js').replace('__TOUGE_PACK_TAG__',tag),ctx)
+  if(ready)window.__tougeStartup.progress(100,100)
   const expire=()=>{
     const active=[...deadlines].filter(([,ms])=>ms===20000)
     assert.equal(active.length,1,'must have one 20s course deadline')
@@ -40,6 +41,31 @@ function launch(search,saveData=false,answer=()=>new Response('GDPC')) {
     assert.equal(launch(search).calls.length,0,'unexpected request for '+search)
   }
   assert.equal(launch('?track=TRK-18',true).calls.length,0)
+  const waiting=launch('?track=TRK-18',false,undefined,false)
+  waiting.app.progress(80,100)
+  waiting.app.progress(100,0)
+  waiting.app.progress(100,-1)
+  assert.equal(waiting.calls.length,0,'course must not compete with the mandatory engine data')
+  waiting.app.progress(100,100)
+  waiting.app.progress(100,100)
+  waiting.app.take('zh')
+  assert.deepEqual(waiting.calls.map(c=>c.url),[pathFor(18)])
+  const cold=launch('',false,undefined,false)
+  cold.select('macau')
+  cold.select('harbour')
+  assert.equal(cold.calls.length,0)
+  cold.app.take('zh') // fallback if the browser never reports the total
+  assert.deepEqual(cold.calls.map(c=>c.url),[pathFor(16)])
+  const cancelled=launch('',false,undefined,false)
+  cancelled.select('macau')
+  cancelled.select('settings')
+  cancelled.app.progress(100,100)
+  cancelled.app.take('zh')
+  assert.equal(cancelled.calls.length,0)
+  const stale=launch('?track=TRK-16',false,undefined,false)
+  stale.app.fail()
+  stale.app.progress(100,100)
+  assert.equal(stale.calls.length,0)
   const idle=launch('?lang=zh')
   idle.app.take('zh')
   for (const k of ['quick','mode','settings','daily','series'])idle.select(k)
