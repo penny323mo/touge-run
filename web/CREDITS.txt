@@ -21,6 +21,9 @@ Textures, sky panorama and tree sources: Poly Haven — CC0 1.0 — https://poly
   https://polyhaven.com/a/fir_tree_01 (CC0), used in the original roadside grove
 
 Engine: Godot Engine 4.7.2 — MIT — https://godotengine.org/license
+  The release WebGL template links scene variants at first use. Modification by Touge Run.
+  Source and build recipe: https://github.com/penny323mo/touge-run/tree/main/tools/webgl
+  The engine licence and third-party notices follow the game credits below.
 Sport Coupe, Street Sedan, V8 Muscle, Hyper GT, Aero Pod, Streamliner and Tofu Hatch use original Touge Run geometry.
 Some traffic models and wheels use modified Quaternius geometry (CC0).
 UI font: Noto Sans TC (subset) — SIL Open Font License 1.1 — https://openfontlicense.org

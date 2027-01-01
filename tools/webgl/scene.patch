@@ -1,0 +1,12 @@
+--- a/drivers/gles3/shader_gles3.cpp
++++ b/drivers/gles3/shader_gles3.cpp
+@@ -711,0 +712,9 @@
++#ifdef WEB_ENABLED
++		// WebGL has no program binary cache. For a scene shader, allocate
++		// every variant map, but link only the exact variant requested by
++		// _version_bind_shader(). Its synchronous miss path checks the
++		// link and sets up uniforms before it can bind the new program.
++		if (name == "SceneShaderGLES3") {
++			continue;
++		}
++#endif

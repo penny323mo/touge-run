@@ -19,6 +19,9 @@ if [[ "$COMMIT" == uncommitted || "$TRACKED" != 0 || "$UNTRACKED" != 0 ]]; then 
 BUILT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 VERSION="$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)"
 GODOT_VER="$(./tools/godot.sh --version)"
+if [[ "$MODE" == release ]]; then
+  python3 -B tools/webgl/verify.py
+fi
 BUILD_ID="${VERSION}+${COMMIT:0:8}"
 if [[ "$DIRTY" == true ]]; then BUILD_ID+=".dirty"; fi
 TAG="g_${COMMIT:0:8}_$(python3 -c 'import time; print(time.time_ns())')"
@@ -39,6 +42,9 @@ touch build/.gdignore
 ./tools/godot.sh --headless --path . "--export-$MODE" "Web" "$OUT/$TAG.html" > build/export.log 2>&1 || { cat build/export.log >&2; exit 1; }
 grep -E "ERROR|WARNING|error" build/export.log || true
 [[ -f "$OUT/$TAG.wasm" && -f "$OUT/$TAG.pck" ]] || { echo "EXPORT FAILED (see build/export.log)"; exit 1; }
+if [[ "$MODE" == release ]]; then
+  python3 -B tools/webgl/verify.py --exported "$OUT/$TAG"
+fi
 mv "$OUT/$TAG.html" "$OUT/index.html"
 # On-demand content (game/scripts/core/content_packs.gd): course bakes and car bodies leave the base
 # pack; TRK-01 and the TRK-02 trees stay. Packs go to packs/<TAG>/ so a new build never reuses old ones.
@@ -49,7 +55,8 @@ AFTER=$(stat -f%z "$OUT/$TAG.pck")
 sed -i '' "s/\"$TAG.pck\":$BEFORE/\"$TAG.pck\":$AFTER/" "$OUT/index.html"
 grep -q "\"$TAG.pck\":$AFTER" "$OUT/index.html" || echo "WARNING: pck size in index.html not updated"
 python3 tools/prepare_web.py "$OUT" "$TAG"
-cp web/touge_shell.css web/touge_shell.js web/CREDITS.txt web/guia.json "$OUT/"
+cp web/touge_shell.css web/touge_shell.js web/guia.json "$OUT/"
+cat web/CREDITS.txt licenses/godot/LICENSE.txt licenses/godot/COPYRIGHT.txt > "$OUT/CREDITS.txt"
 # Record an immutable game-only receipt first. After a capture, run
 # tools/package_comparison.py --game build/web <approved-gallery> <new-output>.
 # A later build must never inherit the previous render's photographs.
