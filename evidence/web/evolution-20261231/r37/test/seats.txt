@@ -1,0 +1,14 @@
+[TougeRun] boot {"build_id":"0.1.0-m0+b757e011","built_utc":"2027-01-01T06:15:08Z","commit":"b757e011a8a7269a6726faf3a6964d472411dd02","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_b757e011_1798784109277836000/","version":"0.1.0-m0"}
+[TougeRun] boot {"build_id":"0.1.0-m0+b757e011","built_utc":"2027-01-01T06:15:08Z","commit":"b757e011a8a7269a6726faf3a6964d472411dd02","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_b757e011_1798784109277836000/","version":"0.1.0-m0"}
+Downlights [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+[TougeRun] boot {"build_id":"0.1.0-m0+b757e011","built_utc":"2027-01-01T06:15:08Z","commit":"b757e011a8a7269a6726faf3a6964d472411dd02","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_b757e011_1798784109277836000/","version":"0.1.0-m0"}
+Checking 1024 seats on macOS
+Tier day reverse false static 1 seated 1 grid 12
+[TougeRun] boot {"build_id":"0.1.0-m0+b757e011","built_utc":"2027-01-01T06:15:08Z","commit":"b757e011a8a7269a6726faf3a6964d472411dd02","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_b757e011_1798784109277836000/","version":"0.1.0-m0"}
+Checking 1024 seats on macOS
+Tier night reverse true static 1 seated 1 grid 12
+Guia tier failures 0
+[TougeRun] boot {"build_id":"0.1.0-m0+b757e011","built_utc":"2027-01-01T06:15:08Z","commit":"b757e011a8a7269a6726faf3a6964d472411dd02","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_b757e011_1798784109277836000/","version":"0.1.0-m0"}
+Grandstands day reverse false banks 6 top faces 1512 groups 12 checked 4921 gaps 0 hip misses 0 max(m) 0.00016541549898
+[TougeRun] boot {"build_id":"0.1.0-m0+b757e011","built_utc":"2027-01-01T06:15:08Z","commit":"b757e011a8a7269a6726faf3a6964d472411dd02","dirty":false,"godot":"4.7.2-stable (official)","mode":"release","pack_dir":"packs/g_b757e011_1798784109277836000/","version":"0.1.0-m0"}
+Grandstands dusk reverse true banks 6 top faces 1512 groups 12 checked 4921 gaps 0 hip misses 0 max(m) 0.00016541549898

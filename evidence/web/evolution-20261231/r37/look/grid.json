@@ -1,0 +1,1873 @@
+{
+  "district_sha256": "9d71d99c3cff9051e20fd87c83659bbd521a5832a22d6debff375e14e21f7f2c",
+  "godot": "4.7.2-stable (official)",
+  "run_id": "27176-1167536",
+  "schema": 1,
+  "survey_sha256": "14d303c7431e5c9fca1cef571febccb58a14e1b3a1027742b052a1169115240f",
+  "sample_count": 3049,
+  "required_minimum_cells": {
+    "GuiaPit": 3,
+    "GuiaCrossing": 4,
+    "GuiaStand": 7,
+    "GuiaOceanus": 6,
+    "GuiaJaiAlai": 3,
+    "GuiaPalace": 3,
+    "GuiaInternational": 7,
+    "GuiaTerminal": 6,
+    "GuiaSquare": 2
+  },
+  "cells": {
+    "GuiaPit0": {
+      "library_id": 83,
+      "surfaces": 1,
+      "vertices": 3484,
+      "triangles": 1746,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.08897091734295969,
+      "area_min_face": [
+        0,
+        1424
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 809,
+        "entirely_below_road": 809,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaPit1": {
+      "library_id": 84,
+      "surfaces": 1,
+      "vertices": 29182,
+      "triangles": 15534,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.00032492727041244507,
+      "area_min_face": [
+        0,
+        13544
+      ],
+      "low_rail_distance": {
+        "m": 1.0518878456340497,
+        "world_xyz": [
+          976.2513427734375,
+          5.6013054847717285,
+          -719.9833374023438
+        ],
+        "station_m": 98.74612,
+        "section": 49,
+        "face": [
+          0,
+          15522
+        ],
+        "rail_xyz": [
+          976.3490774951586,
+          3.281228220635114,
+          -721.0306749620459
+        ],
+        "side": "left"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaPit2": {
+      "library_id": 85,
+      "surfaces": 1,
+      "vertices": 19742,
+      "triangles": 10676,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.00032475218176841736,
+      "area_min_face": [
+        0,
+        9589
+      ],
+      "low_rail_distance": {
+        "m": 0.9199756173602833,
+        "world_xyz": [
+          888.6442260742188,
+          5.699097156524658,
+          -728.2910766601562
+        ],
+        "station_m": 186.76058,
+        "section": 93,
+        "face": [
+          0,
+          10664
+        ],
+        "rail_xyz": [
+          888.7296992923474,
+          3.3790469528975775,
+          -729.2070730932935
+        ],
+        "side": "left"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaCrossing0": {
+      "library_id": 86,
+      "surfaces": 1,
+      "vertices": 7668,
+      "triangles": 3846,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.016805515218158856,
+      "area_min_face": [
+        0,
+        3690
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 1250,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": {
+          "m": 5.646190227755535,
+          "world_xyz": [
+            724.8623046875,
+            9.210000038146973,
+            -666.5032958984375
+          ],
+          "station_m": 370.03291,
+          "section": 185,
+          "face": [
+            0,
+            3718
+          ]
+        },
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 1284,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": {
+          "m": 5.646190227755535,
+          "world_xyz": [
+            724.8623046875,
+            9.210000038146973,
+            -666.5032958984375
+          ],
+          "station_m": 370.03291,
+          "section": 185,
+          "face": [
+            0,
+            3718
+          ]
+        },
+        "examples": []
+      }
+    },
+    "GuiaCrossing1": {
+      "library_id": 87,
+      "surfaces": 1,
+      "vertices": 7944,
+      "triangles": 3994,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.008274246680782141,
+      "area_min_face": [
+        0,
+        456
+      ],
+      "low_rail_distance": {
+        "m": 2.687938441351683,
+        "world_xyz": [
+          679.1525268554688,
+          3.700000047683716,
+          -646.4503173828125
+        ],
+        "station_m": 419.32516,
+        "section": 209,
+        "face": [
+          0,
+          3296
+        ],
+        "rail_xyz": [
+          680.6062449801265,
+          3.602450987157885,
+          -644.1894067966685
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 3116,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": {
+          "m": 6.020183515817874,
+          "world_xyz": [
+            705.6504618696475,
+            9.600000381469727,
+            -660.416259447266
+          ],
+          "station_m": 389.48076,
+          "section": 194,
+          "face": [
+            0,
+            1
+          ]
+        },
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 3116,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": {
+          "m": 6.020072680342362,
+          "world_xyz": [
+            705.4525974988271,
+            9.600000381469727,
+            -660.4673306939751
+          ],
+          "station_m": 389.61939,
+          "section": 194,
+          "face": [
+            0,
+            1
+          ]
+        },
+        "examples": []
+      }
+    },
+    "GuiaCrossing2": {
+      "library_id": 88,
+      "surfaces": 1,
+      "vertices": 4764,
+      "triangles": 2382,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.010001504792301876,
+      "area_min_face": [
+        0,
+        1208
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaCrossing3": {
+      "library_id": 89,
+      "surfaces": 1,
+      "vertices": 6292,
+      "triangles": 3152,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.002548592136310046,
+      "area_min_face": [
+        0,
+        1940
+      ],
+      "low_rail_distance": {
+        "m": 2.3272224338954586,
+        "world_xyz": [
+          596.1889038085938,
+          8.48072792696275,
+          -592.6735229492188
+        ],
+        "station_m": 518.20719,
+        "section": 259,
+        "face": [
+          0,
+          2976
+        ],
+        "rail_xyz": [
+          597.4481031074677,
+          3.6807300685253965,
+          -590.7163869338785
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 1022,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": {
+          "m": 5.922716325765437,
+          "world_xyz": [
+            600.8537869173601,
+            9.600000381469727,
+            -593.0266994111994
+          ],
+          "station_m": 514.09451,
+          "section": 257,
+          "face": [
+            0,
+            1
+          ]
+        },
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 1022,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": {
+          "m": 5.922715736065239,
+          "world_xyz": [
+            600.7718897187402,
+            9.600000381469727,
+            -593.1523718978493
+          ],
+          "station_m": 514.09521,
+          "section": 257,
+          "face": [
+            0,
+            1
+          ]
+        },
+        "examples": []
+      }
+    },
+    "GuiaStand0": {
+      "library_id": 90,
+      "surfaces": 1,
+      "vertices": 56748,
+      "triangles": 28776,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0017739227423198309,
+      "area_min_face": [
+        0,
+        132
+      ],
+      "low_rail_distance": {
+        "m": 0.8730150748676738,
+        "world_xyz": [
+          1097.7861525818619,
+          3.9953516917742413,
+          -723.0302181474349
+        ],
+        "station_m": -22.0,
+        "section": 3038,
+        "face": [
+          0,
+          8437
+        ],
+        "rail_xyz": [
+          1097.7050972632317,
+          3.155344,
+          -722.1609740181663
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaStand1": {
+      "library_id": 91,
+      "surfaces": 1,
+      "vertices": 10760,
+      "triangles": 5508,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0017739227423198309,
+      "area_min_face": [
+        0,
+        132
+      ],
+      "low_rail_distance": {
+        "m": 0.8730424459696334,
+        "world_xyz": [
+          914.6122436523438,
+          4.191534996032715,
+          -740.1224975585938
+        ],
+        "station_m": 162.00008,
+        "section": 81,
+        "face": [
+          0,
+          3396
+        ],
+        "rail_xyz": [
+          914.5311261065316,
+          3.351535090910939,
+          -739.2532317441123
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaStand2": {
+      "library_id": 92,
+      "surfaces": 1,
+      "vertices": 9290,
+      "triangles": 4680,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0017739227423198309,
+      "area_min_face": [
+        0,
+        132
+      ],
+      "low_rail_distance": {
+        "m": 0.8325630342016531,
+        "world_xyz": [
+          861.8436184846666,
+          4.249013981527103,
+          -743.8835683196539
+        ],
+        "station_m": 213.99268,
+        "section": 106,
+        "face": [
+          0,
+          3745
+        ],
+        "rail_xyz": [
+          861.8713533322868,
+          3.409027,
+          -743.0514673737666
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaStand3": {
+      "library_id": 93,
+      "surfaces": 1,
+      "vertices": 3792,
+      "triangles": 1908,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0017739610852575824,
+      "area_min_face": [
+        0,
+        1296
+      ],
+      "low_rail_distance": {
+        "m": 0.8274397080610139,
+        "world_xyz": [
+          842.7994787365683,
+          4.26856042744069,
+          -741.4006839521592
+        ],
+        "station_m": 231.99232,
+        "section": 115,
+        "face": [
+          0,
+          1177
+        ],
+        "rail_xyz": [
+          842.9704893975932,
+          3.428574,
+          -740.5911088634293
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaStand4": {
+      "library_id": 94,
+      "surfaces": 1,
+      "vertices": 10052,
+      "triangles": 5052,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0017739610852575824,
+      "area_min_face": [
+        0,
+        132
+      ],
+      "low_rail_distance": {
+        "m": 0.8176027082006682,
+        "world_xyz": [
+          812.9647029710227,
+          4.300450750102724,
+          -729.9988035093315
+        ],
+        "station_m": 261.99257,
+        "section": 130,
+        "face": [
+          0,
+          3485
+        ],
+        "rail_xyz": [
+          813.357519808208,
+          3.460462,
+          -729.2817476392065
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaStand5": {
+      "library_id": 95,
+      "surfaces": 1,
+      "vertices": 12998,
+      "triangles": 6516,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0017739610852575826,
+      "area_min_face": [
+        0,
+        3972
+      ],
+      "low_rail_distance": {
+        "m": 0.8104141257980789,
+        "world_xyz": [
+          755.2796630859375,
+          4.368072032928467,
+          -693.1917724609375
+        ],
+        "station_m": 330.00004,
+        "section": 165,
+        "face": [
+          0,
+          5580
+        ],
+        "rail_xyz": [
+          755.7181959838913,
+          3.528072722200968,
+          -692.5102594730163
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaStand6": {
+      "library_id": 96,
+      "surfaces": 1,
+      "vertices": 8428,
+      "triangles": 4468,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 1.7632438334562342e-06,
+      "area_min_face": [
+        0,
+        820
+      ],
+      "low_rail_distance": {
+        "m": 1.0448412356603476,
+        "world_xyz": [
+          964.612548828125,
+          3.2956408593114164,
+          -735.629150390625
+        ],
+        "station_m": 111.79039,
+        "section": 55,
+        "face": [
+          0,
+          2713
+        ],
+        "rail_xyz": [
+          964.5154687842022,
+          3.295640859961277,
+          -734.5888289629844
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 2280,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": {
+          "m": 5.416392301236688,
+          "world_xyz": [
+            964.166748046875,
+            8.711999893188477,
+            -730.5286254882812
+          ],
+          "station_m": 111.76035,
+          "section": 55,
+          "face": [
+            0,
+            2910
+          ]
+        },
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 2280,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": {
+          "m": 5.416392301236688,
+          "world_xyz": [
+            964.166748046875,
+            8.711999893188477,
+            -730.5286254882812
+          ],
+          "station_m": 111.76035,
+          "section": 55,
+          "face": [
+            0,
+            2910
+          ]
+        },
+        "examples": []
+      }
+    },
+    "GuiaOceanus0": {
+      "library_id": 97,
+      "surfaces": 1,
+      "vertices": 11516,
+      "triangles": 5758,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.008735612034797668,
+      "area_min_face": [
+        0,
+        190
+      ],
+      "low_rail_distance": {
+        "m": 2.665498363259386,
+        "world_xyz": [
+          607.4678344726562,
+          6.980000019073486,
+          -600.33203125
+        ],
+        "station_m": 504.57704,
+        "section": 252,
+        "face": [
+          0,
+          2147
+        ],
+        "rail_xyz": [
+          608.909648685176,
+          3.6693628139701793,
+          -598.0901451464892
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaOceanus1": {
+      "library_id": 98,
+      "surfaces": 1,
+      "vertices": 2068,
+      "triangles": 1685,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 4.0056822305168913e-07,
+      "area_min_face": [
+        0,
+        348
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaOceanus2": {
+      "library_id": 99,
+      "surfaces": 1,
+      "vertices": 732,
+      "triangles": 942,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.010227083831851693,
+      "area_min_face": [
+        0,
+        682
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaOceanus3": {
+      "library_id": 100,
+      "surfaces": 1,
+      "vertices": 845,
+      "triangles": 1095,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0008588304003313601,
+      "area_min_face": [
+        0,
+        142
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaOceanus4": {
+      "library_id": 101,
+      "surfaces": 1,
+      "vertices": 699,
+      "triangles": 894,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.026445508003234863,
+      "area_min_face": [
+        0,
+        882
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaOceanus5": {
+      "library_id": 102,
+      "surfaces": 1,
+      "vertices": 5249,
+      "triangles": 2887,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 4.391185422356319e-06,
+      "area_min_face": [
+        0,
+        1191
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaJaiAlai0": {
+      "library_id": 103,
+      "surfaces": 1,
+      "vertices": 9493,
+      "triangles": 4911,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 9.019403463132937e-06,
+      "area_min_face": [
+        0,
+        3592
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaJaiAlai1": {
+      "library_id": 104,
+      "surfaces": 1,
+      "vertices": 4072,
+      "triangles": 2036,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.014300972288645188,
+      "area_min_face": [
+        0,
+        704
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaJaiAlai2": {
+      "library_id": 105,
+      "surfaces": 1,
+      "vertices": 3288,
+      "triangles": 1644,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0013269864205129793,
+      "area_min_face": [
+        0,
+        1056
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaPalace0": {
+      "library_id": 106,
+      "surfaces": 1,
+      "vertices": 12445,
+      "triangles": 6357,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0015541436150670052,
+      "area_min_face": [
+        0,
+        4843
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaPalace1": {
+      "library_id": 107,
+      "surfaces": 1,
+      "vertices": 18009,
+      "triangles": 9105,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0015541436150670052,
+      "area_min_face": [
+        0,
+        9101
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaPalace2": {
+      "library_id": 108,
+      "surfaces": 1,
+      "vertices": 10632,
+      "triangles": 5408,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0027670487761497498,
+      "area_min_face": [
+        0,
+        4717
+      ],
+      "low_rail_distance": {
+        "m": 2.3546134675530626,
+        "world_xyz": [
+          543.7374267578125,
+          3.7438825247114362,
+          -537.7923583984375
+        ],
+        "station_m": 592.0423,
+        "section": 296,
+        "face": [
+          0,
+          319
+        ],
+        "rail_xyz": [
+          542.4591380749936,
+          3.7438850181349093,
+          -539.7697765699327
+        ],
+        "side": "left"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaInternational0": {
+      "library_id": 109,
+      "surfaces": 1,
+      "vertices": 2514,
+      "triangles": 1266,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.008642509579658508,
+      "area_min_face": [
+        0,
+        1122
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaInternational1": {
+      "library_id": 110,
+      "surfaces": 1,
+      "vertices": 5479,
+      "triangles": 3133,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 8.646565240063301e-08,
+      "area_min_face": [
+        0,
+        1472
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaInternational2": {
+      "library_id": 111,
+      "surfaces": 1,
+      "vertices": 9058,
+      "triangles": 4554,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.007695794105529785,
+      "area_min_face": [
+        0,
+        2182
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaInternational3": {
+      "library_id": 112,
+      "surfaces": 1,
+      "vertices": 8396,
+      "triangles": 4220,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.007696362212300301,
+      "area_min_face": [
+        0,
+        3506
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaInternational4": {
+      "library_id": 113,
+      "surfaces": 1,
+      "vertices": 5796,
+      "triangles": 2924,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.007701879367232323,
+      "area_min_face": [
+        0,
+        714
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaInternational5": {
+      "library_id": 114,
+      "surfaces": 1,
+      "vertices": 4710,
+      "triangles": 2382,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.6090039168330089,
+      "area_min_face": [
+        0,
+        465
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaInternational6": {
+      "library_id": 115,
+      "surfaces": 1,
+      "vertices": 8517,
+      "triangles": 4725,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 7.525165973409674e-07,
+      "area_min_face": [
+        0,
+        1198
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaTerminal0": {
+      "library_id": 116,
+      "surfaces": 1,
+      "vertices": 5821,
+      "triangles": 3904,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 5.494223549475665e-07,
+      "area_min_face": [
+        0,
+        2472
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaTerminal1": {
+      "library_id": 117,
+      "surfaces": 1,
+      "vertices": 5104,
+      "triangles": 2552,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.09065066624672656,
+      "area_min_face": [
+        0,
+        1076
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaTerminal2": {
+      "library_id": 118,
+      "surfaces": 1,
+      "vertices": 3452,
+      "triangles": 1732,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.07390106985511462,
+      "area_min_face": [
+        0,
+        1544
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaTerminal3": {
+      "library_id": 119,
+      "surfaces": 1,
+      "vertices": 3672,
+      "triangles": 1852,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.22283183852137559,
+      "area_min_face": [
+        0,
+        40
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaTerminal4": {
+      "library_id": 120,
+      "surfaces": 1,
+      "vertices": 2512,
+      "triangles": 1263,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.04072769493319986,
+      "area_min_face": [
+        0,
+        817
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaTerminal5": {
+      "library_id": 121,
+      "surfaces": 1,
+      "vertices": 8679,
+      "triangles": 3529,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.000997112944558257,
+      "area_min_face": [
+        0,
+        1449
+      ],
+      "low_rail_distance": null,
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaSquare0": {
+      "library_id": 122,
+      "surfaces": 1,
+      "vertices": 5150,
+      "triangles": 2596,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.0009099214891514868,
+      "area_min_face": [
+        0,
+        2280
+      ],
+      "low_rail_distance": {
+        "m": 1.0851290682806565,
+        "world_xyz": [
+          607.1170043945312,
+          3.815000057220459,
+          -598.2274169921875
+        ],
+        "station_m": 506.01231,
+        "section": 253,
+        "face": [
+          0,
+          2248
+        ],
+        "rail_xyz": [
+          607.704017520388,
+          3.670551208561886,
+          -597.3147721078543
+        ],
+        "side": "right"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    },
+    "GuiaSquare1": {
+      "library_id": 123,
+      "surfaces": 1,
+      "vertices": 948,
+      "triangles": 478,
+      "degenerate": 0,
+      "degenerate_examples": [],
+      "area_min_m2": 0.002449844494527391,
+      "area_min_face": [
+        0,
+        86
+      ],
+      "low_rail_distance": {
+        "m": 7.116486875585147,
+        "world_xyz": [
+          712.8037109375,
+          3.9100000858306885,
+          -641.3884887695312
+        ],
+        "station_m": 393.78201,
+        "section": 196,
+        "face": [
+          0,
+          470
+        ],
+        "rail_xyz": [
+          708.9401869739557,
+          3.5832324125259727,
+          -647.3649064284215
+        ],
+        "side": "left"
+      },
+      "rail_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      },
+      "asphalt_plus_10cm": {
+        "projected_pieces": 0,
+        "entirely_below_road": 0,
+        "blocking_pieces": 0,
+        "minimum": null,
+        "examples": []
+      }
+    }
+  },
+  "errors": [],
+  "method": {
+    "units": "metres",
+    "survey": "web/guia.json samples incl. final-to-first section",
+    "road": "2 m sections, forward XZ normals, per-side sample[3], rendered ribbon diagonal",
+    "tested_clearance_m": 4.8,
+    "required_margin_beyond_rail_m": 0.1,
+    "secondary_margin_beyond_rail_m": 0.25,
+    "low_rail_search_m": 8.0,
+    "acceptance": "clearance gate rail +0.10 m. Rail +0.25 m is a separate measurement.",
+    "height_rule": "3D clipping against triangular grade. Below-grade pieces reported separately.",
+    "piece_counts": "one mesh face may overlap multiple road triangles",
+    "face": "[zero-based surface, zero-based triangle within surface]",
+    "coverage": "upward deck normals >= 0.96, centre grade +4.8..8.2 m, full asphalt plus 0.10 m on each side",
+    "gap_tolerance_m": 0.0005,
+    "degenerate_rule": "exact zero area from stored float32 positions",
+    "scope": "named district cells only. No runtime scenery, animated spectators or other libraries."
+  },
+  "palm_clearance": {
+    "scope": "six independent XZ discs vs all harbour crossing triangles",
+    "radius_m": 4.65,
+    "positions": [
+      {
+        "xz_m": [
+          814.82,
+          -687.36
+        ],
+        "distance_m": 30.861329930955414,
+        "margin_m": 26.211329930955415,
+        "bridge": "GuiaCrossing0",
+        "face": [
+          0,
+          189
+        ]
+      },
+      {
+        "xz_m": [
+          821.69,
+          -679.04
+        ],
+        "distance_m": 22.285345844881657,
+        "margin_m": 17.635345844881655,
+        "bridge": "GuiaCrossing0",
+        "face": [
+          0,
+          189
+        ]
+      },
+      {
+        "xz_m": [
+          797.38,
+          -673.71
+        ],
+        "distance_m": 17.818814919255107,
+        "margin_m": 13.168814919255107,
+        "bridge": "GuiaCrossing0",
+        "face": [
+          0,
+          477
+        ]
+      },
+      {
+        "xz_m": [
+          778.87,
+          -673.73
+        ],
+        "distance_m": 15.188490254935836,
+        "margin_m": 10.538490254935835,
+        "bridge": "GuiaCrossing0",
+        "face": [
+          0,
+          733
+        ]
+      },
+      {
+        "xz_m": [
+          810.93,
+          -663.07
+        ],
+        "distance_m": 6.737379470045626,
+        "margin_m": 2.087379470045626,
+        "bridge": "GuiaCrossing0",
+        "face": [
+          0,
+          189
+        ]
+      },
+      {
+        "xz_m": [
+          866.69,
+          -682.38
+        ],
+        "distance_m": 27.174182747341437,
+        "margin_m": 22.524182747341435,
+        "bridge": "GuiaCrossing0",
+        "face": [
+          0,
+          3606
+        ]
+      }
+    ]
+  },
+  "crossings": [
+    {
+      "cell": "GuiaStand6",
+      "station_m": 110.0,
+      "skew": 0.004,
+      "continuous": true,
+      "probes": [
+        {
+          "station_shift_m": -0.55,
+          "required_lateral_m": [
+            -6.450000296562019,
+            6.449999730014166
+          ],
+          "intervals": 12,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        },
+        {
+          "station_shift_m": 0.0,
+          "required_lateral_m": [
+            -6.450000013288093,
+            6.450000014486874
+          ],
+          "intervals": 11,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        },
+        {
+          "station_shift_m": 0.55,
+          "required_lateral_m": [
+            -6.449999705657524,
+            6.450000323316225
+          ],
+          "intervals": 11,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        }
+      ]
+    },
+    {
+      "cell": "GuiaCrossing0",
+      "station_m": 367.37,
+      "skew": 0.918,
+      "continuous": true,
+      "probes": [
+        {
+          "station_shift_m": -0.55,
+          "required_lateral_m": [
+            -6.5424419652869075,
+            6.555073997360954
+          ],
+          "intervals": 4,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        },
+        {
+          "station_shift_m": 0.0,
+          "required_lateral_m": [
+            -6.543008371656128,
+            6.555663269133153
+          ],
+          "intervals": 4,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        },
+        {
+          "station_shift_m": 0.55,
+          "required_lateral_m": [
+            -6.543574778025348,
+            6.556252540905352
+          ],
+          "intervals": 4,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        }
+      ]
+    },
+    {
+      "cell": "GuiaCrossing1",
+      "station_m": 381.28,
+      "skew": 0.923,
+      "continuous": true,
+      "probes": [
+        {
+          "station_shift_m": -0.55,
+          "required_lateral_m": [
+            -6.557044971084029,
+            6.570275947530811
+          ],
+          "intervals": 1,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        },
+        {
+          "station_shift_m": 0.0,
+          "required_lateral_m": [
+            -6.55763641423321,
+            6.570885936179531
+          ],
+          "intervals": 1,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        },
+        {
+          "station_shift_m": 0.55,
+          "required_lateral_m": [
+            -6.558227857382391,
+            6.571495924828252
+          ],
+          "intervals": 2,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        }
+      ]
+    },
+    {
+      "cell": "GuiaCrossing3",
+      "station_m": 512.4,
+      "skew": 0.005,
+      "continuous": true,
+      "probes": [
+        {
+          "station_shift_m": -0.55,
+          "required_lateral_m": [
+            -6.714479201468706,
+            6.7145576425634355
+          ],
+          "intervals": 2,
+          "max_gap_m": 1.7763568394002505e-15,
+          "gaps_over_tolerance_m": []
+        },
+        {
+          "station_shift_m": 0.0,
+          "required_lateral_m": [
+            -6.715080875115151,
+            6.715154081869513
+          ],
+          "intervals": 2,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        },
+        {
+          "station_shift_m": 0.55,
+          "required_lateral_m": [
+            -6.7156890105862335,
+            6.715745142759975
+          ],
+          "intervals": 2,
+          "max_gap_m": 0.0,
+          "gaps_over_tolerance_m": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells": 41,
+    "triangles": 182070,
+    "degenerate": 0,
+    "minimum_clearance": {
+      "m": 5.416392301236688,
+      "world_xyz": [
+        964.166748046875,
+        8.711999893188477,
+        -730.5286254882812
+      ],
+      "station_m": 111.76035,
+      "section": 55,
+      "face": [
+        0,
+        2910
+      ],
+      "cell": "GuiaStand6"
+    },
+    "minimum_asphalt_margin_clearance": {
+      "m": 5.416392301236688,
+      "world_xyz": [
+        964.166748046875,
+        8.711999893188477,
+        -730.5286254882812
+      ],
+      "station_m": 111.76035,
+      "section": 55,
+      "face": [
+        0,
+        2910
+      ],
+      "cell": "GuiaStand6"
+    },
+    "nearest_low_component": {
+      "m": 0.8104141257980789,
+      "world_xyz": [
+        755.2796630859375,
+        4.368072032928467,
+        -693.1917724609375
+      ],
+      "station_m": 330.00004,
+      "section": 165,
+      "face": [
+        0,
+        5580
+      ],
+      "rail_xyz": [
+        755.7181959838913,
+        3.528072722200968,
+        -692.5102594730163
+      ],
+      "side": "right",
+      "cell": "GuiaStand5"
+    },
+    "secondary_violations": [],
+    "asphalt_plus_10cm_status": "PASS"
+  },
+  "status": "PASS"
+}

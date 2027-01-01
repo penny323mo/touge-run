@@ -1,0 +1,153 @@
+{
+  "identical_motion_frames": 45,
+  "regions": {
+    "30": {
+      "window": [
+        [
+          302,
+          418,
+          720,
+          754,
+          609,
+          940
+        ],
+        [
+          701,
+          251,
+          772,
+          284
+        ],
+        [
+          677,
+          120,
+          723,
+          164
+        ]
+      ],
+      "speed": 80.1957389831543,
+      "station": 311.949152902591,
+      "before": {
+        "road": {
+          "pixels": 21170,
+          "median": 135.45,
+          "p99": 238.76,
+          "above220": 1876,
+          "white": 0
+        },
+        "lamps": {
+          "pixels": 2343,
+          "median": 217.98,
+          "p99": 253.9,
+          "above220": 988,
+          "white": 85
+        },
+        "sun": {
+          "pixels": 2024,
+          "median": 243.98,
+          "p99": 255.0,
+          "above220": 2024,
+          "white": 264
+        },
+        "sha256": "388bf97cb6776e94ad2549c06e96bc0226c6f0eb7d738d35b13cd61f2870fbf7"
+      },
+      "after": {
+        "road": {
+          "pixels": 21170,
+          "median": 100.31,
+          "p99": 202.4,
+          "above220": 30,
+          "white": 0
+        },
+        "lamps": {
+          "pixels": 2343,
+          "median": 215.84,
+          "p99": 219.48,
+          "above220": 0,
+          "white": 0
+        },
+        "sun": {
+          "pixels": 2024,
+          "median": 243.91,
+          "p99": 255.0,
+          "above220": 2024,
+          "white": 264
+        },
+        "sha256": "63175e9f9776d8bc55f6b88e4d10f71a2a1fb33901ac0819f8939da43a5c3375"
+      }
+    },
+    "34": {
+      "window": [
+        [
+          306,
+          418,
+          771,
+          811,
+          601,
+          974
+        ],
+        [
+          755,
+          256,
+          826,
+          289
+        ],
+        [
+          738,
+          140,
+          784,
+          184
+        ]
+      ],
+      "speed": 117.256558227539,
+      "station": 355.941982158085,
+      "before": {
+        "road": {
+          "pixels": 23128,
+          "median": 127.73,
+          "p99": 246.55,
+          "above220": 1395,
+          "white": 0
+        },
+        "lamps": {
+          "pixels": 2343,
+          "median": 217.98,
+          "p99": 253.14,
+          "above220": 934,
+          "white": 68
+        },
+        "sun": {
+          "pixels": 2024,
+          "median": 243.97,
+          "p99": 255.0,
+          "above220": 2024,
+          "white": 226
+        },
+        "sha256": "bd0348aaa84943f00f2f442b43ae30bbc1361ee0d2df352c41a809e1ee556fdc"
+      },
+      "after": {
+        "road": {
+          "pixels": 23128,
+          "median": 92.31,
+          "p99": 203.16,
+          "above220": 0,
+          "white": 0
+        },
+        "lamps": {
+          "pixels": 2343,
+          "median": 216.12,
+          "p99": 220.56,
+          "above220": 31,
+          "white": 0
+        },
+        "sun": {
+          "pixels": 2024,
+          "median": 243.97,
+          "p99": 255.0,
+          "above220": 2024,
+          "white": 226
+        },
+        "sha256": "0a4a5c2aedd8dedc78fbc51afeabd6f41f30d880eab4dceac17b3ce2f01d2b8d"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+FAIL expected one real Guia canopy cell during warm-up
+Tier day reverse false static 1 seated 1 grid 12
+FAIL expected one real Guia canopy cell during warm-up
+Tier night reverse true static 1 seated 1 grid 12
+Guia tier failures 2

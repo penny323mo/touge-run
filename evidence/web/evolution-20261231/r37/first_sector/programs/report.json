@@ -1,0 +1,142 @@
+{
+  "clear": {
+    "pilot": {
+      "build": "a194cb8c75cfe1e29463dda70470d2c431dfa489",
+      "engine": "webkit",
+      "browser": "27.2",
+      "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+      "total": 85,
+      "during": [
+        4433,
+        4433
+      ],
+      "canopy": [
+        [
+          "RUNNING",
+          4433,
+          [
+            93658,
+            38491
+          ]
+        ],
+        [
+          "RUNNING",
+          4433,
+          [
+            93700,
+            38533
+          ]
+        ]
+      ]
+    },
+    "final": {
+      "build": "b757e011a8a7269a6726faf3a6964d472411dd02",
+      "engine": "webkit",
+      "browser": "27.2",
+      "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+      "total": 85,
+      "during": [],
+      "canopy": [
+        [
+          "boot",
+          0,
+          [
+            93658,
+            38491
+          ]
+        ],
+        [
+          "boot",
+          0,
+          [
+            93700,
+            38533
+          ]
+        ]
+      ]
+    }
+  },
+  "rain": {
+    "pilot": {
+      "build": "a194cb8c75cfe1e29463dda70470d2c431dfa489",
+      "engine": "chromium",
+      "browser": "159.0.8154.6",
+      "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+      "total": 203,
+      "during": [
+        4533,
+        4533
+      ],
+      "canopy": [
+        [
+          "RUNNING",
+          4533,
+          [
+            93658,
+            38491
+          ]
+        ],
+        [
+          "RUNNING",
+          4533,
+          [
+            93654,
+            38487
+          ]
+        ]
+      ]
+    },
+    "final": {
+      "build": "b757e011a8a7269a6726faf3a6964d472411dd02",
+      "engine": "chromium",
+      "browser": "159.0.8154.6",
+      "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+      "total": 203,
+      "during": [],
+      "canopy": [
+        [
+          "boot",
+          0,
+          [
+            93658,
+            38491
+          ]
+        ],
+        [
+          "boot",
+          0,
+          [
+            93654,
+            38487
+          ]
+        ]
+      ]
+    }
+  },
+  "baseline": {
+    "build": "3ae301ad6d49f05aa6c65728aaacfb3f0f65c864",
+    "engine": "webkit",
+    "browser": "27.2",
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "total": 85,
+    "during": [],
+    "canopy": [
+      [
+        "COUNTDOWN",
+        0,
+        [
+          93658,
+          38491
+        ]
+      ],
+      [
+        "COUNTDOWN",
+        0,
+        [
+          93700,
+          38533
+        ]
+      ]
+    ]
+  }
+}

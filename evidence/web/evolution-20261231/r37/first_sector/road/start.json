@@ -1,0 +1,152 @@
+{
+  "webkit/a1": {
+    "build": "2027-01-01T04:20:40Z",
+    "browser": "27.2",
+    "engine": "webkit",
+    "scene": "macau",
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "quality_held": true,
+    "go": 7212,
+    "time_ms": 208412,
+    "frames": 12506,
+    "compile_at": [],
+    "link_at": [],
+    "near_links": [],
+    "first_10s_max_ms": 30,
+    "longest_ms": 34,
+    "over50": []
+  },
+  "webkit/b1": {
+    "build": "2027-01-01T05:45:14Z",
+    "browser": "27.2",
+    "engine": "webkit",
+    "scene": "macau",
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "quality_held": true,
+    "go": 8167,
+    "time_ms": 208410,
+    "frames": 12505,
+    "compile_at": [
+      4246,
+      4252,
+      4258,
+      4267
+    ],
+    "link_at": [
+      4256,
+      4272
+    ],
+    "near_links": [
+      {
+        "at": 4260,
+        "interval": 45,
+        "host_nearest_ms": 62,
+        "idle": 0.0,
+        "swapout": 0
+      },
+      {
+        "at": 4271,
+        "interval": 11,
+        "host_nearest_ms": 51,
+        "idle": 0.0,
+        "swapout": 0
+      },
+      {
+        "at": 4286,
+        "interval": 15,
+        "host_nearest_ms": 36,
+        "idle": 0.0,
+        "swapout": 0
+      },
+      {
+        "at": 4298,
+        "interval": 12,
+        "host_nearest_ms": 24,
+        "idle": 0.0,
+        "swapout": 0
+      }
+    ],
+    "first_10s_max_ms": 45,
+    "longest_ms": 45,
+    "over50": []
+  },
+  "chromium/a1": {
+    "build": "2027-01-01T04:20:40Z",
+    "browser": "159.0.8154.6",
+    "engine": "chromium",
+    "scene": "guiaWet",
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "quality_held": true,
+    "go": 14097.400000035763,
+    "time_ms": 209142,
+    "frames": 12557,
+    "compile_at": [],
+    "link_at": [],
+    "near_links": [],
+    "first_10s_max_ms": 20.5,
+    "longest_ms": 42,
+    "over50": []
+  },
+  "chromium/b1": {
+    "build": "2027-01-01T05:45:14Z",
+    "browser": "159.0.8154.6",
+    "engine": "chromium",
+    "scene": "guiaWet",
+    "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "quality_held": true,
+    "go": 16196.5,
+    "time_ms": 209146,
+    "frames": 12551,
+    "compile_at": [
+      4564,
+      4570,
+      4578,
+      4585
+    ],
+    "link_at": [
+      4575,
+      4588
+    ],
+    "near_links": [
+      {
+        "at": 4575.3,
+        "interval": 45.1,
+        "host_nearest_ms": 135,
+        "idle": 78.7,
+        "swapout": 0
+      },
+      {
+        "at": 4580.8,
+        "interval": 5.5,
+        "host_nearest_ms": 130,
+        "idle": 78.7,
+        "swapout": 0
+      },
+      {
+        "at": 4596.9,
+        "interval": 16.1,
+        "host_nearest_ms": 113,
+        "idle": 78.7,
+        "swapout": 0
+      },
+      {
+        "at": 4613.0,
+        "interval": 16.1,
+        "host_nearest_ms": 97,
+        "idle": 78.7,
+        "swapout": 0
+      }
+    ],
+    "first_10s_max_ms": 45.1,
+    "longest_ms": 86.1,
+    "over50": [
+      {
+        "at": 195863.9,
+        "interval": 86.1,
+        "host_nearest_ms": -107,
+        "idle": 0.2,
+        "swapout": 0
+      }
+    ]
+  }
+}

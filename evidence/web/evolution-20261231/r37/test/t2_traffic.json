@@ -1,0 +1,14 @@
+{
+  "failures": [],
+  "notes": [
+    "close passes 2, best chain 1, brake lights 651/651, rolling true",
+    "clean x7, close x1, target 1, next 7, sounds 7",
+    "TRK-02 traffic, lane-changing driver: 7 cars, 7 clean passes, 0 contacts, 64.0 s",
+    "TRK-02 first closing cue 1.90 s before contact",
+    "after the bump: 1 rail hit(s) in 0.75 s",
+    "rear-end bump: 28.1 m/s -> 15.9 m/s (traffic car at 14.0)",
+    "CP1 +347 ms, CP2 -213 ms, pass and contact in each window, pause, expiry and retry",
+    "traffic personal comparison [1617, 16067, 16033] ms, penalty 2000 ms"
+  ],
+  "pass": true
+}

@@ -1,0 +1,74 @@
+{
+  "before": "3ae301ad6d49f05aa6c65728aaacfb3f0f65c864",
+  "after": "b757e011a8a7269a6726faf3a6964d472411dd02",
+  "comparisons": {
+    "baseline-run:final-run": {
+      "track": "TRK-15",
+      "time": "day",
+      "weather": "",
+      "reverse": false,
+      "seconds": 0.0,
+      "stride": 2,
+      "matched": 630,
+      "first_m": 22.0,
+      "last_m": 743.88,
+      "speed_kmh": [
+        0.57,
+        152.2
+      ],
+      "different": 630,
+      "images_checked": true
+    },
+    "baseline-wet:final-wet": {
+      "track": "TRK-15",
+      "time": "night",
+      "weather": "rain",
+      "reverse": false,
+      "seconds": 0.0,
+      "stride": 24,
+      "matched": 59,
+      "first_m": 22.0,
+      "last_m": 825.87,
+      "speed_kmh": [
+        0.53,
+        151.4
+      ],
+      "different": 59,
+      "images_checked": true
+    },
+    "baseline-into:final-into": {
+      "track": "TRK-15",
+      "time": "dusk",
+      "weather": "",
+      "reverse": true,
+      "seconds": 183.0,
+      "stride": 18,
+      "matched": 64,
+      "first_m": 5111.17,
+      "last_m": 5875.04,
+      "speed_kmh": [
+        102.72,
+        152.66
+      ],
+      "different": 64,
+      "images_checked": true
+    },
+    "baseline-sun:final-sun": {
+      "track": "TRK-15",
+      "time": "dusk",
+      "weather": "",
+      "reverse": true,
+      "seconds": 0.0,
+      "stride": 24,
+      "matched": 45,
+      "first_m": 22.0,
+      "last_m": 515.92,
+      "speed_kmh": [
+        0.57,
+        151.62
+      ],
+      "different": 45,
+      "images_checked": true
+    }
+  }
+}

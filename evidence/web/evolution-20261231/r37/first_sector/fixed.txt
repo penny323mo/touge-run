@@ -1,0 +1,3 @@
+Tier day reverse false static 1 seated 1 grid 12
+Tier night reverse true static 1 seated 1 grid 12
+Guia tier failures 0
