@@ -90,9 +90,9 @@ body {
 	z-index: 1;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="g_2eae8149_1798787659314966000.icon.png" />
-<link rel="apple-touch-icon" href="g_2eae8149_1798787659314966000.apple-touch-icon.png"/>
-<link rel="stylesheet" href="touge_shell.css"><script src="touge_shell.js"></script>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="g_f3e70d88_1798805414534681000.icon.png" />
+<link rel="apple-touch-icon" href="g_f3e70d88_1798805414534681000.apple-touch-icon.png"/>
+<link rel="stylesheet" href="touge_shell.css"><script src="touge_shell.js?v=ee1dffde1719b3c8"></script>
 	<style>#launch {
   --unit: min(1vh, .65vw);
   position: fixed; inset: 0; z-index: 50; display: flex; align-items: center;
@@ -215,7 +215,7 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="g_2eae8149_1798787659314966000.png" alt="">
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="g_f3e70d88_1798805414534681000.png" alt="">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
@@ -261,9 +261,23 @@ body {
   const query = new URLSearchParams(location.search);
   const direct = ['track', 'car', 'dir', 's', 'daily', 'garage'].some(key => query.get(key)) ||
     ['traffic', 'rally'].some(key => query.get(key) === '1');
+  const courses = {macau:'TRK-15', harbour:'TRK-16', twisk:'TRK-17', tokyo:'TRK-18'};
+  // A previously cached shell may not have the optional early loader.
+  const chooseCourse = window.__tougeCourseLoader?.('g_f3e70d88_1798805414534681000') || (() => {});
+  // WebAssembly and the base pack share the player's connection with the
+  // course. Starting all three at once can spend the whole 20s course timeout
+  // before Godot gets to it. Overlap engine setup, not its downloads.
+  let gameFilesReady = false;
+  function filesReady() {
+    if (gameFilesReady) return;
+    gameFilesReady = true;
+    if (!direct) chooseCourse(courses[choice]);
+    else if (!query.get('daily') && query.get('rally') !== '1') chooseCourse(query.get('track'));
+  }
   const marks = {};
   const text = (zh, en) => english ? en : zh;
   const mark = key => {
+    if (['packs', 'pack_error', 'pack_cancelled', 'failed'].includes(key)) chooseCourse(null);
     if (!(key in marks)) {
       marks[key] = Math.round(performance.now());
       performance.mark('touge-' + key);
@@ -288,6 +302,7 @@ body {
   function select(button) {
     if (failed || direct || claimed) return;
     choice = button.dataset.launch;
+    if (gameFilesReady) chooseCourse(courses[choice]);
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     status.textContent = text('準備中', 'Preparing') + ' · ' + button.textContent;
     mark('selected');
@@ -345,11 +360,14 @@ body {
         downloaded = current;
         watchDownload();
       }
-      if (!total) return;
+      if (!(total > 0)) return;
       progress.max = total;
       progress.value = current;
       output.textContent = Math.min(100, Math.floor(current * 100 / total)) + '%';
-      if (current >= total && !choice) status.textContent = text('啟動引擎', 'Starting engine');
+      if (current >= total) {
+        filesReady();
+        if (!choice) status.textContent = text('啟動引擎', 'Starting engine');
+      }
     },
     take(lang) {
       if (claimed) return '';
@@ -362,6 +380,7 @@ body {
         labels();
         clearTimeout(stall);
         mark('engine');
+        filesReady(); // Fallback when the transfer length is unknown.
       }
       if (!choice && !direct) return 'pending';
       claimed = true;
@@ -381,9 +400,9 @@ body {
 }());
 
 window.__tougeStartup.sizes = {"car_apex":1024472,"car_coupe":1194716,"car_formula":1144464,"car_grandprix":1217352,"car_hyper":1183468,"car_kart":1053704,"car_liner":1222988,"car_moto":1333944,"car_muscle":1151664,"car_pod":1215860,"car_roadster":908356,"car_sedan":1213388,"car_sprint":959856,"car_tofu":473244,"car_vector":987648,"city":4348916,"course_trk01l":2271748,"course_trk02":894292,"course_trk02l":2615988,"course_trk03":1019004,"course_trk03l":2127048,"course_trk04":582752,"course_trk04l":1555388,"course_trk05":1038776,"course_trk05l":2257124,"course_trk06":1097048,"course_trk06l":2044052,"course_trk07":994968,"course_trk07l":2426564,"course_trk08":2232952,"course_trk09":1021976,"course_trk10":765536,"course_trk11":1076440,"course_trk12":987448,"course_trk13":1179032,"course_trk14":1074764,"course_trk15":28986836,"course_trk16":15441184,"course_trk17":11980448,"course_trk18":29187244,"snow":1399348,"traffic":581312};</script>
-<script src="g_2eae8149_1798787659314966000.js" onerror="window.__tougeStartup.fail()"></script>
+<script src="g_f3e70d88_1798805414534681000.js" onerror="window.__tougeStartup.fail()"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"g_2eae8149_1798787659314966000","experimentalVK":false,"fileSizes":{"g_2eae8149_1798787659314966000.pck":25720568,"g_2eae8149_1798787659314966000.wasm":39542956},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"g_f3e70d88_1798805414534681000","experimentalVK":false,"fileSizes":{"g_f3e70d88_1798805414534681000.pck":25720648,"g_f3e70d88_1798805414534681000.wasm":39542956},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = typeof Engine !== "undefined" && new Engine(GODOT_CONFIG);
 
