@@ -1,0 +1,22 @@
+{
+  "failures": [],
+  "notes": [
+    "TRK-01 level 10, auto brake 10: finished in 64.53 s, top 165 km/h, brake 2184 ticks, wall hits 0",
+    "TRK-01 level 5, auto brake 10: finished in 64.57 s, top 165 km/h, brake 2185 ticks, wall hits 0",
+    "TRK-01 level 0, auto brake 0: finished in 65.15 s, top 181 km/h, brake 0 ticks, wall hits 12",
+    "TRK-02 level 10, auto brake 10: finished in 53.58 s, top 157 km/h, brake 1650 ticks, wall hits 0",
+    "TRK-03 level 10, auto brake 10: finished in 62.77 s, top 148 km/h, brake 1938 ticks, wall hits 0",
+    "TRK-04 level 10, auto brake 10: finished in 63.12 s, top 170 km/h, brake 1495 ticks, wall hits 0",
+    "TRK-05 level 10, auto brake 10: finished in 61.60 s, top 161 km/h, brake 2109 ticks, wall hits 0",
+    "TRK-06 level 10, auto brake 10: finished in 52.32 s, top 174 km/h, brake 837 ticks, wall hits 0",
+    "TRK-07 level 10, auto brake 10: finished in 51.37 s, top 166 km/h, brake 1407 ticks, wall hits 0",
+    "TRK-08 level 10, auto brake 10: finished in 113.33 s, top 179 km/h, brake 2904 ticks, wall hits 0",
+    "TRK-09 level 10, auto brake 10: finished in 147.25 s, top 178 km/h, brake 2868 ticks, wall hits 0",
+    "TRK-10 level 10, auto brake 10: finished in 129.80 s, top 179 km/h, brake 3817 ticks, wall hits 0",
+    "TRK-11 level 10, auto brake 10: finished in 104.77 s, top 180 km/h, brake 2540 ticks, wall hits 0",
+    "TRK-12 level 10, auto brake 10: finished in 50.62 s, top 177 km/h, brake 603 ticks, wall hits 0",
+    "TRK-13 level 10, auto brake 10: finished in 49.22 s, top 169 km/h, brake 1115 ticks, wall hits 0",
+    "TRK-14 level 10, auto brake 10: finished in 59.67 s, top 154 km/h, brake 1995 ticks, wall hits 0"
+  ],
+  "pass": true
+}

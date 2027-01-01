@@ -1,0 +1,9 @@
+{
+  "packager": "10d174f20640df35e0dce56e754cbd4418fe7ad1",
+  "inputs": "R35 Pages site and R36 game export. This verifies packaging, not a rebuild of the Godot binary.",
+  "full_manifest_match": true,
+  "manifest": "0999b6e89c82d319877a59992cb1251ec59663fdf160d0c5262839d39adaf302",
+  "version": "3ae301ad6d49f05aa6c65728aaacfb3f0f65c864",
+  "files": 513,
+  "bytes": 819992261
+}

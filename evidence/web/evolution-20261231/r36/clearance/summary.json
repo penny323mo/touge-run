@@ -1,0 +1,809 @@
+{
+  "caveat": "Fixed 60 Hz, paced driver, not web timing. Every sixth tick. Underbody lattice, not every vertex or swept contact.",
+  "totals": {
+    "before": {
+      "samples": 13343,
+      "minimum_mm": [
+        12.5372791662812,
+        91.3907438516617
+      ],
+      "checks": [
+        1601160,
+        186802
+      ]
+    },
+    "after": {
+      "samples": 13343,
+      "minimum_mm": [
+        39.5358093082905,
+        69.8083341121674
+      ],
+      "checks": [
+        1601160,
+        366847
+      ]
+    }
+  },
+  "courses": {
+    "TRK-15-fwd": {
+      "before": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          244920,
+          28574
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          12.5372791662812,
+          103.642582893372
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 204033,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 180.650102233887,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": false,
+        "samples": 2041,
+        "sizes": [
+          120,
+          14
+        ],
+        "splits": [
+          55866,
+          136650
+        ],
+        "stride": 6,
+        "track": "TRK-15",
+        "travel": 1.0,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(771.1812, 19.51086, -1430.865)",
+            "normal": "(0.005829, 0.999718, -0.023026)",
+            "point": "(771.1812, 19.5234, -1430.865)",
+            "road_m": 4589.25196097081,
+            "tick": 9588
+          },
+          {
+            "brake": false,
+            "ground": "(619.7405, 22.64757, -1039.301)",
+            "normal": "(0.003942, 0.999955, -0.008614)",
+            "point": "(619.7405, 22.75122, -1039.301)",
+            "road_m": 3661.40319849131,
+            "tick": 7266
+          }
+        ],
+        "sha256": "228f5e16b2410b2f8b67f0bd0a473ac5736a1a24ce47a5cf4e997751ade141cc"
+      },
+      "after": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          244920,
+          57148
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          39.5358093082905,
+          69.8083341121674
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 204033,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 180.650102233887,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": false,
+        "samples": 2041,
+        "sizes": [
+          120,
+          28
+        ],
+        "splits": [
+          55866,
+          136650
+        ],
+        "stride": 6,
+        "track": "TRK-15",
+        "travel": 0.65,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(771.445, 19.51343, -1430.686)",
+            "normal": "(0.005829, 0.999718, -0.023026)",
+            "point": "(771.445, 19.55298, -1430.686)",
+            "road_m": 4589.25196097081,
+            "tick": 9588
+          },
+          {
+            "brake": true,
+            "ground": "(771.6758, 19.50384, -1431.044)",
+            "normal": "(0.005829, 0.999718, -0.023026)",
+            "point": "(771.6758, 19.57367, -1431.044)",
+            "road_m": 4589.25196097081,
+            "tick": 9582
+          }
+        ],
+        "sha256": "086a3ce9aa4b3a7a0ebe7fdc2d775f5a86c93502549b06cfd4ed3a64485a06fa"
+      }
+    },
+    "TRK-15-rev": {
+      "before": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          244320,
+          28504
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          18.8215840607882,
+          101.848796010017
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 203616,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 180.657421875,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": true,
+        "samples": 2036,
+        "sizes": [
+          120,
+          14
+        ],
+        "splits": [
+          70883,
+          151550
+        ],
+        "stride": 6,
+        "track": "TRK-15",
+        "travel": 1.0,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(-97.55005, 32.96662, -795.5237)",
+            "normal": "(-0.003729, 0.999993, -0.000446)",
+            "point": "(-97.55005, 32.98544, -795.5237)",
+            "road_m": 3395.44654890128,
+            "tick": 7740
+          },
+          {
+            "brake": false,
+            "ground": "(565.5114, 21.11321, -894.0159)",
+            "normal": "(0.006187, 0.999964, -0.005729)",
+            "point": "(565.5114, 21.21506, -894.0159)",
+            "road_m": 2601.57594824533,
+            "tick": 5886
+          }
+        ],
+        "sha256": "0dba54216aa6c432d8273043d4b14df887768c48e1c3908ae3b971aa0e39ef7a"
+      },
+      "after": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          244320,
+          54972
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          44.0785810351372,
+          76.324574649334
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 203616,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 180.657421875,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": true,
+        "samples": 2036,
+        "sizes": [
+          120,
+          27
+        ],
+        "splits": [
+          70883,
+          151550
+        ],
+        "stride": 6,
+        "track": "TRK-15",
+        "travel": 0.65,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(-95.97018, 32.97526, -795.0042)",
+            "normal": "(-0.003218, 0.999994, -0.000841)",
+            "point": "(-95.97018, 33.01934, -795.0042)",
+            "road_m": 3393.44687484421,
+            "tick": 7734
+          },
+          {
+            "brake": true,
+            "ground": "(-98.68314, 32.96156, -795.0885)",
+            "normal": "(-0.009782, 0.999951, -0.00117)",
+            "point": "(-98.68314, 33.03789, -795.0885)",
+            "road_m": 3395.44654890128,
+            "tick": 7740
+          }
+        ],
+        "sha256": "874ac729deaa8acecdcd049604c585c3af99792b3186b9dd01367e1f72022ee6"
+      }
+    },
+    "TRK-16-fwd": {
+      "before": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          132240,
+          15428
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          17.8446676582098,
+          92.2874957323074
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 110183,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 175.717570495605,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": false,
+        "samples": 1102,
+        "sizes": [
+          120,
+          14
+        ],
+        "splits": [
+          29866,
+          69766
+        ],
+        "stride": 6,
+        "track": "TRK-16",
+        "travel": 1.0,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(-10.79249, 5.840722, -322.5731)",
+            "normal": "(0.000886, 0.999999, -0.00055)",
+            "point": "(-10.79249, 5.858566, -322.5731)",
+            "road_m": 2356.82683459298,
+            "tick": 5838
+          },
+          {
+            "brake": false,
+            "ground": "(114.8229, 3.999479, -10.43641)",
+            "normal": "(0.014734, 0.999891, -0.001003)",
+            "point": "(114.8229, 4.091777, -10.43641)",
+            "road_m": 110.038604331591,
+            "tick": 498
+          }
+        ],
+        "sha256": "9c2867923561902f5de6e1e99627b5cc82bde6a89c521f16f79fbf733d66d725"
+      },
+      "after": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          132240,
+          29754
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          42.4384847283363,
+          77.6316151022911
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 110183,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 175.717570495605,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": false,
+        "samples": 1102,
+        "sizes": [
+          120,
+          27
+        ],
+        "splits": [
+          29866,
+          69766
+        ],
+        "stride": 6,
+        "track": "TRK-16",
+        "travel": 0.65,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(-10.48601, 5.840499, -322.4848)",
+            "normal": "(0.000886, 0.999999, -0.00055)",
+            "point": "(-10.48601, 5.882937, -322.4848)",
+            "road_m": 2356.82683459298,
+            "tick": 5838
+          },
+          {
+            "brake": true,
+            "ground": "(392.4514, 4.117482, -636.0432)",
+            "normal": "(0.000554, 0.999996, -0.002903)",
+            "point": "(392.4514, 4.195114, -636.0432)",
+            "road_m": 1772.62188068708,
+            "tick": 4218
+          }
+        ],
+        "sha256": "97e82ff200939ffaaeb7407516e37ef63e725521873145fca60f7345e028dfa0"
+      }
+    },
+    "TRK-17-fwd": {
+      "before": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          545400,
+          63630
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          23.6949808895588,
+          91.3973227143288
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 454449,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 166.30403137207,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": false,
+        "samples": 4545,
+        "sizes": [
+          120,
+          14
+        ],
+        "splits": [
+          154216,
+          300716
+        ],
+        "stride": 6,
+        "track": "TRK-17",
+        "travel": 1.0,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(-279.6088, 289.8573, -5019.29)",
+            "normal": "(0.036689, 0.995432, -0.08814)",
+            "point": "(-279.6088, 289.8811, -5019.29)",
+            "road_m": 8860.29640996135,
+            "tick": 21546
+          },
+          {
+            "brake": false,
+            "ground": "(-972.1781, 398.2845, -4154.38)",
+            "normal": "(0.039123, 0.998635, -0.034596)",
+            "point": "(-972.1781, 398.376, -4154.38)",
+            "road_m": 7480.25024226985,
+            "tick": 18012
+          }
+        ],
+        "sha256": "f4259b0cc71d1ac68eb4575e0d48d2f513add0cd0a5dc0f738d774c04b2bc13b"
+      },
+      "after": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          545400,
+          127260
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          45.1574437320232,
+          73.5151991248131
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 454449,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 166.30403137207,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": false,
+        "samples": 4545,
+        "sizes": [
+          120,
+          28
+        ],
+        "splits": [
+          154216,
+          300716
+        ],
+        "stride": 6,
+        "track": "TRK-17",
+        "travel": 0.65,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(-280.2155, 289.9804, -5018.426)",
+            "normal": "(0.056207, 0.991769, -0.115045)",
+            "point": "(-280.2155, 290.026, -5018.426)",
+            "road_m": 8860.29640996135,
+            "tick": 21546
+          },
+          {
+            "brake": true,
+            "ground": "(-279.7903, 289.8229, -5019.754)",
+            "normal": "(0.036689, 0.995432, -0.08814)",
+            "point": "(-279.7903, 289.8968, -5019.754)",
+            "road_m": 8860.29640996135,
+            "tick": 21546
+          }
+        ],
+        "sha256": "a7436d1c1aeb1318ed74b935f3a50337976ff4c7d8ad0926b6f7ebab41fe82fe"
+      }
+    },
+    "TRK-18-fwd": {
+      "before": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          434280,
+          50666
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          28.8524534553289,
+          91.3907438516617
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 361833,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 181.996765136719,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": false,
+        "samples": 3619,
+        "sizes": [
+          120,
+          14
+        ],
+        "splits": [
+          119499,
+          237183
+        ],
+        "stride": 6,
+        "track": "TRK-18",
+        "travel": 1.0,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(792.6688, -9.437925, -1183.151)",
+            "normal": "(0.000683, 1.0, -0.00039)",
+            "point": "(792.6688, -9.409073, -1183.151)",
+            "road_m": 12038.5157143189,
+            "tick": 18870
+          },
+          {
+            "brake": false,
+            "ground": "(1223.282, 18.63408, -3892.342)",
+            "normal": "(-0.008051, 0.999939, -0.007585)",
+            "point": "(1223.282, 18.72548, -3892.342)",
+            "road_m": 8290.35514800664,
+            "tick": 12924
+          }
+        ],
+        "sha256": "8f16b5010c919ef2e8aa56bdab36875b3fc356b72eb2e3e6a02c2ddc78779000"
+      },
+      "after": {
+        "assistance": [
+          5,
+          5
+        ],
+        "below": [
+          0,
+          0
+        ],
+        "cell_m": 0.18,
+        "checks": [
+          434280,
+          97713
+        ],
+        "clock": 60,
+        "fields": [
+          "tick",
+          "road_m",
+          "time_ms",
+          "kmh",
+          "braking",
+          "transform",
+          "body_mm",
+          "trim_mm"
+        ],
+        "finished": true,
+        "hits": 0,
+        "minimum_mm": [
+          47.3241657018661,
+          80.3775265812874
+        ],
+        "misses": [
+          0,
+          0
+        ],
+        "ms": 361833,
+        "parts": [
+          "BodyMerged",
+          "RearTrim"
+        ],
+        "peak_kmh": 181.996765136719,
+        "pilot": "paced",
+        "resets": 0,
+        "reverse": false,
+        "samples": 3619,
+        "sizes": [
+          120,
+          27
+        ],
+        "splits": [
+          119499,
+          237183
+        ],
+        "stride": 6,
+        "track": "TRK-18",
+        "travel": 0.65,
+        "valid": true,
+        "worst": [
+          {
+            "brake": true,
+            "ground": "(792.6885, -9.438063, -1183.469)",
+            "normal": "(0.000683, 1.0, -0.00039)",
+            "point": "(792.6885, -9.390738, -1183.469)",
+            "road_m": 12038.5157143189,
+            "tick": 18870
+          },
+          {
+            "brake": true,
+            "ground": "(791.4654, -9.436676, -1182.988)",
+            "normal": "(0.00101, 0.999999, -0.000576)",
+            "point": "(791.4654, -9.356298, -1182.988)",
+            "road_m": 12038.5157143189,
+            "tick": 18870
+          }
+        ],
+        "sha256": "df7d04a8d860ed32028def7207dc37958622791032d0375b76470964e8ab9a83"
+      }
+    }
+  }
+}

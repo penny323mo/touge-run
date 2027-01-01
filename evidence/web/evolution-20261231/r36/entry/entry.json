@@ -1,0 +1,302 @@
+{
+  "webkit-menu-gt": {
+    "version": "27.2",
+    "images": {
+      "a1": {
+        "floor": "webkit-menu-gt-floor.png",
+        "coachwork": "webkit-menu-gt-floor.png",
+        "paint": "webkit-menu-gt-floor.png",
+        "glass": "webkit-menu-gt-floor.png"
+      },
+      "b1": {
+        "floor": "webkit-menu-gt-floor.png",
+        "coachwork": "webkit-menu-gt-floor.png",
+        "paint": "webkit-menu-gt-floor.png",
+        "glass": "webkit-menu-gt-floor.png"
+      }
+    },
+    "ms": {
+      "a1": {
+        "launch_ui_gone": 1586,
+        "floor": 14,
+        "floor_callback": 127,
+        "coachwork": 121,
+        "coachwork_callback": 127,
+        "largest_interval_from_open_ui": 119,
+        "over50_from_open_ui": 1
+      },
+      "b1": {
+        "launch_ui_gone": 1690,
+        "floor": 13,
+        "floor_callback": 123,
+        "coachwork": 118,
+        "coachwork_callback": 123,
+        "largest_interval_from_open_ui": 114,
+        "over50_from_open_ui": 1
+      },
+      "b2": {
+        "launch_ui_gone": 1679,
+        "floor": 20,
+        "floor_callback": 105,
+        "coachwork": 100,
+        "coachwork_callback": 105,
+        "largest_interval_from_open_ui": 93,
+        "over50_from_open_ui": 1
+      },
+      "a2": {
+        "launch_ui_gone": 1475,
+        "floor": 22,
+        "floor_callback": 85,
+        "coachwork": 81,
+        "coachwork_callback": 85,
+        "largest_interval_from_open_ui": 68,
+        "over50_from_open_ui": 1
+      }
+    },
+    "medians": {
+      "a": {
+        "launch_ui_gone": 1530.5,
+        "floor": 18.0,
+        "floor_callback": 106.0,
+        "coachwork": 101.0,
+        "coachwork_callback": 106.0,
+        "largest_interval_from_open_ui": 93.5,
+        "over50_from_open_ui": 1.0
+      },
+      "b": {
+        "launch_ui_gone": 1684.5,
+        "floor": 16.5,
+        "floor_callback": 114.0,
+        "coachwork": 109.0,
+        "coachwork_callback": 114.0,
+        "largest_interval_from_open_ui": 103.5,
+        "over50_from_open_ui": 1.0
+      }
+    }
+  },
+  "webkit-direct-gt": {
+    "version": "27.2",
+    "images": {
+      "a1": {
+        "floor": "webkit-direct-gt-floor.png",
+        "coachwork": "webkit-direct-gt-floor.png",
+        "paint": "webkit-direct-gt-floor.png",
+        "glass": "webkit-direct-gt-floor.png"
+      },
+      "b1": {
+        "floor": "webkit-direct-gt-floor.png",
+        "coachwork": "webkit-direct-gt-floor.png",
+        "paint": "webkit-direct-gt-floor.png",
+        "glass": "webkit-direct-gt-floor.png"
+      }
+    },
+    "ms": {
+      "a1": {
+        "launch_ui_gone": 2038,
+        "floor": 1923,
+        "floor_callback": 2034,
+        "coachwork": 2021,
+        "coachwork_callback": 2034,
+        "largest_interval_from_open_ui": 23,
+        "over50_from_open_ui": 0
+      },
+      "b1": {
+        "launch_ui_gone": 2094,
+        "floor": 1738,
+        "floor_callback": 2090,
+        "coachwork": 1830,
+        "coachwork_callback": 2090,
+        "largest_interval_from_open_ui": 22,
+        "over50_from_open_ui": 0
+      },
+      "b2": {
+        "launch_ui_gone": 1895,
+        "floor": 1792,
+        "floor_callback": 1891,
+        "coachwork": 1885,
+        "coachwork_callback": 1891,
+        "largest_interval_from_open_ui": 28,
+        "over50_from_open_ui": 0
+      },
+      "a2": {
+        "launch_ui_gone": 1737,
+        "floor": 1636,
+        "floor_callback": 1733,
+        "coachwork": 1727,
+        "coachwork_callback": 1733,
+        "largest_interval_from_open_ui": 23,
+        "over50_from_open_ui": 0
+      }
+    },
+    "medians": {
+      "a": {
+        "launch_ui_gone": 1887.5,
+        "floor": 1779.5,
+        "floor_callback": 1883.5,
+        "coachwork": 1874.0,
+        "coachwork_callback": 1883.5,
+        "largest_interval_from_open_ui": 23.0,
+        "over50_from_open_ui": 0.0
+      },
+      "b": {
+        "launch_ui_gone": 1994.5,
+        "floor": 1765.0,
+        "floor_callback": 1990.5,
+        "coachwork": 1857.5,
+        "coachwork_callback": 1990.5,
+        "largest_interval_from_open_ui": 25.0,
+        "over50_from_open_ui": 0.0
+      }
+    }
+  },
+  "chromium-menu-gt": {
+    "version": "159.0.8154.6",
+    "images": {
+      "a1": {
+        "floor": "chromium-menu-gt-floor.png",
+        "coachwork": "chromium-menu-gt-floor.png",
+        "paint": "chromium-menu-gt-floor.png",
+        "glass": "chromium-menu-gt-floor.png"
+      },
+      "b1": {
+        "floor": "chromium-menu-gt-floor.png",
+        "coachwork": "chromium-menu-gt-floor.png",
+        "paint": "chromium-menu-gt-floor.png",
+        "glass": "chromium-menu-gt-floor.png"
+      }
+    },
+    "ms": {
+      "a1": {
+        "launch_ui_gone": 1813.7,
+        "floor": 47.0,
+        "floor_callback": 154.8,
+        "coachwork": 151.8,
+        "coachwork_callback": 154.8,
+        "largest_interval_from_open_ui": 113.7,
+        "over50_from_open_ui": 1
+      },
+      "b1": {
+        "launch_ui_gone": 1677,
+        "floor": 40.8,
+        "floor_callback": 162.0,
+        "coachwork": 160.0,
+        "coachwork_callback": 162.0,
+        "largest_interval_from_open_ui": 124.9,
+        "over50_from_open_ui": 1
+      },
+      "b2": {
+        "launch_ui_gone": 1695.7,
+        "floor": 45.3,
+        "floor_callback": 126.3,
+        "coachwork": 124.7,
+        "coachwork_callback": 126.3,
+        "largest_interval_from_open_ui": 84.9,
+        "over50_from_open_ui": 1
+      },
+      "a2": {
+        "launch_ui_gone": 1538.7,
+        "floor": 45.6,
+        "floor_callback": 130.0,
+        "coachwork": 128.1,
+        "coachwork_callback": 130.0,
+        "largest_interval_from_open_ui": 88.3,
+        "over50_from_open_ui": 1
+      }
+    },
+    "medians": {
+      "a": {
+        "launch_ui_gone": 1676.2,
+        "floor": 46.3,
+        "floor_callback": 142.4,
+        "coachwork": 139.95,
+        "coachwork_callback": 142.4,
+        "largest_interval_from_open_ui": 101.0,
+        "over50_from_open_ui": 1.0
+      },
+      "b": {
+        "launch_ui_gone": 1686.35,
+        "floor": 43.05,
+        "floor_callback": 144.15,
+        "coachwork": 142.35,
+        "coachwork_callback": 144.15,
+        "largest_interval_from_open_ui": 104.9,
+        "over50_from_open_ui": 1.0
+      }
+    }
+  },
+  "chromium-direct-gt": {
+    "version": "159.0.8154.6",
+    "images": {
+      "a1": {
+        "floor": "chromium-direct-gt-floor.png",
+        "coachwork": "chromium-direct-gt-floor.png",
+        "paint": "chromium-direct-gt-floor.png",
+        "glass": "chromium-direct-gt-floor.png"
+      },
+      "b1": {
+        "floor": "chromium-direct-gt-floor.png",
+        "coachwork": "chromium-direct-gt-floor.png",
+        "paint": "chromium-direct-gt-floor.png",
+        "glass": "chromium-direct-gt-floor.png"
+      }
+    },
+    "ms": {
+      "a1": {
+        "launch_ui_gone": 1698.1,
+        "floor": 1600.9,
+        "floor_callback": 1693.7,
+        "coachwork": 1686.7,
+        "coachwork_callback": 1693.7,
+        "largest_interval_from_open_ui": 19.5,
+        "over50_from_open_ui": 0
+      },
+      "b1": {
+        "launch_ui_gone": 2121.9,
+        "floor": 1961.6,
+        "floor_callback": 2115.1,
+        "coachwork": 2105.2,
+        "coachwork_callback": 2115.1,
+        "largest_interval_from_open_ui": 28.2,
+        "over50_from_open_ui": 0
+      },
+      "b2": {
+        "launch_ui_gone": 2192,
+        "floor": 2062.3,
+        "floor_callback": 2186.6,
+        "coachwork": 2178.4,
+        "coachwork_callback": 2186.6,
+        "largest_interval_from_open_ui": 30.0,
+        "over50_from_open_ui": 0
+      },
+      "a2": {
+        "launch_ui_gone": 2478.5,
+        "floor": 2297.1,
+        "floor_callback": 2466,
+        "coachwork": 2452.7,
+        "coachwork_callback": 2466,
+        "largest_interval_from_open_ui": 37.2,
+        "over50_from_open_ui": 0
+      }
+    },
+    "medians": {
+      "a": {
+        "launch_ui_gone": 2088.3,
+        "floor": 1949.0,
+        "floor_callback": 2079.85,
+        "coachwork": 2069.7,
+        "coachwork_callback": 2079.85,
+        "largest_interval_from_open_ui": 28.35,
+        "over50_from_open_ui": 0.0
+      },
+      "b": {
+        "launch_ui_gone": 2156.95,
+        "floor": 2011.95,
+        "floor_callback": 2150.85,
+        "coachwork": 2141.8,
+        "coachwork_callback": 2150.85,
+        "largest_interval_from_open_ui": 29.1,
+        "over50_from_open_ui": 0.0
+      }
+    }
+  }
+}

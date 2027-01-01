@@ -822,3 +822,9 @@ R34 遊戲版 073ae1e。GitHub Pages a05ad54。晴天、逆向晴天、雨夜三
 R35 遊戲版 6c88e360。首次判讀只量到地台，覆核後另測車身提交、玻璃、車漆及載入提示。獨立覆核前三組的一般選車、開房目標通過。連按仍可看見地台先出現，模式頁的停頓未解決。澳門整圈畫質維持，未證明有幀率提升。整體 PARTIAL PASS。[測試結果](../../../evidence/web/evolution-20261231/r35/README.md)
 
 R35 發佈後回讀已完成。[Pages 核對及限制](../../../evidence/web/evolution-20261231/r35/README.md#github-pages-回讀)涵蓋 497 個公開回應、更新前已開分頁、四條特別路線起步及觸控、兩個試駕入口和相簿。部署 97c0bc11，實際遊戲 6c88e360。發佈驗證 PASS，快速連按及實體裝置保留原判。
+
+## R36　CONCEPT GT
+
+ROUND R36 · VERIFY / REVIEW · 遊戲 3ae301ad · 比較頁 10d174f2 · PARTIAL PASS
+
+同一架 GT 在展廳、澳門、香港及首都高重新拍攝。修正前唇、尾燈、尾翼、玻璃及大幅俯仰時車身穿地風險。[舊版](../../../evidence/web/evolution-20261231/r36/views/before/nose.png) · [新版](../../../evidence/web/evolution-20261231/r36/views/after/nose.png) · [行駛對照及測量](../../../evidence/web/evolution-20261231/r36/README.md)。五段固定輸入成績不變，抽樣車殼最低由 12.54 升至 39.54 mm。實體手機與玩家分數變化 UNVERIFIED。瀏覽器新舊版都曾在負載高時出現超過 50 ms 的幀，新版雨夜單幀最長 170.4 ms，追加重跑未重現。從選單入 GT 車庫到下一幀回調中位延遲增加 1.75–8 ms，直接網址增加 71–107 ms。兩次樣本不能證明長期幅度。獨立覆核的淨空、入口及封裝問題已更新驗證。下一輪從澳門起步區及水塘彎着手。

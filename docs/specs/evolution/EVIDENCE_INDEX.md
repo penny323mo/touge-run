@@ -327,3 +327,7 @@
 ## R35　首次選車及進入 360° 車房
 
 [車房實測及回歸](../../../evidence/web/evolution-20261231/r35/README.md) · [快速連按畫面](../../../evidence/web/evolution-20261231/r35/draw/first/) · [含主機忙碌度的時間表](../../../evidence/web/evolution-20261231/r35/draw/entry-review.json) · [晴天及夜雨整圈](../../../evidence/web/evolution-20261231/r35/draw/course/laps.json) · [未使用的讀取實驗](../../../evidence/web/evolution-20261231/r35/download/README.md)
+
+## R36　CONCEPT GT
+
+[主要記錄](../../../evidence/web/evolution-20261231/r36/README.md) · [選圖座標及雜湊](../../../evidence/web/evolution-20261231/r36/views/selection.json) · [360 幀影片](../../../evidence/web/evolution-20261231/r36/compare/GT.mp4) · [五段實際車身離地檢測](../../../evidence/web/evolution-20261231/r36/clearance/summary.json) · [首次進車庫](../../../evidence/web/evolution-20261231/r36/entry/entry.json) · [完整圈幀距](../../../evidence/web/evolution-20261231/r36/road/laps.json) · [原生回歸](../../../evidence/web/evolution-20261231/r36/test/summary.txt) · [相簿觸控](../../../evidence/web/evolution-20261231/r36/site/concept/) · [進入駕駛](../../../evidence/web/evolution-20261231/r36/site/concept_drive/) · [成品重建](../../../evidence/web/evolution-20261231/r36/site/check-package.json)。

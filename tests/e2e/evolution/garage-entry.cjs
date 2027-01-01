@@ -7,7 +7,7 @@ const [base, dest, engine, action, mode] = process.argv.slice(2)
 const capture = mode === 'capture'
 async function take() {
   assert(['time', 'capture'].includes(mode))
-  assert(['webkit', 'chromium'].includes(engine) && ['menu', 'quick', 'early'].includes(action))
+  assert(['webkit', 'chromium'].includes(engine) && ['menu', 'quick', 'early', 'direct-gt', 'menu-gt'].includes(action))
   assert.equal(new URL(base).hostname, '127.0.0.1')
   const manifest = await (await fetch(new URL('BUILD_MANIFEST.json', base))).json()
   const browser = engine === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: 'chromium' })
@@ -34,8 +34,10 @@ async function take() {
       requestAnimationFrame(tick)
       window.entryFrames = () => frames
     })
-    await page.goto(base + '?lang=zh', { waitUntil: 'domcontentloaded' })
-    await page.locator('[data-launch=mode]').click()
+    const direct = action === 'direct-gt'
+    const selectCoupe = action === 'menu' || action === 'quick'
+    await page.goto(base + (direct ? '?lang=zh&garage=gt' : '?lang=zh'), { waitUntil: 'domcontentloaded' })
+    if (!direct) await page.locator('[data-launch=mode]').click()
     await page.waitForFunction(() => !document.querySelector('#launch'), null, { timeout: 80000 })
     const scale = viewport.height / 720, w = viewport.width / scale
     const tap = async (id, x, y, wait) => {
@@ -47,13 +49,20 @@ async function take() {
       if (wait) await page.waitForTimeout(wait)
     }
     const loaded = await page.evaluate(() => performance.now())
-    if (action !== 'quick') await page.waitForTimeout(action === 'early' ? 340 : 900)
-    await tap('mode', w / 2 - 199, 228, action === 'menu' ? 920 : 0)
-    if (action !== 'early') {
-      const width = Math.min(500, Math.max(400, w * 0.36))
-      await tap('coupe', w - 28 - width * 0.25, 215, action === 'menu' ? 1550 : 0)
+    if (direct) {
+      // This navigation has no opening tap. All times use the start of
+      // navigation. The canvas may draw before the launcher disappears.
+      taps.open = 0
+      await page.waitForTimeout(1750)
+    } else {
+      if (action !== 'quick') await page.waitForTimeout(action === 'early' ? 340 : 900)
+      await tap('mode', w / 2 - 199, 228, action.startsWith('menu') ? 920 : 0)
+      if (selectCoupe) {
+        const width = Math.min(500, Math.max(400, w * 0.36))
+        await tap('coupe', w - 28 - width * 0.25, 215, action === 'menu' ? 1550 : 0)
+      }
+      await tap('open', 110, 122, action === 'early' ? 1350 : 1550)
     }
-    await tap('open', 110, 122, action === 'early' ? 1350 : 1550)
     const { markers, pictures, problems, frames } = await page.evaluate(() => ({
       ...window.readEntry(), frames: window.entryFrames(),
     }))
@@ -74,7 +83,7 @@ async function take() {
     assert.deepEqual(errors, [])
     assert.deepEqual(problems, [])
     assert(packs.every(([, code]) => code === 200))
-    if (action !== 'early') assert(packs.some(([name]) => name === 'car_coupe.pck'))
+    if (selectCoupe) assert(packs.some(([name]) => name === 'car_coupe.pck'))
     const tags = capture ? ['floor', 'coachwork', 'paint', 'glass'] : ['floor', 'coachwork']
     for (const tag of tags) {
       const m = markers[tag]
