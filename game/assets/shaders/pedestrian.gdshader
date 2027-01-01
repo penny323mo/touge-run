@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode cull_disabled;
 #include "guia_light.gdshaderinc"
 
 // r = forward travel / 1.36 m, modulo one. g = walk amount (0 stands).
@@ -7,6 +8,7 @@ shader_type spatial;
 // turn angle divided by PI. Otherwise use zero. The route owns the clock.
 uniform float sky_energy = .94;
 uniform bool night = false;
+uniform bool rain_gear = false;
 uniform bool harbour_lamps = false;
 varying vec3 wp;
 // Rest-space XY. Positive mask for pack straps, negative for the brow.
@@ -44,7 +46,28 @@ vec3 fabric(float seed) {
 	return vec3(.32,.37,.47);
 }
 
+vec3 rain_fabric(float seed) {
+	// Muted ochre, jade, coral, cream and steel blue under sodium lamps.
+	if (seed < .16) return vec3(.92,.62,.172);
+	if (seed < .38) return vec3(.65,.84,.87);
+	if (seed < .50) return vec3(.85,.275,.143);
+	if (seed < .64) return vec3(.316,.696,.585);
+	if (seed < .78) return vec3(.962,.706,.232);
+	if (seed < .90) return vec3(.92,.843,.663);
+	return vec3(.284,.624,.895);
+}
+
 vec3 pigment(float material_slot, float seed, float person) {
+	if (rain_gear) {
+		if (material_slot > 9.5) return rain_fabric(seed);
+		if (material_slot > 8.5) return vec3(.16,.18,.20);
+		if (material_slot > 6.5 || (material_slot>.5 && material_slot<1.5)) {
+			// Contrasting storm shells under ochre and blue umbrellas.
+			if (seed >= .64 && seed < .78) return vec3(.65,.88,.90);
+			if (seed >= .90) return vec3(.96,.76,.56);
+			return mix(fabric(seed),vec3(.90,.84,.70),.32);
+		}
+	}
 	float slot = material_slot;
 	float variety = fract(seed*5.73+person*.71);
 	if (slot > 6.5) {
@@ -86,7 +109,7 @@ void vertex() {
 	sway += .019*sign(turn)*(feet.z-feet.w);
 	float side = sign(UV.y);
 	float part = abs(UV.y);
-	bool bag = person >= .64;
+	bool bag = !rain_gear && person >= .64;
 	detail_uv = vec3(p.xy,0.);
 	if (part > 1.5 && part < 2.5) {
 		float q = fract(phase+(side < 0. ? .5 : 0.));
@@ -96,7 +119,7 @@ void vertex() {
 		bool arm = part > .5 && part < 1.5;
 		if (arm) {
 			swing_arm(p,n,side,walk,gait,person);
-		} else if (part > 2.5 && !bag) {
+		} else if (part > 2.5 && part < 3.5 && !bag) {
 			// Stow the pack inside the closed torso. No alpha or second draw.
 			p.xz *= vec2(.55,.18);
 		} else if (part < .5) {
@@ -108,8 +131,10 @@ void vertex() {
 			if (bag && UV.x > .5 && UV.x < 1.5) detail_uv.z = smoothstep(.00,.06,-p.z);
 			if (UV.x > 1.5 && UV.x < 2.5) detail_uv.z = -smoothstep(.06,.115,-p.z);
 		}
-		float chest = arm ? 1. : smoothstep(.919,1.32,p.y);
-		float head = arm ? 0. : smoothstep(1.417,1.505,p.y);
+		// The raised hand, shaft and dome follow one rigid chest frame.
+		bool carry = part > 3.5;
+		float chest = arm || carry ? 1. : smoothstep(.919,1.32,p.y);
+		float head = arm || carry ? 0. : smoothstep(1.417,1.505,p.y);
 		float yaw = mix(-.107,.084,chest)*walk*cycle_cos;
 		yaw = mix(yaw,.32*(person-.5)-.022*walk*cycle_cos,head);
 		yaw -= lead*mix(.13*chest,.37,head);
@@ -121,6 +146,7 @@ void vertex() {
 		p.x += sway*(1.-.28*chest);
 		p.y += hip_y-.919 + .036*(person-.5)*chest;
 	}
+	if (UV.x>9.5) detail_uv.z = 2.;
 	VERTEX = p;
 	NORMAL = normalize(n);
 	wp = (MODEL_MATRIX*vec4(p,1.)).xyz;
@@ -142,7 +168,8 @@ void fragment() {
 	float aa = min(.038,max(.003,.5*fwidth(strap)));
 	float ends = smoothstep(1.01,1.085,detail_uv.y)*(1.-smoothstep(1.36,1.395,detail_uv.y));
 	float webbing = (1.-smoothstep(.018-aa,.018+aa,strap))*ends*max(detail_uv.z,0.);
-	vec3 base = mix(COLOR.rgb,vec3(.124,.133,.15),.88*webbing);
+	bool canopy = detail_uv.z>1.5;
+	vec3 base = canopy ? COLOR.rgb : mix(COLOR.rgb,vec3(.124,.133,.15),.88*webbing);
 	// A subdued eye-socket shadow. Fade it before it can become a pair
 	// of single-pixel dots at the distant end of the pavement.
 	float face_pixel = fwidth(detail_uv.y);
@@ -159,10 +186,18 @@ void fragment() {
 		float high = smoothstep(.21,1.28,detail_uv.y);
 		vec3 sky = vec3(.064,.101,.165)*(.55+.45*n.y);
 		vec3 fill = sky+.22*lamps;
+		// A wet canopy sees more of the sky than the legs. Broader lamp
+		// bounce on the crown keeps its edge distinct from the tree line.
+		if (rain_gear) {
+			float up = max(0.,n.y);
+			float street = clamp(dot(lamps,vec3(.32,.57,.11)),0.,1.);
+			vec3 sidewalk = vec3(.288,.262,.224)*(.55+.45*up+.63*street);
+			fill += sidewalk*(canopy ? 1.74 : 1.42)*high;
+		}
 		EMISSION += base*fill*(.54+.46*high)+fill*(.13*edge*edge*high);
 	} else {
 		EMISSION += base*vec3(.114,.132,.159)*(.62+.44*cover)*sky_energy*wrap;
 	}
-	ROUGHNESS = .86;
+	ROUGHNESS = canopy ? .48 : .86;
 	SPECULAR = .16;
 }

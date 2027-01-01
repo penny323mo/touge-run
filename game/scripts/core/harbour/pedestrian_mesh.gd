@@ -1,6 +1,6 @@
 extends RefCounted
 ## One shared adult figure. Metres, +Y up, facing -Z, soles at Y=0.
-## UV.x = textile/skin slot, UV.y = 0 trunk, +/-1 arm, +/-2 leg, 3 daypack.
+## UV.x = textile/skin slot, UV.y = 0 trunk, +/-1 arm, +/-2 leg, 3 daypack, 4 carried rain gear.
 ## Rows: height, absolute centre X, centre Z, half-width, half-depth,
 ## material above this ring, baked crease/occlusion factor at this ring.
 ## A zero width closes a section with a single pole, never a collapsed quad.
@@ -59,13 +59,46 @@ const LEG_XZ := [[.52, -.92], [1., 0.], [.50, .90], [-.50, .90], [-1., 0.], [-.5
 const SHOE_XZ := [[.64, -1.], [1., -.42], [.73, 1.], [-.73, 1.], [-1., -.42], [-.64, -1.]]
 
 
-static func build() -> ArrayMesh:
+# In rain the right arm bends up to a fixed grip. Cross sections run
+# from the fingertips to the shoulder, turning at the elbow.
+const CARRY := [
+	[1.286, .161, -.253, 0., 0., 2, .83],
+	[1.266, .164, -.247, .032, .031, 2, .93],
+	[1.217, .180, -.218, .039, .037, 2, .96],
+	[1.174, .196, -.184, .035, .038, 1, .91],
+	[1.103, .222, -.105, .047, .047, 1, .98],
+	[1.052, .238, -.035, .056, .064, 1, .88],
+	[1.177, .220, .010, .059, .068, 1, .84],
+	[1.323, .193, -.005, .060, .073, 1, 1.],
+	[1.353, .143, -.008, 0., 0., 1, .98],
+]
+# Metre-high tilted pole, an eight-panel pitched dome. Face winding
+# matches the body. Both sides of the fabric are drawn for bonnet view.
+const SHAFT := [
+	[1.123, .191, -.261, .012, .012, 9, .76],
+	[2.044, .045, -.042, .009, .009, 9, .96],
+]
+const DOME := [
+	[1.801, .045, -.044, .546, .546, 10, .78],
+	[1.956, .045, -.043, .366, .366, 11, .94],
+	[2.047, .045, -.042, 0., 0., 11, 1.],
+]
+const POLE_XZ := [[0., -1.], [.87, .5], [-.87, .5]]
+
+
+static func build(rain: bool = false) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_loft(st, TRUNK, TORSO_XZ, 0)
-	_loft(st, PACK, LEG_XZ, 3)
+	if rain:
+		_loft(st, CARRY, ARM_XZ, 4)
+		_loft(st, SHAFT, POLE_XZ, 4)
+		_loft(st, DOME, TORSO_XZ, 4)
+	else:
+		_loft(st, PACK, LEG_XZ, 3)
 	for side: int in [-1, 1]:
-		_loft(st, ARM, ARM_XZ, side)
+		if not rain or side < 0:
+			_loft(st, ARM, ARM_XZ, side)
 		_loft(st, LEG, LEG_XZ, side * 2)
 	st.generate_normals()
 	st.index()
@@ -83,7 +116,12 @@ static func _ring(row: Array, contour: Array, bone: int, level: int) -> PackedVe
 		var x: float = corner[0]
 		var z: float = corner[1]
 		var p := centre + Vector3(x * float(row[3]), 0., z * float(row[4]))
-		if bone == 0:
+		if bone == 4 and row[5] < 9 and level <= 5:
+			var elbow := 1.06 if level == 5 else 2.28
+			p = centre + (p-centre).rotated(Vector3.RIGHT, elbow)
+		elif bone == 4 and row[5] >= 10:
+			p.y -= .092*(p.z-centre.z)
+		elif bone == 0:
 			# Shoulder slope, projecting chin, cheeks, nose and a swept hairline.
 			if level == 3:
 				p.y += .009 * absf(x) - .011 * maxf(z, 0.)

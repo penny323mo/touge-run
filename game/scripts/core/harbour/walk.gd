@@ -13,10 +13,12 @@ func install(track: Node3D, theme: Dictionary, lamps: bool, warm: Array) -> void
 	name = "HarbourWalk"
 	track.add_child(self)
 	_gait.resize(5)
-	var figure := Body.build()
+	var rain := bool(theme.get("rain", false))
+	var figure := Body.build(rain)
 	var clothes := ShaderMaterial.new()
 	clothes.shader = load("res://game/assets/shaders/pedestrian.gdshader")
 	clothes.set_shader_parameter("night", theme.fill_light)
+	clothes.set_shader_parameter("rain_gear", rain)
 	clothes.set_shader_parameter("sky_energy", theme.sky_energy)
 	clothes.set_shader_parameter("harbour_lamps", lamps)
 	var shade := ShaderMaterial.new()
@@ -27,7 +29,7 @@ func install(track: Node3D, theme: Dictionary, lamps: bool, warm: Array) -> void
 		GuiaScenery._bind_light(track, clothes)
 		GuiaScenery._bind_light(track, shade)
 	figure.surface_set_material(0, clothes)
-	_add_contact(figure, shade)
+	_add_contact(figure, shade, 6 if rain else 8)
 	for g in Paths.GROUP_COUNT:
 		var instances := MultiMesh.new()
 		instances.transform_format = MultiMesh.TRANSFORM_3D
@@ -50,15 +52,15 @@ func install(track: Node3D, theme: Dictionary, lamps: bool, warm: Array) -> void
 	warm.append(_groups[0])
 
 
-func _add_contact(figure: ArrayMesh, shade: ShaderMaterial) -> void:
+func _add_contact(figure: ArrayMesh, shade: ShaderMaterial, sides: int) -> void:
 	# Rise gently away from the centre of the fitted pavement tangent.
-	# The eight outer vertices stay within the swept 1.05 m footprint.
+	# The outer vertices stay within the swept 1.05 m footprint.
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 8:
+	for i in sides:
 		surface.add_vertex(Vector3(0., .006, 0.))
-		for k in [i, (i+1)%8]:
-			var v := Vector2.from_angle(k * TAU / 8.0) * 1.05
+		for k in [i, (i+1)%sides]:
+			var v := Vector2.from_angle(k * TAU / sides) * 1.05
 			surface.add_vertex(Vector3(v.x, .027, v.y))
 	surface.set_material(shade)
 	surface.index()

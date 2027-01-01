@@ -73,6 +73,48 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 		for k in mm.mesh.get_surface_count():
 			faces += mm.instance_count * mm.mesh.surface_get_array_index_len(k) / 3
 	check(total == 10 and faces >= 5400 and faces <= 5600, "ten people in the geometry budget")
+	var array := shared.surface_get_arrays(0)
+	var positions: PackedVector3Array = array[Mesh.ARRAY_VERTEX]
+	var uvs: PackedVector2Array = array[Mesh.ARRAY_TEX_UV]
+	var lifted := 0
+	var dome := 0
+	var rod := 0
+	var rim := 0.
+	var peak := 0.
+	var grip := Vector3.ZERO
+	var shaft_base := Vector3.ZERO
+	var shaft_tip := Vector3.ZERO
+	var handles := 0
+	for i in positions.size():
+		var p := positions[i]
+		var uv := uvs[i]
+		peak = maxf(peak,p.y)
+		if uv.y>3.5 and uv.x<8.5:
+			lifted += 1
+			if absf(p.y-1.24)<.04 and p.z<-.18:
+				grip += p
+				handles += 1
+		if uv.x>9.5:
+			dome += 1
+			rim = maxf(rim,Vector2(p.x,p.z).length())
+		elif uv.x>8.5:
+			rod += 1
+			if p.y < 1.4:
+				shaft_base += p / 3.
+			else:
+				shaft_tip += p / 3.
+	if GameConfig.weather=="rain":
+		check(lifted > 12 and dome >= 17 and rod == 6, "rain requires a separate wrist, shaft and canopy")
+		grip /= maxi(1, handles)
+		var nearest := Geometry3D.get_closest_point_to_segment(grip, shaft_base, shaft_tip)
+		check(handles > 0 and nearest.distance_to(grip) < .03, "shaft passes through the raised hand")
+		check(absf(shaft_tip.y - peak) < .012, "umbrella shaft reaches the crown")
+		# Shoulder scaling and sway still fit the 1 m obstacle and 2 m person
+		# clearances checked over the whole path, including turns and pauses.
+		check(rim > .52 and rim * 1.052 + .06 < .80 and peak > 1.95 and peak + .024 < 2.10, "adult umbrella dimensions")
+	else:
+		check(lifted==0 and rod==0 and dome==0 and peak<1.80, "dry street keeps normal arms and daypack")
+	print("WEATHER GEAR ",GameConfig.weather," shaft ", rod, " canopy ",dome, " radius ",rim," top ",peak)
 	var first := walk.get_child(0) as MultiMeshInstance3D
 	var mm := first.multimesh
 	var origin := mm.custom_aabb.get_center()
