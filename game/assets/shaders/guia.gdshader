@@ -174,7 +174,39 @@ void fragment() {
 	bool bronze = !landmark && abs(COLOR.a-.732)<.006;
 	bool ribbon = !landmark && abs(COLOR.a-.752)<.006;
 	vec3 panel = vec3(.0);
-	if (frost) {
+	// The cushion mesh has independent radiused normals. The upper
+	// folds catch the sky while the recessed seams stay in shadow.
+	bool cushion = !landmark && abs(COLOR.a-134./255.)<.0019;
+	if (cushion) {
+		// The aluminium clamp holds the translucent outer skin against
+		// the perimeter of each individual panel.
+		float footprint = max(.002,fwidth(UV.x));
+		float clamp_band = (1.-smoothstep(.0,.049+.54*footprint,UV.x))*min(1.,.096/footprint);
+		float pillow = smoothstep(.018,.56,UV.x);
+		float up = smoothstep(-.26,.24,normal.y);
+		window = .39+.22*clamp_band;
+		vec3 ice = mix(finish,vec3(.76,.843,.903),.26+.28*up);
+		float daylight = min(1.,sky_energy)*(.37+.16*up+.15*pillow);
+		vec3 haze = mix(vec3(.54,.76,1.),vec3(.92,.94,.97),up*.39+pillow*.31);
+		if (lit) {
+			// A diffusing strip at the foot of the inner skin washes
+			// upwards across each polygon. Its luminous lower edge bends
+			// with the asymmetric folds, without a spot at the centre.
+			float rake = dot(normal.xz,vec2(.8398,-.5429));
+			float depth = smoothstep(.59,.76,finish.g);
+			float from_base = .49+.54*UV.y+.42*normal.y+.11*rake;
+			float flux = 1.-smoothstep(-.09,.89,from_base);
+			float transmission = (.54+.46*smoothstep(.02,.45,UV.x))*(.82+.29*depth);
+			float lower = flux*transmission;
+			panel = vec3(.023,.061,.161)*(.57+.63*pillow)
+				+ vec3(.034,.274,.706)*lower
+				+ vec3(.253,.566,.245)*lower*lower;
+		} else {
+			panel = ice*haze*daylight;
+		}
+		panel *= 1.-.45*clamp_band;
+		finish = mix(ice*.82,vec3(.55,.61,.64),clamp_band);
+	} else if (frost) {
 		window = .34;
 		panel = lantern(normal);
 		finish *= .62;
@@ -328,6 +360,14 @@ void fragment() {
 		// Keep the falloff within the block, away from both pavements.
 		float seng_vo = facade_weight(wp.xz,vec2(-465.,-324.),vec2(-418.,-297.));
 		frontage = max(frontage,seng_vo);
+		// Only the recessed Oceanus colonnade is behind this return.
+		// Keep the road, bridge trusses and hotel beyond it unaffected.
+		vec2 origin = wp.xz-vec2(677.78,-645.93);
+		vec2 local = vec2(dot(origin,vec2(-.8398,.5429)),dot(origin,vec2(-.5429,-.8398)));
+		vec2 arcade = smoothstep(vec2(-.65),vec2(.83),local)*
+			(1.-smoothstep(vec2(88.6,75.3),vec2(89.2,76.5),local));
+		float ceiling = 1.-smoothstep(8.65,9.43,wp.y);
+		frontage = max(frontage,arcade.x*arcade.y*ceiling);
 		float spill = mix(.73,.866,smoothstep(.23,3.75,height));
 		ALBEDO *= 1.0-(1.0-abs(normal.y))*spill*frontage;
 	}

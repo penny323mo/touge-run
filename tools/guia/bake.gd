@@ -9,6 +9,8 @@ var road: Array
 var detailed_faces := 0
 var frontages := preload("res://tools/guia/frontage_rows.gd").new(self)
 const Presidente := preload("res://tools/guia/presidente.gd")
+const International := preload("res://tools/guia/international.gd")
+const GridInventory := preload("res://tools/guia/grid_inventory.gd")
 const ArtsGarden := preload("res://tools/guia/arts_garden.gd")
 const Terraces := preload("res://tools/guia/guia_terraces.gd")
 
@@ -169,8 +171,8 @@ func _district(lots: Array) -> void:
 	var waldo := preload("res://tools/guia/waldo.gd").new(self)
 	var precinct := preload("res://tools/guia/precinct.gd").new(self)
 	for lot: Array in lots:
-		# The gate and power station have dedicated street meshes.
-		if int(lot[0]) in [405596071,192180008]:
+		# Bespoke street meshes replace these generic building shells.
+		if int(lot[0]) in [405596071,192180008,192179974,696302671,192179911,585446228,404191639,709236761] or int(lot[0]) in International.LOTS:
 			continue
 		var ring := PackedVector2Array()
 		var centre := Vector2.ZERO
@@ -275,10 +277,15 @@ func _district(lots: Array) -> void:
 		shore.begin(Mesh.PRIMITIVE_TRIANGLES)
 		_waterfront(shore,k)
 		cells[Vector2i(100,k)] = shore
-	var stand := SurfaceTool.new()
-	stand.begin(Mesh.PRIMITIVE_TRIANGLES)
-	_reservoir_stand(stand)
-	cells[Vector2i(101,0)] = stand
+	preload("res://tools/guia/pit_lane.gd").new(self).build(cells)
+	preload("res://tools/guia/harbour_bridges.gd").new(self).build(cells)
+	preload("res://tools/guia/reservoir_stand.gd").new(self).build(cells)
+	preload("res://tools/guia/oceanus.gd").new(self).build(cells)
+	preload("res://tools/guia/jai_alai.gd").new(self).build(cells)
+	preload("res://tools/guia/legend_palace.gd").new(self).build(cells)
+	International.new(self).build(cells)
+	preload("res://tools/guia/ferry_terminal.gd").new(self).build(cells)
+	preload("res://tools/guia/harbour_square.gd").new(self).build(cells)
 	# Only the upper tier is shielded from the cars. The apron and its
 	# low canvas stay with the street so the sweep of a beam is visible.
 	var tier := SurfaceTool.new()
@@ -294,12 +301,17 @@ func _district(lots: Array) -> void:
 		st.index()
 		var mesh := st.commit()
 		library.set_item_mesh(id,mesh)
+		if GridInventory.GROUPS.has(key.x):
+			library.set_item_name(id,GridInventory.GROUPS[key.x][0]+str(key.y))
 		if key == Vector2i(101,1):
 			library.set_item_name(id,"LisboaTier")
 		if key.x == 106:
 			library.set_item_name(id,"GuiaBanners"+str(key.y))
 		if key.x == 102 and key.y in [0,2]:
 			library.set_item_name(id,"Alameda" if key.y == 0 else "SaoFrancisco")
+	if not GridInventory.present(library):
+		failed = true
+		return
 	save_data(library, "district")
 
 
@@ -421,11 +433,31 @@ func _carpark(st: SurfaceTool,arc: PackedVector2Array) -> void:
 
 # Match the clear service apron in the 2024 FIA photograph. Only the
 # upper street side is open. Keep the wooded drop by the return lane.
+# Curbside trees predate the pit enclosure, corner stands and terminal.
+# Compare against local lateral distances along the curved survey so the
+# paths towards Flora and behind the dam retain their old planting.
+func _grid_occupied(q: Vector2) -> bool:
+	if q.x<455. or q.x>1320. or q.y< -950. or q.y> -487.:
+		return false
+	for s in range(-222,553,6):
+		var p: Array=road[posmod(roundi(s*.5),road.size())]
+		var d := q-Vector2(p[0],p[2])
+		if absf(d.dot(Vector2(sin(p[4]),cos(p[4]))))>5.:
+			continue
+		var x := d.dot(Vector2(cos(p[4]),-sin(p[4])))
+		if s<334:
+			if x> -41. and x<(30. if s>=-86 else 0.):
+				return true
+		elif x> -38. and x<(91. if s>=370 and s<526 else 22.):
+			return true
+	return false
+
+
 func _clear_frontage(old: TreeField) -> void:
 	var keep := TreeField.new()
 	for i in old.instance_count():
 		var loc := old.transform_at(i).origin
-		var omit := false
+		var omit := _grid_occupied(Vector2(loc.x,loc.z))
 		if loc.x > 758 and loc.x < 833:
 			for k in range(2258,2298):
 				var p: Array = road[k]
@@ -600,10 +632,24 @@ func _letter(st: SurfaceTool, mid: Vector2, n: Vector2, y: float, offset: float,
 	st.set_normal(normal)
 	st.set_color(paint)
 	st.set_uv(Vector2.ZERO)
-	for index in data[Mesh.ARRAY_INDEX]:
-		var pt: Vector3 = data[Mesh.ARRAY_VERTEX][index]
-		st.add_vertex(origin+right*pt.x*sx+Vector3.UP*pt.y*sy)
-	print(text, " lettering: ",data[Mesh.ARRAY_INDEX].size()/3," faces")
+	# Distinct contour points can land on the same stored float32 position
+	# at the far end of the harbour. Preserve every non-collapsed triangle.
+	var points := PackedVector3Array()
+	for pt: Vector3 in data[Mesh.ARRAY_VERTEX]:
+		points.append(origin+right*pt.x*sx+Vector3.UP*pt.y*sy)
+	var indices: PackedInt32Array = data[Mesh.ARRAY_INDEX]
+	var faces := 0
+	for i in range(0,indices.size(),3):
+		var a := points[indices[i]]
+		var b := points[indices[i+1]]
+		var c := points[indices[i+2]]
+		if a==b or a==c or b==c:
+			continue
+		st.add_vertex(a)
+		st.add_vertex(b)
+		st.add_vertex(c)
+		faces+=1
+	print(text, " lettering: ",faces," faces")
 
 
 # Avenida da Amizade. The OSM podium and tower ways overlap in plan.
@@ -1169,96 +1215,6 @@ func _cosmopolitan(st: SurfaceTool, ring: PackedVector2Array, roof: float) -> vo
 			var v := a+u*(j*1.6)
 			_rib(st,v,v+u*1.46,n,12,24.91,.19,frame if j%3 == 0 else reveal)
 
-
-# The reservoir stand is uncovered. Its two banks follow the outside of
-# the last right-hander, ending short of the pit footbridge at 5930 m.
-func _reservoir_stand(st: SurfaceTool) -> void:
-	var steel := Color("596268")
-	var trim := Color("dfae31")
-	var riser := Color("818689")
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 5816
-	var cloth := [Color("203045"),Color("c2c6bb"),Color("86503b"),Color("4a6778"),
-		Color("e2aa2a"),Color("262330"),Color("a12c27"),Color("456559")]
-	for index in range(2908,2962,3):
-		if index == 2926: continue
-		var v: Array = road[index]
-		var w: Array = road[index+3]
-		var na := Vector2(cos(v[4]),-sin(v[4]))
-		var nb := Vector2(cos(w[4]),-sin(w[4]))
-		var a: Vector2 = Vector2(v[0],v[2])+na*(v[3]+1.45)
-		var b: Vector2 = Vector2(w[0],w[2])+nb*(w[3]+1.45)
-		var u := a.direction_to(b)
-		var n := Vector2(-u.y,u.x)
-		var aisle := index%12 == 1
-		_rib(st,a+n*.1,b+n*.1,-n,1.7,5.38,.12,steel)
-		_rib(st,a,b,-n,4.15,5.33,.12,trim)
-		_rib(st,a-n*.08,b-n*.08,n,6.32,6.39,.09,steel)
-		for k in 4:
-			var post := a.lerp(b,k*.25)
-			_rib(st,post-n*.08,post+u*.055-n*.08,n,5.3,6.36,.09,steel)
-		for row in 11:
-			var h := 5.38+row*.49
-			# Adjacent sectors share radial ends, including on the curve.
-			var l := a+na*(row*.84)
-			var r := b+nb*(row*.84)
-			_block(st,PackedVector2Array([l,r,r+nb*.84,l+na*.84]),h-.54,h,riser)
-			if row%2 == 0:
-				for side in 2:
-					var leg := (l+na*.28) if side == 0 else (r+nb*.28-u*.12)
-					_rib(st,leg,leg+u*.12,n,1.65,h-.45,.14,steel)
-					var exposed := index in [2908,2929] if side == 0 else index in [2923,2959]
-					if exposed:
-						_rib(st,leg,leg+u*.12,n,h-.54,h+.82,.11,steel)
-					if row < 10:
-						var crossbar := na if side == 0 else nb
-						_rib(st,leg,leg+crossbar*1.69,u,4.38,4.52,.13,steel)
-						if exposed:
-							_rib(st,leg,leg+crossbar*1.69,u,h+.79,h+.88,.085,steel)
-				_rib(st,l+na*.26,r+nb*.26,n,h-.78,h-.53,.18,steel)
-			var start := l+u*(1.1 if aisle else .12)
-			_rib(st,start+n*.25,r-u*.08+n*.25,n,h,h+.29,.5,Color("31564f"))
-			if aisle:
-				_rib(st,l,l+u*.96,n,h,h+.23,.42,trim)
-			var count := int(start.distance_to(r)/.67)
-			for k in count:
-				if rng.randf() < .24: continue
-				var p := start.lerp(r,(k+.5)/count)+n*.32
-				var shirt: Color = cloth[rng.randi_range(0,cloth.size()-1)]
-				var shoulder := h+rng.randf_range(.71,.94)
-				_spectator(st,p,u,n,h+.28,shoulder,shirt,rng)
-		_rib(st,a+na*9.25,b+nb*9.25,n,10.24,11.23,.12,steel)
-
-# A few metres above the line of sight. Use a tapered silhouette with
-# sloping shoulders and a separate head instead of stacking seat boxes.
-func _spectator(st: SurfaceTool, p: Vector2, u: Vector2, n: Vector2, base: float, shoulder: float, shirt: Color, rng: RandomNumberGenerator) -> void:
-	var lean := rng.randf_range(-.067,.067)
-	var skin := Color("cd9979").darkened(rng.randf_range(.0,.36))
-	var cap := shirt.lightened(.18) if rng.randf() < .33 else Color("282327")
-	var levels := [base,shoulder-.105,shoulder,shoulder+.15,shoulder+.218]
-	var radius := [.175,.258,.102,.119,.065]
-	var shades := [shirt.darkened(.18),shirt,skin,cap]
-	var previous := PackedVector3Array()
-	st.set_uv(Vector2.ZERO)
-	for j in levels.size():
-		var center := p+u*lean*minf(1,j*.5)+n*(.15-j*.028)
-		var ring := PackedVector3Array()
-		for k in 5:
-			var az := TAU*k/5.0
-			var v: Vector2 = center+(u*sin(az)+n*cos(az)*(.7 if j < 2 else 1.0))*radius[j]
-			ring.append(Vector3(v.x,levels[j],v.y))
-		if j:
-			st.set_color(shades[j-1])
-			for k in 5:
-				var next := (k+1)%5
-				var face := (previous[next]-previous[k]).cross(ring[k]-previous[k]).normalized()
-				st.set_normal(face)
-				for v in [previous[k],ring[k],previous[next],ring[k],ring[next],previous[next]]:
-					st.add_vertex(v)
-		previous = ring
-	st.set_normal(Vector3.UP)
-	for i in [0,2,1,0,3,2,0,4,3]:
-		st.add_vertex(previous[i])
 
 # Low service shelters are estimates. Keep the windowless concrete below
 # road-light glare, with the vent band in shadow under the coping.

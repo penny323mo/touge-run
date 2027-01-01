@@ -48,8 +48,13 @@ func _exercise() -> void:
 	GameConfig.set_mode_index(0)
 	var district := load(GuiaScenery.PREFIX+"district.res") as MeshLibrary
 	var tier: Mesh
+	var overhead := {}
 	for id in district.get_item_list():
-		if district.get_item_name(id) == "LisboaTier":
+		var name := district.get_item_name(id)
+		if name in ["GuiaStand6", "GuiaCrossing0", "GuiaCrossing1", "GuiaCrossing2", "GuiaCrossing3",
+				"GuiaOceanus1", "GuiaOceanus2", "GuiaOceanus3", "GuiaOceanus4", "GuiaOceanus5"]:
+			overhead[district.get_item_mesh(id)] = name
+		if name == "LisboaTier":
 			_expect(tier == null, "duplicate upper tier")
 			tier = district.get_item_mesh(id)
 	_expect(tier != null, "missing baked tier")
@@ -60,12 +65,23 @@ func _exercise() -> void:
 		GameConfig.reverse = dark
 		var scene: Node3D = load("res://game/scenes/boot/main.tscn").instantiate()
 		root.add_child(scene)
+		# Physics signals still fire while the track is paused for shader
+		# warm-up. Night and dusk need extra draws for the two moving lights.
+		for j in 180:
+			if not paused:
+				break
+			await process_frame
+		if paused:
+			push_error("Track remained in lighting warm-up")
+			quit(2)
+			return
 		for j in 8:
 			await physics_frame
 		var track := scene.get_node("Track")
 		var covered := 0
 		var open := 0
 		var elevated := 0
+		var crossings := {}
 		for node in track.get_children():
 			if not node is GeometryInstance3D:
 				continue
@@ -73,6 +89,11 @@ func _exercise() -> void:
 			if node is MeshInstance3D and node.mesh == tier:
 				elevated += 1
 				_expect(node.layers == SHELTERED, "upper tier exposed to headlamp")
+				continue
+			if node is MeshInstance3D and overhead.has(node.mesh):
+				var part: String = overhead[node.mesh]
+				_expect(not crossings.has(part) and node.layers == SHELTERED, "duplicate or exposed "+part)
+				crossings[part] = true
 				continue
 			var mat := node.material_override as ShaderMaterial
 			if node is MultiMeshInstance3D and mat != null and mat.shader != null and mat.shader.resource_path.ends_with("guia_paddock.gdshader") and mat.get_shader_parameter("crowd") == true:
@@ -93,6 +114,7 @@ func _exercise() -> void:
 				open += 1
 				_expect((node.layers & 1) != 0, "grid crowd lost direct illumination")
 			_expect(not masked, "unexpected geometry in sheltered layer")
+		_expect(crossings.size() == 10, "incomplete set of high structures")
 		_expect(elevated == 1 and covered == 1 and open > 0, "expected one protected stand and open grid spectators")
 		var beam := scene.get("_headlight") as SpotLight3D
 		if dark:
@@ -104,5 +126,11 @@ func _exercise() -> void:
 		scene.queue_free()
 		for j in 8:
 			await process_frame
+		# The dummy audio mixer runs on real time even with --fixed-fps.
+		# Drain the voices and let AudioServer remove retained playbacks.
+		if DisplayServer.get_name() != "headless":
+			OS.delay_msec(180)
+			for j in 6:
+				await process_frame
 	print("Guia tier failures ",failures)
 	quit(1 if failures else 0)

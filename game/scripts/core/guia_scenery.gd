@@ -2,7 +2,7 @@ class_name GuiaScenery
 extends RefCounted
 ## A single georeferenced city, viewed from either direction. All district
 ## data lives in the optional Macau pack. Only race furniture is procedural.
-# Elevated seating behind the catch wall sees the sky and fixed lamps.
+# Elevated seating, covered crossings and upper façades see the sky and fixed lamps.
 # Reserve this visual layer for objects above the headlamp cut-off.
 const SHELTERED_TIER := 1 << 2
 const PREFIX := "res://game/assets/models/trk15_"
@@ -60,7 +60,10 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 			mi.name = group + str(id)
 			mi.mesh = library.get_item_mesh(id)
 			mi.material_override = mat
-			if group == "district" and library.get_item_name(id) == "LisboaTier":
+			var part := library.get_item_name(id)
+			# A broad beam lights the race road. Keep its hotspot off the
+			# M26 sign, harbour bridges and upper skin, in both directions.
+			if group == "district" and (part in ["LisboaTier", "GuiaStand6"] or part.begins_with("GuiaCrossing") or (part.begins_with("GuiaOceanus") and part != "GuiaOceanus0")):
 				mi.layers = SHELTERED_TIER
 			# The imported podium is part of the hotel mesh, with no UV
 			# chart. Keep the rest of the landmarks on the shared material.
@@ -198,55 +201,40 @@ static func _flush(track: Node3D, groups: Dictionary, title: String) -> void:
 
 
 static func _paddock(track: Node3D, path: TrackPath) -> Dictionary:
-	var groups := {}
-	# Left pit garages and right stepped grandstand. The grid straddles
-	# sample zero, so each bay uses the actual tangent of the closed loop.
+	# The static bays, arched footbridge and pit facade live in the light-
+	# baked district. Only the animated occupants and grid paint remain here.
+	const Seating := preload("res://game/scripts/core/guia_seating.gd")
 	var audience: Array[Transform3D] = []
 	var colours: Array[Color] = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 15120
 	var spectator := _spectator_mesh()
-	for j in range(-28, 28):
+	for bank: Array in Seating.BANKS:
+		for s: int in range(bank[0],bank[1],6):
+			for row in bank[2]:
+				var frame := Seating.bay(path,s,row)
+				var fill := .87 if s < 112 or s >= 234 else .78
+				for col in (6 if Seating.aisle(s) else 8):
+					if rng.randf() > fill:
+						continue
+					var pos := Vector3(-.04,0.,(col-3.5)*.71+rng.randf_range(-.07,.07))
+					var turn := Basis(Vector3.UP,rng.randf_range(-.42,.42))
+					var figure := turn.scaled(Vector3(1.,rng.randf_range(.86,1.16),1.))
+					audience.append(frame * Transform3D(figure,pos))
+					var shade := (.11 if s < 112 else .03)+rng.randf_range(0.,.24)
+					colours.append(FAN_COLOURS[rng.randi_range(0,FAN_COLOURS.size()-1)].darkened(shade))
+			if (s-bank[0])%42 == 36 or s+6 == bank[1]:
+				if not audience.is_empty():
+					_crowd_section(track,spectator,audience,colours)
+					audience.clear()
+					colours.clear()
+	var groups := {}
+	for j in range(-28, 28, 2):
 		var t := path.transform_at(fposmod(j*6.0, path.length))
-		_pit_bay(groups,t,j)
-		_piece(groups, 3, t, Vector3(-13.6, -0.07, 0), Vector3(14, 0.13, 6.15))
-		_piece(groups, 0, t, Vector3(-20.5, 1.9, 0), Vector3(8, 4.2, 6.1))
-		_piece(groups, 2, t, Vector3(-16.25, 1.9, -2.84), Vector3(1.4, 4, .37))
-		_piece(groups, posmod(j,3)+3, t, Vector3(-16.22, 3.42, 0), Vector3(.72, .43, 5.64))
-		_piece(groups, 2, t, Vector3(-19, 4.17, 0), Vector3(12, .49, 6.12))
-		_piece(groups, 4, t, Vector3(-18.85, 5.48, 0), Vector3(8, 2.14, 5.98))
-		_piece(groups, 2, t, Vector3(-14.72, 5.53, 2.86), Vector3(.26, 2.27, .26))
-		_piece(groups, 2, t, Vector3(-18.0, 6.78, 0), Vector3(12, .36, 6.1))
-		_piece(groups, 1, t, Vector3(-11.87, 6.73, 0), Vector3(.24, .76, 6.1))
-		_piece(groups, 0, t, Vector3(14, 4.96, 0), Vector3(15.1, .65, 6.12), -.55)
-		_piece(groups, 3, t, Vector3(18.3, 6.22, 2.9), Vector3(.3, 13.22, .3))
-		_piece(groups, 2, t, Vector3(14, 12.72, 0), Vector3(15.2, .41, 6.2), .085)
-		_piece(groups, 1, t, Vector3(6.69, 13.18, 0), Vector3(.26, 1.56, 6.12))
-		_piece(groups, 0, t, Vector3(8, 12.44, 0), Vector3(1, .26, 6.1))
-		_piece(groups, 3, t, Vector3(12, 12.42, 2.9), Vector3(9.5, .24, .17), .09)
-		_piece(groups, 0, t, Vector3(11.9, 11.8, 2.9), Vector3(9.55,.19,.18), .18)
-		_piece(groups, 3, t, Vector3(-12, 6.36, 2.88), Vector3(.19, .19, 6.1))
-		for row in 12:
-			var seat := Vector3(8.26 + row*.95, 2.12 + row*.589, 0)
-			_piece(groups, 1 if j%6 != 0 else 3, t, seat, Vector3(.64, .38, 5.65))
-			_piece(groups, 3, t, seat-Vector3(.15,.32,0), Vector3(.96,.25,6.1))
-			if j%6 == 0: continue
-			for col in 8:
-				if rng.randf() < .19: continue
-				var pos := seat + Vector3(-.1,.17,(col-3.5)*.71+rng.randf_range(-.07,.07))
-				var turn := Basis(Vector3.UP,rng.randf_range(-.48,.48))
-				var scale_y := rng.randf_range(.84,1.15)
-				audience.append(t * Transform3D(turn.scaled(Vector3(1,scale_y,1)),pos))
-				colours.append(FAN_COLOURS[rng.randi_range(0,FAN_COLOURS.size()-1)].darkened(.16+row*.025))
-		if (j+29)%7 == 0:
-			_crowd_section(track,spectator,audience,colours)
-			audience.clear()
-			colours.clear()
-		if j % 2 == 0:
-			var side := -1.0 if j%4 == 0 else 1.0
-			_piece(groups, 2, t, Vector3(2.8*side, .014, 0), Vector3(2.58,.013,.16))
-			for edge: float in [-1.0, 1.0]:
-				_piece(groups, 2, t, Vector3(2.8*side+edge*1.21, .014, .46), Vector3(.15,.013,1.0))
+		var side := -1.0 if j%4 == 0 else 1.0
+		_piece(groups, 2, t, Vector3(2.8*side, .014, 0), Vector3(2.58,.013,.16))
+		for edge: float in [-1.0, 1.0]:
+			_piece(groups, 2, t, Vector3(2.8*side+edge*1.21, .014, .46), Vector3(.15,.013,1.0))
 	return groups
 
 
@@ -258,7 +246,7 @@ static func _furniture(track: Node3D, path: TrackPath, submit: Callable = Callab
 	var groups := _paddock(track, path)
 	submit.call(groups, "Paddock")
 	# Named course bridges help identify the successive braking zones.
-	for item: Array in [[132.0,"MACAU    /    GUIA"], [1690.0,"LISBOA"], [4495.0,"MELCO"], [5930.0,"MACAO WELCOMES YOU"]]:
+	for item: Array in [[1690.0,"LISBOA"], [4495.0,"MELCO"], [5930.0,"MACAO WELCOMES YOU"]]:
 		var i := path.index_at(item[0])
 		var t := path.transform_at(item[0])
 		var w := path.rail(i) + 1.0
@@ -507,29 +495,6 @@ static func _crowd_section(track: Node3D, mesh: Mesh, poses: Array[Transform3D],
 	track.add_child(group)
 
 
-static func _pit_bay(groups: Dictionary, t: Transform3D, j: int) -> void:
-	# Timing balcony, louvred garage shutters and pit lane work line.
-	_piece(groups,1,t,Vector3(-10.45,.016,0),Vector3(.12,.014,6.06))
-	_piece(groups,0,t,Vector3(-14.73,4.66,0),Vector3(.29,.51,6.01))
-	_piece(groups,2,t,Vector3(-13.1,4.86,0),Vector3(.075,.08,6.05))
-	for k in 4:
-		var z := 1.5*k-2.25
-		_piece(groups,3,t,Vector3(-14.78,5.47,z),Vector3(.17,2.0,.085))
-		_piece(groups,2,t,Vector3(-13.1,4.61,z),Vector3(.07,.52,.07))
-		if posmod(j,4)==1:
-			_piece(groups,3,t,Vector3(-16.39,.4+k*.72,0),Vector3(.19,.68,5.26))
-	_piece(groups,0,t,Vector3(-16.03,3.36,0),Vector3(.7,.13,5.51))
-	_piece(groups,1,t,Vector3(-15.74,3.75,-2.14),Vector3(.26,.56,.84))
-	# Alternating diagonals tie the high cantilever to the lower chord.
-	for k in 6:
-		_piece(groups,3,t,Vector3(8.45+k*1.49,11.96,2.9),Vector3(1.81,.105,.11),.57 if k%2 else -.57)
-	_piece(groups,3,t,Vector3(8,11.48,0),Vector3(.15,.15,6.04))
-	_piece(groups,3,t,Vector3(7.22,1.08,0),Vector3(.28,2.16,6.04))
-	_piece(groups,1,t,Vector3(7.04,1.68,0),Vector3(.19,.59,6.04))
-	_piece(groups,3,t,Vector3(7.16,2.77,0),Vector3(.09,.09,6.04))
-	_piece(groups,3,t,Vector3(7.16,2.36,2.89),Vector3(.08,.88,.08))
-
-
 # Race furniture moves between forward and reverse starts. Keep the real
 # panel centre, width, facing and height for this race only. A fixed bake
 # would leave spurious blue timing banners on the opposite route.
@@ -552,19 +517,50 @@ static func _grid(track: Node3D, path: TrackPath) -> void:
 	var w := path.rail(path.index_at(76.0))+.68
 	var groups := {}
 	for side in [-1,1]:
-		_piece(groups,3,t,Vector3(side*w,3.32,0),Vector3(.28,6.64,.39))
-	_piece(groups,0,t,Vector3(0,6.58,0),Vector3(w*2+.3,.32,.44))
-	_piece(groups,0,t,Vector3(0,5.9,0),Vector3(5.18,1.48,.52))
-	_piece(groups,1,t,Vector3(0,6.48,.29),Vector3(5.18,.07,.11))
+		_piece(groups,3,t,Vector3(side*w,3.42,0),Vector3(.25,6.84,.29))
+		_piece(groups,0,t,Vector3(side*w,.96,0),Vector3(.34,1.92,.42))
+		_piece(groups,3,t,Vector3(side*(w-.53),6.23,0),Vector3(.13,1.48,.13),side*-.77)
+		_piece(groups,3,t,Vector3(0,6.77,.17*side),Vector3(w*2+.28,.19,.14))
+		_piece(groups,0,t,Vector3(side*4.16,6.46,.035),Vector3(1.94,1.21,.23))
+		_piece(groups,3,t,Vector3(side*4.16,6.41,.187),Vector3(1.81,.99,.11))
+		_piece(groups,0,t,Vector3(side*4.16,6.41,.248),Vector3(1.69,.87,.025))
+		for i in 3:
+			_piece(groups,1,t,Vector3(side*(3.53+i*.18),5.88,.2),Vector3(.126,.066,.057))
+		for i in 4:
+			_piece(groups,3,t,Vector3(side*(2.91+i*.47),6.75,0),Vector3(.079,.41,.34))
+	_piece(groups,0,t,Vector3(0,5.9,0),Vector3(5.18,1.48,.24))
+	_piece(groups,3,t,Vector3(0,6.66,0),Vector3(5.25,.15,.37))
+	_piece(groups,3,t,Vector3(0,5.14,0),Vector3(5.25,.105,.31))
 	register_gate(track, t, 5.9, 5.18, 1.48, 0, w)
 	_flush(track,groups,"GridFrame")
+	# Six working lamps share the countdown pair order. The two side
+	# clusters are unpowered return signals, away from the red lenses.
 	var lenses: Array[Transform3D] = []
+	var hoods: Array[Transform3D] = []
+	var axis := Basis(Vector3.RIGHT,PI*.5)
 	for col in 3:
 		for row in 2:
-			lenses.append(Transform3D(Basis.IDENTITY,Vector3((col-1)*1.46,5.53+row*.64,.29)))
+			var centre := Vector3((col-1)*1.42,5.55+row*.68,.28)
+			hoods.append(Transform3D(axis,centre))
+			lenses.append(Transform3D(Basis.IDENTITY.scaled(Vector3(1.,1.,.29)),centre+Vector3.BACK*.163))
+	for side: float in [-1.,1.]:
+		for col in 4:
+			for row in 2:
+				var centre := Vector3(side*(3.51+col*.43),6.215+row*.392,.34)
+				hoods.append(Transform3D(axis.scaled(Vector3(.58,.58,.64)),centre))
+	var tube := CylinderMesh.new()
+	tube.top_radius=.317
+	tube.bottom_radius=.333
+	tube.height=.36
+	tube.radial_segments=16
+	var housing := TrackBuilder._multimesh("GridHoods",tube,hoods,TrackBuilder._flat(Color("101820")))
+	housing.transform=t
+	housing.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	housing.visibility_range_end=350.
+	track.add_child(housing)
 	var lens := SphereMesh.new()
-	lens.radius = .29
-	lens.height = .58
+	lens.radius = .283
+	lens.height = .566
 	lens.radial_segments = 12
 	lens.rings = 5
 	var red := TrackBuilder._flat(Color("ff2416"))

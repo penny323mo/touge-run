@@ -394,19 +394,33 @@ void fragment() {
 		SPECULAR += 0.18 * polished;
 		// The grazed glint travels with the view, not the centre line. The
 		// directional light handles the high preset with its real shadow map.
-		if (rail_cast > 0.0) {
+		bool dry_guia = variable_width && hk_route == 0 && puddles == 0.0;
+		if (rail_cast > 0.0 || dry_guia) {
 			vec3 view_ray = normalize(wp - CAMERA_POSITION_WORLD);
 			vec3 plane = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 			vec3 reflected = reflect(view_ray, plane);
-			float side_error = dot(reflected.xz, vec2(to_sun.z, -to_sun.x));
-			float slope_error = reflected.y - to_sun.y;
-			float band = 1.0 / (1.0 + side_error * side_error * 132.0 + slope_error * slope_error * 18.0);
-			float lit = (1.0 - smoothstep(0.02, 0.43, shade_amount)) * (1.0 - UV2.x);
-			float marking = max(edge, centre);
-			lit *= (1.0 - 0.8 * marking) * (solid_wall ? 0.42 : 0.8);
-			float fleck = clamp(0.13 + 0.94 * tex.g + 0.30 * grit, 0.0, 1.0);
-			EMISSION += vec3(1.0, 0.78, 0.46) * band * polished * fleck * lit
-				* smoothstep(0.58, 0.97, dot(reflected, to_sun)) * 0.84;
+			float spread = 0.0;
+			if (dry_guia) {
+				// On dry Guia straights the sun and both rows of lights can
+				// coincide. Keep the warm sheen but resolve the painted lines
+				// through it. Only broaden the lobe looking into the sun.
+				float direct = smoothstep(.88,.985,dot(reflected, to_sun));
+				spread = direct * smoothstep(.19,.72,graze);
+				ROUGHNESS = mix(ROUGHNESS, max(ROUGHNESS,.446+.044*grit),spread);
+				SPECULAR *= 1.-.38*spread;
+			}
+			if (rail_cast > 0.0) {
+				float side_error = dot(reflected.xz, vec2(to_sun.z, -to_sun.x));
+				float slope_error = reflected.y - to_sun.y;
+				float band = 1.0 / (1.0 + side_error * side_error * 132.0 + slope_error * slope_error * 18.0);
+				band *= 1.-.48*spread;
+				float lit = (1.0 - smoothstep(0.02, 0.43, shade_amount)) * (1.0 - UV2.x);
+				float marking = max(edge, centre);
+				lit *= (1.0 - 0.8 * marking) * (solid_wall ? 0.42 : 0.8);
+				float fleck = clamp(0.13 + 0.94 * tex.g + 0.30 * grit, 0.0, 1.0);
+				EMISSION += vec3(1.0, 0.78, 0.46) * band * polished * fleck * lit
+					* smoothstep(0.58, 0.97, dot(reflected, to_sun)) * 0.84;
+			}
 		}
 	}
 	if (puddles > 0.0) {

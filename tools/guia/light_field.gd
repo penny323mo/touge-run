@@ -1,6 +1,6 @@
 extends SceneTree
 ## Bake with tools/guia/light_field.cpp. Read the shipped geometry so both
-## directions, modelled podiums and hand-built pit roofs share one skyline.
+## directions, modelled podiums and the surveyed pit buildings share one skyline.
 var harbour := "--harbour" in OS.get_cmdline_user_args()
 var size := Vector2i(1536, 1536) if harbour else Vector2i(1536, 896)
 var origin := Vector2(-358, -1199) if harbour else Vector2(-800, -1544)
@@ -39,7 +39,7 @@ func _initialize() -> void:
 		push_error("Unable to open lighting scratch")
 		quit(1)
 		return
-	out.store_buffer(("HL02" if harbour else "GL02").to_ascii_buffer())
+	out.store_buffer(("HL02" if harbour else "GL03").to_ascii_buffer())
 	out.store_32(size.x)
 	out.store_32(size.y)
 	out.store_float(origin.x)
@@ -49,7 +49,7 @@ func _initialize() -> void:
 	for hour: String in ["day", "dusk", "dawn"]:
 		directions.append(TrackTheme.sun_direction(TrackTheme.with_conditions("city", hour, "")))
 	out.store_buffer(directions.to_byte_array())
-	# All tiles together form the single ground layer in GL02.
+	# All tiles together form the single ground layer in GL03.
 	var ground := load(prefix + "terrain.res") as MeshLibrary
 	var tiles := ground.get_item_list()
 	out.store_32(tiles.size())
@@ -60,30 +60,16 @@ func _initialize() -> void:
 		layers.append("structures")
 	for layer: String in layers:
 		var library := load(prefix + layer + ".res") as MeshLibrary
+		if not harbour and layer == "district" and not preload("res://tools/guia/grid_inventory.gd").present(library):
+			quit(1)
+			return
 		var ids := library.get_item_list()
 		out.store_32(ids.size())
 		for id in ids:
 			_write_surface(library.get_item_mesh(id))
-	var boxes := PackedVector3Array()
-	if not harbour:
-		var track := Node3D.new()
-		var paddock := GuiaScenery._paddock(track, TrackCatalog.build_path(TrackCatalog.MACAU))
-		for parts in paddock.values():
-			for t: Transform3D in parts:
-				# Preserve slabs, balconies and roof shapes without turning
-				# narrow railings or timing lines into whole opaque buildings.
-				if minf(t.basis.x.length(), t.basis.z.length()) < 1.4:
-					continue
-				for x: float in [-0.5, 0.5]:
-					for z: float in [-0.5, 0.5]:
-						boxes.append(t * Vector3(x, 0.5, z))
-		track.free()
-		if boxes.is_empty():
-			push_error("Missing pit roofs")
-			quit(1)
-			return
-	out.store_32(boxes.size())
-	out.store_buffer(boxes.to_byte_array())
+	# HL02 keeps its unused box count. GL03 puts all roofs in the district.
+	if harbour:
+		out.store_32(0)
 	var grove := load(prefix + "woods.res") as TreeField
 	out.store_32(grove.instance_count())
 	for i in grove.instance_count():
@@ -92,7 +78,7 @@ func _initialize() -> void:
 		out.store_float(xf.basis.y.length())
 		out.store_buffer(PackedVector3Array([xf.basis.x,xf.basis.z]).to_byte_array())
 	out.close()
-	print(prefix.get_file(), " occluders ", boxes.size()/4, " pit slabs, ", grove.instance_count(), " trees, sun ", directions)
+	print(prefix.get_file(), " skyline including street geometry, ", grove.instance_count(), " trees, sun ", directions)
 	quit()
 
 

@@ -342,7 +342,7 @@ void bake(const std::string &folder, const std::string &key, const Canopy &fores
     std::array<uint32_t,2> species{};
     for (int k : {0,1,2,3}) {
         count=input.read<uint32_t>();
-        if (count>1000000 || (guia && ((k==0 || k==2) != (count!=0))) ||
+        if (count>1000000 || (guia && ((k==0) != (count!=0))) ||
             ((hong_kong || shuto) && ((k==0 && !count) || (k>=2 && count))))
             throw std::runtime_error("Invalid road caster count");
         if (count && k<2)species[k]=input.read<uint32_t>();

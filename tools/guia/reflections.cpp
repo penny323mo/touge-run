@@ -41,6 +41,10 @@ Surface finish(Colour c,bool landmark,UV a,UV b,UV d,V normal) {
             day=base*.74f+V{.045f,.065f,.084f};
             night=night+V{.062f,.041f,.023f};
         } else if (tagIs(.782f)) night=base*.92f;
+    } else if (std::abs(tag-134.f/255.f)<.0019f) {
+        // Oceanus cushions have their own blue film, not the window atlas.
+        day=base*.91f+V{.035f,.087f,.13f};
+        night=mul(base,{.28f,.55f,1.25f});
     } else if (tagIs(.712f) || tagIs(.752f)) {
         // Translucent blue lantern and the narrow illuminated ribbon.
         day={.22f,.34f,.38f};
@@ -73,7 +77,7 @@ struct City {
     Scene scene;
     std::vector<Surface> materials;
     std::array<Image,5> facades;
-    size_t firstStructure=0,afterStructures=0;
+    size_t afterDistrict=0,firstStructure=0,afterStructures=0;
 
     void cell(Stream& in,bool landmark) {
         const unsigned nv=in.count(3000000),ni=in.count(9000000);
@@ -120,6 +124,7 @@ struct City {
         // Only the district has facade atlas tags. Terrain and trackside
         // boxes carry opaque base colours, like unlit landmark faces.
         for(unsigned group=0;group<4;++group) {
+            if(group==1) afterDistrict=materials.size();
             if(group==3) firstStructure=materials.size();
             unsigned cells=input.count(4096);
             for(unsigned j=0;j<cells;++j) cell(input,group!=0);
@@ -195,8 +200,10 @@ void bake(const std::string& dir,unsigned side) {
         Hit gate;
         float distance=city.scene.trace(points[i],{0,1,0},20.f,false,&gate);
         std::cout<<"Overhead "<<i<<": "<<distance<<"m, material "<<gate.surface<<'\n';
-        if(gate.surface<city.firstStructure || gate.surface>=city.afterStructures ||
-           (i<4 ? !(distance>3.5f&&distance<4.5f) : !(distance>1.f&&distance<5.f)))
+        const bool fixed=i==0 || i>=4;
+        const bool matches=fixed ? gate.surface<city.afterDistrict :
+            gate.surface>=city.firstStructure && gate.surface<city.afterStructures;
+        if(!matches || (i<4 ? !(distance>3.5f&&distance<4.5f) : !(distance>1.f&&distance<5.f)))
             throw std::runtime_error("Missed gantry or paddock roof");
     }
     size_t count=size_t(side)*side*stations;

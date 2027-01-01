@@ -135,3 +135,17 @@ clang++ -O3 -std=c++17 -ffp-contract=off -Wall -Wextra -Wpedantic -Werror tools/
 最後一步重新計算整條物理賽道，不得修改遊戲資源。日照、亮燈的清晨及黃昏、夜間各有一份按同一順序排列的資料，必須逐一相符。影像的左上角是第一個探針，橫軸為世界 X+Z，縱軸為 X−Z。RGB 已乘上可見面積，A 表示非天空部分。賽道包只包含壓縮的正式資源。world.bin、方向取樣和診斷表屬離線產物，核對後按外置暫存規則清理。
 
 上半球取樣並不包含其他車輛、觀眾動畫、透明圍網或車身自身。在近距離物件上使用近似視差和樹冠輪廓。玻璃及車漆依照即時觀察方向讀取世界座標，因此反向比賽不需要另一份資源。舊內容包缺少反射圖層時保留既有屋頂輪廓。
+
+## 起跑區及水塘彎
+
+[起跑區資料及驗收](../../docs/specs/guia/guide.md)收錄建築、里程及視角選擇。六段看台同會動的觀眾共用 `game/scripts/core/guia_seating.gd` 裡的里程、級距及排數。`grid_inventory.gd` 要求街區庫有 41 件起跑區模型。路面投影及體積光源採用同一批真實的三角面，無須另列看台和車房外框。澳門輸入用 GL03，香港保留 HL02 格式，兩者都以 `check_light.py` 的已知幾何驗證。
+
+在同一個隔離副本重建時，先執行區域烘焙 `--district-only`，再執行騎樓烘焙 `arcades.gd`、光場烘焙 `light_field.gd`、環境反射 `reflections.gd` 及 `bash tools/sunlight/build.sh --guia --write`。騎樓烘焙會將第二組貼圖座標寫入街區模型，必須在此之後才作最終幾何檢查。在外置的全新輸出目錄執行以下步驟。
+
+~~~zsh
+qa="$PWD/evidence/web/evolution-20261231/r37/recipe"
+./tools/godot.sh --headless --path . --script "$qa/check_grid.gd" -- "$GUIA_SCRATCH/final-grid"
+shasum -a 256 game/assets/models/trk15_district.res
+~~~
+
+核對 `grid.json` 狀態、區域與調查檔雜湊，並執行實際場景的車燈分層和觀眾座位檢查。幾何檢查不包含比賽中獨立繪製的起跑燈架及觀眾，也不代表實體裝置的畫面或效能驗收。

@@ -75,7 +75,7 @@ func _geometry(course: Dictionary, key: String, path: TrackPath) -> void:
 	for i in path.count():
 		out.store_buffer(PackedVector3Array([path.positions[i], path.right(i)]).to_byte_array())
 	if TrackCatalog.measured_course(course):
-		_survey(out, path, key)
+		_survey(out, key)
 		_finish(out)
 		return
 	for name: String in ["trees", "trees_b", "buildings"]:
@@ -115,7 +115,7 @@ func _finish(out: FileAccess) -> void:
 	out.close()
 
 
-func _survey(out: FileAccess, path: TrackPath, key: String) -> void:
+func _survey(out: FileAccess, key: String) -> void:
 	var prefix := "res://game/assets/models/%s_" % key
 	var grove := load(prefix + "woods.res") as TreeField
 	if grove == null or grove.instance_count() == 0 or grove.transforms.size() != grove.instance_count() * 12:
@@ -126,21 +126,7 @@ func _survey(out: FileAccess, path: TrackPath, key: String) -> void:
 	out.store_32(Grove.CROWN)
 	out.store_buffer(grove.transforms.to_byte_array())
 	out.store_32(0) # no second species
-	var slabs := PackedVector3Array()
-	if key == "trk15":
-		var track := Node3D.new()
-		var paddock := GuiaScenery._paddock(track, path)
-		for group in paddock.values():
-			for t: Transform3D in group:
-				if minf(t.basis.x.length(), t.basis.z.length()) >= 1.4:
-					slabs.append_array(PackedVector3Array([t.basis.x, t.basis.y, t.basis.z, t.origin]))
-		track.free()
-		if slabs.is_empty():
-			push_error("Missing Guia pit slabs")
-			error = true
-			return
-	out.store_32(slabs.size() / 4)
-	out.store_buffer(slabs.to_byte_array())
+	out.store_32(0) # surveyed roofs come from the triangle groups below
 	out.store_32(0) # no standard-course posts
 	out.store_buffer("GSA1".to_ascii_buffer())
 	var layers := [["district"], ["landmarks"], ["terrain"]]
@@ -157,6 +143,9 @@ func _survey(out: FileAccess, path: TrackPath, key: String) -> void:
 			var lib := load(prefix + layer + ".res") as MeshLibrary
 			if lib == null or lib.get_item_list().is_empty():
 				push_error("Missing " + key + " " + layer)
+				error = true
+				return
+			if key=="trk15" and layer=="district" and not preload("res://tools/guia/grid_inventory.gd").present(lib):
 				error = true
 				return
 			for id in lib.get_item_list():
@@ -183,7 +172,7 @@ func _survey(out: FileAccess, path: TrackPath, key: String) -> void:
 				out.store_buffer(points.to_byte_array())
 				if not indices.is_empty():
 					out.store_buffer(indices.to_byte_array())
-	print(key, " road casters ", grove.instance_count(), " trees and ", slabs.size() / 4, " pit slabs plus city and terrain")
+	print(key, " road casters ", grove.instance_count(), " trees plus city and terrain")
 
 
 func _pack(label: String, length: float, tile: Vector2i) -> void:

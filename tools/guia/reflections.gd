@@ -151,9 +151,9 @@ func _geometry() -> bool:
 		out.store_buffer(source.get_data())
 	# Use rendered centre lines (the display snaps to a path sample).
 	var aim := PackedVector3Array()
-	for metres: float in [132.0,1690.0,4495.0,5930.0]:
+	for metres: float in [110.0,1690.0,4495.0,5930.0]:
 		aim.append(path.transform_at(metres).origin+Vector3.UP*1.38)
-	aim.append(path.transform_at(0.)*Vector3(-14.,4.68,0.))
+	aim.append(path.transform_at(60.)*Vector3(-24.28,1.38,0.))
 	aim.append(path.transform_at(0.)*Vector3(9.2,9.5,0.))
 	out.store_buffer(aim.to_byte_array())
 	out.close()

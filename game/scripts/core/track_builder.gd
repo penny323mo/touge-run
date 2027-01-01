@@ -1037,32 +1037,44 @@ static func _lamps(track: Node3D, path: TrackPath, theme: Dictionary, signs: Sig
 		var pm := _multimesh("LampPools", quad, pools, glow)
 		pm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(pm)
-		# Halo around each lit head (camera-facing, additive): reads as a light source at dusk.
-		var halo_mat := StandardMaterial3D.new()
-		halo_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		halo_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		halo_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		halo_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-		halo_mat.billboard_keep_scale = true
-		halo_mat.disable_fog = true
-		halo_mat.albedo_color = tint
-		var hg := Gradient.new()
-		hg.offsets = PackedFloat32Array([0.0, 0.1, 0.38, 1.0])
-		hg.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.5), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0)])
-		var ht := GradientTexture2D.new()
-		ht.gradient = hg
-		ht.width = 64
-		ht.height = 64
-		ht.fill = GradientTexture2D.FILL_RADIAL
-		ht.fill_from = Vector2(0.5, 0.5)
-		ht.fill_to = Vector2(1.0, 0.5)
-		halo_mat.albedo_texture = ht
+		var halo: Material
+		if _def.get("guia", false):
+			# A straight can put both rows of floodlights in the same few
+			# pixels. Limit the additive halo to the air near the driver.
+			var scatter := ShaderMaterial.new()
+			scatter.shader = load("res://game/assets/shaders/guia_lamp.gdshader")
+			scatter.set_shader_parameter("tint", tint)
+			var exposure := .71 if theme.get("fill_light",false) else .22
+			scatter.set_shader_parameter("scatter", exposure * (1.25 if theme.get("rain",false) else 1.0))
+			halo = scatter
+		else:
+			# Halo around each lit head (camera-facing, additive): reads as a light source at dusk.
+			var halo_mat := StandardMaterial3D.new()
+			halo_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			halo_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+			halo_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			halo_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+			halo_mat.billboard_keep_scale = true
+			halo_mat.disable_fog = true
+			halo_mat.albedo_color = tint
+			var hg := Gradient.new()
+			hg.offsets = PackedFloat32Array([0.0, 0.1, 0.38, 1.0])
+			hg.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.5), Color(1, 1, 1, 0.16), Color(1, 1, 1, 0)])
+			var ht := GradientTexture2D.new()
+			ht.gradient = hg
+			ht.width = 64
+			ht.height = 64
+			ht.fill = GradientTexture2D.FILL_RADIAL
+			ht.fill_from = Vector2(0.5, 0.5)
+			ht.fill_to = Vector2(1.0, 0.5)
+			halo_mat.albedo_texture = ht
+			halo = halo_mat
 		var hq := QuadMesh.new()
 		hq.size = Vector2(7.5, 6.2) if theme.get("rain", false) else Vector2(5.5, 5.5)
 		var halos: Array[Transform3D] = []
 		for h: Transform3D in heads:
 			halos.append(Transform3D(Basis.IDENTITY, h.origin + Vector3.DOWN * 0.12))
-		var hm := _multimesh("LampHalos", hq, halos, halo_mat)
+		var hm := _multimesh("LampHalos", hq, halos, halo)
 		hm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		track.add_child(hm)
 	track.add_child(_multimesh("LampHeads", head, heads, head_mat))

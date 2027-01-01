@@ -46,7 +46,7 @@ struct Field {
     explicit Field(Input& src) {
         const auto tag=src.get<std::array<char,4>>();
         harbour=tag==std::array<char,4>{'H','L','0','2'};
-        if (!harbour && tag!=std::array<char,4>{'G','L','0','2'})
+        if (!harbour && tag!=std::array<char,4>{'G','L','0','3'})
             throw std::runtime_error("Stale geometry stream");
         w=src.get<int>(); h=src.get<int>();
         x0=src.get<float>(); z0=src.get<float>(); pitch=src.get<float>();
@@ -158,13 +158,7 @@ int main() try {
         if (n==0 || n>10000) throw std::runtime_error("Missing city meshes");
         for (unsigned i=0;i<n;++i) f.mesh(src);
     }
-    auto boxes=src.block<V>(src.get<unsigned>());
-    if (boxes.empty()!=f.harbour || boxes.size()%4) throw std::runtime_error("Invalid paddock");
-    for (V& p:boxes) p=f.project(p);
-    for (size_t i=0;i<boxes.size();i+=4) {
-        f.triangle(boxes[i],boxes[i+1],boxes[i+2],.26f);
-        f.triangle(boxes[i+2],boxes[i+1],boxes[i+3],.26f);
-    }
+    if (f.harbour && src.get<unsigned>()!=0) throw std::runtime_error("Unexpected harbour boxes");
     const auto trees=src.get<unsigned>();
     for (unsigned i=0;i<trees;++i) {
         const V pos=src.get<V>();
