@@ -342,6 +342,9 @@ func _check_finish_view(menu: Control, bay: GarageStudio, model: Node3D) -> void
 	CarVisualBuilder.build_visual(parked, CarCatalog.make_spec(coupe), CarCatalog.player_look(coupe))
 	bay.retain_finishes("coupe", parked)
 	parked.free()
+	# The owner can inspect the GT while the other car is still loading.
+	# A visible room alone does not mean it has drawn the fleet materials.
+	bay.set_active(true, model)
 	bay.browse(true)
 	for kind in ["paint", "glass"]:
 		bay._earliest = 0
@@ -350,6 +353,7 @@ func _check_finish_view(menu: Control, bay: GarageStudio, model: Node3D) -> void
 		var mat := view.tile.material_override as StandardMaterial3D if view != null else null
 		var drawn := mat != null and view.camera.environment == bay._bay
 		_check(drawn and (mat.clearcoat_enabled if kind == "paint" else mat.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA), "finish a partial room preview after loading " + kind)
+	bay.set_active(false, model)
 	for i in 5:
 		bay._earliest = 0
 		bay._process(0.016)

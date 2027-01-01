@@ -214,12 +214,11 @@ func _stop_sampling() -> void:
 
 
 func _sample(index: Sample) -> Material:
+	# Visibility and downloaded models do not prove a finish has been drawn.
+	# Cover both lighting conditions even when the GT enters the room early
+	# or a fleet car finishes loading only after the room switch.
 	if index <= Sample.GLASS:
-		if _finishes.has("fleet"):
-			return null
 		return _swatch("White" if index == Sample.PAINT else "Windows")
-	if visible:
-		return null  # The actual room is already drawing these passes.
 	if _bay == null:
 		_build()
 	match index:
@@ -230,8 +229,6 @@ func _sample(index: Sample) -> Material:
 			sheen.shader = preload("res://game/assets/shaders/garage_coat.gdshader")
 			return sheen
 		Sample.BAY_PAINT, Sample.BAY_GLASS:
-			# The outdoor pass may have been skipped or interrupted by a
-			# car download. Always resolve the indoor material independently.
 			return _swatch("White" if index == Sample.BAY_PAINT else "Windows")
 		Sample.TRIM:
 			# The bundled GT already draws both opaque trim and emissive
@@ -272,7 +269,7 @@ func _process(_delta: float) -> void:
 		_sample_view = FinishView.new()
 		_sample_view.msaa_3d = get_viewport().msaa_3d
 		get_viewport().add_child(_sample_view)
-	_sample_view.draw_once(material, _day if index <= Sample.GLASS and not visible else _bay)
+	_sample_view.draw_once(material, _day if index <= Sample.GLASS else _bay)
 	_earliest = Engine.get_process_frames() + 4
 
 

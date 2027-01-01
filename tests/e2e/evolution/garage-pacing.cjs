@@ -88,11 +88,13 @@ async function run(name) {
     regular = name.includes('menu'),
     firstOnly = name.endsWith('-first'),
     quick = name.split('-').includes('quick'),
-    bundled = name.split('-').includes('gt'),
+    early = name.split('-').includes('early'),
+    bundled = early || name.split('-').includes('gt'),
     detail = process.env.DETAIL === '1',
     large = name.includes('desktop')
   assert(!(regular && bundled))
   assert(!quick || (firstOnly && regular))
+  assert(!early || (firstOnly && !regular))
   const b = await (chromiumMode ? chromium.launch({ channel: 'chromium' }) : webkit.launch())
   const viewport = large ? { width: 1280, height: 720 } : { width: 844, height: 390 }
   const manifest = await (await fetch(new URL('BUILD_MANIFEST.json', base))).json()
@@ -104,6 +106,7 @@ async function run(name) {
     detail,
     firstOnly,
     quick,
+    early,
     browser: b.version(),
     runs: [],
     errors: [],
@@ -130,10 +133,10 @@ async function run(name) {
     if (detail) await p.addInitScript(require('./garage-programs.cjs'))
     const tap = async (x, y) =>
       large ? p.mouse.click(x, y) : p.touchscreen.tap(Math.round(x * scale), Math.round(y * scale))
-    await p.goto(base + (regular ? '?lang=zh' : '?lang=zh&garage=' + report.entry), {
+    await p.goto(base + (regular || early ? '?lang=zh' : '?lang=zh&garage=' + report.entry), {
       waitUntil: 'domcontentloaded',
     })
-    if (regular) await p.locator('[data-launch=mode]').click()
+    if (regular || early) await p.locator('[data-launch=mode]').click()
     await p.waitForFunction(() => !document.querySelector('#launch'), null, { timeout: 80000 })
     report.launch = await p.evaluate(() => Math.round(performance.now()))
     const check = async (id, x, y, ms = 775) => {
@@ -150,7 +153,12 @@ async function run(name) {
       if (!quick || !['mode', 'select-coupe'].includes(id)) await p.waitForTimeout(ms)
       report.runs.push({ id, t })
     }
-    if (regular) {
+    if (early) {
+      // Open the bundled GT before the indoor fleet passes are ready.
+      await p.waitForTimeout(340)
+      await check('mode', w / 2 - 199, 228, 0)
+      await check('open', 110, 122, 1350)
+    } else if (regular) {
       if (!quick) await p.waitForTimeout(900)
       await check('mode', w / 2 - 199, 228, 920)
       const width = Math.min(500, Math.max(400, w * 0.36))
@@ -168,7 +176,13 @@ async function run(name) {
     report.order = [...cars]
     const roomX = w - (bundled ? 268 : 457)
     for (let lap = 1; lap <= 2; lap++) {
-      for (const car of cars) await check(car + lap, w - 58, 360)
+      for (const car of cars) {
+        await check(car + lap, w - 58, 360)
+        if (early && car === 'coupe') {
+          await check('outside', w - 457, 38, 890)
+          await check('inside', w - 457, 38, 790)
+        }
+      }
       if (firstOnly) break
       await check('road' + lap, roomX, 38, 1150)
       await check('bay' + lap, roomX, 38, 900)
