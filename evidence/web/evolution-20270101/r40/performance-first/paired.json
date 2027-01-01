@@ -1,0 +1,2265 @@
+{
+  "webkit": {
+    "order": [
+      "a1",
+      "b1",
+      "b2",
+      "a2"
+    ],
+    "medians": {
+      "a": {
+        "go": 6366.5,
+        "avg": 59.985,
+        "low1": 41.505,
+        "p95": 20.5,
+        "p99": 22.5,
+        "host_busy_mean_pct": 57.765
+      },
+      "b": {
+        "go": 8271.0,
+        "avg": 59.89,
+        "low1": 37.945,
+        "p95": 20.5,
+        "p99": 22.0,
+        "host_busy_mean_pct": 65.51
+      }
+    },
+    "matched_deltas": {
+      "1": {
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "low1_percent": -12.623,
+        "navigation_ms": 2439
+      },
+      "2": {
+        "p95_ms": 0,
+        "p99_ms": -1,
+        "low1_percent": -4.53,
+        "navigation_ms": 1370
+      }
+    },
+    "stalls_over_50ms": {
+      "a1": [
+        {
+          "clock_ms": 18544,
+          "dt_ms": 179,
+          "progress": 0.0441
+        },
+        {
+          "clock_ms": 206218,
+          "dt_ms": 199,
+          "progress": 0.4538
+        }
+      ],
+      "b1": [
+        {
+          "clock_ms": 18412,
+          "dt_ms": 51,
+          "progress": 0.0439
+        },
+        {
+          "clock_ms": 344143,
+          "dt_ms": 60,
+          "progress": 0.7544
+        },
+        {
+          "clock_ms": 344398,
+          "dt_ms": 164,
+          "progress": 0.7549
+        },
+        {
+          "clock_ms": 344734,
+          "dt_ms": 336,
+          "progress": 0.7549
+        },
+        {
+          "clock_ms": 344888,
+          "dt_ms": 154,
+          "progress": 0.7553
+        },
+        {
+          "clock_ms": 435376,
+          "dt_ms": 217,
+          "progress": 0.9385
+        },
+        {
+          "clock_ms": 435454,
+          "dt_ms": 78,
+          "progress": 0.9385
+        },
+        {
+          "clock_ms": 454971,
+          "dt_ms": 95,
+          "progress": 0.9961
+        }
+      ],
+      "b2": [
+        {
+          "clock_ms": 51552,
+          "dt_ms": 126,
+          "progress": 0.1207
+        },
+        {
+          "clock_ms": 155011,
+          "dt_ms": 57,
+          "progress": 0.3352
+        },
+        {
+          "clock_ms": 155152,
+          "dt_ms": 141,
+          "progress": 0.3352
+        },
+        {
+          "clock_ms": 162281,
+          "dt_ms": 116,
+          "progress": 0.3522
+        },
+        {
+          "clock_ms": 454637,
+          "dt_ms": 54,
+          "progress": 0.9965
+        }
+      ],
+      "a2": []
+    },
+    "nearby_in_separate_runs": [
+      [
+        "b1",
+        {
+          "clock_ms": 454971,
+          "dt_ms": 95,
+          "progress": 0.9961
+        },
+        "b2",
+        {
+          "clock_ms": 454637,
+          "dt_ms": 54,
+          "progress": 0.9965
+        }
+      ]
+    ],
+    "investigate": [
+      [
+        "b1",
+        "pacing outside budget"
+      ],
+      [
+        "b2",
+        "pacing outside budget"
+      ],
+      [
+        "b",
+        "repeated stall near one point"
+      ]
+    ]
+  },
+  "chromium": {
+    "order": [
+      "b1",
+      "a1",
+      "a2",
+      "b2"
+    ],
+    "medians": {
+      "a": {
+        "go": 7775.0,
+        "avg": 58.3,
+        "low1": 21.295,
+        "p95": 19.9,
+        "p99": 39.65,
+        "host_busy_mean_pct": 66.01
+      },
+      "b": {
+        "go": 8643.05,
+        "avg": 60.0,
+        "low1": 47.81,
+        "p95": 19.0,
+        "p99": 20.15,
+        "host_busy_mean_pct": 50.095
+      }
+    },
+    "matched_deltas": {
+      "1": {
+        "p95_ms": -0.2,
+        "p99_ms": -0.4,
+        "low1_percent": 62.042,
+        "navigation_ms": 2756.0
+      },
+      "2": {
+        "p95_ms": -1.6,
+        "p99_ms": -38.6,
+        "low1_percent": 269.579,
+        "navigation_ms": -1019.9
+      }
+    },
+    "stalls_over_50ms": {
+      "b1": [],
+      "a1": [
+        {
+          "clock_ms": 137817.2,
+          "dt_ms": 56.9,
+          "progress": 0.2936
+        },
+        {
+          "clock_ms": 137890.9,
+          "dt_ms": 73.7,
+          "progress": 0.2936
+        },
+        {
+          "clock_ms": 137965.7,
+          "dt_ms": 74.8,
+          "progress": 0.2941
+        },
+        {
+          "clock_ms": 138042,
+          "dt_ms": 76.3,
+          "progress": 0.2941
+        },
+        {
+          "clock_ms": 138300.3,
+          "dt_ms": 58.3,
+          "progress": 0.2944
+        },
+        {
+          "clock_ms": 138598.7,
+          "dt_ms": 70.6,
+          "progress": 0.2948
+        },
+        {
+          "clock_ms": 138676,
+          "dt_ms": 77.3,
+          "progress": 0.2948
+        },
+        {
+          "clock_ms": 138886.6,
+          "dt_ms": 64.1,
+          "progress": 0.2952
+        },
+        {
+          "clock_ms": 149217.1,
+          "dt_ms": 90.3,
+          "progress": 0.3224
+        },
+        {
+          "clock_ms": 149317.9,
+          "dt_ms": 100.8,
+          "progress": 0.3224
+        },
+        {
+          "clock_ms": 149405,
+          "dt_ms": 87.1,
+          "progress": 0.3229
+        },
+        {
+          "clock_ms": 149568.9,
+          "dt_ms": 76.1,
+          "progress": 0.3229
+        },
+        {
+          "clock_ms": 149781.5,
+          "dt_ms": 71.2,
+          "progress": 0.3234
+        },
+        {
+          "clock_ms": 149863.1,
+          "dt_ms": 81.6,
+          "progress": 0.3234
+        },
+        {
+          "clock_ms": 149986.7,
+          "dt_ms": 61.2,
+          "progress": 0.3238
+        },
+        {
+          "clock_ms": 150270.8,
+          "dt_ms": 60.6,
+          "progress": 0.3243
+        },
+        {
+          "clock_ms": 267639.6,
+          "dt_ms": 147.3,
+          "progress": 0.59
+        },
+        {
+          "clock_ms": 267761.2,
+          "dt_ms": 121.6,
+          "progress": 0.59
+        },
+        {
+          "clock_ms": 267850.3,
+          "dt_ms": 78.8,
+          "progress": 0.5905
+        },
+        {
+          "clock_ms": 268125.4,
+          "dt_ms": 64.8,
+          "progress": 0.591
+        },
+        {
+          "clock_ms": 284118.3,
+          "dt_ms": 95.8,
+          "progress": 0.6279
+        },
+        {
+          "clock_ms": 284196.1,
+          "dt_ms": 77.8,
+          "progress": 0.6279
+        },
+        {
+          "clock_ms": 284388.8,
+          "dt_ms": 67.3,
+          "progress": 0.6283
+        },
+        {
+          "clock_ms": 299906.8,
+          "dt_ms": 69.6,
+          "progress": 0.6595
+        },
+        {
+          "clock_ms": 299991.3,
+          "dt_ms": 84.5,
+          "progress": 0.6595
+        },
+        {
+          "clock_ms": 300043.6,
+          "dt_ms": 52.3,
+          "progress": 0.6602
+        },
+        {
+          "clock_ms": 300261.7,
+          "dt_ms": 74.2,
+          "progress": 0.6602
+        },
+        {
+          "clock_ms": 315960.1,
+          "dt_ms": 72.2,
+          "progress": 0.6903
+        },
+        {
+          "clock_ms": 316044,
+          "dt_ms": 83.9,
+          "progress": 0.6908
+        },
+        {
+          "clock_ms": 316222.8,
+          "dt_ms": 52.8,
+          "progress": 0.6908
+        },
+        {
+          "clock_ms": 334139,
+          "dt_ms": 67.7,
+          "progress": 0.7282
+        },
+        {
+          "clock_ms": 334241.2,
+          "dt_ms": 102.2,
+          "progress": 0.7282
+        },
+        {
+          "clock_ms": 334522.4,
+          "dt_ms": 84.8,
+          "progress": 0.7287
+        },
+        {
+          "clock_ms": 352887.1,
+          "dt_ms": 117.4,
+          "progress": 0.7691
+        },
+        {
+          "clock_ms": 353265.5,
+          "dt_ms": 60.8,
+          "progress": 0.7695
+        },
+        {
+          "clock_ms": 353353.3,
+          "dt_ms": 87.8,
+          "progress": 0.7699
+        },
+        {
+          "clock_ms": 353412,
+          "dt_ms": 58.7,
+          "progress": 0.7699
+        },
+        {
+          "clock_ms": 371677.2,
+          "dt_ms": 90.8,
+          "progress": 0.8052
+        },
+        {
+          "clock_ms": 371898.2,
+          "dt_ms": 94.6,
+          "progress": 0.806
+        },
+        {
+          "clock_ms": 371990.8,
+          "dt_ms": 92.6,
+          "progress": 0.806
+        },
+        {
+          "clock_ms": 372156.3,
+          "dt_ms": 50.8,
+          "progress": 0.8071
+        },
+        {
+          "clock_ms": 390156.1,
+          "dt_ms": 103.8,
+          "progress": 0.8419
+        },
+        {
+          "clock_ms": 390634.1,
+          "dt_ms": 82.7,
+          "progress": 0.8428
+        },
+        {
+          "clock_ms": 390739.3,
+          "dt_ms": 105.2,
+          "progress": 0.8428
+        },
+        {
+          "clock_ms": 390954.1,
+          "dt_ms": 70.6,
+          "progress": 0.8431
+        },
+        {
+          "clock_ms": 407119.8,
+          "dt_ms": 85.6,
+          "progress": 0.8784
+        },
+        {
+          "clock_ms": 407210.1,
+          "dt_ms": 90.3,
+          "progress": 0.8784
+        },
+        {
+          "clock_ms": 407390.9,
+          "dt_ms": 57.2,
+          "progress": 0.8788
+        },
+        {
+          "clock_ms": 424580,
+          "dt_ms": 79.1,
+          "progress": 0.9132
+        },
+        {
+          "clock_ms": 424676.3,
+          "dt_ms": 96.3,
+          "progress": 0.9139
+        },
+        {
+          "clock_ms": 424854.9,
+          "dt_ms": 52.1,
+          "progress": 0.9139
+        },
+        {
+          "clock_ms": 456181.4,
+          "dt_ms": 65.2,
+          "progress": 0.9963
+        }
+      ],
+      "a2": [
+        {
+          "clock_ms": 11127.1,
+          "dt_ms": 95.7,
+          "progress": 0.023
+        },
+        {
+          "clock_ms": 11583.7,
+          "dt_ms": 70.6,
+          "progress": 0.0249
+        },
+        {
+          "clock_ms": 11653.3,
+          "dt_ms": 69.6,
+          "progress": 0.0249
+        },
+        {
+          "clock_ms": 11741,
+          "dt_ms": 87.7,
+          "progress": 0.0249
+        },
+        {
+          "clock_ms": 11795.1,
+          "dt_ms": 54.1,
+          "progress": 0.026
+        },
+        {
+          "clock_ms": 11846.8,
+          "dt_ms": 51.7,
+          "progress": 0.026
+        },
+        {
+          "clock_ms": 12013.9,
+          "dt_ms": 83.3,
+          "progress": 0.026
+        },
+        {
+          "clock_ms": 12219.7,
+          "dt_ms": 73.9,
+          "progress": 0.0269
+        },
+        {
+          "clock_ms": 12299.9,
+          "dt_ms": 80.2,
+          "progress": 0.0269
+        },
+        {
+          "clock_ms": 12384.1,
+          "dt_ms": 84.2,
+          "progress": 0.0278
+        },
+        {
+          "clock_ms": 12463.1,
+          "dt_ms": 79,
+          "progress": 0.0278
+        },
+        {
+          "clock_ms": 12676.3,
+          "dt_ms": 80.7,
+          "progress": 0.0286
+        },
+        {
+          "clock_ms": 13002,
+          "dt_ms": 50.6,
+          "progress": 0.0293
+        },
+        {
+          "clock_ms": 13087.9,
+          "dt_ms": 85.9,
+          "progress": 0.0293
+        },
+        {
+          "clock_ms": 13165.6,
+          "dt_ms": 77.7,
+          "progress": 0.03
+        },
+        {
+          "clock_ms": 13400.7,
+          "dt_ms": 80,
+          "progress": 0.03
+        },
+        {
+          "clock_ms": 13454.6,
+          "dt_ms": 53.9,
+          "progress": 0.0309
+        },
+        {
+          "clock_ms": 13883.8,
+          "dt_ms": 69,
+          "progress": 0.0316
+        },
+        {
+          "clock_ms": 14568.1,
+          "dt_ms": 63.8,
+          "progress": 0.0334
+        },
+        {
+          "clock_ms": 15361.6,
+          "dt_ms": 66.2,
+          "progress": 0.0353
+        },
+        {
+          "clock_ms": 15433.9,
+          "dt_ms": 72.3,
+          "progress": 0.0353
+        },
+        {
+          "clock_ms": 15620.9,
+          "dt_ms": 57.5,
+          "progress": 0.0358
+        },
+        {
+          "clock_ms": 16148.2,
+          "dt_ms": 80,
+          "progress": 0.0372
+        },
+        {
+          "clock_ms": 16207.4,
+          "dt_ms": 59.2,
+          "progress": 0.0372
+        },
+        {
+          "clock_ms": 16967.9,
+          "dt_ms": 67,
+          "progress": 0.0394
+        },
+        {
+          "clock_ms": 17037.5,
+          "dt_ms": 69.6,
+          "progress": 0.0394
+        },
+        {
+          "clock_ms": 17784.6,
+          "dt_ms": 101.8,
+          "progress": 0.0413
+        },
+        {
+          "clock_ms": 18005.1,
+          "dt_ms": 58.2,
+          "progress": 0.0422
+        },
+        {
+          "clock_ms": 18515.1,
+          "dt_ms": 85.2,
+          "progress": 0.0436
+        },
+        {
+          "clock_ms": 18595,
+          "dt_ms": 79.9,
+          "progress": 0.0436
+        },
+        {
+          "clock_ms": 18778,
+          "dt_ms": 63.6,
+          "progress": 0.0443
+        },
+        {
+          "clock_ms": 19257.1,
+          "dt_ms": 62.7,
+          "progress": 0.0459
+        },
+        {
+          "clock_ms": 19348.1,
+          "dt_ms": 91,
+          "progress": 0.0459
+        },
+        {
+          "clock_ms": 19526.9,
+          "dt_ms": 62.9,
+          "progress": 0.0467
+        },
+        {
+          "clock_ms": 20032.1,
+          "dt_ms": 70.6,
+          "progress": 0.0485
+        },
+        {
+          "clock_ms": 20115,
+          "dt_ms": 82.9,
+          "progress": 0.0485
+        },
+        {
+          "clock_ms": 20783.7,
+          "dt_ms": 71.9,
+          "progress": 0.0508
+        },
+        {
+          "clock_ms": 40123,
+          "dt_ms": 88.8,
+          "progress": 0.0875
+        },
+        {
+          "clock_ms": 40478.8,
+          "dt_ms": 83.2,
+          "progress": 0.0889
+        },
+        {
+          "clock_ms": 40563.7,
+          "dt_ms": 84.9,
+          "progress": 0.0889
+        },
+        {
+          "clock_ms": 40621.1,
+          "dt_ms": 57.4,
+          "progress": 0.0889
+        },
+        {
+          "clock_ms": 40681.7,
+          "dt_ms": 60.6,
+          "progress": 0.0889
+        },
+        {
+          "clock_ms": 40913.8,
+          "dt_ms": 72.9,
+          "progress": 0.0898
+        },
+        {
+          "clock_ms": 41099.3,
+          "dt_ms": 56.2,
+          "progress": 0.0905
+        },
+        {
+          "clock_ms": 41173.3,
+          "dt_ms": 74,
+          "progress": 0.0905
+        },
+        {
+          "clock_ms": 41249.6,
+          "dt_ms": 76.3,
+          "progress": 0.0905
+        },
+        {
+          "clock_ms": 41307,
+          "dt_ms": 57.4,
+          "progress": 0.0914
+        },
+        {
+          "clock_ms": 41370.8,
+          "dt_ms": 63.8,
+          "progress": 0.0914
+        },
+        {
+          "clock_ms": 41619,
+          "dt_ms": 64.6,
+          "progress": 0.0922
+        },
+        {
+          "clock_ms": 41685,
+          "dt_ms": 66,
+          "progress": 0.0922
+        },
+        {
+          "clock_ms": 41748.7,
+          "dt_ms": 63.7,
+          "progress": 0.0922
+        },
+        {
+          "clock_ms": 42228.6,
+          "dt_ms": 81.5,
+          "progress": 0.094
+        },
+        {
+          "clock_ms": 42344,
+          "dt_ms": 115.4,
+          "progress": 0.094
+        },
+        {
+          "clock_ms": 42427,
+          "dt_ms": 83,
+          "progress": 0.095
+        },
+        {
+          "clock_ms": 42761.4,
+          "dt_ms": 60.4,
+          "progress": 0.0959
+        },
+        {
+          "clock_ms": 43747.9,
+          "dt_ms": 69,
+          "progress": 0.0993
+        },
+        {
+          "clock_ms": 44475.4,
+          "dt_ms": 69,
+          "progress": 0.1007
+        },
+        {
+          "clock_ms": 44533.7,
+          "dt_ms": 58.3,
+          "progress": 0.1017
+        },
+        {
+          "clock_ms": 44865.3,
+          "dt_ms": 80,
+          "progress": 0.1026
+        },
+        {
+          "clock_ms": 45288.1,
+          "dt_ms": 76.9,
+          "progress": 0.1033
+        },
+        {
+          "clock_ms": 45375.3,
+          "dt_ms": 87.2,
+          "progress": 0.1044
+        },
+        {
+          "clock_ms": 45695.6,
+          "dt_ms": 79.1,
+          "progress": 0.1052
+        },
+        {
+          "clock_ms": 46096.9,
+          "dt_ms": 68.9,
+          "progress": 0.1061
+        },
+        {
+          "clock_ms": 46178.3,
+          "dt_ms": 81.4,
+          "progress": 0.107
+        },
+        {
+          "clock_ms": 46476.9,
+          "dt_ms": 64.8,
+          "progress": 0.1077
+        },
+        {
+          "clock_ms": 46908.8,
+          "dt_ms": 61,
+          "progress": 0.1086
+        },
+        {
+          "clock_ms": 46980.6,
+          "dt_ms": 71.8,
+          "progress": 0.1093
+        },
+        {
+          "clock_ms": 47333.7,
+          "dt_ms": 87.9,
+          "progress": 0.11
+        },
+        {
+          "clock_ms": 47759.6,
+          "dt_ms": 76.7,
+          "progress": 0.1112
+        },
+        {
+          "clock_ms": 47809.7,
+          "dt_ms": 50.1,
+          "progress": 0.1112
+        },
+        {
+          "clock_ms": 48120.4,
+          "dt_ms": 53,
+          "progress": 0.1117
+        },
+        {
+          "clock_ms": 48501.7,
+          "dt_ms": 73.8,
+          "progress": 0.1128
+        },
+        {
+          "clock_ms": 48562.5,
+          "dt_ms": 60.8,
+          "progress": 0.1128
+        },
+        {
+          "clock_ms": 48896.8,
+          "dt_ms": 61.6,
+          "progress": 0.1133
+        },
+        {
+          "clock_ms": 49354.6,
+          "dt_ms": 75.5,
+          "progress": 0.1145
+        },
+        {
+          "clock_ms": 49407.2,
+          "dt_ms": 52.6,
+          "progress": 0.1145
+        },
+        {
+          "clock_ms": 49690.7,
+          "dt_ms": 77.6,
+          "progress": 0.1151
+        },
+        {
+          "clock_ms": 50072.6,
+          "dt_ms": 78.7,
+          "progress": 0.1163
+        },
+        {
+          "clock_ms": 65218.3,
+          "dt_ms": 85.3,
+          "progress": 0.1485
+        },
+        {
+          "clock_ms": 65315.3,
+          "dt_ms": 97,
+          "progress": 0.149
+        },
+        {
+          "clock_ms": 65410.5,
+          "dt_ms": 95.2,
+          "progress": 0.149
+        },
+        {
+          "clock_ms": 65552.8,
+          "dt_ms": 59.6,
+          "progress": 0.1495
+        },
+        {
+          "clock_ms": 65706.4,
+          "dt_ms": 65.3,
+          "progress": 0.1495
+        },
+        {
+          "clock_ms": 65790.7,
+          "dt_ms": 84.3,
+          "progress": 0.1495
+        },
+        {
+          "clock_ms": 65878.6,
+          "dt_ms": 87.9,
+          "progress": 0.15
+        },
+        {
+          "clock_ms": 65929.7,
+          "dt_ms": 51.1,
+          "progress": 0.15
+        },
+        {
+          "clock_ms": 66072.9,
+          "dt_ms": 81.2,
+          "progress": 0.15
+        },
+        {
+          "clock_ms": 66339.5,
+          "dt_ms": 94.3,
+          "progress": 0.1504
+        },
+        {
+          "clock_ms": 66392.8,
+          "dt_ms": 53.3,
+          "progress": 0.1509
+        },
+        {
+          "clock_ms": 66551.1,
+          "dt_ms": 59.8,
+          "progress": 0.1509
+        },
+        {
+          "clock_ms": 67825.8,
+          "dt_ms": 83.1,
+          "progress": 0.1534
+        },
+        {
+          "clock_ms": 67890.3,
+          "dt_ms": 64.5,
+          "progress": 0.1534
+        },
+        {
+          "clock_ms": 68382.8,
+          "dt_ms": 83.7,
+          "progress": 0.1543
+        },
+        {
+          "clock_ms": 68434.2,
+          "dt_ms": 51.4,
+          "progress": 0.1543
+        },
+        {
+          "clock_ms": 68901.3,
+          "dt_ms": 76.6,
+          "progress": 0.1551
+        },
+        {
+          "clock_ms": 68971.4,
+          "dt_ms": 70.1,
+          "progress": 0.1551
+        },
+        {
+          "clock_ms": 69433.9,
+          "dt_ms": 75.8,
+          "progress": 0.1558
+        },
+        {
+          "clock_ms": 69503.2,
+          "dt_ms": 69.3,
+          "progress": 0.1558
+        },
+        {
+          "clock_ms": 69965.9,
+          "dt_ms": 74.3,
+          "progress": 0.1565
+        },
+        {
+          "clock_ms": 70037.4,
+          "dt_ms": 71.5,
+          "progress": 0.1565
+        },
+        {
+          "clock_ms": 70537.9,
+          "dt_ms": 82.3,
+          "progress": 0.1574
+        },
+        {
+          "clock_ms": 70728.5,
+          "dt_ms": 52.3,
+          "progress": 0.1578
+        },
+        {
+          "clock_ms": 71062.1,
+          "dt_ms": 69,
+          "progress": 0.1583
+        },
+        {
+          "clock_ms": 71128.9,
+          "dt_ms": 66.8,
+          "progress": 0.1583
+        },
+        {
+          "clock_ms": 71570.9,
+          "dt_ms": 58.8,
+          "progress": 0.1592
+        },
+        {
+          "clock_ms": 83644.8,
+          "dt_ms": 68.7,
+          "progress": 0.1859
+        },
+        {
+          "clock_ms": 83708,
+          "dt_ms": 63.2,
+          "progress": 0.1859
+        },
+        {
+          "clock_ms": 83794.8,
+          "dt_ms": 86.8,
+          "progress": 0.1859
+        },
+        {
+          "clock_ms": 83858.5,
+          "dt_ms": 63.7,
+          "progress": 0.1859
+        },
+        {
+          "clock_ms": 84038,
+          "dt_ms": 78.3,
+          "progress": 0.1864
+        },
+        {
+          "clock_ms": 84233,
+          "dt_ms": 88.9,
+          "progress": 0.1868
+        },
+        {
+          "clock_ms": 84315.7,
+          "dt_ms": 82.7,
+          "progress": 0.1868
+        },
+        {
+          "clock_ms": 84399.1,
+          "dt_ms": 83.4,
+          "progress": 0.1868
+        },
+        {
+          "clock_ms": 84469.4,
+          "dt_ms": 70.3,
+          "progress": 0.1873
+        },
+        {
+          "clock_ms": 84671.2,
+          "dt_ms": 79.2,
+          "progress": 0.1873
+        },
+        {
+          "clock_ms": 84759.6,
+          "dt_ms": 88.4,
+          "progress": 0.1876
+        },
+        {
+          "clock_ms": 85120,
+          "dt_ms": 78,
+          "progress": 0.1882
+        },
+        {
+          "clock_ms": 85209.2,
+          "dt_ms": 89.2,
+          "progress": 0.1882
+        },
+        {
+          "clock_ms": 85278.4,
+          "dt_ms": 69.2,
+          "progress": 0.1885
+        },
+        {
+          "clock_ms": 85861.6,
+          "dt_ms": 59.4,
+          "progress": 0.1896
+        },
+        {
+          "clock_ms": 86460.5,
+          "dt_ms": 68.7,
+          "progress": 0.1904
+        },
+        {
+          "clock_ms": 87127,
+          "dt_ms": 101.8,
+          "progress": 0.1918
+        },
+        {
+          "clock_ms": 87200.6,
+          "dt_ms": 73.6,
+          "progress": 0.1918
+        },
+        {
+          "clock_ms": 87391.1,
+          "dt_ms": 55.7,
+          "progress": 0.1922
+        },
+        {
+          "clock_ms": 87792.2,
+          "dt_ms": 50.2,
+          "progress": 0.1927
+        },
+        {
+          "clock_ms": 87875.8,
+          "dt_ms": 83.6,
+          "progress": 0.1927
+        },
+        {
+          "clock_ms": 88081,
+          "dt_ms": 54.7,
+          "progress": 0.1933
+        },
+        {
+          "clock_ms": 88537.9,
+          "dt_ms": 79.1,
+          "progress": 0.1941
+        },
+        {
+          "clock_ms": 88621.3,
+          "dt_ms": 83.4,
+          "progress": 0.1941
+        },
+        {
+          "clock_ms": 88783.5,
+          "dt_ms": 58.7,
+          "progress": 0.1947
+        },
+        {
+          "clock_ms": 89212,
+          "dt_ms": 70,
+          "progress": 0.1957
+        },
+        {
+          "clock_ms": 89307.6,
+          "dt_ms": 95.6,
+          "progress": 0.1957
+        },
+        {
+          "clock_ms": 89493,
+          "dt_ms": 67.9,
+          "progress": 0.1964
+        },
+        {
+          "clock_ms": 89939.4,
+          "dt_ms": 71.6,
+          "progress": 0.1969
+        },
+        {
+          "clock_ms": 90161.3,
+          "dt_ms": 70,
+          "progress": 0.1976
+        },
+        {
+          "clock_ms": 90602.2,
+          "dt_ms": 93,
+          "progress": 0.1991
+        },
+        {
+          "clock_ms": 90660.1,
+          "dt_ms": 57.9,
+          "progress": 0.1991
+        },
+        {
+          "clock_ms": 90829.3,
+          "dt_ms": 70,
+          "progress": 0.1998
+        },
+        {
+          "clock_ms": 91343.2,
+          "dt_ms": 84.1,
+          "progress": 0.2013
+        },
+        {
+          "clock_ms": 91413,
+          "dt_ms": 69.8,
+          "progress": 0.2013
+        },
+        {
+          "clock_ms": 91578.7,
+          "dt_ms": 68.9,
+          "progress": 0.2022
+        },
+        {
+          "clock_ms": 91997.6,
+          "dt_ms": 71.4,
+          "progress": 0.2029
+        },
+        {
+          "clock_ms": 109513.7,
+          "dt_ms": 89.5,
+          "progress": 0.2396
+        },
+        {
+          "clock_ms": 109601.4,
+          "dt_ms": 87.7,
+          "progress": 0.2396
+        },
+        {
+          "clock_ms": 109659.3,
+          "dt_ms": 57.9,
+          "progress": 0.2402
+        },
+        {
+          "clock_ms": 109736,
+          "dt_ms": 76.7,
+          "progress": 0.2402
+        },
+        {
+          "clock_ms": 109909.4,
+          "dt_ms": 85.4,
+          "progress": 0.2405
+        },
+        {
+          "clock_ms": 110099.2,
+          "dt_ms": 55.9,
+          "progress": 0.2405
+        },
+        {
+          "clock_ms": 110175.4,
+          "dt_ms": 76.2,
+          "progress": 0.241
+        },
+        {
+          "clock_ms": 110270.9,
+          "dt_ms": 95.5,
+          "progress": 0.241
+        },
+        {
+          "clock_ms": 110354.5,
+          "dt_ms": 83.6,
+          "progress": 0.241
+        },
+        {
+          "clock_ms": 110631,
+          "dt_ms": 88.8,
+          "progress": 0.2414
+        },
+        {
+          "clock_ms": 110697.3,
+          "dt_ms": 66.3,
+          "progress": 0.2419
+        },
+        {
+          "clock_ms": 111107.8,
+          "dt_ms": 87.2,
+          "progress": 0.2423
+        },
+        {
+          "clock_ms": 111195.6,
+          "dt_ms": 87.8,
+          "progress": 0.2423
+        },
+        {
+          "clock_ms": 111291.7,
+          "dt_ms": 96.1,
+          "progress": 0.2428
+        },
+        {
+          "clock_ms": 111588.4,
+          "dt_ms": 64.3,
+          "progress": 0.2433
+        },
+        {
+          "clock_ms": 111985,
+          "dt_ms": 67.4,
+          "progress": 0.2439
+        },
+        {
+          "clock_ms": 112727.2,
+          "dt_ms": 52,
+          "progress": 0.2453
+        },
+        {
+          "clock_ms": 113101.8,
+          "dt_ms": 59.9,
+          "progress": 0.2463
+        },
+        {
+          "clock_ms": 113158,
+          "dt_ms": 56.2,
+          "progress": 0.2463
+        },
+        {
+          "clock_ms": 113449.4,
+          "dt_ms": 57.8,
+          "progress": 0.2468
+        },
+        {
+          "clock_ms": 113912.5,
+          "dt_ms": 57.8,
+          "progress": 0.2475
+        },
+        {
+          "clock_ms": 113969.1,
+          "dt_ms": 56.6,
+          "progress": 0.2475
+        },
+        {
+          "clock_ms": 114229.2,
+          "dt_ms": 71.9,
+          "progress": 0.2481
+        },
+        {
+          "clock_ms": 114640.2,
+          "dt_ms": 82.7,
+          "progress": 0.2484
+        },
+        {
+          "clock_ms": 114714.8,
+          "dt_ms": 74.6,
+          "progress": 0.2488
+        },
+        {
+          "clock_ms": 114994,
+          "dt_ms": 68.4,
+          "progress": 0.2491
+        },
+        {
+          "clock_ms": 115390,
+          "dt_ms": 66.9,
+          "progress": 0.2495
+        },
+        {
+          "clock_ms": 115458.8,
+          "dt_ms": 68.8,
+          "progress": 0.2495
+        },
+        {
+          "clock_ms": 115737.3,
+          "dt_ms": 64,
+          "progress": 0.2498
+        },
+        {
+          "clock_ms": 116100.4,
+          "dt_ms": 59,
+          "progress": 0.2507
+        },
+        {
+          "clock_ms": 116187.4,
+          "dt_ms": 87,
+          "progress": 0.2507
+        },
+        {
+          "clock_ms": 116461.8,
+          "dt_ms": 59.3,
+          "progress": 0.2512
+        },
+        {
+          "clock_ms": 116840,
+          "dt_ms": 65.4,
+          "progress": 0.2523
+        },
+        {
+          "clock_ms": 116934.1,
+          "dt_ms": 94.1,
+          "progress": 0.2523
+        },
+        {
+          "clock_ms": 117166.8,
+          "dt_ms": 58.5,
+          "progress": 0.2528
+        },
+        {
+          "clock_ms": 117570.4,
+          "dt_ms": 78.1,
+          "progress": 0.2535
+        },
+        {
+          "clock_ms": 117639.1,
+          "dt_ms": 68.7,
+          "progress": 0.254
+        },
+        {
+          "clock_ms": 118247.7,
+          "dt_ms": 72.9,
+          "progress": 0.2553
+        },
+        {
+          "clock_ms": 134892.9,
+          "dt_ms": 52.9,
+          "progress": 0.2897
+        },
+        {
+          "clock_ms": 134967.2,
+          "dt_ms": 74.3,
+          "progress": 0.2897
+        },
+        {
+          "clock_ms": 135040.9,
+          "dt_ms": 73.7,
+          "progress": 0.2897
+        },
+        {
+          "clock_ms": 135110.6,
+          "dt_ms": 69.7,
+          "progress": 0.2897
+        },
+        {
+          "clock_ms": 135171.5,
+          "dt_ms": 60.9,
+          "progress": 0.2902
+        },
+        {
+          "clock_ms": 135316.5,
+          "dt_ms": 77.1,
+          "progress": 0.2902
+        },
+        {
+          "clock_ms": 135512.1,
+          "dt_ms": 82.3,
+          "progress": 0.2906
+        },
+        {
+          "clock_ms": 135592.6,
+          "dt_ms": 80.5,
+          "progress": 0.2906
+        },
+        {
+          "clock_ms": 135669.3,
+          "dt_ms": 76.7,
+          "progress": 0.2906
+        },
+        {
+          "clock_ms": 135722.6,
+          "dt_ms": 53.3,
+          "progress": 0.2909
+        },
+        {
+          "clock_ms": 135909.8,
+          "dt_ms": 91.7,
+          "progress": 0.2909
+        },
+        {
+          "clock_ms": 136140.8,
+          "dt_ms": 88.9,
+          "progress": 0.2915
+        },
+        {
+          "clock_ms": 136194.3,
+          "dt_ms": 53.5,
+          "progress": 0.2915
+        },
+        {
+          "clock_ms": 136377.8,
+          "dt_ms": 70.7,
+          "progress": 0.2918
+        },
+        {
+          "clock_ms": 136801.7,
+          "dt_ms": 67.5,
+          "progress": 0.2925
+        },
+        {
+          "clock_ms": 137116.5,
+          "dt_ms": 60.7,
+          "progress": 0.293
+        },
+        {
+          "clock_ms": 137413.6,
+          "dt_ms": 70.9,
+          "progress": 0.2934
+        },
+        {
+          "clock_ms": 138094.7,
+          "dt_ms": 87.5,
+          "progress": 0.2944
+        },
+        {
+          "clock_ms": 138176.6,
+          "dt_ms": 81.9,
+          "progress": 0.2944
+        },
+        {
+          "clock_ms": 138314.3,
+          "dt_ms": 64.1,
+          "progress": 0.2944
+        },
+        {
+          "clock_ms": 138779.6,
+          "dt_ms": 105.6,
+          "progress": 0.2952
+        },
+        {
+          "clock_ms": 138834.9,
+          "dt_ms": 55.3,
+          "progress": 0.2952
+        },
+        {
+          "clock_ms": 138968.8,
+          "dt_ms": 57.3,
+          "progress": 0.2957
+        },
+        {
+          "clock_ms": 139463,
+          "dt_ms": 115.1,
+          "progress": 0.2966
+        },
+        {
+          "clock_ms": 139614.7,
+          "dt_ms": 61.7,
+          "progress": 0.2966
+        },
+        {
+          "clock_ms": 140082.8,
+          "dt_ms": 83.2,
+          "progress": 0.2976
+        },
+        {
+          "clock_ms": 140137.7,
+          "dt_ms": 54.9,
+          "progress": 0.2976
+        },
+        {
+          "clock_ms": 140295.4,
+          "dt_ms": 51,
+          "progress": 0.2981
+        },
+        {
+          "clock_ms": 140712.6,
+          "dt_ms": 88.7,
+          "progress": 0.2988
+        },
+        {
+          "clock_ms": 140773.3,
+          "dt_ms": 60.7,
+          "progress": 0.2995
+        },
+        {
+          "clock_ms": 140919,
+          "dt_ms": 69.4,
+          "progress": 0.2995
+        },
+        {
+          "clock_ms": 141381.1,
+          "dt_ms": 106.1,
+          "progress": 0.3009
+        },
+        {
+          "clock_ms": 141546.6,
+          "dt_ms": 60.8,
+          "progress": 0.3017
+        },
+        {
+          "clock_ms": 141965.2,
+          "dt_ms": 92.4,
+          "progress": 0.3022
+        },
+        {
+          "clock_ms": 142015.6,
+          "dt_ms": 50.4,
+          "progress": 0.3022
+        },
+        {
+          "clock_ms": 142152.7,
+          "dt_ms": 69.6,
+          "progress": 0.3029
+        },
+        {
+          "clock_ms": 142523.4,
+          "dt_ms": 67,
+          "progress": 0.3034
+        },
+        {
+          "clock_ms": 160104,
+          "dt_ms": 72.5,
+          "progress": 0.3456
+        },
+        {
+          "clock_ms": 160204.5,
+          "dt_ms": 100.5,
+          "progress": 0.3463
+        },
+        {
+          "clock_ms": 160303.2,
+          "dt_ms": 98.7,
+          "progress": 0.3463
+        },
+        {
+          "clock_ms": 160495.5,
+          "dt_ms": 70.5,
+          "progress": 0.3472
+        },
+        {
+          "clock_ms": 160680.1,
+          "dt_ms": 73.8,
+          "progress": 0.3479
+        },
+        {
+          "clock_ms": 160734.6,
+          "dt_ms": 54.5,
+          "progress": 0.3479
+        },
+        {
+          "clock_ms": 160833.3,
+          "dt_ms": 98.7,
+          "progress": 0.3479
+        },
+        {
+          "clock_ms": 160917.2,
+          "dt_ms": 83.9,
+          "progress": 0.3479
+        },
+        {
+          "clock_ms": 161092.1,
+          "dt_ms": 68.7,
+          "progress": 0.3486
+        },
+        {
+          "clock_ms": 161386.3,
+          "dt_ms": 63.8,
+          "progress": 0.3493
+        },
+        {
+          "clock_ms": 161479.3,
+          "dt_ms": 93,
+          "progress": 0.3493
+        },
+        {
+          "clock_ms": 161587.1,
+          "dt_ms": 107.8,
+          "progress": 0.35
+        },
+        {
+          "clock_ms": 161685.7,
+          "dt_ms": 50.7,
+          "progress": 0.35
+        },
+        {
+          "clock_ms": 162024.7,
+          "dt_ms": 151.3,
+          "progress": 0.3505
+        },
+        {
+          "clock_ms": 162343.7,
+          "dt_ms": 54.5,
+          "progress": 0.3515
+        },
+        {
+          "clock_ms": 162459.9,
+          "dt_ms": 60.9,
+          "progress": 0.3515
+        },
+        {
+          "clock_ms": 162553.6,
+          "dt_ms": 93.7,
+          "progress": 0.3515
+        },
+        {
+          "clock_ms": 163960.5,
+          "dt_ms": 88.6,
+          "progress": 0.3542
+        },
+        {
+          "clock_ms": 164023,
+          "dt_ms": 62.5,
+          "progress": 0.3542
+        },
+        {
+          "clock_ms": 164260.9,
+          "dt_ms": 56.6,
+          "progress": 0.3547
+        },
+        {
+          "clock_ms": 164739.9,
+          "dt_ms": 67.4,
+          "progress": 0.3556
+        },
+        {
+          "clock_ms": 164826.3,
+          "dt_ms": 86.4,
+          "progress": 0.3556
+        },
+        {
+          "clock_ms": 165092.6,
+          "dt_ms": 86.6,
+          "progress": 0.3561
+        },
+        {
+          "clock_ms": 165566.3,
+          "dt_ms": 94.3,
+          "progress": 0.3573
+        },
+        {
+          "clock_ms": 165659.1,
+          "dt_ms": 92.8,
+          "progress": 0.3573
+        },
+        {
+          "clock_ms": 165884.3,
+          "dt_ms": 68,
+          "progress": 0.3579
+        },
+        {
+          "clock_ms": 166388.6,
+          "dt_ms": 96.2,
+          "progress": 0.3593
+        },
+        {
+          "clock_ms": 166449.5,
+          "dt_ms": 60.9,
+          "progress": 0.3593
+        },
+        {
+          "clock_ms": 166662.6,
+          "dt_ms": 62.1,
+          "progress": 0.36
+        },
+        {
+          "clock_ms": 167170.8,
+          "dt_ms": 84.6,
+          "progress": 0.3616
+        },
+        {
+          "clock_ms": 167245.6,
+          "dt_ms": 74.8,
+          "progress": 0.3616
+        },
+        {
+          "clock_ms": 167460.9,
+          "dt_ms": 70.8,
+          "progress": 0.3624
+        },
+        {
+          "clock_ms": 167910.8,
+          "dt_ms": 72,
+          "progress": 0.364
+        },
+        {
+          "clock_ms": 168012.9,
+          "dt_ms": 102.1,
+          "progress": 0.364
+        },
+        {
+          "clock_ms": 168245.7,
+          "dt_ms": 59.3,
+          "progress": 0.3649
+        },
+        {
+          "clock_ms": 168726.1,
+          "dt_ms": 120.6,
+          "progress": 0.3667
+        },
+        {
+          "clock_ms": 169360.4,
+          "dt_ms": 67.6,
+          "progress": 0.3684
+        },
+        {
+          "clock_ms": 183408.3,
+          "dt_ms": 54.6,
+          "progress": 0.4023
+        },
+        {
+          "clock_ms": 183497.9,
+          "dt_ms": 89.6,
+          "progress": 0.4023
+        },
+        {
+          "clock_ms": 183567.7,
+          "dt_ms": 69.8,
+          "progress": 0.403
+        },
+        {
+          "clock_ms": 183648.9,
+          "dt_ms": 81.2,
+          "progress": 0.403
+        },
+        {
+          "clock_ms": 183806.7,
+          "dt_ms": 51.1,
+          "progress": 0.4037
+        },
+        {
+          "clock_ms": 183933.1,
+          "dt_ms": 62.1,
+          "progress": 0.4037
+        },
+        {
+          "clock_ms": 184028.6,
+          "dt_ms": 95.5,
+          "progress": 0.4037
+        },
+        {
+          "clock_ms": 184110.3,
+          "dt_ms": 81.7,
+          "progress": 0.4043
+        },
+        {
+          "clock_ms": 184163.3,
+          "dt_ms": 53,
+          "progress": 0.4043
+        },
+        {
+          "clock_ms": 184305.5,
+          "dt_ms": 100,
+          "progress": 0.4043
+        },
+        {
+          "clock_ms": 184545,
+          "dt_ms": 91.9,
+          "progress": 0.405
+        },
+        {
+          "clock_ms": 184750.4,
+          "dt_ms": 58.9,
+          "progress": 0.4057
+        },
+        {
+          "clock_ms": 185076.8,
+          "dt_ms": 66.2,
+          "progress": 0.4062
+        },
+        {
+          "clock_ms": 185326.4,
+          "dt_ms": 56.4,
+          "progress": 0.4069
+        },
+        {
+          "clock_ms": 186274.6,
+          "dt_ms": 104.2,
+          "progress": 0.4097
+        },
+        {
+          "clock_ms": 186443.1,
+          "dt_ms": 55.3,
+          "progress": 0.4104
+        },
+        {
+          "clock_ms": 186824.6,
+          "dt_ms": 70.5,
+          "progress": 0.4109
+        },
+        {
+          "clock_ms": 186907,
+          "dt_ms": 82.4,
+          "progress": 0.4109
+        },
+        {
+          "clock_ms": 187026,
+          "dt_ms": 56.2,
+          "progress": 0.4116
+        },
+        {
+          "clock_ms": 187416.1,
+          "dt_ms": 79.4,
+          "progress": 0.4122
+        },
+        {
+          "clock_ms": 187479,
+          "dt_ms": 62.9,
+          "progress": 0.4122
+        },
+        {
+          "clock_ms": 187591.3,
+          "dt_ms": 53.6,
+          "progress": 0.4127
+        },
+        {
+          "clock_ms": 188019.5,
+          "dt_ms": 116,
+          "progress": 0.4134
+        },
+        {
+          "clock_ms": 188148.7,
+          "dt_ms": 52.7,
+          "progress": 0.4139
+        },
+        {
+          "clock_ms": 188570.3,
+          "dt_ms": 99.7,
+          "progress": 0.4146
+        },
+        {
+          "clock_ms": 188722.1,
+          "dt_ms": 52.6,
+          "progress": 0.4153
+        },
+        {
+          "clock_ms": 189119.3,
+          "dt_ms": 97.7,
+          "progress": 0.416
+        },
+        {
+          "clock_ms": 189694.8,
+          "dt_ms": 112.3,
+          "progress": 0.4174
+        },
+        {
+          "clock_ms": 190150.3,
+          "dt_ms": 63.1,
+          "progress": 0.4187
+        },
+        {
+          "clock_ms": 202315.8,
+          "dt_ms": 79.8,
+          "progress": 0.4441
+        },
+        {
+          "clock_ms": 202410.7,
+          "dt_ms": 94.9,
+          "progress": 0.4441
+        },
+        {
+          "clock_ms": 202505.4,
+          "dt_ms": 94.7,
+          "progress": 0.4441
+        },
+        {
+          "clock_ms": 202890.2,
+          "dt_ms": 137.1,
+          "progress": 0.4454
+        },
+        {
+          "clock_ms": 202991.2,
+          "dt_ms": 73.1,
+          "progress": 0.4454
+        },
+        {
+          "clock_ms": 203361,
+          "dt_ms": 56.3,
+          "progress": 0.4464
+        },
+        {
+          "clock_ms": 203436.5,
+          "dt_ms": 75.5,
+          "progress": 0.4464
+        },
+        {
+          "clock_ms": 203510,
+          "dt_ms": 73.5,
+          "progress": 0.4464
+        },
+        {
+          "clock_ms": 203784.8,
+          "dt_ms": 95.3,
+          "progress": 0.4468
+        },
+        {
+          "clock_ms": 204100,
+          "dt_ms": 62.1,
+          "progress": 0.4473
+        },
+        {
+          "clock_ms": 205350.1,
+          "dt_ms": 81.5,
+          "progress": 0.4498
+        },
+        {
+          "clock_ms": 205413.1,
+          "dt_ms": 63,
+          "progress": 0.4498
+        },
+        {
+          "clock_ms": 205957,
+          "dt_ms": 70.9,
+          "progress": 0.451
+        },
+        {
+          "clock_ms": 206029,
+          "dt_ms": 72,
+          "progress": 0.4515
+        },
+        {
+          "clock_ms": 206585.4,
+          "dt_ms": 82.7,
+          "progress": 0.4529
+        },
+        {
+          "clock_ms": 206639,
+          "dt_ms": 53.6,
+          "progress": 0.4529
+        },
+        {
+          "clock_ms": 207212.6,
+          "dt_ms": 92.4,
+          "progress": 0.4543
+        },
+        {
+          "clock_ms": 207802.4,
+          "dt_ms": 84.3,
+          "progress": 0.4557
+        },
+        {
+          "clock_ms": 208384.9,
+          "dt_ms": 66.2,
+          "progress": 0.4584
+        },
+        {
+          "clock_ms": 208445.3,
+          "dt_ms": 60.4,
+          "progress": 0.4584
+        },
+        {
+          "clock_ms": 209025.1,
+          "dt_ms": 76.3,
+          "progress": 0.4601
+        },
+        {
+          "clock_ms": 209526,
+          "dt_ms": 56.9,
+          "progress": 0.4621
+        },
+        {
+          "clock_ms": 306910.3,
+          "dt_ms": 56.6,
+          "progress": 0.675
+        },
+        {
+          "clock_ms": 306983,
+          "dt_ms": 72.7,
+          "progress": 0.6755
+        },
+        {
+          "clock_ms": 307376.4,
+          "dt_ms": 51.6,
+          "progress": 0.676
+        },
+        {
+          "clock_ms": 318096.4,
+          "dt_ms": 56.9,
+          "progress": 0.6954
+        },
+        {
+          "clock_ms": 347266.5,
+          "dt_ms": 50.3,
+          "progress": 0.7574
+        },
+        {
+          "clock_ms": 348946.7,
+          "dt_ms": 50.2,
+          "progress": 0.7607
+        },
+        {
+          "clock_ms": 349633.8,
+          "dt_ms": 54.5,
+          "progress": 0.7628
+        },
+        {
+          "clock_ms": 350251.1,
+          "dt_ms": 54.2,
+          "progress": 0.7642
+        },
+        {
+          "clock_ms": 351832.8,
+          "dt_ms": 51.7,
+          "progress": 0.7676
+        },
+        {
+          "clock_ms": 368520.2,
+          "dt_ms": 57.4,
+          "progress": 0.7973
+        },
+        {
+          "clock_ms": 368772.3,
+          "dt_ms": 54.9,
+          "progress": 0.798
+        },
+        {
+          "clock_ms": 368826.5,
+          "dt_ms": 54.2,
+          "progress": 0.798
+        },
+        {
+          "clock_ms": 369196.4,
+          "dt_ms": 71.4,
+          "progress": 0.7992
+        },
+        {
+          "clock_ms": 369607.6,
+          "dt_ms": 56.9,
+          "progress": 0.7999
+        },
+        {
+          "clock_ms": 369758.4,
+          "dt_ms": 57.2,
+          "progress": 0.8006
+        },
+        {
+          "clock_ms": 370010.1,
+          "dt_ms": 60.5,
+          "progress": 0.8013
+        },
+        {
+          "clock_ms": 370168.2,
+          "dt_ms": 54.5,
+          "progress": 0.8013
+        },
+        {
+          "clock_ms": 370428.1,
+          "dt_ms": 54.2,
+          "progress": 0.802
+        },
+        {
+          "clock_ms": 370765.4,
+          "dt_ms": 51.6,
+          "progress": 0.8036
+        },
+        {
+          "clock_ms": 371214.1,
+          "dt_ms": 50.4,
+          "progress": 0.8043
+        },
+        {
+          "clock_ms": 371270.1,
+          "dt_ms": 56,
+          "progress": 0.8052
+        },
+        {
+          "clock_ms": 371433.6,
+          "dt_ms": 53.4,
+          "progress": 0.8052
+        },
+        {
+          "clock_ms": 371768.2,
+          "dt_ms": 50.4,
+          "progress": 0.806
+        },
+        {
+          "clock_ms": 371928.8,
+          "dt_ms": 63.7,
+          "progress": 0.8071
+        },
+        {
+          "clock_ms": 372277.1,
+          "dt_ms": 54.8,
+          "progress": 0.808
+        },
+        {
+          "clock_ms": 372636.8,
+          "dt_ms": 54.8,
+          "progress": 0.8097
+        },
+        {
+          "clock_ms": 372696.6,
+          "dt_ms": 59.8,
+          "progress": 0.8097
+        },
+        {
+          "clock_ms": 372749.1,
+          "dt_ms": 52.5,
+          "progress": 0.8097
+        },
+        {
+          "clock_ms": 373057.7,
+          "dt_ms": 50.3,
+          "progress": 0.8104
+        },
+        {
+          "clock_ms": 373816.1,
+          "dt_ms": 69.2,
+          "progress": 0.8125
+        },
+        {
+          "clock_ms": 374017.8,
+          "dt_ms": 54.8,
+          "progress": 0.8132
+        },
+        {
+          "clock_ms": 392752.9,
+          "dt_ms": 51.3,
+          "progress": 0.8463
+        },
+        {
+          "clock_ms": 393430.2,
+          "dt_ms": 64.2,
+          "progress": 0.848
+        },
+        {
+          "clock_ms": 395469.4,
+          "dt_ms": 52,
+          "progress": 0.8517
+        },
+        {
+          "clock_ms": 395832.8,
+          "dt_ms": 53.2,
+          "progress": 0.8521
+        },
+        {
+          "clock_ms": 395886.1,
+          "dt_ms": 53.3,
+          "progress": 0.8521
+        },
+        {
+          "clock_ms": 396248.1,
+          "dt_ms": 61.9,
+          "progress": 0.8528
+        },
+        {
+          "clock_ms": 415153,
+          "dt_ms": 84.6,
+          "progress": 0.8946
+        },
+        {
+          "clock_ms": 415441.7,
+          "dt_ms": 62.9,
+          "progress": 0.8949
+        },
+        {
+          "clock_ms": 417036.7,
+          "dt_ms": 52.5,
+          "progress": 0.8979
+        },
+        {
+          "clock_ms": 417485.4,
+          "dt_ms": 56.9,
+          "progress": 0.8988
+        },
+        {
+          "clock_ms": 417895.9,
+          "dt_ms": 54,
+          "progress": 0.9
+        },
+        {
+          "clock_ms": 418103.9,
+          "dt_ms": 52.8,
+          "progress": 0.9
+        },
+        {
+          "clock_ms": 418333.1,
+          "dt_ms": 54.4,
+          "progress": 0.9007
+        },
+        {
+          "clock_ms": 418388.6,
+          "dt_ms": 55.5,
+          "progress": 0.9007
+        },
+        {
+          "clock_ms": 418444.4,
+          "dt_ms": 55.8,
+          "progress": 0.9014
+        },
+        {
+          "clock_ms": 418806.1,
+          "dt_ms": 52.9,
+          "progress": 0.9023
+        },
+        {
+          "clock_ms": 419004.3,
+          "dt_ms": 51.7,
+          "progress": 0.903
+        },
+        {
+          "clock_ms": 419179.4,
+          "dt_ms": 51.2,
+          "progress": 0.903
+        },
+        {
+          "clock_ms": 419231.8,
+          "dt_ms": 52.4,
+          "progress": 0.9039
+        },
+        {
+          "clock_ms": 419598.7,
+          "dt_ms": 55.1,
+          "progress": 0.9046
+        },
+        {
+          "clock_ms": 419651.8,
+          "dt_ms": 53.1,
+          "progress": 0.9046
+        },
+        {
+          "clock_ms": 455992.2,
+          "dt_ms": 66.8,
+          "progress": 0.9965
+        }
+      ],
+      "b2": []
+    },
+    "nearby_in_separate_runs": [],
+    "investigate": [
+      [
+        "a1",
+        "pacing outside budget"
+      ],
+      [
+        "a2",
+        "pacing outside budget"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "published": false,
+  "entrance": "link",
+  "query": "?lang=zh&track=TRK-17&car=gt&time=night&weather=rain",
+  "input": "keyboard",
+  "start": {
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "track": "TRK-17",
+    "car": "gt",
+    "rain": true,
+    "time": "night",
+    "canvas": [
+      2532,
+      1170
+    ],
+    "marks": {
+      "engine": 847,
+      "packs": 1509,
+      "scene": 1640,
+      "built": 2136,
+      "warmed": 7540,
+      "driving": 10558
+    },
+    "resources": [
+      {
+        "file": "g_cf132e1c_1798810998931233000.js",
+        "via": "script",
+        "start": 13,
+        "first": 15,
+        "last": 15,
+        "network": 113770,
+        "encoded": 113470,
+        "decoded": 113470
+      },
+      {
+        "file": "g_cf132e1c_1798810998931233000.pck",
+        "via": "fetch",
+        "start": 70,
+        "first": 72,
+        "last": 154,
+        "network": 19730636,
+        "encoded": 19730336,
+        "decoded": 25729880
+      },
+      {
+        "file": "g_cf132e1c_1798810998931233000.wasm",
+        "via": "fetch",
+        "start": 70,
+        "first": 72,
+        "last": 115,
+        "network": 10257284,
+        "encoded": 10256984,
+        "decoded": 39542956
+      },
+      {
+        "file": "course_trk17.pck",
+        "via": "fetch",
+        "start": 243,
+        "first": 245,
+        "last": 270,
+        "network": 12754036,
+        "encoded": 12753736,
+        "decoded": 13148276
+      }
+    ]
+  },
+  "go": 10558,
+  "wait": 662,
+  "warm": 5404,
+  "driving": {
+    "speed": 45.65,
+    "hits": 0,
+    "valid": true,
+    "phase": "RUNNING",
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  },
+  "stopped": {
+    "speed": 0,
+    "hits": 0,
+    "valid": true,
+    "phase": "RUNNING",
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  },
+  "responses": [
+    {
+      "file": "g_cf132e1c_1798810998931233000.wasm",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "g_cf132e1c_1798810998931233000.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "course_trk17.pck",
+      "status": 200,
+      "coding": "gzip"
+    }
+  ],
+  "errors": [],
+  "leftFromToKmh": [
+    25,
+    33
+  ]
+}

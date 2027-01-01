@@ -1,0 +1,236 @@
+{
+  "webkit": {
+    "initial": "FAIL",
+    "initial_findings": [
+      [
+        "b1",
+        "pacing outside budget"
+      ],
+      [
+        "b2",
+        "pacing outside budget"
+      ],
+      [
+        "b",
+        "repeated stall near one point"
+      ]
+    ],
+    "reserved_order": [
+      "a3",
+      "b3",
+      "b4",
+      "a4"
+    ],
+    "checks": {
+      "a3": {
+        "correct_quality": false,
+        "meets_budget": false,
+        "no_shader_work": true,
+        "clean": true
+      },
+      "b3": {
+        "correct_quality": false,
+        "meets_budget": true,
+        "no_shader_work": true,
+        "clean": true
+      },
+      "b4": {
+        "correct_quality": false,
+        "meets_budget": false,
+        "no_shader_work": true,
+        "clean": true
+      },
+      "a4": {
+        "correct_quality": false,
+        "meets_budget": false,
+        "no_shader_work": true,
+        "clean": true
+      }
+    },
+    "reserved_pass": false,
+    "reserved_findings": [
+      [
+        "a3",
+        "correct_quality"
+      ],
+      [
+        "b3",
+        "correct_quality"
+      ],
+      [
+        "b4",
+        "correct_quality"
+      ],
+      [
+        "b4",
+        "meets_budget"
+      ],
+      [
+        "a4",
+        "correct_quality"
+      ],
+      [
+        "matched pairs",
+        "missing same-quality follow-up"
+      ],
+      [
+        "b1",
+        "b4",
+        "repeated >50 ms in or across follow-up",
+        0.9961,
+        0.9965
+      ],
+      [
+        "b2",
+        "b4",
+        "repeated >50 ms in or across follow-up",
+        0.9965,
+        0.9965
+      ]
+    ],
+    "whole_set_findings": [
+      [
+        "b1",
+        "pacing outside budget"
+      ],
+      [
+        "b2",
+        "pacing outside budget"
+      ],
+      [
+        "a3",
+        "scale or effects changed"
+      ],
+      [
+        "a3",
+        "pacing outside budget"
+      ],
+      [
+        "b4",
+        "scale or effects changed"
+      ],
+      [
+        "b4",
+        "pacing outside budget"
+      ],
+      [
+        "a4",
+        "pacing outside budget"
+      ],
+      [
+        "b",
+        "repeated stall near one point"
+      ]
+    ],
+    "whole_set_pass": false
+  },
+  "chromium": {
+    "initial": "FAIL",
+    "initial_findings": [
+      [
+        "a1",
+        "pacing outside budget"
+      ],
+      [
+        "a2",
+        "pacing outside budget"
+      ]
+    ],
+    "reserved_order": [
+      "b3",
+      "a3",
+      "a4",
+      "b4"
+    ],
+    "checks": {
+      "b3": {
+        "correct_quality": false,
+        "meets_budget": false,
+        "no_shader_work": true,
+        "clean": true
+      },
+      "a3": {
+        "correct_quality": false,
+        "meets_budget": true,
+        "no_shader_work": true,
+        "clean": true
+      },
+      "a4": {
+        "correct_quality": true,
+        "meets_budget": true,
+        "no_shader_work": true,
+        "clean": true
+      },
+      "b4": {
+        "correct_quality": true,
+        "meets_budget": false,
+        "no_shader_work": true,
+        "clean": true
+      }
+    },
+    "reserved_pass": false,
+    "reserved_findings": [
+      [
+        "b3",
+        "correct_quality"
+      ],
+      [
+        "b3",
+        "meets_budget"
+      ],
+      [
+        "a3",
+        "correct_quality"
+      ],
+      [
+        "b4",
+        "meets_budget"
+      ],
+      [
+        "matched pairs",
+        "missing same-quality follow-up"
+      ],
+      [
+        "b3",
+        "b4",
+        "repeated >50 ms in or across follow-up",
+        0.7597,
+        0.7623
+      ],
+      [
+        "b3",
+        "b4",
+        "repeated >50 ms in or across follow-up",
+        0.7597,
+        0.763
+      ]
+    ],
+    "whole_set_findings": [
+      [
+        "a1",
+        "pacing outside budget"
+      ],
+      [
+        "a2",
+        "pacing outside budget"
+      ],
+      [
+        "b3",
+        "scale or effects changed"
+      ],
+      [
+        "b3",
+        "pacing outside budget"
+      ],
+      [
+        "b4",
+        "pacing outside budget"
+      ],
+      [
+        "b",
+        "repeated stall near one point"
+      ]
+    ],
+    "whole_set_pass": false
+  }
+}

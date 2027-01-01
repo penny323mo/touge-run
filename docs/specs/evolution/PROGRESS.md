@@ -880,3 +880,20 @@ R38 [同解像度全圈補測](../../../evidence/web/evolution-20261231/r38/comm
 |REMAINING ISSUES|iPhone 真機、發熱、未能重現嘅黑屏仍待核實|
 |NEXT PRIORITY|荃錦公路石坡、路樹及遠山層次|
 |VERDICT|PASS，限上述公開站自動化操作及檔案核對，SELF-REVIEW|
+
+## R40　荃錦公路邊坡與林線
+
+|項目|結果|
+|---|---|
+|ROUND / CURRENT PHASE|R40 · VERIFY / REVIEW / ITERATE|
+|CURRENT COMMIT / VERSION|遊戲 cf132e1c，比較 f3e70d88|
+|OBJECTIVE|荃錦公路近坡、樹群、天空同車漆反射連貫，夜雨可辨認路肩|
+|ACTUAL IMPROVEMENTS|按路樹登記及斜坡資料重建林線、切坡、植被受光同路燈反光，保留路徑與控制|
+|BEFORE / AFTER EVIDENCE|[52 對原圖](../../../evidence/web/evolution-20270101/r40/gallery.md) · [31.5 秒連續對照](../../../evidence/web/evolution-20270101/r40/film/Twisk.mp4)|
+|TEST RESULTS|原生、分包、路樹淨空、真實場景鍵盤及模擬觸控通過。兩輪全程效能未過|
+|PERFORMANCE COMPARISON|[全程](../../../evidence/web/evolution-20270101/r40/README.md) WebKit B1/2 最慢 1% 為 36.27/39.62，A1/2 為 41.51/41.50。Chromium B1/2 達標，B3/4 未過|
+|QUALITY SCORE CHANGES|主觀山景 54 → 72/100。未有玩家評分|
+|REGRESSIONS|全程候選版只有 3/8 保持畫質及達標。有主機高壓時間重疊，未釐清原因|
+|REMAINING ISSUES|真機幀距、發熱、持續低幀保護與重試清晰度|
+|NEXT PRIORITY|處理重試後解像度，重建荃灣至川龍近景建築，實測手機導航及續跑|
+|VERDICT|PARTIAL PASS|

@@ -1,0 +1,502 @@
+{
+  "a-open": {
+    "revision": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+    "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "mode": "callbacks",
+    "sha256": "2aef01442a9cef99ec76551ed5ceafcfb60687c9fa97c4c4e3fdb17aed7f5e74",
+    "version": "27.2",
+    "window_ms": [
+      23765,
+      26164
+    ],
+    "flag_ms": null,
+    "changes": [
+      [
+        24032,
+        17783,
+        0.0416,
+        {
+          "active": false,
+          "best": 2,
+          "clean": 2,
+          "group": 3,
+          "kmh": 110,
+          "left": false,
+          "linked": false,
+          "slide": false,
+          "slides": 0,
+          "streak": 2
+        },
+        2
+      ],
+      [
+        24831,
+        18583,
+        0.0439,
+        {
+          "active": false,
+          "best": 2,
+          "clean": 2,
+          "group": 4,
+          "kmh": 110,
+          "left": false,
+          "linked": false,
+          "slide": false,
+          "slides": 0,
+          "streak": 0
+        },
+        2
+      ]
+    ],
+    "peak_ms": 22,
+    "peak_interval": [
+      24380,
+      24402
+    ],
+    "progress": 0.0425,
+    "over50": [],
+    "slowest_callback": {
+      "wall": 23811,
+      "dt": 8,
+      "game": 17516,
+      "progress": 0.0409,
+      "glMs": 0,
+      "calls": 0,
+      "draws": 0,
+      "post": 17516,
+      "phase": "RUNNING"
+    },
+    "calls_at_least_3ms": [],
+    "uploads": [],
+    "first_draw": [],
+    "compiles": []
+  },
+  "b-open": {
+    "revision": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "mode": "callbacks",
+    "sha256": "573a82d674148fa13e05177cbf8579b0b957ad9f8d053e3ce64cb024967479a7",
+    "version": "27.2",
+    "window_ms": [
+      24137,
+      26536
+    ],
+    "flag_ms": null,
+    "changes": [
+      [
+        24403,
+        17783,
+        0.0416,
+        {
+          "active": false,
+          "best": 2,
+          "clean": 2,
+          "group": 3,
+          "kmh": 110,
+          "left": false,
+          "linked": false,
+          "slide": false,
+          "slides": 0,
+          "streak": 2
+        },
+        2
+      ],
+      [
+        25205,
+        18583,
+        0.0439,
+        {
+          "active": false,
+          "best": 2,
+          "clean": 2,
+          "group": 4,
+          "kmh": 110,
+          "left": false,
+          "linked": false,
+          "slide": false,
+          "slides": 0,
+          "streak": 0
+        },
+        2
+      ]
+    ],
+    "peak_ms": 20,
+    "peak_interval": [
+      24935,
+      24955
+    ],
+    "progress": 0.0432,
+    "over50": [],
+    "slowest_callback": {
+      "wall": 25199,
+      "dt": 6,
+      "game": 18316,
+      "progress": 0.0432,
+      "glMs": 0,
+      "calls": 0,
+      "draws": 0,
+      "post": 18583,
+      "phase": "RUNNING"
+    },
+    "calls_at_least_3ms": [],
+    "uploads": [],
+    "first_draw": [],
+    "compiles": []
+  },
+  "a-calls": {
+    "revision": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+    "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "mode": "calls",
+    "sha256": "f3008ea12c61656eb15541b0ea78f1ccf112d83ea585d0d40434938eb62a72e7",
+    "version": "27.2",
+    "window_ms": [
+      24026,
+      26422
+    ],
+    "flag_ms": null,
+    "changes": [
+      [
+        24026,
+        17733,
+        0.0416,
+        {
+          "active": false,
+          "best": 2,
+          "clean": 2,
+          "group": 3,
+          "kmh": 110,
+          "left": false,
+          "linked": false,
+          "slide": false,
+          "slides": 0,
+          "streak": 2
+        },
+        2
+      ],
+      [
+        24820,
+        18533,
+        0.0437,
+        {
+          "active": false,
+          "best": 2,
+          "clean": 2,
+          "group": 4,
+          "kmh": 110,
+          "left": false,
+          "linked": false,
+          "slide": false,
+          "slides": 0,
+          "streak": 0
+        },
+        2
+      ]
+    ],
+    "peak_ms": 22,
+    "peak_interval": [
+      24004,
+      24026
+    ],
+    "progress": 0.0416,
+    "over50": [],
+    "slowest_callback": {
+      "wall": 24334,
+      "dt": 7,
+      "game": 18000,
+      "progress": 0.0423,
+      "glMs": 2,
+      "calls": 5931,
+      "draws": 512,
+      "firstGlMs": 1,
+      "lastGlMs": 7,
+      "post": 18000,
+      "phase": "RUNNING"
+    },
+    "calls_at_least_3ms": [],
+    "uploads": [
+      {
+        "t_ms": 25885,
+        "duration_ms": 0,
+        "op": "texImage2D",
+        "dimensions": [
+          512,
+          512
+        ],
+        "relative_to_flag_ms": null
+      }
+    ],
+    "first_draw": [],
+    "compiles": []
+  },
+  "b-calls": {
+    "revision": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "mode": "calls",
+    "sha256": "12b54f40816137e9c8fe88e53a606b428cac2e98ca11baf04196f56aec65bc8a",
+    "version": "27.2",
+    "window_ms": [
+      23829,
+      26231
+    ],
+    "flag_ms": null,
+    "changes": [
+      [
+        24096,
+        17783,
+        0.0416,
+        {
+          "active": false,
+          "best": 2,
+          "clean": 2,
+          "group": 3,
+          "kmh": 110,
+          "left": false,
+          "linked": false,
+          "slide": false,
+          "slides": 0,
+          "streak": 2
+        },
+        2
+      ],
+      [
+        24897,
+        18583,
+        0.0439,
+        {
+          "active": false,
+          "best": 2,
+          "clean": 2,
+          "group": 4,
+          "kmh": 110,
+          "left": false,
+          "linked": false,
+          "slide": false,
+          "slides": 0,
+          "streak": 0
+        },
+        2
+      ]
+    ],
+    "peak_ms": 20,
+    "peak_interval": [
+      26196,
+      26216
+    ],
+    "progress": 0.0473,
+    "over50": [],
+    "slowest_callback": {
+      "wall": 25810,
+      "dt": 7,
+      "game": 19383,
+      "progress": 0.0464,
+      "glMs": 3,
+      "calls": 6280,
+      "draws": 526,
+      "firstGlMs": 1,
+      "lastGlMs": 7,
+      "post": 19383,
+      "phase": "RUNNING"
+    },
+    "calls_at_least_3ms": [],
+    "uploads": [
+      {
+        "t_ms": 25911,
+        "duration_ms": 0,
+        "op": "texImage2D",
+        "dimensions": [
+          512,
+          512
+        ],
+        "relative_to_flag_ms": null
+      }
+    ],
+    "first_draw": [],
+    "compiles": []
+  },
+  "a-flag": {
+    "revision": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+    "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&s=11050",
+    "mode": "callbacks",
+    "sha256": "f9bd7608952cd3772558fabc42f8e85f0a75e3cae5b7fbff201658ffc6f3ae66",
+    "version": "27.2",
+    "window_ms": [
+      12558,
+      13458
+    ],
+    "flag_ms": 13158,
+    "changes": [],
+    "peak_ms": 22,
+    "peak_interval": [
+      13040,
+      13062
+    ],
+    "progress": 0.9961,
+    "over50": [],
+    "slowest_callback": {
+      "wall": 13054,
+      "dt": 8,
+      "game": 9970,
+      "progress": 0.9961,
+      "glMs": 0,
+      "calls": 0,
+      "draws": 0,
+      "post": 9970,
+      "phase": "RUNNING"
+    },
+    "calls_at_least_3ms": [],
+    "uploads": [],
+    "first_draw": [],
+    "compiles": []
+  },
+  "b-flag": {
+    "revision": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&s=11050",
+    "mode": "callbacks",
+    "sha256": "cbe6374f70dcce6424d845b50d148780114bab248e92691a879be7c1950d0845",
+    "version": "27.2",
+    "window_ms": [
+      12969,
+      13869
+    ],
+    "flag_ms": 13569,
+    "changes": [],
+    "peak_ms": 21,
+    "peak_interval": [
+      13453,
+      13474
+    ],
+    "progress": 0.9961,
+    "over50": [],
+    "slowest_callback": {
+      "wall": 13466,
+      "dt": 8,
+      "game": 9992,
+      "progress": 0.9961,
+      "glMs": 0,
+      "calls": 0,
+      "draws": 0,
+      "post": 9992,
+      "phase": "RUNNING"
+    },
+    "calls_at_least_3ms": [],
+    "uploads": [],
+    "first_draw": [],
+    "compiles": []
+  },
+  "a-end": {
+    "revision": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+    "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&s=11050",
+    "mode": "calls",
+    "sha256": "691e91ff34fb5d4fd15d29d25ee12d51c7a315f29723a94cfc5eeb3dfd9facc4",
+    "version": "27.2",
+    "window_ms": [
+      12977,
+      13877
+    ],
+    "flag_ms": 13577,
+    "changes": [],
+    "peak_ms": 21,
+    "peak_interval": [
+      13410,
+      13431
+    ],
+    "progress": 0.9963,
+    "over50": [],
+    "slowest_callback": {
+      "wall": 13423,
+      "dt": 8,
+      "game": 10034,
+      "progress": 0.9963,
+      "glMs": 2,
+      "calls": 4505,
+      "draws": 352,
+      "firstGlMs": 3,
+      "lastGlMs": 8,
+      "post": 10034,
+      "phase": "RUNNING"
+    },
+    "calls_at_least_3ms": [],
+    "uploads": [
+      {
+        "t_ms": 13426,
+        "duration_ms": 0,
+        "op": "texImage2D",
+        "dimensions": [
+          512,
+          512
+        ],
+        "relative_to_flag_ms": -151
+      },
+      {
+        "t_ms": 13426,
+        "duration_ms": 0,
+        "op": "texImage2D",
+        "dimensions": [
+          512,
+          512
+        ],
+        "relative_to_flag_ms": -151
+      }
+    ],
+    "first_draw": [],
+    "compiles": []
+  },
+  "b-end": {
+    "revision": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&s=11050",
+    "mode": "calls",
+    "sha256": "ea17ad4f2ac8615e84fb3a48517b5ee50df81b03492d9260511fc95dbab6bc8c",
+    "version": "27.2",
+    "window_ms": [
+      13047,
+      13947
+    ],
+    "flag_ms": 13647,
+    "changes": [],
+    "peak_ms": 20,
+    "peak_interval": [
+      13446,
+      13466
+    ],
+    "progress": 0.9963,
+    "over50": [],
+    "slowest_callback": {
+      "wall": 13494,
+      "dt": 7,
+      "game": 10022,
+      "progress": 0.9963,
+      "glMs": 0,
+      "calls": 4527,
+      "draws": 352,
+      "firstGlMs": 2,
+      "lastGlMs": 7,
+      "post": 10022,
+      "phase": "RUNNING"
+    },
+    "calls_at_least_3ms": [],
+    "uploads": [
+      {
+        "t_ms": 13496,
+        "duration_ms": 0,
+        "op": "texImage2D",
+        "dimensions": [
+          512,
+          512
+        ],
+        "relative_to_flag_ms": -151
+      },
+      {
+        "t_ms": 13496,
+        "duration_ms": 0,
+        "op": "texImage2D",
+        "dimensions": [
+          512,
+          512
+        ],
+        "relative_to_flag_ms": -151
+      }
+    ],
+    "first_draw": [],
+    "compiles": []
+  }
+}
