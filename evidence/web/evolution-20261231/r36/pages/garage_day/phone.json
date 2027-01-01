@@ -1,0 +1,193 @@
+{
+  "name": "phone",
+  "width": 390,
+  "height": 844,
+  "viewport": {
+    "right": 390,
+    "action": 680.21875,
+    "angles": 495.4375
+  },
+  "checks": [
+    {
+      "id": "gt",
+      "style": "paced",
+      "values": [
+        3.4,
+        180.7,
+        1678,
+        0
+      ]
+    },
+    {
+      "id": "gt",
+      "style": "flat",
+      "values": [
+        3.4,
+        180.7,
+        1744,
+        -0.04
+      ]
+    },
+    {
+      "id": "sprint",
+      "style": "paced",
+      "values": [
+        6.68,
+        172.7,
+        1694,
+        5.69
+      ]
+    },
+    {
+      "id": "sprint",
+      "style": "flat",
+      "values": [
+        6.68,
+        175.5,
+        1706,
+        4.97
+      ]
+    },
+    {
+      "id": "roadster",
+      "style": "paced",
+      "values": [
+        4.25,
+        201,
+        1634,
+        8.64
+      ]
+    },
+    {
+      "id": "roadster",
+      "style": "flat",
+      "values": [
+        4.25,
+        207.5,
+        1674,
+        7.05
+      ]
+    },
+    {
+      "id": "apex",
+      "style": "paced",
+      "values": [
+        3.4,
+        227.5,
+        1574,
+        12.3
+      ]
+    },
+    {
+      "id": "apex",
+      "style": "flat",
+      "values": [
+        3.4,
+        239.6,
+        1644,
+        9.1
+      ]
+    },
+    {
+      "id": "vector",
+      "style": "paced",
+      "values": [
+        3.32,
+        224.8,
+        1580,
+        11.51
+      ]
+    },
+    {
+      "id": "vector",
+      "style": "flat",
+      "values": [
+        3.32,
+        235.7,
+        1646,
+        7.78
+      ]
+    },
+    {
+      "id": "kart",
+      "style": "paced",
+      "values": [
+        6.25,
+        126.5,
+        1774,
+        4.71
+      ]
+    },
+    {
+      "id": "kart",
+      "style": "flat",
+      "values": [
+        6.25,
+        126.3,
+        1778,
+        4.72
+      ]
+    },
+    {
+      "id": "formula",
+      "style": "paced",
+      "values": [
+        3.07,
+        240.7,
+        1538,
+        14.61
+      ]
+    },
+    {
+      "id": "formula",
+      "style": "flat",
+      "values": [
+        3.07,
+        258.6,
+        1642,
+        9.87
+      ]
+    },
+    {
+      "id": "grandprix",
+      "style": "paced",
+      "values": [
+        2.38,
+        278.9,
+        1428,
+        29.1
+      ]
+    },
+    {
+      "id": "grandprix",
+      "style": "flat",
+      "values": [
+        2.38,
+        320.9,
+        1652,
+        8.84
+      ]
+    },
+    {
+      "id": "moto",
+      "style": "paced",
+      "values": [
+        2.72,
+        254.3,
+        1512,
+        14.6
+      ]
+    },
+    {
+      "id": "moto",
+      "style": "flat",
+      "values": [
+        2.72,
+        263.2,
+        1552,
+        12.98
+      ]
+    }
+  ],
+  "errors": []
+}

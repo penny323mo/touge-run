@@ -1,0 +1,228 @@
+{
+  "name": "short",
+  "version": "27.2",
+  "width": 568,
+  "height": 320,
+  "seen": [
+    "a95981333202d78b7f58.webp",
+    "9bf272b4b22944a1a100.webp",
+    "085b11df5fb267b1d1a6.webp",
+    "c457ebfc10a934b457e8.webp",
+    "a3cf434c450b8c950b70.webp",
+    "1104c1f3e6b72144ac56.webp",
+    "f7670f42040145786fe8.webp",
+    "c6f5aad25a7cd7184e76.webp",
+    "be75862f0382791e0ee1.webp",
+    "e4599032b5e5e51c9216.webp",
+    "f243fef571596668175b.webp",
+    "1ad2b00cd9e20a34e64b.webp",
+    "622164df19a8de5f0f09.webp",
+    "4fe5025ee4a339709c6e.webp",
+    "d7c9c8542d4495349af8.webp",
+    "2d9fb61595bd8eda86d8.webp",
+    "622164df19a8de5f0f09.webp",
+    "4fe5025ee4a339709c6e.webp"
+  ],
+  "shots": [
+    {
+      "id": "nose",
+      "images": [
+        [
+          "a95981333202d78b7f58.webp",
+          1558,
+          720
+        ],
+        [
+          "9bf272b4b22944a1a100.webp",
+          1558,
+          720
+        ]
+      ],
+      "play": "?lang=zh&garage=gt",
+      "fit": {
+        "width": 568,
+        "bottom": [
+          42.5,
+          247.03125,
+          235.53125
+        ]
+      }
+    },
+    {
+      "id": "lip",
+      "images": [
+        [
+          "085b11df5fb267b1d1a6.webp",
+          1558,
+          720
+        ],
+        [
+          "c457ebfc10a934b457e8.webp",
+          1558,
+          720
+        ]
+      ],
+      "play": "?lang=zh&garage=gt",
+      "fit": {
+        "width": 568,
+        "bottom": [
+          42.5,
+          247.03125,
+          255.03125
+        ]
+      }
+    },
+    {
+      "id": "tail",
+      "images": [
+        [
+          "a3cf434c450b8c950b70.webp",
+          1558,
+          720
+        ],
+        [
+          "1104c1f3e6b72144ac56.webp",
+          1558,
+          720
+        ]
+      ],
+      "play": "?lang=zh&garage=gt",
+      "fit": {
+        "width": 568,
+        "bottom": [
+          42.5,
+          247.03125,
+          255.03125
+        ]
+      }
+    },
+    {
+      "id": "wing",
+      "images": [
+        [
+          "c6f5aad25a7cd7184e76.webp",
+          1558,
+          720
+        ],
+        [
+          "f7670f42040145786fe8.webp",
+          1558,
+          720
+        ]
+      ],
+      "play": "?lang=zh&garage=gt",
+      "fit": {
+        "width": 568,
+        "bottom": [
+          42.5,
+          247.03125,
+          235.53125
+        ]
+      }
+    },
+    {
+      "id": "straight",
+      "images": [
+        [
+          "be75862f0382791e0ee1.webp",
+          1584,
+          732
+        ],
+        [
+          "e4599032b5e5e51c9216.webp",
+          1584,
+          732
+        ]
+      ],
+      "play": "?lang=zh&track=TRK-15&car=gt&time=day&weather=clear",
+      "fit": {
+        "width": 568,
+        "bottom": [
+          42.5,
+          247.03125,
+          255.03125
+        ]
+      }
+    },
+    {
+      "id": "brake",
+      "images": [
+        [
+          "1ad2b00cd9e20a34e64b.webp",
+          1584,
+          732
+        ],
+        [
+          "f243fef571596668175b.webp",
+          1584,
+          732
+        ]
+      ],
+      "play": "?lang=zh&track=TRK-15&car=gt&time=day&weather=clear",
+      "fit": {
+        "width": 568,
+        "bottom": [
+          42.5,
+          247.03125,
+          235.53125
+        ]
+      }
+    },
+    {
+      "id": "harbour",
+      "images": [
+        [
+          "622164df19a8de5f0f09.webp",
+          1584,
+          732
+        ],
+        [
+          "4fe5025ee4a339709c6e.webp",
+          1584,
+          732
+        ]
+      ],
+      "play": "?lang=zh&track=TRK-16&car=gt&time=dusk&weather=clear",
+      "fit": {
+        "width": 568,
+        "bottom": [
+          42.5,
+          247.03125,
+          235.53125
+        ]
+      }
+    },
+    {
+      "id": "c1",
+      "images": [
+        [
+          "2d9fb61595bd8eda86d8.webp",
+          1584,
+          732
+        ],
+        [
+          "d7c9c8542d4495349af8.webp",
+          1584,
+          732
+        ]
+      ],
+      "play": "?lang=zh&track=TRK-18&car=gt&time=night&weather=rain",
+      "fit": {
+        "width": 568,
+        "bottom": [
+          42.5,
+          247.03125,
+          255.03125
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "entry": {
+    "x": 417.296875,
+    "y": 1,
+    "width": 47.34375,
+    "height": 44
+  },
+  "split": 24
+}

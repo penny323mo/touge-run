@@ -71,3 +71,12 @@
 [十圈完整輸出](road/laps.json)全部達到上述門檻，畫質取樣無改變、零撞欄、零錯誤、起步後沒有重新連結 shader。起步時間並無穩定改善，WebKit 舊版 7.41、7.99 秒，新版 6.76、7.89 秒。Chromium 舊版 13.77、14.68、13.14 秒，新版 13.14、50.26、13.88 秒。第二輪新版雨夜起步異常慢，進入賽事後在進度約 2.9%、17.9% 和 41.5% 錄到 85.5、170.4 和 84.7 ms 幀距。兩版總共五個超過 50 ms 的間隔都與主機高負載或換出記憶體時段重疊。追加一組相同負載設定的完整雨夜駕駛，新舊兩版都沒有超過 50 ms 的間隔。沒有證明長幀的唯一成因，也沒有證明已消除卡頓。自動駕駛不記有效成績。顯示器實際呈現時間、個別分頁 GPU 負載、實體 iPhone 及熱降頻未量度。
 
 **R36 判斷為 PARTIAL PASS。** 車身外形、動態淨空、對照頁、現有比賽及本機封裝達標。首次載入和最差幀距仍有變化，未提升主觀評分。乾淨目錄第一次探測引擎時未有中文字型匯入快取，其後的匯入、正式編譯及匯出記錄均無錯誤，最終主包確認包含字型。
+
+## GitHub Pages 回讀
+
+2027-01-01 05:16:50 UTC，[Pages 發佈](https://github.com/penny323mo/touge-run/actions/runs/53093210389)完成。發佈時主分支 6e391bec，遊戲 3ae301ad，比較頁 10d174f2，靜態分支 bbfd9956。[實際版本](pages/manifest.json)與驗收包一致。[514 個公開檔案](pages/http.json)逐檔核對 SHA-256，全數相同，包含清單本身與 SHA256SUMS，排除只供部署的 .nojekyll。公開下載的 [GT 對照片](compare/GT.mp4)亦與原檔一致。
+
+- [開住舊版的分頁](pages/handoff/handoff.json)在更新後繼續用 6c88e360，舊引擎、主包、城市及澳門賽道均回應 200，澳門起步達 44.05 km/h。
+- WebKit 27.2 在 [GT 展廳](pages/concept_drive/nose.json)及對照頁連結試駕。以 GT 分別在[澳門晴天](pages/concept_drive/brake.json)、[香港黃昏](pages/concept_drive/harbour.json)、[首都高雨夜](pages/concept_drive/c1.json)讀到新版本，三次取樣速度 52.26、52.18、49.18 km/h，無撞欄。另確認[澳門單座車](pages/test_drives/grandprix-panel.json)及[東京方程式](pages/test_drives/formula-tokyo.json)起步。
+- [四條特別路線](pages/special_launch/)起步、[暫停、輔助線、行駛、重開及設定還原](pages/touch/)通過。核對[五個視窗尺寸的八組照片](pages/concept/)、[車庫](pages/garage_day/)、[東京相簿](pages/tokyo_stills/)及[網頁導覽](pages/gallery/)。
+- 線上版本和入口核對 PASS。線上只確認起步和互動，完整圈數據來自前述本機匯出。實體 iPhone、散熱及玩家評分維持 UNVERIFIED。
