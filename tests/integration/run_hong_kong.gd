@@ -68,6 +68,14 @@ func run() -> void:
 			if flags.has("geometry") or (flags.has("forward") and reverse) or (flags.has("reverse") and not reverse):
 				continue
 			await drive(def,reverse,"tofu" if flags.has("tofu") else "gt")
+	# At --fixed-fps, the simulated delay when leaving a scene can be
+	# shorter than a real mixer buffer. Drain stopped WAV playbacks before
+	# destroying the test engine, outside the measured driving interval.
+	if not flags.has("geometry"):
+		var until := Time.get_ticks_msec() + 600
+		while Time.get_ticks_msec() < until:
+			OS.delay_msec(20)
+			await process_frame
 	print("HONG KONG errors ",errors)
 	quit(1 if errors else 0)
 
@@ -96,6 +104,21 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 	if harbour:
 		var ink := surface.get_shader_parameter("hk_ink") as ImageTexture
 		check(ink.get_width()==1968 and (ink.get_height()-8)%88==0, "sparse junction atlas layout")
+		var paving := (track.get_node("terrain0") as MeshInstance3D).material_override as ShaderMaterial
+		var tunnel := (track.get_node("tunnel0") as MeshInstance3D).material_override as ShaderMaterial
+		for receiver: ShaderMaterial in [paving,tunnel]:
+			check(receiver.get_shader_parameter("carriageway")==surface.get_shader_parameter("albedo_tex"),
+					"same aggregate on both carriageways")
+			check(receiver.get_shader_parameter("asphalt_tint")==surface.get_shader_parameter("albedo_tint"),
+					"same asphalt tint on both carriageways")
+		var grove := track.get_node("HarbourTree").get_child(0) as MultiMeshInstance3D
+		var canopy := grove.material_override as ShaderMaterial
+		if wet:
+			var field := paving.get_shader_parameter("city_lamps") as ImageTexture
+			check(field != null and field.get_format()==Image.FORMAT_RGBA8, "waterfront colour field")
+			check(field != null and field==canopy.get_shader_parameter("street_halo"), "shared waterfront lighting")
+		for receiver: ShaderMaterial in [paving,canopy]:
+			check(receiver.get_shader_parameter("harbour_lamps")==wet, "night-only waterfront bounce")
 	check(track.has_meta("road_sun") != wet, "surveyed sun only in clear daylight")
 	check(track.has_meta("street_roofs")==harbour and track.has_meta("twisk")!=harbour, "one local environment")
 	var poles := track.get_node("LampPoles") as MultiMeshInstance3D

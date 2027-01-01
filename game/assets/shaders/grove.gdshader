@@ -6,6 +6,7 @@ render_mode unshaded, cull_disabled, alpha_to_coverage;
 uniform sampler2D shop_spill : filter_linear, repeat_disable;
 uniform sampler2D land_height : filter_linear, repeat_disable;
 uniform bool hill_lamps = false;
+uniform bool harbour_lamps = false;
 uniform bool viaduct_lamps = false;
 uniform vec4 halo_uv = vec4(0.);
 uniform sampler2D branch : source_color, filter_linear_mipmap, repeat_disable;
@@ -72,6 +73,31 @@ void vertex() {
 		float above = place.y;
 		if (hill_lamps) above -= textureLod(land_height,parcel,0.).b*127.5;
 		vec3 pool = lamp_wash(parcel, above);
+		if (harbour_lamps && night) {
+			// Sample towards the exposed side of each branch. GBA holds
+			// the colour of low window and sign lighting in this district.
+			vec4 near_light = textureLod(street_halo,parcel+wn.xz*halo_uv.zw*1.3,0.);
+			float low = 1.-smoothstep(2.4,8.7,above);
+			float sky = (.42+.58*hemi)*(.68+.32*crown);
+			float edge = mix(.65,.37+.63*tip,leaf);
+			// Estimate how much of the low sky is visible to this side
+			// of the trunk, using the height of the opposing facade.
+			float roof = textureLod(land_height,parcel+wn.xz*halo_uv.zw*17.,0.).r*200.;
+			float open_sky = 1.-smoothstep(1.,18.,roof-place.y);
+			vec3 bounce = vec3(.21,.283,.401)*sky;
+			vec3 shop = near_light.gba*low;
+			float wood = (1.-leaf)*(.54+.46*(1.-abs(wn.y)));
+			// A trunk facing the lamp catches a narrow, much warmer return
+			// than the upper leaves. Leave the opposite surface in cool fill.
+			vec3 bank = shop + lamp_return*near_light.r*low;
+			light += bounce + shop*1.34 + wood*(.21 + bank*1.5);
+			accent += bounce*edge*(.21+.17*hemi) + bank*(.16+.58*wood);
+			// Cool indirect light on wet bark in the gaps between lamps.
+			// Keep warm pools and the underside of the crown distinct.
+			float gap = 1.-smoothstep(.02,.35,max(bank.r,bank.b));
+			float relief = mix(.31,1.,open_sky)*(.54+hemi)*gap;
+			accent += vec3(.13,.17,.235)*relief*(wood+.16*edge*leaf);
+		}
 		if (!hill_lamps) {
 			vec3 display = textureLod(shop_spill,parcel,0.0).rgb;
 			pool += display * (night ? 1.2 : .32) * (1.0-smoothstep(2.5,7.0,above));

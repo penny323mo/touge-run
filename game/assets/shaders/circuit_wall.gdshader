@@ -5,6 +5,7 @@ render_mode cull_disabled;
 uniform sampler2D concrete : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D road_shade : filter_linear_mipmap, repeat_disable;
 #include "road_shadow.gdshaderinc"
+#include "salisbury.gdshaderinc"
 uniform float cast_weight = 0.0;
 uniform vec3 to_sun;
 uniform bool daylight = false;
@@ -61,6 +62,7 @@ void fragment() {
 		float scuff = (1.0-smoothstep(.004,.07,abs(h-.44-.07*sin(s*.92)-grit*.13)));
 		scuff *= smoothstep(.29,.56,grit*.55+pores*.72) * visible;
 		vec3 base = vec3(.465,.452,.428) * (.57+.98*pores+.15*grit);
+		float chamber = 0.;
 		float stripe = smoothstep(.128,.149,h)*(1.0-smoothstep(.69,.705,h));
 		if (guia) {
 			// Folded steel in three runs, bolted through the troughs. Filter
@@ -78,11 +80,9 @@ void fragment() {
 			base = mix(base,vec3(.42,.43,.414),.43*nick+.63*stud);
 			socket = 0.0;
 		} else if (harbour_span.y>0.) {
-			float tube = smoothstep(harbour_span.x-4.,harbour_span.x+3.,s)
-				*(1.-smoothstep(harbour_span.y-3.,harbour_span.y+4.,s));
+			chamber = salisbury_cover(s-harbour_span.x);
 			float amber = line_aa(abs(joint-.22),.106,dx)*line_aa(abs(h-.713),.062,dy);
 			base = mix(base,vec3(.92,.61,.098),amber*visible);
-			base *= mix(vec3(1.),vec3(.97,.79,.57),tube);
 		} else if (circuit) {
 			float red = smoothstep(-dx,dx,sin(s*PI*.25));
 			base = mix(base,mix(vec3(.86,.025,.018),vec3(.88,.9,.93),red)*(.32+pores*.96),stripe);
@@ -95,8 +95,16 @@ void fragment() {
 		base *= 1.0-.63*seam+.21*rim-.64*socket-.45*scuff;
 		stone = base * (wet ? .73 : 1.0);
 		EMISSION = stone * (night ? vec3(.044,.052,.062) : vec3(.148,.162,.187));
+		if (chamber>0.) {
+			float pool = salisbury_pool(s-harbour_span.x,dx);
+			vec3 return_light = vec3(.425,.379,.292)+vec3(.24,.14,.055)*pool;
+			EMISSION = mix(EMISSION,base*return_light*(.68+.35*low),chamber);
+			stone = mix(stone,base*vec3(.41,.37,.33),chamber);
+		}
 		ROUGHNESS = guia ? (wet ? .31 : .55) : (wet ? .43 : .79);
 		SPECULAR = guia ? .32 : (wet ? .39 : .21);
+		SPECULAR *= 1.-chamber;
+		ROUGHNESS = mix(ROUGHNESS,.87,chamber);
 		METALLIC = guia ? .075 : 0.0;
 		if (guia) {
 			float roll = smoothstep(-.57,.18,ray.y) * (.25+.75*low);

@@ -5,6 +5,7 @@ shader_type spatial;
 #include "road_lisboa.gdshaderinc"
 #include "road_melco.gdshaderinc"
 #include "hk_road.gdshaderinc"
+#include "salisbury.gdshaderinc"
 #include "c1_road.gdshaderinc"
 uniform sampler2D reflection_sky : source_color, filter_linear_mipmap, repeat_enable;
 // Scanned asphalt (albedo / normal / roughness, CC0 Poly Haven "asphalt_02") + painted lines.
@@ -159,7 +160,7 @@ void fragment() {
 			street_yellow = clamp((ink.r-.125)*1.225,0.,1.)*clamp(wear,0.,1.);
 			centre = max(ink.g,mix(centre,pair*clamp(wear,0.,1.),tube)*(1.-junction));
 			edge *= 1.-junction;
-			col = mix(col,vec3(.285,.291,.293)*(.71+.78*tex.g+.13*grit),.42);
+			col = salisbury_asphalt(col,tex.g,grit);
 		} else if (hk_route == 2) {
 			cross_section = hk_section(forward_s);
 			vec2 lines = twisk_lines(cross_section,x*lateral_sign,forward_s,barrier,aa,raw_width);
@@ -555,9 +556,12 @@ void fragment() {
 		} else if (hk_route==1) {
 			// No direct sun under the fixed deck. Two continuous rows of
 			// warm-white tubes and inlaid amber lamps closer to the walls.
-			ALBEDO *= mix(vec3(1.),vec3(.49,.45,.408),UV2.x);
-			wash = TUBE_WARM*(.046+.32*pool*(.29+.71*verge));
-			wash += vec3(.99,.93,.826)*(.086+.088*rows);
+			ALBEDO *= mix(vec3(1.),vec3(.294,.265,.234),UV2.x);
+			SPECULAR *= 1.-UV2.x;
+			ROUGHNESS = mix(ROUGHNESS,.89,UV2.x);
+			stone = .62+.39*tex.g+.124*grit;
+			wash = salisbury_deck(x,salisbury_pool(metres,end_aa*18.));
+			EMISSION += vec3(.506,.453,.365)*max(edge,centre)*UV2.x;
 		}
 		EMISSION += wash * stone * UV2.x * (1.0 - 0.75 * max(edge, centre));
 	}

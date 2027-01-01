@@ -38,11 +38,12 @@ class Batch:
         tri = np.asarray(triangles).reshape(-1,3,3)
         v = np.cross(tri[:,2]-tri[:,0],tri[:,1]-tri[:,0])
         n = unit(v)
+        if uv is not None:
+            uv = np.array(uv,copy=True).reshape(-1,3,2)
         if normal is not None:
             wrong = (n * normal).sum(1) < 0
             tri[wrong] = tri[wrong,::-1,:]
             if uv is not None:
-                uv = np.array(uv,copy=True).reshape(-1,3,2)
                 uv[wrong] = uv[wrong,::-1,:]
             n[wrong] *= -1
         keep = np.linalg.norm(v,axis=1)>2.e-6
@@ -105,6 +106,9 @@ class Street:
         self.xz = self.rows[:,[1,3]]
         self.td = self.rows[:,0]
         self.fwd = LineString(self.xz)
+        # Plan distance for the line-projection operation. TD station and
+        # game distance are different, and the latter includes elevation.
+        self.plan = np.r_[0.,np.cumsum(np.linalg.norm(np.diff(self.xz,axis=0),axis=1))]
         self.tunnel = np.loadtxt(HERE/'data/underpass.csv',delimiter=',',skiprows=1)
         # Public road resumes on both sides of the cut. The surface
         # intersection over the vault belongs to a different level.
@@ -124,6 +128,50 @@ class Street:
     def ground(self,xz):
         nearest = self.trees.nearest(sh.points(xz))
         return self.surface[nearest]
+
+    def paving_height(self,xz):
+        """One datum across both materials at every joint beside the two ramps."""
+        result = self.ground(xz)-.45
+        s = sh.line_locate_point(self.fwd,sh.points(xz))
+        td = np.interp(s,self.plan,self.td)
+        # Ease the first section across the loop seam. The middle section
+        # stays on the public street over the chamber, not on its floor.
+        end = self.td[-1]
+        fit = np.interp(td,[0.,123.,146.,446.,475.,806.,842.,end-20.,end],
+                           [1.,1.,0.,0.,1.,1.,0.,0.,1.])
+        x,z = self.at(td)[:,[0,2]].T
+        h = np.interp(td,self.td,self.rows[:,5])
+        u = (xz[:,0]-x)*np.cos(h)-(xz[:,1]-z)*np.sin(h)
+        fit *= np.clip((32.-u)/6.,0.,1.)
+        # The driving mesh owns the space between the walls. Leave the
+        # old subgrade under it and grade up behind the divider only.
+        fit *= np.clip((u-self.width(td)-.36)/.98,0.,1.)
+        return result+fit*(np.interp(td,self.td,self.surface)-.04-result)
+
+    def ground_cells(self):
+        """Keep four-metre cells beside Salisbury Road, 32 m elsewhere.
+
+        Node the shared edges before polygonising. Splitting just one side
+        of a graded cell would leave a T junction above the promenade.
+        """
+        x,z = np.mgrid[-276:1060:32,-1130:300:32]
+        coverage = box(x.min(),z.min(),x.max()+32,z.max()+32)
+        blocks = sh.box(x.ravel(),z.ravel(),x.ravel()+32,z.ravel()+32)
+        areas = []
+        for start,end in [(-20.,146.),(446.,842.)]:
+            s = np.arange(start,end+.1,2.)%self.td[-1]
+            near = self.at(s,self.width(s)-2.)[:,[0,2]]
+            far = self.at(s,33.)[:,[0,2]]
+            areas.append(Polygon(np.vstack((near,far[::-1]))).buffer(0))
+        zone = sh.union_all(areas)
+        refine = sh.intersects(blocks,zone)
+        a,b = sh.bounds(blocks[refine])[:,:2].T
+        dx,dz = np.mgrid[0:32:4,0:32:4]
+        x = (a[:,None]+dx.ravel()).ravel()
+        z = (b[:,None]+dz.ravel()).ravel()
+        cells = np.r_[blocks[~refine],sh.box(x,z,x+4,z+4)]
+        edges = sh.union_all(sh.boundary(cells))
+        return sh.get_parts(sh.polygonize(sh.get_parts(edges))),coverage
 
     def clearance(self,pad):
         left,right = (self.at(self.td,side*(self.width(self.td)+pad))[:,[0,2]] for side in (-1,1))
@@ -169,6 +217,7 @@ class Street:
         land = land.difference(pits).buffer(0)
         batch = Batch()
         shape = land
+        cells,coverage = self.ground_cells()
         central = self.fwd.buffer(84.,quad_segs=4)
         for material,tint,key in [(5,'615f60',1),(3,'ada698',2),(1,'556139',6),(0,'827d77',None)]:
             if key is not None:
@@ -180,23 +229,25 @@ class Street:
             clean = sh.set_precision(use,.015)
             # Control interpolation across graded city blocks by cutting to
             # cells, not just the outer polygon of each long road.
-            x,z = np.mgrid[-276:1060:32,-1130:300:32]
-            cells = sh.box(x.ravel(),z.ravel(),x.ravel()+32,z.ravel()+32)
             # Intersect each block only with the polygons that touch it.
             # Testing 1,900 blocks against the complete coast costs minutes.
             pieces = sh.get_parts(clean)
             c,i = sh.STRtree(pieces).query(cells)
             parts = sh.intersection(cells[c],pieces[i])
-            outer = clean.difference(box(x.min(),z.min(),x.max()+32,z.max()+32))
+            outer = clean.difference(coverage)
             slices = sh.get_parts(sh.constrained_delaunay_triangles(np.append(parts,outer)))
             if not len(slices):
                 continue
             xy = sh.get_coordinates(slices).reshape(-1,4,2)[:,:3].reshape(-1,2)
             # One common datum at every material seam. The lowest short
             # crest near Carnarvon Road sits 0.32 m below its city block.
-            y = self.ground(xy) - .45
+            unique,inverse = np.unique(xy,axis=0,return_inverse=True)
+            y = self.paving_height(unique)[inverse.ravel()]
             tri = np.c_[xy[:,0], y, xy[:,1]].reshape(-1,3,3)
             batch.faces(tri,tint,material,UP)
+        # Drape the surveyed lines over the actual baked road triangles.
+        from salisbury import furnish
+        furnish(self,batch)
         # Continuous harbour, protect against the water cutting the underpass.
         sea = Polygon(edge+[(1500.,-1400.),(6800.,-1400.),(6800.,4850.),
                              (-6100.,4850.),(-6100.,88.)]).buffer(0)
@@ -205,7 +256,7 @@ class Street:
         v = sh.get_coordinates(tris).reshape(-1,4,2)[:,:3].reshape(-1,2)
         batch.faces(np.c_[v[:,0],np.full(len(v),1.27),v[:,1]],'336974',4,UP)
         ring = np.asarray(edge)
-        wall = np.c_[ring[:,0],self.ground(ring)-.45,ring[:,1]]
+        wall = np.c_[ring[:,0],self.paving_height(ring),ring[:,1]]
         batch.strip(wall,wall*np.array([1.,0.,1.]),'766e63',2)
         batch.save(out/'terrain.npz')
 
@@ -222,16 +273,24 @@ class Street:
         rbase = self.at(s,w-.02,-.024)
         b.strip(lbase,left-UP*.025,'5d5b58',0,UP)
         b.strip(rbase,centre-UP*.025,'50504f',0,UP)
-        b.strip(centre,right,'4c4b49',0,UP)
+        # Keep the original chamber geometry. Give the other carriageway
+        # longitudinal metres and a lateral position relative to its centre
+        # so it can receive the same lamp rows as the racing surface.
+        u = s-start
+        middle = (right+centre)*.5
+        across = unit(right-centre)
+        def lane_uv(p):
+            return np.c_[u,((p-middle)*across).sum(1)]
+        b.strip(centre,right,'4c4b49',19,UP,(lane_uv(centre),lane_uv(right)))
         for delta in [-.10,.10]:
-            middle = (right+centre)*.5
             line = (right-centre)*((delta+.052)/7.73)
             other = (right-centre)*((delta-.052)/7.73)
-            b.strip(middle+line+UP*.018,middle+other+UP*.018,'e5e4d7',0,UP)
+            a,c = middle+line+UP*.018,middle+other+UP*.018
+            b.strip(a,c,'e5e4d7',20,UP,(lane_uv(a),lane_uv(c)))
         # The existing race wall forms the inner face of this concrete median.
         for a,c in [(centre-UP*.10,centre+UP*.83),
                     (centre+UP*.83,self.at(s,w,.84))]:
-            b.strip(a,c,'9f9e94',0)
+            b.strip(a,c,'9f9e94',21,coords=(lane_uv(a),lane_uv(c)))
         roof = np.interp(s,self.tunnel[:,0],self.tunnel[:,2])
         under = (s>=start)&(s<=end)
         street = np.interp(s,self.td,self.surface)+.77
@@ -243,7 +302,6 @@ class Street:
             top[:,1] = street
             # First coordinate is measured along the carriageway, not a
             # projection onto the nearest world axis. No slip around the bend.
-            u = s-start
             upper = np.c_[u,np.zeros_like(s)]
             b.strip(foot-UP*.16,top,'c8c8c3',18,inward[len(inward)//2],
                     (np.c_[u,top[:,1]-foot[:,1]+.16],upper))

@@ -78,13 +78,7 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 				track.set_meta("guia_facade", mi)
 	var grove := load(Grove.LIBRARY) as MeshLibrary
 	var canopy := Grove.canopy(grove, theme, TrackBuilder.tex("dapple"), TrackBuilder._cloud_shadow(theme))
-	var light: Dictionary = track.get_meta("guia_light")
-	if light.has("city_lamps"):
-		canopy.set_shader_parameter("street_halo", light.city_lamps)
-		canopy.set_shader_parameter("lamp_return", light.lamp_tint)
-		canopy.set_shader_parameter("halo_uv", light.city_uv)
-		canopy.set_shader_parameter("land_height", light.city_roofs)
-		canopy.set_shader_parameter("hill_lamps", true)
+	light_canopy(track, canopy)
 	var woods := (load(PREFIX + "woods.res") as TreeField).duplicate() as TreeField
 	woods.mesh = grove.get_item_mesh(Grove.CROWN) as ArrayMesh
 	Grove.cells(track, woods, "GuiaHill", canopy)
@@ -101,6 +95,18 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	_lisboa(track, forward, theme.get("rain",false))
 	var runoff := track.get_meta("runoff") as LisboaRunoff
 	runoff.install(track)
+
+
+## Share the district map already sampled by the pavement. Lamp height
+## is relative to the surveyed ground on both the hillside and waterfront.
+static func light_canopy(track: Node3D, canopy: ShaderMaterial) -> void:
+	var light: Dictionary = track.get_meta("guia_light", {})
+	if light.has("city_lamps"):
+		canopy.set_shader_parameter("street_halo", light.city_lamps)
+		canopy.set_shader_parameter("lamp_return", light.lamp_tint)
+		canopy.set_shader_parameter("halo_uv", light.city_uv)
+		canopy.set_shader_parameter("land_height", light.city_roofs)
+		canopy.set_shader_parameter("hill_lamps", true)
 
 
 ## The two compressed images live in course_trk15.pck. The world origin is

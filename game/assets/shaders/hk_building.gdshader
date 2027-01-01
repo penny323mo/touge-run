@@ -2,6 +2,9 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "guia_light.gdshaderinc"
 #include "horizon.gdshaderinc"
+#include "salisbury.gdshaderinc"
+uniform sampler2D carriageway : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec3 asphalt_tint = vec3(1.);
 uniform sampler2D aggregate : filter_linear_mipmap, repeat_enable;
 uniform sampler2D crags : filter_linear_mipmap, repeat_enable;
 uniform sampler2D deck : source_color, filter_linear_mipmap, repeat_enable;
@@ -52,6 +55,7 @@ void fragment() {
 	vec3 lamps = vec3(0.);
 	vec3 energy = vec3(1.);
 	if (city_uv.z>0.) energy = city_irradiance(wp,n,cover,height,lamps);
+	float chamber = 0.;
 	float window = 0.;
 	float metal = 0.;
 	float hard = 0.;
@@ -137,6 +141,33 @@ void fragment() {
 		finish *= .91+.14*rock.g;
 		if (wet) finish *= .71;
 		hard = .09+.15*runoff;
+	} else if (urban && code>=19 && code<=21) {
+		// The public lane has no independent skylight beneath the same
+		// deck. Its stripe, divider and asphalt share the racing lane's
+		// surface datum and longitudinal fixture phase.
+		chamber = salisbury_cover(UV.x);
+		float pool = salisbury_pool(UV.x,area.x);
+		vec3 indoor = vec3(0.);
+		if (code==19) {
+			vec3 aggregate_rgb = textureGrad(carriageway,UV*.2,
+				vec2(dx.x*15.,dx.y*12.)*.2,vec2(dy.x*15.,dy.y*12.)*.2).rgb;
+			finish = salisbury_asphalt(asphalt_tint*aggregate_rgb*(.73+.2*grain),aggregate_rgb.g,grain);
+			indoor = salisbury_deck(UV.y,pool)*(.62+.39*aggregate_rgb.g+.124*grain);
+		} else if (code==20) {
+			finish *= .67+.32*grain;
+			indoor = finish*vec3(.628,.56,.467);
+		} else {
+			finish *= .71+.19*grain;
+			indoor = finish*(vec3(.425,.379,.292)+vec3(.24,.14,.055)*pool);
+		}
+		glow = mix(finish*vec3(.09,.102,.122)*sky_energy,indoor,chamber);
+		if (code==19 && !night && !wet) {
+			energy = mix(salisbury_daylight(energy,cover),energy,chamber);
+			glow += salisbury_sky(finish,sky_energy,twilight,fresnel,cover)*(1.-chamber);
+		}
+		finish *= mix(vec3(wet ? .71 : 1.),vec3(.294,.265,.234),chamber);
+		lamps *= 1.-chamber;
+		hard = (wet ? .31 : .06)*(1.-chamber);
 	} else if (code==18) {
 		// Outside the portal, rain drains from the street down the joints.
 		float gap = abs(mod(UV.x+2.8,5.6)-2.8);
@@ -150,21 +181,21 @@ void fragment() {
 		hard = wet ? .17 : .04;
 	} else if (code>=13) {
 		// Sectioned inside faces of the Salisbury Road underpass.
+		chamber = 1.;
 		if (code==13 || code==14) {
 			glow = finish*(code==13 ? 1.45 : 1.8);
 		} else {
 			// The warm fittings are 0.8 m long and start at 1.6 m
 			// past the portal. Their pools follow the surveyed curve.
-			float phase = cos((UV.x-2.)*.523599);
-			float lamp = .25*(1.+phase)*(1.+phase);
+			float lamp = salisbury_pool(UV.x,area.x);
 			float form = 1.-smoothstep(.006,.015+area.x,abs(mod(UV.x+2.,4.)-2.));
 			if (code==15) {
 				float base = smoothstep(.28,.95,UV.y);
 				float beam = 1.-smoothstep(.65,4.7,abs(UV.y-2.65));
 				float diffuse = (.87+.19*grain)*(.75+.25*base)*(1.-.16*form);
 				finish *= diffuse*.32;
-				glow = COLOR.rgb*diffuse*(vec3(.401,.358,.29)
-					+ vec3(.27,.156,.054)*lamp*beam);
+				glow = COLOR.rgb*diffuse*(vec3(.45,.356,.252)
+					+ vec3(.351,.2,.068)*lamp*beam);
 				hard = .32;
 			} else {
 				finish *= .33-.07*form;
@@ -226,4 +257,7 @@ void fragment() {
 	METALLIC = metal;
 	SPECULAR = (.23+.27*polish)*(1.-.76*cover)*(1.-.33*distant);
 	ROUGHNESS = max(.18,(wet ? .69 : .86)-(.52-.12*distant)*polish);
+	// The roof shields the opposing lane, walls and soffit from the sun.
+	SPECULAR *= 1.-chamber;
+	ROUGHNESS = mix(ROUGHNESS,.89,chamber);
 }

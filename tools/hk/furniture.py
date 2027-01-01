@@ -48,7 +48,7 @@ def harbour_edge(t,b):
     if pts[0,0]>pts[-1,0]:
         pts = pts[::-1]
     normal = unit(np.gradient(pts,axis=0))[:,::-1]*[1.,-1.]
-    y = t.ground(pts)-.315
+    y = t.paving_height(pts)+.135
     def row(shift):
         x,z = (pts+normal*shift).T
         return np.c_[x,y,z]
@@ -87,7 +87,7 @@ def railings(t,b,protected):
         for part in sh.get_parts(line.intersection(capture)):
             if part.length<1.19: continue
             xz = sh.get_coordinates(part.simplify(.12).segmentize(2.38))
-            runs.append(np.c_[xz[:,0],t.ground(xz)+.062,xz[:,1]])
+            runs.append(np.c_[xz[:,0],t.paving_height(xz)+.512,xz[:,1]])
     return bars(b,runs,'6e7776')
 
 
@@ -103,7 +103,7 @@ def signals(t,b,protected):
         if k in occupied:
             continue
         occupied.add(k)
-        posts.append([g.x,t.ground(np.array([g.x,g.y])),g.y])
+        posts.append([g.x,t.paving_height(np.array([[g.x,g.y]]))[0]+.45,g.y])
         a = np.deg2rad(p['ANGLE'])
         faces.append([np.cos(a),0.,-np.sin(a)])
     foot = np.array(posts)

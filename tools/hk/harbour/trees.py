@@ -45,6 +45,56 @@ GARDENS = (
 )
 
 
+# Bauhinia variegata on the road side of the promenade. The positions are
+# design estimates: metres from the HyD outer kerb and TD stations per stand.
+# The sharp turn by the junction compresses the spacing in the planting strip.
+# Breaks at the lamps, steps, lifts and junction keep views across the water.
+PROMENADE = (
+    (5.15, (494., 501.6, 509.1, 516.5, 523.6, 530.2, 536.1)),
+    (5.65, (553., 559.5, 566.8, 573.5, 580.2, 587.8, 595.4, 602.7)),
+    (5.25, (647., 653.8, 660.4, 667.1, 674.3, 681.5, 688.4)),
+    (5.1, (702.6, 709.3, 717.3, 727.7)),
+    (4.1, (740., 745., 749., 753.6)),
+    (3.8, (766., 779.)),
+    (3.45, (793.3, 806.)),
+)
+
+
+def promenade(course, carriageway, obstructions):
+    """Follow the surveyed outside kerb with groups of spreading crowns."""
+    rng = random.Random(835805)
+    xy, td = course.samples[:, :2], course.samples[:, 2]
+    tangent = xy[2:] - xy[:-2]
+    tangent /= np.linalg.norm(tangent, axis=1)[:, None]
+    colours = ((.94, .96, .78), (.81, .90, .84), (.97, .99, .83),
+               (.75, .84, .72), (.85, .97, .89), (.90, .90, .69))
+    for setback, stations in PROMENADE:
+        for s in stations:
+            centre = np.array([np.interp(s, td, v) for v in xy.T])
+            dx, dz = (np.interp(s, td[1:-1], v) for v in tangent.T)
+            right = np.array([-dz, dx]) / math.hypot(dx, dz)
+            section = sh.LineString((centre, centre + 38. * right))
+            pavement = carriageway.geometries[carriageway.query(section, predicate="intersects")]
+            ends = sh.get_coordinates(sh.intersection(pavement, section))
+            if not len(ends):
+                raise ValueError(f"Missing carriageway at TD {s}")
+            kerb = max((ends - centre) @ right)
+            offset = kerb + setback + rng.uniform(-.17, .17)
+            x, z = centre + right * offset
+            p = sh.Point(x, z)
+            # CROWN reaches .530 of the requested diameter. Allow .55 for
+            # the off-axis tips and the maximum shader wind gust.
+            room = min(index.geometries[index.nearest(p)].distance(p) for index in obstructions)
+            width = min(rng.uniform(7.10, 9.65), (room - .34) / .55)
+            if width < 4.5 or not 17. < kerb < 35.:
+                raise ValueError(f"Check promenade clearance at TD {s}")
+            height = max(6.95, rng.uniform(7.30, 9.25) + .43 * (width - 7.5))
+            # Follow the raised roadside walk down to the low seaward apron.
+            # bake.gd seats the collar another .16 to .32 m below this level.
+            y = np.interp(s, td, course.samples[:, 3]) - .04 - .41 * np.clip((offset - 26.) / 6., 0., 1.)
+            yield (x, y, z, height, width, rng.uniform(0., math.tau), *rng.choice(colours))
+
+
 def obstacles(study, folder):
     """Project actual upper façades, overhangs and the five bridge source meshes."""
     def project(tri):
@@ -74,8 +124,11 @@ def obstacles(study, folder):
 
 def generate(study, course, footprints, covered, out):
     rng = random.Random(52709)
-    roads = [p for a, p in features(study, "pavement_hyd") if a["type"] == 1]
-    bridges = [p for a, p in features(study, "pedestrian_lines") if a["type"] == "FBR"]
+    paving = [(a["level"], p) for a, p in features(study, "pavement_hyd") if a["type"] == 1]
+    roads = [p for _, p in paving]
+    paths = list(features(study, "pedestrian_lines"))
+    bridges = [p for a, p in paths if a["type"] == "FBR"]
+    fixtures = [p for a, p in paths if a["type"] == "STP"]
     water = [p for a, p in features(study, "shore")]
     terrain = sh.STRtree(roads + bridges)
     shore = sh.STRtree(water)
@@ -107,8 +160,14 @@ def generate(study, course, footprints, covered, out):
         return True
 
     for a, pt in features(study, "points"):
+        if a["type"] == "LPO":
+            fixtures.append(pt)
         if a["class"] == "Tree" and a["dist_m"] < 115.:
             surveyed += add(pt.x, pt.y, 9.2 if a["type"] == "OVT" else 6.5, True)
+    # Finish the original seeded plan before replacing its two sea-side
+    # runs. Changing its random draws or rejecting a neighbour earlier would
+    # also move trees all the way around the Kowloon circuit.
+    replace = set()
     for start, end, side, offsets, gap, width in ROWS:
         s = float(start)
         while s < end:
@@ -119,12 +178,24 @@ def generate(study, course, footprints, covered, out):
             for off in offsets:
                 dist = off + rng.uniform(-.9, .9)
                 if add(x + dz * k * dist, z - dx * k * dist, width * rng.uniform(.77, 1.19)):
+                    station = course.samples[i, 2]
+                    if side < 0 and (490 <= station <= 606 or 640 <= station <= 810):
+                        replace.add(len(planted) - 1)
                     break
             s += gap * rng.uniform(.82, 1.19)
     avenues = len(planted) - surveyed
     for (x0, z0, x1, z1), n in GARDENS:
         for _ in range(n):
             add(rng.uniform(x0, x1), rng.uniform(z0, z1), rng.uniform(5.4, 10.2))
+    # These stations are fitted to the smoothed race line. The unfiltered
+    # survey preview has a different bend at the junction.
+    if not course.preview:
+        planted = [row for i, row in enumerate(planted) if i not in replace]
+        outer = sh.STRtree([p for level, p in paving if level == 0])
+        reserve = (terrain, shore, architecture, upper, sh.STRtree(fixtures), sh.STRtree([course.clear]))
+        stands = list(promenade(course, outer, reserve))
+        planted.extend(stands)
+        avenues += len(stands) - len(replace)
     with out.open("w", newline="", encoding="utf-8") as handle:
         csvout = csv.writer(handle, lineterminator="\n")
         csvout.writerow("x y z height width turn r g b".split())

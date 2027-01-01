@@ -9,6 +9,12 @@ extends Resource
 @export var pavement_png: PackedByteArray
 @export var roofs_png: PackedByteArray
 @export var spill_png: PackedByteArray
+# Off-track lamps contribute to diffuse light only. Do not give them a
+# racing distance or let them displace a lamp from the road reflection set.
+@export var walkway_lamps := PackedVector3Array()
+# R is empty on disk for the lamps used in each race direction.
+# GBA holds three channels of storefront spill at half roof resolution.
+@export var frontage_rgba := PackedByteArray()
 
 # The survey holds compressed payloads even when a course stays in the cache.
 # Each decoded staging image is released just after its texture upload.
@@ -28,23 +34,29 @@ static func _unpack(bytes: PackedByteArray) -> Image:
 	return image if image.load_png_from_buffer(bytes) == OK else null
 
 
-## A 2.5 m field sampled by trees, stone and lower storeys. Centre the
-## falloff on the real head, not its pole. Reversing changes the positions.
+## A half-resolution field shared by trees, stone and lower storeys. Centre the
+## falloff on the head. Reversing may change the road lamps, never the quay.
 func lamp_chart(lights: WetLighting, size: Vector2i) -> Image:
-	var grid := PackedByteArray()
-	grid.resize(size.x * size.y)
+	var channels := 4 if frontage_rgba.size() == size.x * size.y * 4 else 1
+	var grid := frontage_rgba.duplicate() if channels == 4 else PackedByteArray()
+	if channels == 1:
+		grid.resize(size.x * size.y)
 	var inset := Vector2(uv.x, uv.y)
 	var density := Vector2(uv.z, uv.w) * Vector2(size)
-	for head in lights.lamps:
+	# Each grid cell spans 2 m on the waterfront and 3 m on the hill.
+	# Account for a head falling between the centres of two cells.
+	var radius := Vector2i((density * 13.).ceil())
+	for head in lights.lamps + walkway_lamps:
 		var at := (Vector2(head.x,head.z) - inset) * density - Vector2(.5,.5)
 		var cell := Vector2i(at.round())
-		for y in range(maxi(0, cell.y-5), mini(size.y, cell.y+6)):
-			for x in range(maxi(0, cell.x-5), mini(size.x, cell.x+6)):
+		for y in range(maxi(0, cell.y-radius.y), mini(size.y, cell.y+radius.y+1)):
+			for x in range(maxi(0, cell.x-radius.x), mini(size.x, cell.x+radius.x+1)):
 				var r2 := ((Vector2(x,y) - at) / density).length_squared()
 				var light := maxf(.0, 1.0 - r2/169.0) / (1.0 + r2/31.0)
-				var index := y * size.x + x
+				var index := channels * (y * size.x + x)
 				grid[index] = maxi(grid[index], roundi(255.0*light))
-	return Image.create_from_data(size.x, size.y, false, Image.FORMAT_L8, grid)
+	var encoding := Image.FORMAT_RGBA8 if channels == 4 else Image.FORMAT_L8
+	return Image.create_from_data(size.x, size.y, false, encoding, grid)
 
 
 func install(track: Node3D, theme: Dictionary, facade: ShaderMaterial, canopy: ShaderMaterial) -> void:

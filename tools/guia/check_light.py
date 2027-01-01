@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 SIDE = 40
 
 
-def world(harbour=False, boxes=0):
+def world(harbour=False, boxes=0, frontage=None):
     tag = b"HL02" if harbour else b"GL03"
     data = bytearray(pack("<4sIIfff", tag, SIDE, SIDE, 0.0, 0.0, 1.0))
 
@@ -28,8 +28,18 @@ def world(harbour=False, boxes=0):
     slab(0, 0, SIDE, 3)
     # In GL03 the third roof belongs to the district. The HK export
     # has three mesh groups and retains its zero box count.
-    put("I", 1)
+    put("I", 1 + int(frontage is not None))
     slab(10, 10, 5, 15)
+    if frontage is not None:
+        material, level, *overrides = frontage
+        pigment = overrides[0] if overrides else (.8, .7, .5)
+        put("4I", 1, 4, 6, 4)
+        for dz in (11., 14.):
+            for dy in (level, level+2.):
+                put("3f", 6., dy, dz)
+        put("6I", 0, 1, 2, 2, 1, 3)
+        for _ in range(4):
+            put("4f", *pigment, material/255.)
     put("I", 1 if harbour else 2)
     slab(30, 10, 5, 15)
     if harbour:
@@ -45,6 +55,11 @@ def world(harbour=False, boxes=0):
 def pixel(data, x, z):
     offset = (z * SIDE + x) * 4
     return data[offset:offset+4]
+
+
+def pixel_half(data, x, z):
+    start = (z * (SIDE // 2) + x) * 4
+    return data[start+1:start+4]
 
 
 def check(program, work):
@@ -65,6 +80,27 @@ def check(program, work):
     run([program], cwd=work, check=True)
     assert (work/"roofs.rgba").read_bytes() == rooms
     assert (work/"pavement.rgba").read_bytes() == field
+    # Compare the same face as dark glass, a street-level light, and
+    # a bright sign far overhead. R is reserved for runtime street lamps.
+    assert (work/"harbour.rgba").read_bytes() == bytes(SIDE*SIDE)
+    for material, y, rgb in [(2,4,(1,1,1)), (3,4,(.6,.6,.6)), (4,4,(.6,.6,.6)),
+                             (5,4,(1,.1,.05)), (5,4,(.02,.05,1)), (12,4,(.7,.4,.1)),
+                             (12,4,(.15,.28,.96)), (12,27,(1,1,1))]:
+        geometry.write_bytes(world(harbour=True, frontage=(material,y,rgb)))
+        run([program], cwd=work, check=True)
+        raw = (work/"harbour.rgba").read_bytes()
+        assert len(raw) == SIDE*SIDE and not any(raw[0::4])
+        if material == 2 or y>20:
+            assert not any(raw)
+        else:
+            red, green, blue = pixel_half(raw, 4, 6)
+            assert green > 0
+            if material == 3 or (material in (5, 12) and rgb[0] > rgb[2]):
+                assert red > blue, "expected amber return"
+            else:
+                assert blue > red, "expected cool return"
+            assert not any(pixel_half(raw, 8, 6)), "bounced through a tall building"
+            assert not any(pixel_half(raw, 17, 6)), "unbounded window light"
     for malformed in (source[:-1], source+b"?", b"GL01"+source[4:],
                       b"GL02"+source[4:], world(harbour=True, boxes=1)):
         geometry.write_bytes(malformed)

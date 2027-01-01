@@ -38,6 +38,7 @@ Generate the daylight masks and urban light field after all geometry is in place
 export GUIA_LIGHT_DIR="$WORK/field" CLANG_MODULE_CACHE_PATH="$WORK/modules"
 mkdir -p "$GUIA_LIGHT_DIR"
 clang++ -std=c++17 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic -Werror tools/guia/light_field.cpp -o "$GUIA_LIGHT_DIR/field"
+python3 -B tools/guia/check_light.py "$GUIA_LIGHT_DIR/field"
 "$GODOT" --headless --path . --script res://tools/guia/light_field.gd -- --harbour
 (cd "$GUIA_LIGHT_DIR" && ./field)
 "$GODOT" --headless --path . --script res://tools/guia/light_field.gd -- --harbour --pack

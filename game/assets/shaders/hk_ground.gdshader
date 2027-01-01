@@ -2,16 +2,20 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "guia_light.gdshaderinc"
 #include "horizon.gdshaderinc"
+#include "salisbury.gdshaderinc"
 uniform sampler2D paving : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D grass : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D earth : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D grain : filter_linear_mipmap, repeat_enable;
 uniform sampler2D crags : filter_linear_mipmap, repeat_enable;
 uniform sampler2D deck : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D carriageway : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec3 asphalt_tint = vec3(1.);
 uniform bool wet;
 uniform bool night;
 uniform bool lit;
 uniform bool urban;
+uniform bool harbour_lamps = false;
 uniform vec3 to_sun;
 uniform float sky_energy;
 uniform float twilight;
@@ -36,6 +40,10 @@ void fragment() {
 	vec3 grassland = texture(grass,oblique*.175).rgb;
 	vec3 dirt = texture(earth,oblique*.107).rgb;
 	vec3 surface = tint*(.61+.86*stone);
+	vec2 aggregate_uv = p*.2;
+	vec2 aggregate_x = dFdx(aggregate_uv);
+	vec2 aggregate_y = dFdy(aggregate_uv);
+	float asphalt_share = 1.;
 	if (kind == 1 || kind == 2) {
 		float slope = 1.-smoothstep(.2,.74,n.y);
 		float detail = dot(grassland,vec3(.24,.62,.14));
@@ -56,6 +64,19 @@ void fragment() {
 		vec2 aa = max(fwidth(p)*vec2(1.65,2.6),vec2(.005));
 		vec2 joint = smoothstep(.48-aa,.49+aa,seam)*(.025/(.025+aa));
 		surface *= .98-.42*max(joint.x,joint.y);
+	} else if (urban && (kind == 5 || kind == 8)) {
+		// Both road paint and asphalt share the aggregate. Clip the
+		// contrast of distant narrow dashes before they become subpixel.
+		vec3 aggregate = textureGrad(carriageway,aggregate_uv,aggregate_x,aggregate_y).rgb;
+		surface = salisbury_asphalt(asphalt_tint*aggregate*(.71+.28*micro),aggregate.g,micro);
+		if (kind == 8) {
+			float legible = 1.-smoothstep(.029,.135,max(length(aggregate_x),length(aggregate_y)));
+			surface = mix(surface,tint*(.64+.31*micro),legible);
+			asphalt_share = 1.-legible;
+		}
+	} else if (kind == 9) {
+		// A precast bevel separates the public road from the median.
+		surface = tint*(.52+.35*stone)*(.78+.22*micro);
 	} else if (kind == 5) {
 		surface *= .71+.24*micro;
 	}
@@ -63,8 +84,25 @@ void fragment() {
 	vec3 lamps=vec3(0.);
 	vec3 energy = vec3(1.);
 	if (city_uv.z>0.) energy = city_irradiance(wp,n,cover,height,lamps);
+	// Distant paint must fade into the same lit surface as its substrate.
+	bool open_asphalt = urban && (kind == 5 || kind == 8) && !night && !wet;
+	if (open_asphalt) energy = mix(energy,salisbury_daylight(energy,cover),asphalt_share);
 	ALBEDO = surface * energy * (wet ? .79 : 1.) * (kind==0 || kind==3 ? .68 : 1.);
 	EMISSION = surface*lamps*.45;
+	if (harbour_lamps && (kind == 3 || kind == 0)) {
+		// Paving receives the same local fixtures and colour as tree bark.
+		// Skip the seawater, carriageways and unlit areas inland.
+		vec3 shops = textureLod(city_lamps,city_coord(wp.xz),0.).gba;
+		vec3 wash = lamps + shops;
+		vec3 sheen = wet ? vec3(.25,.204,.139) : vec3(.091);
+		float grazing = 1.-clamp(dot(NORMAL,VIEW),0.,1.);
+		EMISSION += surface*wash*.74
+				+ wash*sheen*grazing*grazing;
+	}
+	if (open_asphalt) {
+		float falloff = 1.-clamp(dot(NORMAL,VIEW),0.,1.);
+		EMISSION += asphalt_share*salisbury_sky(surface,sky_energy,twilight,falloff*falloff*falloff,cover);
+	}
 	// Even in direct leaf shadow the bank receives diffuse sky and ground bounce.
 	if (!night) {
 		float back = 1.-smoothstep(-.19,.49,dot(n,to_sun));

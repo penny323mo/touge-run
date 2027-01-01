@@ -48,11 +48,22 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 		if ResourceLoader.exists(prefix + "light.res"):
 			GuiaScenery._install_light(track, theme, prefix)
 	var warm := []
+	var lamps := false
 	var ground := Scenery.ground_material(track, theme, city)
+	if city:
+		var lighting: Dictionary = track.get_meta("guia_light", {})
+		var field := lighting.get("city_lamps") as ImageTexture
+		lamps = theme.fill_light and field != null and field.get_format() == Image.FORMAT_RGBA8
+		ground.set_shader_parameter("harbour_lamps", lamps)
+		# Match the opposite carriageway to the active road material.
+		ground.set_shader_parameter("carriageway", road.get_shader_parameter("albedo_tex"))
+		ground.set_shader_parameter("asphalt_tint", road.get_shader_parameter("albedo_tint"))
 	warm.append(Scenery.layer(track, prefix, "terrain", ground, 1320.0 if city else 2400.0))
 	Scenery.layer(track, prefix, "hills", ground, 6400.0 if city else 3450.0)
 	var shell := Scenery.facade_material(track, theme, city)
 	if city:
+		shell.set_shader_parameter("carriageway", road.get_shader_parameter("albedo_tex"))
+		shell.set_shader_parameter("asphalt_tint", road.get_shader_parameter("albedo_tint"))
 		Scenery.layer(track, prefix, "structures", shell, 500.)
 		Scenery.layer(track, prefix, "viaduct", shell, 810.)
 		Scenery.layer(track, prefix, "tunnel", shell, 340.)
@@ -61,6 +72,9 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	Scenery.layer(track, prefix, "landmarks", shell, 1080. if city else 490.)
 	Scenery.layer(track, prefix, "street", shell, 315. if city else 232.)
 	var canopy := Scenery.trees_for(track, theme, prefix, "HarbourTree" if city else "TwiskTree", warm)
+	if city:
+		GuiaScenery.light_canopy(track, canopy)
+		canopy.set_shader_parameter("harbour_lamps", lamps)
 	var materials := [canopy, road]
 	if not city:
 		var brush := (load(prefix+"understory.res") as TreeField).duplicate() as TreeField
