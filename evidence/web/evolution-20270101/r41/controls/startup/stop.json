@@ -1,0 +1,12 @@
+{
+  "mode": "stop",
+  "requests": [
+    "course_trk17.pck"
+  ],
+  "socketClosedMs": 863,
+  "marks": {
+    "engine": 908,
+    "pack_cancelled": 1146
+  },
+  "errors": []
+}

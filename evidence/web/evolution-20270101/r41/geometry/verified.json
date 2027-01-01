@@ -1,0 +1,267 @@
+{
+  "materials": {
+    "0": 12909,
+    "1": 14201,
+    "2": 320,
+    "6": 462,
+    "8": 10158,
+    "9": 1960,
+    "22": 40,
+    "23": 60,
+    "24": 2,
+    "25": 176,
+    "26": 96,
+    "27": 270,
+    "28": 3126,
+    "29": 1420,
+    "30": 52,
+    "31": 1118,
+    "32": 206
+  },
+  "assets": {
+    "trk17_canopy.res": [
+      752514,
+      "7179f1209c22d2565b69e64da3037434ce776cf0dd1e257d35334f7c844396b1"
+    ],
+    "trk17_cover.res": [
+      154654,
+      "7326d7fcdb1d6e5cc06c2dcdc49cfa0e9d20a9bbeefc66c65efc14c47712bda2"
+    ],
+    "trk17_district.res": [
+      1109997,
+      "66c938af922409dba1344c87887c57e4c0d529c0587644ba03f851e3121fa71e"
+    ],
+    "trk17_frontage.res": [
+      78157,
+      "37e8af051a0cd62eed043468421364018e1654f42181dca97997c81821cff356"
+    ],
+    "trk17_granite.res": [
+      1066668,
+      "7ccdfe65e14c4c2b01cefcd34d04e7babdfedd7a6b937b46f292c8aa83fcf424"
+    ],
+    "trk17_hills.res": [
+      702281,
+      "29ed75ff49af5792389edfcdb3069a74c17deb5a254effb3f26d8a3187eb3f16"
+    ],
+    "trk17_landmarks.res": [
+      2742812,
+      "f51a377654cffb8d029e51da9b9f404ae27e4111c2d08e6f32b7315ef93df7dc"
+    ],
+    "trk17_markings.res": [
+      22263,
+      "5f9d1b5a7a132580c6f9634f18ed435e947ef81bf7b6a2de2a1bbd3d239165dd"
+    ],
+    "trk17_skyline.res": [
+      96227,
+      "bc4a3a48ada2fbf861c2fe22b644b7378c900c65886da4cbaac1b17121ba9ec8"
+    ],
+    "trk17_street.res": [
+      622447,
+      "9ed6af2f358cb3f2fe789e74a73d874a9218f494a02f618ae3f1c370d9c38432"
+    ],
+    "trk17_sun_dawn.res": [
+      455391,
+      "bd3206e9b6649a0539ba9c6e835c230fa6ed70ec129cb9b00e323dfc6986ec39"
+    ],
+    "trk17_sun_day.res": [
+      678885,
+      "137da35fced166134d100dda6a1e40f78fb87c1d6391750684c434dfb3fbdc0b"
+    ],
+    "trk17_sun_dusk.res": [
+      439812,
+      "7ceef090ce21e5ac472d78bcc91bb2d1a33b1ebe4a03d5ec291b34d31576c1a0"
+    ],
+    "trk17_terrain.res": [
+      3441816,
+      "0c472c48eabaa2a65aee36d1bfb3acfe4293c760b26fc9c4e5d9da80e5f80d5a"
+    ],
+    "trk17_understory.res": [
+      550725,
+      "e6c08c662bc6d57ec718ae8416d35e4833684b3a28d167300940116def5cd4ec"
+    ],
+    "trk17_woods.res": [
+      407886,
+      "0b5a6560e9b2e573537e0bc70f321965278b05f0d541b7a4f2ddc568c2da5648"
+    ]
+  },
+  "regenerated_identically": [
+    "terrain.npz",
+    "hills.npz",
+    "district.npz",
+    "landmarks.npz",
+    "trees.csv",
+    "understory.csv"
+  ],
+  "built_twice": {
+    "frontage.rgba": "a51544e341b81a960ba7d4ff95f2645fd3207e231738d10d0900f4dba61a68c6",
+    "skyline.rgba": "54dfde63ffb56c641a932477b7be950d05925efda03cfa23f1405a434fe24af9",
+    "district.hkm": "e739fb27f8b6073d5ed3a7edf194bfd517c6def2a0be92954967fa91e6300985"
+  },
+  "precommit_checks": {
+    "forest": {
+      "raw_sha256": "b32f5f3f90b4b0dc9f26f8eb97e6e7b60f4aeee1129b00f8f91dd87cd9a58bfa",
+      "records": [
+        "test_keep_high_trees_and_never_stack_two_stems_on_one_site (__main__.ForestEdgeTests.test_keep_high_trees_and_never_stack_two_stems_on_one_site) ... ok",
+        "test_level_and_reserved_space_override_the_registered_height (__main__.ForestEdgeTests.test_level_and_reserved_space_override_the_registered_height) ... ok",
+        "test_no_replacement_when_two_existing_trunks_are_too_close (__main__.ForestEdgeTests.test_no_replacement_when_two_existing_trunks_are_too_close) ... ok",
+        "test_offline_register_keeps_measured_scale_and_missing_levels (__main__.ForestEdgeTests.test_offline_register_keeps_measured_scale_and_missing_levels) ... ok",
+        "test_only_the_exposed_right_cut_loses_canopy (__main__.ForestEdgeTests.test_only_the_exposed_right_cut_loses_canopy) ... ok",
+        "Ran 5 tests in 0.080s",
+        "OK"
+      ]
+    },
+    "terrain": {
+      "raw_sha256": "7ba9964961da9b98af2827ee4dbea3f3339781c75a75d36c5b9d955afa271045",
+      "records": [
+        "test_c362_drain_bench_and_upper_batter (__main__.GeometryTests.test_c362_drain_bench_and_upper_batter) ... ok",
+        "test_clearance_checks_both_arms_of_a_switchback (__main__.GeometryTests.test_clearance_checks_both_arms_of_a_switchback) ... ok",
+        "test_clockwise_faces_and_material_splits_survive_welding (__main__.GeometryTests.test_clockwise_faces_and_material_splits_survive_welding) ... ok",
+        "test_cut_cannot_regrade_pavement_opposite_bank_or_next_site (__main__.GeometryTests.test_cut_cannot_regrade_pavement_opposite_bank_or_next_site) ... ok",
+        "test_downhill_root_buries_its_foot_without_moving_the_tree (__main__.GeometryTests.test_downhill_root_buries_its_foot_without_moving_the_tree) ... ok",
+        "test_high_tree_has_trunk_clearance_and_low_tree_must_fail (__main__.GeometryTests.test_high_tree_has_trunk_clearance_and_low_tree_must_fail) ... ok",
+        "test_middle_of_road_can_fail_even_when_all_four_corners_pass (__main__.GeometryTests.test_middle_of_road_can_fail_even_when_all_four_corners_pass) ... ok",
+        "test_only_district_can_carry_architecture_materials (__main__.GeometryTests.test_only_district_can_carry_architecture_materials) ... ok",
+        "test_projected_vertical_face_cannot_cross_road (__main__.GeometryTests.test_projected_vertical_face_cannot_cross_road) ... ok",
+        "test_retaining_finish_reserves_code_17_for_landmarks (__main__.GeometryTests.test_retaining_finish_reserves_code_17_for_landmarks) ... ok",
+        "test_rock_and_grass_share_continuous_inputs (__main__.GeometryTests.test_rock_and_grass_share_continuous_inputs) ... ok",
+        "test_wall_meets_low_point_between_end_supports (__main__.GeometryTests.test_wall_meets_low_point_between_end_supports) ... ok",
+        "Ran 12 tests in 0.209s",
+        "OK"
+      ]
+    },
+    "twisk": {
+      "raw_sha256": "a3ebb26dfd4f7278ffc65ce7c8743ded470ce3dcd08423f3fac9203cd6264060",
+      "records": [
+        "TWISK PROFILE reverse false casts 1232 missing 0 overhead 0 worst m 0.00031995654106",
+        "TWISK DRIVE reverse false at 6488 side -1.0 strike false hits 0 beyond old m 4.79676391283671 furthest 0.07539984703064 low kph 40.9307601928711 air 0 resets 0",
+        "TWISK DRIVE reverse false at 6488 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.14849474906921 low kph 49.4069972991943 air 0 resets 0",
+        "TWISK DRIVE reverse false at 4048 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.42199042320251 low kph 48.3137477874756 air 0 resets 0",
+        "TWISK DRIVE reverse false at 6488 side 1.0 strike false hits 0 beyond old m 4.79678964614868 furthest 0.0765194606781 low kph 40.9317867279053 air 0 resets 0",
+        "TWISK DRIVE reverse false at 6488 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.14640977859497 low kph 49.3564395904541 air 0 resets 0",
+        "TWISK DRIVE reverse false at 4048 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.45549443244934 low kph 49.0251537322998 air 0 resets 0",
+        "TWISK PROFILE reverse true casts 1232 missing 0 overhead 0 worst m 0.00031995654106",
+        "TWISK DRIVE reverse true at 6488 side -1.0 strike false hits 0 beyond old m 4.87367102305094 furthest 0.07766100883484 low kph 42.0084297180176 air 0 resets 0",
+        "TWISK DRIVE reverse true at 6488 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.14013054847717 low kph 51.0250980377197 air 0 resets 0",
+        "TWISK DRIVE reverse true at 4048 side -1.0 strike true hits 1 beyond old m 0.0 furthest -0.51647427558899 low kph 52.4469451904297 air 0 resets 0",
+        "TWISK DRIVE reverse true at 6488 side 1.0 strike false hits 0 beyond old m 4.87370802561442 furthest 0.07595035552978 low kph 42.0084743499756 air 0 resets 0",
+        "TWISK DRIVE reverse true at 6488 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.14259627342224 low kph 51.0786529541016 air 0 resets 0",
+        "TWISK DRIVE reverse true at 4048 side 1.0 strike true hits 1 beyond old m 0.0 furthest -0.27857425689697 low kph 51.0493572235107 air 0 resets 0",
+        "TWISK edge errors 0"
+      ]
+    },
+    "hk-day-17": {
+      "raw_sha256": "fe6d8387213e8e7fd86362c0f56f80df0e36c8088ac4073d79d9ac545389cf0b",
+      "records": [
+        "GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "SCENE TRK-17 reverse false lamps 380 districts 122 landmarks 78",
+        "NARROWEST TRK-17 at 3686.12331457308",
+        "RUN TRK-17 gt time 454766 valid true splits [154266, 300950] hits 0 resets 0 max step 1 min lateral margin 2.02079835414886",
+        "GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "SCENE TRK-17 reverse true lamps 386 districts 122 landmarks 78",
+        "NARROWEST TRK-17-REV at 8546.28590513879",
+        "RUN TRK-17-REV gt time 455016 valid true splits [160200, 306100] hits 0 resets 0 max step 1 min lateral margin 1.88613286495209",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-rain-17": {
+      "raw_sha256": "7788d4b213928ef40a43d40bf940c641193fa2f5cc69073bbc14fb0528ebc09c",
+      "records": [
+        "GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "SCENE TRK-17 reverse false lamps 378 districts 122 landmarks 78",
+        "NARROWEST TRK-17 at 3686.12331457308",
+        "RUN TRK-17 gt time 456233 valid true splits [155050, 302233] hits 0 resets 0 max step 1 min lateral margin 2.1078174996376",
+        "GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "SCENE TRK-17 reverse true lamps 385 districts 122 landmarks 78",
+        "NARROWEST TRK-17-REV at 8546.28590513879",
+        "RUN TRK-17-REV gt time 456499 valid true splits [161200, 307433] hits 0 resets 0 max step 1 min lateral margin 1.99900707483292",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-gl-day": {
+      "raw_sha256": "9a7fddc7d0ea37bf3a5e6ed28745616d8db537aa90fbfaaecfbb39ae335a0b55",
+      "records": [
+        "OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M6",
+        "GEOMETRY TRK-16 reverse false road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "READBACK mounted lamps 64",
+        "SCENE TRK-16 reverse false lamps 64 districts 61 landmarks 11",
+        "GEOMETRY TRK-16 reverse true road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "READBACK mounted lamps 64",
+        "SCENE TRK-16 reverse true lamps 64 districts 61 landmarks 11",
+        "GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 380",
+        "SCENE TRK-17 reverse false lamps 380 districts 122 landmarks 78",
+        "GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 386",
+        "SCENE TRK-17 reverse true lamps 386 districts 122 landmarks 78",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-gl-rain": {
+      "raw_sha256": "06bbc054aaa6d82f26924fbef87300a435b23b6bbcf2569e4dfe76af466d5bd7",
+      "records": [
+        "OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M6",
+        "GEOMETRY TRK-16 reverse false road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "READBACK mounted lamps 63",
+        "SCENE TRK-16 reverse false lamps 63 districts 61 landmarks 11",
+        "GEOMETRY TRK-16 reverse true road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "READBACK mounted lamps 65",
+        "SCENE TRK-16 reverse true lamps 65 districts 61 landmarks 11",
+        "GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 378",
+        "SCENE TRK-17 reverse false lamps 378 districts 122 landmarks 78",
+        "GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 385",
+        "SCENE TRK-17 reverse true lamps 385 districts 122 landmarks 78",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-gl-dawn17": {
+      "raw_sha256": "bee2091e9959ee97bd775bc77bf81a611116a8aec1942407bbefcac22c78d9ad",
+      "records": [
+        "OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M6",
+        "GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 380",
+        "SCENE TRK-17 reverse false lamps 380 districts 122 landmarks 78",
+        "GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 386",
+        "SCENE TRK-17 reverse true lamps 386 districts 122 landmarks 78",
+        "HONG KONG errors 0"
+      ]
+    },
+    "resources": {
+      "raw_sha256": "410d8375d72d15c8b62c62c030c4a6726f67ea6eaa84a0d92d284fefda488555",
+      "records": [
+        "TwiskBroadleaf instances 9783 triangles 410 wind radius/width 0.60101342664784 branch floor 0.20703826071925 missing 0",
+        "TwiskBrush instances 13919 triangles 64 wind radius/width 0.60566630227055 branch floor 0.0 missing 0",
+        "TWISK RESOURCES errors 0"
+      ]
+    },
+    "solar": {
+      "raw_sha256": "c41b7ad6fbbfdfb0ecaa572484fcb80453b065b5bd41009127bda851aa7d12f1",
+      "records": [
+        "76.7 %",
+        "trk16 road casters 248 trees plus city and terrain",
+        "trk17 road casters 9783 trees plus city and terrain",
+        "Sunlight geometry for 2 courses",
+        "trk16 64% 91% 88%",
+        "trk17 38% 81% 83%",
+        "Sunlight packed for 2 courses"
+      ]
+    }
+  },
+  "font": {
+    "before": {
+      "bytes": 259216,
+      "missing": "亭修倉倫利南口咸園坳塘外學宅官寶崎崗川巴帽座彌思戶拿敦暢曹村松板梳汐江漁漆潭澗濱灣產田町看石神科竹維翁芝英葡誼遊雄雷霞飯館馬龍",
+      "missing_count": 63,
+      "cmaps": 2
+    },
+    "after": {
+      "bytes": 278076,
+      "missing": "",
+      "missing_count": 0,
+      "cmaps": 2,
+      "added": 63
+    }
+  }
+}

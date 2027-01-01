@@ -1,0 +1,10 @@
+{
+  "failures": [],
+  "notes": [
+    "NORMAL rival, unopposed lap on TRK-02: 71.55 s (gold target 67.98 s)",
+    "player (autopilot, budget 9.0) vs EASY: won by 5.53 s",
+    "duel retry legacy=true, sector deltas [] ms",
+    "duel retry legacy=false, sector deltas [1566, 1717, 1567] ms"
+  ],
+  "pass": true
+}

@@ -1,0 +1,2728 @@
+{
+  "webkit/a1": {
+    "raw_sha256": "3998e7e4c43918dc5c6d73ecd5bac64e99f3a090225084507b0d924a6ba01e3e",
+    "host_sha256": "090f7ca99696501b39c02dadbcea4a9ed752d51e2f9d763c3b0e1a9a39860d71",
+    "frames": 27246,
+    "over50": [
+      {
+        "progress": 0.2995,
+        "end_ms": 140258,
+        "frame_ms": 310,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 140406,
+            "interval_ms": 1004,
+            "idle_pct": 24.6,
+            "compressions": 111588,
+            "decompressions": 50287,
+            "swapins": 20259,
+            "swapouts": 0,
+            "pageouts": 119
+          }
+        ]
+      },
+      {
+        "progress": 0.2995,
+        "end_ms": 140342,
+        "frame_ms": 62,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 140406,
+            "interval_ms": 1004,
+            "idle_pct": 24.6,
+            "compressions": 111588,
+            "decompressions": 50287,
+            "swapins": 20259,
+            "swapouts": 0,
+            "pageouts": 119
+          }
+        ]
+      },
+      {
+        "progress": 0.3577,
+        "end_ms": 165574,
+        "frame_ms": 564,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 165573,
+            "interval_ms": 1005,
+            "idle_pct": 28.9,
+            "compressions": 47968,
+            "decompressions": 50506,
+            "swapins": 865,
+            "swapouts": 0,
+            "pageouts": 23
+          },
+          {
+            "sample_end_ms": 166586,
+            "interval_ms": 1013,
+            "idle_pct": 10.9,
+            "compressions": 114533,
+            "decompressions": 84013,
+            "swapins": 1630,
+            "swapouts": 0,
+            "pageouts": 459
+          }
+        ]
+      },
+      {
+        "progress": 0.3586,
+        "end_ms": 165712,
+        "frame_ms": 82,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 166586,
+            "interval_ms": 1013,
+            "idle_pct": 10.9,
+            "compressions": 114533,
+            "decompressions": 84013,
+            "swapins": 1630,
+            "swapouts": 0,
+            "pageouts": 459
+          }
+        ]
+      },
+      {
+        "progress": 0.374,
+        "end_ms": 170680,
+        "frame_ms": 59,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 171619,
+            "interval_ms": 1010,
+            "idle_pct": 32.9,
+            "compressions": 34284,
+            "decompressions": 13629,
+            "swapins": 729,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      }
+    ]
+  },
+  "webkit/a2": {
+    "raw_sha256": "7c034823d2c267daeb2206e03af3633f161141541ae918367de420c1c5521520",
+    "host_sha256": "0710df9677efb5809401c2e1d7fe9acb86486573032ca9bc996c5890f4f584b8",
+    "frames": 27277,
+    "over50": []
+  },
+  "webkit/b1": {
+    "raw_sha256": "c9bad4b1c318a1fab35e3e4621dc59ad1af1ced7b9450cb14565c89134a374ed",
+    "host_sha256": "fb8c0070cfcdf615ff532a211c41ac986d15d3b5b994baa4eedbc069397a59e1",
+    "frames": 27260,
+    "over50": [
+      {
+        "progress": 0.4791,
+        "end_ms": 215214,
+        "frame_ms": 66,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 216025,
+            "interval_ms": 1010,
+            "idle_pct": 76.8,
+            "compressions": 0,
+            "decompressions": 843,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.707,
+        "end_ms": 321445,
+        "frame_ms": 173,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 321631,
+            "interval_ms": 1007,
+            "idle_pct": 50.1,
+            "compressions": 22623,
+            "decompressions": 10700,
+            "swapins": 1120,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.7829,
+        "end_ms": 359658,
+        "frame_ms": 55,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 359819,
+            "interval_ms": 1002,
+            "idle_pct": 55.8,
+            "compressions": 16490,
+            "decompressions": 14657,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.9373,
+        "end_ms": 434375,
+        "frame_ms": 71,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 435197,
+            "interval_ms": 1001,
+            "idle_pct": 63.9,
+            "compressions": 19958,
+            "decompressions": 21562,
+            "swapins": 4,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      }
+    ]
+  },
+  "webkit/b2": {
+    "raw_sha256": "a005ad3716cab008588fd23cd3754bb54fb2e56340b8dbd18d7507ecd75a7d75",
+    "host_sha256": "aacf2c59d918ae4f6ac1dd12a80e172d0bb8f63f1bc535a47c1ca1c5ffa85aa4",
+    "frames": 27276,
+    "over50": []
+  },
+  "chromium/a1": {
+    "raw_sha256": "cdea01b3694a3691af6a52da5c8cee0173b497c59a28fdc01b3f00734a6dd7e5",
+    "host_sha256": "14798411d481d7dbfb51c9211e821115cfa8fc4b9aaba45b8bd5dc81157b6e9e",
+    "frames": 27013,
+    "over50": [
+      {
+        "progress": 0.4496,
+        "end_ms": 205490.5,
+        "frame_ms": 112.7,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 205782.39990234375,
+            "interval_ms": 1011.0,
+            "idle_pct": 8.8,
+            "compressions": 471083,
+            "decompressions": 112757,
+            "swapins": 12,
+            "swapouts": 3312,
+            "pageouts": 8
+          }
+        ]
+      },
+      {
+        "progress": 0.4496,
+        "end_ms": 205582.8,
+        "frame_ms": 92.3,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 205782.39990234375,
+            "interval_ms": 1011.0,
+            "idle_pct": 8.8,
+            "compressions": 471083,
+            "decompressions": 112757,
+            "swapins": 12,
+            "swapouts": 3312,
+            "pageouts": 8
+          }
+        ]
+      },
+      {
+        "progress": 0.4513,
+        "end_ms": 206209.3,
+        "frame_ms": 69.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 206792.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.0,
+            "compressions": 110711,
+            "decompressions": 85476,
+            "swapins": 28,
+            "swapouts": 22720,
+            "pageouts": 19
+          }
+        ]
+      },
+      {
+        "progress": 0.4513,
+        "end_ms": 206286.1,
+        "frame_ms": 76.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 206792.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.0,
+            "compressions": 110711,
+            "decompressions": 85476,
+            "swapins": 28,
+            "swapouts": 22720,
+            "pageouts": 19
+          }
+        ]
+      },
+      {
+        "progress": 0.452,
+        "end_ms": 206637.4,
+        "frame_ms": 61.3,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 206792.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.0,
+            "compressions": 110711,
+            "decompressions": 85476,
+            "swapins": 28,
+            "swapouts": 22720,
+            "pageouts": 19
+          }
+        ]
+      },
+      {
+        "progress": 0.4541,
+        "end_ms": 207288.1,
+        "frame_ms": 54.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 207801.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 27126,
+            "decompressions": 31184,
+            "swapins": 8,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.4548,
+        "end_ms": 207462.2,
+        "frame_ms": 51.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 207801.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 27126,
+            "decompressions": 31184,
+            "swapins": 8,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.5072,
+        "end_ms": 227678.6,
+        "frame_ms": 101.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 227897.39990234375,
+            "interval_ms": 1001.0,
+            "idle_pct": 4.1,
+            "compressions": 291768,
+            "decompressions": 60948,
+            "swapins": 4,
+            "swapouts": 0,
+            "pageouts": 15
+          }
+        ]
+      },
+      {
+        "progress": 0.5079,
+        "end_ms": 227774.4,
+        "frame_ms": 95.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 227897.39990234375,
+            "interval_ms": 1001.0,
+            "idle_pct": 4.1,
+            "compressions": 291768,
+            "decompressions": 60948,
+            "swapins": 4,
+            "swapouts": 0,
+            "pageouts": 15
+          }
+        ]
+      },
+      {
+        "progress": 0.5079,
+        "end_ms": 227911.9,
+        "frame_ms": 85.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 227897.39990234375,
+            "interval_ms": 1001.0,
+            "idle_pct": 4.1,
+            "compressions": 291768,
+            "decompressions": 60948,
+            "swapins": 4,
+            "swapouts": 0,
+            "pageouts": 15
+          },
+          {
+            "sample_end_ms": 228905.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 0.0,
+            "compressions": 89865,
+            "decompressions": 59727,
+            "swapins": 32,
+            "swapouts": 0,
+            "pageouts": 28
+          }
+        ]
+      },
+      {
+        "progress": 0.5079,
+        "end_ms": 228003.7,
+        "frame_ms": 91.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 228905.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 0.0,
+            "compressions": 89865,
+            "decompressions": 59727,
+            "swapins": 32,
+            "swapouts": 0,
+            "pageouts": 28
+          }
+        ]
+      },
+      {
+        "progress": 0.5443,
+        "end_ms": 249307.7,
+        "frame_ms": 99.7,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 250062.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 3.5,
+            "compressions": 197013,
+            "decompressions": 142023,
+            "swapins": 28,
+            "swapouts": 13512,
+            "pageouts": 53
+          }
+        ]
+      },
+      {
+        "progress": 0.5448,
+        "end_ms": 249410.6,
+        "frame_ms": 102.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 250062.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 3.5,
+            "compressions": 197013,
+            "decompressions": 142023,
+            "swapins": 28,
+            "swapouts": 13512,
+            "pageouts": 53
+          }
+        ]
+      },
+      {
+        "progress": 0.5455,
+        "end_ms": 249638.5,
+        "frame_ms": 56.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 250062.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 3.5,
+            "compressions": 197013,
+            "decompressions": 142023,
+            "swapins": 28,
+            "swapouts": 13512,
+            "pageouts": 53
+          }
+        ]
+      },
+      {
+        "progress": 0.5455,
+        "end_ms": 249724.1,
+        "frame_ms": 75.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 250062.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 3.5,
+            "compressions": 197013,
+            "decompressions": 142023,
+            "swapins": 28,
+            "swapouts": 13512,
+            "pageouts": 53
+          }
+        ]
+      },
+      {
+        "progress": 0.5455,
+        "end_ms": 249820.5,
+        "frame_ms": 96.4,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 250062.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 3.5,
+            "compressions": 197013,
+            "decompressions": 142023,
+            "swapins": 28,
+            "swapouts": 13512,
+            "pageouts": 53
+          }
+        ]
+      },
+      {
+        "progress": 0.5455,
+        "end_ms": 249886,
+        "frame_ms": 65.5,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 250062.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 3.5,
+            "compressions": 197013,
+            "decompressions": 142023,
+            "swapins": 28,
+            "swapouts": 13512,
+            "pageouts": 53
+          }
+        ]
+      },
+      {
+        "progress": 0.546,
+        "end_ms": 250112.1,
+        "frame_ms": 86.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 250062.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 3.5,
+            "compressions": 197013,
+            "decompressions": 142023,
+            "swapins": 28,
+            "swapouts": 13512,
+            "pageouts": 53
+          },
+          {
+            "sample_end_ms": 251065.39990234375,
+            "interval_ms": 1003.0,
+            "idle_pct": 0.0,
+            "compressions": 115423,
+            "decompressions": 68540,
+            "swapins": 56,
+            "swapouts": 0,
+            "pageouts": 7
+          }
+        ]
+      },
+      {
+        "progress": 0.5467,
+        "end_ms": 250411.3,
+        "frame_ms": 67.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 251065.39990234375,
+            "interval_ms": 1003.0,
+            "idle_pct": 0.0,
+            "compressions": 115423,
+            "decompressions": 68540,
+            "swapins": 56,
+            "swapouts": 0,
+            "pageouts": 7
+          }
+        ]
+      },
+      {
+        "progress": 0.6235,
+        "end_ms": 282292.8,
+        "frame_ms": 185.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 282234.39990234375,
+            "interval_ms": 1006.0,
+            "idle_pct": 0.8,
+            "compressions": 241476,
+            "decompressions": 74171,
+            "swapins": 37,
+            "swapouts": 17196,
+            "pageouts": 15
+          },
+          {
+            "sample_end_ms": 283236.39990234375,
+            "interval_ms": 1002.0,
+            "idle_pct": 1.7,
+            "compressions": 147678,
+            "decompressions": 132671,
+            "swapins": 167,
+            "swapouts": 23888,
+            "pageouts": 128
+          }
+        ]
+      },
+      {
+        "progress": 0.6235,
+        "end_ms": 282478.3,
+        "frame_ms": 185.5,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 283236.39990234375,
+            "interval_ms": 1002.0,
+            "idle_pct": 1.7,
+            "compressions": 147678,
+            "decompressions": 132671,
+            "swapins": 167,
+            "swapouts": 23888,
+            "pageouts": 128
+          }
+        ]
+      },
+      {
+        "progress": 0.6235,
+        "end_ms": 282561.7,
+        "frame_ms": 53,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 283236.39990234375,
+            "interval_ms": 1002.0,
+            "idle_pct": 1.7,
+            "compressions": 147678,
+            "decompressions": 132671,
+            "swapins": 167,
+            "swapouts": 23888,
+            "pageouts": 128
+          }
+        ]
+      },
+      {
+        "progress": 0.6242,
+        "end_ms": 282621.7,
+        "frame_ms": 60,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 283236.39990234375,
+            "interval_ms": 1002.0,
+            "idle_pct": 1.7,
+            "compressions": 147678,
+            "decompressions": 132671,
+            "swapins": 167,
+            "swapouts": 23888,
+            "pageouts": 128
+          }
+        ]
+      },
+      {
+        "progress": 0.6485,
+        "end_ms": 294185.6,
+        "frame_ms": 93.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 294303.39990234375,
+            "interval_ms": 1001.0,
+            "idle_pct": 4.1,
+            "compressions": 301562,
+            "decompressions": 63600,
+            "swapins": 324,
+            "swapouts": 11112,
+            "pageouts": 89
+          }
+        ]
+      },
+      {
+        "progress": 0.6485,
+        "end_ms": 294410,
+        "frame_ms": 224.4,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 294303.39990234375,
+            "interval_ms": 1001.0,
+            "idle_pct": 4.1,
+            "compressions": 301562,
+            "decompressions": 63600,
+            "swapins": 324,
+            "swapouts": 11112,
+            "pageouts": 89
+          },
+          {
+            "sample_end_ms": 295313.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.1,
+            "compressions": 117748,
+            "decompressions": 112946,
+            "swapins": 980,
+            "swapouts": 16724,
+            "pageouts": 43
+          }
+        ]
+      },
+      {
+        "progress": 0.6495,
+        "end_ms": 295032.3,
+        "frame_ms": 76.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 295313.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.1,
+            "compressions": 117748,
+            "decompressions": 112946,
+            "swapins": 980,
+            "swapouts": 16724,
+            "pageouts": 43
+          }
+        ]
+      },
+      {
+        "progress": 0.6495,
+        "end_ms": 295119.4,
+        "frame_ms": 87.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 295313.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.1,
+            "compressions": 117748,
+            "decompressions": 112946,
+            "swapins": 980,
+            "swapouts": 16724,
+            "pageouts": 43
+          }
+        ]
+      },
+      {
+        "progress": 0.6495,
+        "end_ms": 295178.7,
+        "frame_ms": 59.3,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 295313.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.1,
+            "compressions": 117748,
+            "decompressions": 112946,
+            "swapins": 980,
+            "swapouts": 16724,
+            "pageouts": 43
+          }
+        ]
+      },
+      {
+        "progress": 0.6495,
+        "end_ms": 295268.2,
+        "frame_ms": 89.5,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 295313.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.1,
+            "compressions": 117748,
+            "decompressions": 112946,
+            "swapins": 980,
+            "swapouts": 16724,
+            "pageouts": 43
+          }
+        ]
+      },
+      {
+        "progress": 0.65,
+        "end_ms": 295468.3,
+        "frame_ms": 66.7,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 296322.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 116481,
+            "decompressions": 75357,
+            "swapins": 1099,
+            "swapouts": 11948,
+            "pageouts": 2
+          }
+        ]
+      },
+      {
+        "progress": 0.6509,
+        "end_ms": 295946.1,
+        "frame_ms": 72.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 296322.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 116481,
+            "decompressions": 75357,
+            "swapins": 1099,
+            "swapouts": 11948,
+            "pageouts": 2
+          }
+        ]
+      },
+      {
+        "progress": 0.6509,
+        "end_ms": 296000.4,
+        "frame_ms": 54.3,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 296322.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 116481,
+            "decompressions": 75357,
+            "swapins": 1099,
+            "swapouts": 11948,
+            "pageouts": 2
+          }
+        ]
+      },
+      {
+        "progress": 0.6509,
+        "end_ms": 296090.2,
+        "frame_ms": 89.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 296322.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 116481,
+            "decompressions": 75357,
+            "swapins": 1099,
+            "swapouts": 11948,
+            "pageouts": 2
+          }
+        ]
+      },
+      {
+        "progress": 0.6514,
+        "end_ms": 296149.1,
+        "frame_ms": 58.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 296322.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 116481,
+            "decompressions": 75357,
+            "swapins": 1099,
+            "swapouts": 11948,
+            "pageouts": 2
+          }
+        ]
+      },
+      {
+        "progress": 0.653,
+        "end_ms": 296999.5,
+        "frame_ms": 66.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 297332.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.2,
+            "compressions": 170409,
+            "decompressions": 128322,
+            "swapins": 595,
+            "swapouts": 14336,
+            "pageouts": 10
+          }
+        ]
+      },
+      {
+        "progress": 0.653,
+        "end_ms": 297092.9,
+        "frame_ms": 93.4,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 297332.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.2,
+            "compressions": 170409,
+            "decompressions": 128322,
+            "swapins": 595,
+            "swapouts": 14336,
+            "pageouts": 10
+          }
+        ]
+      },
+      {
+        "progress": 0.6544,
+        "end_ms": 297943.7,
+        "frame_ms": 82.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 298342.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.0,
+            "compressions": 152826,
+            "decompressions": 128844,
+            "swapins": 1366,
+            "swapouts": 6600,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.655,
+        "end_ms": 298032.3,
+        "frame_ms": 88.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 298342.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.0,
+            "compressions": 152826,
+            "decompressions": 128844,
+            "swapins": 1366,
+            "swapouts": 6600,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.655,
+        "end_ms": 298098.7,
+        "frame_ms": 66.4,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 298342.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 0.0,
+            "compressions": 152826,
+            "decompressions": 128844,
+            "swapins": 1366,
+            "swapouts": 6600,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.6555,
+        "end_ms": 298535.1,
+        "frame_ms": 88.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 299349.39990234375,
+            "interval_ms": 1007.0,
+            "idle_pct": 0.0,
+            "compressions": 182621,
+            "decompressions": 141036,
+            "swapins": 1129,
+            "swapouts": 17820,
+            "pageouts": 6
+          }
+        ]
+      },
+      {
+        "progress": 0.6578,
+        "end_ms": 299523.3,
+        "frame_ms": 63.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 300356.39990234375,
+            "interval_ms": 1007.0,
+            "idle_pct": 0.0,
+            "compressions": 145622,
+            "decompressions": 112181,
+            "swapins": 1663,
+            "swapouts": 7368,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.6592,
+        "end_ms": 300066.3,
+        "frame_ms": 70.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 300356.39990234375,
+            "interval_ms": 1007.0,
+            "idle_pct": 0.0,
+            "compressions": 145622,
+            "decompressions": 112181,
+            "swapins": 1663,
+            "swapouts": 7368,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.6604,
+        "end_ms": 300522.1,
+        "frame_ms": 62,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 301364.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 0.0,
+            "compressions": 188519,
+            "decompressions": 157900,
+            "swapins": 1441,
+            "swapouts": 15172,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.6604,
+        "end_ms": 300582.2,
+        "frame_ms": 60.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 301364.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 0.0,
+            "compressions": 188519,
+            "decompressions": 157900,
+            "swapins": 1441,
+            "swapouts": 15172,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.6634,
+        "end_ms": 301864,
+        "frame_ms": 76.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 302372.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 0.0,
+            "compressions": 110449,
+            "decompressions": 120158,
+            "swapins": 2012,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.6639,
+        "end_ms": 302059.5,
+        "frame_ms": 54.4,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 302372.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 0.0,
+            "compressions": 110449,
+            "decompressions": 120158,
+            "swapins": 2012,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.6766,
+        "end_ms": 308207,
+        "frame_ms": 296.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 308430.39990234375,
+            "interval_ms": 1011.0,
+            "idle_pct": 5.4,
+            "compressions": 397658,
+            "decompressions": 216987,
+            "swapins": 2679,
+            "swapouts": 70364,
+            "pageouts": 87
+          }
+        ]
+      },
+      {
+        "progress": 0.6766,
+        "end_ms": 308331.6,
+        "frame_ms": 124.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 308430.39990234375,
+            "interval_ms": 1011.0,
+            "idle_pct": 5.4,
+            "compressions": 397658,
+            "decompressions": 216987,
+            "swapins": 2679,
+            "swapouts": 70364,
+            "pageouts": 87
+          }
+        ]
+      },
+      {
+        "progress": 0.6806,
+        "end_ms": 310639.6,
+        "frame_ms": 64.3,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 311457.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.8,
+            "compressions": 360573,
+            "decompressions": 268588,
+            "swapins": 7138,
+            "swapouts": 35532,
+            "pageouts": 37
+          }
+        ]
+      },
+      {
+        "progress": 0.6848,
+        "end_ms": 313308.4,
+        "frame_ms": 112.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 313471.39990234375,
+            "interval_ms": 1007.0,
+            "idle_pct": 1.2,
+            "compressions": 207482,
+            "decompressions": 119465,
+            "swapins": 7527,
+            "swapouts": 12148,
+            "pageouts": 66
+          }
+        ]
+      },
+      {
+        "progress": 0.6853,
+        "end_ms": 313427.4,
+        "frame_ms": 119,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 313471.39990234375,
+            "interval_ms": 1007.0,
+            "idle_pct": 1.2,
+            "compressions": 207482,
+            "decompressions": 119465,
+            "swapins": 7527,
+            "swapouts": 12148,
+            "pageouts": 66
+          }
+        ]
+      },
+      {
+        "progress": 0.7472,
+        "end_ms": 342282.7,
+        "frame_ms": 183.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 342666.39990234375,
+            "interval_ms": 1014.0,
+            "idle_pct": 3.9,
+            "compressions": 187890,
+            "decompressions": 63585,
+            "swapins": 227,
+            "swapouts": 0,
+            "pageouts": 63
+          }
+        ]
+      },
+      {
+        "progress": 0.7472,
+        "end_ms": 342405.6,
+        "frame_ms": 86.5,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 342666.39990234375,
+            "interval_ms": 1014.0,
+            "idle_pct": 3.9,
+            "compressions": 187890,
+            "decompressions": 63585,
+            "swapins": 227,
+            "swapouts": 0,
+            "pageouts": 63
+          }
+        ]
+      },
+      {
+        "progress": 0.7479,
+        "end_ms": 342660.7,
+        "frame_ms": 72.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 342666.39990234375,
+            "interval_ms": 1014.0,
+            "idle_pct": 3.9,
+            "compressions": 187890,
+            "decompressions": 63585,
+            "swapins": 227,
+            "swapouts": 0,
+            "pageouts": 63
+          }
+        ]
+      },
+      {
+        "progress": 0.7479,
+        "end_ms": 342762.5,
+        "frame_ms": 101.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 342666.39990234375,
+            "interval_ms": 1014.0,
+            "idle_pct": 3.9,
+            "compressions": 187890,
+            "decompressions": 63585,
+            "swapins": 227,
+            "swapouts": 0,
+            "pageouts": 63
+          },
+          {
+            "sample_end_ms": 343674.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 0.0,
+            "compressions": 54852,
+            "decompressions": 26493,
+            "swapins": 164,
+            "swapouts": 0,
+            "pageouts": 5
+          }
+        ]
+      },
+      {
+        "progress": 0.7486,
+        "end_ms": 342865.2,
+        "frame_ms": 102.7,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 343674.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 0.0,
+            "compressions": 54852,
+            "decompressions": 26493,
+            "swapins": 164,
+            "swapouts": 0,
+            "pageouts": 5
+          }
+        ]
+      },
+      {
+        "progress": 0.7491,
+        "end_ms": 343239.9,
+        "frame_ms": 76.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 343674.39990234375,
+            "interval_ms": 1008.0,
+            "idle_pct": 0.0,
+            "compressions": 54852,
+            "decompressions": 26493,
+            "swapins": 164,
+            "swapouts": 0,
+            "pageouts": 5
+          }
+        ]
+      },
+      {
+        "progress": 0.7514,
+        "end_ms": 344191.5,
+        "frame_ms": 51.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 344675.39990234375,
+            "interval_ms": 1001.0,
+            "idle_pct": 0.0,
+            "compressions": 58762,
+            "decompressions": 42987,
+            "swapins": 282,
+            "swapouts": 0,
+            "pageouts": 7
+          }
+        ]
+      },
+      {
+        "progress": 0.7523,
+        "end_ms": 344755.9,
+        "frame_ms": 51.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 345679.39990234375,
+            "interval_ms": 1004.0,
+            "idle_pct": 0.1,
+            "compressions": 148777,
+            "decompressions": 113468,
+            "swapins": 303,
+            "swapouts": 0,
+            "pageouts": 25
+          }
+        ]
+      },
+      {
+        "progress": 0.7535,
+        "end_ms": 345637.5,
+        "frame_ms": 65.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 345679.39990234375,
+            "interval_ms": 1004.0,
+            "idle_pct": 0.1,
+            "compressions": 148777,
+            "decompressions": 113468,
+            "swapins": 303,
+            "swapouts": 0,
+            "pageouts": 25
+          }
+        ]
+      },
+      {
+        "progress": 0.754,
+        "end_ms": 345721.6,
+        "frame_ms": 84.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 345679.39990234375,
+            "interval_ms": 1004.0,
+            "idle_pct": 0.1,
+            "compressions": 148777,
+            "decompressions": 113468,
+            "swapins": 303,
+            "swapouts": 0,
+            "pageouts": 25
+          },
+          {
+            "sample_end_ms": 346688.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 183398,
+            "decompressions": 140897,
+            "swapins": 343,
+            "swapouts": 0,
+            "pageouts": 13
+          }
+        ]
+      },
+      {
+        "progress": 0.7976,
+        "end_ms": 369209.7,
+        "frame_ms": 71.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 369815.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 6.7,
+            "compressions": 269228,
+            "decompressions": 72201,
+            "swapins": 175,
+            "swapouts": 0,
+            "pageouts": 5
+          }
+        ]
+      },
+      {
+        "progress": 0.7976,
+        "end_ms": 369267.3,
+        "frame_ms": 57.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 369815.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 6.7,
+            "compressions": 269228,
+            "decompressions": 72201,
+            "swapins": 175,
+            "swapouts": 0,
+            "pageouts": 5
+          }
+        ]
+      },
+      {
+        "progress": 0.7981,
+        "end_ms": 369580.5,
+        "frame_ms": 93.7,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 369815.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 6.7,
+            "compressions": 269228,
+            "decompressions": 72201,
+            "swapins": 175,
+            "swapouts": 0,
+            "pageouts": 5
+          }
+        ]
+      },
+      {
+        "progress": 0.7981,
+        "end_ms": 369685.8,
+        "frame_ms": 105.3,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 369815.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 6.7,
+            "compressions": 269228,
+            "decompressions": 72201,
+            "swapins": 175,
+            "swapouts": 0,
+            "pageouts": 5
+          }
+        ]
+      },
+      {
+        "progress": 0.7988,
+        "end_ms": 369766,
+        "frame_ms": 80.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 369815.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 6.7,
+            "compressions": 269228,
+            "decompressions": 72201,
+            "swapins": 175,
+            "swapouts": 0,
+            "pageouts": 5
+          }
+        ]
+      },
+      {
+        "progress": 0.7988,
+        "end_ms": 369927.5,
+        "frame_ms": 72.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 370824.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 33708,
+            "decompressions": 42236,
+            "swapins": 105,
+            "swapouts": 0,
+            "pageouts": 72
+          }
+        ]
+      },
+      {
+        "progress": 0.7995,
+        "end_ms": 370105.2,
+        "frame_ms": 66.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 370824.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 33708,
+            "decompressions": 42236,
+            "swapins": 105,
+            "swapouts": 0,
+            "pageouts": 72
+          }
+        ]
+      },
+      {
+        "progress": 0.7995,
+        "end_ms": 370187.6,
+        "frame_ms": 82.4,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 370824.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 33708,
+            "decompressions": 42236,
+            "swapins": 105,
+            "swapouts": 0,
+            "pageouts": 72
+          }
+        ]
+      },
+      {
+        "progress": 0.7995,
+        "end_ms": 370281.9,
+        "frame_ms": 94.3,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 370824.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 33708,
+            "decompressions": 42236,
+            "swapins": 105,
+            "swapouts": 0,
+            "pageouts": 72
+          }
+        ]
+      },
+      {
+        "progress": 0.8004,
+        "end_ms": 370375.3,
+        "frame_ms": 93.4,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 370824.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 33708,
+            "decompressions": 42236,
+            "swapins": 105,
+            "swapouts": 0,
+            "pageouts": 72
+          }
+        ]
+      },
+      {
+        "progress": 0.8004,
+        "end_ms": 370588.2,
+        "frame_ms": 80.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 370824.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 33708,
+            "decompressions": 42236,
+            "swapins": 105,
+            "swapouts": 0,
+            "pageouts": 72
+          }
+        ]
+      },
+      {
+        "progress": 0.8011,
+        "end_ms": 370675.1,
+        "frame_ms": 86.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 370824.39990234375,
+            "interval_ms": 1009.0,
+            "idle_pct": 0.0,
+            "compressions": 33708,
+            "decompressions": 42236,
+            "swapins": 105,
+            "swapouts": 0,
+            "pageouts": 72
+          }
+        ]
+      },
+      {
+        "progress": 0.802,
+        "end_ms": 371087.4,
+        "frame_ms": 100.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 371829.39990234375,
+            "interval_ms": 1005.0,
+            "idle_pct": 0.0,
+            "compressions": 0,
+            "decompressions": 20400,
+            "swapins": 1486,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.802,
+        "end_ms": 371173,
+        "frame_ms": 85.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 371829.39990234375,
+            "interval_ms": 1005.0,
+            "idle_pct": 0.0,
+            "compressions": 0,
+            "decompressions": 20400,
+            "swapins": 1486,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.8029,
+        "end_ms": 371233.5,
+        "frame_ms": 60.5,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 371829.39990234375,
+            "interval_ms": 1005.0,
+            "idle_pct": 0.0,
+            "compressions": 0,
+            "decompressions": 20400,
+            "swapins": 1486,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.8036,
+        "end_ms": 371496.5,
+        "frame_ms": 60.7,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 371829.39990234375,
+            "interval_ms": 1005.0,
+            "idle_pct": 0.0,
+            "compressions": 0,
+            "decompressions": 20400,
+            "swapins": 1486,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.8043,
+        "end_ms": 371875.6,
+        "frame_ms": 63.5,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 371829.39990234375,
+            "interval_ms": 1005.0,
+            "idle_pct": 0.0,
+            "compressions": 0,
+            "decompressions": 20400,
+            "swapins": 1486,
+            "swapouts": 0,
+            "pageouts": 0
+          },
+          {
+            "sample_end_ms": 372835.39990234375,
+            "interval_ms": 1006.0,
+            "idle_pct": 0.0,
+            "compressions": 12337,
+            "decompressions": 14105,
+            "swapins": 1807,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.8052,
+        "end_ms": 372487.5,
+        "frame_ms": 567.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 2,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 372835.39990234375,
+            "interval_ms": 1006.0,
+            "idle_pct": 0.0,
+            "compressions": 12337,
+            "decompressions": 14105,
+            "swapins": 1807,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.8078,
+        "end_ms": 373284.5,
+        "frame_ms": 96.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 373840.39990234375,
+            "interval_ms": 1005.0,
+            "idle_pct": 0.2,
+            "compressions": 24527,
+            "decompressions": 20926,
+            "swapins": 24,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.8222,
+        "end_ms": 379784.4,
+        "frame_ms": 94.7,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 379885.39990234375,
+            "interval_ms": 1007.0,
+            "idle_pct": 8.8,
+            "compressions": 228208,
+            "decompressions": 116068,
+            "swapins": 1623,
+            "swapouts": 19972,
+            "pageouts": 102
+          }
+        ]
+      },
+      {
+        "progress": 0.8231,
+        "end_ms": 380024.5,
+        "frame_ms": 240.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 379885.39990234375,
+            "interval_ms": 1007.0,
+            "idle_pct": 8.8,
+            "compressions": 228208,
+            "decompressions": 116068,
+            "swapins": 1623,
+            "swapouts": 19972,
+            "pageouts": 102
+          },
+          {
+            "sample_end_ms": 380892.39990234375,
+            "interval_ms": 1007.0,
+            "idle_pct": 3.1,
+            "compressions": 111405,
+            "decompressions": 201381,
+            "swapins": 4407,
+            "swapouts": 7912,
+            "pageouts": 6
+          }
+        ]
+      },
+      {
+        "progress": 0.828,
+        "end_ms": 382794.6,
+        "frame_ms": 54.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 382901.39990234375,
+            "interval_ms": 1000.0,
+            "idle_pct": 3.5,
+            "compressions": 213306,
+            "decompressions": 65741,
+            "swapins": 214,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.9422,
+        "end_ms": 439183.8,
+        "frame_ms": 64.3,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 439183.39990234375,
+            "interval_ms": 1001.0,
+            "idle_pct": 9.0,
+            "compressions": 46798,
+            "decompressions": 19249,
+            "swapins": 51,
+            "swapouts": 0,
+            "pageouts": 3
+          },
+          {
+            "sample_end_ms": 440193.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 38.4,
+            "compressions": 13455,
+            "decompressions": 34329,
+            "swapins": 32,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.9422,
+        "end_ms": 439249.7,
+        "frame_ms": 65.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 440193.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 38.4,
+            "compressions": 13455,
+            "decompressions": 34329,
+            "swapins": 32,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.9615,
+        "end_ms": 445117.9,
+        "frame_ms": 53.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 445220.39990234375,
+            "interval_ms": 1001.0,
+            "idle_pct": 31.7,
+            "compressions": 3216,
+            "decompressions": 9443,
+            "swapins": 60,
+            "swapouts": 0,
+            "pageouts": 2
+          }
+        ]
+      },
+      {
+        "progress": 0.9631,
+        "end_ms": 445554.7,
+        "frame_ms": 62.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 446225.39990234375,
+            "interval_ms": 1005.0,
+            "idle_pct": 21.8,
+            "compressions": 14754,
+            "decompressions": 5345,
+            "swapins": 31,
+            "swapouts": 0,
+            "pageouts": 9
+          }
+        ]
+      },
+      {
+        "progress": 0.9965,
+        "end_ms": 457224.6,
+        "frame_ms": 59.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 2,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 457293.39990234375,
+            "interval_ms": 1010.0,
+            "idle_pct": 47.8,
+            "compressions": 0,
+            "decompressions": 7056,
+            "swapins": 1222,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      }
+    ]
+  },
+  "chromium/a2": {
+    "raw_sha256": "97fa7c42db8d8a288545041bbe0992ad1a158414f653394032b116257d77bb76",
+    "host_sha256": "a1400cda19278d2251fdeb6d7d3508ef4174512447c7ab6c7fcc44fc6fec6375",
+    "frames": 27332,
+    "over50": [
+      {
+        "progress": 0.1485,
+        "end_ms": 65347.6,
+        "frame_ms": 84.8,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 66220.40014648438,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.0,
+            "compressions": 42793,
+            "decompressions": 10020,
+            "swapins": 28,
+            "swapouts": 0,
+            "pageouts": 160
+          }
+        ]
+      },
+      {
+        "progress": 0.149,
+        "end_ms": 65430.8,
+        "frame_ms": 83.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 66220.40014648438,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.0,
+            "compressions": 42793,
+            "decompressions": 10020,
+            "swapins": 28,
+            "swapouts": 0,
+            "pageouts": 160
+          }
+        ]
+      },
+      {
+        "progress": 0.149,
+        "end_ms": 65513.5,
+        "frame_ms": 82.7,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 66220.40014648438,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.0,
+            "compressions": 42793,
+            "decompressions": 10020,
+            "swapins": 28,
+            "swapouts": 0,
+            "pageouts": 160
+          }
+        ]
+      },
+      {
+        "progress": 0.1493,
+        "end_ms": 65683.7,
+        "frame_ms": 71.4,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 66220.40014648438,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.0,
+            "compressions": 42793,
+            "decompressions": 10020,
+            "swapins": 28,
+            "swapouts": 0,
+            "pageouts": 160
+          }
+        ]
+      },
+      {
+        "progress": 0.1493,
+        "end_ms": 65855.1,
+        "frame_ms": 60.4,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 66220.40014648438,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.0,
+            "compressions": 42793,
+            "decompressions": 10020,
+            "swapins": 28,
+            "swapouts": 0,
+            "pageouts": 160
+          }
+        ]
+      },
+      {
+        "progress": 0.1499,
+        "end_ms": 65945.4,
+        "frame_ms": 90.3,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 66220.40014648438,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.0,
+            "compressions": 42793,
+            "decompressions": 10020,
+            "swapins": 28,
+            "swapouts": 0,
+            "pageouts": 160
+          }
+        ]
+      },
+      {
+        "progress": 0.1499,
+        "end_ms": 66018,
+        "frame_ms": 72.6,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 66220.40014648438,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.0,
+            "compressions": 42793,
+            "decompressions": 10020,
+            "swapins": 28,
+            "swapouts": 0,
+            "pageouts": 160
+          }
+        ]
+      },
+      {
+        "progress": 0.1499,
+        "end_ms": 66078.2,
+        "frame_ms": 60.2,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 66220.40014648438,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.0,
+            "compressions": 42793,
+            "decompressions": 10020,
+            "swapins": 28,
+            "swapouts": 0,
+            "pageouts": 160
+          }
+        ]
+      },
+      {
+        "progress": 0.1502,
+        "end_ms": 66223.3,
+        "frame_ms": 77.1,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 66220.40014648438,
+            "interval_ms": 1010.0,
+            "idle_pct": 4.0,
+            "compressions": 42793,
+            "decompressions": 10020,
+            "swapins": 28,
+            "swapouts": 0,
+            "pageouts": 160
+          },
+          {
+            "sample_end_ms": 67227.40014648438,
+            "interval_ms": 1007.0,
+            "idle_pct": 3.2,
+            "compressions": 30751,
+            "decompressions": 10889,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.1507,
+        "end_ms": 66435.6,
+        "frame_ms": 71.9,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 67227.40014648438,
+            "interval_ms": 1007.0,
+            "idle_pct": 3.2,
+            "compressions": 30751,
+            "decompressions": 10889,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.1507,
+        "end_ms": 66504.6,
+        "frame_ms": 69,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 67227.40014648438,
+            "interval_ms": 1007.0,
+            "idle_pct": 3.2,
+            "compressions": 30751,
+            "decompressions": 10889,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.1511,
+        "end_ms": 66934.6,
+        "frame_ms": 56.5,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 67227.40014648438,
+            "interval_ms": 1007.0,
+            "idle_pct": 3.2,
+            "compressions": 30751,
+            "decompressions": 10889,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.1521,
+        "end_ms": 67339.5,
+        "frame_ms": 61.5,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 68233.40014648438,
+            "interval_ms": 1006.0,
+            "idle_pct": 1.2,
+            "compressions": 82603,
+            "decompressions": 14133,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      }
+    ]
+  },
+  "chromium/b1": {
+    "raw_sha256": "77cbe7d081a8fd522f47499293978261b7f2795ac089ba852c48abd5fb32f6de",
+    "host_sha256": "e9f20cc8bb9559abdc19f8fd770e3b3cbde7d8693300122f4119d5ef536b7885",
+    "frames": 27355,
+    "over50": [
+      {
+        "progress": 0.0028,
+        "end_ms": 1807.9,
+        "frame_ms": 291.9,
+        "during": {
+          "compileShader": 2,
+          "linkProgram": 1,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 1614.300048828125,
+            "interval_ms": 1004.0,
+            "idle_pct": 74.5,
+            "compressions": 0,
+            "decompressions": 10789,
+            "swapins": 44,
+            "swapouts": 0,
+            "pageouts": 0
+          },
+          {
+            "sample_end_ms": 2617.300048828125,
+            "interval_ms": 1003.0,
+            "idle_pct": 78.1,
+            "compressions": 0,
+            "decompressions": 802,
+            "swapins": 4,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      }
+    ]
+  },
+  "chromium/b2": {
+    "raw_sha256": "6b2135a13b542e462bee38cb439968bc5521df37b468853aefc82d0e68617d72",
+    "host_sha256": "98d6837293d139bbe74894e298750421f08a7f80e69c08efc2f514038ae2a74d",
+    "frames": 27374,
+    "over50": []
+  }
+}

@@ -1,0 +1,812 @@
+{
+  "before": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+  "after": "f9115af5affaeeb921603b0f1010339c3472ae16",
+  "finishes": {
+    "15-en-fwd": {
+      "track": "TRK-16",
+      "kmh": 22.45,
+      "place": {
+        "current": "Salisbury Rd",
+        "metres": 210,
+        "next": "Underpass",
+        "target_m": 225
+      }
+    },
+    "16-zh-rev": {
+      "track": "TRK-17",
+      "kmh": 25.75,
+      "place": {
+        "current": "石崗",
+        "metres": 600,
+        "next": "石崗村連彎",
+        "target_m": 623.38
+      }
+    },
+    "17-zh-fwd": {
+      "track": "TRK-18",
+      "kmh": 22.11,
+      "place": {
+        "current": "芝公園",
+        "metres": 1430,
+        "next": "一之橋",
+        "target_m": 1445
+      }
+    },
+    "18-en-rev": {
+      "track": "TRK-15",
+      "kmh": 26.95,
+      "place": {
+        "current": "Pit Straight",
+        "metres": 180,
+        "next": "R Bend",
+        "target_m": 197.01
+      }
+    }
+  },
+  "downloads": {
+    "pending": {
+      "close_ms": 11
+    },
+    "cancel": {
+      "close_ms": 11
+    },
+    "packed": {
+      "close_ms": 15
+    },
+    "menu-pending": {
+      "close_ms": 447
+    },
+    "menu-cancel": {
+      "close_ms": 404
+    },
+    "menu-packed": {
+      "close_ms": 426
+    },
+    "retry": {
+      "kmh": 23.23
+    }
+  },
+  "seafront": {
+    "video": {
+      "sha256": "9451d94fae18f1a26953c56d09d3e55b1f9f25ad653c954e92eb6962bad1c72a",
+      "codec_name": "h264",
+      "width": 844,
+      "height": 880,
+      "r_frame_rate": "25/1",
+      "duration": "15.000000",
+      "nb_frames": "375"
+    },
+    "transitions": [
+      {
+        "name": "梳士巴利道",
+        "t": 0,
+        "kmh": 0,
+        "next": "梳士巴利下通道"
+      },
+      {
+        "name": "梳士巴利下通道",
+        "t": 3947,
+        "kmh": 119.61,
+        "next": "尖東海旁"
+      },
+      {
+        "name": "尖東海旁",
+        "t": 7147,
+        "kmh": 151.37,
+        "next": "科學館道"
+      }
+    ]
+  },
+  "shots": {
+    "mobile/approach": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-16",
+      "reverse": false,
+      "place": {
+        "current": "梳士巴利道",
+        "metres": 40,
+        "next": "梳士巴利下通道",
+        "target_m": 225
+      }
+    },
+    "mobile/city": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-16",
+      "reverse": false,
+      "place": {
+        "current": "Nathan Rd",
+        "metres": 220,
+        "next": "Finish line",
+        "target_m": 2700.96
+      }
+    },
+    "mobile/elevated": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-18",
+      "reverse": false,
+      "place": {
+        "current": "Hamazakibashi JCT",
+        "metres": 660,
+        "next": "Finish line",
+        "target_m": 13868.6
+      }
+    },
+    "mobile/entry": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-16",
+      "reverse": false,
+      "place": {
+        "current": "梳士巴利下通道",
+        "metres": 120,
+        "next": "尖東海旁",
+        "target_m": 354
+      }
+    },
+    "mobile/express": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-18",
+      "reverse": true,
+      "place": {
+        "current": "濱崎橋",
+        "metres": 820,
+        "next": "汐留",
+        "target_m": 1226.59
+      }
+    },
+    "mobile/hills": {
+      "viewport": [
+        768,
+        960
+      ],
+      "canvas": [
+        2304,
+        2880
+      ],
+      "scale": 0.672392964363098,
+      "position_error_m": 0.0,
+      "track": "TRK-18",
+      "reverse": false,
+      "place": {
+        "current": "霞關",
+        "metres": 420,
+        "next": "三宅坂",
+        "target_m": 4650
+      }
+    },
+    "mobile/home": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "石崗",
+        "metres": 300,
+        "next": "終點",
+        "target_m": 11344.38
+      }
+    },
+    "mobile/homes": {
+      "viewport": [
+        667,
+        375
+      ],
+      "canvas": [
+        2001,
+        1125
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "Tsuen Wan",
+        "metres": 710,
+        "next": "Kwong Pan Tin",
+        "target_m": 927
+      }
+    },
+    "mobile/junction": {
+      "viewport": [
+        960,
+        768
+      ],
+      "canvas": [
+        2880,
+        2304
+      ],
+      "scale": 0.672392964363098,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "大帽山道口",
+        "metres": 270,
+        "next": "荃錦山坳",
+        "target_m": 6435
+      }
+    },
+    "mobile/lisboa": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-15",
+      "reverse": false,
+      "place": {
+        "current": "葡京彎",
+        "metres": 110,
+        "next": "加思欄",
+        "target_m": 1950
+      }
+    },
+    "mobile/mandarin": {
+      "viewport": [
+        960,
+        768
+      ],
+      "canvas": [
+        2880,
+        2304
+      ],
+      "scale": 0.672392964363098,
+      "position_error_m": 0.0,
+      "track": "TRK-15",
+      "reverse": true,
+      "place": {
+        "current": "Mandarin Bend",
+        "metres": 140,
+        "next": "Outer Harbour",
+        "target_m": 5197.01
+      }
+    },
+    "mobile/melco": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-15",
+      "reverse": false,
+      "place": {
+        "current": "髮夾彎",
+        "metres": 100,
+        "next": "漁翁街",
+        "target_m": 4690
+      }
+    },
+    "mobile/pavilion": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "英雄亭",
+        "metres": 720,
+        "next": "大雷石澗",
+        "target_m": 8077
+      }
+    },
+    "mobile/regular": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-01",
+      "reverse": false,
+      "place": {}
+    },
+    "mobile/return": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": true,
+      "place": {
+        "current": "Twisk Crest",
+        "metres": 80,
+        "next": "Tai Mo Shan Jct",
+        "target_m": 4949.38
+      }
+    },
+    "mobile/shore": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-16",
+      "reverse": false,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 500,
+        "next": "科學館道",
+        "target_m": 974
+      }
+    },
+    "mobile/signage": {
+      "viewport": [
+        568,
+        320
+      ],
+      "canvas": [
+        1704,
+        960
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-16",
+      "reverse": false,
+      "place": {
+        "current": "Science Museum Rd",
+        "metres": 160,
+        "next": "Cheong Wan Rd",
+        "target_m": 1407
+      }
+    },
+    "mobile/street": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-16",
+      "reverse": false,
+      "place": {
+        "current": "暢運道",
+        "metres": 70,
+        "next": "漆咸道南",
+        "target_m": 1522
+      }
+    },
+    "mobile/summit": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "荃錦山坳",
+        "metres": 710,
+        "next": "英雄亭",
+        "target_m": 7220
+      }
+    },
+    "mobile/tea": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "川龍",
+        "metres": 600,
+        "next": "新開田村",
+        "target_m": 4979
+      }
+    },
+    "mobile/tower": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-18",
+      "reverse": false,
+      "place": {
+        "current": "日本橋",
+        "metres": 560,
+        "next": "江戶橋",
+        "target_m": 9160
+      }
+    },
+    "mobile/twisk": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "荃灣",
+        "metres": 800,
+        "next": "光板田",
+        "target_m": 927
+      }
+    },
+    "mobile/waterfall": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": true,
+      "place": {
+        "current": "大雷石澗",
+        "metres": 290,
+        "next": "英雄亭",
+        "target_m": 3307.38
+      }
+    },
+    "mobile/west": {
+      "viewport": [
+        844,
+        390
+      ],
+      "canvas": [
+        2532,
+        1170
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-16",
+      "reverse": true,
+      "place": {
+        "current": "Underpass",
+        "metres": 20,
+        "next": "Salisbury Rd",
+        "target_m": 2453.94
+      }
+    },
+    "desktop/elevated": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-18",
+      "reverse": false,
+      "place": {
+        "current": "Hamazakibashi JCT",
+        "metres": 660,
+        "next": "Finish line",
+        "target_m": 13868.6
+      }
+    },
+    "desktop/junction": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "大帽山道口",
+        "metres": 270,
+        "next": "荃錦山坳",
+        "target_m": 6435
+      }
+    },
+    "desktop/melco": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-15",
+      "reverse": false,
+      "place": {
+        "current": "髮夾彎",
+        "metres": 100,
+        "next": "漁翁街",
+        "target_m": 4690
+      }
+    },
+    "desktop/regular": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-01",
+      "reverse": false,
+      "place": {}
+    },
+    "desktop/twisk": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "荃灣",
+        "metres": 800,
+        "next": "光板田",
+        "target_m": 927
+      }
+    },
+    "desktop/west": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "canvas": [
+        1280,
+        720
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-16",
+      "reverse": true,
+      "place": {
+        "current": "Underpass",
+        "metres": 20,
+        "next": "Salisbury Rd",
+        "target_m": 2453.94
+      }
+    },
+    "compact/homes": {
+      "viewport": [
+        640,
+        480
+      ],
+      "canvas": [
+        640,
+        480
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "Tsuen Wan",
+        "metres": 710,
+        "next": "Kwong Pan Tin",
+        "target_m": 927
+      }
+    },
+    "compact/twisk": {
+      "viewport": [
+        640,
+        480
+      ],
+      "canvas": [
+        640,
+        480
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "荃灣",
+        "metres": 800,
+        "next": "光板田",
+        "target_m": 927
+      }
+    },
+    "square/homes": {
+      "viewport": [
+        560,
+        540
+      ],
+      "canvas": [
+        560,
+        540
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "Tsuen Wan",
+        "metres": 710,
+        "next": "Kwong Pan Tin",
+        "target_m": 927
+      }
+    },
+    "square/twisk": {
+      "viewport": [
+        560,
+        540
+      ],
+      "canvas": [
+        560,
+        540
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "荃灣",
+        "metres": 800,
+        "next": "光板田",
+        "target_m": 927
+      }
+    },
+    "tall/homes": {
+      "viewport": [
+        720,
+        920
+      ],
+      "canvas": [
+        720,
+        920
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "Tsuen Wan",
+        "metres": 710,
+        "next": "Kwong Pan Tin",
+        "target_m": 927
+      }
+    },
+    "tall/twisk": {
+      "viewport": [
+        720,
+        920
+      ],
+      "canvas": [
+        720,
+        920
+      ],
+      "scale": 1,
+      "position_error_m": 0.0,
+      "track": "TRK-17",
+      "reverse": false,
+      "place": {
+        "current": "荃灣",
+        "metres": 800,
+        "next": "光板田",
+        "target_m": 927
+      }
+    }
+  }
+}

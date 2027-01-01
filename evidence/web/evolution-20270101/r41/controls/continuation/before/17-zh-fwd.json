@@ -1,0 +1,82 @@
+{
+  "key": "17-zh-fwd",
+  "version": "27.2",
+  "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&s=11050",
+  "errors": [],
+  "courses": [
+    [
+      "course_trk17.pck",
+      "before"
+    ]
+  ],
+  "expected": "TRK-18",
+  "original": {
+    "track": "TRK-17",
+    "reverse": false,
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 194,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 194,
+      "valid": false
+    },
+    "kmh": 5.44
+  },
+  "finish": {
+    "track": "TRK-17",
+    "reverse": false,
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 10154,
+      "goal": {},
+      "links": {},
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "FINISHED",
+      "progress": 1,
+      "sectors": {
+        "delta": [],
+        "practice": 0,
+        "times": [
+          4787,
+          2484,
+          2883
+        ]
+      },
+      "splits": [
+        4787,
+        7271
+      ],
+      "time_ms": 10154,
+      "valid": false
+    },
+    "kmh": 0
+  },
+  "arrival": {
+    "track": "TRK-01",
+    "reverse": false,
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 783,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0.0011,
+      "splits": [],
+      "time_ms": 783,
+      "valid": false
+    },
+    "kmh": 26.65
+  },
+  "failure": "Expected values to be strictly equal:\n\n'TRK-01' !== 'TRK-18'\n"
+}

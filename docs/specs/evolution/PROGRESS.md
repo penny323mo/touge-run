@@ -897,3 +897,21 @@ R38 [同解像度全圈補測](../../../evidence/web/evolution-20261231/r38/comm
 |REMAINING ISSUES|真機幀距、發熱、持續低幀保護與重試清晰度|
 |NEXT PRIORITY|處理重試後解像度，重建荃灣至川龍近景建築，實測手機導航及續跑|
 |VERDICT|PARTIAL PASS|
+
+## R41　實景續跑、路段導覽與荃錦街景
+
+|欄位|實際結果|
+|---|---|
+|ROUND|R41|
+|CURRENT PHASE|VERIFY → REVIEW，公開站獨立記錄|
+|CURRENT COMMIT / VERSION|R39 f3e70d88，街景基準 R40 cf132e1c，街景及導航 f9115af5，修正起步後 f6b8f12a|
+|OBJECTIVE|令各段位置清楚、完賽可以一按續跑、雨夜仍睇得出村落層次，重試時保護清晰度|
+|ACTUAL IMPROVEMENTS|實景計時賽完賽後可直接去下一站，四條實景路線按進度顯示目前路段、下一個地點同餘下距離。荃錦公路補回住宅退台、露台、簷口、山景反射及夜間外牆受光。窄螢幕移開會遮住車尾嘅提示，修正回選單後預下載未停止。|
+|BEFORE / AFTER EVIDENCE|[R41 實跑報告](../../../evidence/web/evolution-20270101/r41/README.md) · [同機位影片](../../../evidence/web/evolution-20270101/r41/film/Architecture.mp4) · [手機行車](../../../evidence/web/evolution-20270101/r41/film/Seafront.mp4)|
+|TEST RESULTS|原生 465 項、分包、51 段定位、945 對錄影片格、四次轉場與斷線復原。獨立 Sol 覆核程式及畫面，效能逐場另驗。|
+|PERFORMANCE COMPARISON|配對中位數按平均 FPS、1% low FPS、P95 ms、P99 ms 排列。晴天 WebKit 59.99 / 43.7 / 21.0 / 22.0 → 59.98 / 43.15 / 21.0 / 22.0。雨夜 Chromium 60.0 / 49.7 / 18.6 / 19.55 → 60.0 / 48.39 / 18.9 / 19.95。候選版 4/4 次保持畫質兼達到幀距標準。2 場有全機壓力，無法單獨歸因。|
+|QUALITY SCORE CHANGES|UNVERIFIED。未做玩家盲測，無新評分。|
+|REGRESSIONS|晴天 B1 有 7 幀超過 50 ms，最長 94 ms，B2 全程最長 29 ms。雨夜兩程最長 31.3 及 30.1 ms，先前的即場編譯沒有重現。晴天和雨夜最慢 1% 中位數均略低，未證實速度提升。|
+|REMAINING ISSUES|桌面 WebKit 及 Chromium 未能驗收實體 iPhone 發熱、觸控延時、長時間穩定性或玩家觀感。主機負載有差異，晴天第一程卡頓成因未能獨立分辨。|
+|NEXT PRIORITY|先驗收 Pages 舊頁面轉接及實際操控，再驗收尖東海旁行人和巴士對場景比例、光線和導航可讀性的影響。|
+|VERDICT|PASS|

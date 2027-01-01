@@ -1,0 +1,98 @@
+{
+  "key": "17-zh-fwd",
+  "version": "27.2",
+  "query": "?track=TRK-17&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&s=11050",
+  "errors": [],
+  "courses": [
+    [
+      "course_trk17.pck",
+      "before"
+    ],
+    [
+      "course_trk18.pck",
+      "after"
+    ]
+  ],
+  "expected": "TRK-18",
+  "original": {
+    "track": "TRK-17",
+    "reverse": false,
+    "build": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 166,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 166,
+      "valid": false
+    },
+    "kmh": 4.84,
+    "place": {
+      "current": "石崗",
+      "metres": 300,
+      "next": "終點",
+      "target_m": 11344.38
+    }
+  },
+  "finish": {
+    "track": "TRK-17",
+    "reverse": false,
+    "build": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 10144,
+      "goal": {},
+      "links": {},
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "FINISHED",
+      "progress": 1,
+      "sectors": {
+        "delta": [],
+        "practice": 0,
+        "times": [
+          4777,
+          2483,
+          2884
+        ]
+      },
+      "splits": [
+        4777,
+        7260
+      ],
+      "time_ms": 10144,
+      "valid": false
+    },
+    "kmh": 0,
+    "place": {}
+  },
+  "arrival": {
+    "track": "TRK-18",
+    "reverse": false,
+    "build": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 650,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0.0001,
+      "splits": [],
+      "time_ms": 650,
+      "valid": false
+    },
+    "kmh": 22.11,
+    "place": {
+      "current": "芝公園",
+      "metres": 1430,
+      "next": "一之橋",
+      "target_m": 1445
+    }
+  }
+}

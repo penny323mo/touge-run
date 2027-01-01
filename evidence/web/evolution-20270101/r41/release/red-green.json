@@ -1,0 +1,70 @@
+{
+  "case": "same added assertion against both implementations, isolated native saves, TRK-17 both directions",
+  "sha256_of_test": "a1aa9595e993917b241248e2d998c692c8320d346542023bf2e6ee22190810c4",
+  "before": {
+    "runtime": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "hong_kong.gd": "b114bdfdc6805e5abc0ccd56f78dde44375c927fc464f6d926ec3f9d11ebe7d9",
+    "hk-gl-rain17": {
+      "sha256": "5028580fd32cf583fbb60531b29d15cbd9ca5eeaec586b3830c37b7e7499addb",
+      "rows": [
+        "[timing] warm-up 4366 ms",
+        "ERROR: warm both facade and street light variants before driving",
+        "READBACK mounted lamps 378",
+        "SCENE TRK-17 reverse false lamps 378 districts 122 landmarks 78",
+        "[timing] warm-up 2910 ms",
+        "ERROR: warm both facade and street light variants before driving",
+        "READBACK mounted lamps 385",
+        "SCENE TRK-17 reverse true lamps 385 districts 122 landmarks 78",
+        "HONG KONG errors 2"
+      ]
+    }
+  },
+  "after": {
+    "runtime": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+    "hong_kong.gd": "40aaa991f56914b3261ff0ae83558b68d1a411438b02b87b10c42f118bc20828",
+    "hk-gl-rain17": {
+      "sha256": "090042255b3578908e66f2f29ae6a3a970d8eeb30968caa7e14df25217af5105",
+      "rows": [
+        "[timing] warm-up 4299 ms",
+        "READBACK mounted lamps 378",
+        "SCENE TRK-17 reverse false lamps 378 districts 122 landmarks 78",
+        "[timing] warm-up 3343 ms",
+        "READBACK mounted lamps 385",
+        "SCENE TRK-17 reverse true lamps 385 districts 122 landmarks 78",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-gl-dawn17": {
+      "sha256": "4341a2a4d7415ab6db375e9e00312a3337a3ede16e0e5650ea08434366389b20",
+      "rows": [
+        "[timing] warm-up 4352 ms",
+        "READBACK mounted lamps 380",
+        "SCENE TRK-17 reverse false lamps 380 districts 122 landmarks 78",
+        "[timing] warm-up 2345 ms",
+        "READBACK mounted lamps 386",
+        "SCENE TRK-17 reverse true lamps 386 districts 122 landmarks 78",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-day-17": {
+      "sha256": "4fb7b12a60df3db86802acd97637602b338a187075e7b8a0e515a55af0acdeb5",
+      "rows": [
+        "SCENE TRK-17 reverse false lamps 380 districts 122 landmarks 78",
+        "RUN TRK-17 gt time 454766 valid true splits [154266, 300950] hits 0 resets 0 max step 1 min lateral margin 2.02079835414886",
+        "SCENE TRK-17 reverse true lamps 386 districts 122 landmarks 78",
+        "RUN TRK-17-REV gt time 455016 valid true splits [160200, 306100] hits 0 resets 0 max step 1 min lateral margin 1.88613286495209",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-rain-17": {
+      "sha256": "61eb2feb2e8d6f4cee478734e6b9df7395e2d0d29f2baaf4a64a48bf6dd49dc6",
+      "rows": [
+        "SCENE TRK-17 reverse false lamps 378 districts 122 landmarks 78",
+        "RUN TRK-17 gt time 456233 valid true splits [155050, 302233] hits 0 resets 0 max step 1 min lateral margin 2.1078174996376",
+        "SCENE TRK-17 reverse true lamps 385 districts 122 landmarks 78",
+        "RUN TRK-17-REV gt time 456499 valid true splits [161200, 307433] hits 0 resets 0 max step 1 min lateral margin 1.99900707483292",
+        "HONG KONG errors 0"
+      ]
+    }
+  }
+}

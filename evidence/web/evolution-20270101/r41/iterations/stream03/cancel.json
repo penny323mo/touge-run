@@ -1,0 +1,50 @@
+{
+  "test": "cancel",
+  "requests": [
+    "course_trk17.pck",
+    "course_trk18.pck"
+  ],
+  "errors": [],
+  "abortLog": [
+    {
+      "message": "AbortError: Fetch is aborted",
+      "afterPressMs": 556
+    }
+  ],
+  "source": {
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "track": "TRK-17",
+    "phase": "FINISHED",
+    "place": {},
+    "kmh": 0,
+    "marks": {
+      "engine": 727,
+      "packs": 1366,
+      "scene": 1500,
+      "built": 2054,
+      "warmed": 3315,
+      "driving": 3315
+    }
+  },
+  "fault": 1798822762669,
+  "pressed": 1798822762988,
+  "closed": 1798822762993,
+  "observed": 2193,
+  "lag": 5,
+  "final": {
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "track": "TRK-17",
+    "phase": "FINISHED",
+    "place": {},
+    "kmh": 0,
+    "marks": {
+      "engine": 727,
+      "packs": 1366,
+      "scene": 1500,
+      "built": 2054,
+      "warmed": 3315,
+      "driving": 3315,
+      "pack_cancelled": 15490
+    }
+  }
+}

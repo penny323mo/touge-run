@@ -1,0 +1,45 @@
+{
+  "test": "packed",
+  "requests": [
+    "course_trk17.pck",
+    "course_trk18.pck"
+  ],
+  "errors": [],
+  "abortLog": [],
+  "source": {
+    "build": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+    "track": "TRK-17",
+    "phase": "FINISHED",
+    "place": {},
+    "kmh": 0,
+    "marks": {
+      "engine": 782,
+      "packs": 1448,
+      "scene": 1595,
+      "built": 2175,
+      "warmed": 3545,
+      "driving": 3545
+    }
+  },
+  "fault": 1798833519146,
+  "pressed": 1798833519459,
+  "closed": 1798833519467,
+  "observed": 2149,
+  "lag": 8,
+  "final": {
+    "build": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+    "track": "TRK-17",
+    "phase": "FINISHED",
+    "place": {},
+    "kmh": 0,
+    "marks": {
+      "engine": 782,
+      "packs": 1448,
+      "scene": 1595,
+      "built": 2175,
+      "warmed": 3545,
+      "driving": 3545,
+      "pack_cancelled": 15750
+    }
+  }
+}

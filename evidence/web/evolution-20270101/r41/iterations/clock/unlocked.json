@@ -1,0 +1,139 @@
+{
+  "before": {
+    "build_id": "0.1.0-m0+f9115af5",
+    "built_utc": "2027-01-01T17:40:52Z",
+    "commit": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "dirty": false,
+    "godot": "4.7.2-stable (official)",
+    "mode": "release",
+    "pack_dir": "packs/g_f9115af5_1798825252170793000/",
+    "version": "0.1.0-m0"
+  },
+  "after": {
+    "build_id": "0.1.0-m0+f6b8f12a",
+    "built_utc": "2027-01-01T19:46:09Z",
+    "commit": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+    "dirty": false,
+    "godot": "4.7.2-stable (official)",
+    "mode": "release",
+    "pack_dir": "packs/g_f6b8f12a_1798832769603853000/",
+    "version": "0.1.0-m0"
+  },
+  "results": {
+    "TRK-17-dawn-clear-fwd-130": {
+      "before": "344ab1c87b1d539942335056108e39bcd500df4201cbdbe3ef6564e0ac994c8e",
+      "after": "5b9915a7c71c0b5fbc3694705d7afe71a90960e3255f67f1601634dda5c4b992",
+      "same_bytes": false
+    },
+    "TRK-17-dawn-clear-fwd-220": {
+      "before": "ad036392dd248992e0936ddb7e87e11a9fd1bf56c706960ee1aff4aec669d062",
+      "after": "a4e25e0d461d49e52c79c5e8f0c546bc4d7a14da40692d36d786d862ef88833e",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-130": {
+      "before": "b3bc5b3cc0a04a44a9c603d1295f1d412b6c2cb93ec4381e1c2bce275183a48e",
+      "after": "473759d322106134e6e976ec72aec59c2101bab84afc15f05ec8af59b1c14230",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-1410": {
+      "before": "b136030e16aafd225b02c2a88f9934a186ecf1b5560b03df769edcff0cc1338e",
+      "after": "3aad89e495bea52504057a25d5fc9114d7ac6622b5af531694f4f9ec809cd5b8",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-176": {
+      "before": "2fa6faacd5ecb165937cc163cc6d3fc63b4c577b70bde7bc2d7512882bcb9279",
+      "after": "e3f18d50b33427c1c05af609fb5554ff056d65ce4753698a45c6666c30d02ba1",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-220": {
+      "before": "156284b91a517ccfe1563fb0b76e5ad0b8b8a745b9e31ee2df92a2b06aad648d",
+      "after": "edc7a5ab8321d73fc45a989db1b60731caff9d83a02195e7ec929daef9ca00aa",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-245": {
+      "before": "5b103236af0c263622da8955db3c8d3d70c695bde21090e7782af17e5040999b",
+      "after": "6986b2f39c30f690231b1f72ef8696139ee8e9ba1b53654744b161a161854f82",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-4340": {
+      "before": "64e942c6631a1735cefc99e67f1dbd27427db6e4db087ad08fab2c51a16913de",
+      "after": "6fabe0a9c216ab3f9465a161eaf119997a92ecf9c4fbd990a34af89af3a2062d",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-4380": {
+      "before": "c4011a72473a92b2c8cd83cd11941fd06176502c995cfdc9d4d842ac50a04f67",
+      "after": "244520018f5c4ce8c31e3481dc34cba0279aa1143ee49557a596f9bf8e546620",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-4413": {
+      "before": "558a9d81dc329e7f1aa0ea03f73ae9d108def8785b9c2ae6923d900acda367c8",
+      "after": "da90b80ad091d24b528433a6ca4258067846bd8e0552e4196e83391c452b8fb4",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-51": {
+      "before": "dea1d72b1536e868325c2d70cb624356490b844cdd48366cdd47410cfd3a4c73",
+      "after": "1092a68e8a3acce4754f9f5e4fa42b7d34198f6b99c88b2654ed5331b9963fc5",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-fwd-92": {
+      "before": "281e035b1b416a0399e6f52b65c9eef7857cf0dec6b377de9538412844633880",
+      "after": "c4ff7f4e2b981a2fdd3e443030edd56628a04512a98e4a604cec9ab282b625d2",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-rev-131": {
+      "before": "53ce7c7406018b86a38a0af5c29cd7676fc9ee350eef33ee2304c2d6b71bf0e5",
+      "after": "df0f0f103f422fed35526521e7093adeeac8e24071312f341f509ce733193179",
+      "same_bytes": false
+    },
+    "TRK-17-day-clear-rev-4441": {
+      "before": "53b0aeff1f93c0d9ab3145d078da3cc7589431712ab9439971c453e73c141e62",
+      "after": "2710b6d089feb4b7386711621ab3c57a5e782419846783f6222824bf621ca274",
+      "same_bytes": false
+    },
+    "TRK-17-dusk-clear-rev-110": {
+      "before": "fa41027501e63ff4b8c77a7e2af03ed2e870f10ad396bfd151cc944849b53380",
+      "after": "ecb404e388ef3efaf808029b6797f4e5d006e6cbd45d89a01a4bfb50288d4156",
+      "same_bytes": false
+    },
+    "TRK-17-dusk-clear-rev-4413": {
+      "before": "95edf85a9d04c72cfe9b264707e18be4c77a44f361c71ae0868eed47583ecb2e",
+      "after": "4fa115cf8e0401cf3251ce8982ed392d89e0fb550e97f8bd6f77288da2164e64",
+      "same_bytes": false
+    },
+    "TRK-17-night-rain-fwd-130": {
+      "before": "e804e6e9625a20a1452c9f2bae912139b80be29a2f446f5ca75d03ce7b47f015",
+      "after": "ab0f3dd5af2641082a85f6acb4984d999beaf525a3b1a903853f41990d4ba00b",
+      "same_bytes": false
+    },
+    "TRK-17-night-rain-fwd-176": {
+      "before": "c60060d518196ee57bfd0e62d758d0f8de2377fea1b728634a4734a5d86b7c76",
+      "after": "195613110782c6217bf03a2b9f32d2cc71bfa0c12be1afd5c7446c660431a0cb",
+      "same_bytes": false
+    },
+    "TRK-17-night-rain-fwd-220": {
+      "before": "55fdc94bf3d0ec2f2b651fec3def5612f4c84749d87fc7d3edc0a6553260f0bd",
+      "after": "460070e31361dc3b6f8043e35e74ea6b2c4f5692486fccc2889e673e048f542d",
+      "same_bytes": false
+    },
+    "TRK-17-night-rain-fwd-245": {
+      "before": "19d232c3f16951acf4a73ea5fd15f27ed14a7fe2570c71773ebc87646f24f11a",
+      "after": "39e675799ed24a1a76e677be5dfc56dd1a9f545be943170d7c8122f465245085",
+      "same_bytes": false
+    },
+    "TRK-17-night-rain-fwd-4380": {
+      "before": "3421f682b543842d1a37889ec54ef76b9218bafda548f961a69ad23725e498d2",
+      "after": "7ff7396bc88cb3daad22a4783ab154033225cadf367682084d8f53d2d12093b8",
+      "same_bytes": false
+    },
+    "TRK-17-night-rain-fwd-4413": {
+      "before": "b968b9bebd279dd9d5023a09e6dfa47f76eb9bb07af97bd45404c6e3566c4f2f",
+      "after": "dde8b1a0052e6e69e6ed4909cb39ff19dcf8813165e92759fd18fc38de0e36dc",
+      "same_bytes": false
+    },
+    "TRK-17-night-rain-fwd-92": {
+      "before": "a49ccee024fa2baaa0305801b6bfec69c69bef3d0d2d21a8c8a360ebc2fb71bb",
+      "after": "026dfc7a2f6125646a0a8ee7926acda2e457ae4d14f4140a645a198d457d3220",
+      "same_bytes": false
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "test": "retry",
+  "requests": [
+    "course_trk17.pck",
+    "course_trk18.pck",
+    "course_trk18.pck"
+  ],
+  "errors": [],
+  "abortLog": [],
+  "source": {
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "track": "TRK-17",
+    "phase": "FINISHED",
+    "place": {},
+    "kmh": 0,
+    "marks": {
+      "engine": 721,
+      "packs": 1363,
+      "scene": 1499,
+      "built": 2036,
+      "warmed": 3207,
+      "driving": 3207
+    }
+  },
+  "fault": 1798822798202,
+  "pressed": 1798822798573,
+  "final": {
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "track": "TRK-18",
+    "phase": "RUNNING",
+    "place": {
+      "current": "芝公園",
+      "metres": 1430,
+      "next": "一之橋",
+      "target_m": 1445
+    },
+    "kmh": 21.55,
+    "marks": {
+      "engine": 721,
+      "packs": 1363,
+      "scene": 1499,
+      "built": 2036,
+      "warmed": 3207,
+      "driving": 3207,
+      "pack_error": 15142
+    }
+  }
+}

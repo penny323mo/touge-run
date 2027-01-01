@@ -1,0 +1,139 @@
+{
+  "before": {
+    "build_id": "0.1.0-m0+f9115af5",
+    "built_utc": "2027-01-01T17:40:52Z",
+    "commit": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "dirty": false,
+    "godot": "4.7.2-stable (official)",
+    "mode": "release",
+    "pack_dir": "packs/g_f9115af5_1798825252170793000/",
+    "version": "0.1.0-m0"
+  },
+  "after": {
+    "build_id": "0.1.0-m0+f6b8f12a",
+    "built_utc": "2027-01-01T19:46:09Z",
+    "commit": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+    "dirty": false,
+    "godot": "4.7.2-stable (official)",
+    "mode": "release",
+    "pack_dir": "packs/g_f6b8f12a_1798832769603853000/",
+    "version": "0.1.0-m0"
+  },
+  "results": {
+    "TRK-17-dawn-clear-fwd-130": {
+      "before": "b1a216628666a8556f9c7a9a2f2ff24b604c4a39e3046403cd99ba438e836f24",
+      "after": "b1a216628666a8556f9c7a9a2f2ff24b604c4a39e3046403cd99ba438e836f24",
+      "same_bytes": true
+    },
+    "TRK-17-dawn-clear-fwd-220": {
+      "before": "13085c0cb89f6a3582b78206e36e6dd78e08802edf5a9cbd1e1e06da0f20e25f",
+      "after": "13085c0cb89f6a3582b78206e36e6dd78e08802edf5a9cbd1e1e06da0f20e25f",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-130": {
+      "before": "6b1c40afc22ce0e3721d8207aae316ab3064bd53f3529ae7150dffd47c690743",
+      "after": "6b1c40afc22ce0e3721d8207aae316ab3064bd53f3529ae7150dffd47c690743",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-1410": {
+      "before": "a76306bb7defe5742afe83bc08d61ddac27b59be6012eac8bca4a7bd68343e4b",
+      "after": "a76306bb7defe5742afe83bc08d61ddac27b59be6012eac8bca4a7bd68343e4b",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-176": {
+      "before": "f78719d71bf170297576eb0d6822cff45b74060a8eee73b891788747a6dc4e34",
+      "after": "f78719d71bf170297576eb0d6822cff45b74060a8eee73b891788747a6dc4e34",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-220": {
+      "before": "a114c753fb031a98de03b3c36e50e904c818c387f423b962b9cc907d707ba318",
+      "after": "a114c753fb031a98de03b3c36e50e904c818c387f423b962b9cc907d707ba318",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-245": {
+      "before": "7064e33352c622751f9f1ff5ad12ccba58ff0dfc512d21ec7cd6a14a8642ae5c",
+      "after": "7064e33352c622751f9f1ff5ad12ccba58ff0dfc512d21ec7cd6a14a8642ae5c",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-4340": {
+      "before": "8d729ad5035b112ae894100b450ef4df17b19564bedf93a78e802872e11a0c43",
+      "after": "8d729ad5035b112ae894100b450ef4df17b19564bedf93a78e802872e11a0c43",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-4380": {
+      "before": "47869ec34f96b6f3bbb8a22d0f4168dffaaa1a9d5b5a6717bcff766c01ba995d",
+      "after": "47869ec34f96b6f3bbb8a22d0f4168dffaaa1a9d5b5a6717bcff766c01ba995d",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-4413": {
+      "before": "5f3926744a8fccd84331174d7699a3784666d57c87e115a81c922bcc9bad0e24",
+      "after": "5f3926744a8fccd84331174d7699a3784666d57c87e115a81c922bcc9bad0e24",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-51": {
+      "before": "c936c59478e3f4514eacb147ed2b152e3eff258be730db3b9129d4099c4c5897",
+      "after": "c936c59478e3f4514eacb147ed2b152e3eff258be730db3b9129d4099c4c5897",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-fwd-92": {
+      "before": "6692a150922e24e57409a95c95f898f0c5ad2591c891b370738670d0708d7535",
+      "after": "6692a150922e24e57409a95c95f898f0c5ad2591c891b370738670d0708d7535",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-rev-131": {
+      "before": "d7f6edce95610f4f776a446e960cadbeb80e427238a2f5d7cba20f8ae1d01d77",
+      "after": "d7f6edce95610f4f776a446e960cadbeb80e427238a2f5d7cba20f8ae1d01d77",
+      "same_bytes": true
+    },
+    "TRK-17-day-clear-rev-4441": {
+      "before": "a733617ac30839b3108dac2104e13b6301556400054f64dc6f22bce6ba3c9bfe",
+      "after": "a733617ac30839b3108dac2104e13b6301556400054f64dc6f22bce6ba3c9bfe",
+      "same_bytes": true
+    },
+    "TRK-17-dusk-clear-rev-110": {
+      "before": "233075aab5c9497ec0b1ca8e1f4b388383a66f022ed17e84e5b09c909dbfa040",
+      "after": "233075aab5c9497ec0b1ca8e1f4b388383a66f022ed17e84e5b09c909dbfa040",
+      "same_bytes": true
+    },
+    "TRK-17-dusk-clear-rev-4413": {
+      "before": "e4a04a6bb3139efaf97c8389945c5ae78374e057ca5cc3989c90ba0c8a9dcfa3",
+      "after": "e4a04a6bb3139efaf97c8389945c5ae78374e057ca5cc3989c90ba0c8a9dcfa3",
+      "same_bytes": true
+    },
+    "TRK-17-night-rain-fwd-130": {
+      "before": "affc93b83adf04ae5f99289157f310aa50ad5d82bcf572065e46d38e23ca14ae",
+      "after": "affc93b83adf04ae5f99289157f310aa50ad5d82bcf572065e46d38e23ca14ae",
+      "same_bytes": true
+    },
+    "TRK-17-night-rain-fwd-176": {
+      "before": "b4e1d68ac7d92c68c7e2b13b3ec19f6cb98c1cd9c130a112559816fe78a708be",
+      "after": "b4e1d68ac7d92c68c7e2b13b3ec19f6cb98c1cd9c130a112559816fe78a708be",
+      "same_bytes": true
+    },
+    "TRK-17-night-rain-fwd-220": {
+      "before": "a4701211518005ca578b8f2ffebbc1580ab328c8baddb70d73c05a4011ac0689",
+      "after": "a4701211518005ca578b8f2ffebbc1580ab328c8baddb70d73c05a4011ac0689",
+      "same_bytes": true
+    },
+    "TRK-17-night-rain-fwd-245": {
+      "before": "ffe17c06bce2f2b0996513c408e8e251df73ca2954e786a83164359553c41941",
+      "after": "ffe17c06bce2f2b0996513c408e8e251df73ca2954e786a83164359553c41941",
+      "same_bytes": true
+    },
+    "TRK-17-night-rain-fwd-4380": {
+      "before": "799ef3ef866c3a718808da6fb9a5494ecacd48ba790a9cfa718e23f8952963d6",
+      "after": "799ef3ef866c3a718808da6fb9a5494ecacd48ba790a9cfa718e23f8952963d6",
+      "same_bytes": true
+    },
+    "TRK-17-night-rain-fwd-4413": {
+      "before": "a9db0993773fdb89f3f56fe3babb630f25293ffad4a746c2287edbf80e9b1902",
+      "after": "a9db0993773fdb89f3f56fe3babb630f25293ffad4a746c2287edbf80e9b1902",
+      "same_bytes": true
+    },
+    "TRK-17-night-rain-fwd-92": {
+      "before": "530119a5f8b655c947bba03e1acc35a3a7273abe5bf9a89ed17114a288cdd513",
+      "after": "530119a5f8b655c947bba03e1acc35a3a7273abe5bf9a89ed17114a288cdd513",
+      "same_bytes": true
+    }
+  }
+}

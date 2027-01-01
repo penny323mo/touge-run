@@ -1,0 +1,41 @@
+{
+  "engine": "4.7.2-stable (official)",
+  "camera_driver_source": "60a051fed5c1e19e6f76ffe65645ddff65254ef93a8eff78ca84437c4282dfae",
+  "fixed_fps": 60,
+  "seed": 4100,
+  "policy": "Retain one unmodified PNG when hashes match, both scene metadata files. Clocked playback only, not a timing run.",
+  "initial_unlocked_matches": 0,
+  "repeats_in_order": [
+    "before",
+    "after",
+    "after"
+  ],
+  "repeated_sha256": {
+    "TRK-17-day-clear-fwd-220": [
+      "e03c93bce38069964eeb66c096ebbed6c3d9d63ad8a7e0387589eae2155c274e",
+      "e03c93bce38069964eeb66c096ebbed6c3d9d63ad8a7e0387589eae2155c274e",
+      "e03c93bce38069964eeb66c096ebbed6c3d9d63ad8a7e0387589eae2155c274e"
+    ],
+    "TRK-17-day-clear-fwd-4380": [
+      "8d768ed3d89c5f178f22b914ec9e1687944913c66f1cfdd6349ab6368f669b47",
+      "8d768ed3d89c5f178f22b914ec9e1687944913c66f1cfdd6349ab6368f669b47",
+      "8d768ed3d89c5f178f22b914ec9e1687944913c66f1cfdd6349ab6368f669b47"
+    ],
+    "TRK-17-night-rain-fwd-220": [
+      "bb9e804b855cd8416568f1e39c2e09b1bb17e2345363d841adf130cfc9957dce",
+      "bb9e804b855cd8416568f1e39c2e09b1bb17e2345363d841adf130cfc9957dce",
+      "bb9e804b855cd8416568f1e39c2e09b1bb17e2345363d841adf130cfc9957dce"
+    ],
+    "TRK-17-night-rain-fwd-4380": [
+      "e5f3b2b8d67b17177800a3326a436c24eab8fef22deb0e29a281650e7059edbf",
+      "e5f3b2b8d67b17177800a3326a436c24eab8fef22deb0e29a281650e7059edbf",
+      "e5f3b2b8d67b17177800a3326a436c24eab8fef22deb0e29a281650e7059edbf"
+    ],
+    "TRK-17-night-rain-fwd-92": [
+      "530119a5f8b655c947bba03e1acc35a3a7273abe5bf9a89ed17114a288cdd513",
+      "530119a5f8b655c947bba03e1acc35a3a7273abe5bf9a89ed17114a288cdd513",
+      "530119a5f8b655c947bba03e1acc35a3a7273abe5bf9a89ed17114a288cdd513"
+    ]
+  },
+  "locked_matches": 23
+}

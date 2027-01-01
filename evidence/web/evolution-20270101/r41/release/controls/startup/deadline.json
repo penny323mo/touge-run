@@ -1,0 +1,24 @@
+{
+  "mode": "deadline",
+  "requests": [
+    "course_trk18.pck",
+    "city.pck",
+    "course_trk18.pck"
+  ],
+  "socketClosedMs": 20004,
+  "build": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+  "marks": {
+    "engine": 724,
+    "pack_error": 20266,
+    "packs": 21460,
+    "scene": 21589,
+    "built": 22122,
+    "warmed": 23682,
+    "driving": 26681
+  },
+  "result": {
+    "track": "TRK-18",
+    "speed": 44.4
+  },
+  "errors": []
+}

@@ -1,0 +1,28 @@
+{
+  "test": "menu-pending",
+  "requests": [
+    "course_trk17.pck"
+  ],
+  "errors": [],
+  "abortLog": [
+    {
+      "message": "AbortError: Fetch is aborted",
+      "afterPressMs": 375
+    }
+  ],
+  "fault": 1798833480112,
+  "start": 1798833480179,
+  "pressed": 1798833480450,
+  "closed": 1798833480825,
+  "observed": 2005,
+  "lag": 375,
+  "final": {
+    "marks": {
+      "menu": 50,
+      "engine": 761,
+      "showroom": 1472,
+      "selected": 1477,
+      "pack_cancelled": 8521
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "key": "homes",
+  "role": "after",
+  "query": "?track=TRK-17&car=gt&ghost=0&lang=en&time=day&weather=clear&s=220",
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "viewport": {
+    "width": 720,
+    "height": 920
+  },
+  "errors": [],
+  "packs": [
+    [
+      "course_trk17.pck",
+      200
+    ]
+  ],
+  "frame": {
+    "track": "TRK-17",
+    "car": "gt",
+    "reverse": false,
+    "revision": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "telemetry": {
+      "boost": false,
+      "drift_state": "GRIP",
+      "forward_speed_mps": 0,
+      "lateral_speed_mps": 0,
+      "on_ground": true,
+      "pos": [
+        -186.59,
+        35.01,
+        12.14
+      ],
+      "resets": 1,
+      "slip_angle_deg": 0,
+      "speed_kmh": 0,
+      "wall_hits": 0,
+      "yaw_rate": 0
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "race": {
+      "countdown": 0,
+      "final_ms": 1388,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 1388,
+      "valid": false
+    },
+    "place": {
+      "current": "Tsuen Wan",
+      "metres": 710,
+      "next": "Kwong Pan Tin",
+      "target_m": 927
+    },
+    "cue": {},
+    "line": true,
+    "weather": {
+      "lamp_sources": 0,
+      "rain": false,
+      "sheltered": false,
+      "street_mist": 0,
+      "street_tail": 0,
+      "time": "day"
+    },
+    "size": [
+      720,
+      920
+    ]
+  }
+}

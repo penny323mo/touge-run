@@ -1,0 +1,143 @@
+{
+  "a1/callback": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "a1/cap8": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "a2/callback": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "a2/cap8": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "a3/callback": {
+    "protect_at": [
+      [
+        917,
+        39418.0,
+        1
+      ],
+      [
+        9095,
+        201531.0,
+        2
+      ],
+      [
+        12367,
+        262752.0,
+        4
+      ]
+    ],
+    "retry_from": 4,
+    "retry_to": 4
+  },
+  "a3/cap8": {
+    "protect_at": [
+      [
+        918,
+        39559.0,
+        1
+      ],
+      [
+        19795,
+        419131.0,
+        2
+      ]
+    ],
+    "retry_from": 2,
+    "retry_to": 0
+  },
+  "a4/callback": {
+    "protect_at": [
+      [
+        827,
+        18387.0,
+        1
+      ]
+    ],
+    "retry_from": 1,
+    "retry_to": 0
+  },
+  "a4/cap8": {
+    "protect_at": [
+      [
+        830,
+        18440.0,
+        1
+      ]
+    ],
+    "retry_from": 1,
+    "retry_to": 0
+  },
+  "b1/callback": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "b1/cap8": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "b2/callback": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "b2/cap8": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "b3/callback": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "b3/cap8": {
+    "protect_at": [],
+    "retry_from": 0,
+    "retry_to": 0
+  },
+  "b4/callback": {
+    "protect_at": [
+      [
+        5650,
+        96283.0,
+        1
+      ],
+      [
+        10313,
+        182589.0,
+        2
+      ]
+    ],
+    "retry_from": 2,
+    "retry_to": 2
+  },
+  "b4/cap8": {
+    "protect_at": [
+      [
+        5654,
+        96336.0,
+        1
+      ],
+      [
+        10318,
+        182813.0,
+        2
+      ]
+    ],
+    "retry_from": 2,
+    "retry_to": 1
+  }
+}

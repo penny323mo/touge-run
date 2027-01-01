@@ -1,0 +1,191 @@
+{
+  "before": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+  "after": "f9115af5affaeeb921603b0f1010339c3472ae16",
+  "stills": {
+    "TRK-17-day-clear-fwd-51": [
+      "51a49e88afd74cc34ee5be3d914ef33c5364b01104cba67faeb7951ed359115c",
+      "dea1d72b1536e868325c2d70cb624356490b844cdd48366cdd47410cfd3a4c73"
+    ],
+    "TRK-17-day-clear-fwd-92": [
+      "4747e7f71179040e5f8833f2ce7c0975701269144fb20766216f755683d28bc6",
+      "281e035b1b416a0399e6f52b65c9eef7857cf0dec6b377de9538412844633880"
+    ],
+    "TRK-17-day-clear-fwd-130": [
+      "fd5eab91f3108314f4f296ddb0dca8dd610696f17e68f54eb16c992fb7173f63",
+      "b3bc5b3cc0a04a44a9c603d1295f1d412b6c2cb93ec4381e1c2bce275183a48e"
+    ],
+    "TRK-17-day-clear-fwd-176": [
+      "3298fae36a95ff0e6453890d79970455b24145625e0bc219f6ec56c3891d22ae",
+      "2fa6faacd5ecb165937cc163cc6d3fc63b4c577b70bde7bc2d7512882bcb9279"
+    ],
+    "TRK-17-day-clear-fwd-220": [
+      "3b3aa7a092aef6715030529c88657cbe77f8eb78186ff3852b30c797b62aa4a7",
+      "156284b91a517ccfe1563fb0b76e5ad0b8b8a745b9e31ee2df92a2b06aad648d"
+    ],
+    "TRK-17-day-clear-fwd-245": [
+      "d3e28a4d87a2a88fc473beb85a6b977095d8f65b4e057e61b60142ee22cae357",
+      "5b103236af0c263622da8955db3c8d3d70c695bde21090e7782af17e5040999b"
+    ],
+    "TRK-17-day-clear-fwd-1410": [
+      "8932633fce65ac725522c88125c6a9e5b4b896c94791461cdba7e0e61ade0383",
+      "b136030e16aafd225b02c2a88f9934a186ecf1b5560b03df769edcff0cc1338e"
+    ],
+    "TRK-17-day-clear-fwd-4340": [
+      "fa8544f2fc28d2992819f45d4e46a33666ba37438e04568c184efdebaf6412cc",
+      "64e942c6631a1735cefc99e67f1dbd27427db6e4db087ad08fab2c51a16913de"
+    ],
+    "TRK-17-day-clear-fwd-4380": [
+      "cb0c38cae52b7877bd0d14db47ee1a0b26d9dc0ae365278b1ababbdfc062fea1",
+      "c4011a72473a92b2c8cd83cd11941fd06176502c995cfdc9d4d842ac50a04f67"
+    ],
+    "TRK-17-day-clear-fwd-4413": [
+      "4e7ae295a15913ca117c2062662b58d569a382d86ba10059d23f43f67603fd6f",
+      "558a9d81dc329e7f1aa0ea03f73ae9d108def8785b9c2ae6923d900acda367c8"
+    ],
+    "TRK-17-day-clear-rev-131": [
+      "6d55c024f3c9d0a3d4f88c18d04352df74787dc7455b2f18fcf2e3bb45f0d054",
+      "53ce7c7406018b86a38a0af5c29cd7676fc9ee350eef33ee2304c2d6b71bf0e5"
+    ],
+    "TRK-17-day-clear-rev-4441": [
+      "42cfe68ed053b89071b8205e4f027b55b946bfc592acd67f3013cceab7934ddb",
+      "53b0aeff1f93c0d9ab3145d078da3cc7589431712ab9439971c453e73c141e62"
+    ],
+    "TRK-17-night-rain-fwd-92": [
+      "a8c36d13b1129b7a864715f3fba83e30ff05d4da62b1f87b13bc97686b0c2a8c",
+      "a49ccee024fa2baaa0305801b6bfec69c69bef3d0d2d21a8c8a360ebc2fb71bb"
+    ],
+    "TRK-17-night-rain-fwd-130": [
+      "1db55cc38edfc8013a94fe9e9750280b90acf1ed7a2379a9ee3ac6bf027f5bba",
+      "e804e6e9625a20a1452c9f2bae912139b80be29a2f446f5ca75d03ce7b47f015"
+    ],
+    "TRK-17-night-rain-fwd-176": [
+      "322600d96d17d9ea0580eb8ce9db290246f7e5645b20c18ddabca532cdeaac47",
+      "c60060d518196ee57bfd0e62d758d0f8de2377fea1b728634a4734a5d86b7c76"
+    ],
+    "TRK-17-night-rain-fwd-220": [
+      "ab02e2a7068f3a4d86e13f6c79b0228831525e4691a2b58f0863fe94e8c4882b",
+      "55fdc94bf3d0ec2f2b651fec3def5612f4c84749d87fc7d3edc0a6553260f0bd"
+    ],
+    "TRK-17-night-rain-fwd-245": [
+      "b6597bb101f90a3455021594f51293e8144d64456c5afcb207691fcb764e8a75",
+      "19d232c3f16951acf4a73ea5fd15f27ed14a7fe2570c71773ebc87646f24f11a"
+    ],
+    "TRK-17-night-rain-fwd-4380": [
+      "19c36e7764a5c497fa2cd9e99d7f1ea9bac141068e27795e8752be4d75a30fc0",
+      "3421f682b543842d1a37889ec54ef76b9218bafda548f961a69ad23725e498d2"
+    ],
+    "TRK-17-night-rain-fwd-4413": [
+      "bfe67ac9115362d935c9623fad3018f3102a1c188e053848499d3bf4c1497133",
+      "b968b9bebd279dd9d5023a09e6dfa47f76eb9bb07af97bd45404c6e3566c4f2f"
+    ],
+    "TRK-17-dawn-clear-fwd-130": [
+      "329dcf3990b0e15be73377dbee4e6bd79fcbb87f74f3e7b390904fd73eeccb03",
+      "344ab1c87b1d539942335056108e39bcd500df4201cbdbe3ef6564e0ac994c8e"
+    ],
+    "TRK-17-dawn-clear-fwd-220": [
+      "c06c4892290ba33a85e4e3547bb1292b4b3b0d607cb221b40c5a2ed41f6d7a71",
+      "ad036392dd248992e0936ddb7e87e11a9fd1bf56c706960ee1aff4aec669d062"
+    ],
+    "TRK-17-dusk-clear-rev-110": [
+      "49abb885e2c47d36646321e4456aacb13b6ffbdab25f4e90a2f0386b83692816",
+      "fa41027501e63ff4b8c77a7e2af03ed2e870f10ad396bfd151cc944849b53380"
+    ],
+    "TRK-17-dusk-clear-rev-4413": [
+      "b7fedba8933a7b782bce6854cab58187672c4eb39769a771c46263443ea89c76",
+      "95edf85a9d04c72cfe9b264707e18be4c77a44f361c71ae0868eed47583ecb2e"
+    ]
+  },
+  "motion": [
+    {
+      "weather": "clear",
+      "cut": 53,
+      "m": [
+        54.0,
+        154.01
+      ],
+      "range_kmh": [
+        54.39,
+        99.05
+      ],
+      "matched": 135
+    },
+    {
+      "weather": "clear",
+      "cut": 166,
+      "m": [
+        166.01,
+        318.01
+      ],
+      "range_kmh": [
+        83.27,
+        147.32
+      ],
+      "matched": 135
+    },
+    {
+      "weather": "clear",
+      "cut": 1344,
+      "m": [
+        1344.04,
+        1456.05
+      ],
+      "range_kmh": [
+        72.27,
+        115.86
+      ],
+      "matched": 135
+    },
+    {
+      "weather": "clear",
+      "cut": 4310,
+      "m": [
+        4310.14,
+        4406.15
+      ],
+      "range_kmh": [
+        57.55,
+        113.5
+      ],
+      "matched": 135
+    },
+    {
+      "weather": "rain",
+      "cut": 58,
+      "m": [
+        58.0,
+        158.01
+      ],
+      "range_kmh": [
+        54.43,
+        97.77
+      ],
+      "matched": 135
+    },
+    {
+      "weather": "rain",
+      "cut": 166,
+      "m": [
+        166.01,
+        318.01
+      ],
+      "range_kmh": [
+        84.02,
+        145.13
+      ],
+      "matched": 135
+    },
+    {
+      "weather": "rain",
+      "cut": 4330,
+      "m": [
+        4330.14,
+        4424.15
+      ],
+      "range_kmh": [
+        58.29,
+        98.61
+      ],
+      "matched": 135
+    }
+  ]
+}

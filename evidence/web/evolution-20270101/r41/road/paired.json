@@ -1,0 +1,145 @@
+{
+  "webkit": {
+    "order": [
+      "a1",
+      "b1",
+      "b2",
+      "a2"
+    ],
+    "medians": {
+      "a": {
+        "go": 6370.0,
+        "avg": 59.995,
+        "low1": 43.7,
+        "p95": 21.0,
+        "p99": 22.0,
+        "host_busy_mean_pct": 50.695
+      },
+      "b": {
+        "go": 6821.5,
+        "avg": 59.975,
+        "low1": 43.15,
+        "p95": 21.0,
+        "p99": 22.0,
+        "host_busy_mean_pct": 36.84
+      }
+    },
+    "matched_deltas": {
+      "1": {
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "low1_percent": -1.727,
+        "navigation_ms": -228
+      },
+      "2": {
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "low1_percent": -0.82,
+        "navigation_ms": 1131
+      }
+    },
+    "stalls_over_50ms": {
+      "a1": [
+        {
+          "clock_ms": 18474,
+          "dt_ms": 74,
+          "progress": 0.0439
+        },
+        {
+          "clock_ms": 206077,
+          "dt_ms": 58,
+          "progress": 0.4536
+        }
+      ],
+      "b1": [
+        {
+          "clock_ms": 82152,
+          "dt_ms": 82,
+          "progress": 0.1825
+        },
+        {
+          "clock_ms": 82574,
+          "dt_ms": 75,
+          "progress": 0.1841
+        },
+        {
+          "clock_ms": 149919,
+          "dt_ms": 85,
+          "progress": 0.3252
+        },
+        {
+          "clock_ms": 220034,
+          "dt_ms": 68,
+          "progress": 0.4895
+        },
+        {
+          "clock_ms": 356299,
+          "dt_ms": 61,
+          "progress": 0.7785
+        },
+        {
+          "clock_ms": 356910,
+          "dt_ms": 74,
+          "progress": 0.7792
+        },
+        {
+          "clock_ms": 424464,
+          "dt_ms": 94,
+          "progress": 0.9169
+        }
+      ],
+      "b2": [],
+      "a2": []
+    },
+    "nearby_in_separate_runs": [],
+    "investigate": []
+  },
+  "chromium": {
+    "order": [
+      "b1",
+      "a1",
+      "a2",
+      "b2"
+    ],
+    "medians": {
+      "a": {
+        "go": 7359.95,
+        "avg": 60.0,
+        "low1": 49.705,
+        "p95": 18.6,
+        "p99": 19.55,
+        "host_busy_mean_pct": 39.305
+      },
+      "b": {
+        "go": 7285.0,
+        "avg": 60.0,
+        "low1": 48.39,
+        "p95": 18.9,
+        "p99": 19.95,
+        "host_busy_mean_pct": 44.975
+      }
+    },
+    "matched_deltas": {
+      "1": {
+        "p95_ms": 0.4,
+        "p99_ms": 0.5,
+        "low1_percent": -3.309,
+        "navigation_ms": -127.0
+      },
+      "2": {
+        "p95_ms": 0.2,
+        "p99_ms": 0.3,
+        "low1_percent": -1.97,
+        "navigation_ms": -22.9
+      }
+    },
+    "stalls_over_50ms": {
+      "b1": [],
+      "a1": [],
+      "a2": [],
+      "b2": []
+    },
+    "nearby_in_separate_runs": [],
+    "investigate": []
+  }
+}

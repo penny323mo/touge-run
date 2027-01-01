@@ -1,0 +1,98 @@
+{
+  "key": "16-zh-rev",
+  "version": "27.2",
+  "query": "?track=TRK-16&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear&s=2440&dir=rev",
+  "errors": [],
+  "courses": [
+    [
+      "course_trk16.pck",
+      "before"
+    ],
+    [
+      "course_trk17.pck",
+      "after"
+    ]
+  ],
+  "expected": "TRK-17",
+  "original": {
+    "track": "TRK-16",
+    "reverse": true,
+    "build": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 0,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 0,
+      "valid": false
+    },
+    "kmh": 0,
+    "place": {
+      "current": "梳士巴利下通道",
+      "metres": 20,
+      "next": "梳士巴利道",
+      "target_m": 2453.94
+    }
+  },
+  "finish": {
+    "track": "TRK-16",
+    "reverse": true,
+    "build": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 13120,
+      "goal": {},
+      "links": {},
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "FINISHED",
+      "progress": 1,
+      "sectors": {
+        "delta": [],
+        "practice": 0,
+        "times": [
+          4787,
+          3400,
+          4933
+        ]
+      },
+      "splits": [
+        4787,
+        8187
+      ],
+      "time_ms": 13120,
+      "valid": false
+    },
+    "kmh": 11.98,
+    "place": {}
+  },
+  "arrival": {
+    "track": "TRK-17",
+    "reverse": true,
+    "build": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 799,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0.0002,
+      "splits": [],
+      "time_ms": 799,
+      "valid": false
+    },
+    "kmh": 25.75,
+    "place": {
+      "current": "石崗",
+      "metres": 600,
+      "next": "石崗村連彎",
+      "target_m": 623.38
+    }
+  }
+}

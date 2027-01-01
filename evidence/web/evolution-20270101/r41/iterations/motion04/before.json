@@ -1,0 +1,2459 @@
+{
+  "browser": "159.0.8154.6",
+  "tag": "before",
+  "expected": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+  "query": "?track=TRK-16&car=gt&time=day&weather=clear&lang=zh&auto=1&ghost=0&s=163",
+  "screen": {
+    "width": 844,
+    "height": 390
+  },
+  "errors": [],
+  "packs": [
+    [
+      "course_trk16.pck",
+      200
+    ]
+  ],
+  "samples": [
+    {
+      "t": 0,
+      "ms": 10279,
+      "place": {},
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "kmh": 0,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 252,
+      "ms": 10461,
+      "place": {},
+      "pos": [
+        168.34,
+        1.29,
+        -19.62
+      ],
+      "kmh": 7.99,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 519,
+      "ms": 10618,
+      "place": {},
+      "pos": [
+        169.29,
+        1.22,
+        -19.84
+      ],
+      "kmh": 17.71,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 519,
+      "ms": 10762,
+      "place": {},
+      "pos": [
+        169.29,
+        1.22,
+        -19.84
+      ],
+      "kmh": 17.71,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 785,
+      "ms": 10945,
+      "place": {},
+      "pos": [
+        170.93,
+        1.09,
+        -20.23
+      ],
+      "kmh": 27.31,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 785,
+      "ms": 11101,
+      "place": {},
+      "pos": [
+        170.93,
+        1.09,
+        -20.23
+      ],
+      "kmh": 27.31,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1052,
+      "ms": 11291,
+      "place": {},
+      "pos": [
+        173.25,
+        0.9,
+        -20.79
+      ],
+      "kmh": 36.7,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1318,
+      "ms": 11453,
+      "place": {},
+      "pos": [
+        176.23,
+        0.66,
+        -21.53
+      ],
+      "kmh": 45.87,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2367,
+      "ms": 12494,
+      "place": {},
+      "pos": [
+        193.96,
+        -0.8,
+        -26.32
+      ],
+      "kmh": 79.07,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2367,
+      "ms": 12676,
+      "place": {},
+      "pos": [
+        193.96,
+        -0.8,
+        -26.32
+      ],
+      "kmh": 79.07,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2634,
+      "ms": 12878,
+      "place": {},
+      "pos": [
+        199.85,
+        -1.28,
+        -28.03
+      ],
+      "kmh": 86.67,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2900,
+      "ms": 13025,
+      "place": {},
+      "pos": [
+        206.25,
+        -1.8,
+        -29.97
+      ],
+      "kmh": 93.95,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2900,
+      "ms": 13158,
+      "place": {},
+      "pos": [
+        206.25,
+        -1.8,
+        -29.97
+      ],
+      "kmh": 93.95,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3167,
+      "ms": 13313,
+      "place": {},
+      "pos": [
+        213.13,
+        -2.36,
+        -32.15
+      ],
+      "kmh": 100.94,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3434,
+      "ms": 13509,
+      "place": {},
+      "pos": [
+        220.46,
+        -2.95,
+        -34.57
+      ],
+      "kmh": 107.61,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3434,
+      "ms": 13645,
+      "place": {},
+      "pos": [
+        220.46,
+        -2.95,
+        -34.57
+      ],
+      "kmh": 107.61,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3700,
+      "ms": 13879,
+      "place": {},
+      "pos": [
+        228.21,
+        -3.54,
+        -37.25
+      ],
+      "kmh": 113.94,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3967,
+      "ms": 14062,
+      "place": {},
+      "pos": [
+        236.35,
+        -4.14,
+        -40.21
+      ],
+      "kmh": 119.98,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3967,
+      "ms": 14209,
+      "place": {},
+      "pos": [
+        236.35,
+        -4.14,
+        -40.21
+      ],
+      "kmh": 119.98,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4234,
+      "ms": 14378,
+      "place": {},
+      "pos": [
+        244.85,
+        -4.72,
+        -43.45
+      ],
+      "kmh": 125.73,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4500,
+      "ms": 14565,
+      "place": {},
+      "pos": [
+        253.7,
+        -5.2,
+        -46.94
+      ],
+      "kmh": 131.08,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4500,
+      "ms": 14695,
+      "place": {},
+      "pos": [
+        253.7,
+        -5.2,
+        -46.94
+      ],
+      "kmh": 131.08,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4500,
+      "ms": 14814,
+      "place": {},
+      "pos": [
+        253.7,
+        -5.2,
+        -46.94
+      ],
+      "kmh": 131.08,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4767,
+      "ms": 14932,
+      "place": {},
+      "pos": [
+        262.85,
+        -5.58,
+        -50.71
+      ],
+      "kmh": 136.02,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4767,
+      "ms": 15063,
+      "place": {},
+      "pos": [
+        262.85,
+        -5.58,
+        -50.71
+      ],
+      "kmh": 136.02,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5034,
+      "ms": 15212,
+      "place": {},
+      "pos": [
+        272.26,
+        -5.82,
+        -54.78
+      ],
+      "kmh": 140.56,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5034,
+      "ms": 15347,
+      "place": {},
+      "pos": [
+        272.26,
+        -5.82,
+        -54.78
+      ],
+      "kmh": 140.56,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5300,
+      "ms": 15478,
+      "place": {},
+      "pos": [
+        281.89,
+        -5.94,
+        -59.15
+      ],
+      "kmh": 144.73,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5300,
+      "ms": 15600,
+      "place": {},
+      "pos": [
+        281.89,
+        -5.94,
+        -59.15
+      ],
+      "kmh": 144.73,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5567,
+      "ms": 15745,
+      "place": {},
+      "pos": [
+        291.71,
+        -5.92,
+        -63.81
+      ],
+      "kmh": 148.5,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5567,
+      "ms": 15863,
+      "place": {},
+      "pos": [
+        291.71,
+        -5.92,
+        -63.81
+      ],
+      "kmh": 148.5,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5834,
+      "ms": 15983,
+      "place": {},
+      "pos": [
+        301.66,
+        -5.71,
+        -68.8
+      ],
+      "kmh": 151.2,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5834,
+      "ms": 16102,
+      "place": {},
+      "pos": [
+        301.66,
+        -5.71,
+        -68.8
+      ],
+      "kmh": 151.2,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6100,
+      "ms": 16242,
+      "place": {},
+      "pos": [
+        311.57,
+        -5.32,
+        -74.02
+      ],
+      "kmh": 151.24,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6100,
+      "ms": 16394,
+      "place": {},
+      "pos": [
+        311.57,
+        -5.32,
+        -74.02
+      ],
+      "kmh": 151.24,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6367,
+      "ms": 16543,
+      "place": {},
+      "pos": [
+        321.38,
+        -4.77,
+        -79.4
+      ],
+      "kmh": 151.19,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6634,
+      "ms": 16696,
+      "place": {},
+      "pos": [
+        331.1,
+        -4.09,
+        -84.94
+      ],
+      "kmh": 151.23,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6634,
+      "ms": 16827,
+      "place": {},
+      "pos": [
+        331.1,
+        -4.09,
+        -84.94
+      ],
+      "kmh": 151.23,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6900,
+      "ms": 16970,
+      "place": {},
+      "pos": [
+        340.71,
+        -3.3,
+        -90.65
+      ],
+      "kmh": 151.16,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6900,
+      "ms": 17127,
+      "place": {},
+      "pos": [
+        340.71,
+        -3.3,
+        -90.65
+      ],
+      "kmh": 151.16,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7167,
+      "ms": 17292,
+      "place": {},
+      "pos": [
+        350.2,
+        -2.53,
+        -96.55
+      ],
+      "kmh": 151.33,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7167,
+      "ms": 17417,
+      "place": {},
+      "pos": [
+        350.2,
+        -2.53,
+        -96.55
+      ],
+      "kmh": 151.33,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7434,
+      "ms": 17559,
+      "place": {},
+      "pos": [
+        359.57,
+        -1.67,
+        -102.63
+      ],
+      "kmh": 151.21,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7434,
+      "ms": 17677,
+      "place": {},
+      "pos": [
+        359.57,
+        -1.67,
+        -102.63
+      ],
+      "kmh": 151.21,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7700,
+      "ms": 17876,
+      "place": {},
+      "pos": [
+        368.82,
+        -0.8,
+        -108.89
+      ],
+      "kmh": 151.3,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7967,
+      "ms": 18060,
+      "place": {},
+      "pos": [
+        377.96,
+        0.06,
+        -115.32
+      ],
+      "kmh": 151.18,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7967,
+      "ms": 18193,
+      "place": {},
+      "pos": [
+        377.96,
+        0.06,
+        -115.32
+      ],
+      "kmh": 151.18,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8234,
+      "ms": 18347,
+      "place": {},
+      "pos": [
+        386.96,
+        0.92,
+        -121.9
+      ],
+      "kmh": 150.63,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8234,
+      "ms": 18519,
+      "place": {},
+      "pos": [
+        386.96,
+        0.92,
+        -121.9
+      ],
+      "kmh": 150.63,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8500,
+      "ms": 18694,
+      "place": {},
+      "pos": [
+        395.76,
+        1.74,
+        -128.59
+      ],
+      "kmh": 147.61,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8767,
+      "ms": 18894,
+      "place": {},
+      "pos": [
+        404.14,
+        2.51,
+        -135.19
+      ],
+      "kmh": 141.42,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8767,
+      "ms": 19044,
+      "place": {},
+      "pos": [
+        404.14,
+        2.51,
+        -135.19
+      ],
+      "kmh": 141.42,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9034,
+      "ms": 19196,
+      "place": {},
+      "pos": [
+        412.09,
+        3.05,
+        -141.63
+      ],
+      "kmh": 135.43,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9300,
+      "ms": 19361,
+      "place": {},
+      "pos": [
+        419.6,
+        3.45,
+        -147.89
+      ],
+      "kmh": 129.27,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9300,
+      "ms": 19513,
+      "place": {},
+      "pos": [
+        419.6,
+        3.45,
+        -147.89
+      ],
+      "kmh": 129.27,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9567,
+      "ms": 19670,
+      "place": {},
+      "pos": [
+        426.66,
+        3.8,
+        -153.99
+      ],
+      "kmh": 123.02,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9567,
+      "ms": 19810,
+      "place": {},
+      "pos": [
+        426.66,
+        3.8,
+        -153.99
+      ],
+      "kmh": 123.02,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9834,
+      "ms": 19928,
+      "place": {},
+      "pos": [
+        433.21,
+        4.13,
+        -159.95
+      ],
+      "kmh": 116.72,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9834,
+      "ms": 20059,
+      "place": {},
+      "pos": [
+        433.21,
+        4.13,
+        -159.95
+      ],
+      "kmh": 116.72,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10100,
+      "ms": 20182,
+      "place": {},
+      "pos": [
+        439.28,
+        4.35,
+        -165.87
+      ],
+      "kmh": 115.35,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10100,
+      "ms": 20301,
+      "place": {},
+      "pos": [
+        439.28,
+        4.35,
+        -165.87
+      ],
+      "kmh": 115.35,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10367,
+      "ms": 20442,
+      "place": {},
+      "pos": [
+        445.42,
+        4.39,
+        -172.08
+      ],
+      "kmh": 119.06,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10367,
+      "ms": 20568,
+      "place": {},
+      "pos": [
+        445.42,
+        4.39,
+        -172.08
+      ],
+      "kmh": 119.06,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10633,
+      "ms": 20692,
+      "place": {},
+      "pos": [
+        451.68,
+        4.31,
+        -178.28
+      ],
+      "kmh": 117.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10633,
+      "ms": 20811,
+      "place": {},
+      "pos": [
+        451.68,
+        4.31,
+        -178.28
+      ],
+      "kmh": 117.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10633,
+      "ms": 20943,
+      "place": {},
+      "pos": [
+        451.68,
+        4.31,
+        -178.28
+      ],
+      "kmh": 117.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10900,
+      "ms": 21066,
+      "place": {},
+      "pos": [
+        457.86,
+        4.28,
+        -184.1
+      ],
+      "kmh": 111.88,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10900,
+      "ms": 21186,
+      "place": {},
+      "pos": [
+        457.86,
+        4.28,
+        -184.1
+      ],
+      "kmh": 111.88,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11167,
+      "ms": 21306,
+      "place": {},
+      "pos": [
+        463.76,
+        4.34,
+        -189.57
+      ],
+      "kmh": 105.79,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11167,
+      "ms": 21429,
+      "place": {},
+      "pos": [
+        463.76,
+        4.34,
+        -189.57
+      ],
+      "kmh": 105.79,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11433,
+      "ms": 21551,
+      "place": {},
+      "pos": [
+        469.2,
+        4.36,
+        -194.86
+      ],
+      "kmh": 99.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11433,
+      "ms": 21678,
+      "place": {},
+      "pos": [
+        469.2,
+        4.36,
+        -194.86
+      ],
+      "kmh": 99.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11700,
+      "ms": 21808,
+      "place": {},
+      "pos": [
+        474.18,
+        4.3,
+        -199.95
+      ],
+      "kmh": 93.28,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11700,
+      "ms": 21928,
+      "place": {},
+      "pos": [
+        474.18,
+        4.3,
+        -199.95
+      ],
+      "kmh": 93.28,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11967,
+      "ms": 22051,
+      "place": {},
+      "pos": [
+        478.91,
+        4.22,
+        -204.64
+      ],
+      "kmh": 87.09,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11967,
+      "ms": 22176,
+      "place": {},
+      "pos": [
+        478.91,
+        4.22,
+        -204.64
+      ],
+      "kmh": 87.09,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12233,
+      "ms": 22301,
+      "place": {},
+      "pos": [
+        483.56,
+        4.19,
+        -208.9
+      ],
+      "kmh": 86.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12233,
+      "ms": 22428,
+      "place": {},
+      "pos": [
+        483.56,
+        4.19,
+        -208.9
+      ],
+      "kmh": 86.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12233,
+      "ms": 22548,
+      "place": {},
+      "pos": [
+        483.56,
+        4.19,
+        -208.9
+      ],
+      "kmh": 86.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12500,
+      "ms": 22665,
+      "place": {},
+      "pos": [
+        488.54,
+        4.17,
+        -213.29
+      ],
+      "kmh": 92.72,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12500,
+      "ms": 22783,
+      "place": {},
+      "pos": [
+        488.54,
+        4.17,
+        -213.29
+      ],
+      "kmh": 92.72,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12767,
+      "ms": 22900,
+      "place": {},
+      "pos": [
+        493.86,
+        4.17,
+        -218.02
+      ],
+      "kmh": 99.05,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12767,
+      "ms": 23024,
+      "place": {},
+      "pos": [
+        493.86,
+        4.17,
+        -218.02
+      ],
+      "kmh": 99.05,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13033,
+      "ms": 23142,
+      "place": {},
+      "pos": [
+        499.5,
+        4.2,
+        -223.07
+      ],
+      "kmh": 105.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13033,
+      "ms": 23261,
+      "place": {},
+      "pos": [
+        499.5,
+        4.2,
+        -223.07
+      ],
+      "kmh": 105.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13300,
+      "ms": 23396,
+      "place": {},
+      "pos": [
+        505.48,
+        4.23,
+        -228.41
+      ],
+      "kmh": 110.91,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13300,
+      "ms": 23512,
+      "place": {},
+      "pos": [
+        505.48,
+        4.23,
+        -228.41
+      ],
+      "kmh": 110.91,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13567,
+      "ms": 23648,
+      "place": {},
+      "pos": [
+        511.78,
+        4.23,
+        -234.03
+      ],
+      "kmh": 116.5,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13567,
+      "ms": 23775,
+      "place": {},
+      "pos": [
+        511.78,
+        4.23,
+        -234.03
+      ],
+      "kmh": 116.5,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13833,
+      "ms": 23893,
+      "place": {},
+      "pos": [
+        518.37,
+        4.19,
+        -239.92
+      ],
+      "kmh": 121.9,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13833,
+      "ms": 24011,
+      "place": {},
+      "pos": [
+        518.37,
+        4.19,
+        -239.92
+      ],
+      "kmh": 121.9,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13833,
+      "ms": 24134,
+      "place": {},
+      "pos": [
+        518.37,
+        4.19,
+        -239.92
+      ],
+      "kmh": 121.9,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14100,
+      "ms": 24277,
+      "place": {},
+      "pos": [
+        525.24,
+        4.15,
+        -246.09
+      ],
+      "kmh": 127.06,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14100,
+      "ms": 24401,
+      "place": {},
+      "pos": [
+        525.24,
+        4.15,
+        -246.09
+      ],
+      "kmh": 127.06,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14367,
+      "ms": 24532,
+      "place": {},
+      "pos": [
+        532.4,
+        4.13,
+        -252.5
+      ],
+      "kmh": 131.96,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14367,
+      "ms": 24650,
+      "place": {},
+      "pos": [
+        532.4,
+        4.13,
+        -252.5
+      ],
+      "kmh": 131.96,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14633,
+      "ms": 24779,
+      "place": {},
+      "pos": [
+        539.82,
+        4.1,
+        -259.14
+      ],
+      "kmh": 136.6,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14633,
+      "ms": 24899,
+      "place": {},
+      "pos": [
+        539.82,
+        4.1,
+        -259.14
+      ],
+      "kmh": 136.6,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14900,
+      "ms": 25018,
+      "place": {},
+      "pos": [
+        547.46,
+        4.08,
+        -266.03
+      ],
+      "kmh": 140.94,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14900,
+      "ms": 25145,
+      "place": {},
+      "pos": [
+        547.46,
+        4.08,
+        -266.03
+      ],
+      "kmh": 140.94,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15167,
+      "ms": 25275,
+      "place": {},
+      "pos": [
+        555.08,
+        4.07,
+        -273.18
+      ],
+      "kmh": 141.25,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15167,
+      "ms": 25397,
+      "place": {},
+      "pos": [
+        555.08,
+        4.07,
+        -273.18
+      ],
+      "kmh": 141.25,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15433,
+      "ms": 25512,
+      "place": {},
+      "pos": [
+        562.52,
+        4.04,
+        -280.45
+      ],
+      "kmh": 138.47,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15433,
+      "ms": 25629,
+      "place": {},
+      "pos": [
+        562.52,
+        4.04,
+        -280.45
+      ],
+      "kmh": 138.47,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15433,
+      "ms": 25744,
+      "place": {},
+      "pos": [
+        562.52,
+        4.04,
+        -280.45
+      ],
+      "kmh": 138.47,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15700,
+      "ms": 25876,
+      "place": {},
+      "pos": [
+        569.65,
+        4,
+        -287.51
+      ],
+      "kmh": 132.73,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15700,
+      "ms": 26002,
+      "place": {},
+      "pos": [
+        569.65,
+        4,
+        -287.51
+      ],
+      "kmh": 132.73,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15967,
+      "ms": 26127,
+      "place": {},
+      "pos": [
+        576.53,
+        3.98,
+        -294.2
+      ],
+      "kmh": 126.63,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15967,
+      "ms": 26249,
+      "place": {},
+      "pos": [
+        576.53,
+        3.98,
+        -294.2
+      ],
+      "kmh": 126.63,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16233,
+      "ms": 26367,
+      "place": {},
+      "pos": [
+        583.18,
+        3.95,
+        -300.46
+      ],
+      "kmh": 120.31,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16233,
+      "ms": 26483,
+      "place": {},
+      "pos": [
+        583.18,
+        3.95,
+        -300.46
+      ],
+      "kmh": 120.31,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16500,
+      "ms": 26600,
+      "place": {},
+      "pos": [
+        589.56,
+        3.94,
+        -306.32
+      ],
+      "kmh": 114.01,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16500,
+      "ms": 26714,
+      "place": {},
+      "pos": [
+        589.56,
+        3.94,
+        -306.32
+      ],
+      "kmh": 114.01,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16767,
+      "ms": 26833,
+      "place": {},
+      "pos": [
+        595.64,
+        3.93,
+        -311.8
+      ],
+      "kmh": 107.52,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16767,
+      "ms": 26960,
+      "place": {},
+      "pos": [
+        595.64,
+        3.93,
+        -311.8
+      ],
+      "kmh": 107.52,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 17033,
+      "ms": 27093,
+      "place": {},
+      "pos": [
+        601.41,
+        3.92,
+        -316.91
+      ],
+      "kmh": 101.14,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 17033,
+      "ms": 27212,
+      "place": {},
+      "pos": [
+        601.41,
+        3.92,
+        -316.91
+      ],
+      "kmh": 101.14,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 17033,
+      "ms": 27346,
+      "place": {},
+      "pos": [
+        601.41,
+        3.92,
+        -316.91
+      ],
+      "kmh": 101.14,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 17300,
+      "ms": 27477,
+      "place": {},
+      "pos": [
+        606.93,
+        3.9,
+        -321.59
+      ],
+      "kmh": 94.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 17300,
+      "ms": 27596,
+      "place": {},
+      "pos": [
+        606.93,
+        3.9,
+        -321.59
+      ],
+      "kmh": 94.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 17567,
+      "ms": 27710,
+      "place": {},
+      "pos": [
+        612.25,
+        3.9,
+        -325.73
+      ],
+      "kmh": 87.91,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    }
+  ],
+  "anchors": [
+    {
+      "file": "before-0.png",
+      "min": 1318,
+      "max": 2101
+    },
+    {
+      "file": "before-1.png",
+      "min": 17567,
+      "max": 17833
+    }
+  ],
+  "scene": [
+    "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "TRK-16",
+    "gt",
+    false,
+    "day"
+  ],
+  "directions": []
+}

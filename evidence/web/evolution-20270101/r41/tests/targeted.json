@@ -1,0 +1,85 @@
+{
+  "unit-narrow-red": {
+    "raw_log_sha256": "c06b29ab105dec3edf08f549395c4df06d051bb60028d39d55e4e7ad0f377c4b",
+    "status": 1,
+    "decision_lines": [
+      "PASS  test_course_guide.gd::test_kwong_pan_tin_is_an_along_road_target_not_a_fraction_of_the_clock  (0.0 ms)",
+      "PASS  test_course_guide.gd::test_both_driving_directions_name_the_actual_street  (0.0 ms)",
+      "PASS  test_course_guide.gd::test_all_districts_fit_the_map_slot_in_both_languages  (25.8 ms)",
+      "PASS  test_course_guide.gd::test_guide_stays_clear_of_cues_on_phone_and_tablet  (0.0 ms)",
+      "FAIL  test_course_guide.gd::test_desktop_guide_leaves_the_car_and_instruments_clear  (0.0 ms)",
+      "PASS  test_course_guide.gd::test_survey_zero_and_the_finish_extension_in_both_directions  (4.2 ms)",
+      "T1 SUMMARY: 314 PASS / 315 RUN / 1 FAIL"
+    ]
+  },
+  "unit-narrow-green": {
+    "raw_log_sha256": "1e71d575ba6097e21786a5a28e8fb37ad87c87c7aee17a438f81eca438730581",
+    "status": 0,
+    "decision_lines": [
+      "PASS  test_course_guide.gd::test_kwong_pan_tin_is_an_along_road_target_not_a_fraction_of_the_clock  (0.1 ms)",
+      "PASS  test_course_guide.gd::test_both_driving_directions_name_the_actual_street  (0.0 ms)",
+      "PASS  test_course_guide.gd::test_all_districts_fit_the_map_slot_in_both_languages  (18.7 ms)",
+      "PASS  test_course_guide.gd::test_guide_stays_clear_of_cues_on_phone_and_tablet  (0.0 ms)",
+      "PASS  test_course_guide.gd::test_desktop_guide_leaves_the_car_and_instruments_clear  (0.0 ms)",
+      "PASS  test_course_guide.gd::test_survey_zero_and_the_finish_extension_in_both_directions  (2.9 ms)",
+      "T1 SUMMARY: 315 PASS / 315 RUN / 0 FAIL"
+    ]
+  },
+  "interrupted-red": {
+    "raw_log_sha256": "7b18079096ffac930e5bfcc0d497c2d56a4aa1164036c8d09beef5b900e9552f",
+    "status": 1,
+    "decision_lines": [
+      "INTERRUPTION isolated hitch live 0 saved 0",
+      "INTERRUPTION quick frames broken by long stalls live 1 saved 1",
+      "ERROR: quick frames broken by long stalls",
+      "INTERRUPTION no resizing to recover while steering live 1 saved 1",
+      "ERROR: no resizing to recover while steering",
+      "INTERRUPTION retry restores previous Auto live 1 saved 1",
+      "ERROR: retry restores previous Auto",
+      "ERROR: retry restores previous Auto rendering",
+      "INTERRUPTION persistent 24 FPS survives a new grid live 2 saved 2",
+      "ERROR: persistent 24 FPS survives a new grid",
+      "ERROR: persistent 24 FPS survives a new grid rendering",
+      "INTERRUPTION second burst protects the current race only live 4 saved 4",
+      "ERROR: second burst protects the current race only",
+      "INTERRUPTION restore the previous tier, not necessarily full quality live 4 saved 4",
+      "ERROR: restore the previous tier, not necessarily full quality",
+      "ERROR: restore the previous tier, not necessarily full quality rendering",
+      "INTERRUPTION continued real pressure at the floor live 4 saved 4",
+      "INTERRUPTION sustained pressure sticks live 4 saved 4",
+      "INTERRUPTION manual low stays low live 4 saved 4",
+      "INTERRUPTION reselecting Auto still resets the remembered tier live 0 saved 0",
+      "INTERRUPTION errors 9"
+    ]
+  },
+  "interrupted-final": {
+    "raw_log_sha256": "a75bc0b5d9ea025a5dd014164046697041c8dcf049ec55f3daf5d7524764ef14",
+    "status": 0,
+    "decision_lines": [
+      "INTERRUPTION isolated hitch live 0 saved 0",
+      "INTERRUPTION two 100 ms gaps alone do not trigger a reduction live 0 saved 0",
+      "INTERRUPTION quick frames broken by long stalls live 1 saved 0",
+      "INTERRUPTION no resizing to recover while steering live 1 saved 0",
+      "INTERRUPTION retry restores previous Auto live 0 saved 0",
+      "INTERRUPTION persistent 24 FPS survives a new grid live 1 saved 1",
+      "INTERRUPTION second burst protects the current race only live 4 saved 1",
+      "INTERRUPTION restore the previous tier, not necessarily full quality live 1 saved 1",
+      "INTERRUPTION continued real pressure at the floor live 4 saved 4",
+      "INTERRUPTION sustained pressure sticks live 4 saved 4",
+      "INTERRUPTION manual low stays low live 4 saved 4",
+      "INTERRUPTION reselecting Auto still resets the remembered tier live 0 saved 0",
+      "INTERRUPTION errors 0"
+    ]
+  },
+  "finish-gold": {
+    "raw_log_sha256": "2c33191fbdefd787b994d8040493ebb60d388a76ec9677e119a5c6b86531be7a",
+    "status": 0,
+    "decision_lines": [
+      "PHONE hitch 68233 tier 4",
+      "PHONE pause 68199 tier 4",
+      "PHONE dropped 68199 tier 4",
+      "PHONE smooth 68199 tier 2",
+      "PHONE errors 0"
+    ]
+  }
+}

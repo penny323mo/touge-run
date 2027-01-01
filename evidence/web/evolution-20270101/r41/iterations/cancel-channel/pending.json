@@ -1,0 +1,47 @@
+{
+  "test": "pending",
+  "requests": [
+    "course_trk17.pck",
+    "course_trk18.pck"
+  ],
+  "errors": [
+    "console error AbortError: Fetch is aborted"
+  ],
+  "source": {
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "track": "TRK-17",
+    "phase": "FINISHED",
+    "place": {},
+    "kmh": 0,
+    "marks": {
+      "engine": 655,
+      "packs": 1297,
+      "scene": 1428,
+      "built": 1951,
+      "warmed": 3097,
+      "driving": 3098
+    }
+  },
+  "fault": 1798822400431,
+  "pressed": 1798822400731,
+  "closed": 1798822400741,
+  "observed": 2086,
+  "lag": 10,
+  "final": {
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "track": "TRK-17",
+    "phase": "FINISHED",
+    "place": {},
+    "kmh": 0,
+    "marks": {
+      "engine": 655,
+      "packs": 1297,
+      "scene": 1428,
+      "built": 1951,
+      "warmed": 3097,
+      "driving": 3098,
+      "pack_cancelled": 15273
+    }
+  },
+  "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'console error AbortError: Fetch is aborted'\n+ ]\n- []\n"
+}

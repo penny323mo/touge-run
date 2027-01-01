@@ -1,0 +1,126 @@
+{
+  "variant0": {
+    "chromium-clear-fwd": {
+      "programs": 74,
+      "version": "f9115af5affaeeb921603b0f1010339c3472ae16",
+      "running": 0,
+      "spot_phase_ms_omni": []
+    },
+    "chromium-rain-fwd": {
+      "programs": 174,
+      "version": "f9115af5affaeeb921603b0f1010339c3472ae16",
+      "running": 1,
+      "spot_phase_ms_omni": [
+        [
+          "COUNTDOWN",
+          0,
+          true
+        ],
+        [
+          "RUNNING",
+          1616,
+          false
+        ]
+      ]
+    },
+    "chromium-rain-rev": {
+      "programs": 174,
+      "version": "f9115af5affaeeb921603b0f1010339c3472ae16",
+      "running": 2,
+      "spot_phase_ms_omni": [
+        [
+          "RUNNING",
+          1883,
+          false
+        ],
+        [
+          "RUNNING",
+          5883,
+          true
+        ]
+      ]
+    },
+    "webkit-rain-fwd": {
+      "programs": 173,
+      "version": "f9115af5affaeeb921603b0f1010339c3472ae16",
+      "running": 1,
+      "spot_phase_ms_omni": [
+        [
+          "COUNTDOWN",
+          0,
+          true
+        ],
+        [
+          "RUNNING",
+          1583,
+          false
+        ]
+      ]
+    }
+  },
+  "variant1": {
+    "chromium-clear-fwd": {
+      "programs": 74,
+      "version": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "running": 0,
+      "spot_phase_ms_omni": []
+    },
+    "chromium-rain-fwd": {
+      "programs": 174,
+      "version": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "running": 0,
+      "spot_phase_ms_omni": [
+        [
+          "boot",
+          0,
+          true
+        ],
+        [
+          "COUNTDOWN",
+          0,
+          false
+        ]
+      ]
+    },
+    "chromium-rain-rev": {
+      "programs": 174,
+      "version": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "running": 0,
+      "spot_phase_ms_omni": [
+        [
+          "boot",
+          0,
+          true
+        ],
+        [
+          "COUNTDOWN",
+          0,
+          false
+        ]
+      ]
+    },
+    "webkit-clear-rev": {
+      "programs": 74,
+      "version": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "running": 0,
+      "spot_phase_ms_omni": []
+    },
+    "webkit-rain-fwd": {
+      "programs": 173,
+      "version": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "running": 0,
+      "spot_phase_ms_omni": [
+        [
+          "boot",
+          0,
+          true
+        ],
+        [
+          "COUNTDOWN",
+          0,
+          false
+        ]
+      ]
+    }
+  }
+}

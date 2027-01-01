@@ -1,0 +1,74 @@
+{
+  "key": "twisk",
+  "role": "before",
+  "query": "?track=TRK-17&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=130",
+  "engine": "webkit",
+  "version": "27.2",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "errors": [],
+  "packs": [
+    [
+      "course_trk17.pck",
+      200
+    ]
+  ],
+  "frame": {
+    "track": "TRK-17",
+    "car": "gt",
+    "reverse": false,
+    "revision": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "telemetry": {
+      "boost": false,
+      "drift_state": "GRIP",
+      "forward_speed_mps": 0,
+      "lateral_speed_mps": 0,
+      "on_ground": true,
+      "pos": [
+        -98.48,
+        34.32,
+        5.28
+      ],
+      "resets": 1,
+      "slip_angle_deg": 0,
+      "speed_kmh": 0,
+      "wall_hits": 0,
+      "yaw_rate": 0
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "race": {
+      "countdown": 0,
+      "final_ms": 1367,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 1367,
+      "valid": false
+    },
+    "place": {},
+    "cue": {},
+    "line": true,
+    "weather": {
+      "lamp_sources": 0,
+      "rain": false,
+      "sheltered": false,
+      "street_mist": 0,
+      "street_tail": 0,
+      "time": "day"
+    },
+    "size": [
+      2532,
+      1170
+    ]
+  }
+}

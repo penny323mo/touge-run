@@ -349,3 +349,7 @@ R39 [公開版紀錄](../../../evidence/web/evolution-20270101/r39/second/README
 ## R40　荃錦公路邊坡與林線
 
 [同機位原圖](../../../evidence/web/evolution-20270101/r40/gallery.md) · [連續行車對照](../../../evidence/web/evolution-20270101/r40/film/Twisk.mp4) · [16 次行車同限制](../../../evidence/web/evolution-20270101/r40/README.md) · [首輪同覆測判決](../../../evidence/web/evolution-20270101/r40/road/recheck.json) · [地形驗證](../../../evidence/web/evolution-20270101/r40/geometry/verified.json)
+
+## R41　實景續跑、路段導覽與荃錦街景
+
+[R41 實跑報告](../../../evidence/web/evolution-20270101/r41/README.md) · [實景街景原圖](../../../evidence/web/evolution-20270101/r41/gallery.md) · [同機位影片](../../../evidence/web/evolution-20270101/r41/film/Architecture.mp4) · [尖東瀏覽器片段](../../../evidence/web/evolution-20270101/r41/film/Seafront.mp4) · [路段與完賽頁](../../../evidence/web/evolution-20270101/r41/controls/checks.json) · [分包取消測試](../../../evidence/web/evolution-20270101/r41/tests/claimed.json) · [所有配對](../../../evidence/web/evolution-20270101/r41/road/paired.json) · [主機記錄](../../../evidence/web/evolution-20270101/r41/road/preflight.json) · [停頓對應採樣](../../../evidence/web/evolution-20270101/r41/road/host_windows.json)

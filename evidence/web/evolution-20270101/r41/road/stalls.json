@@ -1,0 +1,294 @@
+{
+  "chromium/a1": {
+    "go_ms": 7221.200000047684,
+    "game_ms": 456198,
+    "render_ms": 456212.3,
+    "first_callback_ms": 19.69999998807907,
+    "approach_17500_19900_max_ms": 19.7,
+    "final_750_max_ms": 27.4,
+    "after_ms": 1602.2,
+    "after_max_ms": 19.8,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "chromium/a2": {
+    "go_ms": 7498.700000047684,
+    "game_ms": 456198,
+    "render_ms": 456211.7,
+    "first_callback_ms": 16.5,
+    "approach_17500_19900_max_ms": 19.3,
+    "final_750_max_ms": 26.6,
+    "after_ms": 1603.7,
+    "after_max_ms": 21.1,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "chromium/b1": {
+    "go_ms": 7094.199999988079,
+    "game_ms": 456206,
+    "render_ms": 456213.3,
+    "first_callback_ms": 16.30000001192093,
+    "approach_17500_19900_max_ms": 21.8,
+    "final_750_max_ms": 31.3,
+    "after_ms": 1601.9,
+    "after_max_ms": 19,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "chromium/b2": {
+    "go_ms": 7475.800000011921,
+    "game_ms": 456183,
+    "render_ms": 456214.6,
+    "first_callback_ms": 16.19999998807907,
+    "approach_17500_19900_max_ms": 20,
+    "final_750_max_ms": 30.1,
+    "after_ms": 1601.2,
+    "after_max_ms": 19.9,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "webkit/a1": {
+    "go_ms": 6760,
+    "game_ms": 454748,
+    "render_ms": 454588,
+    "first_callback_ms": 16,
+    "approach_17500_19900_max_ms": 74,
+    "final_750_max_ms": 40,
+    "after_ms": 1606,
+    "after_max_ms": 26,
+    "after_more_50ms": 0,
+    "over50": [
+      {
+        "ms": 74,
+        "end_ms": 18474,
+        "progress": 0.0439,
+        "approx_metres": 499.8,
+        "relative_to_end_ms": -436130,
+        "nearby_gl_events_ms": {
+          "compileShader": [],
+          "linkProgram": [],
+          "texImage2D": [],
+          "texSubImage2D": []
+        },
+        "coincident_host_pressure": false,
+        "host": [
+          {
+            "relative_ms": 628,
+            "idle_pct": 45.7,
+            "swapout_pages": 0
+          }
+        ]
+      },
+      {
+        "ms": 58,
+        "end_ms": 206077,
+        "progress": 0.4536,
+        "approx_metres": 5164.0,
+        "relative_to_end_ms": -248527,
+        "nearby_gl_events_ms": {
+          "compileShader": [],
+          "linkProgram": [],
+          "texImage2D": [],
+          "texSubImage2D": []
+        },
+        "coincident_host_pressure": true,
+        "host": [
+          {
+            "relative_ms": 73,
+            "idle_pct": 0.0,
+            "swapout_pages": 0
+          }
+        ]
+      }
+    ]
+  },
+  "webkit/a2": {
+    "go_ms": 5980,
+    "game_ms": 454737,
+    "render_ms": 454623,
+    "first_callback_ms": 11,
+    "approach_17500_19900_max_ms": 23,
+    "final_750_max_ms": 24,
+    "after_ms": 1602,
+    "after_max_ms": 21,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "webkit/b1": {
+    "go_ms": 6532,
+    "game_ms": 454751,
+    "render_ms": 454617,
+    "first_callback_ms": 19,
+    "approach_17500_19900_max_ms": 23,
+    "final_750_max_ms": 27,
+    "after_ms": 1604,
+    "after_max_ms": 22,
+    "after_more_50ms": 0,
+    "over50": [
+      {
+        "ms": 82,
+        "end_ms": 82152,
+        "progress": 0.1825,
+        "approx_metres": 2077.6,
+        "relative_to_end_ms": -372484,
+        "nearby_gl_events_ms": {
+          "compileShader": [],
+          "linkProgram": [],
+          "texImage2D": [],
+          "texSubImage2D": []
+        },
+        "coincident_host_pressure": false,
+        "host": [
+          {
+            "relative_ms": 435,
+            "idle_pct": 60.4,
+            "swapout_pages": 0
+          }
+        ]
+      },
+      {
+        "ms": 75,
+        "end_ms": 82574,
+        "progress": 0.1841,
+        "approx_metres": 2095.9,
+        "relative_to_end_ms": -372062,
+        "nearby_gl_events_ms": {
+          "compileShader": [],
+          "linkProgram": [],
+          "texImage2D": [],
+          "texSubImage2D": []
+        },
+        "coincident_host_pressure": false,
+        "host": [
+          {
+            "relative_ms": 13,
+            "idle_pct": 60.4,
+            "swapout_pages": 0
+          }
+        ]
+      },
+      {
+        "ms": 85,
+        "end_ms": 149919,
+        "progress": 0.3252,
+        "approx_metres": 3702.2,
+        "relative_to_end_ms": -304717,
+        "nearby_gl_events_ms": {
+          "compileShader": [],
+          "linkProgram": [],
+          "texImage2D": [],
+          "texSubImage2D": []
+        },
+        "coincident_host_pressure": false,
+        "host": [
+          {
+            "relative_ms": -52,
+            "idle_pct": 54.9,
+            "swapout_pages": 0
+          },
+          {
+            "relative_ms": 949,
+            "idle_pct": 44.3,
+            "swapout_pages": 0
+          }
+        ]
+      },
+      {
+        "ms": 68,
+        "end_ms": 220034,
+        "progress": 0.4895,
+        "approx_metres": 5572.7,
+        "relative_to_end_ms": -234602,
+        "nearby_gl_events_ms": {
+          "compileShader": [],
+          "linkProgram": [],
+          "texImage2D": [],
+          "texSubImage2D": []
+        },
+        "coincident_host_pressure": false,
+        "host": [
+          {
+            "relative_ms": 207,
+            "idle_pct": 57.7,
+            "swapout_pages": 0
+          }
+        ]
+      },
+      {
+        "ms": 61,
+        "end_ms": 356299,
+        "progress": 0.7785,
+        "approx_metres": 8862.7,
+        "relative_to_end_ms": -98337,
+        "nearby_gl_events_ms": {
+          "compileShader": [],
+          "linkProgram": [],
+          "texImage2D": [],
+          "texSubImage2D": []
+        },
+        "coincident_host_pressure": false,
+        "host": [
+          {
+            "relative_ms": 627,
+            "idle_pct": 67.7,
+            "swapout_pages": 0
+          }
+        ]
+      },
+      {
+        "ms": 74,
+        "end_ms": 356910,
+        "progress": 0.7792,
+        "approx_metres": 8870.7,
+        "relative_to_end_ms": -97726,
+        "nearby_gl_events_ms": {
+          "compileShader": [],
+          "linkProgram": [],
+          "texImage2D": [],
+          "texSubImage2D": []
+        },
+        "coincident_host_pressure": false,
+        "host": [
+          {
+            "relative_ms": 16,
+            "idle_pct": 67.7,
+            "swapout_pages": 0
+          }
+        ]
+      },
+      {
+        "ms": 94,
+        "end_ms": 424464,
+        "progress": 0.9169,
+        "approx_metres": 10438.3,
+        "relative_to_end_ms": -30172,
+        "nearby_gl_events_ms": {
+          "compileShader": [],
+          "linkProgram": [],
+          "texImage2D": [],
+          "texSubImage2D": []
+        },
+        "coincident_host_pressure": false,
+        "host": [
+          {
+            "relative_ms": 799,
+            "idle_pct": 56.3,
+            "swapout_pages": 0
+          }
+        ]
+      }
+    ]
+  },
+  "webkit/b2": {
+    "go_ms": 7111,
+    "game_ms": 454733,
+    "render_ms": 454624,
+    "first_callback_ms": 15,
+    "approach_17500_19900_max_ms": 22,
+    "final_750_max_ms": 22,
+    "after_ms": 1601,
+    "after_max_ms": 23,
+    "after_more_50ms": 0,
+    "over50": []
+  }
+}

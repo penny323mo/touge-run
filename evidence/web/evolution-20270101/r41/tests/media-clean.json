@@ -1,0 +1,18 @@
+{
+  "internal_before": 77.0,
+  "closed_scratch_KiB": {
+    "proof/film": 2782808,
+    "proof/Architecture.mp4": 42204,
+    "stack.wsSRlXli": 43340,
+    "profiles/motion-go/rolling": 24844,
+    "preview-was-01": 200720,
+    "preview-was-02": 200732,
+    "preview-was-03": 200732,
+    "candidate": 200812,
+    "gzip-d": 155076,
+    "gzip-e": 155076,
+    "gzip-f": 155156,
+    "gzip-h": 155156
+  },
+  "internal_after": 77.0
+}

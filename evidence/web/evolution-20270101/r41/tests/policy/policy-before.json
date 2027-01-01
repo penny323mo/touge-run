@@ -1,0 +1,170 @@
+{
+	"a1/callback": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27255
+	},
+	"a1/cap8": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27255
+	},
+	"a2/callback": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27278
+	},
+	"a2/cap8": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27278
+	},
+	"a3/callback": {
+		"changes": [
+			{
+				"i": 917,
+				"live": 1,
+				"ms": 39418.0,
+				"saved": 1
+			},
+			{
+				"i": 9095,
+				"live": 2,
+				"ms": 201531.0,
+				"saved": 2
+			},
+			{
+				"i": 12367,
+				"live": 4,
+				"ms": 262752.0,
+				"saved": 4
+			}
+		],
+		"restarted": 4,
+		"saved": 4,
+		"trace_frames": 26587
+	},
+	"a3/cap8": {
+		"changes": [
+			{
+				"i": 918,
+				"live": 1,
+				"ms": 39559.0,
+				"saved": 1
+			},
+			{
+				"i": 19795,
+				"live": 2,
+				"ms": 419131.0,
+				"saved": 2
+			}
+		],
+		"restarted": 2,
+		"saved": 2,
+		"trace_frames": 26587
+	},
+	"a4/callback": {
+		"changes": [
+			{
+				"i": 827,
+				"live": 1,
+				"ms": 18387.0,
+				"saved": 1
+			}
+		],
+		"restarted": 1,
+		"saved": 1,
+		"trace_frames": 27162
+	},
+	"a4/cap8": {
+		"changes": [
+			{
+				"i": 830,
+				"live": 1,
+				"ms": 18440.0,
+				"saved": 1
+			}
+		],
+		"restarted": 1,
+		"saved": 1,
+		"trace_frames": 27162
+	},
+	"b1/callback": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27232
+	},
+	"b1/cap8": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27232
+	},
+	"b2/callback": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27260
+	},
+	"b2/cap8": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27260
+	},
+	"b3/callback": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27276
+	},
+	"b3/cap8": {
+		"changes": [],
+		"restarted": 0,
+		"saved": 0,
+		"trace_frames": 27276
+	},
+	"b4/callback": {
+		"changes": [
+			{
+				"i": 5650,
+				"live": 1,
+				"ms": 96283.0,
+				"saved": 1
+			},
+			{
+				"i": 10313,
+				"live": 2,
+				"ms": 182589.0,
+				"saved": 2
+			}
+		],
+		"restarted": 2,
+		"saved": 2,
+		"trace_frames": 26978
+	},
+	"b4/cap8": {
+		"changes": [
+			{
+				"i": 5654,
+				"live": 1,
+				"ms": 96336.0,
+				"saved": 1
+			},
+			{
+				"i": 10318,
+				"live": 2,
+				"ms": 182813.0,
+				"saved": 2
+			}
+		],
+		"restarted": 2,
+		"saved": 2,
+		"trace_frames": 26978
+	}
+}

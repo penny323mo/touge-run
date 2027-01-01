@@ -1,0 +1,98 @@
+{
+  "key": "15-en-fwd",
+  "version": "27.2",
+  "query": "?track=TRK-15&car=gt&auto=1&ghost=0&lang=en&time=day&weather=clear&s=5860",
+  "errors": [],
+  "courses": [
+    [
+      "course_trk15.pck",
+      "before"
+    ],
+    [
+      "course_trk16.pck",
+      "after"
+    ]
+  ],
+  "expected": "TRK-16",
+  "original": {
+    "track": "TRK-15",
+    "reverse": false,
+    "build": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 65,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 65,
+      "valid": false
+    },
+    "kmh": 0,
+    "place": {
+      "current": "R Bend",
+      "metres": 50,
+      "next": "Pit Straight",
+      "target_m": 5900
+    }
+  },
+  "finish": {
+    "track": "TRK-15",
+    "reverse": false,
+    "build": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 8908,
+      "goal": {},
+      "links": {},
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "FINISHED",
+      "progress": 1,
+      "sectors": {
+        "delta": [],
+        "practice": 0,
+        "times": [
+          4691,
+          2184,
+          2033
+        ]
+      },
+      "splits": [
+        4691,
+        6875
+      ],
+      "time_ms": 8908,
+      "valid": false
+    },
+    "kmh": 78.68,
+    "place": {}
+  },
+  "arrival": {
+    "track": "TRK-16",
+    "reverse": false,
+    "build": "f9115af5affaeeb921603b0f1010339c3472ae16",
+    "car": "gt",
+    "race": {
+      "countdown": 0,
+      "final_ms": 666,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0.0007,
+      "splits": [],
+      "time_ms": 666,
+      "valid": false
+    },
+    "kmh": 22.45,
+    "place": {
+      "current": "Salisbury Rd",
+      "metres": 210,
+      "next": "Underpass",
+      "target_m": 225
+    }
+  }
+}

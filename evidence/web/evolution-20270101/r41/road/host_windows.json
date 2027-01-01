@@ -1,0 +1,269 @@
+{
+  "webkit/a1": {
+    "raw_sha256": "42cea9f5e03947141005d64cdfcd2a2531eed58362bdc5f0429a115867eea537",
+    "host_sha256": "9565caf41c9f83a2fb07e4c41e1fbffbdf0c46940c6f4b81d313ad409798c5be",
+    "frames": 27269,
+    "over50": [
+      {
+        "progress": 0.0439,
+        "end_ms": 18474,
+        "frame_ms": 74,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 19102,
+            "interval_ms": 1001,
+            "idle_pct": 45.7,
+            "compressions": 20353,
+            "decompressions": 7947,
+            "swapins": 4,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.4536,
+        "end_ms": 206077,
+        "frame_ms": 58,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 206150,
+            "interval_ms": 1010,
+            "idle_pct": 0.0,
+            "compressions": 0,
+            "decompressions": 1107,
+            "swapins": 4,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      }
+    ]
+  },
+  "webkit/a2": {
+    "raw_sha256": "c5e6b399a19f510ae11f82944457c35f36e2f99f5d5a92aa50a5e96213fbbc7e",
+    "host_sha256": "4a02bbd940e446b94d16427b626fb4dda31826a6f9772a829f7ef7cbcff50e07",
+    "frames": 27277,
+    "over50": []
+  },
+  "webkit/b1": {
+    "raw_sha256": "52372bbede4d04cab5f186c46d40d08d43eb8ac5c727243e6384b01a5978bc4d",
+    "host_sha256": "6e50aa9a020ee8db342acc7b08abdcd5352808fb111b584515e3ca7a8bf29454",
+    "frames": 27254,
+    "over50": [
+      {
+        "progress": 0.1825,
+        "end_ms": 82152,
+        "frame_ms": 82,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 82587,
+            "interval_ms": 1009,
+            "idle_pct": 60.4,
+            "compressions": 32078,
+            "decompressions": 14934,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.1841,
+        "end_ms": 82574,
+        "frame_ms": 75,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 82587,
+            "interval_ms": 1009,
+            "idle_pct": 60.4,
+            "compressions": 32078,
+            "decompressions": 14934,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.3252,
+        "end_ms": 149919,
+        "frame_ms": 85,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 149867,
+            "interval_ms": 1000,
+            "idle_pct": 54.9,
+            "compressions": 18701,
+            "decompressions": 15870,
+            "swapins": 5,
+            "swapouts": 0,
+            "pageouts": 0
+          },
+          {
+            "sample_end_ms": 150868,
+            "interval_ms": 1001,
+            "idle_pct": 44.3,
+            "compressions": 21211,
+            "decompressions": 23868,
+            "swapins": 8,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.4895,
+        "end_ms": 220034,
+        "frame_ms": 68,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 220241,
+            "interval_ms": 1000,
+            "idle_pct": 57.7,
+            "compressions": 15598,
+            "decompressions": 12452,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.7785,
+        "end_ms": 356299,
+        "frame_ms": 61,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 356926,
+            "interval_ms": 1003,
+            "idle_pct": 67.7,
+            "compressions": 1281,
+            "decompressions": 20846,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.7792,
+        "end_ms": 356910,
+        "frame_ms": 74,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 356926,
+            "interval_ms": 1003,
+            "idle_pct": 67.7,
+            "compressions": 1281,
+            "decompressions": 20846,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      },
+      {
+        "progress": 0.9169,
+        "end_ms": 424464,
+        "frame_ms": 94,
+        "during": {
+          "compileShader": 0,
+          "linkProgram": 0,
+          "texImage2D": 0,
+          "texSubImage2D": 0
+        },
+        "windows": [
+          {
+            "sample_end_ms": 425263,
+            "interval_ms": 1000,
+            "idle_pct": 56.3,
+            "compressions": 47066,
+            "decompressions": 26204,
+            "swapins": 0,
+            "swapouts": 0,
+            "pageouts": 0
+          }
+        ]
+      }
+    ]
+  },
+  "webkit/b2": {
+    "raw_sha256": "a118773ac4f18d77be985f5f3a7f1292bde229de4d7516278bb41b3bc8f5811c",
+    "host_sha256": "ac2daa878bfcfa651ce1220ed8e5510891744bfe12095d284da21f2dc1e7c925",
+    "frames": 27277,
+    "over50": []
+  },
+  "chromium/a1": {
+    "raw_sha256": "1c25e8c32a36f84e10207b79fed89bc06b1164b88c42fe2d3d4d873b41a78872",
+    "host_sha256": "a585bb826b2cc3f9fcb62ac535bee9324daa3a43070bcb660a8133fe6cdcf086",
+    "frames": 27374,
+    "over50": []
+  },
+  "chromium/a2": {
+    "raw_sha256": "994f40e19c28d4c0e483fdc6812055a41514a65e7c3e32f6a58383d22211389e",
+    "host_sha256": "ca1ce3ae56519e88ee15766a145b1a1c689077bb81d46138a875d3a72b4a40b1",
+    "frames": 27374,
+    "over50": []
+  },
+  "chromium/b1": {
+    "raw_sha256": "1e14ce4f44128128cb994f0b3c14b734764e20b4de20c8d038755ddbdd501396",
+    "host_sha256": "9ce41637d8c1b6588dd8fa025db28f87622c8f6eb8bd5095eeda2e1f5d6f25d4",
+    "frames": 27374,
+    "over50": []
+  },
+  "chromium/b2": {
+    "raw_sha256": "67d63978fdf5575a106713ba7b6e2eb7324bda06789756a593f164b3e81eafcd",
+    "host_sha256": "e6f3e223f489c8314ce08bf0dab992c27419dceda03aaa42c9f9eadc7da78a33",
+    "frames": 27374,
+    "over50": []
+  }
+}

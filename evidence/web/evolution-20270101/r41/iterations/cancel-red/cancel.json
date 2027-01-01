@@ -1,0 +1,27 @@
+{
+  "test": "cancel",
+  "requests": [
+    "course_trk17.pck",
+    "course_trk18.pck"
+  ],
+  "errors": [],
+  "source": {
+    "build": "cf132e1c72870fb71a685babe8caff9b5c25b38c",
+    "track": "TRK-17",
+    "phase": "FINISHED",
+    "place": {},
+    "kmh": 0,
+    "marks": {
+      "engine": 1128,
+      "packs": 1865,
+      "scene": 2018,
+      "built": 2648,
+      "warmed": 4295,
+      "driving": 4295
+    }
+  },
+  "fault": 1798819252212,
+  "pressed": 1798819252524,
+  "observed": 5227,
+  "failure": "transfer not closed within 5 s of Menu"
+}

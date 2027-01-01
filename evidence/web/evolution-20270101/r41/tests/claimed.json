@@ -1,0 +1,25 @@
+{
+  "mutation": "test fixture drops the selected reservation on START",
+  "expected_assertion": "returning to the menu must cancel a claimed, headerless response",
+  "mutation_exit": 1,
+  "delivery": [
+    {
+      "suite": "tests/web/early_course.cjs",
+      "sha256": "df22636f52991c08ca4b7b88a52bc9335c877f5a8a32185b201022af3219300d",
+      "exit": 0,
+      "report": "PASS menu, deep links, changes, save data, cancellation, 443, version isolation, network failure and retry"
+    },
+    {
+      "suite": "tests/web/pages_packs.cjs",
+      "sha256": "3b89b3704f1bd267c923d569f55d76f7feb86bad48f77679062fa4c07770dffb",
+      "exit": 0,
+      "report": "PASS compressed pack, identity pack, 404, JSON and unrelated origin"
+    },
+    {
+      "suite": "tests/web/pack_stream.cjs",
+      "sha256": "304e8582f3e1ac230109b2757ac65eb62e979ec2cec6fba26bd8555f489f3144",
+      "exit": 0,
+      "report": "PASS exact bytes, 40 reads, large blocks, partial tail, cancellation, bounded reads, source error and fresh retry"
+    }
+  ]
+}

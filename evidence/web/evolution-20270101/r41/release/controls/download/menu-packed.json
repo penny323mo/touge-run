@@ -1,0 +1,22 @@
+{
+  "test": "menu-packed",
+  "requests": [
+    "course_trk17.pck"
+  ],
+  "errors": [],
+  "abortLog": [],
+  "fault": 1798833501098,
+  "start": 1798833501194,
+  "pressed": 1798833501466,
+  "closed": 1798833501894,
+  "observed": 2063,
+  "lag": 428,
+  "final": {
+    "marks": {
+      "menu": 9,
+      "selected": 202,
+      "engine": 666,
+      "pack_cancelled": 8356
+    }
+  }
+}

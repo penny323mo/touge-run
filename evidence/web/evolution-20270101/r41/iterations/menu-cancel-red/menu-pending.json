@@ -1,0 +1,13 @@
+{
+  "test": "menu-pending",
+  "requests": [
+    "course_trk17.pck"
+  ],
+  "errors": [],
+  "abortLog": [],
+  "fault": 1798822583174,
+  "start": 1798822583244,
+  "pressed": 1798822583513,
+  "observed": 5211,
+  "failure": "transfer not closed within 5 s of Menu"
+}

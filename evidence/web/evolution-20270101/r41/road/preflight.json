@@ -1,0 +1,114 @@
+{
+  "webkit/a1": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.87,
+      "samples": 30
+    },
+    "busy_over_90": 186,
+    "swapout_1024": 0,
+    "host_pressure": true,
+    "host_busy_gap_points": 24.3,
+    "load_gap": true,
+    "same_quality": true,
+    "pacing_gate": true
+  },
+  "webkit/b1": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.7,
+      "samples": 30
+    },
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "host_pressure": false,
+    "host_busy_gap_points": 24.3,
+    "load_gap": true,
+    "same_quality": true,
+    "pacing_gate": true
+  },
+  "webkit/b2": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.86,
+      "samples": 30
+    },
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "host_pressure": false,
+    "host_busy_gap_points": 3.41,
+    "load_gap": false,
+    "same_quality": true,
+    "pacing_gate": true
+  },
+  "webkit/a2": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.69,
+      "samples": 30
+    },
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "host_pressure": false,
+    "host_busy_gap_points": 3.41,
+    "load_gap": false,
+    "same_quality": true,
+    "pacing_gate": true
+  },
+  "chromium/b1": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.73,
+      "samples": 30
+    },
+    "busy_over_90": 190,
+    "swapout_1024": 0,
+    "host_pressure": true,
+    "host_busy_gap_points": 13.66,
+    "load_gap": false,
+    "same_quality": true,
+    "pacing_gate": true
+  },
+  "chromium/a1": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.69,
+      "samples": 30
+    },
+    "busy_over_90": 8,
+    "swapout_1024": 0,
+    "host_pressure": false,
+    "host_busy_gap_points": 13.66,
+    "load_gap": false,
+    "same_quality": true,
+    "pacing_gate": true
+  },
+  "chromium/a2": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.7,
+      "samples": 30
+    },
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "host_pressure": false,
+    "host_busy_gap_points": 2.32,
+    "load_gap": false,
+    "same_quality": true,
+    "pacing_gate": true
+  },
+  "chromium/b2": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.74,
+      "samples": 30
+    },
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "host_pressure": false,
+    "host_busy_gap_points": 2.32,
+    "load_gap": false,
+    "same_quality": true,
+    "pacing_gate": true
+  }
+}
