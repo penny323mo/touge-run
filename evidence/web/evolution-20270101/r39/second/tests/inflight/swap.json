@@ -1,0 +1,23 @@
+{
+  "mode": "swap",
+  "requests": [
+    "course_trk18.pck",
+    "city.pck"
+  ],
+  "build": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+  "marks": {
+    "menu": 15,
+    "selected": 92,
+    "engine": 909,
+    "packs": 2739,
+    "scene": 2867,
+    "built": 3381,
+    "warmed": 4845,
+    "driving": 7864
+  },
+  "result": {
+    "track": "TRK-18",
+    "speed": 43.88
+  },
+  "errors": []
+}

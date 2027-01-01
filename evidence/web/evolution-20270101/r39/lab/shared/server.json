@@ -1,0 +1,132 @@
+{
+  "A": [
+    {
+      "name": "g_2eae8149_1798787659314966000.wasm",
+      "from_s": 909.864,
+      "to_s": 917.243,
+      "sent_bytes": 10256982,
+      "result": "done"
+    },
+    {
+      "name": "g_2eae8149_1798787659314966000.pck",
+      "from_s": 909.865,
+      "to_s": 921.701,
+      "sent_bytes": 19725927,
+      "result": "done"
+    },
+    {
+      "name": "city.pck",
+      "from_s": 922.73,
+      "to_s": 924.591,
+      "sent_bytes": 3919540,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 924.661,
+      "to_s": 937.85,
+      "sent_bytes": 27493229,
+      "result": "done"
+    },
+    {
+      "name": "g_2eae8149_1798787659314966000.wasm",
+      "from_s": 1035.248,
+      "to_s": 1042.616,
+      "sent_bytes": 10256982,
+      "result": "done"
+    },
+    {
+      "name": "g_2eae8149_1798787659314966000.pck",
+      "from_s": 1035.249,
+      "to_s": 1047.129,
+      "sent_bytes": 19725927,
+      "result": "done"
+    },
+    {
+      "name": "city.pck",
+      "from_s": 1048.004,
+      "to_s": 1049.86,
+      "sent_bytes": 3919540,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 1049.92,
+      "to_s": 1063.198,
+      "sent_bytes": 27493229,
+      "result": "done"
+    }
+  ],
+  "B": [
+    {
+      "name": "g_d8abf655_1798803167925527000.wasm",
+      "from_s": 948.298,
+      "to_s": 959.329,
+      "sent_bytes": 10256982,
+      "result": "done"
+    },
+    {
+      "name": "g_d8abf655_1798803167925527000.pck",
+      "from_s": 948.299,
+      "to_s": 966.181,
+      "sent_bytes": 19726055,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 948.233,
+      "to_s": 968.259,
+      "sent_bytes": 23412736,
+      "result": "aborted"
+    },
+    {
+      "name": "city.pck",
+      "from_s": 967.047,
+      "to_s": 969.337,
+      "sent_bytes": 3919540,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 969.413,
+      "to_s": 982.667,
+      "sent_bytes": 27493229,
+      "result": "done"
+    },
+    {
+      "name": "g_d8abf655_1798803167925527000.wasm",
+      "from_s": 991.913,
+      "to_s": 1002.987,
+      "sent_bytes": 10256982,
+      "result": "done"
+    },
+    {
+      "name": "g_d8abf655_1798803167925527000.pck",
+      "from_s": 991.915,
+      "to_s": 1009.716,
+      "sent_bytes": 19726055,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 991.866,
+      "to_s": 1011.892,
+      "sent_bytes": 23199744,
+      "result": "aborted"
+    },
+    {
+      "name": "city.pck",
+      "from_s": 1010.498,
+      "to_s": 1012.849,
+      "sent_bytes": 3919540,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 1012.913,
+      "to_s": 1026.06,
+      "sent_bytes": 27493229,
+      "result": "done"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "AssertionError",
+  "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'city.pck',\n    'course_trk16.pck',\n+   'course_trk16.pck'\n  ]\n",
+  "responses": [
+    {
+      "file": "course_trk16.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "g_2eae8149_1798787659314966000.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "g_2eae8149_1798787659314966000.wasm",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "city.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "course_trk16.pck",
+      "status": 200,
+      "coding": "gzip"
+    }
+  ],
+  "errors": []
+}

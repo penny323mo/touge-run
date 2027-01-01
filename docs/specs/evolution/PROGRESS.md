@@ -846,3 +846,20 @@ R38 [GitHub Pages 發佈](https://github.com/penny323mo/touge-run/actions/runs/5
 R38 [直接開局及首都高重開](../../../evidence/web/evolution-20261231/r38/README.md#公開連結開局及重開) PARTIAL PASS。公開版尖東雨夜同時進行其他測試時需 47.810 秒起步，兩次獨立重測為 22.096 及 21.673 秒。保留一次瀏覽器啟動失敗及一次 WebKit 首都高倒數後黑屏。四線重測正常，另在同一分頁連續重開首都高三次，3.056–3.076 秒回到駕駛，均有畫面並能再加速至 43.88 km/h。首次異常原因未明。
 
 R38 [同解像度全圈補測](../../../evidence/web/evolution-20261231/r38/common/) PASS。兩個瀏覽器均用 1584 × 732，原來八圈全部保留。新增四對新舊版全圈，新版四圈最慢 1% 為 43.0–48.94 FPS，P99 為 19.9–23 ms。未發現新版本中途降畫質、撞牆或超過 50 ms 的幀。WebKit 晴天最慢 1% 略低於舊版，沒有據此推算效能提升。Sol 獨立覆核的範圍為原本八圈及公開啟動與重開紀錄。本組補測為 SELF-REVIEW。
+
+## R39　特別賽道進場
+
+|項目|本機交付前檢查|
+|---|---|
+|ROUND / CURRENT PHASE|R39 · VERIFY / REVIEW / ITERATE|
+|CURRENT COMMIT / VERSION|來源基線 27a52e11，公開遊戲 2eae8149，交付版 f3e70d88|
+|OBJECTIVE|修正接收完整回應後仍然不能起步，保留取消、重試和畫質|
+|ACTUAL IMPROVEMENTS|澳門和東京原本四次失敗，現四次均能以踏板操控。共用限速三局沒有中止重複下載|
+|BEFORE / AFTER EVIDENCE|[真實畫面、按鍵與數據](../../../evidence/web/evolution-20270101/r39/second/README.md)|
+|TEST RESULTS|四線入口、下載中改選、斷線、取消及東京連續重開三次通過。八場完整比賽到終點，另有 458 項原生回歸|
+|PERFORMANCE COMPARISON|尖東雨夜冷啟動中位數 Chromium 24.135 → 7.657 秒，WebKit 8.420 → 7.442 秒。交付版四場最慢 1% 43.62–49.78 FPS，P99 19.5–22 ms，超過 50 ms 共 0 幀。晴天 WebKit 開局未證穩定加快|
+|QUALITY SCORE CHANGES|UNVERIFIED。此輪沒有新的玩家評分|
+|REGRESSIONS|曾淘汰 d8abf655，原因是兩次都中止後重載東京，浪費約 23 MB。交付版未再重現|
+|REMAINING ISSUES|實體 iPhone、長時間溫度、曾有的黑屏未能確證。慢線冷開局仍超過半分鐘|
+|NEXT PRIORITY|核對 GitHub Pages 舊頁籤和新局，另查荃錦草坡與林線|
+|VERDICT|PASS（只限已完成的本機交付門檻）|

@@ -1,0 +1,226 @@
+{
+  "webkit/a1": {
+    "build": "2027-01-01T07:14:18Z",
+    "query": "?track=TRK-16&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "start_ms": 7361,
+    "steps": {
+      "engine_ms": 629,
+      "packs_ms": 1752,
+      "scene_ms": 135,
+      "build_ms": 410,
+      "warm_ms": 1331,
+      "countdown_ms": 3002
+    },
+    "driving_to_sample_ms": 102,
+    "warm_host": {
+      "samples": 2,
+      "mean_busy_pct": 29.95,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 0
+    },
+    "startup_host": {
+      "samples": 7,
+      "mean_busy_pct": 30.81,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 7620
+    }
+  },
+  "webkit/a2": {
+    "build": "2027-01-01T07:14:18Z",
+    "query": "?track=TRK-16&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "start_ms": 7213,
+    "steps": {
+      "engine_ms": 607,
+      "packs_ms": 1738,
+      "scene_ms": 119,
+      "build_ms": 366,
+      "warm_ms": 1245,
+      "countdown_ms": 3004
+    },
+    "driving_to_sample_ms": 134,
+    "warm_host": {
+      "samples": 2,
+      "mean_busy_pct": 32.25,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 0
+    },
+    "startup_host": {
+      "samples": 7,
+      "mean_busy_pct": 29.89,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 0
+    }
+  },
+  "webkit/b1": {
+    "build": "2027-01-01T12:10:14Z",
+    "query": "?track=TRK-16&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "start_ms": 7902,
+    "steps": {
+      "engine_ms": 848,
+      "packs_ms": 1150,
+      "scene_ms": 147,
+      "build_ms": 490,
+      "warm_ms": 2127,
+      "countdown_ms": 3008
+    },
+    "driving_to_sample_ms": 132,
+    "warm_host": {
+      "samples": 2,
+      "mean_busy_pct": 99.95,
+      "busy_over90": 2,
+      "swapout_pages": 0,
+      "compressed_pages": 4262
+    },
+    "startup_host": {
+      "samples": 8,
+      "mean_busy_pct": 99.88,
+      "busy_over90": 8,
+      "swapout_pages": 0,
+      "compressed_pages": 119723
+    }
+  },
+  "webkit/b2": {
+    "build": "2027-01-01T12:10:14Z",
+    "query": "?track=TRK-16&car=gt&auto=1&ghost=0&lang=zh&time=day&weather=clear",
+    "start_ms": 6728,
+    "steps": {
+      "engine_ms": 682,
+      "packs_ms": 1111,
+      "scene_ms": 113,
+      "build_ms": 371,
+      "warm_ms": 1295,
+      "countdown_ms": 3019
+    },
+    "driving_to_sample_ms": 137,
+    "warm_host": {
+      "samples": 1,
+      "mean_busy_pct": 25.6,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 0
+    },
+    "startup_host": {
+      "samples": 6,
+      "mean_busy_pct": 23.82,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 0
+    }
+  },
+  "chromium/a1": {
+    "build": "2027-01-01T07:14:18Z",
+    "query": "?track=TRK-16&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "start_ms": 23767,
+    "steps": {
+      "engine_ms": 762,
+      "packs_ms": 17708,
+      "scene_ms": 292,
+      "build_ms": 346,
+      "warm_ms": 1487,
+      "countdown_ms": 3017
+    },
+    "driving_to_sample_ms": 155,
+    "warm_host": {
+      "samples": 2,
+      "mean_busy_pct": 15.4,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 0
+    },
+    "startup_host": {
+      "samples": 23,
+      "mean_busy_pct": 12.44,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 0
+    }
+  },
+  "chromium/a2": {
+    "build": "2027-01-01T07:14:18Z",
+    "query": "?track=TRK-16&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "start_ms": 24700.9,
+    "steps": {
+      "engine_ms": 840,
+      "packs_ms": 18165,
+      "scene_ms": 307,
+      "build_ms": 390,
+      "warm_ms": 1828,
+      "countdown_ms": 3015
+    },
+    "driving_to_sample_ms": 155.9,
+    "warm_host": {
+      "samples": 2,
+      "mean_busy_pct": 45.15,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 67383
+    },
+    "startup_host": {
+      "samples": 24,
+      "mean_busy_pct": 43.29,
+      "busy_over90": 0,
+      "swapout_pages": 0,
+      "compressed_pages": 223703
+    }
+  },
+  "chromium/b1": {
+    "build": "2027-01-01T12:10:14Z",
+    "query": "?track=TRK-16&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "start_ms": 8118.7,
+    "steps": {
+      "engine_ms": 940,
+      "packs_ms": 1161,
+      "scene_ms": 377,
+      "build_ms": 465,
+      "warm_ms": 2123,
+      "countdown_ms": 3014
+    },
+    "driving_to_sample_ms": 38.7,
+    "warm_host": {
+      "samples": 2,
+      "mean_busy_pct": 99.95,
+      "busy_over90": 2,
+      "swapout_pages": 0,
+      "compressed_pages": 92554
+    },
+    "startup_host": {
+      "samples": 8,
+      "mean_busy_pct": 99.91,
+      "busy_over90": 8,
+      "swapout_pages": 0,
+      "compressed_pages": 204254
+    }
+  },
+  "chromium/b2": {
+    "build": "2027-01-01T12:10:14Z",
+    "query": "?track=TRK-16&car=gt&auto=1&ghost=0&lang=zh&time=night&weather=rain",
+    "start_ms": 8326.3,
+    "steps": {
+      "engine_ms": 962,
+      "packs_ms": 1214,
+      "scene_ms": 386,
+      "build_ms": 483,
+      "warm_ms": 2113,
+      "countdown_ms": 3014
+    },
+    "driving_to_sample_ms": 154.3,
+    "warm_host": {
+      "samples": 2,
+      "mean_busy_pct": 99.9,
+      "busy_over90": 2,
+      "swapout_pages": 0,
+      "compressed_pages": 49444
+    },
+    "startup_host": {
+      "samples": 8,
+      "mean_busy_pct": 99.86,
+      "busy_over90": 8,
+      "swapout_pages": 0,
+      "compressed_pages": 320509
+    }
+  }
+}

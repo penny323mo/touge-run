@@ -1,0 +1,141 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "published": false,
+  "entrance": "link",
+  "query": "?lang=zh&track=TRK-16&car=gt&time=night&weather=rain",
+  "input": "touch",
+  "start": {
+    "build": "2eae8149583193034a1cd1cf97b7b64a4cee406b",
+    "track": "TRK-16",
+    "car": "gt",
+    "rain": true,
+    "time": "night",
+    "canvas": [
+      1688,
+      780
+    ],
+    "marks": {
+      "engine": 801,
+      "packs": 2453,
+      "scene": 2762,
+      "built": 3169,
+      "warmed": 4932,
+      "driving": 7947
+    },
+    "resources": [
+      {
+        "file": "touge_shell.js",
+        "via": "script",
+        "start": 6,
+        "first": 11,
+        "last": 11,
+        "network": 15706,
+        "encoded": 15406,
+        "decoded": 15406
+      },
+      {
+        "file": "g_2eae8149_1798787659314966000.js",
+        "via": "script",
+        "start": 6,
+        "first": 10,
+        "last": 13,
+        "network": 113770,
+        "encoded": 113470,
+        "decoded": 113470
+      },
+      {
+        "file": "g_2eae8149_1798787659314966000.wasm",
+        "via": "fetch",
+        "start": 34,
+        "first": 35,
+        "last": 167,
+        "network": 10257282,
+        "encoded": 10256982,
+        "decoded": 39542956
+      },
+      {
+        "file": "g_2eae8149_1798787659314966000.pck",
+        "via": "fetch",
+        "start": 34,
+        "first": 35,
+        "last": 178,
+        "network": 19726227,
+        "encoded": 19725927,
+        "decoded": 25720568
+      },
+      {
+        "file": "city.pck",
+        "via": "fetch",
+        "start": 875,
+        "first": 876,
+        "last": 1188,
+        "network": 3919840,
+        "encoded": 3919540,
+        "decoded": 4348916
+      },
+      {
+        "file": "course_trk16.pck",
+        "via": "fetch",
+        "start": 1248,
+        "first": 1249,
+        "last": 2392,
+        "network": 14372582,
+        "encoded": 14372282,
+        "decoded": 15441184
+      }
+    ]
+  },
+  "go": 7947,
+  "wait": 1652,
+  "warm": 1763,
+  "driving": {
+    "speed": 47.25,
+    "hits": 0,
+    "valid": true,
+    "phase": "RUNNING",
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  },
+  "stopped": {
+    "speed": 0,
+    "hits": 0,
+    "valid": true,
+    "phase": "RUNNING",
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  },
+  "responses": [
+    {
+      "file": "g_2eae8149_1798787659314966000.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "g_2eae8149_1798787659314966000.wasm",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "city.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "course_trk16.pck",
+      "status": 200,
+      "coding": "gzip"
+    }
+  ],
+  "errors": []
+}

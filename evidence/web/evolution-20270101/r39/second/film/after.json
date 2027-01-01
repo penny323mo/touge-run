@@ -1,0 +1,58 @@
+{
+  "browser": "159.0.8154.6",
+  "started": 1798805846666.9,
+  "query": "?lang=zh&track=TRK-18&car=gt&time=night&weather=rain&auto=1&ghost=0",
+  "expected": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+  "data": {
+    "ms": 29511,
+    "marks": {
+      "engine": 745,
+      "packs": 2505,
+      "scene": 2817,
+      "built": 3347,
+      "warmed": 5304,
+      "driving": 8319
+    },
+    "clips": [
+      [
+        "g_f3e70d88_1798805414534681000.pck",
+        25720648,
+        143
+      ],
+      [
+        "course_trk18.pck",
+        29187244,
+        2362
+      ],
+      [
+        "city.pck",
+        4348916,
+        1158
+      ]
+    ],
+    "build": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+    "track": "TRK-18",
+    "phase": "RUNNING",
+    "valid": false,
+    "speed": 144.2,
+    "hits": 0
+  },
+  "files": [
+    [
+      "g_f3e70d88_1798805414534681000.pck",
+      200,
+      "gzip"
+    ],
+    [
+      "course_trk18.pck",
+      200,
+      "gzip"
+    ],
+    [
+      "city.pck",
+      200,
+      "gzip"
+    ]
+  ],
+  "errors": []
+}

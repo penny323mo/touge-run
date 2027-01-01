@@ -1,0 +1,55 @@
+{
+  "info": {
+    "id": "TRK-18",
+    "build": {
+      "build_id": "0.1.0-m0+f3e70d88",
+      "built_utc": "2027-01-01T12:10:14Z",
+      "commit": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+      "dirty": false,
+      "godot": "4.7.2-stable (touge_webgl)",
+      "mode": "release",
+      "pack_dir": "packs/g_f3e70d88_1798805414534681000/",
+      "version": "0.1.0-m0"
+    },
+    "initial": true
+  },
+  "log": [
+    {
+      "label": "pause",
+      "paused": true,
+      "line": true,
+      "phase": "RUNNING"
+    },
+    {
+      "label": "toggle",
+      "paused": true,
+      "line": false,
+      "phase": "RUNNING"
+    },
+    {
+      "label": "drive",
+      "paused": false,
+      "line": false,
+      "phase": "RUNNING"
+    },
+    {
+      "label": "restart",
+      "paused": false,
+      "line": false,
+      "phase": "COUNTDOWN"
+    },
+    {
+      "label": "new run",
+      "paused": false,
+      "line": false,
+      "phase": "RUNNING"
+    },
+    {
+      "label": "restore",
+      "paused": true,
+      "line": true,
+      "phase": "RUNNING"
+    }
+  ],
+  "errors": []
+}

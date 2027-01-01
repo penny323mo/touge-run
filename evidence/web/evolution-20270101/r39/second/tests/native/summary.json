@@ -1,0 +1,37 @@
+{
+  "commit": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+  "checks": {
+    "t1_unit": 308,
+    "t2_chase": 1,
+    "t2_corner_exits": 48,
+    "t2_drift": 1,
+    "t2_easy": 1,
+    "t2_lead": 1,
+    "t2_menu": 1,
+    "t2_online": 1,
+    "t2_race": 1,
+    "t2_rail": 24,
+    "t2_rally": 1,
+    "t2_scene": 17,
+    "t2_series": 1,
+    "t2_track": 50,
+    "t2_traffic": 1,
+    "t2_versus": 1
+  },
+  "first_import_font_retry": true,
+  "verified_import_errors": 0,
+  "total": 458,
+  "package_update": 10,
+  "checks_web": [
+    "PASS compressed pack, identity pack, 404, JSON and unrelated origin",
+    "PASS menu, deep links, changes, save data, cancellation, 443, version isolation, network failure and retry",
+    "PASS exact bytes, 40 reads, large blocks, partial tail, cancellation, bounded reads, source error and fresh retry",
+    "PASS exact match 42 optional packs and sizes manifest"
+  ],
+  "loader_hash": "ee1dffde1719b3c8",
+  "gdpc_files_matched": 42,
+  "sizes_manifest_matched": true,
+  "release_game": "d959feaaa76d055f186f773a99cd02f1b9e08d774ebeceb872fd661f7a99fd99",
+  "build_sha256": "1160f021324f75fab790e843c6ed8fd54148f633a6d110463f554a76a8610936",
+  "previous_runtime": "g_2eae8149_1798787659314966000"
+}

@@ -1,0 +1,52 @@
+{
+  "A": {
+    "runs": [
+      {
+        "id": "a1",
+        "version": "27.2",
+        "entry": "direct",
+        "go_ms": 35067,
+        "speed": 47.74,
+        "course_requests": 1,
+        "sent_bytes": 61395678,
+        "aborted_bytes": 0
+      },
+      {
+        "id": "a2",
+        "version": "27.2",
+        "entry": "direct",
+        "go_ms": 34231,
+        "speed": 47.74,
+        "course_requests": 1,
+        "sent_bytes": 61395678,
+        "aborted_bytes": 0
+      }
+    ],
+    "median_direct_ms": 34649.0
+  },
+  "B": {
+    "runs": [
+      {
+        "id": "b1",
+        "version": "27.2",
+        "entry": "direct",
+        "go_ms": 41284,
+        "speed": 47.74,
+        "course_requests": 2,
+        "sent_bytes": 84808542,
+        "aborted_bytes": 23412736
+      },
+      {
+        "id": "b2",
+        "version": "27.2",
+        "entry": "direct",
+        "go_ms": 40859,
+        "speed": 47.74,
+        "course_requests": 2,
+        "sent_bytes": 84595550,
+        "aborted_bytes": 23199744
+      }
+    ],
+    "median_direct_ms": 41071.5
+  }
+}

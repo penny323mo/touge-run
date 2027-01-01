@@ -339,3 +339,7 @@
 ## R38　尖東梳士巴利道、行車地道與海濱夜景
 
 [版本與對照表](../../../evidence/web/evolution-20261231/r38/README.md) · [24 秒錄影](../../../evidence/web/evolution-20261231/r38/Salisbury.mp4) · [原圖與機位](../../../evidence/web/evolution-20261231/r38/look/) · [樹列、照明、淨空及路緣](../../../evidence/web/evolution-20261231/r38/geometry/) · [原生全圈](../../../evidence/web/evolution-20261231/r38/laps/) · [網頁全圈](../../../evidence/web/evolution-20261231/r38/road/) · [測試與失敗重現](../../../evidence/web/evolution-20261231/r38/test/) · [覆核程式](../../../evidence/web/evolution-20261231/r38/recipe/check_evidence.py)。診斷遮罩只用於識別木質部分，影片及主圖均為實際 Godot 畫面。
+
+## R39　特別賽道進場
+
+[試版取捨](../../../evidence/web/evolution-20270101/r39/README.md) · [交付版報告](../../../evidence/web/evolution-20270101/r39/second/README.md) · [28 秒實錄](../../../evidence/web/evolution-20270101/r39/second/film/C1.mp4) · [尖東新舊對照](../../../evidence/web/evolution-20270101/r39/second/lab/summary.json) · [共用限速下的所有請求](../../../evidence/web/evolution-20270101/r39/second/lab/shared/server.json) · [下載中改選](../../../evidence/web/evolution-20270101/r39/second/tests/late/swap.json) · [完整比賽](../../../evidence/web/evolution-20270101/r39/second/road/laps.json) · [重測方法](../../../evidence/web/evolution-20270101/r39/recipe/README.md)

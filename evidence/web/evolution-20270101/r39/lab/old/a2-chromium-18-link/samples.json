@@ -1,0 +1,49 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "build": "2eae8149583193034a1cd1cf97b7b64a4cee406b",
+  "query": "?lang=zh&track=TRK-18&car=gt&time=night&weather=rain",
+  "marks": {
+    "engine": 969
+  },
+  "samples": [
+    [
+      "g_2eae8149_1798787659314966000.pck",
+      25720568,
+      178
+    ],
+    [
+      "city.pck",
+      4348916,
+      1410
+    ],
+    [
+      "course_trk18.pck",
+      29187244,
+      7361
+    ]
+  ],
+  "responses": [
+    {
+      "file": "g_2eae8149_1798787659314966000.wasm",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "g_2eae8149_1798787659314966000.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "city.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "course_trk18.pck",
+      "status": 200,
+      "coding": "gzip"
+    }
+  ],
+  "errors": []
+}

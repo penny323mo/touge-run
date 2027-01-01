@@ -1,0 +1,146 @@
+{
+  "A": [
+    {
+      "name": "g_2eae8149_1798787659314966000.wasm",
+      "from_s": 1615.651,
+      "to_s": 1623.038,
+      "sent_bytes": 10256982,
+      "result": "done"
+    },
+    {
+      "name": "g_2eae8149_1798787659314966000.pck",
+      "from_s": 1615.652,
+      "to_s": 1627.631,
+      "sent_bytes": 19725927,
+      "result": "done"
+    },
+    {
+      "name": "city.pck",
+      "from_s": 1628.294,
+      "to_s": 1630.203,
+      "sent_bytes": 3919540,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 1630.27,
+      "to_s": 1643.677,
+      "sent_bytes": 27493229,
+      "result": "done"
+    },
+    {
+      "name": "g_2eae8149_1798787659314966000.wasm",
+      "from_s": 1720.322,
+      "to_s": 1727.695,
+      "sent_bytes": 10256982,
+      "result": "done"
+    },
+    {
+      "name": "g_2eae8149_1798787659314966000.pck",
+      "from_s": 1720.322,
+      "to_s": 1732.205,
+      "sent_bytes": 19725927,
+      "result": "done"
+    },
+    {
+      "name": "city.pck",
+      "from_s": 1732.78,
+      "to_s": 1734.672,
+      "sent_bytes": 3919540,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 1734.73,
+      "to_s": 1748.095,
+      "sent_bytes": 27493229,
+      "result": "done"
+    }
+  ],
+  "B": [
+    {
+      "name": "g_f3e70d88_1798805414534681000.wasm",
+      "from_s": 48.829,
+      "to_s": 56.196,
+      "sent_bytes": 10256984,
+      "result": "done"
+    },
+    {
+      "name": "g_f3e70d88_1798805414534681000.pck",
+      "from_s": 48.829,
+      "to_s": 60.782,
+      "sent_bytes": 19726041,
+      "result": "done"
+    },
+    {
+      "name": "city.pck",
+      "from_s": 61.403,
+      "to_s": 64.218,
+      "sent_bytes": 3919542,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 61.247,
+      "to_s": 75.548,
+      "sent_bytes": 27493231,
+      "result": "done"
+    },
+    {
+      "name": "g_f3e70d88_1798805414534681000.wasm",
+      "from_s": 83.309,
+      "to_s": 90.68,
+      "sent_bytes": 10256984,
+      "result": "done"
+    },
+    {
+      "name": "g_f3e70d88_1798805414534681000.pck",
+      "from_s": 83.309,
+      "to_s": 95.249,
+      "sent_bytes": 19726041,
+      "result": "done"
+    },
+    {
+      "name": "city.pck",
+      "from_s": 95.874,
+      "to_s": 98.695,
+      "sent_bytes": 3919542,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 95.719,
+      "to_s": 109.941,
+      "sent_bytes": 27493231,
+      "result": "done"
+    },
+    {
+      "name": "g_f3e70d88_1798805414534681000.wasm",
+      "from_s": 153.511,
+      "to_s": 160.884,
+      "sent_bytes": 10256984,
+      "result": "done"
+    },
+    {
+      "name": "g_f3e70d88_1798805414534681000.pck",
+      "from_s": 153.511,
+      "to_s": 165.426,
+      "sent_bytes": 19726041,
+      "result": "done"
+    },
+    {
+      "name": "city.pck",
+      "from_s": 166.045,
+      "to_s": 168.86,
+      "sent_bytes": 3919542,
+      "result": "done"
+    },
+    {
+      "name": "course_trk18.pck",
+      "from_s": 165.869,
+      "to_s": 180.127,
+      "sent_bytes": 27493231,
+      "result": "done"
+    }
+  ]
+}

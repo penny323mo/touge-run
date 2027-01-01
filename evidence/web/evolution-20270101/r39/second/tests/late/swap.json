@@ -1,0 +1,20 @@
+{
+  "injected": "engine held, progress(1,1)",
+  "version": "27.2",
+  "transfers": [
+    "course_trk15.pck",
+    "course_trk18.pck",
+    "city.pck"
+  ],
+  "firstLifetimeMs": 93,
+  "closedAfterSelectMs": 35,
+  "run": {
+    "track": "TRK-18",
+    "car": "gt",
+    "speed": 43.88,
+    "valid": true,
+    "hits": 0,
+    "commit": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb"
+  },
+  "errors": []
+}

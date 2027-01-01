@@ -1,0 +1,22 @@
+{
+  "name": "AssertionError",
+  "message": "The expression evaluated to a falsy value:\n\n  assert(stopped.speed<6 && stopped.valid && !stopped.hits)\n",
+  "responses": [
+    {
+      "file": "course_trk17.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "g_d8abf655_1798803167925527000.wasm",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "g_d8abf655_1798803167925527000.pck",
+      "status": 200,
+      "coding": "gzip"
+    }
+  ],
+  "errors": []
+}

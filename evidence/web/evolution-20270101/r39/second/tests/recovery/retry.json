@@ -1,0 +1,13 @@
+{
+  "seen": [
+    "retry",
+    "full"
+  ],
+  "errors": [],
+  "result": {
+    "id": "TRK-18",
+    "rev": true,
+    "kmh": 38.56,
+    "game": "2027-01-01T12:10:14Z"
+  }
+}

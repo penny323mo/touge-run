@@ -1,0 +1,131 @@
+{
+  "expected": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+  "version": "27.2",
+  "query": "?lang=zh",
+  "type": "button",
+  "state": {
+    "marks": {
+      "menu": 20,
+      "selected": 185,
+      "engine": 12409,
+      "packs": 26717,
+      "scene": 26840,
+      "built": 27350,
+      "warmed": 28710,
+      "driving": 31713
+    },
+    "resources": [
+      [
+        "g_f3e70d88_1798805414534681000.wasm",
+        51,
+        7426,
+        10256984,
+        39542956
+      ],
+      [
+        "g_f3e70d88_1798805414534681000.pck",
+        52,
+        11968,
+        19726041,
+        25720648
+      ],
+      [
+        "course_trk18.pck",
+        12410,
+        26669,
+        27493231,
+        29187244
+      ],
+      [
+        "city.pck",
+        12586,
+        15402,
+        3919542,
+        4348916
+      ]
+    ]
+  },
+  "log": [
+    [
+      "request",
+      "g_f3e70d88_1798805414534681000.wasm",
+      1798805592969,
+      null
+    ],
+    [
+      "request",
+      "g_f3e70d88_1798805414534681000.pck",
+      1798805592969,
+      null
+    ],
+    [
+      "response",
+      "g_f3e70d88_1798805414534681000.wasm",
+      1798805592984,
+      200
+    ],
+    [
+      "response",
+      "g_f3e70d88_1798805414534681000.pck",
+      1798805592984,
+      200
+    ],
+    [
+      "requestfinished",
+      "g_f3e70d88_1798805414534681000.wasm",
+      1798805600370,
+      null
+    ],
+    [
+      "requestfinished",
+      "g_f3e70d88_1798805414534681000.pck",
+      1798805604901,
+      null
+    ],
+    [
+      "request",
+      "course_trk18.pck",
+      1798805605327,
+      null
+    ],
+    [
+      "response",
+      "course_trk18.pck",
+      1798805605499,
+      200
+    ],
+    [
+      "request",
+      "city.pck",
+      1798805605503,
+      null
+    ],
+    [
+      "response",
+      "city.pck",
+      1798805605514,
+      200
+    ],
+    [
+      "requestfinished",
+      "city.pck",
+      1798805608321,
+      null
+    ],
+    [
+      "requestfinished",
+      "course_trk18.pck",
+      1798805619604,
+      null
+    ]
+  ],
+  "errors": [],
+  "run": {
+    "commit": "f3e70d8854cba76982d6f3253b70f37b0d14bbfb",
+    "track": "TRK-18",
+    "car": "gt",
+    "valid": true,
+    "hits": 0,
+    "speed": 46.5
+  }
+}

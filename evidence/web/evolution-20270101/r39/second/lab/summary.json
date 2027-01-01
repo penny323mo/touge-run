@@ -1,0 +1,330 @@
+{
+  "chromium": {
+    "rows": {
+      "a1": {
+        "engine": "chromium",
+        "version": "159.0.8154.6",
+        "input": "touch",
+        "canvas": [
+          1688,
+          780
+        ],
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "engineMs": 834,
+        "packsMs": 17834,
+        "requestedMs": 4580,
+        "lastMs": 5729,
+        "warmMs": 1685,
+        "goMs": 24060,
+        "speed": 47.25,
+        "stopped": 3.01
+      },
+      "a2": {
+        "engine": "chromium",
+        "version": "159.0.8154.6",
+        "input": "touch",
+        "canvas": [
+          1688,
+          780
+        ],
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "engineMs": 839,
+        "packsMs": 17930,
+        "requestedMs": 4797,
+        "lastMs": 5941,
+        "warmMs": 1735,
+        "goMs": 24210,
+        "speed": 47.25,
+        "stopped": 3.62
+      },
+      "n1": {
+        "engine": "chromium",
+        "version": "159.0.8154.6",
+        "input": "touch",
+        "canvas": [
+          1688,
+          780
+        ],
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "engineMs": 824,
+        "packsMs": 1143,
+        "requestedMs": 198,
+        "lastMs": 1341,
+        "warmMs": 1768,
+        "goMs": 7442,
+        "speed": 47.25,
+        "stopped": 3.01
+      },
+      "n2": {
+        "engine": "chromium",
+        "version": "159.0.8154.6",
+        "input": "touch",
+        "canvas": [
+          1688,
+          780
+        ],
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "engineMs": 866,
+        "packsMs": 1149,
+        "requestedMs": 208,
+        "lastMs": 1351,
+        "warmMs": 2084,
+        "goMs": 7872,
+        "speed": 47.25,
+        "stopped": 3.62
+      }
+    },
+    "packsMs": {
+      "old": 17882.0,
+      "new": 1146.0,
+      "changePercent": -93.59
+    },
+    "goMs": {
+      "old": 24135.0,
+      "new": 7657.0,
+      "changePercent": -68.27
+    },
+    "warmMs": {
+      "old": 1710.0,
+      "new": 1926.0,
+      "changePercent": 12.63
+    }
+  },
+  "webkit": {
+    "rows": {
+      "a1": {
+        "engine": "webkit",
+        "version": "27.2",
+        "input": "keyboard",
+        "canvas": [
+          2532,
+          1170
+        ],
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "engineMs": 673,
+        "packsMs": 1750,
+        "requestedMs": 1203,
+        "lastMs": 2354,
+        "warmMs": 2279,
+        "goMs": 8311,
+        "speed": 47.73,
+        "stopped": 0
+      },
+      "a2": {
+        "engine": "webkit",
+        "version": "27.2",
+        "input": "keyboard",
+        "canvas": [
+          2532,
+          1170
+        ],
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "engineMs": 734,
+        "packsMs": 1758,
+        "requestedMs": 1291,
+        "lastMs": 2440,
+        "warmMs": 2477,
+        "goMs": 8528,
+        "speed": 47.73,
+        "stopped": 0
+      },
+      "n1": {
+        "engine": "webkit",
+        "version": "27.2",
+        "input": "keyboard",
+        "canvas": [
+          2532,
+          1170
+        ],
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "engineMs": 719,
+        "packsMs": 1160,
+        "requestedMs": 247,
+        "lastMs": 1390,
+        "warmMs": 2246,
+        "goMs": 7698,
+        "speed": 48.2,
+        "stopped": 0
+      },
+      "n2": {
+        "engine": "webkit",
+        "version": "27.2",
+        "input": "keyboard",
+        "canvas": [
+          2532,
+          1170
+        ],
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "engineMs": 727,
+        "packsMs": 1108,
+        "requestedMs": 280,
+        "lastMs": 1433,
+        "warmMs": 1802,
+        "goMs": 7186,
+        "speed": 48.2,
+        "stopped": 0
+      }
+    },
+    "packsMs": {
+      "old": 1754.0,
+      "new": 1134.0,
+      "changePercent": -35.35
+    },
+    "goMs": {
+      "old": 8419.5,
+      "new": 7442.0,
+      "changePercent": -11.61
+    },
+    "warmMs": {
+      "old": 2378.0,
+      "new": 2024.0,
+      "changePercent": -14.89
+    }
+  },
+  "courses": {
+    "15-1": {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "input": "touch",
+      "canvas": [
+        1688,
+        780
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "engineMs": 868,
+      "packsMs": 1699,
+      "requestedMs": 247,
+      "lastMs": 2386,
+      "warmMs": 4613,
+      "goMs": 11142,
+      "speed": 47.33,
+      "stopped": 3.22
+    },
+    "15-2": {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "input": "touch",
+      "canvas": [
+        1688,
+        780
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "engineMs": 854,
+      "packsMs": 1755,
+      "requestedMs": 189,
+      "lastMs": 2328,
+      "warmMs": 2121,
+      "goMs": 8731,
+      "speed": 47.33,
+      "stopped": 3.22
+    },
+    "18-1": {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "input": "touch",
+      "canvas": [
+        1688,
+        780
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "engineMs": 851,
+      "packsMs": 2247,
+      "requestedMs": 852,
+      "lastMs": 3046,
+      "warmMs": 1870,
+      "goMs": 8859,
+      "speed": 47.74,
+      "stopped": 0
+    },
+    "18-2": {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "input": "touch",
+      "canvas": [
+        1688,
+        780
+      ],
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "engineMs": 824,
+      "packsMs": 1745,
+      "requestedMs": 187,
+      "lastMs": 2373,
+      "warmMs": 1694,
+      "goMs": 8091,
+      "speed": 47.74,
+      "stopped": 0
+    }
+  }
+}

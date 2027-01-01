@@ -1,0 +1,213 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "published": false,
+  "entrance": "link",
+  "query": "?lang=zh&track=TRK-16&car=gt&time=night&weather=rain",
+  "input": "keyboard",
+  "start": {
+    "build": "2eae8149583193034a1cd1cf97b7b64a4cee406b",
+    "track": "TRK-16",
+    "car": "gt",
+    "rain": true,
+    "time": "night",
+    "canvas": [
+      2532,
+      1170
+    ],
+    "marks": {
+      "engine": 704,
+      "packs": 2460,
+      "scene": 2583,
+      "built": 2989,
+      "warmed": 5171,
+      "driving": 8187
+    },
+    "resources": [
+      {
+        "file": "touge_shell.js",
+        "via": "script",
+        "start": 12,
+        "first": 15,
+        "last": 15,
+        "network": 15482,
+        "encoded": 15182,
+        "decoded": 15182
+      },
+      {
+        "file": "g_2eae8149_1798787659314966000.js",
+        "via": "script",
+        "start": 14,
+        "first": 15,
+        "last": 16,
+        "network": 113770,
+        "encoded": 113470,
+        "decoded": 113470
+      },
+      {
+        "file": "g_2eae8149_1798787659314966000.pck",
+        "via": "fetch",
+        "start": 50,
+        "first": 52,
+        "last": 89,
+        "network": 19726227,
+        "encoded": 19725927,
+        "decoded": 25720568
+      },
+      {
+        "file": "g_2eae8149_1798787659314966000.wasm",
+        "via": "fetch",
+        "start": 50,
+        "first": 52,
+        "last": 128,
+        "network": 10257282,
+        "encoded": 10256982,
+        "decoded": 39542956
+      },
+      {
+        "file": "city.pck",
+        "via": "fetch",
+        "start": 842,
+        "first": 844,
+        "last": 1155,
+        "network": 3919840,
+        "encoded": 3919540,
+        "decoded": 4348916
+      },
+      {
+        "file": "course_trk16.pck",
+        "via": "fetch",
+        "start": 1237,
+        "first": 1239,
+        "last": 2381,
+        "network": 14372582,
+        "encoded": 14372282,
+        "decoded": 15441184
+      }
+    ]
+  },
+  "reads": [
+    {
+      "file": "city.pck",
+      "first": 904,
+      "last": 1187,
+      "sizes": [
+        795950,
+        777247,
+        776629,
+        758232,
+        1032085,
+        208773
+      ],
+      "time": [
+        904,
+        964,
+        1024,
+        1081,
+        1140,
+        1171
+      ]
+    },
+    {
+      "file": "course_trk16.pck",
+      "first": 1298,
+      "last": 2420,
+      "sizes": [
+        780849,
+        854550,
+        794864,
+        786609,
+        792679,
+        807806,
+        789490,
+        783310,
+        764309,
+        739612,
+        861742,
+        864843,
+        867365,
+        777165,
+        793676,
+        823248,
+        780145,
+        806142,
+        917992,
+        54788
+      ],
+      "time": [
+        1298,
+        1358,
+        1419,
+        1480,
+        1539,
+        1601,
+        1661,
+        1723,
+        1779,
+        1838,
+        1898,
+        1958,
+        2019,
+        2080,
+        2139,
+        2199,
+        2260,
+        2319,
+        2379,
+        2404
+      ]
+    }
+  ],
+  "go": 8187,
+  "wait": 1756,
+  "warm": 2182,
+  "driving": {
+    "speed": 48.2,
+    "hits": 0,
+    "valid": true,
+    "phase": "RUNNING",
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  },
+  "stopped": {
+    "speed": 0,
+    "hits": 0,
+    "valid": true,
+    "phase": "RUNNING",
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    }
+  },
+  "responses": [
+    {
+      "file": "g_2eae8149_1798787659314966000.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "g_2eae8149_1798787659314966000.wasm",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "city.pck",
+      "status": 200,
+      "coding": "gzip"
+    },
+    {
+      "file": "course_trk16.pck",
+      "status": 200,
+      "coding": "gzip"
+    }
+  ],
+  "errors": []
+}

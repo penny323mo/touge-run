@@ -1,0 +1,147 @@
+{
+  "expected": "d8abf655d2accdeff77606229b86432a51f3c13b",
+  "version": "27.2",
+  "query": "?lang=zh&track=TRK-18&car=gt&time=night&weather=rain",
+  "type": "direct",
+  "state": {
+    "marks": {
+      "engine": 18649,
+      "packs": 34536,
+      "scene": 34692,
+      "built": 35296,
+      "warmed": 38267,
+      "driving": 41284
+    },
+    "resources": [
+      [
+        "g_d8abf655_1798803167925527000.wasm",
+        116,
+        11149,
+        10256982,
+        39542956
+      ],
+      [
+        "g_d8abf655_1798803167925527000.pck",
+        116,
+        18001,
+        19726055,
+        25720648
+      ],
+      [
+        "city.pck",
+        18864,
+        21157,
+        3919540,
+        4348916
+      ],
+      [
+        "course_trk18.pck",
+        21231,
+        34486,
+        27493229,
+        29187244
+      ]
+    ]
+  },
+  "log": [
+    [
+      "request",
+      "course_trk18.pck",
+      1798804785231,
+      null
+    ],
+    [
+      "response",
+      "course_trk18.pck",
+      1798804785255,
+      200
+    ],
+    [
+      "request",
+      "g_d8abf655_1798803167925527000.wasm",
+      1798804785297,
+      null
+    ],
+    [
+      "request",
+      "g_d8abf655_1798803167925527000.pck",
+      1798804785297,
+      null
+    ],
+    [
+      "response",
+      "g_d8abf655_1798803167925527000.wasm",
+      1798804785301,
+      200
+    ],
+    [
+      "response",
+      "g_d8abf655_1798803167925527000.pck",
+      1798804785301,
+      200
+    ],
+    [
+      "requestfinished",
+      "g_d8abf655_1798803167925527000.wasm",
+      1798804796357,
+      null
+    ],
+    [
+      "requestfinished",
+      "g_d8abf655_1798803167925527000.pck",
+      1798804803197,
+      null
+    ],
+    [
+      "request",
+      "city.pck",
+      1798804804044,
+      null
+    ],
+    [
+      "response",
+      "city.pck",
+      1798804804051,
+      200
+    ],
+    [
+      "requestfailed",
+      "course_trk18.pck",
+      1798804805238,
+      "cancelled"
+    ],
+    [
+      "requestfinished",
+      "city.pck",
+      1798804806339,
+      null
+    ],
+    [
+      "request",
+      "course_trk18.pck",
+      1798804806411,
+      null
+    ],
+    [
+      "response",
+      "course_trk18.pck",
+      1798804806415,
+      200
+    ],
+    [
+      "requestfinished",
+      "course_trk18.pck",
+      1798804819681,
+      null
+    ]
+  ],
+  "errors": [],
+  "run": {
+    "commit": "d8abf655d2accdeff77606229b86432a51f3c13b",
+    "track": "TRK-18",
+    "car": "gt",
+    "valid": true,
+    "hits": 0,
+    "speed": 47.74
+  }
+}
