@@ -9,9 +9,13 @@
   const query = new URLSearchParams(location.search);
   const direct = ['track', 'car', 'dir', 's', 'daily', 'garage'].some(key => query.get(key)) ||
     ['traffic', 'rally'].some(key => query.get(key) === '1');
+  const courses = {macau:'TRK-15', harbour:'TRK-16', twisk:'TRK-17', tokyo:'TRK-18'};
+  // A previously cached shell may not have the optional early loader.
+  const chooseCourse = window.__tougeCourseLoader?.('__TOUGE_PACK_TAG__') || (() => {});
   const marks = {};
   const text = (zh, en) => english ? en : zh;
   const mark = key => {
+    if (['packs', 'pack_error', 'pack_cancelled', 'failed'].includes(key)) chooseCourse(null);
     if (!(key in marks)) {
       marks[key] = Math.round(performance.now());
       performance.mark('touge-' + key);
@@ -36,6 +40,7 @@
   function select(button) {
     if (failed || direct || claimed) return;
     choice = button.dataset.launch;
+    chooseCourse(courses[choice]);
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     status.textContent = text('準備中', 'Preparing') + ' · ' + button.textContent;
     mark('selected');
@@ -126,4 +131,5 @@
   };
   watchDownload();
   if (!direct) mark('menu');
+  else if (!query.get('daily') && query.get('rally') !== '1') chooseCourse(query.get('track'));
 }());

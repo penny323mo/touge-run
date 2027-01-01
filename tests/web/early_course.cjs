@@ -1,0 +1,119 @@
+// Run with node tests/web/early_course.cjs. Exercise the launcher and the real fetch adapter together.
+const assert=require('node:assert/strict')
+const fs=require('node:fs'), vm=require('node:vm')
+const read=f=>fs.readFileSync(require.resolve('../../web/'+f),'utf8')
+const tag='g_12345678_1234567890'
+const href='https://example.test/touge-run/'
+const pathFor=id=>new URL('packs/'+tag+'/course_trk'+id+'.pck',href).href
+const shell=read('touge_shell.js')
+const section=shell.slice(shell.indexOf('  var fetchOriginal ='),shell.indexOf('  // An invited preview'))
+function launch(search,saveData=false,answer=()=>new Response('GDPC')) {
+  const calls=[], deadlines=new Map()
+  const buttons=['macau','harbour','twisk','tokyo','mode','quick','daily','series','settings'].map(launch=>({
+    dataset:{launch,zh:launch}, setAttribute(){}, addEventListener(type,handler){this.click=handler}
+  }))
+  const stub={classList:{add(){},remove(){},toggle(){}},addEventListener(){},removeAttribute(){}}
+  const root={...stub,querySelector(){return stub},querySelectorAll(){return buttons},isConnected:true}
+  const document={getElementById:()=>root,addEventListener(){}}
+  const location=new URL(search,href)
+  const window={navigator:{connection:{saveData}},dispatchEvent(){},
+    fetch:async (url,opts={})=>{
+      calls.push({url:new URL(url instanceof Request?url.url:url,href).href,signal:opts.signal})
+      return answer(opts.signal)
+    }}
+  const globals={window,location,document,navigator:window.navigator,URL,URLSearchParams,Request,Response,Headers,
+    Uint8Array,ReadableStream,AbortController,performance,Event,
+    setTimeout(fn,ms){deadlines.set(fn,ms);return fn},clearTimeout(fn){deadlines.delete(fn)}}
+  const ctx=vm.createContext(globals)
+  vm.runInContext(section,ctx)
+  vm.runInContext(read('launch.js').replace('__TOUGE_PACK_TAG__',tag),ctx)
+  const expire=()=>{
+    const active=[...deadlines].filter(([,ms])=>ms===20000)
+    assert.equal(active.length,1,'must have one 20s course deadline')
+    active[0][0]()
+  }
+  return {calls,expire,fetch:window.fetch,app:window.__tougeStartup,select:key=>buttons.find(b=>b.dataset.launch===key).click()}
+}
+;(async()=>{
+  for (const search of ['','?car=gt','?garage=gt','?track=TRK-01','?daily=1&track=TRK-16',
+      '?track=TRK-16&rally=1','?track=TRK-16%2F..','?track=TRK-16%0A','?track=TRK-166','?track=toString']) {
+    assert.equal(launch(search).calls.length,0,'unexpected request for '+search)
+  }
+  assert.equal(launch('?track=TRK-18',true).calls.length,0)
+  const idle=launch('?lang=zh')
+  idle.app.take('zh')
+  for (const k of ['quick','mode','settings','daily','series'])idle.select(k)
+  assert.equal(idle.calls.length,0)
+  const menu=fs.readFileSync(require.resolve('../../game/scripts/ui/menu.gd'),'utf8')
+  const routes=JSON.parse(menu.match(/^const SPECIAL_LAUNCH := (.+)$/m)[1])
+  for(const [key,track] of Object.entries(routes)) {
+    const id=track.slice(4)
+    for (const direct of [false,true]) {
+      const run=launch(direct?'?track=TRK-'+id+'&dir=rev':'?lang=zh')
+      if (!direct) { run.select(key);run.select(key) }
+      const expected=pathFor(id)
+      assert.deepEqual(run.calls.map(c=>c.url),[expected],'one request after selection')
+      assert.equal(run.app.take('zh'),direct?'':key)
+      const request=expected.replace('example.test/','example.test:443/')
+      const response=await run.fetch(request,{method:'GET'})
+      assert.equal(await response.text(),'GDPC')
+      assert.equal(run.calls.length,1,'the game must use the selected response')
+      await run.fetch(request,{method:'GET'})
+      assert.equal(run.calls.length,2,'a retry must start a new request')
+    }
+  }
+  const object=launch('?track=TRK-16')
+  const consumer=new AbortController()
+  await object.fetch(new Request(pathFor(16),{signal:consumer.signal}))
+  assert.equal(object.calls.length,1,'same unmodified Request should share the selected download')
+  const emptyInit=launch('?track=TRK-17')
+  await emptyInit.fetch(new Request(pathFor(17)),{})
+  assert.equal(emptyInit.calls.length,1,'empty RequestInit does not alter a Request')
+  consumer.abort()
+  assert(object.calls[0].signal.aborted)
+  const excluded=launch('?track=TRK-16')
+  for(const options of [{headers:{Range:'bytes=0-400'}},{cache:'reload'},{credentials:'omit'}])
+    await excluded.fetch(pathFor(16),options)
+  await excluded.fetch(pathFor(16),{method:'GET',headers:[['Accept-Encoding','gzip, deflate']],body:null})
+  assert.equal(excluded.calls.length,4,'only the complete game request may claim a response')
+  const blocked=signal=>new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason)))
+  const unclaimed=launch('?track=TRK-15',false,s=>s?blocked(s):new Response('new'))
+  unclaimed.expire()
+  assert(unclaimed.calls[0].signal.aborted)
+  assert.equal(await (await unclaimed.fetch(pathFor(15))).text(),'new')
+  const active=launch('?track=TRK-18',false,blocked)
+  const requested=active.fetch(pathFor(18))
+  active.expire()
+  await assert.rejects(requested,{name:'AbortError'})
+  const changed=launch('')
+  changed.select('macau')
+  changed.select('tokyo')
+  assert(changed.calls[0].signal.aborted)
+  assert(!changed.calls[1].signal.aborted)
+  changed.select('settings')
+  assert(changed.calls[1].signal.aborted)
+  for(const stage of ['pack_error','pack_cancelled','packs','failed']) {
+    const run=launch('?track=TRK-18')
+    if(stage==='failed') run.app.fail()
+    else run.app.mark(stage)
+    assert(run.calls[0].signal.aborted,stage)
+    await run.fetch(pathFor(18))
+    assert.equal(run.calls.length,2)
+  }
+  const scoped=launch('?track=TRK-15')
+  await scoped.fetch(pathFor(15).replace(tag,'g_12345678_0000'))
+  await scoped.fetch(pathFor(15).replace('example.test','other.test'))
+  await scoped.fetch(pathFor(15),{method:'HEAD'})
+  await scoped.fetch(pathFor(15))
+  assert.equal(scoped.calls.length,4,'URL, version, origin and method must match')
+  let count=0
+  const failure=launch('?track=TRK-16',false,()=>{
+    if(!count++) throw new Error('offline')
+    return new Response('GDPC')
+  })
+  await new Promise(resolve=>setImmediate(resolve))
+  await assert.rejects(failure.fetch(pathFor(16)),/offline/)
+  assert.equal(await (await failure.fetch(pathFor(16))).text(),'GDPC')
+  assert.equal(count,2)
+  console.log('PASS menu, deep links, changes, save data, cancellation, 443, version isolation, network failure and retry')
+})().catch(e=>{console.error(e);process.exitCode=1})

@@ -33,7 +33,10 @@ async function exercise(browser, mode) {
     await p.goto(url+'?lang=zh&track=TRK-18&car=gt&time=day&weather=clear&dir=rev&auto=1',{waitUntil:'domcontentloaded'})
     const failed = await ready
     assert.equal(failed.status(),mode==='truncated'?200:503)
-    await p.waitForTimeout(1450)
+    // An early response can precede the engine. Wait for Godot to reject it
+    // and render the overlay before tapping its retry or menu button.
+    await p.waitForFunction(()=>window.__tougeStartup?.marks?.pack_error,null,{timeout:60000})
+    await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
     assert.equal(await p.evaluate(()=>!!window.__tougeRun?.race),false)
     await shot('rejected')
     let result

@@ -11,18 +11,131 @@
   // tries to decompress them again or trusts the compressed byte count.
   var fetchOriginal = window.fetch;
   var packRoot = new URL('packs/', location.href).href;
+  var releaseRoot, reserved;
+  function releaseCourse() {
+    if (!reserved) return;
+    var active = reserved;
+    reserved = null;
+    clearTimeout(active.timer);
+    active.consumer?.removeEventListener('abort', releaseCourse);
+    active.controller.abort();
+  }
+
+  // A preload link alone can cause two transfers in WebKit. Reserve one
+  // response until Godot requests the selected course, then let it validate
+  // the bytes and mount the pack. Re-selection and retries always start clean.
+  window.__tougeCourseLoader = function (tag) {
+    if (!/^g_[a-f0-9]+_[0-9]+$/.test(tag)) return;
+    releaseRoot = packRoot + tag + '/';
+    return function (track) {
+      var url = /^TRK-1[5-8]$/.test(track) && releaseRoot + 'course_trk' + track.slice(4) + '.pck';
+      if (reserved && reserved.url === url) return;
+      releaseCourse();
+      if (!url || typeof AbortController === 'undefined' || window.navigator?.connection?.saveData) return;
+      var controller = new AbortController();
+      var pending = fetchOriginal.call(window, url, {signal: controller.signal});
+      // Observe early failures even if the player changes course before delivery.
+      pending.catch(function () {});
+      // Also bound the interval before the engine starts its own HTTPRequest.
+      reserved = {url, controller, pending, timer: setTimeout(releaseCourse, 20000)};
+    };
+  };
+
+  function ordinaryGet(input, options) {
+    if (input instanceof Request) {
+      if ((options && Object.keys(options).length) || input.credentials !== 'same-origin' || input.cache !== 'default' ||
+          input.mode !== 'cors' || input.redirect !== 'follow' || input.integrity) return false;
+      options = input;
+    } else if (options && Object.keys(options).some(k => !['method', 'headers', 'body', 'signal'].includes(k))) {
+      return false;
+    }
+    if (!options) return true;
+    if (options.signal?.aborted || options.body != null || (options.method && options.method !== 'GET')) return false;
+    var headers = new Headers(options.headers);
+    headers.delete('accept-encoding');  // Godot sets this. Browsers handle it internally.
+    return headers.keys().next().done;
+  }
+
   window.fetch = function (input, options) {
-    var pending = fetchOriginal.call(window, input, options);
     var url = new URL(input instanceof Request ? input.url : input, location.href);
+    var pending;
+    if (reserved && reserved.pending && reserved.url === url.href && ordinaryGet(input, options)) {
+      pending = reserved.pending;
+      reserved.pending = null;
+      reserved.consumer = input instanceof Request ? input.signal : options?.signal;
+      reserved.consumer?.addEventListener('abort', releaseCourse, {once: true});
+    } else {
+      pending = fetchOriginal.call(window, input, options);
+    }
     if (!url.href.startsWith(packRoot) || !url.pathname.endsWith('.pck')) return pending;
     return pending.then(function (response) {
       if (response.status !== 200 || !response.headers.has('content-encoding')) return response;
       var headers = new Headers(response.headers);
       headers.delete('content-encoding');
       headers.delete('content-length');
-      return new Response(response.body, {status: 200, headers: headers});
+      var body = response.body;
+      // Only this release's measured shared city and four special course packs.
+      var measured = releaseRoot && url.href.startsWith(releaseRoot) &&
+        /^(city|course_trk1[5-8])\.pck$/.test(url.href.slice(releaseRoot.length));
+      if (!measured || !body || typeof ReadableStream === 'undefined') {
+        return new Response(body, {status: 200, headers: headers});
+      }
+      return packStream(body.getReader(), headers);
     });
   };
+
+  // Godot drains a fetch read before it asks for the next one, usually on
+  // another frame. Batch small decoded pieces up to HTTPRequest's 512 KiB.
+  // Leave large browser chunks intact and stop reading when the game stops.
+  function packStream(reader, headers) {
+    var limit = 512 * 1024;
+    var stopped = false, output;
+    function stop(reason) {
+      if (stopped) return;
+      stopped = true;
+      return reader.cancel(reason);
+    }
+    var stream = new ReadableStream({
+      start(controller) { output = controller; },
+      async pull(controller) {
+        var buffer, used = 0, started = performance.now();
+        while (!stopped) {
+          var part;
+          try { part = await reader.read(); }
+          catch (error) { stopped = true; throw error; }
+          if (stopped) return;
+          if (part.done || part.value.length >= limit - used) {
+            if (used) controller.enqueue(buffer.subarray(0, used));
+            if (part.done) {
+              stopped = true;
+              controller.close();
+            } else {
+              controller.enqueue(part.value);
+            }
+            return;
+          }
+          if (!part.value.length) continue;
+          if (!buffer) buffer = new Uint8Array(limit);
+          buffer.set(part.value, used);
+          used += part.value.length;
+          // Keep progress moving on a slow connection.
+          if (used >= limit * 3 / 4 || performance.now() - started >= 80) {
+            controller.enqueue(buffer.subarray(0, used));
+            return;
+          }
+        }
+      },
+      cancel: stop
+    }, {highWaterMark: 0});
+    var response = new Response(stream, {status: 200, headers: headers});
+    // The exported engine calls abort() on the response when freeing a request.
+    response.abort = function () {
+      if (stopped) return;
+      output.close();
+      return stop();
+    };
+    return response;
+  }
 
   // An invited preview can carry its deployment-scoped invitation in the fragment.
   // Keep game links free of other URL parameters (debug starts, car overrides, etc.).

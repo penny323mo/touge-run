@@ -14,13 +14,19 @@ def prepare(out, tag):
     (out / name).write_bytes(photo)
     css = (web / 'launch.css').read_text().replace('__SHOWROOM__', name)
     screen = (web / 'launch.html').read_text()
+    # Pages can retain the previous shell for ten minutes after index.html changes.
+    shell_id = hashlib.sha256((web / 'touge_shell.js').read_bytes()).hexdigest()[:16]
     js = (web / 'launch.js').read_text()
+    if js.count('__TOUGE_PACK_TAG__') != 1:
+        raise ValueError('Missing course release tag in launcher')
+    js = js.replace('__TOUGE_PACK_TAG__', tag)
     sizes = json.loads((out / 'packs' / tag / 'packs.json').read_text())
     # Same build, no extra manifest round-trip before the first optional pack.
     js += '\nwindow.__tougeStartup.sizes = ' + json.dumps(sizes, separators=(',', ':')) + ';'
     script = f'<script src="{tag}.js"></script>'
     # Fail the export if a new Godot template changes the loader contract.
     for old, new in [
+        ('src="touge_shell.js"', f'src="touge_shell.js?v={shell_id}"'),
         ('</head>', f'<style>{css}</style>\n</head>'),
         (script, f'{screen}<script>{js}</script>\n<script src="{tag}.js" onerror="window.__tougeStartup.fail()"></script>'),
         ('const engine = new Engine(GODOT_CONFIG);', 'const engine = typeof Engine !== "undefined" && new Engine(GODOT_CONFIG);'),

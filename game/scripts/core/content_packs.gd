@@ -217,6 +217,9 @@ static func go_to_race(tree: SceneTree, scene: String, subtitle: String) -> void
 		o.download_state(false)
 		var ok := await ensure(tree, need, func(f: float) -> void:
 			o.set_subtitle(Loc.t("Downloading course data  %d%%") % int(f * 100.0)), o)
+		# Release the launcher's pending course even when a shared pack failed first.
+		if not ok:
+			WebBridge.mark_startup("pack_cancelled" if o.cancelled else "pack_error")
 		if not ok and not o.cancelled:
 			o.download_state(true)
 			await o.decided
