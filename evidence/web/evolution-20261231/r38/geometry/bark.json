@@ -1,0 +1,394 @@
+{
+  "fwd-481": {
+    "box": [
+      1060,
+      144,
+      1584,
+      410
+    ],
+    "split_y": 248,
+    "diagnostic_sha256": [
+      "a2f1b01f64ba73758c1a62c29559383f9990bbe6e1e807596581aeeb156b5ce1",
+      "8ff696a77e328a036c069c01c8e9fd0d3e0bef2cc536b15707ca929faedca074"
+    ],
+    "samples": {
+      "all": {
+        "pixels": 1036,
+        "frames": {
+          "k5": {
+            "sha256": "df55b7c8116612c2981b394692aa5bc019ddb363f6f76ab00b75310a113be2c0",
+            "p10_median_p90": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "under6": 1028
+          },
+          "k6": {
+            "sha256": "b762123fbf06be94ceefa246d3a9b259d5ad969c9fed3a223512b7cd520378da",
+            "p10_median_p90": [
+              1.43,
+              5.23,
+              9.59
+            ],
+            "under6": 584
+          },
+          "k8": {
+            "sha256": "2f287ee51e59e3c3e8d1c946eff7a83f0975ec0db0573eea3d52667dca72c1d1",
+            "p10_median_p90": [
+              2.51,
+              27.01,
+              34.79
+            ],
+            "under6": 206
+          },
+          "final": {
+            "sha256": "b266eaae4757420d7ccdb2264f8714e74b4f4cbfff088ec1052269e8462ca480",
+            "p10_median_p90": [
+              19.47,
+              40.77,
+              51.03
+            ],
+            "under6": 0
+          }
+        }
+      },
+      "lower": {
+        "pixels": 926,
+        "frames": {
+          "k5": {
+            "sha256": "df55b7c8116612c2981b394692aa5bc019ddb363f6f76ab00b75310a113be2c0",
+            "p10_median_p90": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "under6": 918
+          },
+          "k6": {
+            "sha256": "b762123fbf06be94ceefa246d3a9b259d5ad969c9fed3a223512b7cd520378da",
+            "p10_median_p90": [
+              1.43,
+              4.51,
+              9.38
+            ],
+            "under6": 567
+          },
+          "k8": {
+            "sha256": "2f287ee51e59e3c3e8d1c946eff7a83f0975ec0db0573eea3d52667dca72c1d1",
+            "p10_median_p90": [
+              2.44,
+              26.15,
+              34.79
+            ],
+            "under6": 205
+          },
+          "final": {
+            "sha256": "b266eaae4757420d7ccdb2264f8714e74b4f4cbfff088ec1052269e8462ca480",
+            "p10_median_p90": [
+              19.26,
+              40.17,
+              51.03
+            ],
+            "under6": 0
+          }
+        }
+      }
+    },
+    "index_sha256": "7220f7032b1bf6f3c9403fbbb47d786b66c5dbe4f8741b74675da8c1b5d6211d"
+  },
+  "fwd-729": {
+    "box": [
+      1000,
+      145,
+      1584,
+      410
+    ],
+    "split_y": 244,
+    "diagnostic_sha256": [
+      "e68d77c7c96d8c051ca5a161066c4b9e48f9a9df5373586a3ad27815fd11604b",
+      "7e1a2aea1b194310cbe6e53a0e749f1169c904d14bced455940a5d6829b7e9d6"
+    ],
+    "samples": {
+      "all": {
+        "pixels": 1231,
+        "frames": {
+          "k5": {
+            "sha256": "c07343d2e7cc8607a084f349ef8622326052a2f39673a72d1cb5a3b159c035b0",
+            "p10_median_p90": [
+              1.0,
+              1.0,
+              6.78
+            ],
+            "under6": 1041
+          },
+          "k6": {
+            "sha256": "812964063f61c53bd3abfd142aac5714b011c71efb4cfd95f9202a4410770898",
+            "p10_median_p90": [
+              5.15,
+              9.51,
+              16.93
+            ],
+            "under6": 152
+          },
+          "k8": {
+            "sha256": "7e5df7e6f0da5819e764da08c56744542153edbb525ab8d1d07b257b08b1e449",
+            "p10_median_p90": [
+              27.92,
+              36.78,
+              73.68
+            ],
+            "under6": 16
+          },
+          "final": {
+            "sha256": "d717c4badb1337f785e6ef9b53030470773d52bf48222d663b825f5f35e3cae6",
+            "p10_median_p90": [
+              40.22,
+              50.28,
+              75.54
+            ],
+            "under6": 0
+          }
+        }
+      },
+      "lower": {
+        "pixels": 1210,
+        "frames": {
+          "k5": {
+            "sha256": "c07343d2e7cc8607a084f349ef8622326052a2f39673a72d1cb5a3b159c035b0",
+            "p10_median_p90": [
+              1.0,
+              1.0,
+              6.78
+            ],
+            "under6": 1028
+          },
+          "k6": {
+            "sha256": "812964063f61c53bd3abfd142aac5714b011c71efb4cfd95f9202a4410770898",
+            "p10_median_p90": [
+              5.15,
+              9.08,
+              16.93
+            ],
+            "under6": 152
+          },
+          "k8": {
+            "sha256": "7e5df7e6f0da5819e764da08c56744542153edbb525ab8d1d07b257b08b1e449",
+            "p10_median_p90": [
+              27.85,
+              36.7,
+              73.75
+            ],
+            "under6": 16
+          },
+          "final": {
+            "sha256": "d717c4badb1337f785e6ef9b53030470773d52bf48222d663b825f5f35e3cae6",
+            "p10_median_p90": [
+              40.06,
+              50.21,
+              75.56
+            ],
+            "under6": 0
+          }
+        }
+      }
+    },
+    "index_sha256": "ad3e3cf0ef618390ea29672322e63ed9c0eb884eb7b4bacdb1960cc412282dfe"
+  },
+  "rev-685": {
+    "box": [
+      0,
+      114,
+      565,
+      397
+    ],
+    "split_y": 218,
+    "diagnostic_sha256": [
+      "ff1b392fe604984e67a1175f332c3b8366e639ba49f684288837872e6baa29af",
+      "10d42e6dd2468dbbb3a312e51559c01b49715233f7aa048d70c1672e648985e8"
+    ],
+    "samples": {
+      "all": {
+        "pixels": 1675,
+        "frames": {
+          "k5": {
+            "sha256": "9a444d6fd26b98207db2e74d17a0d8d25f726a06bbe22957042bbf34e21cb0c2",
+            "p10_median_p90": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "under6": 1647
+          },
+          "k6": {
+            "sha256": "e546d250b0bb843f48fd526491080cee8dd83efaba8b5cd8555324c907437424",
+            "p10_median_p90": [
+              1.14,
+              1.29,
+              1.51
+            ],
+            "under6": 1632
+          },
+          "k8": {
+            "sha256": "48d06f03e9fe1ded7fb09bff64efff3e94b91d88f7d807dc596621c09945ba35",
+            "p10_median_p90": [
+              1.51,
+              3.08,
+              5.3
+            ],
+            "under6": 1568
+          },
+          "final": {
+            "sha256": "8685742530a44877baba1a41ca7cb45ac576a228a8b57a65bc0208ac70e7c192",
+            "p10_median_p90": [
+              15.96,
+              21.47,
+              25.4
+            ],
+            "under6": 0
+          }
+        }
+      },
+      "lower": {
+        "pixels": 1616,
+        "frames": {
+          "k5": {
+            "sha256": "9a444d6fd26b98207db2e74d17a0d8d25f726a06bbe22957042bbf34e21cb0c2",
+            "p10_median_p90": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "under6": 1588
+          },
+          "k6": {
+            "sha256": "e546d250b0bb843f48fd526491080cee8dd83efaba8b5cd8555324c907437424",
+            "p10_median_p90": [
+              1.14,
+              1.29,
+              1.51
+            ],
+            "under6": 1574
+          },
+          "k8": {
+            "sha256": "48d06f03e9fe1ded7fb09bff64efff3e94b91d88f7d807dc596621c09945ba35",
+            "p10_median_p90": [
+              1.51,
+              3.08,
+              5.3
+            ],
+            "under6": 1513
+          },
+          "final": {
+            "sha256": "8685742530a44877baba1a41ca7cb45ac576a228a8b57a65bc0208ac70e7c192",
+            "p10_median_p90": [
+              15.96,
+              21.47,
+              25.36
+            ],
+            "under6": 0
+          }
+        }
+      }
+    },
+    "index_sha256": "33e51c780df9ceb4a5cc5698f07fa9baffb658ca1bbfae99779ee1afeff7af01"
+  },
+  "fwd-481/hotel": {
+    "box": [
+      0,
+      121,
+      570,
+      382
+    ],
+    "split_y": 234,
+    "diagnostic_sha256": [
+      "a2f1b01f64ba73758c1a62c29559383f9990bbe6e1e807596581aeeb156b5ce1",
+      "8ff696a77e328a036c069c01c8e9fd0d3e0bef2cc536b15707ca929faedca074"
+    ],
+    "samples": {
+      "all": {
+        "pixels": 2239,
+        "frames": {
+          "k5": {
+            "sha256": "df55b7c8116612c2981b394692aa5bc019ddb363f6f76ab00b75310a113be2c0",
+            "p10_median_p90": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "under6": 2209
+          },
+          "k6": {
+            "sha256": "b762123fbf06be94ceefa246d3a9b259d5ad969c9fed3a223512b7cd520378da",
+            "p10_median_p90": [
+              1.0,
+              1.14,
+              1.36
+            ],
+            "under6": 2208
+          },
+          "k8": {
+            "sha256": "2f287ee51e59e3c3e8d1c946eff7a83f0975ec0db0573eea3d52667dca72c1d1",
+            "p10_median_p90": [
+              8.38,
+              11.02,
+              18.59
+            ],
+            "under6": 28
+          },
+          "final": {
+            "sha256": "b266eaae4757420d7ccdb2264f8714e74b4f4cbfff088ec1052269e8462ca480",
+            "p10_median_p90": [
+              24.97,
+              30.98,
+              38.3
+            ],
+            "under6": 3
+          }
+        }
+      },
+      "lower": {
+        "pixels": 1466,
+        "frames": {
+          "k5": {
+            "sha256": "df55b7c8116612c2981b394692aa5bc019ddb363f6f76ab00b75310a113be2c0",
+            "p10_median_p90": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "under6": 1440
+          },
+          "k6": {
+            "sha256": "b762123fbf06be94ceefa246d3a9b259d5ad969c9fed3a223512b7cd520378da",
+            "p10_median_p90": [
+              1.0,
+              1.14,
+              1.29
+            ],
+            "under6": 1452
+          },
+          "k8": {
+            "sha256": "2f287ee51e59e3c3e8d1c946eff7a83f0975ec0db0573eea3d52667dca72c1d1",
+            "p10_median_p90": [
+              8.45,
+              12.02,
+              19.67
+            ],
+            "under6": 6
+          },
+          "final": {
+            "sha256": "b266eaae4757420d7ccdb2264f8714e74b4f4cbfff088ec1052269e8462ca480",
+            "p10_median_p90": [
+              27.04,
+              32.29,
+              38.75
+            ],
+            "under6": 0
+          }
+        }
+      }
+    },
+    "index_sha256": "556692d464e160341b1340ed66a48a2bcfffcd07183ef16510438f0ced99ebd6"
+  }
+}

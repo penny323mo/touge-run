@@ -1,0 +1,38 @@
+{
+  "terrain": [
+    {
+      "padding_m": 0.15,
+      "triangles": 23996,
+      "overlaps_checked": 15938,
+      "underside_m": 7.201556928918341,
+      "surface_m": -0.13494223786153722,
+      "intrusions": 0
+    },
+    {
+      "padding_m": 0.75,
+      "triangles": 23996,
+      "overlaps_checked": 19616,
+      "underside_m": 7.201546069868464,
+      "surface_m": -0.10525886034455993,
+      "intrusions": 0
+    }
+  ],
+  "street": [
+    {
+      "padding_m": 0.15,
+      "triangles": 52896,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    },
+    {
+      "padding_m": 0.75,
+      "triangles": 52896,
+      "overlaps_checked": 0,
+      "underside_m": null,
+      "surface_m": null,
+      "intrusions": 0
+    }
+  ]
+}

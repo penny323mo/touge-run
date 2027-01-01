@@ -1,0 +1,38 @@
+{
+  "assistance": [
+    5,
+    5
+  ],
+  "build": {
+    "build_id": "0.1.0-m0+2eae8149",
+    "built_utc": "2027-01-01T07:14:18Z",
+    "commit": "2eae8149583193034a1cd1cf97b7b64a4cee406b",
+    "dirty": false,
+    "godot": "4.7.2-stable (official)",
+    "mode": "release",
+    "pack_dir": "packs/g_2eae8149_1798787659314966000/",
+    "version": "0.1.0-m0"
+  },
+  "car": "gt",
+  "finish_s": 2700.96159880508,
+  "finished": true,
+  "frames": [],
+  "hits": 0,
+  "ms": 110599,
+  "paint": 0,
+  "pass": true,
+  "peak_kmh": 153.798390197754,
+  "physics_hz": 60,
+  "resets": 0,
+  "reverse": false,
+  "splits": [
+    30283,
+    70183
+  ],
+  "ticks": 6637,
+  "time": "day",
+  "trace_sha256": "28d013d3f4a6bbb3b0f4849a4bfbe9036e5ce8dd62cd30c0f7bab33e7dfa6681",
+  "track": "TRK-16",
+  "valid": true,
+  "weather": ""
+}

@@ -1,0 +1,20 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1584,
+      "height": 1464,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "duration": "24.000000",
+      "nb_frames": "720"
+    }
+  ],
+  "format": {
+    "size": "44020962"
+  },
+  "sha256": "a5f2e196ba90b49c39e0fba8da8e8670369f3e135127bc222cab4406fcfc2d88"
+}

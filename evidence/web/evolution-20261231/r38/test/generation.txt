@@ -1,0 +1,32 @@
+terrain.npz 23996 triangles
+tunnel.npz 24454 triangles
+street.npz 52896 triangles
+Tunnel triangle positions and normals identical 24454
+PAINT 1187 faces 55.812345 m2, checked 8154 plane intersection vertices, lift 17.9937..18.0017 mm, error 0.00634 mm; missing 0.00000000 m2 on 0 faces, duplicate 0.00000000 m2, min face 2.1907035e-06 m2
+PASS actual terrain paint
+KERB top 248 faces 117.17..199.13 mm, missing 0.0000000 m2, toe 258 edges -87.96..-5.87 mm, missing 0.0000000 m
+PASS actual terrain kerb
+terrain.npz cells 58 vertices 64142 triangles 23996
+street.npz cells 29 vertices 102960 triangles 52896
+tunnel.npz cells 4 vertices 54304 triangles 24454
+Ran 9 tests in 0.077s
+OK
+PASS readback and identical architecture {
+  "compiled_sha256": "e753f068bb071d6749961497e571e4416f31b8b7e6ed2d794e57aab3745d62c3",
+  "unchanged_ordered": 214,
+  "pitch_min_median_max_m": [
+Woods 248
+Harbour low emissive triangles 36859
+1536 x 1536, roof texels 580551, trees 248
+Promenade luminaires 21
+trk16 road casters 248 trees plus city and terrain
+trk17 road casters 9794 trees plus city and terrain
+trk16 64% 91% 88%
+trk17 39% 80% 82%
+Sunlight packed for 2 courses
+Godot readback matches NPZ 58 cells 23996 triangles
+PAINT 1187 faces 55.812345 m2, checked 8154 plane intersection vertices, lift 17.9937..18.0017 mm, error 0.00634 mm; missing 0.00000000 m2 on 0 faces, duplicate 0.00000000 m2, min face 2.1907035e-06 m2
+KERB top 248 faces 117.17..199.13 mm, missing 0.0000000 m2, toe 258 edges -87.96..-5.87 mm, missing 0.0000000 m
+21 (504, 3) 756 16.480644 26.054758
+Projection, roof, terrace, shade, directional pruning and input checks passed.
+{"anchors":21,"cool":895,"illuminated_pixels":2604,"image":"(768, 768)","max_error_m":0.0,"max_field_delta":1,"min_centre_level":0.941176474094391,"min_separation_m":16.480655670166,"outside_13m":0,"passed":true,"shop_cells":21720,"test_road_pixels":256,"warm":12923}

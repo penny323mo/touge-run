@@ -1,0 +1,142 @@
+{
+  "source_sha256": "895856ed467b5dcef0a7bfdc37b646a8fc3c9466fad5347165f5153c150c5ae6",
+  "baseline_sha256": "47fdeef5b77e9aaef96cbfb282760accd4517b4b5d73f08c851e378afbd6ec43",
+  "compiled_sha256": "e753f068bb071d6749961497e571e4416f31b8b7e6ed2d794e57aab3745d62c3",
+  "counts": {
+    "designed_avenues": 155,
+    "designed_groves": 82,
+    "surveyed_locations": 11,
+    "total": 248
+  },
+  "unchanged_ordered": 214,
+  "replaced": 16,
+  "new": 34,
+  "groups": 7,
+  "pitch_min_median_max_m": [
+    6.2749,
+    6.9922,
+    8.073
+  ],
+  "between_stands_m": [
+    13.676,
+    45.492,
+    13.867,
+    9.42,
+    12.562,
+    21.411
+  ],
+  "between_crowns_m": [
+    4.951,
+    35.947,
+    5.122,
+    1.896,
+    5.633,
+    15.087
+  ],
+  "old_width_height_median": 0.602,
+  "new_width_height_median": 0.933,
+  "old_offset_m": [
+    32.1435,
+    33.2167,
+    35.2788
+  ],
+  "new_offset_m": [
+    23.6133,
+    27.823,
+    36.9071
+  ],
+  "width_m": [
+    4.9541,
+    7.9146,
+    9.6114
+  ],
+  "height_m": [
+    6.95,
+    8.3512,
+    9.7942
+  ],
+  "terrain": "terrain.npz ray hit, sha256 540524d9fc0ae74a4d325e4295ec5e011a9e6e07e3e72745824a638c56d47eda",
+  "root_depth_m": [
+    0.1614,
+    0.2334,
+    0.2861
+  ],
+  "lowest_leaf_over_ground_m": [
+    2.1931,
+    2.6671,
+    3.1467
+  ],
+  "crown_gap_min_m": {
+    "car": 0.3399,
+    "arch": 2.4072,
+    "deck": 2.3902,
+    "step": 0.34,
+    "lpo": 0.34,
+    "signals": 13.062,
+    "street": 0.6168,
+    "structures": 3.1926,
+    "water": 4.6454,
+    "kerb_lamps": 11.6893,
+    "race_exclusion": 10.7073
+  },
+  "nearest_unchanged_trunk_m": 11.7816,
+  "mesh_sha256": "6f3f445967eba0fcf93d253b2af1b75489254eeed7d52f216d07431cc1c2a38c",
+  "mesh_v": 602,
+  "mesh_faces": 392,
+  "mesh_wind_radius_fraction": 0.541872,
+  "extra_tree_triangles": 7056,
+  "trk16_cells_before_after": [
+    24,
+    23
+  ],
+  "projected_changed_trees_only": {
+    "day-clear-fwd-481": {
+      "before": {
+        "in_frame": 14,
+        "opaque_triangle_area_px2": 27049,
+        "uncovered_side_strip_pct": 96.55
+      },
+      "after": {
+        "in_frame": 32,
+        "opaque_triangle_area_px2": 53031,
+        "uncovered_side_strip_pct": 94.08
+      }
+    },
+    "day-clear-fwd-565": {
+      "before": {
+        "in_frame": 9,
+        "opaque_triangle_area_px2": 19929,
+        "uncovered_side_strip_pct": 98.8
+      },
+      "after": {
+        "in_frame": 22,
+        "opaque_triangle_area_px2": 55265,
+        "uncovered_side_strip_pct": 97.02
+      }
+    },
+    "day-clear-fwd-729": {
+      "before": {
+        "in_frame": 3,
+        "opaque_triangle_area_px2": 14446,
+        "uncovered_side_strip_pct": 99.22
+      },
+      "after": {
+        "in_frame": 6,
+        "opaque_triangle_area_px2": 43085,
+        "uncovered_side_strip_pct": 92.57
+      }
+    },
+    "dusk-clear-rev-735": {
+      "before": {
+        "in_frame": 12,
+        "opaque_triangle_area_px2": 33882,
+        "uncovered_side_strip_pct": 97.3
+      },
+      "after": {
+        "in_frame": 26,
+        "opaque_triangle_area_px2": 50434,
+        "uncovered_side_strip_pct": 84.16
+      }
+    }
+  }
+}

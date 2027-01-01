@@ -1,0 +1,190 @@
+{
+  "builds": [
+    "b757e011a8a7269a6726faf3a6964d472411dd02",
+    "2eae8149583193034a1cd1cf97b7b64a4cee406b"
+  ],
+  "comparisons": {
+    "fixed/fwd-day-clear": {
+      "track": "TRK-16",
+      "ticks": 6637,
+      "trace_sha256": "28d013d3f4a6bbb3b0f4849a4bfbe9036e5ce8dd62cd30c0f7bab33e7dfa6681",
+      "ms": 110599,
+      "splits": [
+        30283,
+        70183
+      ],
+      "resets": 0,
+      "hits": 0,
+      "peak_kmh": 153.798390197754,
+      "matched_cameras": 0,
+      "image_sha256": {
+        "before": {},
+        "after": {}
+      }
+    },
+    "fixed/rev-day-clear": {
+      "track": "TRK-16",
+      "ticks": 6641,
+      "trace_sha256": "5ece161d16b2d9e95079b7a8c845373f3ba8f5040bb3ae33389f2e7c1f45f777",
+      "ms": 110666,
+      "splits": [
+        41749,
+        80116
+      ],
+      "resets": 0,
+      "hits": 0,
+      "peak_kmh": 154.82105255127,
+      "matched_cameras": 0,
+      "image_sha256": {
+        "before": {},
+        "after": {}
+      }
+    },
+    "fixed/fwd-night-rain": {
+      "track": "TRK-16",
+      "ticks": 6658,
+      "trace_sha256": "76d826a956614503271a30c63e2a5ee9e1fed706880f59bf1d0f3dcc6c4d48e0",
+      "ms": 110949,
+      "splits": [
+        30483,
+        70399
+      ],
+      "resets": 0,
+      "hits": 0,
+      "peak_kmh": 152.777142333984,
+      "matched_cameras": 0,
+      "image_sha256": {
+        "before": {},
+        "after": {}
+      }
+    },
+    "fixed/rev-dusk-clear": {
+      "track": "TRK-16",
+      "ticks": 6641,
+      "trace_sha256": "5ece161d16b2d9e95079b7a8c845373f3ba8f5040bb3ae33389f2e7c1f45f777",
+      "ms": 110666,
+      "splits": [
+        41749,
+        80116
+      ],
+      "resets": 0,
+      "hits": 0,
+      "peak_kmh": 154.82105255127,
+      "matched_cameras": 0,
+      "image_sha256": {
+        "before": {},
+        "after": {}
+      }
+    },
+    "fixed/rev-night-rain": {
+      "track": "TRK-16",
+      "ticks": 6662,
+      "trace_sha256": "1b9b084e3a45a901e8bc77b9f869d22185b1fe3925b66daa27ec88fa4d000aba",
+      "ms": 111016,
+      "splits": [
+        41966,
+        80433
+      ],
+      "resets": 0,
+      "hits": 0,
+      "peak_kmh": 153.759072875977,
+      "matched_cameras": 0,
+      "image_sha256": {
+        "before": {},
+        "after": {}
+      }
+    },
+    "draw/fwd-day-clear": {
+      "track": "TRK-16",
+      "ticks": 6637,
+      "trace_sha256": "282ed980680e8a109823ec1fe02c0735b4217571ab7431ff52aa2dbb44a56ea9",
+      "ms": 110599,
+      "splits": [
+        30283,
+        70183
+      ],
+      "resets": 0,
+      "hits": 0,
+      "peak_kmh": 153.798390197754,
+      "matched_cameras": 13,
+      "image_sha256": {
+        "before": {
+          "280.png": "932c3c057e42b4f4133b05440dd9142fbd37ab4b81098224019d3a6acdd4a63b",
+          "200.png": "0f7437a156610465254aa5f28f184bfee6db0c7d1ba9658ebee2055d4248cce9",
+          "150.png": "c819afbeb60b53bf1156b99eeeb7a3c48e89e1c6b4faf9638cb6b7b8cf19b43b",
+          "117.png": "c806efeeb5851c9ec7668d6ac86e4b30282bb6a76962ab22cff66e7a5a6d9be0",
+          "094.png": "f850aa97e35352bb9b238efd2824c215739b5ebb1a696926dff338dbca222a3e",
+          "074.png": "ef5049254ffab826b4e74caf3f26c7e2b9b98aef66adfa203853745ea70aec2e",
+          "060.png": "6b451897f0dc87975153b615c2c0bde5231732261619313976f3b12a765d09dd",
+          "048.png": "5911d670a00a129dd9177f1048a02a698ccab16e81d54687e694549ff7556f1f",
+          "039.png": "52e718baf2ccb62901191a2cc55a60b3cb1c4f034c01e3ebb6c9a46b61254c21",
+          "032.png": "8af2ddf042a38942818d088fc20b3c09181a4649a06eb186ba04bd54f9f5111d",
+          "024.png": "5aa04d0dbb4807b9eae6d68f619ad9d4e10d5bb4f4456a88f9a6bf8f9b758fad",
+          "016.png": "6639b34c98e07a2ef73c2ed7657b2e5379896a6b7eb55ce4a5ea62f49c9c9861",
+          "008.png": "ad01460b54f520d7db14f1969b75e61f11951bd7f131e194b80042e0613273a4"
+        },
+        "after": {
+          "280.png": "fc4373382de207fd5c7134ec686667cdc67618eef708bd7ecaf3b44095727829",
+          "200.png": "3c23aa56e223bcecfdceb7164b2e94463161d6f254a8c5e12293531c1377af9d",
+          "150.png": "f5ea61ee876aecdf1b8bf651d276944f3f65434193f44add9ae3a4e4e840df3d",
+          "117.png": "31b1e323cf5f3a82b20e6c0b7bf33c8517d43b12f779e3e85aaaa541a2ba8543",
+          "094.png": "d1bfc8f5a839701b47452da713f39ce33c370483ae67f43d0e64b9d3241bab48",
+          "074.png": "6df193ee9a6853f73e9f2f9f6967d6ab6ba21104687f8bc3e926fb120293faf7",
+          "060.png": "a99e27d1ea3a723eca0768bcbd9245eee896f27b858e38f473cd54a25795fd44",
+          "048.png": "16115c28402fbd22e7cb323899e3fa6881eeacd23ef84f31b14a5624ac16982a",
+          "039.png": "90340c8b80141a2dd53f04cd813f9c0e9be88c70965d511f0bc512907d3fbbc7",
+          "032.png": "75adb9afa406abebd3e2cffa52a5c5e57ddfad00f03233febbcef7e2add5a3d0",
+          "024.png": "fd42296d7281eb47a0561b2fc0794a3839b952e7ddcd0016420d3547b9df2741",
+          "016.png": "d0dca70d05d149651b1a878eea7bd7da590af203e29753e4e4637c5d40cf16a5",
+          "008.png": "e3b8768c519bbc6abaca8ac034294ef985077058d7684ce1c35c93fce3121d9a"
+        }
+      }
+    },
+    "draw/rev-night-rain": {
+      "track": "TRK-16",
+      "ticks": 6662,
+      "trace_sha256": "f8eb07e55ff46b3d0af89f0e02d0857a1a20992a08542775f2afeab3a5415b42",
+      "ms": 111016,
+      "splits": [
+        41966,
+        80433
+      ],
+      "resets": 0,
+      "hits": 0,
+      "peak_kmh": 153.759072875977,
+      "matched_cameras": 13,
+      "image_sha256": {
+        "before": {
+          "280.png": "8376ed4c89a566d4805062f481b98c3eb3d87ccb15cbeb896f8bc0f53f59a50e",
+          "200.png": "934870d3483d40a5cb615d601c14665bf8ae4e2eb06caaf8e2514df70910234e",
+          "150.png": "847542c97326a39f9a25fce16c562cedc9080ae310b4604af9ff8e5768fe2dd8",
+          "117.png": "5effb4bf21d9c4bb6ee53cac30a2a745058295519b4318fc58c2f9ad3ea552f1",
+          "094.png": "643dc88ac34232c13455bcda622426af264c6050447c3fe5b8884fa1da1f8c57",
+          "074.png": "8d10b712770e2a3c817265a9301bd179b992d9099b3f92ae5b6e711383e200d9",
+          "060.png": "9f79cdcd1c48b347af724aa5d42c99e0093edbfb572f8118b6eb4c237f380eec",
+          "048.png": "a3738df9259cdc72c83396d8ee857b5ec0b248f913ff7add7e0307a9897aafec",
+          "039.png": "c0c12ebdda2c764c7d06fb82e4e39d5dee03c4a1413f409d3ef04e5a400e6832",
+          "032.png": "66860ab3519c800528bc86641f5c3c37ca0277f718f1f31deec40d7d24f153f1",
+          "024.png": "56aff8b11a25a2cb1974cc5bcef8e1db29aa2d052b1f9f1649d429bc80bce5d2",
+          "016.png": "8c18f87cbdee1f01cbbdbdca4ef8e94b7403ef1e1c066796ebf52ed6376bd04c",
+          "008.png": "ac14d3461e2f92e00e73afefd272220e5511ad505c4c59a2d5556cba38aa23bb"
+        },
+        "after": {
+          "280.png": "f8a10943f3852a6f0ebda868ac77745c50f7c0b5d08415fde27e4e56650012d1",
+          "200.png": "572c7cddfc79290243ca3e65ed3773f842c2b59d241d80a3a4f8c3f929f65c0e",
+          "150.png": "3b29c2a144cab9532e104a9f9c84e26cd8282f5704c30e9590b627df35832dc0",
+          "117.png": "091699f9c58c7709b891b6ac7defef33a102fa911f1e5f7e49d572b05b395a6c",
+          "094.png": "34110ebd53c461de0d24fc6b3e6267e3314c03f4b5d858194c4bdca1bc1bd964",
+          "074.png": "2e88ccf5f5c5881a32025455b8bf1d55ba431567e3d1cf007c48ce6c5f2246ba",
+          "060.png": "ce1f1d977935957d126f439fcd3bf87e60a3fd31ea42e988258e27f54f1f8352",
+          "048.png": "1cfe9c547a5a5c69940a595690cb5610e24082f0abe4e7bdd20eba3ba3b144e7",
+          "039.png": "c59a3e62ec3112f205043226f01b196d60495800260aaec0fee76172d8f3fd28",
+          "032.png": "fc2e40df68016cdf1f66d02abbf4779cc4798b7a604f87ad80195f9d3c43ebdd",
+          "024.png": "f3cd5f9190cfdf734180e3db16bacc011ea74587151da2d129ef9ddb338e63e1",
+          "016.png": "134e820f2e2682cff4a3e0ea14739cf8d1ccf51bdcda2b57f465fe972acba40c",
+          "008.png": "e70826264bf5bd2d7c88140748fd499bf54a315b5429adc68c5d0b5573c47c53"
+        }
+      }
+    }
+  }
+}

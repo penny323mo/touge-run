@@ -1,0 +1,74 @@
+[
+  {
+    "launch": "a1",
+    "version": "b757e011a8a7269a6726faf3a6964d472411dd02",
+    "stages": {
+      "touge-engine": 992,
+      "touge-packs": 5077,
+      "touge-scene": 5413,
+      "touge-built": 5859,
+      "touge-warmed": 8386,
+      "touge-driving": 11399
+    },
+    "warm_ms": 2527,
+    "go_ms": 11399,
+    "images": {
+      "driving.png": "93bfd299b9e91bb0c64ad08411b3e60d754e076a4e94c75fde1e7fa5c5c666c6",
+      "braked.png": "44cee26b8ba8f9c8ddbe5343bc056ffd75bee301cc4b7cf8d9a360bda4777f79"
+    }
+  },
+  {
+    "launch": "b1",
+    "version": "2eae8149583193034a1cd1cf97b7b64a4cee406b",
+    "stages": {
+      "touge-engine": 970,
+      "touge-packs": 4580,
+      "touge-scene": 4898,
+      "touge-built": 5305,
+      "touge-warmed": 7206,
+      "touge-driving": 10221
+    },
+    "warm_ms": 1901,
+    "go_ms": 10221,
+    "images": {
+      "driving.png": "274b6f0dfca53136edf5bbbad9b18587e0132c1bfd1052e526bdc74f952f90c3",
+      "braked.png": "c58892d74f7f3ef77ee6cdbcc5170130d76eab8f4096ee60a1d7bf31b0f50f6a"
+    }
+  },
+  {
+    "launch": "b2",
+    "version": "2eae8149583193034a1cd1cf97b7b64a4cee406b",
+    "stages": {
+      "touge-engine": 782,
+      "touge-packs": 3764,
+      "touge-scene": 4090,
+      "touge-built": 4509,
+      "touge-warmed": 6163,
+      "touge-driving": 9179
+    },
+    "warm_ms": 1654,
+    "go_ms": 9179,
+    "images": {
+      "driving.png": "2bb58f58111aa0331a8b26319d9dfa8a690a02f8663dfd2c3a093f16c327e483",
+      "braked.png": "9260a04aff04209ad761c5b58b7c397650d5f39d7f9980e00ab31ffe01a8a121"
+    }
+  },
+  {
+    "launch": "a2",
+    "version": "b757e011a8a7269a6726faf3a6964d472411dd02",
+    "stages": {
+      "touge-engine": 852,
+      "touge-packs": 4810,
+      "touge-scene": 5100,
+      "touge-built": 5460,
+      "touge-warmed": 7094,
+      "touge-driving": 10093
+    },
+    "warm_ms": 1634,
+    "go_ms": 10093,
+    "images": {
+      "driving.png": "e402445ef6f4259cfc7927adf9fe5758c968c4d287c48afa009071bf5c758ee1",
+      "braked.png": "5553c4559ed01b220aed9ba270575ea6aaeae4d9230f52dfd5d0b129a416e74c"
+    }
+  }
+]

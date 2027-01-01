@@ -1,0 +1,66 @@
+R37 + new checks / first test on wet harbour, expected RED
+ERROR: same aggregate on both carriageways
+ERROR: same asphalt tint on both carriageways
+ERROR: same aggregate on both carriageways
+ERROR: same asphalt tint on both carriageways
+ERROR: waterfront colour field
+ERROR: shared waterfront lighting
+ERROR: night-only waterfront bounce
+ERROR: night-only waterfront bounce
+HONG KONG errors 8
+
+R37 initial harness / immediate exit, diagnostic only
+SCENE TRK-17 reverse true lamps 385 districts 122 landmarks 78
+HONG KONG errors 0
+WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 8 resources still in use at exit.
+Leaked instance: AudioStreamPlaybackWAV:9223372177582067421 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372177800171233 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372178018275045 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372178437705451 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372178655809264 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372179075239670 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372179293343483 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372188705362147 - Reference count: 1
+Resource still in use: res://game/assets/audio/engine.res (AudioStreamWAV)
+Resource still in use: res://game/assets/audio/engine_low.res (AudioStreamWAV)
+Resource still in use: res://game/assets/audio/engine_mid.res (AudioStreamWAV)
+Resource still in use: res://game/assets/audio/skid_rec.res (AudioStreamWAV)
+Resource still in use: res://game/assets/audio/wind.res (AudioStreamWAV)
+Resource still in use: res://game/assets/audio/spray.res (AudioStreamWAV)
+Resource still in use: res://game/assets/audio/tunnel.res (AudioStreamWAV)
+Resource still in use: res://game/assets/audio/music.res (AudioStreamWAV)
+WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 8 resources still in use at exit.
+
+R37 / same mixer with teardown interval
+SCENE TRK-17 reverse true lamps 385 districts 122 landmarks 78
+HONG KONG errors 0
+
+R38 / both routes in both directions, dry then rain
+GEOMETRY TRK-16 reverse false road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115
+SCENE TRK-16 reverse false lamps 64 districts 61 landmarks 11
+GEOMETRY TRK-16 reverse true road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115
+SCENE TRK-16 reverse true lamps 64 districts 61 landmarks 11
+GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078
+SCENE TRK-17 reverse false lamps 380 districts 122 landmarks 78
+GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078
+SCENE TRK-17 reverse true lamps 386 districts 122 landmarks 78
+HONG KONG errors 0
+GEOMETRY TRK-16 reverse false road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115
+SCENE TRK-16 reverse false lamps 63 districts 61 landmarks 11
+GEOMETRY TRK-16 reverse true road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115
+SCENE TRK-16 reverse true lamps 65 districts 61 landmarks 11
+GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078
+SCENE TRK-17 reverse false lamps 378 districts 122 landmarks 78
+GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078
+SCENE TRK-17 reverse true lamps 385 districts 122 landmarks 78
+HONG KONG errors 0
+
+R38 / unchanged Macau stands and seated grid
+Checking 1024 seats on macOS
+Tier day reverse false static 1 seated 1 grid 12
+Checking 1024 seats on macOS
+Tier night reverse true static 1 seated 1 grid 12
+Guia tier failures 0
+Guia tier failures 0

@@ -1,0 +1,71 @@
+Fri Jan  1 07:14:49 UTC 2027
+concept Fri Jan  1 07:14:49 UTC 2027
+landscape 8 compared, split 25 recovery true
+portrait 8 compared, split 24 recovery false
+short 8 compared, split 24 recovery false
+small 8 compared, split 24 recovery false
+desktop 8 compared, split 26 recovery false
+special_launch Fri Jan  1 07:14:57 UTC 2027
+DRIVE tokyo TRK-18 44.4 2
+DRIVE harbour TRK-16 43.98 2
+DRIVE twisk TRK-17 42.15 2
+DRIVE macau TRK-15 44.05 2
+touch Fri Jan  1 07:15:40 UTC 2027
+tokyo TRK-18 6 verified
+harbour TRK-16 6 verified
+twisk TRK-17 6 verified
+macau TRK-15 6 verified
+course_recovery Fri Jan  1 07:16:53 UTC 2027
+retry [ 'retry', 'full' ] 39.61
+truncated [ 'truncated', 'full' ] 39.61
+cancel [ 'cancel' ] undefined
+access Fri Jan  1 07:17:19 UTC 2027
+grandprix-panel 2027-01-01T07:14:18Z grandprix TRK-15 45.54
+formula-tokyo 2027-01-01T07:14:18Z formula TRK-18 53.76
+garage_day Fri Jan  1 07:17:38 UTC 2027
+landscape { right: 844, action: 264.53125, angles: 381.984375 } 18
+phone { right: 390, action: 680.21875, angles: 495.4375 } 18
+small { right: 320, action: 499.34375, angles: 407.75 } 18
+desktop { right: 1440, action: 378.578125, angles: 661.140625 } 18
+tokyo_stills Fri Jan  1 07:17:47 UTC 2027
+webkit C1 28 decoded [ 77, 77, 77, 76 ]
+chromium C1 28 decoded [ 76, 76, 76, 76 ]
+concept_drive Fri Jan  1 07:17:56 UTC 2027
+nose 2eae8149 showroom
+brake 2eae8149 {
+  game: '2eae8149583193034a1cd1cf97b7b64a4cee406b',
+  track: 'TRK-15',
+  car: 'gt',
+  time: 'day',
+  rain: false,
+  reverse: false,
+  speed: 52.26,
+  hits: 0,
+  valid: true
+}
+harbour 2eae8149 {
+  game: '2eae8149583193034a1cd1cf97b7b64a4cee406b',
+  track: 'TRK-16',
+  car: 'gt',
+  time: 'dusk',
+  rain: false,
+  reverse: false,
+  speed: 51.67,
+  hits: 0,
+  valid: true
+}
+c1 2eae8149 {
+  game: '2eae8149583193034a1cd1cf97b7b64a4cee406b',
+  track: 'TRK-18',
+  car: 'gt',
+  time: 'night',
+  rain: true,
+  reverse: false,
+  speed: 48.7,
+  hits: 0,
+  valid: true
+}
+tokyo 2027-01-01T07:14:18Z 44.4 TRK-18
+harbour 2027-01-01T07:14:18Z 43.98 TRK-16
+twisk 2027-01-01T07:14:18Z 42.15 TRK-17
+macau 2027-01-01T07:14:18Z 44.05 TRK-15

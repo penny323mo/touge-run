@@ -335,3 +335,7 @@
 ## R37　東望洋起步、水塘看台與外港
 
 [總覽及限制](../../../evidence/web/evolution-20261231/r37/) · [21 秒前後影片](../../../evidence/web/evolution-20261231/r37/Guia.mp4) · [17 對同機位](../../../evidence/web/evolution-20261231/r37/look/) · [幾何](../../../evidence/web/evolution-20261231/r37/look/grid.json) · [曝光](../../../evidence/web/evolution-20261231/r37/look/solar.json) · [行駛](../../../evidence/web/evolution-20261231/r37/laps/) · [首次入彎失敗與修正](../../../evidence/web/evolution-20261231/r37/first_sector/) · [完整瀏覽器圈](../../../evidence/web/evolution-20261231/r37/road/) · [自動測試及載入中斷](../../../evidence/web/evolution-20261231/r37/test/) · [原始檢查程式](../../../evidence/web/evolution-20261231/r37/recipe/)
+
+## R38　尖東梳士巴利道、行車地道與海濱夜景
+
+[版本與對照表](../../../evidence/web/evolution-20261231/r38/README.md) · [24 秒錄影](../../../evidence/web/evolution-20261231/r38/Salisbury.mp4) · [原圖與機位](../../../evidence/web/evolution-20261231/r38/look/) · [樹列、照明、淨空及路緣](../../../evidence/web/evolution-20261231/r38/geometry/) · [原生全圈](../../../evidence/web/evolution-20261231/r38/laps/) · [網頁全圈](../../../evidence/web/evolution-20261231/r38/road/) · [測試與失敗重現](../../../evidence/web/evolution-20261231/r38/test/) · [覆核程式](../../../evidence/web/evolution-20261231/r38/recipe/check_evidence.py)。診斷遮罩只用於識別木質部分，影片及主圖均為實際 Godot 畫面。

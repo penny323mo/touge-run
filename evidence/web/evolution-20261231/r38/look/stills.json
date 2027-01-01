@@ -1,0 +1,296 @@
+{
+  "before/TRK-16-day-clear-fwd-1.png": {
+    "file": "79e3e3711c63a930641d05ef4fa9e80af2dbdf624e1ec61975cf3396d132cd62",
+    "kind": "survey",
+    "sample": 0,
+    "road_m": 1.0
+  },
+  "before/TRK-16-day-clear-fwd-171.png": {
+    "file": "587135909ecb626f2bf45f100c54794d6609ec9a2ac7a020182142ce79f8b522",
+    "kind": "survey",
+    "sample": 85,
+    "road_m": 171.0
+  },
+  "before/TRK-16-day-clear-fwd-242.png": {
+    "file": "5e921db5109f96bd6c6c00f7a7d6f60309bfbeeddf1227efe22de2a62b20dd54",
+    "kind": "survey",
+    "sample": 121,
+    "road_m": 242.0
+  },
+  "before/TRK-16-day-clear-fwd-25.png": {
+    "file": "ed74e1a19f50496a0d2be670513bb148420973770b4626fa4047c68f7cd6f11a",
+    "kind": "survey",
+    "sample": 12,
+    "road_m": 25.0
+  },
+  "before/TRK-16-day-clear-fwd-380.png": {
+    "file": "c817008f5d231d25cff65f1511a92df775dac4de9cf1bd81bb4f8079c194738a",
+    "kind": "survey",
+    "sample": 190,
+    "road_m": 380.0
+  },
+  "before/TRK-16-day-clear-fwd-481.png": {
+    "file": "fe1cdfd38a3f9338c72f3cd1a4430feb75eb7ab1a68c75e52d554c6c7131e2a6",
+    "kind": "survey",
+    "sample": 240,
+    "road_m": 481.0
+  },
+  "before/TRK-16-day-clear-fwd-729.png": {
+    "file": "35792c1acae3315ad3e8e4b45f0397f87170915dcd1e6a2cab90a39e4adf20f3",
+    "kind": "survey",
+    "sample": 364,
+    "road_m": 729.0
+  },
+  "before/TRK-16-day-clear-rev-22.png": {
+    "file": "91fa5553cb438dbc6747045c091be782c599d818fab5d2955c380b7734c5aaa0",
+    "kind": "survey",
+    "sample": 1328,
+    "road_m": 2656.93984
+  },
+  "before/TRK-16-dusk-clear-rev-481.png": {
+    "file": "a599bb7335d099f6dd6cc0434568abdb61e956d688f3e0a3abc3059cd61d7a82",
+    "kind": "survey",
+    "sample": 1099,
+    "road_m": 2197.93984
+  },
+  "before/TRK-16-dusk-clear-rev-735.png": {
+    "file": "7e41378a612f50802a6afc0881d6710b30b32285793b73f31a82a0bc9194c934",
+    "kind": "survey",
+    "sample": 972,
+    "road_m": 1943.93984
+  },
+  "before/TRK-16-night-clear-rev-1750.png": {
+    "file": "b15f6a073c6d97e1e05e137527dc64eba205152a8354ad9565897d93d9d84039",
+    "kind": "survey",
+    "sample": 464,
+    "road_m": 928.93984
+  },
+  "before/TRK-16-night-rain-fwd-1180.png": {
+    "file": "13d7bb62dedde4cf0d2d45638893688d7533db4ddfa217e439228dba160ebeff",
+    "kind": "survey",
+    "sample": 590,
+    "road_m": 1180.0
+  },
+  "before/TRK-16-night-rain-fwd-242.png": {
+    "file": "41554411641bc41c46a29f73485d9776022cde1d191b1c65d6cfa53e34baf9e0",
+    "kind": "survey",
+    "sample": 121,
+    "road_m": 242.0
+  },
+  "before/TRK-16-night-rain-fwd-2450.png": {
+    "file": "80bf98e3e315233fe9096d9c1acf25c0a27b39de25417f2d58424bb4883c948c",
+    "kind": "survey",
+    "sample": 1225,
+    "road_m": 2450.0
+  },
+  "before/TRK-16-night-rain-fwd-481.png": {
+    "file": "8712b4ec87617121286e9d8a57d6ace7d1e4b67a177b2e5e5ad7d51cf82a367c",
+    "kind": "survey",
+    "sample": 240,
+    "road_m": 481.0
+  },
+  "before/TRK-16-night-rain-fwd-729.png": {
+    "file": "0f5b46ab1f7af2e00b0c5fead43e1ef12b598e33bbc73997f321761f65dee01a",
+    "kind": "survey",
+    "sample": 364,
+    "road_m": 729.0
+  },
+  "before/TRK-16-night-rain-rev-685.png": {
+    "file": "e3ad6b9f0b5cb7a1ed82bc135d47510d3a2dd4e0ea373b3dc1408c4bbf42266a",
+    "kind": "survey",
+    "sample": 997,
+    "road_m": 1993.93984
+  },
+  "before/clear-0100.png": {
+    "file": "b4298bc02d7a608cb18713242baa69e3cf1d0e7b4f21f968afdb6ca35588240d",
+    "kind": "driving",
+    "frame": 100,
+    "ms": 9883,
+    "road_m": 280.098265571322,
+    "kmh": 153.760391235352,
+    "log": "r37-clear"
+  },
+  "before/clear-0260.png": {
+    "file": "79a51d7654c0a6eab3ff9c4fd7398f69103a3e1c1492dab92f51a75d796638cc",
+    "kind": "driving",
+    "frame": 260,
+    "ms": 15217,
+    "road_m": 490.171964749813,
+    "kmh": 117.393818664551,
+    "log": "r37-clear"
+  },
+  "before/wet-0140.png": {
+    "file": "dcdab03b888017eea5ef41130f8b72c5d66c1fdaa574a07ed1b12b4cb127ceaa",
+    "kind": "driving",
+    "frame": 140,
+    "ms": 20700,
+    "road_m": 658.230924092606,
+    "kmh": 128.688175964355,
+    "log": "r37-wet"
+  },
+  "before/wet-0224.png": {
+    "file": "e5d6d761212e865668189ca696ef43cb1d34615728363295a9e2174fb0094c48",
+    "kind": "driving",
+    "frame": 224,
+    "ms": 23500,
+    "road_m": 732.256894279313,
+    "kmh": 59.2349784851074,
+    "log": "r37-wet"
+  },
+  "before/reverse-0030.png": {
+    "file": "fa84e4f9cbed10a94b3cc82482f9d97604d083960c574c3474f807f36d2f4f9c",
+    "kind": "driving",
+    "frame": 30,
+    "ms": 89050,
+    "road_m": 2036.7145310829,
+    "kmh": 132.038909912109,
+    "log": "r37-reverse"
+  },
+  "after/TRK-16-day-clear-fwd-1.png": {
+    "file": "6bc4bb4fd902f3193fede80b1647f5472f064c85f132fc69e598dfe451961e26",
+    "kind": "survey",
+    "sample": 0,
+    "road_m": 1.0
+  },
+  "after/TRK-16-day-clear-fwd-171.png": {
+    "file": "aec7e5ff8fae9a18ba0390b6c7f28a883a97668aaa569ba8bec58e2349f92e62",
+    "kind": "survey",
+    "sample": 85,
+    "road_m": 171.0
+  },
+  "after/TRK-16-day-clear-fwd-242.png": {
+    "file": "3e4291297c475a68258c6ae222d0618032ac4e580f0c73444dbce1a4ea71b9a4",
+    "kind": "survey",
+    "sample": 121,
+    "road_m": 242.0
+  },
+  "after/TRK-16-day-clear-fwd-25.png": {
+    "file": "f1930a45854eeecdd9a71841a46c39973d86bbfef8612aaedb2c7bd9ad3591a5",
+    "kind": "survey",
+    "sample": 12,
+    "road_m": 25.0
+  },
+  "after/TRK-16-day-clear-fwd-380.png": {
+    "file": "58ac59d234ee086327ded298d77f40c2ba10e7dc5c883e9caa5dd95a4cfde0fb",
+    "kind": "survey",
+    "sample": 190,
+    "road_m": 380.0
+  },
+  "after/TRK-16-day-clear-fwd-481.png": {
+    "file": "18dcd198610a3119f4e44bf85a85974c7d9befeb7153a7b94074b210436e7250",
+    "kind": "survey",
+    "sample": 240,
+    "road_m": 481.0
+  },
+  "after/TRK-16-day-clear-fwd-729.png": {
+    "file": "fb01788d43481517be42e22646ad7b73aa1d4d4ad895fe15ed5e0bf3eb2185ae",
+    "kind": "survey",
+    "sample": 364,
+    "road_m": 729.0
+  },
+  "after/TRK-16-day-clear-rev-22.png": {
+    "file": "dea5df06d2d4bbd3afa8d290d33ee4488e126891c7ef5018155dc710eb856602",
+    "kind": "survey",
+    "sample": 1328,
+    "road_m": 2656.93984
+  },
+  "after/TRK-16-dusk-clear-rev-481.png": {
+    "file": "a882c6d869460f7cf8b1b1ca82b690702aa229e9fff3fc7783b1f0942b3a6949",
+    "kind": "survey",
+    "sample": 1099,
+    "road_m": 2197.93984
+  },
+  "after/TRK-16-dusk-clear-rev-735.png": {
+    "file": "abe4e36696ec68141485b435fffa1cbbd6b55206e0296d7e6d4b3b1f11a80a81",
+    "kind": "survey",
+    "sample": 972,
+    "road_m": 1943.93984
+  },
+  "after/TRK-16-night-clear-rev-1750.png": {
+    "file": "670e3ceae96b8da7f7d7492f5f0a547b72544406e46bc50e4ce6be0e07eb28bf",
+    "kind": "survey",
+    "sample": 464,
+    "road_m": 928.93984
+  },
+  "after/TRK-16-night-rain-fwd-1180.png": {
+    "file": "0afddfb1f17c786eb580ee1d82f8f60ace94430f12e65432d2ffff07ea89c33e",
+    "kind": "survey",
+    "sample": 590,
+    "road_m": 1180.0
+  },
+  "after/TRK-16-night-rain-fwd-242.png": {
+    "file": "fd7f66f45454e94f09993f071b49e7eee53ee192166b38b2971a94582d92872b",
+    "kind": "survey",
+    "sample": 121,
+    "road_m": 242.0
+  },
+  "after/TRK-16-night-rain-fwd-2450.png": {
+    "file": "5b471af761800b6c399e47cf8ea756ceae5e5abcc61fc35cd100a74e20b3efa7",
+    "kind": "survey",
+    "sample": 1225,
+    "road_m": 2450.0
+  },
+  "after/TRK-16-night-rain-fwd-481.png": {
+    "file": "b266eaae4757420d7ccdb2264f8714e74b4f4cbfff088ec1052269e8462ca480",
+    "kind": "survey",
+    "sample": 240,
+    "road_m": 481.0
+  },
+  "after/TRK-16-night-rain-fwd-729.png": {
+    "file": "d717c4badb1337f785e6ef9b53030470773d52bf48222d663b825f5f35e3cae6",
+    "kind": "survey",
+    "sample": 364,
+    "road_m": 729.0
+  },
+  "after/TRK-16-night-rain-rev-685.png": {
+    "file": "8685742530a44877baba1a41ca7cb45ac576a228a8b57a65bc0208ac70e7c192",
+    "kind": "survey",
+    "sample": 997,
+    "road_m": 1993.93984
+  },
+  "after/clear-0100.png": {
+    "file": "df185c1aa7d17856cd13acfdc2bcfcd7288a7e9d6d4b9092ab08f4819c8e93ce",
+    "kind": "driving",
+    "frame": 100,
+    "ms": 9883,
+    "road_m": 280.098265571322,
+    "kmh": 153.760391235352,
+    "log": "r38-clear"
+  },
+  "after/clear-0260.png": {
+    "file": "1511deb61ed2b20363b4e28b70413bdd78912ae46389839fd212e6778df9a158",
+    "kind": "driving",
+    "frame": 260,
+    "ms": 15217,
+    "road_m": 490.171964749813,
+    "kmh": 117.393818664551,
+    "log": "r38-clear"
+  },
+  "after/wet-0140.png": {
+    "file": "9e80c80e3527e04d39688d68ade307f93185a5b1448191cdac9c575c5e453045",
+    "kind": "driving",
+    "frame": 140,
+    "ms": 20700,
+    "road_m": 658.230924092606,
+    "kmh": 128.688175964355,
+    "log": "r38-wet"
+  },
+  "after/wet-0224.png": {
+    "file": "954c9650c6d34b001f724c36038ba475fb5fba2a8ec2815bc57d9ebae06e85e6",
+    "kind": "driving",
+    "frame": 224,
+    "ms": 23500,
+    "road_m": 732.256894279313,
+    "kmh": 59.2349784851074,
+    "log": "r38-wet"
+  },
+  "after/reverse-0030.png": {
+    "file": "7a84ed50fcc3e32771ebb58c29eb89759f3104a62c50c4e6e322c0d1e97e1ad0",
+    "kind": "driving",
+    "frame": 30,
+    "ms": 89050,
+    "road_m": 2036.7145310829,
+    "kmh": 132.038909912109,
+    "log": "r38-reverse"
+  }
+}

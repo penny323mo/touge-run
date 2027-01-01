@@ -1,0 +1,15 @@
+{
+  "anchors": 21,
+  "cool": 895,
+  "illuminated_pixels": 2604,
+  "image": "(768, 768)",
+  "max_error_m": 0.0,
+  "max_field_delta": 1,
+  "min_centre_level": 0.941176474094391,
+  "min_separation_m": 16.480655670166,
+  "outside_13m": 0,
+  "passed": true,
+  "shop_cells": 21720,
+  "test_road_pixels": 256,
+  "warm": 12923
+}

@@ -1,0 +1,132 @@
+{
+  "TRK-15-day-clear-fwd-1250": {
+    "before": "56c93fe1ba4fcc81c78f666e03b02dec3d4bbf317fbb8a5a5064628ca333210a",
+    "control": "a97cfa52e9d43336b37b96bfb2ff9c8027437e17d4f1b145afde065867a693a9",
+    "after": "ecf0398692748b22dbdd1da88e85ebcc4fa4c3826ece36d3bc5c4996c9dc31b4",
+    "count": 1159488,
+    "repeated_mean_max": 0.002995,
+    "repeated_over_10": 107,
+    "compared_mean_max": 0.003359,
+    "compared_over_10": 119
+  },
+  "TRK-15-day-clear-fwd-26": {
+    "before": "87795a8d6d2ad1b6a09b24bac5264eb7907dcb859418e181961bf3931c6be782",
+    "control": "e1d20c466149687c0b5fd3e45dfd75cbc8cee584a2718a23accbce3ec45c76d4",
+    "after": "d0b6503cc80d55307618dd665c01772e975ebe6ef357e1f1265db7dd636b892b",
+    "count": 1159488,
+    "repeated_mean_max": 0.015687,
+    "repeated_over_10": 152,
+    "compared_mean_max": 0.00909,
+    "compared_over_10": 117
+  },
+  "TRK-15-day-clear-fwd-2890": {
+    "before": "d7091509e4c61355324ed93fd0673767110a0aa3045e56b866ec75dd6e1748db",
+    "control": "fc8f544a0fd235e6e9a7a5b0fa71d600d3e2241053092a49fe3001d000747f19",
+    "after": "13e219308c27557e14eafd21504e096844ecffe08f9d09fa8b0445a0dd94cd33",
+    "count": 1159488,
+    "repeated_mean_max": 0.003222,
+    "repeated_over_10": 108,
+    "compared_mean_max": 0.003577,
+    "compared_over_10": 120
+  },
+  "TRK-15-day-clear-fwd-340": {
+    "before": "dc6625c82fb86a858d3adab2092f0b80588a63249bef8b63e1c07c21566210de",
+    "control": "aa9434a2708532c3ddf173fbb670ea864afb3221132564ae8612d3c761c3125f",
+    "after": "d17b74dc9430d4629834172adff30b931d218ad6529089e6e2db4c1e7da8edef",
+    "count": 1159488,
+    "repeated_mean_max": 0.001919,
+    "repeated_over_10": 33,
+    "compared_mean_max": 0.002146,
+    "compared_over_10": 67
+  },
+  "TRK-15-day-clear-fwd-4760": {
+    "before": "493c7cd50f5a5cca682531a35b9200d50be73704093e5b92b3d6cbd592acbcd0",
+    "control": "d9c23ad1a69167771ba5a376c890214f1dc21f9ef4e4962c5889d352b4f5321f",
+    "after": "314bd4f56f19d494552cf10b6771d45f247b4f3621218f53f45c53e627095fac",
+    "count": 1159488,
+    "repeated_mean_max": 0.003559,
+    "repeated_over_10": 121,
+    "compared_mean_max": 0.004034,
+    "compared_over_10": 140
+  },
+  "TRK-17-night-rain-fwd-1150": {
+    "before": "8d9d6770aad1584965daaa5c39a6e9c7b718e640b7795dd3edf0c108c3d997e1",
+    "control": "067ff2970249aec6d1aa1fbdb1aa82d63a668986cc0d306133f57afa7f10d582",
+    "after": "f74d053dd9f8e319ab87fb784c51459be30269c80c1cf45bc7ec93a5034bc6a1",
+    "count": 1159488,
+    "repeated_mean_max": 0.165167,
+    "repeated_over_10": 4761,
+    "compared_mean_max": 0.178962,
+    "compared_over_10": 5230
+  },
+  "TRK-17-night-rain-fwd-1925": {
+    "before": "bf60e3f0228a7285d80e9ee88140c5c784e33f4832e8d5a4ecb5debd3dde090e",
+    "control": "0791ecbc8732088f66ac22609ad6a913c61adc91e4571cc2134d4526ba0bb7c5",
+    "after": "fc0cf5e1cc3d58c9a6db5900d6a791d2ecbabd40afa4a74a081ee9278e12649e",
+    "count": 1159488,
+    "repeated_mean_max": 0.159127,
+    "repeated_over_10": 4560,
+    "compared_mean_max": 0.168542,
+    "compared_over_10": 4895
+  },
+  "TRK-17-night-rain-fwd-2490": {
+    "before": "b70265b4d3a74afec9708d25212b55772dc1bdf85922f0e255cb30104f391c54",
+    "control": "ebd0622480b7951e15226f24d82951b110de259d0c2e9004f5d4006821bf9acd",
+    "after": "103fa8fa23c0e7fffb76288a1ffd539578c18ef12a67c578fc0c66c1973ff758",
+    "count": 1159488,
+    "repeated_mean_max": 0.182569,
+    "repeated_over_10": 5211,
+    "compared_mean_max": 0.189836,
+    "compared_over_10": 5483
+  },
+  "TRK-17-night-rain-fwd-35": {
+    "before": "1f2d38327af0ee651967b65791653052e94133cde575b2f3227b7c06bb546d60",
+    "control": "cb8d776e15a340ca1aa3e543458611b9aff6a08998f28e93b4c82f2a213cc08f",
+    "after": "a0c27ca7d209f6e0557ac0e46625107962414aea8c4effea02c8a66c8941c4fd",
+    "count": 1159488,
+    "repeated_mean_max": 0.183487,
+    "repeated_over_10": 5240,
+    "compared_mean_max": 0.194693,
+    "compared_over_10": 5618
+  },
+  "TRK-17-night-rain-fwd-375": {
+    "before": "6cd6fee5fd516a105f2f54f3af4767d0322c936fc49b2d198c6646458dbd9f03",
+    "control": "f436280249eed2d8fe3ef26cbd28c26a30a02c58b21cb039ea9c6e49ee5a2f1d",
+    "after": "49284c628ebaf9e7a439ef881de23e7a6e3f057510107037e66903559e73ff20",
+    "count": 1159488,
+    "repeated_mean_max": 0.16706,
+    "repeated_over_10": 4822,
+    "compared_mean_max": 0.175848,
+    "compared_over_10": 5148
+  },
+  "TRK-18-night-rain-rev-1323": {
+    "before": "26bc7cc54d89bdc86ec16b114fd7dc5f4642e79f6d3aa6992ba36cd701c6a52f",
+    "control": "cfb43bbaf34d1f4c03878be5a0f38bc7f5065df7525ed9fbcb66d6b4d8cf4d3c",
+    "after": "cc5f0bd74439c672ec90631c7106ef9121c1e0ef42093214db42aa1a7b710244",
+    "count": 1159488,
+    "repeated_mean_max": 0.147548,
+    "repeated_over_10": 4198,
+    "compared_mean_max": 0.137343,
+    "compared_over_10": 4078
+  },
+  "TRK-18-night-rain-rev-565": {
+    "before": "70d28aff49334fca1c44bec11f6c672f9b493d34a0bae1f5be9471f85a36088c",
+    "control": "3f25752bd8921a36d99fe1bc35a0cbadca7dd11c0e9bd075e069607e97d2700a",
+    "after": "77f57585e2f1df3b28250182a05e17e07569fe8d538bcd42f12e860dfdbaff64",
+    "count": 1159488,
+    "repeated_mean_max": 0.142844,
+    "repeated_over_10": 4194,
+    "compared_mean_max": 0.133881,
+    "compared_over_10": 4067
+  },
+  "TRK-18-night-rain-rev-78": {
+    "before": "01b60ac6643c12ea9e9b119870958154ff3a844b0840d442f4320d5742e46e91",
+    "control": "08b2fa011350b5c5f929bb02d16f4a192acdbce4b40ab830f9ff0a3133767b27",
+    "after": "37918cc9afabc169ccfc67ad1debf9f3b17020966d3fe3d0041904c9f67e0e11",
+    "count": 1159488,
+    "repeated_mean_max": 0.136818,
+    "repeated_over_10": 4054,
+    "compared_mean_max": 0.129186,
+    "compared_over_10": 3907
+  }
+}

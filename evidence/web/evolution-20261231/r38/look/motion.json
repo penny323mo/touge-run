@@ -1,0 +1,57 @@
+{
+  "before": "b757e011a8a7269a6726faf3a6964d472411dd02",
+  "after": "2eae8149583193034a1cd1cf97b7b64a4cee406b",
+  "comparisons": {
+    "r37-clear:r38-clear": {
+      "track": "TRK-16",
+      "time": "day",
+      "weather": "",
+      "reverse": false,
+      "seconds": 6.5,
+      "stride": 2,
+      "matched": 435,
+      "first_m": 146.05,
+      "last_m": 676.24,
+      "speed_kmh": [
+        83.71,
+        153.8
+      ],
+      "different": 435,
+      "images_checked": true
+    },
+    "r37-wet:r38-wet": {
+      "track": "TRK-16",
+      "time": "night",
+      "weather": "rain",
+      "reverse": false,
+      "seconds": 16.0,
+      "stride": 2,
+      "matched": 285,
+      "first_m": 510.18,
+      "last_m": 768.27,
+      "speed_kmh": [
+        49.55,
+        139.18
+      ],
+      "different": 285,
+      "images_checked": true
+    },
+    "r37-reverse:r38-reverse": {
+      "track": "TRK-16",
+      "time": "dusk",
+      "weather": "",
+      "reverse": true,
+      "seconds": 80.0,
+      "stride": 18,
+      "matched": 90,
+      "first_m": 1804.63,
+      "last_m": 2636.93,
+      "speed_kmh": [
+        48.18,
+        154.81
+      ],
+      "different": 90,
+      "images_checked": true
+    }
+  }
+}

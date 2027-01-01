@@ -1,0 +1,344 @@
+{
+  "fwd-481": {
+    "before": "df55b7c8116612c2981b394692aa5bc019ddb363f6f76ab00b75310a113be2c0",
+    "after": "b762123fbf06be94ceefa246d3a9b259d5ad969c9fed3a223512b7cd520378da",
+    "patches": {
+      "trees": {
+        "xyxy": [
+          1310,
+          177,
+          1542,
+          241
+        ],
+        "pixels": 14848,
+        "before": {
+          "p10_median_p90": [
+            1.0,
+            1.14,
+            8.8
+          ],
+          "under6": 12844
+        },
+        "after": {
+          "p10_median_p90": [
+            10.88,
+            16.61,
+            30.62
+          ],
+          "under6": 170
+        },
+        "under6_to_at_least12": 10404,
+        "median_abs_change": 14.375
+      },
+      "trunks": {
+        "xyxy": [
+          1420,
+          249,
+          1500,
+          320
+        ],
+        "pixels": 5680,
+        "before": {
+          "p10_median_p90": [
+            5.51,
+            21.5,
+            57.03
+          ],
+          "under6": 582
+        },
+        "after": {
+          "p10_median_p90": [
+            9.65,
+            23.36,
+            56.58
+          ],
+          "under6": 93
+        },
+        "under6_to_at_least12": 67,
+        "median_abs_change": 0.0
+      },
+      "road": {
+        "xyxy": [
+          530,
+          379,
+          711,
+          425
+        ],
+        "pixels": 8326,
+        "before": {
+          "p10_median_p90": [
+            8.13,
+            41.02,
+            64.9
+          ],
+          "under6": 651
+        },
+        "after": {
+          "p10_median_p90": [
+            8.24,
+            41.04,
+            64.94
+          ],
+          "under6": 645
+        },
+        "under6_to_at_least12": 38,
+        "median_abs_change": 0.213
+      },
+      "sky": {
+        "xyxy": [
+          830,
+          24,
+          1084,
+          102
+        ],
+        "pixels": 19812,
+        "before": {
+          "p10_median_p90": [
+            38.79,
+            40.15,
+            42.01
+          ],
+          "under6": 0
+        },
+        "after": {
+          "p10_median_p90": [
+            38.79,
+            40.15,
+            42.01
+          ],
+          "under6": 0
+        },
+        "under6_to_at_least12": 0,
+        "median_abs_change": 0.0
+      }
+    }
+  },
+  "fwd-729": {
+    "before": "c07343d2e7cc8607a084f349ef8622326052a2f39673a72d1cb5a3b159c035b0",
+    "after": "812964063f61c53bd3abfd142aac5714b011c71efb4cfd95f9202a4410770898",
+    "patches": {
+      "trees": {
+        "xyxy": [
+          1351,
+          197,
+          1412,
+          235
+        ],
+        "pixels": 2318,
+        "before": {
+          "p10_median_p90": [
+            10.22,
+            18.5,
+            28.02
+          ],
+          "under6": 31
+        },
+        "after": {
+          "p10_median_p90": [
+            28.15,
+            40.71,
+            54.47
+          ],
+          "under6": 0
+        },
+        "under6_to_at_least12": 31,
+        "median_abs_change": 22.308
+      },
+      "trunks": {
+        "xyxy": [
+          1305,
+          243,
+          1366,
+          334
+        ],
+        "pixels": 5551,
+        "before": {
+          "p10_median_p90": [
+            5.85,
+            13.72,
+            66.44
+          ],
+          "under6": 578
+        },
+        "after": {
+          "p10_median_p90": [
+            10.83,
+            16.92,
+            66.44
+          ],
+          "under6": 92
+        },
+        "under6_to_at_least12": 463,
+        "median_abs_change": 0.0
+      },
+      "road": {
+        "xyxy": [
+          531,
+          373,
+          695,
+          436
+        ],
+        "pixels": 10332,
+        "before": {
+          "p10_median_p90": [
+            7.96,
+            27.47,
+            106.22
+          ],
+          "under6": 431
+        },
+        "after": {
+          "p10_median_p90": [
+            7.96,
+            27.3,
+            105.9
+          ],
+          "under6": 423
+        },
+        "under6_to_at_least12": 0,
+        "median_abs_change": 0.285
+      },
+      "sky": {
+        "xyxy": [
+          937,
+          14,
+          1132,
+          94
+        ],
+        "pixels": 15600,
+        "before": {
+          "p10_median_p90": [
+            37.57,
+            38.79,
+            39.36
+          ],
+          "under6": 0
+        },
+        "after": {
+          "p10_median_p90": [
+            37.57,
+            38.79,
+            39.36
+          ],
+          "under6": 0
+        },
+        "under6_to_at_least12": 0,
+        "median_abs_change": 0.0
+      }
+    }
+  },
+  "rev-685": {
+    "before": "9a444d6fd26b98207db2e74d17a0d8d25f726a06bbe22957042bbf34e21cb0c2",
+    "after": "e546d250b0bb843f48fd526491080cee8dd83efaba8b5cd8555324c907437424",
+    "patches": {
+      "trees": {
+        "xyxy": [
+          62,
+          158,
+          322,
+          213
+        ],
+        "pixels": 14300,
+        "before": {
+          "p10_median_p90": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "under6": 13637
+        },
+        "after": {
+          "p10_median_p90": [
+            3.37,
+            8.31,
+            14.97
+          ],
+          "under6": 4325
+        },
+        "under6_to_at_least12": 2215,
+        "median_abs_change": 6.877
+      },
+      "trunks": {
+        "xyxy": [
+          24,
+          222,
+          201,
+          296
+        ],
+        "pixels": 13098,
+        "before": {
+          "p10_median_p90": [
+            1.0,
+            25.36,
+            68.09
+          ],
+          "under6": 3643
+        },
+        "after": {
+          "p10_median_p90": [
+            2.29,
+            25.71,
+            68.09
+          ],
+          "under6": 2597
+        },
+        "under6_to_at_least12": 121,
+        "median_abs_change": 0.0
+      },
+      "road": {
+        "xyxy": [
+          886,
+          377,
+          1042,
+          423
+        ],
+        "pixels": 7176,
+        "before": {
+          "p10_median_p90": [
+            6.53,
+            32.56,
+            58.94
+          ],
+          "under6": 636
+        },
+        "after": {
+          "p10_median_p90": [
+            6.67,
+            32.66,
+            59.08
+          ],
+          "under6": 636
+        },
+        "under6_to_at_least12": 2,
+        "median_abs_change": 0.144
+      },
+      "sky": {
+        "xyxy": [
+          100,
+          27,
+          283,
+          93
+        ],
+        "pixels": 12078,
+        "before": {
+          "p10_median_p90": [
+            38.79,
+            39.36,
+            39.79
+          ],
+          "under6": 0
+        },
+        "after": {
+          "p10_median_p90": [
+            38.79,
+            39.36,
+            39.79
+          ],
+          "under6": 0
+        },
+        "under6_to_at_least12": 0,
+        "median_abs_change": 0.0
+      }
+    }
+  }
+}
