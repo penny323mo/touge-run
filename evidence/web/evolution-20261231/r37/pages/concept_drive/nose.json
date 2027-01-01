@@ -1,0 +1,24 @@
+{
+  "id": "nose",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "version": "27.2",
+  "build": "b757e011a8a7269a6726faf3a6964d472411dd02",
+  "packs": [
+    [
+      "g_b757e011_1798784109277836000.pck",
+      200
+    ],
+    [
+      "car_moto.pck",
+      200
+    ],
+    [
+      "car_coupe.pck",
+      200
+    ]
+  ],
+  "errors": []
+}

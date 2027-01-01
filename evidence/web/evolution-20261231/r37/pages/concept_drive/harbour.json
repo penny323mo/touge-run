@@ -1,0 +1,35 @@
+{
+  "id": "harbour",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "version": "27.2",
+  "build": "b757e011a8a7269a6726faf3a6964d472411dd02",
+  "packs": [
+    [
+      "g_b757e011_1798784109277836000.pck",
+      200
+    ],
+    [
+      "city.pck",
+      200
+    ],
+    [
+      "course_trk16.pck",
+      200
+    ]
+  ],
+  "errors": [],
+  "race": {
+    "game": "b757e011a8a7269a6726faf3a6964d472411dd02",
+    "track": "TRK-16",
+    "car": "gt",
+    "time": "dusk",
+    "rain": false,
+    "reverse": false,
+    "speed": 52.18,
+    "hits": 0,
+    "valid": true
+  }
+}

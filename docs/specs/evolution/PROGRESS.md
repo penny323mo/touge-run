@@ -834,3 +834,5 @@ R36 發佈後回讀完成。[Pages 核對及限制](../../../evidence/web/evolut
 ## R37　東望洋起步、水塘看台與外港
 
 由上線遊戲 `3ae301ad` 對照 `a194cb8c` 的場景改造及 `b757e011` 的起步修正。[實際錄影](../../../evidence/web/evolution-20261231/r37/Guia.mp4)及[前後對照](../../../evidence/web/evolution-20261231/r37/)顯示維修區、彎外看台及外港；逆向黃昏第 30 幀車道高光超過 220/255 的像素由 1,876 降至 30，同一太陽範圍仍為 2,024。兩個樹冠程式轉到載入階段。[五組固定輸入](../../../evidence/web/evolution-20261231/r37/laps/results.json)共 62,600 個物理更新，軌跡、計時和分段一致。實體 iPhone 和玩家主觀評分 UNVERIFIED。
+
+R37 [GitHub Pages 發佈](https://github.com/penny323mo/touge-run/actions/runs/53104149892)及[回讀](../../../evidence/web/evolution-20261231/r37/pages/) PASS。主分支的發佈點 b944b514，遊戲 b757e011，Pages 562089a7。514 項公開檔案、原有分頁、四線起步、觸控及試駕入口已核對。

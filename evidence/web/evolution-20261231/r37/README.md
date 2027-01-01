@@ -69,3 +69,11 @@
 ## 結論
 
 R37 在本機完成場景及兩款瀏覽器驗證，候選版本五圈均達既定門檻，範圍內 PASS。仍有個別長幀、額外下載量及起步耗時波動，不能宣稱整體加速。整體商業品質、實體 iPhone 長玩及玩家評分變化維持 UNVERIFIED。下一個場景是尖沙咀梳士巴利道旁線、地道及海濱夜間照明，另案驗收。
+
+## GitHub Pages 回讀
+
+[2027-01-01T07:03:35Z 發佈工作](https://github.com/penny323mo/touge-run/actions/runs/53104149892)通過。主分支發佈點 b944b514，遊戲 b757e011，靜態分支 562089a7。[版本清單](pages/manifest.json)及[全部 514 項 HTTP 回讀](pages/http.json)逐一核對。SHA-256 清單雜湊 `87d236ea179af4df018f5463b32fc5b4f78d181ba6ad4de6d0da2f120d401170`。[遊戲實錄對照影片下載](https://raw.githubusercontent.com/penny323mo/touge-run/b944b514283096973e7cf87a11489c9d0f5bb95e/evidence/web/evolution-20261231/r37/Guia.mp4)已由公開網址讀回核對檔案。
+
+- [原有分頁](pages/handoff/handoff.json)更新期間仍可在舊版 3ae301ad 載入澳門並行駛。另開[四款特別路線](pages/special_launch/)均讀到新版，澳門、尖東、荃錦及首都高的起步取樣速度依序為 44.05、43.98、42.15、44.4 km/h。四線都有[暫停、輔助線、再駕駛、重開和設定還原](pages/touch/)記錄。
+- [GT 展廳與三個試駕入口](pages/concept_drive/)、[澳門及東京單座車](pages/test_drives/)、[對照相簿](pages/concept/)和[車庫](pages/garage_day/)皆可用。
+- 網上起步及由舊版過渡的驗收為 PASS。全圈時間來自本地匯出包，手機尺寸模擬不能驗證實體 iPhone 的持續表現。
