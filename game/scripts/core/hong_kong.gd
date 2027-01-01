@@ -2,6 +2,7 @@ extends RefCounted
 ## The scene stays in survey coordinates when the timed road is reversed.
 ## No asset lookup for the other Hong Kong event or a different weather pack.
 
+const Walk := preload("res://game/scripts/core/harbour/walk.gd")
 const Scenery := preload("res://game/scripts/core/survey_scenery.gd")
 
 ## Outward distance from the surveyed edge and top of the event barrier.
@@ -95,6 +96,21 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	if city:
 		GuiaScenery.light_canopy(track, canopy)
 		canopy.set_shader_parameter("harbour_lamps", lamps)
+		Walk.new().install(track, theme, lamps, warm)
+		var bus := Scenery.material(track, theme, "sightseeing", true)
+		bus.set_shader_parameter("harbour_lamps", lamps)
+		var contact := ShaderMaterial.new()
+		contact.shader = load("res://game/assets/shaders/standing_shadow.gdshader")
+		contact.set_shader_parameter("to_sun", TrackTheme.sun_direction(theme))
+		contact.set_shader_parameter("cast_strength", 0.0 if theme.fill_light else minf(.51, .36 * theme.sun_energy))
+		if track.has_meta("guia_light"):
+			GuiaScenery._bind_light(track, contact)
+		# The parked coach stands across a continuous .85 m race wall.
+		# The unshadowed .78 m headlamps must not flash across the bay.
+		contact.set_shader_parameter("lamps_on", theme.lamps_lit)
+		contact.set_shader_parameter("wet", bool(theme.get("rain", false)))
+		warm.append(Scenery.layer(track, prefix, "sightseeing", bus, 380., GuiaScenery.SHELTERED_TIER))
+		warm.append(Scenery.layer(track, prefix, "standing_shadow", contact, 380.))
 	var materials := [canopy, road]
 	if not city:
 		# The road and the two cars see the same forest openings. Keep

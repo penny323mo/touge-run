@@ -1,0 +1,233 @@
+extends SceneTree
+## Exercise the real track, visibility, route clock and restart in an isolated home.
+
+var errors := 0
+
+
+func check(ok: bool, what: String) -> void:
+	if not ok:
+		printerr("WALK FAIL ", what)
+		errors += 1
+
+
+func _initialize() -> void:
+	if OS.get_environment("HK_TEST_PROFILE") != "isolated" or not OS.get_user_data_dir().begins_with(OS.get_environment("HOME")+"/"):
+		quit(2)
+		return
+	if DisplayServer.get_name() == "headless":
+		printerr("This test reads rendered MultiMesh transforms. Use gl_compatibility.")
+		quit(2)
+		return
+	run.call_deferred()
+
+
+func run() -> void:
+	GameConfig.track_id = "TRK-16"
+	GameConfig.car_id = "gt"
+	GameConfig.reverse = OS.get_cmdline_user_args().has("rev")
+	GameConfig.weather = "rain" if GameConfig.reverse else "clear"
+	GameConfig.time_of_day = "night" if GameConfig.reverse else "day"
+	GameConfig.set_mode_index(0)
+	var game: Node3D = load("res://game/scenes/boot/main.tscn").instantiate()
+	root.add_child(game)
+	await process_frame
+	while paused:
+		await process_frame
+	var track := game.get_node("Track")
+	var walk := track.get_node_or_null("HarbourWalk")
+	check(walk != null, "missing people at the harbour")
+	if walk != null:
+		await inspect(game, track, walk)
+	for node in game.find_children("*", "AudioStreamPlayer*", true, false):
+		if node.has_method("stop"):
+			node.stop()
+	paused = false
+	game.queue_free()
+	# Fixed-step frames can finish sooner than the real mixer buffer.
+	var until := Time.get_ticks_msec() + 600
+	while Time.get_ticks_msec() < until:
+		OS.delay_msec(20)
+		await process_frame
+	print("HARBOUR WALK errors ", errors)
+	quit(1 if errors else 0)
+
+
+func inspect(game: Node, track: Node, walk: Node) -> void:
+	check(walk.get_child_count() == 3, "three visible areas")
+	inspect_bus(game, track)
+	var total := 0
+	var faces := 0
+	var shared: Mesh
+	for item: MultiMeshInstance3D in walk.get_children():
+		var mm := item.multimesh
+		if not shared:
+			shared = mm.mesh
+			check(track.get_meta("survey_warm").has(item), "first area warms both materials")
+		check(mm.mesh == shared and mm.mesh.get_surface_count() == 2, "shared figure and contact patch")
+		check(mm.use_custom_data, "instance gait")
+		check(mm.use_colors, "explicit clothing tint")
+		for i in mm.instance_count:
+			check(mm.get_instance_color(i).is_equal_approx(Color.WHITE), "no black silhouettes")
+		check(item.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "no duplicate shadow map pass")
+		total += mm.instance_count
+		for k in mm.mesh.get_surface_count():
+			faces += mm.instance_count * mm.mesh.surface_get_array_index_len(k) / 3
+	check(total == 10 and faces >= 5400 and faces <= 5600, "ten people in the geometry budget")
+	var first := walk.get_child(0) as MultiMeshInstance3D
+	var mm := first.multimesh
+	var origin := mm.custom_aabb.get_center()
+	walk.call("pose", origin, 0.)
+	var start := mm.get_instance_transform(0)
+	var moving := false
+	var braking := false
+	var left_steps := 0
+	var right_steps := 0
+	var slipped := 0
+	var jumps := 0
+	var last := start
+	for i in range(1, 5401):
+		walk.call("pose", origin, float(i) / 60.)
+		var a := mm.get_instance_transform(0)
+		if a.origin.distance_to(last.origin) > .04:
+			jumps += 1
+		moving = moving or a.origin.distance_to(start.origin) > 1.
+		var gait := mm.get_instance_custom_data(0)
+		# Custom alpha carries two signals. A negative arrival step must
+		# never pass the stationary pivot check by itself.
+		if gait.g > 0.:
+			braking = braking or gait.a < -.08
+		elif absf(gait.a) > .12 and absf(gait.a) < .88:
+			var yaw := angle_difference(atan2(last.basis.z.x, last.basis.z.z),
+					atan2(a.basis.z.x, a.basis.z.z))
+			if yaw * gait.a <= 0. or a.origin.distance_to(last.origin) > .001:
+				slipped += 1
+			if gait.a < 0.:
+				left_steps += 1
+			else:
+				right_steps += 1
+		last = a
+	check(moving and jumps == 0, "continuous stride")
+	check(braking, "planted arrival step")
+	check(left_steps >= 24 and right_steps >= 24 and slipped == 0, "stationary pivots in both directions")
+	walk.call("pose", origin, 0.)
+	check(mm.get_instance_transform(0).is_equal_approx(start), "deterministic reset")
+	var near := 0
+	for group: MultiMeshInstance3D in walk.get_children():
+		near += int(group.visible)
+	check(near == 1, "off-screen batches culled at the start")
+	walk.call("pose", Vector3(431,4,-195), 13.)
+	check(not first.visible and (walk.get_child(1) as Node3D).visible, "promenade takes over")
+	game.call("restart_run")
+	await process_frame
+	for i in 44:
+		await process_frame
+	var current := mm.get_instance_transform(0)
+	check(first.visible, "actual race restored start group")
+	game.call("toggle_pause")
+	check(paused and game.get("hud").pause_panel.visible, "pause menu stops local clock")
+	for i in 10:
+		await process_frame
+	check(mm.get_instance_transform(0).is_equal_approx(current), "pause freezes posture")
+	game.get("hud").resume_button.pressed.emit()
+	check(not paused and not game.get("hud").pause_panel.visible, "resume button closes menu")
+	for i in 125:
+		await process_frame
+	check(not mm.get_instance_transform(0).is_equal_approx(current), "resume advances posture")
+	await check_flag(game, mm)
+	print("WALK CHECK reverse ", GameConfig.reverse, " people ", total, " triangles ", faces,
+			" jumps ", jumps, " braking ", braking,
+			" pivot frames ", left_steps, "/", right_steps, " slips ", slipped)
+
+
+func check_flag(game: Node, mm: MultiMesh) -> void:
+	var director: RaceDirector = game.get("director")
+	for i in 240:
+		if director.phase == RaceDirector.Phase.RUNNING:
+			break
+		await process_frame
+	check(director.phase == RaceDirector.Phase.RUNNING, "countdown enters race")
+	director.abort()  # Real FINISHED signal without recording a time.
+	var stamp: float = game.get("_pavement_s")
+	var posture := mm.get_instance_transform(0)
+	var step := mm.get_instance_custom_data(0)
+	for i in 24:
+		await process_frame
+	check(director.phase == RaceDirector.Phase.FINISHED, "results active")
+	check(is_equal_approx(game.get("_pavement_s"), stamp), "flag stops street clock")
+	check(mm.get_instance_transform(0).is_equal_approx(posture), "flag stops street motion")
+	check(mm.get_instance_custom_data(0).is_equal_approx(step), "flag holds foot phase")
+	game.call("restart_run")
+	check(director.phase == RaceDirector.Phase.COUNTDOWN, "restart after results")
+	check(is_equal_approx(game.get("_pavement_s"), -RaceDirector.COUNTDOWN_S), "restart resets street clock")
+	for i in 12:
+		await process_frame
+	var now: float = game.get("_pavement_s")
+	check(now < 0. and now > -RaceDirector.COUNTDOWN_S, "next countdown already animates")
+	check(not mm.get_instance_transform(0).is_equal_approx(posture), "restart replaces last pose")
+
+
+func inspect_bus(game: Node, track: Node) -> void:
+	var triangles := 0
+	for key: String in ["sightseeing", "standing_shadow"]:
+		var batch := track.get_node_or_null(key + "0") as MeshInstance3D
+		check(batch != null, key + " installed")
+		if not batch:
+			continue
+		check(track.get_node_or_null(key + "1") == null, "single cell for " + key)
+		check(batch.mesh and batch.mesh.get_surface_count() == 1, "single surface for " + key)
+		check(batch.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "no additional shadow pass")
+		check(track.get_meta("survey_warm").has(batch), "warm real " + key)
+		check(batch.visibility_range_end >= 380. and batch.visibility_range_end < 410., "limited range")
+		var mat := batch.material_override as ShaderMaterial
+		check(mat.shader.resource_path.ends_with("/" + key + ".gdshader"), key + " shader")
+		check(mat.get_shader_parameter("to_sun").is_normalized(), "survey sun direction")
+		check(mat.get_shader_parameter("city_roofs") != null, "same roof field")
+		if key == "sightseeing":
+			if GameConfig.reverse:
+				var beam := game.get("_headlight") as SpotLight3D
+				check(beam and (beam.light_cull_mask & batch.layers) == 0, "median shields bus from low beams")
+			check(mat.get_shader_parameter("night") == GameConfig.reverse, "test theme reaches glass")
+			check(mat.get_shader_parameter("wet") == GameConfig.reverse, "test weather reaches paint")
+		else:
+			check(mat.get_shader_parameter("wet") == GameConfig.reverse, "rain reaches ground patch")
+			check(mat.get_shader_parameter("lamps_on") == GameConfig.reverse, "running light pools at night")
+			var shade: float = mat.get_shader_parameter("cast_strength")
+			check(is_zero_approx(shade) if GameConfig.reverse else shade > .2, "no solar shadow at night")
+		triangles += batch.mesh.surface_get_array_index_len(0) / 3
+	check(triangles < 9001 and triangles > 3000, "bus triangle budget")
+	print("QUAY CHECK triangles ", triangles)
+	check_tree_spacing()
+
+
+func check_tree_spacing() -> void:
+	# Project the actual crowns and reserve the maximum local wind offsets.
+	# A gap along either bus axis separates the entire triangles, even if
+	# the broad canopy and the vehicle roof are at the same height.
+	var field := load("res://game/assets/models/trk16_woods.res") as TreeField
+	var library := load(Grove.LIBRARY) as MeshLibrary
+	var crown := library.get_item_mesh(Grove.CROWN)
+	var centre := Vector3(475.94248, 4.265, -170.48619)
+	var bus_right := Vector3(-.73491, 0., -.67817)
+	var bus_back := Vector3(.67817, 0., -.73491)
+	var gap := INF
+	var count := 0
+	for i in field.instance_count():
+		var placement := field.transform_at(i)
+		var to_tree := placement.origin - centre
+		if to_tree.length_squared() > 25.0 * 25.0:
+			continue
+		var along := bus_back * signf(to_tree.dot(bus_back))
+		var across := bus_right * signf(to_tree.dot(bus_right))
+		var dx := INF
+		var dz := INF
+		for surface in crown.get_surface_count():
+			var vertices: PackedVector3Array = crown.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
+			for p in vertices:
+				var offset: Vector3 = placement * p - centre
+				dx = minf(dx, offset.dot(across) - 1.275)
+				dz = minf(dz, offset.dot(along) - 6.)
+		var wind := .014 * maxf(placement.basis.x.length(), placement.basis.z.length())
+		gap = minf(gap, maxf(dx, dz) - wind)
+		count += 1
+	check(count >= 4 and gap > .1, "tree crowns clear upper deck including wind")
+	print("QUAY CROWNS count ", count, " lower bound m ", gap)

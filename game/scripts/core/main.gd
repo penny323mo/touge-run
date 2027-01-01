@@ -6,6 +6,8 @@ extends Node3D
 var input_adapter: InputAdapter
 var car: ArcadeCar
 var camera: ChaseCamera
+var _pavement: TrackBuilder.HongKong.Walk
+var _pavement_s := 0.0
 var speed_fx: SpeedFx
 var car_fx: CarFx
 var hud: Hud
@@ -273,6 +275,7 @@ func _ready() -> void:
 		if rival != null:
 			rival.use_sidewall_lamps()
 	var scenery := get_node_or_null("Track")
+	_pavement = get_node_or_null("Track/HarbourWalk") as TrackBuilder.HongKong.Walk
 	if _wet_lighting != null and theme["lamps_lit"]:
 		_shop_lights = _wet_lighting.road.get_shader_parameter("shop_lights") as Texture2D
 		_set_shop_reflections(true)
@@ -676,6 +679,7 @@ func _ready() -> void:
 		_run_counts = not s_param.is_valid_float() and s0 < 60.0
 		director.start(track_path.length, s0, _run_counts)      # (3rd argument: countdown, skipped for dev starts)
 		_set_course_guide(s0)
+		_pavement_s = -director.countdown_left
 		GuiaScenery.set_grid_lights(get_node_or_null("Track"), director.countdown_number())
 		_run_counts = _run_counts and _auto == null      # the test autopilot (?auto=1) never sets records
 		director.valid = director.valid and _run_counts
@@ -1666,6 +1670,9 @@ func restart_run() -> void:
 	hud.friend_lap = null if _practising else _friend_lap
 	director.start(track_path.length, track_path.distance_at(_progress_index), true)
 	_set_course_guide(grid_s)
+	_pavement_s = -director.countdown_left
+	if _pavement != null:
+		_pavement.pose(camera.global_position, _pavement_s)
 	GuiaScenery.set_grid_lights(get_node_or_null("Track"), director.countdown_number())
 	if _practising:
 		director.checkpoints.clear()
@@ -2303,6 +2310,11 @@ func _update_run(delta: float) -> void:
 		if hud.series_failed:
 			hud.series_goal = failure
 	director.update(delta, s)
+	if _pavement != null and director.phase != RaceDirector.Phase.FINISHED:
+		# Practice gates can delay or reset the stopwatch. Street time
+		# runs through that approach, but always stops with the race.
+		_pavement_s += delta
+		_pavement.pose(camera.global_position, _pavement_s)
 	var running := director.phase == RaceDirector.Phase.RUNNING
 	if stage != null:
 		_update_rally(delta, s, running)

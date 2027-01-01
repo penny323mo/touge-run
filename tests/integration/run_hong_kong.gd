@@ -214,6 +214,9 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 			if track.has_meta("twisk_facade_receiver"):
 				check((cell.material_override==track.get_meta("twisk_facade_receiver"))==cut,"one beam "+key)
 			batches[key]=batches.get(key,0)+1
+	check(track.has_node("HarbourWalk") == harbour, "pedestrians only in Tsim Sha Tsui")
+	for layer: String in ["sightseeing", "standing_shadow"]:
+		check(batches.get(layer, 0) == (1 if harbour else 0), "quay layer " + layer)
 	for layer: String in ["terrain","hills","district","street","landmarks","skyline","viaduct","structures","tunnel"]:
 		check(batches.has(layer)==(harbour or layer in ["terrain","hills","district","street","landmarks"]), "baked geography "+layer)
 	print("SCENE ",def.id," reverse ",rev," lamps ",count," districts ",batches.get("district",0)," landmarks ",batches.get("landmarks",0))
