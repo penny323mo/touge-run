@@ -353,3 +353,7 @@ R39 [公開版紀錄](../../../evidence/web/evolution-20270101/r39/second/README
 ## R41　實景續跑、路段導覽與荃錦街景
 
 [R41 實跑報告](../../../evidence/web/evolution-20270101/r41/README.md) · [實景街景原圖](../../../evidence/web/evolution-20270101/r41/gallery.md) · [同機位影片](../../../evidence/web/evolution-20270101/r41/film/Architecture.mp4) · [尖東瀏覽器片段](../../../evidence/web/evolution-20270101/r41/film/Seafront.mp4) · [路段與完賽頁](../../../evidence/web/evolution-20270101/r41/controls/checks.json) · [分包取消測試](../../../evidence/web/evolution-20270101/r41/tests/claimed.json) · [所有配對](../../../evidence/web/evolution-20270101/r41/road/paired.json) · [主機記錄](../../../evidence/web/evolution-20270101/r41/road/preflight.json) · [停頓對應採樣](../../../evidence/web/evolution-20270101/r41/road/host_windows.json)
+
+## R41　GitHub Pages 公開驗收
+
+[公開站實測](../../../evidence/web/evolution-20270101/r41/README.md) · [部署](https://github.com/penny323mo/touge-run/actions/runs/53201134085) · [公開內容逐項驗證](../../../evidence/web/evolution-20270101/r41/pages/http.json) · [四站觸控](../../../evidence/web/evolution-20270101/r41/pages/touch/)。建置 a1b44a6eb1fcdcd9f07a91d2e253ab83385380f28ebd8d637de689fd0917cc11。

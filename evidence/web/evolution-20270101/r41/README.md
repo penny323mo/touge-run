@@ -91,3 +91,20 @@ A 為 R39 網上版，B 為候選版。先後次序在兩組內對調。自動�
 - 晴天最慢 1% 中位數從 43.70 降至 43.15 FPS，P99 均為 22 ms。雨夜從 49.70 降至 48.39 FPS，P99 由 19.55 至 19.95 ms。兩版本均符合預先訂下嘅門檻。未能證明新版更快。
 - 晴天 B1 有 7 幀超過 50 ms，分佈由約 2.08 到 10.44 公里。B2 最長 29 ms。與[全機記憶體取樣](road/host_windows.json)對齊，B1 七次都有壓縮或解壓活動，未見同幀新增 WebGL 連結。單憑一秒取樣不能判斷邊個程序或工序引起。[開局及主機負載紀錄](road/preflight.json)顯示晴天 A1 同雨夜 B1 有全機壓力，晴天第一對平均忙碌比例相差 24.30 個百分點。呢兩程及所有停頓都計入。
 - 比較針對本機瀏覽器嘅完整駕駛。WebKit 使用手機視窗模擬。唔代表實體 iPhone、外網速度或全部機種。主觀質感同玩家評分維持 UNVERIFIED。
+
+## R41　GitHub Pages 公開驗收
+
+[GitHub Pages 部署](https://github.com/penny323mo/touge-run/actions/runs/53201134085)已完成。[提交記錄](pages/remote-refs.txt)顯示 main 為 5f046325，gh-pages 為 71ce54bd。[遊戲清單](pages/manifest.json)對應 f6b8f12a。重新下載 [全部 514 個公開檔案](pages/http.json)，每項 SHA-256 同已驗收匯出一致。
+
+[舊分頁換版實測](pages/handoff/handoff.json) · [換版後行車畫面](pages/handoff/moving-phone.png)　改版前已經打開嘅分頁喺部署後揀 TRK-17，保留上版引擎及內容包，入賽後實際開到 42.15 km/h。
+
+|[新版由連結入賽](https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-17&car=gt&time=day&weather=clear)|控制|開局秒數|油門後 km/h|煞車後 km/h|
+|---|---|---:|---:|---:|
+|[WebKit 晴天](pages/drive/webkit-day/result.json)|keyboard|12.639|[48.81](pages/drive/webkit-day/driving.png)|[2.93](pages/drive/webkit-day/braked.png)|
+|[Chromium 晴天](pages/drive/chromium-day/result.json)|touch|10.371|[47.95](pages/drive/chromium-day/driving.png)|[0.01](pages/drive/chromium-day/braked.png)|
+|[Chromium 雨夜](pages/drive/chromium-rain/result.json)|touch|10.604|[44.67](pages/drive/chromium-rain/driving.png)|[0.04](pages/drive/chromium-rain/braked.png)|
+|[WebKit 雨夜](pages/drive/webkit-rain/result.json)|keyboard|12.705|[45.65](pages/drive/webkit-rain/driving.png)|[0](pages/drive/webkit-rain/braked.png)|
+
+每場用隔離瀏覽器設定檔。開局時間包括網絡、載入與倒數，只量該次。數字只描述抽樣時刻，唔係最高車速。[從主頁揀賽道](pages/home/)四站均超過 40 km/h。[TRK-17 三次重開](pages/restart/results.json)由按掣到正式起步分別係 3.271、3.062、3.048 秒，包含倒數。[四站設定回歸](pages/touch/)各自驗證暫停、更改輔助線、繼續、再開、入賽和恢復原設定。公開站驗收由作者執行，實體 iPhone、發熱及主觀評分未驗。
+
+獨立 Sol 審核另行讀取 5f046325 內嘅原始數據，重跑本機 [release gate](recipe/check_release.py)。確認四個候選圈共 109,279 個駕駛幀樣本，冇遺漏晴天停頓或起步前後嘅著色器記錄。核對 23 對固定視角原圖、945 對影片姿態記錄。原片封存每段一對PNG 來源圖，其餘片格保留姿態及雜湊記錄，無法事後逐格重新計算像素。獨立審核範圍不包括今次公開站操控。

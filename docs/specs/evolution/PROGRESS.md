@@ -915,3 +915,21 @@ R38 [同解像度全圈補測](../../../evidence/web/evolution-20261231/r38/comm
 |REMAINING ISSUES|桌面 WebKit 及 Chromium 未能驗收實體 iPhone 發熱、觸控延時、長時間穩定性或玩家觀感。主機負載有差異，晴天第一程卡頓成因未能獨立分辨。|
 |NEXT PRIORITY|先驗收 Pages 舊頁面轉接及實際操控，再驗收尖東海旁行人和巴士對場景比例、光線和導航可讀性的影響。|
 |VERDICT|PASS|
+
+## R41　GitHub Pages 公開驗收
+
+|欄目|結果|
+|---|---|
+|ROUND|R41|
+|CURRENT PHASE|公開版驗收，SELF-REVIEW|
+|CURRENT COMMIT / VERSION|遊戲 f6b8f12a，發布來源 5f046325，Pages 71ce54bd|
+|OBJECTIVE|新開分頁和換版前已開分頁均可進入實景賽。|
+|ACTUAL IMPROVEMENTS|改版前已經打開嘅分頁喺部署後揀 TRK-17，保留上版引擎及內容包，入賽後實際開到 42.15 km/h。|
+|BEFORE / AFTER EVIDENCE|[換版前](../../../evidence/web/evolution-20270101/r41/pages/handoff/before-phone.png) · [換版後](../../../evidence/web/evolution-20270101/r41/pages/handoff/moving-phone.png) · [公開站實測](../../../evidence/web/evolution-20270101/r41/README.md)|
+|TEST RESULTS|514 項公開檔案一致，兩瀏覽器各兩次油門及煞車，四站主頁起步、輔助線及三次 TRK-17 重開通過。|
+|PERFORMANCE COMPARISON|完整行車比較見上。公開站重開含倒數為 3.271、3.062、3.048 秒，各取樣一次，無同網路加速結論。|
+|QUALITY SCORE CHANGES|UNVERIFIED，無新玩家分數。|
+|REGRESSIONS|公開站流程未發現中斷。完整測試仍保留晴天 B1 七幀超過 50 ms 的記錄。|
+|REMAINING ISSUES|實體手機、發熱及玩家觀感未驗。|
+|NEXT PRIORITY|驗收海旁行人、巴士、梳士巴利道隧道嘅連續車尾畫面。|
+|VERDICT|PASS|
