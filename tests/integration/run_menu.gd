@@ -326,6 +326,17 @@ func _check_finish_view(menu: Control, bay: GarageStudio, model: Node3D) -> void
 	menu.call("_input", drag)
 	bay._process(0.016)
 	_check(bay._next == GarageStudio.Sample.PAINT, "dragging a car defers preparation")
+	bay.inspect(model)
+	_check(bay._opening == model and not bay.visible and bay._stage.visible, "early inspection hands over the live road camera")
+	var due := bay._earliest
+	menu.call("_input", drag)
+	_check(bay._earliest == due, "turning the car doesn't stall the light change")
+	bay.set_active(false, model)
+	_check(bay._opening == null and not bay.visible, "choosing Road cancels a pending switch even before the first room frame")
+	bay.inspect(model)
+	bay.browse(false)
+	_check(bay._opening == null and not bay.is_processing(), "leaving the page cancels a pending switch")
+	bay.browse(true)
 	for i in 4:
 		bay._earliest = 0
 		bay._process(0.016)
@@ -354,9 +365,12 @@ func _check_finish_view(menu: Control, bay: GarageStudio, model: Node3D) -> void
 		var drawn := mat != null and view.camera.environment == bay._bay
 		_check(drawn and (mat.clearcoat_enabled if kind == "paint" else mat.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA), "finish a partial room preview after loading " + kind)
 	bay.set_active(false, model)
+	bay.inspect(model)
 	for i in 5:
 		bay._earliest = 0
 		bay._process(0.016)
+	_check(bay._opening == null and bay.visible and bay._world.environment == bay._bay and not bay._stage.visible, "a pending room opens on the actual selected car once")
+	bay.set_active(false, model)
 	bay.browse(true)
 	_check(not bay.is_processing() and bay._sample_view == null and bay._next == GarageStudio.Sample.DONE, "finishes are prepared once per visit, without restarting on the next page")
 

@@ -130,6 +130,7 @@ async function run(name) {
   })
   try {
     await p.addInitScript(instrument, detail)
+    if (process.env.PROBE === '1') await p.addInitScript(require('./garage-draw.cjs'))
     if (detail) await p.addInitScript(require('./garage-programs.cjs'))
     const tap = async (x, y) =>
       large ? p.mouse.click(x, y) : p.touchscreen.tap(Math.round(x * scale), Math.round(y * scale))
@@ -188,6 +189,15 @@ async function run(name) {
       await check('bay' + lap, roomX, 38, 900)
     }
     Object.assign(report, await p.evaluate(() => window.garageTrace()))
+    if (process.env.PROBE === '1') {
+      const [first] = await p.evaluate(() => window.firstStudio())
+      assert(first, 'no full-size studio draw')
+      const tap = report.runs.find((action) => action.id === 'open')
+      const [submitted, width, height] = first
+      const callback = report.frames.find((t) => t > submitted)
+      assert(callback && (!tap || (submitted >= tap.t && callback < report.runs.find((r) => r.id === 'orbit').t)))
+      report.room = { submitted, callback, width, height, tap: tap?.t }
+    }
     if (detail) report.programs = await p.evaluate(() => window.garagePrograms())
     report.packsTiming = await p.evaluate(() =>
       performance

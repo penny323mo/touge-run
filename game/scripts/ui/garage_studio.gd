@@ -20,6 +20,7 @@ var _contact: ShaderMaterial
 var _cast: Variant
 
 enum Sample { PAINT, GLASS, FLOOR, COAT, BAY_PAINT, BAY_GLASS, TRIM, LAMP, SHADOW, DONE }
+var _opening: Node3D
 var _sample_view: FinishView
 var _next := Sample.PAINT
 var _earliest := 0
@@ -115,7 +116,19 @@ func retain_finishes(id: String, holder: Node3D) -> void:
 		_swatches.clear()
 
 
+## A quick tap must give the driver the full, live 360 camera immediately.
+## Finish a cold lighting rig one draw at a time while the car can turn.
+## Direct links and a warm room need no handover.
+func inspect(table: Node3D) -> void:
+	if visible or not is_processing() or _next == Sample.DONE:
+		set_active(true, table)
+	else:
+		_opening = table
+		_earliest = Engine.get_process_frames() + 1
+
+
 func set_active(value: bool, table: Node3D) -> void:
+	_opening = null
 	if value == visible:
 		return
 	if value and _bay == null:
@@ -192,19 +205,26 @@ func _ready() -> void:
 ## WebGL links a new group of programs on first draw of each finish.
 ## Spread those first draws over quiet menu frames. Never hold a page,
 ## select a car or request a pack to prepare a finish.
-func browse(active: bool) -> void:
+func browse(active: bool, picking := false) -> void:
 	if not active or _next == Sample.DONE:
 		_stop_sampling()
 		return
 	postpone()
+	# Allow the first selector frame through. Then draw the two daylight
+	# variants separately before an immediately requested car can need both.
+	if picking and _next <= Sample.GLASS:
+		_earliest = Engine.get_process_frames() + 1
 	set_process(true)
 
 
 func postpone() -> void:
+	if _opening != null:
+		return
 	_earliest = Engine.get_process_frames() + 9
 
 
 func _stop_sampling() -> void:
+	_opening = null
 	set_process(false)
 	if _next == Sample.DONE and _finishes.has("fleet"):
 		_swatches.clear()
@@ -256,6 +276,8 @@ func _swatch(kind: String) -> Material:
 
 func _process(_delta: float) -> void:
 	if _next == Sample.DONE:
+		if is_instance_valid(_opening):
+			set_active(true, _opening)
 		_stop_sampling()
 		return
 	if Engine.get_process_frames() < _earliest:
@@ -270,7 +292,13 @@ func _process(_delta: float) -> void:
 		_sample_view.msaa_3d = get_viewport().msaa_3d
 		get_viewport().add_child(_sample_view)
 	_sample_view.draw_once(material, _day if index <= Sample.GLASS else _bay)
-	_earliest = Engine.get_process_frames() + 4
+	# The remaining finishes each need just one new indoor variant, unlike
+	# the floor and coat. Keep this last group within a single camera draw.
+	if _opening != null and index >= Sample.BAY_PAINT:
+		while _next < Sample.DONE:
+			_sample_view.add_finish(_sample(_next))
+			_next = (_next + 1) as Sample
+	_earliest = Engine.get_process_frames() + (1 if _opening != null or _next == Sample.GLASS else 4)
 
 
 class FinishView extends SubViewport:
@@ -289,6 +317,14 @@ class FinishView extends SubViewport:
 		tile.mesh = QuadMesh.new()
 		tile.position.z = -1.0
 		camera.add_child(tile)
+
+	func add_finish(finish: Material) -> void:
+		var extra := MeshInstance3D.new()
+		extra.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		extra.mesh = tile.mesh
+		extra.material_override = finish
+		extra.position.z = -1.0
+		camera.add_child(extra)
 
 	func draw_once(finish: Material, light: Environment) -> void:
 		camera.environment = light

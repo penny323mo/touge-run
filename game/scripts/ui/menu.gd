@@ -194,7 +194,7 @@ func _ready() -> void:
 		if not is_inside_tree():
 			return
 		_orbit.angle = 0.89
-		_set_enlarged(true)
+		_set_enlarged(true, true)
 		await RenderingServer.frame_post_draw
 	if _launch_pending:
 		_bay.set_landing(true)
@@ -471,7 +471,10 @@ func _switch_room() -> void:
 	if not _orbit.enlarged:
 		return
 	_studio_mode = not _studio_mode
-	_bay.set_active(_studio_mode, _turntable)
+	if _studio_mode:
+		_bay.inspect(_turntable)
+	else:
+		_bay.set_active(false, _turntable)
 	_show_car_detail()
 	queue_redraw()
 
@@ -586,10 +589,13 @@ func _cycle_car(step: int) -> void:
 	_select_car(posmod(_car_i + step, _cars.size()))
 
 
-func _set_enlarged(value: bool) -> void:
+func _set_enlarged(value: bool, direct := false) -> void:
 	_orbit.cancel()
 	_orbit.enlarged = value
-	_bay.set_active(value and _studio_mode, _turntable)
+	if value and _studio_mode and not direct:
+		_bay.inspect(_turntable)
+	else:
+		_bay.set_active(value and _studio_mode, _turntable)
 	_orbit.manual = true
 	if not value:
 		_orbit.preset = -1
@@ -870,7 +876,7 @@ func set_page(p: int) -> void:
 		link.watch(GameConfig.online and page == Page.LOBBY and not link.is_open())
 	GameConfig.menu_page = page
 	if OS.has_feature("web"):
-		_bay.browse(page == Page.MODE or page == Page.CAR)
+		_bay.browse(page == Page.MODE or page == Page.CAR, page == Page.CAR)
 	for b: Button in _track_buttons:
 		b.visible = page == Page.COURSE
 	_random_button.visible = page == Page.COURSE
