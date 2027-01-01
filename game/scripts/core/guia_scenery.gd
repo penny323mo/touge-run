@@ -88,6 +88,9 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	var woods := (load(PREFIX + "woods.res") as TreeField).duplicate() as TreeField
 	woods.mesh = grove.get_item_mesh(Grove.CROWN) as ArrayMesh
 	Grove.cells(track, woods, "GuiaHill", canopy)
+	# The rebuilt grid has no trees in the start camera. Include one real
+	# cell in Main's overview, then restore its normal culling distance.
+	track.set_meta("survey_warm", [track.get_node("GuiaHill").get_child(0)])
 	track.set_meta("shutter_materials", [canopy, track.get_meta("road_material")])
 	var forward := path.reversed() if def.get("reverse_sun", false) else path
 	_road_support(track, forward, true)

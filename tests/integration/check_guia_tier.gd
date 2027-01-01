@@ -78,6 +78,20 @@ func _exercise() -> void:
 		for j in 8:
 			await physics_frame
 		var track := scene.get_node("Track")
+		var warm: Array = track.get_meta("survey_warm", [])
+		var crowns := track.get_node("GuiaHill")
+		var primed := 0
+		for cell: GeometryInstance3D in warm:
+			if cell.get_parent() != crowns:
+				continue
+			primed += 1
+			var forest := cell as MultiMeshInstance3D
+			_expect(forest != null and forest.multimesh.instance_count > 0, "empty canopy warm-up")
+			if forest != null:
+				var radius := forest.multimesh.custom_aabb.size.length() * .5
+				_expect(forest.visibility_range_end == ceilf(Grove.LAST_TIP + radius + forest.visibility_range_end_margin),
+					"canopy range was not restored before countdown")
+		_expect(primed == 1, "expected one real Guia canopy cell during warm-up")
 		var covered := 0
 		var open := 0
 		var elevated := 0
