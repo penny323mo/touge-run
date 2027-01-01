@@ -1,0 +1,10 @@
+{
+  "commit": "6c88e3608938b7c2cf1f2ebc107faf8904270b2e",
+  "role": "Clean git clone used for the release export",
+  "status": 0,
+  "results": {
+    "run_unit": "T1 SUMMARY: 308 PASS / 308 RUN / 0 FAIL",
+    "run_menu": "T2-MENU SUMMARY: 1 PASS / 1 RUN / 0 FAIL",
+    "run_garage_grid": "GARAGE GRID 288 checks, 0 failures"
+  }
+}

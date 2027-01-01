@@ -1,0 +1,6 @@
+{
+  "exit_status": 0,
+  "finished_legs": 12,
+  "timeline": "runs.log",
+  "script": "garage-entry.cjs"
+}

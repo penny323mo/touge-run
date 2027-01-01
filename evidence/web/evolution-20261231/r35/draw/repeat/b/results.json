@@ -1,0 +1,34 @@
+{
+  "hash": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+  "built": "2027-01-01T02:50:09Z",
+  "checks": [
+    {
+      "id": "gt",
+      "seen": [
+        "/touge-run/g_6c88e360_1798771810094770000.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_coupe.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_moto.pck"
+      ],
+      "pixels": {
+        "road": 102503,
+        "restore": 0
+      }
+    },
+    {
+      "id": "tofu",
+      "seen": [
+        "/touge-run/g_6c88e360_1798771810094770000.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_tofu.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_hyper.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_sedan.pck"
+      ],
+      "pixels": {
+        "road": 99054,
+        "restore": 0,
+        "retract": 2033,
+        "raised": 0
+      }
+    }
+  ],
+  "errors": []
+}

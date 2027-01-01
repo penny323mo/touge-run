@@ -1,0 +1,968 @@
+{
+  "gt-alternate.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 5312,
+      "over8": 2,
+      "max": 20,
+      "mean": 0.015954
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 5312,
+      "over8": 2,
+      "max": 20,
+      "mean": 0.015954
+    }
+  },
+  "gt-back.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "gt-bay.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "gt-front.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 42535,
+      "over8": 23,
+      "max": 81,
+      "mean": 0.13681
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 40218,
+      "over8": 35,
+      "max": 71,
+      "mean": 0.130269
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 56233,
+      "over8": 61,
+      "max": 80,
+      "mean": 0.186976
+    }
+  },
+  "gt-open.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "gt-rear.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 60405,
+      "over8": 126,
+      "max": 56,
+      "mean": 0.20859
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 60405,
+      "over8": 126,
+      "max": 56,
+      "mean": 0.20859
+    }
+  },
+  "gt-road.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 226710,
+      "over8": 29445,
+      "max": 131,
+      "mean": 2.202092
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 76815,
+      "over8": 6254,
+      "max": 106,
+      "mean": 0.533254
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 251192,
+      "over8": 39438,
+      "max": 164,
+      "mean": 2.94878
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 237714,
+      "over8": 37005,
+      "max": 138,
+      "mean": 2.705698
+    }
+  },
+  "gt-side.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 26640,
+      "over8": 32,
+      "max": 78,
+      "mean": 0.092156
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 39460,
+      "over8": 52,
+      "max": 46,
+      "mean": 0.134561
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 44759,
+      "over8": 84,
+      "max": 55,
+      "mean": 0.159861
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 11592,
+      "over8": 11,
+      "max": 78,
+      "mean": 0.040041
+    }
+  },
+  "tofu-alternate.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 87,
+      "over8": 0,
+      "max": 3,
+      "mean": 0.000305
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 442,
+      "over8": 1,
+      "max": 12,
+      "mean": 0.00141
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 374,
+      "over8": 1,
+      "max": 12,
+      "mean": 0.001203
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 155,
+      "over8": 0,
+      "max": 3,
+      "mean": 0.000511
+    }
+  },
+  "tofu-back.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "tofu-bay.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "tofu-folded-paint.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 184,
+      "over8": 0,
+      "max": 3,
+      "mean": 0.000576
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 184,
+      "over8": 0,
+      "max": 3,
+      "mean": 0.000576
+    }
+  },
+  "tofu-folded.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 524,
+      "over8": 0,
+      "max": 6,
+      "mean": 0.001685
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 302,
+      "over8": 46,
+      "max": 31,
+      "mean": 0.003788
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 247,
+      "over8": 5,
+      "max": 30,
+      "mean": 0.001009
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 922,
+      "over8": 51,
+      "max": 31,
+      "mean": 0.006022
+    }
+  },
+  "tofu-front.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 36774,
+      "over8": 309,
+      "max": 103,
+      "mean": 0.147795
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 39792,
+      "over8": 233,
+      "max": 103,
+      "mean": 0.152594
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 262,
+      "over8": 21,
+      "max": 45,
+      "mean": 0.002482
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 53907,
+      "over8": 485,
+      "max": 104,
+      "mean": 0.217307
+    }
+  },
+  "tofu-lowered-room.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "tofu-lowered.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "tofu-open.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "tofu-raised-front.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 184,
+      "over8": 0,
+      "max": 3,
+      "mean": 0.000576
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 184,
+      "over8": 0,
+      "max": 3,
+      "mean": 0.000576
+    }
+  },
+  "tofu-raised.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "tofu-rear.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 38000,
+      "over8": 109,
+      "max": 104,
+      "mean": 0.134329
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 38000,
+      "over8": 109,
+      "max": 104,
+      "mean": 0.134329
+    }
+  },
+  "tofu-reversed.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    }
+  },
+  "tofu-road.png": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 243592,
+      "over8": 35607,
+      "max": 154,
+      "mean": 2.815385
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 248747,
+      "over8": 39165,
+      "max": 164,
+      "mean": 2.935797
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 241998,
+      "over8": 36153,
+      "max": 154,
+      "mean": 2.74793
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 248596,
+      "over8": 42920,
+      "max": 164,
+      "mean": 3.148279
+    }
+  },
+  "tofu-side.jpg": {
+    "A-A2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 12455,
+      "over8": 47,
+      "max": 87,
+      "mean": 0.046479
+    },
+    "B-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 0,
+      "over8": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "A-B": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 11933,
+      "over8": 58,
+      "max": 87,
+      "mean": 0.045863
+    },
+    "A2-B2": {
+      "size": [
+        844,
+        390
+      ],
+      "changed": 4653,
+      "over8": 29,
+      "max": 80,
+      "mean": 0.018398
+    }
+  }
+}

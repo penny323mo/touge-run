@@ -1,0 +1,14 @@
+{
+  "a": {
+    "commit": "6c88e3608938b7c2cf1f2ebc107faf8904270b2e",
+    "built_utc": "2027-01-01T02:50:09Z",
+    "dirty_tracked_files": 0,
+    "build_sha256": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e"
+  },
+  "b": {
+    "commit": "6c88e3608938b7c2cf1f2ebc107faf8904270b2e",
+    "built_utc": "2027-01-01T03:44:45Z",
+    "dirty_tracked_files": 1,
+    "build_sha256": "25b3d75ab82fab676025f94487ff1275376cd5b5d5401bebd4ee9198323a3f93"
+  }
+}

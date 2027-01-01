@@ -1,0 +1,8 @@
+{
+  "role": "Isolated editable copy, game source matched to release",
+  "results": {
+    "run_unit": "T1 SUMMARY: 308 PASS / 308 RUN / 0 FAIL",
+    "run_menu": "T2-MENU SUMMARY: 1 PASS / 1 RUN / 0 FAIL",
+    "run_garage_grid": "GARAGE GRID 288 checks, 0 failures"
+  }
+}

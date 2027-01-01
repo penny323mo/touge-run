@@ -1,0 +1,452 @@
+{
+  "coupe-alternate.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-back.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-bay.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-film-restored.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-front.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-open.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-plain.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-rear.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-red-plain.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-road.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 235959,
+    "over8": 27646,
+    "max": 131,
+    "mean": 2.314456
+  },
+  "coupe-saved.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "coupe-side.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "grandprix-alternate.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 532,
+    "over8": 1,
+    "max": 11,
+    "mean": 0.001804
+  },
+  "grandprix-back.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "grandprix-bay.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "grandprix-film-restored.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "grandprix-front.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 33032,
+    "over8": 61,
+    "max": 92,
+    "mean": 0.111943
+  },
+  "grandprix-open.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "grandprix-plain.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "grandprix-rear.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 58523,
+    "over8": 378,
+    "max": 156,
+    "mean": 0.222748
+  },
+  "grandprix-road.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 231262,
+    "over8": 25040,
+    "max": 127,
+    "mean": 2.130208
+  },
+  "grandprix-side.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 26308,
+    "over8": 100,
+    "max": 155,
+    "mean": 0.095534
+  },
+  "gt-alternate.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 5312,
+    "over8": 2,
+    "max": 20,
+    "mean": 0.015954
+  },
+  "gt-back.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "gt-bay.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "gt-front.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "gt-open.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "gt-rear.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 60405,
+    "over8": 126,
+    "max": 56,
+    "mean": 0.20859
+  },
+  "gt-road.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 251192,
+    "over8": 39438,
+    "max": 164,
+    "mean": 2.94878
+  },
+  "gt-side.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 44759,
+    "over8": 84,
+    "max": 55,
+    "mean": 0.159861
+  },
+  "tofu-alternate.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 374,
+    "over8": 1,
+    "max": 12,
+    "mean": 0.001203
+  },
+  "tofu-back.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-bay.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-folded-paint.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-folded.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 247,
+    "over8": 5,
+    "max": 30,
+    "mean": 0.001009
+  },
+  "tofu-front.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 262,
+    "over8": 21,
+    "max": 45,
+    "mean": 0.002482
+  },
+  "tofu-lowered-room.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-lowered.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-open.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-raised-front.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-raised.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-rear.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-reversed.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 0,
+    "over8": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "tofu-road.png": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 241998,
+    "over8": 36153,
+    "max": 154,
+    "mean": 2.74793
+  },
+  "tofu-side.jpg": {
+    "size": [
+      844,
+      390
+    ],
+    "changed": 11933,
+    "over8": 58,
+    "max": 87,
+    "mean": 0.045863
+  }
+}

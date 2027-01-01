@@ -323,3 +323,7 @@
 ## R34　東京 C1 沿河街景及實跑驗證
 
 [R34 交付](../../../evidence/web/evolution-20261231/r34/README.md) · [真實場景來源](../shuto/EDOBASHI.md) · [三圈及公開檔案](../../../evidence/web/evolution-20261231/r34/release/verification.json) · [兩次重跑、八次進場、觸控讀回](../../../evidence/web/evolution-20261231/r34/pace/recheck/result.json) · [影片摘要](../../../evidence/web/evolution-20261231/r34/compare/SHA256SUMS) · [發布工作](../../../evidence/web/evolution-20261231/r34/pages/workflow.json)。
+
+## R35　首次選車及進入 360° 車房
+
+[車房實測及回歸](../../../evidence/web/evolution-20261231/r35/README.md) · [快速連按畫面](../../../evidence/web/evolution-20261231/r35/draw/first/) · [含主機忙碌度的時間表](../../../evidence/web/evolution-20261231/r35/draw/entry-review.json) · [晴天及夜雨整圈](../../../evidence/web/evolution-20261231/r35/draw/course/laps.json) · [未使用的讀取實驗](../../../evidence/web/evolution-20261231/r35/download/README.md)

@@ -1,0 +1,1526 @@
+{
+  "sets/chromium-coupe": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3017.5,
+        "startup": 2688.95,
+        "wait": 233.85,
+        "first": 18.6,
+        "first_links": 0.0,
+        "worst": 233.85,
+        "excess_ms": 244.15,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "again_ms": 29.45
+      },
+      "b": {
+        "launch": 1859.0,
+        "startup": 1616.5,
+        "wait": 77.2,
+        "first": 17.85,
+        "first_links": 0.0,
+        "worst": 77.2,
+        "excess_ms": 79.25,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "again_ms": 25.5
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          99.97,
+          100.0
+        ],
+        "busy_90_samples": 78,
+        "swapouts": 0,
+        "visible_wait": 233.85
+      },
+      "b": {
+        "busy": [
+          100.0,
+          100.0
+        ],
+        "busy_90_samples": 75,
+        "swapouts": 0,
+        "visible_wait": 77.2
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "sets/chromium-early-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3255.0,
+        "startup": 2747.15,
+        "wait": 18.2,
+        "first": 156.8,
+        "first_links": 11.0,
+        "worst": 247.5,
+        "excess_ms": 406.05,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 1938.0,
+        "startup": 1635.65,
+        "wait": 18.25,
+        "first": 19.0,
+        "first_links": 0.0,
+        "worst": 165.55,
+        "excess_ms": 190.0,
+        "over50": 2.0,
+        "again_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          100.0,
+          100.0
+        ],
+        "busy_90_samples": 27,
+        "swapouts": 0,
+        "visible_wait": 18.2
+      },
+      "b": {
+        "busy": [
+          100.0,
+          99.99
+        ],
+        "busy_90_samples": 21,
+        "swapouts": 0,
+        "visible_wait": 18.25
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "sets/chromium-gt": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 2864.5,
+        "startup": 2217.35,
+        "wait": 17.9,
+        "first": 129.1,
+        "first_links": 11.0,
+        "worst": 129.1,
+        "excess_ms": 97.5,
+        "over50": 1.0,
+        "again_links": 0.0,
+        "again_ms": 33.5
+      },
+      "b": {
+        "launch": 1634.0,
+        "startup": 1285.75,
+        "wait": 19.0,
+        "first": 20.5,
+        "first_links": 0.0,
+        "worst": 34.2,
+        "excess_ms": 0.9,
+        "over50": 0.0,
+        "again_links": 0.0,
+        "again_ms": 33.75
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          33.21,
+          35.99
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 17.9
+      },
+      "b": {
+        "busy": [
+          35.0,
+          40.66
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 19.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "sets/chromium-menu": {
+    "normal_entry": true,
+    "medians": {
+      "a": {
+        "launch": 2113.0,
+        "startup": 1865.5,
+        "wait": 17.95,
+        "first": 112.35,
+        "first_links": 11.0,
+        "worst": 161.85,
+        "excess_ms": 278.05,
+        "over50": 4.0,
+        "again_links": 0.0,
+        "again_ms": 35.8,
+        "mode": 68.35,
+        "open": 161.85,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1476.5,
+        "startup": 1178.25,
+        "wait": 17.4,
+        "first": 17.0,
+        "first_links": 0.0,
+        "worst": 67.1,
+        "excess_ms": 61.6,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "again_ms": 33.1,
+        "mode": 67.1,
+        "open": 36.2,
+        "open_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          25.83,
+          31.73
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 17.95
+      },
+      "b": {
+        "busy": [
+          35.64,
+          25.03
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 17.4
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true,
+    "primary": {
+      "first": true,
+      "open": true
+    }
+  },
+  "sets/chromium-menu-quick-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3115.5,
+        "startup": 2787.0,
+        "wait": 13.15,
+        "first": 156.15,
+        "first_links": 11.0,
+        "worst": 217.9,
+        "excess_ms": 362.15,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 87.45,
+        "open": 217.9,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1996.5,
+        "startup": 1692.6,
+        "wait": 4.1,
+        "first": 48.75,
+        "first_links": 3.0,
+        "worst": 138.4,
+        "excess_ms": 189.7,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "mode": 102.55,
+        "open": 138.4,
+        "open_links": 8.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          99.99,
+          100.0
+        ],
+        "busy_90_samples": 21,
+        "swapouts": 0,
+        "visible_wait": 11.6
+      },
+      "b": {
+        "busy": [
+          99.99,
+          100.0
+        ],
+        "busy_90_samples": 17,
+        "swapouts": 0,
+        "visible_wait": 0.05
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "sets/webkit-coupe": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 2189.5,
+        "startup": 1886.5,
+        "wait": 205.0,
+        "first": 28.5,
+        "first_links": 0.0,
+        "worst": 205.0,
+        "excess_ms": 229.0,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "again_ms": 39.0
+      },
+      "b": {
+        "launch": 1593.0,
+        "startup": 1267.5,
+        "wait": 64.0,
+        "first": 24.0,
+        "first_links": 0.0,
+        "worst": 66.0,
+        "excess_ms": 67.65,
+        "over50": 1.5,
+        "again_links": 0.0,
+        "again_ms": 39.5
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          43.61,
+          95.01
+        ],
+        "busy_90_samples": 33,
+        "swapouts": 0,
+        "visible_wait": 205.0
+      },
+      "b": {
+        "busy": [
+          53.13,
+          52.96
+        ],
+        "busy_90_samples": 5,
+        "swapouts": 0,
+        "visible_wait": 64.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "sets/webkit-early-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3259.5,
+        "startup": 2848.5,
+        "wait": 19.0,
+        "first": 174.0,
+        "first_links": 11.0,
+        "worst": 275.5,
+        "excess_ms": 458.8,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 2042.5,
+        "startup": 1648.0,
+        "wait": 18.5,
+        "first": 27.0,
+        "first_links": 0.0,
+        "worst": 171.5,
+        "excess_ms": 207.5,
+        "over50": 2.0,
+        "again_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          100.0,
+          100.0
+        ],
+        "busy_90_samples": 24,
+        "swapouts": 0,
+        "visible_wait": 19.0
+      },
+      "b": {
+        "busy": [
+          100.0,
+          99.98
+        ],
+        "busy_90_samples": 22,
+        "swapouts": 0,
+        "visible_wait": 18.5
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "sets/webkit-gt": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 2693.5,
+        "startup": 2196.0,
+        "wait": 18.5,
+        "first": 129.0,
+        "first_links": 11.0,
+        "worst": 129.0,
+        "excess_ms": 110.15,
+        "over50": 1.5,
+        "again_links": 0.0,
+        "again_ms": 37.0
+      },
+      "b": {
+        "launch": 1508.0,
+        "startup": 1168.0,
+        "wait": 23.0,
+        "first": 22.0,
+        "first_links": 0.0,
+        "worst": 47.0,
+        "excess_ms": 30.45,
+        "over50": 0.0,
+        "again_links": 0.0,
+        "again_ms": 46.5
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          37.88,
+          37.09
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 18.5
+      },
+      "b": {
+        "busy": [
+          22.38,
+          42.61
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 23.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "sets/webkit-menu": {
+    "normal_entry": true,
+    "medians": {
+      "a": {
+        "launch": 2427.5,
+        "startup": 2122.5,
+        "wait": 19.5,
+        "first": 133.5,
+        "first_links": 11.0,
+        "worst": 197.0,
+        "excess_ms": 369.1,
+        "over50": 4.0,
+        "again_links": 0.0,
+        "again_ms": 38.5,
+        "mode": 86.0,
+        "open": 197.0,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1623.5,
+        "startup": 1263.5,
+        "wait": 60.5,
+        "first": 20.0,
+        "first_links": 0.0,
+        "worst": 91.0,
+        "excess_ms": 159.1,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "again_ms": 42.5,
+        "mode": 90.0,
+        "open": 52.0,
+        "open_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          95.44,
+          23.71
+        ],
+        "busy_90_samples": 36,
+        "swapouts": 0,
+        "visible_wait": 19.5
+      },
+      "b": {
+        "busy": [
+          69.39,
+          24.9
+        ],
+        "busy_90_samples": 2,
+        "swapouts": 0,
+        "visible_wait": 19.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true,
+    "primary": {
+      "first": true,
+      "open": true
+    }
+  },
+  "sets/webkit-menu-quick-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3538.0,
+        "startup": 2960.5,
+        "wait": 0.0,
+        "first": 21.5,
+        "first_links": 0.0,
+        "worst": 280.0,
+        "excess_ms": 479.95,
+        "over50": 3.5,
+        "again_links": 0.0,
+        "mode": 131.5,
+        "open": 280.0,
+        "open_links": 25.0
+      },
+      "b": {
+        "launch": 2118.5,
+        "startup": 1636.0,
+        "wait": 3.0,
+        "first": 21.0,
+        "first_links": 0.0,
+        "worst": 111.5,
+        "excess_ms": 178.8,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 111.5,
+        "open": 84.0,
+        "open_links": 11.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          99.98,
+          100.0
+        ],
+        "busy_90_samples": 19,
+        "swapouts": 12592,
+        "visible_wait": 0.0
+      },
+      "b": {
+        "busy": [
+          99.8,
+          100.0
+        ],
+        "busy_90_samples": 17,
+        "swapouts": 0,
+        "visible_wait": 0.5
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "quiet/chromium-early-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3002.5,
+        "startup": 2672.05,
+        "wait": 18.5,
+        "first": 156.75,
+        "first_links": 11.0,
+        "worst": 245.75,
+        "excess_ms": 408.3,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 1839.0,
+        "startup": 1586.85,
+        "wait": 18.3,
+        "first": 20.4,
+        "first_links": 0.0,
+        "worst": 161.6,
+        "excess_ms": 184.45,
+        "over50": 2.0,
+        "again_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          100.0,
+          99.95
+        ],
+        "busy_90_samples": 24,
+        "swapouts": 0,
+        "visible_wait": 18.1
+      },
+      "b": {
+        "busy": [
+          100.0,
+          100.0
+        ],
+        "busy_90_samples": 23,
+        "swapouts": 0,
+        "visible_wait": 18.3
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "quiet/chromium-menu": {
+    "normal_entry": true,
+    "medians": {
+      "a": {
+        "launch": 2577.0,
+        "startup": 2269.0,
+        "wait": 18.2,
+        "first": 128.4,
+        "first_links": 11.0,
+        "worst": 172.0,
+        "excess_ms": 288.05,
+        "over50": 4.0,
+        "again_links": 0.0,
+        "again_ms": 33.35,
+        "mode": 64.95,
+        "open": 172.0,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1665.0,
+        "startup": 1386.35,
+        "wait": 17.7,
+        "first": 17.1,
+        "first_links": 0.0,
+        "worst": 65.9,
+        "excess_ms": 60.0,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "again_ms": 32.8,
+        "mode": 65.9,
+        "open": 37.25,
+        "open_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          43.78,
+          42.04
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 18.2
+      },
+      "b": {
+        "busy": [
+          36.31,
+          25.39
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 17.7
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true,
+    "primary": {
+      "first": true,
+      "open": true
+    }
+  },
+  "quiet/chromium-menu-quick-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3144.5,
+        "startup": 2788.5,
+        "wait": 8.5,
+        "first": 165.4,
+        "first_links": 11.0,
+        "worst": 234.9,
+        "excess_ms": 406.85,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 106.05,
+        "open": 234.9,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1835.5,
+        "startup": 1594.45,
+        "wait": 2.95,
+        "first": 18.25,
+        "first_links": 0.0,
+        "worst": 122.65,
+        "excess_ms": 158.3,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "mode": 88.55,
+        "open": 122.65,
+        "open_links": 11.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          100.0,
+          99.99
+        ],
+        "busy_90_samples": 21,
+        "swapouts": 0,
+        "visible_wait": 8.5
+      },
+      "b": {
+        "busy": [
+          100.0,
+          100.0
+        ],
+        "busy_90_samples": 16,
+        "swapouts": 0,
+        "visible_wait": 0.95
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "quiet/webkit-early-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3245.0,
+        "startup": 2785.5,
+        "wait": 18.0,
+        "first": 175.5,
+        "first_links": 11.0,
+        "worst": 263.5,
+        "excess_ms": 453.3,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 1940.5,
+        "startup": 1494.5,
+        "wait": 18.5,
+        "first": 26.5,
+        "first_links": 0.0,
+        "worst": 175.0,
+        "excess_ms": 221.0,
+        "over50": 2.0,
+        "again_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          100.0,
+          100.0
+        ],
+        "busy_90_samples": 24,
+        "swapouts": 0,
+        "visible_wait": 18.0
+      },
+      "b": {
+        "busy": [
+          100.0,
+          100.0
+        ],
+        "busy_90_samples": 21,
+        "swapouts": 0,
+        "visible_wait": 18.5
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "quiet/webkit-menu": {
+    "normal_entry": true,
+    "medians": {
+      "a": {
+        "launch": 3410.0,
+        "startup": 2953.0,
+        "wait": 19.0,
+        "first": 168.0,
+        "first_links": 11.0,
+        "worst": 238.5,
+        "excess_ms": 466.1,
+        "over50": 4.5,
+        "again_links": 0.0,
+        "again_ms": 48.0,
+        "mode": 94.5,
+        "open": 238.5,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 2057.5,
+        "startup": 1597.0,
+        "wait": 72.0,
+        "first": 20.5,
+        "first_links": 0.0,
+        "worst": 116.0,
+        "excess_ms": 213.15,
+        "over50": 3.5,
+        "again_links": 0.0,
+        "again_ms": 41.5,
+        "mode": 103.0,
+        "open": 63.5,
+        "open_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          100.0,
+          75.62
+        ],
+        "busy_90_samples": 53,
+        "swapouts": 0,
+        "visible_wait": 19.0
+      },
+      "b": {
+        "busy": [
+          100.0,
+          97.28
+        ],
+        "busy_90_samples": 77,
+        "swapouts": 0,
+        "visible_wait": 18.5
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true,
+    "primary": {
+      "first": true,
+      "open": true
+    }
+  },
+  "quiet/webkit-menu-quick-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3340.5,
+        "startup": 2850.0,
+        "wait": 0.0,
+        "first": 18.0,
+        "first_links": 0.0,
+        "worst": 245.5,
+        "excess_ms": 370.1,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 106.5,
+        "open": 245.5,
+        "open_links": 25.0
+      },
+      "b": {
+        "launch": 2036.5,
+        "startup": 1556.0,
+        "wait": 7.0,
+        "first": 19.5,
+        "first_links": 0.0,
+        "worst": 105.5,
+        "excess_ms": 177.3,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 105.5,
+        "open": 93.0,
+        "open_links": 11.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          100.0,
+          100.0
+        ],
+        "busy_90_samples": 19,
+        "swapouts": 0,
+        "visible_wait": 0.0
+      },
+      "b": {
+        "busy": [
+          100.0,
+          99.99
+        ],
+        "busy_90_samples": 16,
+        "swapouts": 0,
+        "visible_wait": 1.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "even/chromium-early-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 2998.0,
+        "startup": 2648.2,
+        "wait": 18.55,
+        "first": 149.0,
+        "first_links": 11.0,
+        "worst": 241.15,
+        "excess_ms": 380.5,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 1979.5,
+        "startup": 1648.4,
+        "wait": 17.7,
+        "first": 20.3,
+        "first_links": 0.0,
+        "worst": 163.55,
+        "excess_ms": 192.6,
+        "over50": 2.0,
+        "again_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          99.82,
+          100.0
+        ],
+        "busy_90_samples": 26,
+        "swapouts": 0,
+        "visible_wait": 18.55
+      },
+      "b": {
+        "busy": [
+          99.96,
+          99.95
+        ],
+        "busy_90_samples": 23,
+        "swapouts": 0,
+        "visible_wait": 17.7
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "even/chromium-menu": {
+    "normal_entry": true,
+    "medians": {
+      "a": {
+        "launch": 2746.5,
+        "startup": 2379.75,
+        "wait": 18.3,
+        "first": 154.65,
+        "first_links": 11.0,
+        "worst": 195.7,
+        "excess_ms": 367.45,
+        "over50": 3.5,
+        "again_links": 0.0,
+        "again_ms": 35.2,
+        "mode": 72.7,
+        "open": 195.7,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1644.5,
+        "startup": 1168.65,
+        "wait": 20.05,
+        "first": 17.85,
+        "first_links": 0.0,
+        "worst": 58.15,
+        "excess_ms": 50.15,
+        "over50": 1.5,
+        "again_links": 0.0,
+        "again_ms": 33.4,
+        "mode": 58.15,
+        "open": 39.65,
+        "open_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          55.75,
+          44.58
+        ],
+        "busy_90_samples": 4,
+        "swapouts": 22496,
+        "visible_wait": 18.3
+      },
+      "b": {
+        "busy": [
+          31.83,
+          20.56
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 19.9
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true,
+    "primary": {
+      "first": true,
+      "open": true
+    }
+  },
+  "even/chromium-menu-quick-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 2432.5,
+        "startup": 2184.2,
+        "wait": 3.85,
+        "first": 17.15,
+        "first_links": 0.0,
+        "worst": 169.9,
+        "excess_ms": 260.6,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 64.65,
+        "open": 169.9,
+        "open_links": 27.0
+      },
+      "b": {
+        "launch": 1466.5,
+        "startup": 1230.6,
+        "wait": 3.1,
+        "first": 16.85,
+        "first_links": 0.0,
+        "worst": 96.15,
+        "excess_ms": 103.35,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "mode": 66.55,
+        "open": 96.15,
+        "open_links": 11.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          30.62,
+          42.11
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 0.2
+      },
+      "b": {
+        "busy": [
+          57.8,
+          40.99
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 0.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "even/webkit-early-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 1996.0,
+        "startup": 1728.0,
+        "wait": 18.0,
+        "first": 141.0,
+        "first_links": 11.0,
+        "worst": 203.0,
+        "excess_ms": 332.45,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 1808.0,
+        "startup": 1270.5,
+        "wait": 18.0,
+        "first": 30.0,
+        "first_links": 0.0,
+        "worst": 133.0,
+        "excess_ms": 152.3,
+        "over50": 2.0,
+        "again_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          34.09,
+          75.77
+        ],
+        "busy_90_samples": 6,
+        "swapouts": 0,
+        "visible_wait": 18.0
+      },
+      "b": {
+        "busy": [
+          35.3,
+          76.29
+        ],
+        "busy_90_samples": 7,
+        "swapouts": 0,
+        "visible_wait": 18.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "even/webkit-menu": {
+    "normal_entry": true,
+    "medians": {
+      "a": {
+        "launch": 3180.5,
+        "startup": 2672.0,
+        "wait": 23.0,
+        "first": 163.0,
+        "first_links": 11.0,
+        "worst": 223.5,
+        "excess_ms": 434.8,
+        "over50": 3.5,
+        "again_links": 0.0,
+        "again_ms": 45.0,
+        "mode": 95.0,
+        "open": 223.5,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 2049.0,
+        "startup": 1612.0,
+        "wait": 18.5,
+        "first": 19.5,
+        "first_links": 0.0,
+        "worst": 97.0,
+        "excess_ms": 152.15,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "again_ms": 34.5,
+        "mode": 97.0,
+        "open": 59.0,
+        "open_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          99.91,
+          77.9
+        ],
+        "busy_90_samples": 48,
+        "swapouts": 0,
+        "visible_wait": 23.0
+      },
+      "b": {
+        "busy": [
+          99.93,
+          99.33
+        ],
+        "busy_90_samples": 79,
+        "swapouts": 0,
+        "visible_wait": 18.5
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true,
+    "primary": {
+      "first": true,
+      "open": true
+    }
+  },
+  "even/webkit-menu-quick-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 2094.5,
+        "startup": 1821.0,
+        "wait": 7.0,
+        "first": 17.5,
+        "first_links": 0.0,
+        "worst": 173.0,
+        "excess_ms": 233.8,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 75.0,
+        "open": 173.0,
+        "open_links": 25.0
+      },
+      "b": {
+        "launch": 1403.0,
+        "startup": 1067.5,
+        "wait": 0.0,
+        "first": 17.5,
+        "first_links": 0.0,
+        "worst": 69.5,
+        "excess_ms": 74.0,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "mode": 69.5,
+        "open": 57.5,
+        "open_links": 11.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          54.66,
+          36.64
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 1.0
+      },
+      "b": {
+        "busy": [
+          44.44,
+          39.17
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 0.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "coast/chromium-early-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3079.0,
+        "startup": 2779.55,
+        "wait": 17.3,
+        "first": 160.5,
+        "first_links": 11.0,
+        "worst": 252.55,
+        "excess_ms": 409.05,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 1826.5,
+        "startup": 1557.55,
+        "wait": 16.8,
+        "first": 19.6,
+        "first_links": 0.0,
+        "worst": 165.05,
+        "excess_ms": 195.15,
+        "over50": 2.0,
+        "again_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          99.99,
+          100.0
+        ],
+        "busy_90_samples": 26,
+        "swapouts": 0,
+        "visible_wait": 17.3
+      },
+      "b": {
+        "busy": [
+          99.98,
+          100.0
+        ],
+        "busy_90_samples": 21,
+        "swapouts": 0,
+        "visible_wait": 16.8
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "coast/chromium-menu": {
+    "normal_entry": true,
+    "medians": {
+      "a": {
+        "launch": 3004.0,
+        "startup": 2656.45,
+        "wait": 18.35,
+        "first": 153.15,
+        "first_links": 11.0,
+        "worst": 212.7,
+        "excess_ms": 381.35,
+        "over50": 3.5,
+        "again_links": 0.0,
+        "again_ms": 26.6,
+        "mode": 89.45,
+        "open": 212.7,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 2259.5,
+        "startup": 1705.7,
+        "wait": 18.45,
+        "first": 18.5,
+        "first_links": 0.0,
+        "worst": 96.85,
+        "excess_ms": 132.35,
+        "over50": 2.5,
+        "again_links": 0.0,
+        "again_ms": 28.25,
+        "mode": 96.85,
+        "open": 54.1,
+        "open_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          80.22,
+          100.0
+        ],
+        "busy_90_samples": 64,
+        "swapouts": 0,
+        "visible_wait": 18.35
+      },
+      "b": {
+        "busy": [
+          100.0,
+          99.99
+        ],
+        "busy_90_samples": 86,
+        "swapouts": 0,
+        "visible_wait": 18.45
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true,
+    "primary": {
+      "first": true,
+      "open": true
+    }
+  },
+  "coast/chromium-menu-quick-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 2948.5,
+        "startup": 2668.35,
+        "wait": 0.0,
+        "first": 151.95,
+        "first_links": 11.0,
+        "worst": 218.65,
+        "excess_ms": 368.05,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 97.45,
+        "open": 218.65,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1859.0,
+        "startup": 1598.85,
+        "wait": 3.55,
+        "first": 33.35,
+        "first_links": 1.5,
+        "worst": 128.8,
+        "excess_ms": 170.3,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "mode": 94.8,
+        "open": 128.8,
+        "open_links": 9.5
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          98.55,
+          95.89
+        ],
+        "busy_90_samples": 17,
+        "swapouts": 0,
+        "visible_wait": 0.0
+      },
+      "b": {
+        "busy": [
+          98.44,
+          99.78
+        ],
+        "busy_90_samples": 17,
+        "swapouts": 0,
+        "visible_wait": 0.1
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "coast/webkit-early-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3245.0,
+        "startup": 2753.5,
+        "wait": 18.0,
+        "first": 178.0,
+        "first_links": 11.0,
+        "worst": 274.0,
+        "excess_ms": 461.95,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 1903.0,
+        "startup": 1538.5,
+        "wait": 64.0,
+        "first": 25.0,
+        "first_links": 0.0,
+        "worst": 167.0,
+        "excess_ms": 240.3,
+        "over50": 2.5,
+        "again_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          100.0,
+          99.99
+        ],
+        "busy_90_samples": 25,
+        "swapouts": 0,
+        "visible_wait": 18.0
+      },
+      "b": {
+        "busy": [
+          100.0,
+          100.0
+        ],
+        "busy_90_samples": 22,
+        "swapouts": 0,
+        "visible_wait": 18.5
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  },
+  "coast/webkit-menu": {
+    "normal_entry": true,
+    "medians": {
+      "a": {
+        "launch": 1780.5,
+        "startup": 1515.5,
+        "wait": 19.0,
+        "first": 133.5,
+        "first_links": 11.0,
+        "worst": 180.0,
+        "excess_ms": 336.1,
+        "over50": 4.5,
+        "again_links": 0.0,
+        "again_ms": 42.5,
+        "mode": 74.5,
+        "open": 180.0,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1462.5,
+        "startup": 1193.5,
+        "wait": 19.0,
+        "first": 19.0,
+        "first_links": 0.0,
+        "worst": 80.0,
+        "excess_ms": 79.65,
+        "over50": 1.0,
+        "again_links": 0.0,
+        "again_ms": 39.5,
+        "mode": 80.0,
+        "open": 44.5,
+        "open_links": 0.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          30.36,
+          62.34
+        ],
+        "busy_90_samples": 21,
+        "swapouts": 0,
+        "visible_wait": 19.0
+      },
+      "b": {
+        "busy": [
+          31.07,
+          27.75
+        ],
+        "busy_90_samples": 0,
+        "swapouts": 0,
+        "visible_wait": 19.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true,
+    "primary": {
+      "first": true,
+      "open": true
+    }
+  },
+  "coast/webkit-menu-quick-first": {
+    "normal_entry": false,
+    "medians": {
+      "a": {
+        "launch": 3042.0,
+        "startup": 2603.0,
+        "wait": 0.0,
+        "first": 17.0,
+        "first_links": 0.0,
+        "worst": 256.5,
+        "excess_ms": 383.3,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 103.0,
+        "open": 256.5,
+        "open_links": 25.0
+      },
+      "b": {
+        "launch": 2068.5,
+        "startup": 1634.5,
+        "wait": 0.0,
+        "first": 18.5,
+        "first_links": 0.0,
+        "worst": 100.0,
+        "excess_ms": 140.95,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 100.0,
+        "open": 76.5,
+        "open_links": 11.0
+      }
+    },
+    "windows": {
+      "a": {
+        "busy": [
+          99.99,
+          99.84
+        ],
+        "busy_90_samples": 19,
+        "swapouts": 0,
+        "visible_wait": 0.0
+      },
+      "b": {
+        "busy": [
+          99.97,
+          99.92
+        ],
+        "busy_90_samples": 16,
+        "swapouts": 0,
+        "visible_wait": 0.0
+      }
+    },
+    "less_total_excess": true,
+    "shorter_peak": true
+  }
+}

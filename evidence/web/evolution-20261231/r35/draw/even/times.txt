@@ -1,0 +1,48 @@
+BEGIN a1 webkit-menu-quick-first 2027-01-01T03:48:00Z 8.65 9.09 11.48
+END a1 webkit-menu-quick-first 2027-01-01T03:48:08Z
+BEGIN b1 webkit-menu-quick-first 2027-01-01T03:48:08Z 8.36 9.02 11.44
+END b1 webkit-menu-quick-first 2027-01-01T03:48:15Z
+BEGIN b2 webkit-menu-quick-first 2027-01-01T03:48:15Z 8.16 8.95 11.39
+END b2 webkit-menu-quick-first 2027-01-01T03:48:22Z
+BEGIN a2 webkit-menu-quick-first 2027-01-01T03:48:22Z 7.82 8.87 11.34
+END a2 webkit-menu-quick-first 2027-01-01T03:48:30Z
+BEGIN a1 chromium-menu-quick-first 2027-01-01T03:48:30Z 7.23 8.71 11.26
+END a1 chromium-menu-quick-first 2027-01-01T03:48:40Z
+BEGIN b1 chromium-menu-quick-first 2027-01-01T03:48:40Z 7.36 8.69 11.22
+END b1 chromium-menu-quick-first 2027-01-01T03:48:47Z
+BEGIN b2 chromium-menu-quick-first 2027-01-01T03:48:47Z 7.57 8.71 11.21
+END b2 chromium-menu-quick-first 2027-01-01T03:48:55Z
+BEGIN a2 chromium-menu-quick-first 2027-01-01T03:48:55Z 7.03 8.55 11.13
+END a2 chromium-menu-quick-first 2027-01-01T03:49:04Z
+BEGIN a1 webkit-early-first 2027-01-01T03:49:04Z 7.10 8.54 11.11
+END a1 webkit-early-first 2027-01-01T03:49:15Z
+BEGIN b1 webkit-early-first 2027-01-01T03:49:15Z 6.56 8.35 10.99
+END b1 webkit-early-first 2027-01-01T03:49:25Z
+BEGIN b2 webkit-early-first 2027-01-01T03:49:25Z 8.41 8.67 11.08
+END b2 webkit-early-first 2027-01-01T03:49:36Z
+BEGIN a2 webkit-early-first 2027-01-01T03:49:36Z 8.25 8.63 11.03
+END a2 webkit-early-first 2027-01-01T03:49:46Z
+BEGIN a1 chromium-early-first 2027-01-01T03:49:46Z 9.51 8.89 11.10
+END a1 chromium-early-first 2027-01-01T03:49:59Z
+BEGIN b1 chromium-early-first 2027-01-01T03:49:59Z 11.16 9.26 11.20
+END b1 chromium-early-first 2027-01-01T03:50:11Z
+BEGIN b2 chromium-early-first 2027-01-01T03:50:11Z 15.21 10.23 11.51
+END b2 chromium-early-first 2027-01-01T03:50:22Z
+BEGIN a2 chromium-early-first 2027-01-01T03:50:22Z 16.07 10.58 11.62
+END a2 chromium-early-first 2027-01-01T03:50:35Z
+BEGIN a1 webkit-menu 2027-01-01T03:50:35Z 19.71 11.66 11.99
+END a1 webkit-menu 2027-01-01T03:51:18Z
+BEGIN b1 webkit-menu 2027-01-01T03:51:18Z 24.51 13.92 12.80
+END b1 webkit-menu 2027-01-01T03:51:58Z
+BEGIN b2 webkit-menu 2027-01-01T03:51:58Z 25.37 15.43 13.40
+END b2 webkit-menu 2027-01-01T03:52:38Z
+BEGIN a2 webkit-menu 2027-01-01T03:52:38Z 26.25 16.93 14.05
+END a2 webkit-menu 2027-01-01T03:53:19Z
+BEGIN a1 chromium-menu 2027-01-01T03:53:19Z 18.64 16.21 13.92
+END a1 chromium-menu 2027-01-01T03:54:02Z
+BEGIN b1 chromium-menu 2027-01-01T03:54:02Z 12.20 14.86 13.54
+END b1 chromium-menu 2027-01-01T03:54:42Z
+BEGIN b2 chromium-menu 2027-01-01T03:54:42Z 8.82 13.67 13.16
+END b2 chromium-menu 2027-01-01T03:55:23Z
+BEGIN a2 chromium-menu 2027-01-01T03:55:23Z 6.62 12.49 12.75
+END a2 chromium-menu 2027-01-01T03:56:05Z

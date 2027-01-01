@@ -1,6 +1,6 @@
-// Diagnostic alone. Identify the room by its shader uniforms on real WebGL
+// Diagnostic alone. Identify the room floor by its uniforms on real WebGL
 // draws, never by the HTML readiness flag or the tiny preparation viewport.
-// Time here is draw submission. It does not measure display scanout.
+// This identifies a floor draw only. See garage-coat.cjs for the car.
 module.exports = function watchRoom() {
   const p = WebGL2RenderingContext.prototype
   const room = new WeakSet(), shaders = new WeakSet()

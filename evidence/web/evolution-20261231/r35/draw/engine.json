@@ -1,0 +1,92 @@
+{
+  "clean_source": "ed1daf0bf001b61586d9930840f2f1394092c079",
+  "patch_sha256": "1b2694f1b1d49d8b875e89b165cfb8ac02ac2e9d246476488a39c5137bfaed5e",
+  "template_zip_sha256": "f0bea9d4568ea6a5eae455df16e19cee4c3fc5e53dc7e89c901ac3e378dd7c00",
+  "clean_rebuild_zip_sha256": "bf33603c8a2b249b7aa26ee8b1891a8e09518aa2d83913c6cb6757c848038c98",
+  "template": {
+    "godot.audio.position.worklet.js": {
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+      "bytes": 2973
+    },
+    "godot.audio.worklet.js": {
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "bytes": 7298
+    },
+    "godot.html": {
+      "sha256": "3a5f265e788646513c32494fc0faead64c6b7f92ef005bf475da0c622bd481f4",
+      "bytes": 5088
+    },
+    "godot.js": {
+      "sha256": "9a857142afea38685d84e8aa637242dc27e60d10704caa7c59b63d01655d6502",
+      "bytes": 113470
+    },
+    "godot.offline.html": {
+      "sha256": "b0a5d443e78f58717adac780bac91c1431bfa3b801c41f4707d507fb5ad2e47f",
+      "bytes": 971
+    },
+    "godot.service.worker.js": {
+      "sha256": "c72e9a688cd06978be343fd8481130e89dd81439267e1cfd8aef8343ea9f4139",
+      "bytes": 5739
+    },
+    "godot.wasm": {
+      "sha256": "e4dbdb62678b887a424e23e2726872b355fa8549e5afdd1bc03083f150135de0",
+      "bytes": 39542956
+    }
+  },
+  "rebuilt": {
+    "godot.js": {
+      "sha256": "9a857142afea38685d84e8aa637242dc27e60d10704caa7c59b63d01655d6502",
+      "bytes": 113470
+    },
+    "godot.wasm": {
+      "sha256": "e4dbdb62678b887a424e23e2726872b355fa8549e5afdd1bc03083f150135de0",
+      "bytes": 39542956
+    },
+    "godot.audio.worklet.js": {
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "bytes": 7298
+    },
+    "godot.audio.position.worklet.js": {
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+      "bytes": 2973
+    },
+    "godot.html": {
+      "sha256": "3a5f265e788646513c32494fc0faead64c6b7f92ef005bf475da0c622bd481f4",
+      "bytes": 5088
+    },
+    "godot.service.worker.js": {
+      "sha256": "c72e9a688cd06978be343fd8481130e89dd81439267e1cfd8aef8343ea9f4139",
+      "bytes": 5739
+    },
+    "godot.offline.html": {
+      "sha256": "b0a5d443e78f58717adac780bac91c1431bfa3b801c41f4707d507fb5ad2e47f",
+      "bytes": 971
+    }
+  },
+  "pages_candidate_assets": {
+    "g_073ae1ed_1798740484942265000.js": {
+      "path": "g_073ae1ed_1798740484942265000.js",
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+      "bytes": 279815
+    },
+    "g_6c88e360_1798771810094770000.js": {
+      "path": "g_6c88e360_1798771810094770000.js",
+      "sha256": "9a857142afea38685d84e8aa637242dc27e60d10704caa7c59b63d01655d6502",
+      "bytes": 113470
+    },
+    "g_073ae1ed_1798740484942265000.wasm": {
+      "path": "g_073ae1ed_1798740484942265000.wasm",
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
+      "bytes": 39514754
+    },
+    "g_6c88e360_1798771810094770000.wasm": {
+      "path": "g_6c88e360_1798771810094770000.wasm",
+      "sha256": "e4dbdb62678b887a424e23e2726872b355fa8549e5afdd1bc03083f150135de0",
+      "bytes": 39542956
+    }
+  },
+  "byte_change": {
+    ".js": -166345,
+    ".wasm": 28202
+  }
+}

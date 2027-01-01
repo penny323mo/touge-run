@@ -1,0 +1,137 @@
+{
+  "runs": {
+    "pair": {
+      "time": {
+        "a1": [
+          "Fri Jan  1 01:10:15 UTC 2027",
+          "Fri Jan  1 01:14:35 UTC 2027"
+        ],
+        "b1": [
+          "Fri Jan  1 01:20:31 UTC 2027",
+          "Fri Jan  1 01:24:40 UTC 2027"
+        ],
+        "b2": [
+          "Fri Jan  1 01:24:40 UTC 2027",
+          "Fri Jan  1 01:28:47 UTC 2027"
+        ],
+        "a2": [
+          "Fri Jan  1 01:28:47 UTC 2027",
+          "Fri Jan  1 01:33:00 UTC 2027"
+        ]
+      },
+      "machine_load_avg_at_start": [
+        [
+          22.0,
+          12.31,
+          10.47
+        ],
+        [
+          8.06,
+          12.46,
+          13.2
+        ],
+        [
+          5.56,
+          8.8,
+          11.39
+        ],
+        [
+          4.1,
+          6.52,
+          9.72
+        ]
+      ],
+      "machine_load_avg_at_end": [
+        [
+          24.65,
+          22.54,
+          15.8
+        ],
+        [
+          5.56,
+          8.8,
+          11.39
+        ],
+        [
+          4.1,
+          6.52,
+          9.72
+        ],
+        [
+          18.1,
+          9.62,
+          10.04
+        ]
+      ]
+    },
+    "check": {
+      "time": {
+        "a1": [
+          "Fri Jan  1 01:33:12 UTC 2027",
+          "Fri Jan  1 01:34:26 UTC 2027"
+        ],
+        "b1": [
+          "Fri Jan  1 01:34:26 UTC 2027",
+          "Fri Jan  1 01:35:44 UTC 2027"
+        ],
+        "b2": [
+          "Fri Jan  1 01:35:44 UTC 2027",
+          "Fri Jan  1 01:36:56 UTC 2027"
+        ],
+        "a2": [
+          "Fri Jan  1 01:36:56 UTC 2027",
+          "Fri Jan  1 01:38:00 UTC 2027"
+        ]
+      },
+      "machine_load_avg_at_start": [
+        [
+          19.62,
+          10.36,
+          10.3
+        ],
+        [
+          30.79,
+          15.63,
+          12.29
+        ],
+        [
+          34.16,
+          19.5,
+          14.01
+        ],
+        [
+          28.07,
+          21.18,
+          15.13
+        ]
+      ]
+    }
+  },
+  "tests": {
+    "red5.run_menu": [
+      "      ✗ finish a partial room preview after loading paint",
+      "      ✗ finish a partial room preview after loading glass",
+      "T2-MENU SUMMARY: 0 PASS / 1 RUN / 1 FAIL"
+    ],
+    "green5.run_menu": [
+      "T2-MENU SUMMARY: 1 PASS / 1 RUN / 0 FAIL"
+    ],
+    "red6.run_menu": [
+      "      ✗ finish a partial room preview after loading paint",
+      "      ✗ finish a partial room preview after loading glass",
+      "T2-MENU SUMMARY: 0 PASS / 1 RUN / 1 FAIL"
+    ],
+    "green6.run_menu": [
+      "T2-MENU SUMMARY: 1 PASS / 1 RUN / 0 FAIL"
+    ],
+    "final6.run_menu": [
+      "T2-MENU SUMMARY: 1 PASS / 1 RUN / 0 FAIL"
+    ],
+    "final6.run_garage_grid": [
+      "GARAGE GRID 288 checks, 0 failures"
+    ],
+    "final6.run_unit": [
+      "T1 SUMMARY: 308 PASS / 308 RUN / 0 FAIL"
+    ]
+  }
+}

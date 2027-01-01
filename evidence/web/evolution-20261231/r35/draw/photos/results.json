@@ -1,0 +1,68 @@
+{
+  "hash": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+  "built": "2027-01-01T02:50:09Z",
+  "checks": [
+    {
+      "id": "gt",
+      "seen": [
+        "/touge-run/g_6c88e360_1798771810094770000.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_coupe.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_moto.pck"
+      ],
+      "pixels": {
+        "road": 102497,
+        "restore": 0
+      }
+    },
+    {
+      "id": "coupe",
+      "seen": [
+        "/touge-run/g_6c88e360_1798771810094770000.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_coupe.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_muscle.pck",
+        "/touge-run/g_6c88e360_1798771810094770000.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_coupe.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_muscle.pck"
+      ],
+      "pixels": {
+        "road": 99623,
+        "restore": 0,
+        "livery": 4239,
+        "paint": 14976,
+        "reload": 0,
+        "reapply": 0
+      }
+    },
+    {
+      "id": "tofu",
+      "seen": [
+        "/touge-run/g_6c88e360_1798771810094770000.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_tofu.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_hyper.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_sedan.pck"
+      ],
+      "pixels": {
+        "road": 98838,
+        "restore": 0,
+        "retract": 2033,
+        "raised": 0
+      }
+    },
+    {
+      "id": "grandprix",
+      "seen": [
+        "/touge-run/g_6c88e360_1798771810094770000.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_grandprix.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_moto.pck",
+        "/touge-run/packs/g_6c88e360_1798771810094770000/car_formula.pck"
+      ],
+      "pixels": {
+        "road": 104900,
+        "restore": 0,
+        "livery": 1357,
+        "reapply": 0
+      }
+    }
+  ],
+  "errors": []
+}

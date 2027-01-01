@@ -1,0 +1,4445 @@
+{
+  "chromium-early-first": {
+    "medians": {
+      "a": {
+        "launch": 3079.0,
+        "startup": 2779.55,
+        "wait": 17.3,
+        "first": 160.5,
+        "first_links": 11.0,
+        "worst": 252.55,
+        "excess_ms": 409.05,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 1826.5,
+        "startup": 1557.55,
+        "wait": 16.8,
+        "first": 19.6,
+        "first_links": 0.0,
+        "worst": 165.05,
+        "excess_ms": 195.15,
+        "over50": 2.0,
+        "again_links": 0.0
+      }
+    },
+    "runs": {
+      "a1": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "159.0.8154.6",
+        "entry": "gt",
+        "order": [
+          "coupe",
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 2864,
+        "startup": 2658.7,
+        "wait": 16.8,
+        "worst": 251.1,
+        "excess_ms": 414.7,
+        "over50": 3,
+        "first": 163.8,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 2658.7,
+            "over50": [
+              2658.7
+            ],
+            "excess_ms": 2625.36,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 93.3,
+            "over50": [
+              93.3
+            ],
+            "excess_ms": 59.96,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 251.1,
+            "over50": [
+              251.1
+            ],
+            "excess_ms": 217.76,
+            "links": 20
+          },
+          "orbit": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe1": {
+            "max_ms": 163.8,
+            "over50": [
+              163.8
+            ],
+            "excess_ms": 130.46,
+            "links": 11
+          },
+          "outside": {
+            "max_ms": 39.9,
+            "over50": [],
+            "excess_ms": 6.56,
+            "links": 2
+          },
+          "inside": {
+            "max_ms": 17.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 17.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 17.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 30.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          }
+        }
+      },
+      "a2": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "159.0.8154.6",
+        "entry": "gt",
+        "order": [
+          "coupe",
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 3294,
+        "startup": 2900.4,
+        "wait": 17.8,
+        "worst": 254.0,
+        "excess_ms": 403.4,
+        "over50": 3,
+        "first": 157.2,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 2900.4,
+            "over50": [
+              2900.4
+            ],
+            "excess_ms": 2867.06,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 83.0,
+            "over50": [
+              83.0
+            ],
+            "excess_ms": 49.66,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 254.0,
+            "over50": [
+              254.0
+            ],
+            "excess_ms": 220.66,
+            "links": 20
+          },
+          "orbit": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe1": {
+            "max_ms": 157.2,
+            "over50": [
+              157.2
+            ],
+            "excess_ms": 123.86,
+            "links": 11
+          },
+          "outside": {
+            "max_ms": 42.6,
+            "over50": [],
+            "excess_ms": 9.26,
+            "links": 2
+          },
+          "inside": {
+            "max_ms": 17.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 17.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 17.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 30.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          }
+        }
+      },
+      "b1": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "159.0.8154.6",
+        "entry": "gt",
+        "order": [
+          "coupe",
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 1863,
+        "startup": 1647.0,
+        "wait": 16.8,
+        "worst": 165.0,
+        "excess_ms": 203.0,
+        "over50": 2,
+        "first": 19.9,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 1647.0,
+            "over50": [
+              1647.0
+            ],
+            "excess_ms": 1613.66,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 104.7,
+            "over50": [
+              104.7
+            ],
+            "excess_ms": 71.36,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 165.0,
+            "over50": [
+              165.0
+            ],
+            "excess_ms": 131.66,
+            "links": 17
+          },
+          "orbit": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe1": {
+            "max_ms": 19.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "outside": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "inside": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 31.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          }
+        }
+      },
+      "b2": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "159.0.8154.6",
+        "entry": "gt",
+        "order": [
+          "coupe",
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 1790,
+        "startup": 1468.1,
+        "wait": 16.8,
+        "worst": 165.1,
+        "excess_ms": 187.3,
+        "over50": 2,
+        "first": 19.3,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 1468.1,
+            "over50": [
+              1468.1,
+              96.3
+            ],
+            "excess_ms": 1504.38,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 88.9,
+            "over50": [
+              88.9
+            ],
+            "excess_ms": 55.56,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 165.1,
+            "over50": [
+              165.1
+            ],
+            "excess_ms": 131.76,
+            "links": 17
+          },
+          "orbit": {
+            "max_ms": 17.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe1": {
+            "max_ms": 19.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "outside": {
+            "max_ms": 17.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "inside": {
+            "max_ms": 16.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 18.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 17.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 30.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          }
+        }
+      }
+    }
+  },
+  "chromium-menu": {
+    "medians": {
+      "a": {
+        "launch": 3004.0,
+        "startup": 2656.45,
+        "wait": 18.35,
+        "first": 153.15,
+        "first_links": 11.0,
+        "worst": 212.7,
+        "excess_ms": 381.35,
+        "over50": 3.5,
+        "again_links": 0.0,
+        "again_ms": 26.6,
+        "mode": 89.45,
+        "open": 212.7,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 2259.5,
+        "startup": 1705.7,
+        "wait": 18.45,
+        "first": 18.5,
+        "first_links": 0.0,
+        "worst": 96.85,
+        "excess_ms": 132.35,
+        "over50": 2.5,
+        "again_links": 0.0,
+        "again_ms": 28.25,
+        "mode": 96.85,
+        "open": 54.1,
+        "open_links": 0.0
+      }
+    },
+    "runs": {
+      "a1": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "159.0.8154.6",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu",
+          "hyper",
+          "pod",
+          "liner",
+          "sprint",
+          "roadster",
+          "apex",
+          "vector",
+          "kart",
+          "formula",
+          "grandprix",
+          "moto",
+          "gt",
+          "coupe"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_apex.pck",
+          "car_coupe.pck",
+          "car_formula.pck",
+          "car_grandprix.pck",
+          "car_hyper.pck",
+          "car_kart.pck",
+          "car_liner.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_pod.pck",
+          "car_roadster.pck",
+          "car_sedan.pck",
+          "car_sprint.pck",
+          "car_tofu.pck",
+          "car_vector.pck"
+        ],
+        "launch": 2947,
+        "startup": 2632.2,
+        "wait": 18.6,
+        "worst": 191.3,
+        "excess_ms": 341.5,
+        "over50": 3,
+        "first": 141.7,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": 23.6,
+        "actions": {
+          "startup": {
+            "max_ms": 2632.2,
+            "over50": [
+              2632.2
+            ],
+            "excess_ms": 2598.86,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 93.3,
+            "over50": [
+              93.3
+            ],
+            "excess_ms": 59.96,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 141.7,
+            "over50": [
+              141.7
+            ],
+            "excess_ms": 108.36,
+            "links": 11
+          },
+          "open": {
+            "max_ms": 191.3,
+            "over50": [
+              191.3
+            ],
+            "excess_ms": 157.96,
+            "links": 16
+          },
+          "orbit": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 17.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 22.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          },
+          "hyper1": {
+            "max_ms": 18.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod1": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner1": {
+            "max_ms": 19.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint1": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster1": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex1": {
+            "max_ms": 17.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector1": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart1": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula1": {
+            "max_ms": 20.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix1": {
+            "max_ms": 20,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto1": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt1": {
+            "max_ms": 48.6,
+            "over50": [],
+            "excess_ms": 15.26,
+            "links": 6
+          },
+          "coupe1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road1": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay1": {
+            "max_ms": 17.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle2": {
+            "max_ms": 17.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan2": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu2": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "hyper2": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod2": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner2": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint2": {
+            "max_ms": 17.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster2": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex2": {
+            "max_ms": 17.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector2": {
+            "max_ms": 17.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart2": {
+            "max_ms": 17.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula2": {
+            "max_ms": 17.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix2": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto2": {
+            "max_ms": 17.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt2": {
+            "max_ms": 23.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe2": {
+            "max_ms": 17.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road2": {
+            "max_ms": 17.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay2": {
+            "max_ms": 17.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          }
+        },
+        "mode": 93.3,
+        "open": 191.3,
+        "open_links": 16
+      },
+      "a2": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "159.0.8154.6",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu",
+          "hyper",
+          "pod",
+          "liner",
+          "sprint",
+          "roadster",
+          "apex",
+          "vector",
+          "kart",
+          "formula",
+          "grandprix",
+          "moto",
+          "gt",
+          "coupe"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_apex.pck",
+          "car_coupe.pck",
+          "car_formula.pck",
+          "car_grandprix.pck",
+          "car_hyper.pck",
+          "car_kart.pck",
+          "car_liner.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_pod.pck",
+          "car_roadster.pck",
+          "car_sedan.pck",
+          "car_sprint.pck",
+          "car_tofu.pck",
+          "car_vector.pck"
+        ],
+        "launch": 3061,
+        "startup": 2680.7,
+        "wait": 18.1,
+        "worst": 234.1,
+        "excess_ms": 421.2,
+        "over50": 4,
+        "first": 164.6,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": 29.6,
+        "actions": {
+          "startup": {
+            "max_ms": 2680.7,
+            "over50": [
+              2680.7,
+              99.2
+            ],
+            "excess_ms": 2714.08,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 18.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 85.6,
+            "over50": [
+              85.6
+            ],
+            "excess_ms": 52.26,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 164.6,
+            "over50": [
+              164.6
+            ],
+            "excess_ms": 131.26,
+            "links": 11
+          },
+          "open": {
+            "max_ms": 234.1,
+            "over50": [
+              234.1
+            ],
+            "excess_ms": 200.76,
+            "links": 16
+          },
+          "orbit": {
+            "max_ms": 17.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 17.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 36.2,
+            "over50": [],
+            "excess_ms": 2.86,
+            "links": 1
+          },
+          "hyper1": {
+            "max_ms": 17.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod1": {
+            "max_ms": 17.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner1": {
+            "max_ms": 17.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint1": {
+            "max_ms": 17.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster1": {
+            "max_ms": 17.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex1": {
+            "max_ms": 17.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector1": {
+            "max_ms": 17.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart1": {
+            "max_ms": 17.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula1": {
+            "max_ms": 17.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix1": {
+            "max_ms": 17.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto1": {
+            "max_ms": 17.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt1": {
+            "max_ms": 67.4,
+            "over50": [
+              67.4
+            ],
+            "excess_ms": 34.06,
+            "links": 6
+          },
+          "coupe1": {
+            "max_ms": 17.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road1": {
+            "max_ms": 17.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay1": {
+            "max_ms": 17.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle2": {
+            "max_ms": 17.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan2": {
+            "max_ms": 17.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu2": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "hyper2": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod2": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner2": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint2": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster2": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex2": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector2": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart2": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula2": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix2": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto2": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt2": {
+            "max_ms": 29.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe2": {
+            "max_ms": 18.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road2": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay2": {
+            "max_ms": 17.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          }
+        },
+        "mode": 85.6,
+        "open": 234.1,
+        "open_links": 16
+      },
+      "b1": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "159.0.8154.6",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu",
+          "hyper",
+          "pod",
+          "liner",
+          "sprint",
+          "roadster",
+          "apex",
+          "vector",
+          "kart",
+          "formula",
+          "grandprix",
+          "moto",
+          "gt",
+          "coupe"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_apex.pck",
+          "car_coupe.pck",
+          "car_formula.pck",
+          "car_grandprix.pck",
+          "car_hyper.pck",
+          "car_kart.pck",
+          "car_liner.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_pod.pck",
+          "car_roadster.pck",
+          "car_sedan.pck",
+          "car_sprint.pck",
+          "car_tofu.pck",
+          "car_vector.pck"
+        ],
+        "launch": 1992,
+        "startup": 1595.5,
+        "wait": 18.5,
+        "worst": 89.5,
+        "excess_ms": 120.3,
+        "over50": 2,
+        "first": 18.4,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": 24.2,
+        "actions": {
+          "startup": {
+            "max_ms": 1595.5,
+            "over50": [
+              1595.5,
+              88.2
+            ],
+            "excess_ms": 1624.24,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 89.5,
+            "over50": [
+              89.5
+            ],
+            "excess_ms": 56.16,
+            "links": 11
+          },
+          "select-coupe": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 49.4,
+            "over50": [],
+            "excess_ms": 16.06,
+            "links": 0
+          },
+          "orbit": {
+            "max_ms": 18.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 36.1,
+            "over50": [],
+            "excess_ms": 2.76,
+            "links": 1
+          },
+          "hyper1": {
+            "max_ms": 17.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod1": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint1": {
+            "max_ms": 18.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster1": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex1": {
+            "max_ms": 18.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector1": {
+            "max_ms": 18.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart1": {
+            "max_ms": 17.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula1": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix1": {
+            "max_ms": 17.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto1": {
+            "max_ms": 17.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt1": {
+            "max_ms": 78.4,
+            "over50": [
+              78.4
+            ],
+            "excess_ms": 45.32,
+            "links": 6
+          },
+          "coupe1": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road1": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle2": {
+            "max_ms": 21.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan2": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu2": {
+            "max_ms": 18.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "hyper2": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod2": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner2": {
+            "max_ms": 18.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint2": {
+            "max_ms": 17.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster2": {
+            "max_ms": 18.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex2": {
+            "max_ms": 18.0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector2": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart2": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula2": {
+            "max_ms": 17.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix2": {
+            "max_ms": 17.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto2": {
+            "max_ms": 18.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt2": {
+            "max_ms": 24.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe2": {
+            "max_ms": 17.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road2": {
+            "max_ms": 17.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay2": {
+            "max_ms": 17.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          }
+        },
+        "mode": 89.5,
+        "open": 49.4,
+        "open_links": 0
+      },
+      "b2": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "159.0.8154.6",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu",
+          "hyper",
+          "pod",
+          "liner",
+          "sprint",
+          "roadster",
+          "apex",
+          "vector",
+          "kart",
+          "formula",
+          "grandprix",
+          "moto",
+          "gt",
+          "coupe"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_apex.pck",
+          "car_coupe.pck",
+          "car_formula.pck",
+          "car_grandprix.pck",
+          "car_hyper.pck",
+          "car_kart.pck",
+          "car_liner.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_pod.pck",
+          "car_roadster.pck",
+          "car_sedan.pck",
+          "car_sprint.pck",
+          "car_tofu.pck",
+          "car_vector.pck"
+        ],
+        "launch": 2527,
+        "startup": 1815.9,
+        "wait": 18.4,
+        "worst": 104.2,
+        "excess_ms": 144.4,
+        "over50": 3,
+        "first": 18.6,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": 32.3,
+        "actions": {
+          "startup": {
+            "max_ms": 1815.9,
+            "over50": [
+              90.8,
+              1815.9,
+              99.2
+            ],
+            "excess_ms": 1905.88,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 104.2,
+            "over50": [
+              104.2
+            ],
+            "excess_ms": 70.86,
+            "links": 11
+          },
+          "select-coupe": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 58.8,
+            "over50": [
+              58.8
+            ],
+            "excess_ms": 25.46,
+            "links": 0
+          },
+          "orbit": {
+            "max_ms": 18.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 33.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          },
+          "hyper1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner1": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint1": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster1": {
+            "max_ms": 18.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex1": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector1": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart1": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto1": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt1": {
+            "max_ms": 81.4,
+            "over50": [
+              81.4
+            ],
+            "excess_ms": 48.06,
+            "links": 6
+          },
+          "coupe1": {
+            "max_ms": 18.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road1": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay1": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle2": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan2": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu2": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "hyper2": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod2": {
+            "max_ms": 18.2,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner2": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint2": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster2": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex2": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector2": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart2": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula2": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix2": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto2": {
+            "max_ms": 18.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt2": {
+            "max_ms": 32.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe2": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road2": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay2": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          }
+        },
+        "mode": 104.2,
+        "open": 58.8,
+        "open_links": 0
+      }
+    }
+  },
+  "chromium-menu-quick-first": {
+    "medians": {
+      "a": {
+        "launch": 2948.5,
+        "startup": 2668.35,
+        "wait": 0.0,
+        "first": 151.95,
+        "first_links": 11.0,
+        "worst": 218.65,
+        "excess_ms": 368.05,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 97.45,
+        "open": 218.65,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1859.0,
+        "startup": 1598.85,
+        "wait": 3.55,
+        "first": 33.35,
+        "first_links": 1.5,
+        "worst": 128.8,
+        "excess_ms": 170.3,
+        "over50": 2.0,
+        "again_links": 0.0,
+        "mode": 94.8,
+        "open": 128.8,
+        "open_links": 9.5
+      }
+    },
+    "runs": {
+      "a1": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "159.0.8154.6",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 2877,
+        "startup": 2550.1,
+        "wait": 0,
+        "worst": 218.3,
+        "excess_ms": 364.7,
+        "over50": 3,
+        "first": 153.9,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 2550.1,
+            "over50": [
+              2550.1,
+              101.8
+            ],
+            "excess_ms": 2589.74,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 92.5,
+            "over50": [
+              92.5
+            ],
+            "excess_ms": 59.16,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 153.9,
+            "over50": [
+              153.9
+            ],
+            "excess_ms": 120.56,
+            "links": 11
+          },
+          "open": {
+            "max_ms": 218.3,
+            "over50": [
+              218.3
+            ],
+            "excess_ms": 184.96,
+            "links": 16
+          },
+          "orbit": {
+            "max_ms": 18.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 18.3,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 32.7,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          }
+        },
+        "mode": 92.5,
+        "open": 218.3,
+        "open_links": 16
+      },
+      "a2": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "159.0.8154.6",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 3020,
+        "startup": 2786.6,
+        "wait": 0,
+        "worst": 219.0,
+        "excess_ms": 371.4,
+        "over50": 3,
+        "first": 150.0,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 2786.6,
+            "over50": [
+              2786.6
+            ],
+            "excess_ms": 2753.26,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 102.4,
+            "over50": [
+              102.4
+            ],
+            "excess_ms": 69.06,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 150.0,
+            "over50": [
+              150.0
+            ],
+            "excess_ms": 116.66,
+            "links": 11
+          },
+          "open": {
+            "max_ms": 219.0,
+            "over50": [
+              219.0
+            ],
+            "excess_ms": 185.66,
+            "links": 16
+          },
+          "orbit": {
+            "max_ms": 18.4,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 18.6,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 33.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          }
+        },
+        "mode": 102.4,
+        "open": 219.0,
+        "open_links": 16
+      },
+      "b1": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "159.0.8154.6",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 1847,
+        "startup": 1621.8,
+        "wait": 7.1,
+        "worst": 127.3,
+        "excess_ms": 170.8,
+        "over50": 2,
+        "first": 19.5,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 1621.8,
+            "over50": [
+              1621.8
+            ],
+            "excess_ms": 1588.46,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 7.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 97.3,
+            "over50": [
+              97.3
+            ],
+            "excess_ms": 63.96,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 19.5,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 127.3,
+            "over50": [
+              127.3
+            ],
+            "excess_ms": 104.92,
+            "links": 11
+          },
+          "orbit": {
+            "max_ms": 16.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 16.8,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 35.3,
+            "over50": [],
+            "excess_ms": 1.96,
+            "links": 1
+          }
+        },
+        "mode": 97.3,
+        "open": 127.3,
+        "open_links": 11
+      },
+      "b2": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "159.0.8154.6",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 1871,
+        "startup": 1575.9,
+        "wait": 0,
+        "worst": 130.3,
+        "excess_ms": 169.8,
+        "over50": 2,
+        "first": 47.2,
+        "first_links": 3,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 1575.9,
+            "over50": [
+              1575.9,
+              85.4
+            ],
+            "excess_ms": 1599.08,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 92.3,
+            "over50": [
+              92.3
+            ],
+            "excess_ms": 58.96,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 47.2,
+            "over50": [],
+            "excess_ms": 13.86,
+            "links": 3
+          },
+          "open": {
+            "max_ms": 130.3,
+            "over50": [
+              130.3
+            ],
+            "excess_ms": 96.96,
+            "links": 8
+          },
+          "orbit": {
+            "max_ms": 16.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 16.9,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 17.1,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 33.4,
+            "over50": [],
+            "excess_ms": 0.06,
+            "links": 1
+          }
+        },
+        "mode": 92.3,
+        "open": 130.3,
+        "open_links": 8
+      }
+    }
+  },
+  "webkit-early-first": {
+    "medians": {
+      "a": {
+        "launch": 3245.0,
+        "startup": 2753.5,
+        "wait": 18.0,
+        "first": 178.0,
+        "first_links": 11.0,
+        "worst": 274.0,
+        "excess_ms": 461.95,
+        "over50": 3.0,
+        "again_links": 0.0
+      },
+      "b": {
+        "launch": 1903.0,
+        "startup": 1538.5,
+        "wait": 64.0,
+        "first": 25.0,
+        "first_links": 0.0,
+        "worst": 167.0,
+        "excess_ms": 240.3,
+        "over50": 2.5,
+        "again_links": 0.0
+      }
+    },
+    "runs": {
+      "a1": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "27.2",
+        "entry": "gt",
+        "order": [
+          "coupe",
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 3229,
+        "startup": 2719,
+        "wait": 18,
+        "worst": 255,
+        "excess_ms": 454.6,
+        "over50": 3,
+        "first": 189,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 2719,
+            "over50": [
+              2719,
+              119
+            ],
+            "excess_ms": 2777.98,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 102,
+            "over50": [
+              102
+            ],
+            "excess_ms": 68.66,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 255,
+            "over50": [
+              255
+            ],
+            "excess_ms": 221.66,
+            "links": 20
+          },
+          "orbit": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe1": {
+            "max_ms": 189,
+            "over50": [
+              189
+            ],
+            "excess_ms": 155.66,
+            "links": 11
+          },
+          "outside": {
+            "max_ms": 42,
+            "over50": [],
+            "excess_ms": 8.66,
+            "links": 2
+          },
+          "inside": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          }
+        }
+      },
+      "a2": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "27.2",
+        "entry": "gt",
+        "order": [
+          "coupe",
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 3261,
+        "startup": 2788,
+        "wait": 18,
+        "worst": 293,
+        "excess_ms": 469.3,
+        "over50": 3,
+        "first": 167,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 2788,
+            "over50": [
+              2788,
+              59,
+              124
+            ],
+            "excess_ms": 2870.98,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 100,
+            "over50": [
+              100
+            ],
+            "excess_ms": 66.66,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 293,
+            "over50": [
+              293
+            ],
+            "excess_ms": 259.66,
+            "links": 20
+          },
+          "orbit": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe1": {
+            "max_ms": 167,
+            "over50": [
+              167
+            ],
+            "excess_ms": 133.66,
+            "links": 11
+          },
+          "outside": {
+            "max_ms": 41,
+            "over50": [],
+            "excess_ms": 7.66,
+            "links": 2
+          },
+          "inside": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 35,
+            "over50": [],
+            "excess_ms": 1.66,
+            "links": 1
+          }
+        }
+      },
+      "b1": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "27.2",
+        "entry": "gt",
+        "order": [
+          "coupe",
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 1787,
+        "startup": 1490,
+        "wait": 19,
+        "worst": 163,
+        "excess_ms": 199.0,
+        "over50": 2,
+        "first": 27,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 1490,
+            "over50": [
+              70,
+              1490
+            ],
+            "excess_ms": 1509.98,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 99,
+            "over50": [
+              99
+            ],
+            "excess_ms": 65.66,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 163,
+            "over50": [
+              163
+            ],
+            "excess_ms": 129.66,
+            "links": 17
+          },
+          "orbit": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe1": {
+            "max_ms": 27,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "outside": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "inside": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 22,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 37,
+            "over50": [],
+            "excess_ms": 3.66,
+            "links": 1
+          }
+        }
+      },
+      "b2": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "27.2",
+        "entry": "gt",
+        "order": [
+          "coupe",
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 2019,
+        "startup": 1587,
+        "wait": 109,
+        "worst": 171,
+        "excess_ms": 281.6,
+        "over50": 3,
+        "first": 23,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 1587,
+            "over50": [
+              87,
+              51,
+              1587,
+              51
+            ],
+            "excess_ms": 1642.64,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 109,
+            "over50": [
+              109
+            ],
+            "excess_ms": 75.66,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 96,
+            "over50": [
+              96
+            ],
+            "excess_ms": 62.66,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 171,
+            "over50": [
+              171
+            ],
+            "excess_ms": 137.66,
+            "links": 17
+          },
+          "orbit": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe1": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "outside": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "inside": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 22,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 39,
+            "over50": [],
+            "excess_ms": 5.66,
+            "links": 1
+          }
+        }
+      }
+    }
+  },
+  "webkit-menu": {
+    "medians": {
+      "a": {
+        "launch": 1780.5,
+        "startup": 1515.5,
+        "wait": 19.0,
+        "first": 133.5,
+        "first_links": 11.0,
+        "worst": 180.0,
+        "excess_ms": 336.1,
+        "over50": 4.5,
+        "again_links": 0.0,
+        "again_ms": 42.5,
+        "mode": 74.5,
+        "open": 180.0,
+        "open_links": 16.0
+      },
+      "b": {
+        "launch": 1462.5,
+        "startup": 1193.5,
+        "wait": 19.0,
+        "first": 19.0,
+        "first_links": 0.0,
+        "worst": 80.0,
+        "excess_ms": 79.65,
+        "over50": 1.0,
+        "again_links": 0.0,
+        "again_ms": 39.5,
+        "mode": 80.0,
+        "open": 44.5,
+        "open_links": 0.0
+      }
+    },
+    "runs": {
+      "a1": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "27.2",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu",
+          "hyper",
+          "pod",
+          "liner",
+          "sprint",
+          "roadster",
+          "apex",
+          "vector",
+          "kart",
+          "formula",
+          "grandprix",
+          "moto",
+          "gt",
+          "coupe"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_apex.pck",
+          "car_coupe.pck",
+          "car_formula.pck",
+          "car_grandprix.pck",
+          "car_hyper.pck",
+          "car_kart.pck",
+          "car_liner.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_pod.pck",
+          "car_roadster.pck",
+          "car_sedan.pck",
+          "car_sprint.pck",
+          "car_tofu.pck",
+          "car_vector.pck"
+        ],
+        "launch": 1886,
+        "startup": 1569,
+        "wait": 19,
+        "worst": 222,
+        "excess_ms": 403.6,
+        "over50": 5,
+        "first": 162,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": 46,
+        "actions": {
+          "startup": {
+            "max_ms": 1569,
+            "over50": [
+              1569,
+              98
+            ],
+            "excess_ms": 1631.64,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 69,
+            "over50": [
+              69
+            ],
+            "excess_ms": 38.32,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 162,
+            "over50": [
+              162
+            ],
+            "excess_ms": 128.66,
+            "links": 11
+          },
+          "open": {
+            "max_ms": 222,
+            "over50": [
+              222
+            ],
+            "excess_ms": 188.66,
+            "links": 16
+          },
+          "orbit": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 31,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          },
+          "hyper1": {
+            "max_ms": 28,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint1": {
+            "max_ms": 28,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster1": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex1": {
+            "max_ms": 27,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart1": {
+            "max_ms": 33,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula1": {
+            "max_ms": 32,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix1": {
+            "max_ms": 27,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto1": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt1": {
+            "max_ms": 51,
+            "over50": [
+              51,
+              51
+            ],
+            "excess_ms": 35.32,
+            "links": 6
+          },
+          "coupe1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle2": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan2": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "hyper2": {
+            "max_ms": 33,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod2": {
+            "max_ms": 25,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner2": {
+            "max_ms": 28,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint2": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex2": {
+            "max_ms": 28,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector2": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart2": {
+            "max_ms": 32,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula2": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt2": {
+            "max_ms": 46,
+            "over50": [],
+            "excess_ms": 12.66,
+            "links": 0
+          },
+          "coupe2": {
+            "max_ms": 28,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road2": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          }
+        },
+        "mode": 69,
+        "open": 222,
+        "open_links": 16
+      },
+      "a2": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "27.2",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu",
+          "hyper",
+          "pod",
+          "liner",
+          "sprint",
+          "roadster",
+          "apex",
+          "vector",
+          "kart",
+          "formula",
+          "grandprix",
+          "moto",
+          "gt",
+          "coupe"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_apex.pck",
+          "car_coupe.pck",
+          "car_formula.pck",
+          "car_grandprix.pck",
+          "car_hyper.pck",
+          "car_kart.pck",
+          "car_liner.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_pod.pck",
+          "car_roadster.pck",
+          "car_sedan.pck",
+          "car_sprint.pck",
+          "car_tofu.pck",
+          "car_vector.pck"
+        ],
+        "launch": 1675,
+        "startup": 1462,
+        "wait": 19,
+        "worst": 138,
+        "excess_ms": 268.6,
+        "over50": 4,
+        "first": 105,
+        "first_links": 11,
+        "again_links": 0,
+        "again_ms": 39,
+        "actions": {
+          "startup": {
+            "max_ms": 1462,
+            "over50": [
+              1462
+            ],
+            "excess_ms": 1441.32,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 80,
+            "over50": [
+              80
+            ],
+            "excess_ms": 46.66,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 105,
+            "over50": [
+              105
+            ],
+            "excess_ms": 71.66,
+            "links": 11
+          },
+          "open": {
+            "max_ms": 138,
+            "over50": [
+              138
+            ],
+            "excess_ms": 104.66,
+            "links": 16
+          },
+          "orbit": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 27,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 35,
+            "over50": [],
+            "excess_ms": 1.66,
+            "links": 1
+          },
+          "hyper1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod1": {
+            "max_ms": 33,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner1": {
+            "max_ms": 27,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex1": {
+            "max_ms": 29,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector1": {
+            "max_ms": 28,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart1": {
+            "max_ms": 20,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula1": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix1": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto1": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt1": {
+            "max_ms": 69,
+            "over50": [
+              69
+            ],
+            "excess_ms": 38.32,
+            "links": 6
+          },
+          "coupe1": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan2": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu2": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "hyper2": {
+            "max_ms": 22,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod2": {
+            "max_ms": 20,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner2": {
+            "max_ms": 22,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster2": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex2": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector2": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart2": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula2": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto2": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt2": {
+            "max_ms": 39,
+            "over50": [],
+            "excess_ms": 5.66,
+            "links": 0
+          },
+          "coupe2": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          }
+        },
+        "mode": 80,
+        "open": 138,
+        "open_links": 16
+      },
+      "b1": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "27.2",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu",
+          "hyper",
+          "pod",
+          "liner",
+          "sprint",
+          "roadster",
+          "apex",
+          "vector",
+          "kart",
+          "formula",
+          "grandprix",
+          "moto",
+          "gt",
+          "coupe"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_apex.pck",
+          "car_coupe.pck",
+          "car_formula.pck",
+          "car_grandprix.pck",
+          "car_hyper.pck",
+          "car_kart.pck",
+          "car_liner.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_pod.pck",
+          "car_roadster.pck",
+          "car_sedan.pck",
+          "car_sprint.pck",
+          "car_tofu.pck",
+          "car_vector.pck"
+        ],
+        "launch": 1423,
+        "startup": 1124,
+        "wait": 19,
+        "worst": 88,
+        "excess_ms": 74.0,
+        "over50": 1,
+        "first": 19,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": 33,
+        "actions": {
+          "startup": {
+            "max_ms": 1124,
+            "over50": [
+              73,
+              1124,
+              96
+            ],
+            "excess_ms": 1192.98,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 88,
+            "over50": [
+              88
+            ],
+            "excess_ms": 54.66,
+            "links": 11
+          },
+          "select-coupe": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 45,
+            "over50": [],
+            "excess_ms": 11.66,
+            "links": 0
+          },
+          "orbit": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 31,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 29,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          },
+          "hyper1": {
+            "max_ms": 29,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod1": {
+            "max_ms": 32,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner1": {
+            "max_ms": 25,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint1": {
+            "max_ms": 27,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster1": {
+            "max_ms": 25,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector1": {
+            "max_ms": 28,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart1": {
+            "max_ms": 29,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula1": {
+            "max_ms": 33,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix1": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto1": {
+            "max_ms": 32,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt1": {
+            "max_ms": 41,
+            "over50": [],
+            "excess_ms": 7.66,
+            "links": 6
+          },
+          "coupe1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay1": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan2": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu2": {
+            "max_ms": 27,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "hyper2": {
+            "max_ms": 29,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod2": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner2": {
+            "max_ms": 31,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint2": {
+            "max_ms": 25,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster2": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex2": {
+            "max_ms": 26,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector2": {
+            "max_ms": 27,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart2": {
+            "max_ms": 33,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula2": {
+            "max_ms": 32,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto2": {
+            "max_ms": 26,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt2": {
+            "max_ms": 28,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "coupe2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          }
+        },
+        "mode": 88,
+        "open": 45,
+        "open_links": 0
+      },
+      "b2": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "27.2",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu",
+          "hyper",
+          "pod",
+          "liner",
+          "sprint",
+          "roadster",
+          "apex",
+          "vector",
+          "kart",
+          "formula",
+          "grandprix",
+          "moto",
+          "gt",
+          "coupe"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_apex.pck",
+          "car_coupe.pck",
+          "car_formula.pck",
+          "car_grandprix.pck",
+          "car_hyper.pck",
+          "car_kart.pck",
+          "car_liner.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_pod.pck",
+          "car_roadster.pck",
+          "car_sedan.pck",
+          "car_sprint.pck",
+          "car_tofu.pck",
+          "car_vector.pck"
+        ],
+        "launch": 1502,
+        "startup": 1263,
+        "wait": 19,
+        "worst": 72,
+        "excess_ms": 85.3,
+        "over50": 1,
+        "first": 19,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": 46,
+        "actions": {
+          "startup": {
+            "max_ms": 1263,
+            "over50": [
+              1263
+            ],
+            "excess_ms": 1229.66,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 72,
+            "over50": [
+              72
+            ],
+            "excess_ms": 38.66,
+            "links": 11
+          },
+          "select-coupe": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 44,
+            "over50": [],
+            "excess_ms": 10.66,
+            "links": 0
+          },
+          "orbit": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 22,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 25,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          },
+          "hyper1": {
+            "max_ms": 29,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod1": {
+            "max_ms": 26,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner1": {
+            "max_ms": 31,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint1": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex1": {
+            "max_ms": 25,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector1": {
+            "max_ms": 32,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart1": {
+            "max_ms": 32,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula1": {
+            "max_ms": 33,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix1": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt1": {
+            "max_ms": 45,
+            "over50": [],
+            "excess_ms": 23.32,
+            "links": 6
+          },
+          "coupe1": {
+            "max_ms": 33,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay1": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle2": {
+            "max_ms": 20,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu2": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "hyper2": {
+            "max_ms": 31,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "pod2": {
+            "max_ms": 25,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "liner2": {
+            "max_ms": 29,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sprint2": {
+            "max_ms": 29,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "roadster2": {
+            "max_ms": 30,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "apex2": {
+            "max_ms": 31,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "vector2": {
+            "max_ms": 29,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "kart2": {
+            "max_ms": 28,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "formula2": {
+            "max_ms": 33,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "grandprix2": {
+            "max_ms": 32,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "moto2": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "gt2": {
+            "max_ms": 46,
+            "over50": [],
+            "excess_ms": 12.66,
+            "links": 0
+          },
+          "coupe2": {
+            "max_ms": 27,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "road2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "bay2": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          }
+        },
+        "mode": 72,
+        "open": 44,
+        "open_links": 0
+      }
+    }
+  },
+  "webkit-menu-quick-first": {
+    "medians": {
+      "a": {
+        "launch": 3042.0,
+        "startup": 2603.0,
+        "wait": 0.0,
+        "first": 17.0,
+        "first_links": 0.0,
+        "worst": 256.5,
+        "excess_ms": 383.3,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 103.0,
+        "open": 256.5,
+        "open_links": 25.0
+      },
+      "b": {
+        "launch": 2068.5,
+        "startup": 1634.5,
+        "wait": 0.0,
+        "first": 18.5,
+        "first_links": 0.0,
+        "worst": 100.0,
+        "excess_ms": 140.95,
+        "over50": 3.0,
+        "again_links": 0.0,
+        "mode": 100.0,
+        "open": 76.5,
+        "open_links": 11.0
+      }
+    },
+    "runs": {
+      "a1": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "27.2",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 3259,
+        "startup": 2768,
+        "wait": 0,
+        "worst": 278,
+        "excess_ms": 421.6,
+        "over50": 3,
+        "first": 17,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 2768,
+            "over50": [
+              149,
+              2768,
+              125
+            ],
+            "excess_ms": 2941.98,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 106,
+            "over50": [
+              106
+            ],
+            "excess_ms": 72.66,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 17,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 278,
+            "over50": [
+              132,
+              278
+            ],
+            "excess_ms": 343.32,
+            "links": 25
+          },
+          "orbit": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 23,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 39,
+            "over50": [],
+            "excess_ms": 5.66,
+            "links": 1
+          }
+        },
+        "mode": 106,
+        "open": 278,
+        "open_links": 25
+      },
+      "a2": {
+        "build": "9a4dde230f9852bea36e15f77291a9dc1a31892f1aef552a3f889ee4a5ea79f5",
+        "browser": "27.2",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 2825,
+        "startup": 2438,
+        "wait": 0,
+        "worst": 235,
+        "excess_ms": 345.0,
+        "over50": 3,
+        "first": 17,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 2438,
+            "over50": [
+              109,
+              2438,
+              109
+            ],
+            "excess_ms": 2555.98,
+            "links": 127
+          },
+          "afterLaunch": {
+            "max_ms": 0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 100,
+            "over50": [
+              100
+            ],
+            "excess_ms": 66.66,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 17,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 235,
+            "over50": [
+              110,
+              235
+            ],
+            "excess_ms": 278.32,
+            "links": 25
+          },
+          "orbit": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 26,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 26,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 26,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 1
+          }
+        },
+        "mode": 100,
+        "open": 235,
+        "open_links": 25
+      },
+      "b1": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "27.2",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 2165,
+        "startup": 1726,
+        "wait": 0,
+        "worst": 91,
+        "excess_ms": 137.3,
+        "over50": 3,
+        "first": 18,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 1726,
+            "over50": [
+              98,
+              1726,
+              118
+            ],
+            "excess_ms": 1858.3,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 91,
+            "over50": [
+              91
+            ],
+            "excess_ms": 57.66,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 84,
+            "over50": [
+              61,
+              84
+            ],
+            "excess_ms": 78.32,
+            "links": 11
+          },
+          "orbit": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 24,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 22,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 34,
+            "over50": [],
+            "excess_ms": 1.32,
+            "links": 1
+          }
+        },
+        "mode": 91,
+        "open": 84,
+        "open_links": 11
+      },
+      "b2": {
+        "build": "61dfb59d825cd2ba556b6d41bc2b45b483ccdcd9e790dab3b476c68510c3247e",
+        "browser": "27.2",
+        "entry": "menu",
+        "order": [
+          "muscle",
+          "sedan",
+          "tofu"
+        ],
+        "gpu": "Apple GPU",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "packs": [
+          "car_coupe.pck",
+          "car_hyper.pck",
+          "car_moto.pck",
+          "car_muscle.pck",
+          "car_sedan.pck",
+          "car_tofu.pck"
+        ],
+        "launch": 1972,
+        "startup": 1543,
+        "wait": 0,
+        "worst": 109,
+        "excess_ms": 144.6,
+        "over50": 3,
+        "first": 19,
+        "first_links": 0,
+        "again_links": 0,
+        "again_ms": null,
+        "actions": {
+          "startup": {
+            "max_ms": 1543,
+            "over50": [
+              1543,
+              123
+            ],
+            "excess_ms": 1599.32,
+            "links": 56
+          },
+          "afterLaunch": {
+            "max_ms": 0,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "mode": {
+            "max_ms": 109,
+            "over50": [
+              109
+            ],
+            "excess_ms": 75.66,
+            "links": 0
+          },
+          "select-coupe": {
+            "max_ms": 19,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "open": {
+            "max_ms": 69,
+            "over50": [
+              65,
+              69
+            ],
+            "excess_ms": 67.32,
+            "links": 11
+          },
+          "orbit": {
+            "max_ms": 18,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "muscle1": {
+            "max_ms": 21,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "sedan1": {
+            "max_ms": 25,
+            "over50": [],
+            "excess_ms": 0,
+            "links": 0
+          },
+          "tofu1": {
+            "max_ms": 35,
+            "over50": [],
+            "excess_ms": 1.66,
+            "links": 1
+          }
+        },
+        "mode": 109,
+        "open": 69,
+        "open_links": 11
+      }
+    }
+  }
+}

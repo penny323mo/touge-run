@@ -1,0 +1,141 @@
+{
+  "webkit": {
+    "a1": {
+      "scene": "macau",
+      "source": "guided",
+      "raw_sha256": "9d3d74ee15b9273d46dc677ae963c358f67a1c2300a74c2a319cbc1fdf7bc3ee",
+      "version": "27.2",
+      "canvas": [
+        2532,
+        1170
+      ],
+      "first": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "avg": 59.98,
+      "low1": 43.31,
+      "p95": 20,
+      "p99": 22,
+      "finish": 208416,
+      "frames": 12491,
+      "max": 91,
+      "over50": 1,
+      "host_busy_mean_pct": 77.34,
+      "busy_over90": 81,
+      "swap_out_pages": 0,
+      "wall_hits": 0,
+      "shader_links": 0,
+      "quality_held": true,
+      "pacing_gate": true
+    },
+    "b1": {
+      "scene": "macau",
+      "source": "guided",
+      "raw_sha256": "ee0461e48ea7e40d78c39f9e5b1f46edd69d1cd6811a64b366b88d2c1c8153ce",
+      "version": "27.2",
+      "canvas": [
+        2532,
+        1170
+      ],
+      "first": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "avg": 59.96,
+      "low1": 42.47,
+      "p95": 20,
+      "p99": 22,
+      "finish": 208418,
+      "frames": 12496,
+      "max": 65,
+      "over50": 1,
+      "host_busy_mean_pct": 43.03,
+      "busy_over90": 1,
+      "swap_out_pages": 43088,
+      "wall_hits": 0,
+      "shader_links": 0,
+      "quality_held": true,
+      "pacing_gate": true
+    }
+  },
+  "chromium": {
+    "a1": {
+      "scene": "guiaWet",
+      "source": "guided-resume",
+      "raw_sha256": "20aa715e7e958d0ba621878cd08d1d49f7474029310cdae7d6c43bb580121210",
+      "version": "159.0.8154.6",
+      "canvas": [
+        1688,
+        780
+      ],
+      "first": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "avg": 60.0,
+      "low1": 48.41,
+      "p95": 18.80000001192093,
+      "p99": 20,
+      "finish": 209133,
+      "frames": 12542,
+      "max": 29.30000001192093,
+      "over50": 0,
+      "host_busy_mean_pct": 43.11,
+      "busy_over90": 1,
+      "swap_out_pages": 0,
+      "wall_hits": 0,
+      "shader_links": 0,
+      "quality_held": true,
+      "pacing_gate": true
+    },
+    "b1": {
+      "scene": "guiaWet",
+      "source": "guided",
+      "raw_sha256": "b1a490be8dbe924693d216596b52ebe841a585d1579043db374b288a8ba2c148",
+      "version": "159.0.8154.6",
+      "canvas": [
+        1688,
+        780
+      ],
+      "first": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "avg": 60.0,
+      "low1": 47.49,
+      "p95": 18.899999976158142,
+      "p99": 20.19999998807907,
+      "finish": 209147,
+      "frames": 12541,
+      "max": 42.80000001192093,
+      "over50": 0,
+      "host_busy_mean_pct": 31.09,
+      "busy_over90": 0,
+      "swap_out_pages": 0,
+      "wall_hits": 0,
+      "shader_links": 0,
+      "quality_held": true,
+      "pacing_gate": true
+    }
+  },
+  "resume": {
+    "prior_status": 1,
+    "recovered_status": 0,
+    "remaining_leg_status": 0,
+    "original_assert": "p95 18.899999976158142 != 18.9",
+    "method": "Compare against JS reports rounded to two decimals. Original dt and gate values stay unrounded."
+  }
+}

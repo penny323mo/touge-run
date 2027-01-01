@@ -1,0 +1,6 @@
+{
+  "exit_status": 0,
+  "finished_legs": 40,
+  "timeline": "paired.log",
+  "script": "garage-pacing.cjs"
+}
