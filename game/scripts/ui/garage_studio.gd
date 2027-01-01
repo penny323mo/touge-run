@@ -19,6 +19,12 @@ var _axis := Vector2.ZERO
 var _contact: ShaderMaterial
 var _cast: Variant
 
+enum Sample { PAINT, GLASS, FLOOR, COAT, BAY_PAINT, BAY_GLASS, TRIM, LAMP, SHADOW, DONE }
+var _sample_view: FinishView
+var _next := Sample.PAINT
+var _earliest := 0
+var _swatches := {}
+
 
 func setup(road: Node3D, world: WorldEnvironment, key: DirectionalLight3D, rim: DirectionalLight3D, road_frame: Transform3D) -> void:
 	name = "PhotoBay"
@@ -105,6 +111,8 @@ func retain_finishes(id: String, holder: Node3D) -> void:
 			if mat != null and not saved.has(mat):
 				saved.append(mat)
 	_finishes[family] = saved
+	if family == "fleet" and _next == Sample.DONE:
+		_swatches.clear()
 
 
 func set_active(value: bool, table: Node3D) -> void:
@@ -175,3 +183,117 @@ func fit(holder: Node3D) -> void:
 			light.set_shader_parameter("cavity", mat.vertex_color_use_as_albedo)
 			_passes[mat] = coat
 			mat.next_pass = light
+
+
+func _ready() -> void:
+	set_process(false)
+
+
+## WebGL links a new group of programs on first draw of each finish.
+## Spread those first draws over quiet menu frames. Never hold a page,
+## select a car or request a pack to prepare a finish.
+func browse(active: bool) -> void:
+	if not active or _next == Sample.DONE:
+		_stop_sampling()
+		return
+	postpone()
+	set_process(true)
+
+
+func postpone() -> void:
+	_earliest = Engine.get_process_frames() + 9
+
+
+func _stop_sampling() -> void:
+	set_process(false)
+	if _next == Sample.DONE and _finishes.has("fleet"):
+		_swatches.clear()
+	if _sample_view != null:
+		_sample_view.queue_free()
+		_sample_view = null
+
+
+func _sample(index: Sample) -> Material:
+	if index <= Sample.GLASS:
+		if _finishes.has("fleet"):
+			return null
+		return _swatch("White" if index == Sample.PAINT else "Windows")
+	if visible:
+		return null  # The actual room is already drawing these passes.
+	if _bay == null:
+		_build()
+	match index:
+		Sample.FLOOR:
+			return _floor
+		Sample.COAT:
+			var sheen := ShaderMaterial.new()
+			sheen.shader = preload("res://game/assets/shaders/garage_coat.gdshader")
+			return sheen
+		Sample.BAY_PAINT, Sample.BAY_GLASS:
+			# The outdoor pass may have been skipped or interrupted by a
+			# car download. Always resolve the indoor material independently.
+			return _swatch("White" if index == Sample.BAY_PAINT else "Windows")
+		Sample.TRIM:
+			# The bundled GT already draws both opaque trim and emissive
+			# lamps on the road. Only their indoor variants are cold.
+			return _swatch("Tyre")
+		Sample.LAMP:
+			return _swatch("LampGlass")
+		Sample.SHADOW:
+			var contact := ShaderMaterial.new()
+			contact.shader = preload("res://game/assets/shaders/blob_shadow.gdshader")
+			return contact
+	return null
+
+
+func _swatch(kind: String) -> Material:
+	if _swatches.has(kind):
+		return _swatches[kind]
+	var source := StandardMaterial3D.new()
+	source.resource_name = kind
+	var finish := CarVisualBuilder._prepared_material(self, source, Color.WHITE, "coupe")
+	finish.next_pass = null  # The coat is a separate draw.
+	_swatches[kind] = finish
+	return finish
+
+
+func _process(_delta: float) -> void:
+	if _next == Sample.DONE:
+		_stop_sampling()
+		return
+	if Engine.get_process_frames() < _earliest:
+		return
+	var index := _next
+	_next = (_next + 1) as Sample
+	var material := _sample(index)
+	if material == null:
+		return
+	if _sample_view == null:
+		_sample_view = FinishView.new()
+		_sample_view.msaa_3d = get_viewport().msaa_3d
+		get_viewport().add_child(_sample_view)
+	_sample_view.draw_once(material, _day if index <= Sample.GLASS and not visible else _bay)
+	_earliest = Engine.get_process_frames() + 4
+
+
+class FinishView extends SubViewport:
+	var camera := Camera3D.new()
+	var tile := MeshInstance3D.new()
+
+	func _ready() -> void:
+		size = Vector2i(4, 4)
+		render_target_update_mode = UPDATE_DISABLED
+		# Share the stage's directional lights to match their shader variants.
+		# The two cameras cannot see each other's geometry.
+		camera.position = Vector3(0, -10000, 0)
+		camera.far = 2.0
+		add_child(camera)
+		tile.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		tile.mesh = QuadMesh.new()
+		tile.position.z = -1.0
+		camera.add_child(tile)
+
+	func draw_once(finish: Material, light: Environment) -> void:
+		camera.environment = light
+		tile.material_override = finish
+		render_target_update_mode = UPDATE_ONCE

@@ -26,6 +26,10 @@ function instrument(detail) {
       'getProgramParameter',
       'getProgramInfoLog',
       'getShaderParameter',
+      'getUniformLocation',
+      'getActiveUniform',
+      'getAttribLocation',
+      'getUniformBlockIndex',
       'bufferData',
       'bufferSubData',
       'useProgram',
@@ -83,10 +87,12 @@ async function run(name) {
   const chromiumMode = name.includes('chromium'),
     regular = name.includes('menu'),
     firstOnly = name.endsWith('-first'),
-    bundled = name.endsWith('-gt'),
+    quick = name.split('-').includes('quick'),
+    bundled = name.split('-').includes('gt'),
     detail = process.env.DETAIL === '1',
     large = name.includes('desktop')
   assert(!(regular && bundled))
+  assert(!quick || (firstOnly && regular))
   const b = await (chromiumMode ? chromium.launch({ channel: 'chromium' }) : webkit.launch())
   const viewport = large ? { width: 1280, height: 720 } : { width: 844, height: 390 }
   const manifest = await (await fetch(new URL('BUILD_MANIFEST.json', base))).json()
@@ -97,6 +103,7 @@ async function run(name) {
     entry: regular ? 'menu' : bundled ? 'gt' : 'coupe',
     detail,
     firstOnly,
+    quick,
     browser: b.version(),
     runs: [],
     errors: [],
@@ -120,6 +127,7 @@ async function run(name) {
   })
   try {
     await p.addInitScript(instrument, detail)
+    if (detail) await p.addInitScript(require('./garage-programs.cjs'))
     const tap = async (x, y) =>
       large ? p.mouse.click(x, y) : p.touchscreen.tap(Math.round(x * scale), Math.round(y * scale))
     await p.goto(base + (regular ? '?lang=zh' : '?lang=zh&garage=' + report.entry), {
@@ -139,11 +147,11 @@ async function run(name) {
             requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))),
           ),
       )
-      await p.waitForTimeout(ms)
+      if (!quick || !['mode', 'select-coupe'].includes(id)) await p.waitForTimeout(ms)
       report.runs.push({ id, t })
     }
     if (regular) {
-      await p.waitForTimeout(900)
+      if (!quick) await p.waitForTimeout(900)
       await check('mode', w / 2 - 199, 228, 920)
       const width = Math.min(500, Math.max(400, w * 0.36))
       await check('select-coupe', w - 28 - width * 0.25, 215, 1550)
@@ -156,8 +164,8 @@ async function run(name) {
     }
     await check('orbit', 563, 660)
     const cars = cycleFrom(bundled ? 'gt' : 'coupe')
-    report.order = [...cars]
     if (firstOnly) cars.splice(cars.indexOf('tofu') + 1)
+    report.order = [...cars]
     const roomX = w - (bundled ? 268 : 457)
     for (let lap = 1; lap <= 2; lap++) {
       for (const car of cars) await check(car + lap, w - 58, 360)
@@ -166,6 +174,7 @@ async function run(name) {
       await check('bay' + lap, roomX, 38, 900)
     }
     Object.assign(report, await p.evaluate(() => window.garageTrace()))
+    if (detail) report.programs = await p.evaluate(() => window.garagePrograms())
     report.packsTiming = await p.evaluate(() =>
       performance
         .getEntriesByType('resource')
@@ -202,6 +211,7 @@ async function run(name) {
           car,
         )
     assert.deepEqual(report.errors, [])
+    if (quick) await p.screenshot({ path: path.join(dir, name + '.png'), scale: 'css' })
   } finally {
     await b.close()
   }

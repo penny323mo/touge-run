@@ -869,6 +869,8 @@ func set_page(p: int) -> void:
 			link.leave()
 		link.watch(GameConfig.online and page == Page.LOBBY and not link.is_open())
 	GameConfig.menu_page = page
+	if OS.has_feature("web"):
+		_bay.browse(page == Page.MODE or page == Page.CAR)
 	for b: Button in _track_buttons:
 		b.visible = page == Page.COURSE
 	_random_button.visible = page == Page.COURSE
@@ -1989,6 +1991,8 @@ func _on_start() -> void:
 		if GameConfig.rally:
 			var seed_text := web.query_param("seed") if not GameConfig.query_applied else ""
 			GameConfig.rally_seed = seed_text.to_int() if seed_text.is_valid_int() else randi_range(1, 999999)
+	if _bay != null:
+		_bay.browse(false)
 	GameConfig.menu_page = Page.MAIN      # coming back from the race lands on the main menu
 	GameConfig.start_pressed_ms = Time.get_ticks_msec()
 	# Show the loading card first: the course build below blocks for seconds on a phone.
@@ -2002,6 +2006,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if get_tree().root.has_node(LoadingOverlay.NODE_NAME):
 		return
+	if _bay != null and _bay.is_processing() and (event.is_pressed() or event is InputEventScreenDrag or (event is InputEventMouseMotion and event.button_mask != 0)):
+		_bay.postpone()
 	# Title screen: any tap, click or key goes on.
 	if page != Page.TITLE:
 		return

@@ -313,6 +313,50 @@ func _check_studio_controls(menu: Control) -> void:
 	menu.call("_layout")
 
 
+func _check_finish_view(menu: Control, bay: GarageStudio, model: Node3D) -> void:
+	var selection := GameConfig.car_id
+	var holder := model.get_child_count()
+	var scene := bay._world.environment
+	var preview := bay.get_viewport().get_camera_3d()
+	bay.browse(true)
+	bay._process(0.016)
+	_check(bay.is_processing() and bay._sample_view == null, "opening the selector leaves the first frames to the player")
+	bay._earliest = 0
+	var drag := InputEventScreenDrag.new()
+	menu.call("_input", drag)
+	bay._process(0.016)
+	_check(bay._next == GarageStudio.Sample.PAINT, "dragging a car defers preparation")
+	for i in 4:
+		bay._earliest = 0
+		bay._process(0.016)
+	var sample := bay._sample_view
+	_check(sample != null and sample.get_parent() == bay.get_viewport(), "use the existing preview light rig")
+	_check(sample != null and sample.get_camera_3d() == sample.camera and preview == bay.get_viewport().get_camera_3d(), "preparing a finish keeps the player's camera")
+	_check(GameConfig.car_id == selection and model.get_child_count() == holder and not bay.visible and bay._world.environment == scene, "preparation leaves the showroom, room and selected car unchanged")
+	bay.browse(false)
+	_check(not bay.is_processing() and bay._sample_view == null and sample != null and sample.is_queued_for_deletion(), "leaving the selector releases the offscreen target")
+	# Load a real fleet car between outdoor paint and indoor glass.
+	# This releases both temporary finishes before the room draws them.
+	var coupe := CarCatalog.get_def("coupe")
+	var parked := Node3D.new()
+	CarVisualBuilder.build_visual(parked, CarCatalog.make_spec(coupe), CarCatalog.player_look(coupe))
+	bay.retain_finishes("coupe", parked)
+	parked.free()
+	bay.browse(true)
+	for kind in ["paint", "glass"]:
+		bay._earliest = 0
+		bay._process(0.016)
+		var view := bay._sample_view
+		var mat := view.tile.material_override as StandardMaterial3D if view != null else null
+		var drawn := mat != null and view.camera.environment == bay._bay
+		_check(drawn and (mat.clearcoat_enabled if kind == "paint" else mat.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA), "finish a partial room preview after loading " + kind)
+	for i in 5:
+		bay._earliest = 0
+		bay._process(0.016)
+	bay.browse(true)
+	_check(not bay.is_processing() and bay._sample_view == null and bay._next == GarageStudio.Sample.DONE, "finishes are prepared once per visit, without restarting on the next page")
+
+
 func _check_inspector(menu: Control, pages: Dictionary) -> void:
 	var orbit: GarageOrbit = menu.get("_orbit")
 	var camera: Camera3D = menu.get("_cam")
@@ -325,6 +369,7 @@ func _check_inspector(menu: Control, pages: Dictionary) -> void:
 	var room: Button = menu.get("_bay_button")
 	var detail: Button = menu.get("_detail_button")
 	var selected: int = menu.get("_car_i")
+	_check_finish_view(menu, bay, model)
 	var before := model.basis
 	var prefs := [GameConfig.track_id, GameConfig.mode_index(), ControlPrefs.steer_level, ControlPrefs.brake_level]
 	_check(not orbit.enlarged and orbit.visible and zoom.visible and not orbit.manual, "car preview starts in parked view")
