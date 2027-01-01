@@ -1,0 +1,97 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "views": [
+    {
+      "width": 390,
+      "scroll": 390,
+      "heading": "日本橋 · 野村舊館",
+      "x": 16,
+      "y": 133.734375,
+      "w": 358,
+      "h": 165.4375,
+      "images": [
+        "tokyo/0b9b7baea820f1cff859.png",
+        "tokyo/82f42e643744e0af2aab.png"
+      ],
+      "cut": 76,
+      "original": "tokyo/0b9b7baea820f1cff859.png"
+    },
+    {
+      "width": 320,
+      "scroll": 320,
+      "heading": "日本橋 · 野村舊館",
+      "x": 16,
+      "y": 176.1875,
+      "w": 288,
+      "h": 133.078125,
+      "images": [
+        "tokyo/0b9b7baea820f1cff859.png",
+        "tokyo/82f42e643744e0af2aab.png"
+      ],
+      "cut": 76,
+      "original": "tokyo/0b9b7baea820f1cff859.png"
+    },
+    {
+      "width": 568,
+      "scroll": 568,
+      "heading": "日本橋 · 野村舊館",
+      "x": 16,
+      "y": 32.609375,
+      "w": 378,
+      "h": 174.671875,
+      "images": [
+        "tokyo/0b9b7baea820f1cff859.png",
+        "tokyo/82f42e643744e0af2aab.png"
+      ],
+      "cut": 76,
+      "original": "tokyo/0b9b7baea820f1cff859.png"
+    },
+    {
+      "width": 844,
+      "scroll": 844,
+      "heading": "日本橋 · 野村舊館",
+      "x": 16,
+      "y": 5,
+      "w": 654,
+      "h": 302.21875,
+      "images": [
+        "tokyo/0b9b7baea820f1cff859.png",
+        "tokyo/82f42e643744e0af2aab.png"
+      ],
+      "cut": 76,
+      "original": "tokyo/0b9b7baea820f1cff859.png"
+    }
+  ],
+  "loaded": [
+    "/touge-run/tokyo/82f42e643744e0af2aab.png",
+    "/touge-run/tokyo/0b9b7baea820f1cff859.png",
+    "/touge-run/tokyo/af57498e827b10f9dc4f.png",
+    "/touge-run/tokyo/1d3618aefc0eaa108460.png",
+    "/touge-run/tokyo/96af4014b9e43d4a50aa.png",
+    "/touge-run/tokyo/4c88a0a4e064b29cf0af.png",
+    "/touge-run/tokyo/e5cda647b84b4b34dd41.png",
+    "/touge-run/tokyo/f97b7c816550886e91ce.png",
+    "/touge-run/tokyo/fec92bde0c79b7d8e651.png",
+    "/touge-run/tokyo/a19cf70082643a701bc8.png",
+    "/touge-run/tokyo/4b954f67c114b207fdb3.png",
+    "/touge-run/tokyo/4bfaa66ce812643cb07c.png",
+    "/touge-run/tokyo/68eb7baf68a9bd4979ed.png",
+    "/touge-run/tokyo/fa584b5c2d0452c4a574.png",
+    "/touge-run/tokyo/6152c2732034422a28ea.png",
+    "/touge-run/tokyo/a93300c5e283469600f2.png",
+    "/touge-run/tokyo/67f450f0a9ea966646b5.png",
+    "/touge-run/tokyo/683518a5808bad2424f1.png",
+    "/touge-run/tokyo/36b31dadfacb829bb010.png",
+    "/touge-run/tokyo/7d56306fd2f0498c2764.png",
+    "/touge-run/tokyo/e3a2c72c9c15a4b1ca55.png",
+    "/touge-run/tokyo/87511ca3505709878cdd.png",
+    "/touge-run/tokyo/810b04dcd1b09abf6eb5.png",
+    "/touge-run/tokyo/6b08a2a594cf5f005592.png",
+    "/touge-run/tokyo/384e5bfaeeaff508eca7.png",
+    "/touge-run/tokyo/a755753c93f027d1092d.png",
+    "/touge-run/tokyo/65ad2593ff4792cd8903.png",
+    "/touge-run/tokyo/c03b50ec5062947f0e3c.png"
+  ],
+  "errors": []
+}

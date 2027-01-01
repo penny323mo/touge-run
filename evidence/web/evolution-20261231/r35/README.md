@@ -89,3 +89,9 @@
 * [pair](pair/result.json) 及 [check](check/result.json) 測過分散材質準備。WebKit 一般開房由 184 降至 50.5 毫秒，但第二組快按由 246.5 升到 288 毫秒，累積超時亦由 353.3 升至 445.8 毫秒。[早期直接開房](early/)及[個別時段](sessions.json)保存調查過程。沒有以此版本發佈。
 * [release](release/result.json)、[after](after/)、[pixels](pixels.json) 及 [recovery](recovery/) 是下一次**被淘汰**的網頁預覽 `5b0cd746`。名稱只指匯出模式。它容許用戶先在原處轉車，稍後再顯示室內光照。即使 WebKit 一般開房的最長幀由 362.5 降到 79 毫秒，按模式前的停頓卻由 18.5 增到 200.5 毫秒。整段累積超時由 779.25 增到 828.6 毫秒。快按至[地台首次繪製](room.json)由 111.5 增到 292.5 毫秒。[未完成輪次](incomplete/)及[伺服器排查](trace.json)另列，沒有拼入完成的 ABBA 樣本。
 * [before](before/) 是兩次比較共用的 R34 相片。正式候選 `6c88e360` 的數據全部在 [draw](draw/) 內。首次覆核指出地台無法證明車身出現，現改以獨立的車漆及玻璃檢查補充。「下一次網頁回呼」只反映瀏覽器再有機會繪圖，不能當成面板顯示時間。
+
+## GitHub Pages 回讀
+
+已發佈遊戲 `6c88e360`，部署時 [main](pages/remote-refs.txt) 為 `eea04bb0`，[Pages 97c0bc11](https://github.com/penny323mo/touge-run/actions/runs/53086204876) 於 2027-01-01 04:08:01 UTC 完成。共 [497 個 HTTP 回應](pages/http.json) 與本機發佈包逐檔一致，包括 [manifest](pages/manifest.json) 和 SHA256SUMS，不包括部署標記 .nojekyll。[切換前開啟的 R34 分頁](pages/handoff/handoff.json) 仍可使用對應舊包在澳門起步至 44.05 km/h。
+
+[四條特別路線](pages/special_launch/)從線上選單進入並起步至 42.15 至 44.4 km/h，另在[觸控模擬](pages/touch/)實際按暫停、改輔助線、恢復、重開、開跑和復原設定。[Grand Prix 澳門及 Formula 首都高](pages/test_drives/)各載入一個對應的車包和路線包。[車庫四種闊度](pages/garage_day/)、[首都高相簿](pages/tokyo_stills/)、[實際開車](pages/home/)均另存畫面及資料。這組線上結果只驗證交付及指定操作。完整圈幀距仍以本機同機比較為準，實體 iPhone 未驗。
