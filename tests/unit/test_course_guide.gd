@@ -93,6 +93,20 @@ func test_guide_stays_clear_of_cues_on_phone_and_tablet() -> void:
 				check(not box.intersects(Hud.cue_rect(vp, true, inset, inset, message)), "corner directions have priority")
 
 
+func test_desktop_guide_leaves_the_car_and_instruments_clear() -> void:
+	for screen: Vector2 in [Vector2(640, 480), Vector2(560, 540), Vector2(720, 920), Vector2(1280, 720), Vector2(1920, 810)]:
+		# The HUD uses the expanded canvas. A CSS pixel is not a reference unit.
+		var ref := Vector2(ScreenFit.ref_size(screen.x, screen.y))
+		var vp := screen / minf(screen.x / ref.x, screen.y / ref.y)
+		for english: bool in [false, true]:
+			var box := Hud.guide_rect(vp, false, 0., 0., english)
+			check(box.end.x <= vp.x / 3., "clear of the chase car at %s" % screen)
+			check(not box.intersects(Rect2(26, vp.y - 236, 200, 200)), "map stays readable")
+			check(not box.intersects(Rect2(vp.x - 320, vp.y - 186, 300, 162)), "speed and gear stay readable")
+			check(box.position.y > 300. and box.end.y <= vp.y, "below timing and on screen")
+			check(not box.intersects(Hud.cue_rect(vp, false, 0, 0, true)), "clear of corner advice")
+
+
 func test_survey_zero_and_the_finish_extension_in_both_directions() -> void:
 	for track: Dictionary in TrackCatalog.SPECIAL:
 		var road := TrackCatalog.build_path(track)

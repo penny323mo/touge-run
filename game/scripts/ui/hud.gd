@@ -1482,6 +1482,10 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 static func guide_rect(vp: Vector2, touch: bool, left: float, right: float, english: bool) -> Rect2:
 	var w := 244.0 if english else 208.0
 	if not touch:
+		# Keep the centre third clear for the car on compact desktops.
+		# The desktop map has an unused strip above it below the splits.
+		if 234.0 + w > vp.x / 3.0:
+			return Rect2(26, vp.y - 342, w, 98)
 		return Rect2(234, vp.y - 236, w, 98)
 	if vp.x - left - right < 1110.0:
 		return Rect2(left + 22, 274, w, 98)
