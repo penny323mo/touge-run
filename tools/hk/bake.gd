@@ -103,13 +103,18 @@ func _woods(filename: String, key: String, shrubs: bool) -> void:
 		failed = true
 		push_error("Missing tree field")
 		return
-	var lib := load(Grove.LIBRARY) as MeshLibrary
-	var bounds := lib.get_item_mesh(Grove.CROWN).get_aabb()
-	if shrubs:
+	var field := TreeField.new()
+	var twisk := key.begins_with("res://game/assets/models/trk17_")
+	var bounds: AABB
+	if twisk:
+		field.mesh = preload("res://tools/hk/twisk/foliage.gd").new().build(shrubs)
+		bounds = field.mesh.get_aabb()
+	elif shrubs:
 		bounds = (load("res://game/assets/models/trk01_bushes.res") as TreeField).mesh.get_aabb()
+	else:
+		bounds = (load(Grove.LIBRARY) as MeshLibrary).get_item_mesh(Grove.CROWN).get_aabb()
 	var spread := maxf(bounds.size.x,bounds.size.z)
 	print("Crown ",bounds," width ",spread)
-	var field := TreeField.new()
 	while not f.eof_reached():
 		var row := f.get_csv_line()
 		if row.size() == 1 and row[0].is_empty():
@@ -121,7 +126,10 @@ func _woods(filename: String, key: String, shrubs: bool) -> void:
 		var height := row[3].to_float()/bounds.size.y
 		var width := row[4].to_float()/spread
 		var base := Vector3(row[0].to_float(), row[1].to_float()-bounds.position.y*height, row[2].to_float())
-		if shrubs:
+		if shrubs and twisk:
+			# Ground the common fork under the downhill side of the fan.
+			base.y -= minf(.29,.14*row[3].to_float())
+		elif shrubs:
 			# The crossed foliage image has a transparent lower margin.
 			base.y -= .34*row[3].to_float()
 		else:

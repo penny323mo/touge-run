@@ -70,7 +70,8 @@ struct Canopy {
         rgba.resize(width * height * 4);
         in.in.read(reinterpret_cast<char*>(rgba.data()),rgba.size());
         auto count = in.read<uint32_t>();
-        if(count != 4)throw std::runtime_error("Unexpected grove size");
+        // A Hong Kong export appends the subtropical crown to the four shared forms.
+        if(count != 4 && count != 5)throw std::runtime_error("Unexpected grove size");
         models.resize(count);
         for(auto &m: models) {
             auto nv=in.read<uint32_t>(),ni=in.read<uint32_t>();

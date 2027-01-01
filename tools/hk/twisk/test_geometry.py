@@ -1,5 +1,6 @@
 """Small adversarial geometry tests, independent of the large survey batch."""
 from pathlib import Path
+from types import SimpleNamespace
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -8,7 +9,8 @@ import shapely as sh
 
 from earthworks import keyed_edge
 from geo import Road, xyz
-from landscape import Ground, triangulate
+from landscape import Ground, terrain_arrays, triangulate
+import cuttings
 from model import Mesh, UP, save_arrays
 from verify import check_objects, check_trees, exact_clearance, inspect_layer
 from woodland import root_flares, save_trees
@@ -30,6 +32,51 @@ class GeometryTests(unittest.TestCase):
         self.road = Road(self.csv)
         panels = self.road.panels(.75)
         self.corridor = sh.STRtree(sh.polygons(panels[:,:,[0,2]]))
+
+    def test_c362_drain_bench_and_upper_batter(self):
+        s = np.full(5,72.)
+        foot,rise,tread,first = cuttings.section(s)
+        knee = first[0]*cuttings.RUN
+        top = knee+tread[0]
+        x = foot + np.array([knee,knee+.20,top-.20,top,rise[0]*cuttings.RUN+tread[0]])
+        self.assertTrue(1.8 < tread[0] < 2.5)
+        frame = self.road.frame(s)
+        height = cuttings.grade(self.road,frame.y.copy(),s,x+frame.w)-frame.y
+        np.testing.assert_allclose(height[[0,3]],np.array([.21,.294])+first[0],atol=.001)
+        self.assertTrue(0. < height[2]-height[1] < .09)
+        self.assertTrue(15. < height[4] < 17.1)
+        bare,net = cuttings.exposure(s,x,x+frame.w).T
+        self.assertTrue(np.all(bare[:4]>.99))
+        self.assertEqual(net[0],0.)
+        self.assertGreater(net[3],.2)
+
+    def test_cut_cannot_regrade_pavement_opposite_bank_or_next_site(self):
+        s = np.array([30.,100.,78.,78.,78.,78.,186.])
+        frame = self.road.frame(s)
+        off = np.array([8.,-8.,0.,1.8,3.7,31.,7.])
+        original = np.linspace(18.,20.,len(s))
+        np.testing.assert_array_equal(cuttings.grade(self.road,original.copy(),s,off),original)
+        np.testing.assert_array_equal(cuttings.exposure(s,abs(off)-frame.w,off),np.zeros((len(s),2)))
+
+    def test_rock_and_grass_share_continuous_inputs(self):
+        # A flat triangle abutting a steep incline. The two common
+        # coordinates must keep identical shading despite different IDs.
+        xx = np.array([[10.,0.],[10.,1.],[9.,0.],[11.,0.]])
+        yy = np.array([12.,12.,12.,18.])
+        ground = Ground(xyz(xx,yy),np.array([[0,1,2],[0,3,1]],dtype=np.int32))
+        empty = sh.Polygon()
+        sites = SimpleNamespace(works=SimpleNamespace(chutes=empty),pavilions=[],
+            exit=np.array([0.,-100.]),branches=empty,island=empty,feeder=empty,
+            verge=lambda *args: empty)
+        s = np.full(4,72.)
+        layers = dict(terrain_arrays(ground,self.road,sites,s,xx[:,0]))
+        a = layers["terrain"]
+        self.assertEqual(set(a["c"][:,3]),{1,2})
+        for p in ground.p[:2]:
+            ij = np.flatnonzero((a["p"]==p).all(axis=1))
+            self.assertEqual(len(ij),2)
+            for v in [a["n"],a["uv"],a["c"][:,:3]]:
+                np.testing.assert_allclose(*v[ij],atol=1e-7)
 
     def test_middle_of_road_can_fail_even_when_all_four_corners_pass(self):
         self.assertEqual(exact_clearance(floor(),self.road,.75)["min_m"],.3)

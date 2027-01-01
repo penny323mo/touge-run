@@ -391,6 +391,11 @@ func _ready() -> void:
 	add_child(perf)
 	web.interrupted.connect(_on_interrupted)
 	_add_car_lights()
+	if _headlight != null and scenery != null and scenery.has_meta("twisk_beam_receiver"):
+		# Sample after suspension and steering, including a paused view.
+		var foliage: ShaderMaterial = scenery.get_meta("twisk_beam_receiver")
+		foliage.set_shader_parameter("beam_reach", _headlight.spot_range)
+		RenderingServer.frame_pre_draw.connect(_light_verge.bind(foliage))
 	var orbit := web.query_param("orbit")
 	if orbit.is_valid_float():
 		camera.orbit_deg = orbit.to_float()
@@ -910,6 +915,8 @@ func _build_environment() -> void:
 		env.fog_depth_end = 5250. if harbour else 3220.
 		env.fog_density = .91
 		env.fog_depth_curve = .72 if harbour else .81
+		if track_def.get("hong_kong",false) and not harbour and not theme.fill_light:
+			env.ambient_light_energy *= 1.23 if theme.golden_hour else 1.3
 		if theme.get("rain",false):
 			env.fog_depth_end *= .39
 			env.fog_depth_curve = .61
@@ -1112,6 +1119,20 @@ func _car_contact(dt: float) -> void:
 	var dv := (right * a.x + fwd * a.y) * dt
 	rival.nudge(dv)
 	car.nudge(-dv)
+
+
+## Unshaded leaves cannot receive the spotlight directly. Share its actual
+## pose and energy with the survey canopy only while this scene is alive.
+func _light_verge(foliage: ShaderMaterial) -> void:
+	if not is_inside_tree() or not is_instance_valid(_headlight):
+		return
+	var pose := _headlight.global_transform
+	var p := pose.origin
+	var aim := -pose.basis.z.normalized()
+	var power := _headlight.light_energy if _headlight.is_visible_in_tree() else 0.0
+	foliage.set_shader_parameter("beam_lens", Vector4(p.x,p.y,p.z,power))
+	foliage.set_shader_parameter("beam_up", pose.basis.y.normalized())
+	foliage.set_shader_parameter("beam_axis", Vector4(aim.x,aim.y,aim.z,cos(deg_to_rad(_headlight.spot_angle))))
 
 
 ## One shared beam for the two headlamps. On unlit stages a soft cool bounce reveals the car.

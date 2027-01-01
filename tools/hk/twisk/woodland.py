@@ -5,6 +5,8 @@ import csv
 import numpy as np
 import shapely as sh
 
+import cuttings
+from forest_edge import registered_edge
 from geo import local, rows, smooth, unit
 from landscape import waves
 
@@ -144,9 +146,11 @@ def trees(road, ground, sites, study):
                                     rng.uniform(.74,.95),rng.uniform(.81,.98),rng.uniform(.6,.85)])
     if nursery:
         out = np.vstack([out,nursery])
+    out,register = registered_edge(road,ground,exclusion,walls,out)
     chainage,side = road.closest(out[:,[0,2]])
     limits = np.interp(chainage,road.s,road.w)
-    metrics = {"trees":len(out), "young_trees":int(np.sum(brush[idx])),
+    # young_trees counts the original short-tree seeds before substitution.
+    metrics = {"trees":len(out), "register":register, "young_trees":int(np.sum(brush[idx])),
                "within_15m_of_edge":int(np.sum(abs(side)-limits<=15)),
                "median_width_m":round(float(np.median(out[:,4])),2),
                "left":int(np.sum(side<0)), "right":int(np.sum(side>0)),
@@ -319,7 +323,56 @@ def understory(road,ground,sites,canopy):
         keep.append(k)
     idx = np.array(keep[:13900],dtype=int)
     out = np.column_stack([q[:,0],y,q[:,1],height,width,rng.uniform(0,2*np.pi,size),tint])[idx]
-    stats = {"shrubs":len(out),"median_height_m":round(float(np.median(height[idx])),2),
-             "within_8m_of_edge":int(np.sum(gap[idx]<8)),
-             "route_counts_per_km":np.bincount((s[idx]/1000).astype(int),minlength=12).tolist()}
-    return out[np.argsort(s[idx],kind="stable")],stats
+    return out[np.argsort(s[idx],kind="stable")]
+
+
+def bench_scrub(road,ground,sites,canopy,shrubs):
+    """Sporadic shrubs rooted on the berm, not a hedge on a steep cut.
+
+    GEO report 200 plates 4, 5, 12 and 13. Keep the remediated face mostly
+    bare, and the 200 mm channel on the inside of the tread unobstructed.
+    """
+    roots = shrubs[:,[0,2]]
+    s,off = road.closest(roots)
+    gap = off-road.frame(s).w
+    foot,_,_,first = cuttings.section(s)
+    lower = (s>53.)&(s<129.)&(gap>foot+.35)&(gap<foot+first*cuttings.RUN-.52)
+    # Retain an occasional small isolated clump in a rock crevice.
+    thin = lower & (np.sin(2.31*s)<-.74)
+    shrubs[thin,3:5] *= .58
+    retained = shrubs[~lower|thin]
+    rng = np.random.default_rng(362200)
+    groups = [(54,57),(63,70),(73,75),(82,85),(90,102),(106,112),(114,125),(126,129)]
+    ts = np.hstack([rng.uniform(left,right,int((right-left)*2.75)) for left,right in groups])
+    frame = road.frame(ts)
+    foot,_,_,knee = cuttings.section(ts)
+    pts = frame.at(frame.w+foot+knee*cuttings.RUN+rng.uniform(.04,.58,len(ts)))
+    y,normal = ground.sample(pts,normals=True)
+    occupied = sh.STRtree(sites.clear)
+    coords = sh.points(pts)
+    free = sh.distance(coords,occupied.geometries[occupied.nearest(coords)])
+    thicket = retained[:,[0,2]]
+    trunks = canopy[:,[0,2]]
+    added = []
+    for j,p in enumerate(pts):
+        w = rng.uniform(1.06,2.18)
+        h = w*rng.uniform(.38,.79)
+        if normal[j,1]<.52 or free[j]<.63*w+.15:
+            continue
+        if np.any(np.linalg.norm(thicket-p,axis=1)<.23*(w+retained[:,4])+.15):
+            continue
+        if np.any(np.linalg.norm(trunks-p,axis=1)<.61+.042*canopy[:,4]):
+            continue
+        if any(np.hypot(p[0]-u[0],p[1]-u[2])<.235*(w+u[4])+.17 for u in added):
+            continue
+        tint = rng.uniform(.66,.97)
+        added.append([p[0],y[j],p[1],h,w,rng.uniform(0.,2*np.pi),tint,.73+.21*tint,.67])
+    if len(added)<16:
+        raise ValueError("Lost berm shrubs")
+    combined = np.vstack([retained,added])
+    s,off = road.closest(combined[:,[0,2]])
+    stats = {"shrubs":len(combined),"median_height_m":round(float(np.median(combined[:,3])),2),
+             "within_8m_of_edge":int(np.sum(abs(off)-road.frame(s).w<8)),
+             "route_counts_per_km":np.bincount((s/1000).astype(int),minlength=12).tolist(),
+             "on_berm":len(added),"removed_on_batter":len(shrubs)-len(retained)}
+    return combined[np.argsort(s,kind="stable")],stats

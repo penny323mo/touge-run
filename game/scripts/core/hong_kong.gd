@@ -58,6 +58,9 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 		# Match the opposite carriageway to the active road material.
 		ground.set_shader_parameter("carriageway", road.get_shader_parameter("albedo_tex"))
 		ground.set_shader_parameter("asphalt_tint", road.get_shader_parameter("albedo_tint"))
+	else:
+		ground.set_shader_parameter("bedrock", _slope_texture(prefix+"granite.res"))
+		ground.set_shader_parameter("woodland", _slope_texture(prefix+"canopy.res"))
 	warm.append(Scenery.layer(track, prefix, "terrain", ground, 1320.0 if city else 2400.0))
 	Scenery.layer(track, prefix, "hills", ground, 6400.0 if city else 3450.0)
 	var shell := Scenery.facade_material(track, theme, city)
@@ -77,14 +80,62 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 		canopy.set_shader_parameter("harbour_lamps", lamps)
 	var materials := [canopy, road]
 	if not city:
-		var brush := (load(prefix+"understory.res") as TreeField).duplicate() as TreeField
-		brush.mesh = (load("res://game/assets/models/trk01_bushes.res") as TreeField).mesh
-		var small := TrackBuilder._cutout(TrackBuilder.ph("imp_island_tree_02.png"), .74, .38, theme)
-		Grove.cells(track,brush,"Understory",small)
+		# The road and the two cars see the same forest openings. Keep
+		# direct sunlight on the separate, grade-aware baked shadow strip.
+		var cover := _slope_texture(prefix+"cover.res")
+		var uv: Vector3 = cover.get_meta("projection")
+		cover.set_meta("leaves", canopy.get_shader_parameter("branch"))
+		cover.set_meta("conifer", false)
+		track.set_meta("crown_map", cover)
+		track.set_meta("crown_uv", uv)
+		road.set_shader_parameter("crown_map", cover)
+		road.set_shader_parameter("crown_uv", uv)
+		canopy.set_shader_parameter("twisk", true)
+		if theme.get("headlight", false):
+			track.set_meta("twisk_beam_receiver", canopy)
+			# The wet road already holds the filtered, mounted lens positions.
+			# Avoid a GPU readback of every MultiMesh transform on startup.
+			if theme.fill_light and theme.lamps_lit and track.has_meta("wet_lighting"):
+				var wet := track.get_meta("wet_lighting") as WetLighting
+				_twisk_lamps(wet.lamps, canopy)
+		var brush := load(prefix+"understory.res") as TreeField
+		Grove.cells(track,brush,"Understory",canopy)
 		warm.append(track.get_node("Understory").get_child(0))
-		materials.append(small)
 	track.set_meta("shutter_materials", materials)
 	track.set_meta("survey_warm", warm)
 	GuiaScenery._road_support(track, path)
 	if city:
 		GuiaScenery._grid(track, path)
+
+
+static func _slope_texture(path: String) -> ImageTexture:
+	var image := load(path) as Image
+	if not image.has_mipmaps():
+		image.generate_mipmaps()
+	var tex := ImageTexture.create_from_image(image)
+	if image.has_meta("projection"):
+		tex.set_meta("projection", image.get_meta("projection"))
+	return tex
+
+
+## One local light field from the mounted lenses, after signs have reserved
+## their clearance. R = falloff, GB = azimuth, A = lens altitude in mPD/512.
+## Extend the border beyond the falloff for bilinear filtering at height.
+static func _twisk_lamps(heads: PackedVector3Array, canopy: ShaderMaterial) -> void:
+	var size := Vector2i(512,1536)
+	var origin := Vector2(-2048.,-6336.)
+	var pitch := 4.25
+	var field := Image.create(size.x,size.y,false,Image.FORMAT_RGBA8)
+	field.fill(Color(0,0,0,0))
+	for lens: Vector3 in heads:
+		var grid := (Vector2(lens.x,lens.z)-origin)/pitch-Vector2(.5,.5)
+		var cell := Vector2i(grid.round())
+		for y in range(maxi(0,cell.y-5),mini(size.y,cell.y+6)):
+			for x in range(maxi(0,cell.x-5),mini(size.x,cell.x+6)):
+				var d := grid-Vector2(x,y)
+				var power := maxf(.005,1.-smoothstep(.6,3.9,d.length()))
+				if power > field.get_pixel(x,y).r:
+					var angle := d.normalized()*.5+Vector2(.5,.5)
+					field.set_pixel(x,y,Color(power,angle.x,angle.y,lens.y/512.))
+	canopy.set_shader_parameter("street_halo",ImageTexture.create_from_image(field))
+	canopy.set_shader_parameter("halo_uv",Vector4(origin.x,origin.y,1./(size.x*pitch),1./(size.y*pitch)))

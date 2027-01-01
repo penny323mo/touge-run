@@ -4,6 +4,7 @@ extends SceneTree
 
 var work := OS.get_environment("TOUGE_SUN_STAGE")
 var error := false
+var twisk_species := -1
 
 
 func _initialize() -> void:
@@ -36,9 +37,15 @@ func _initialize() -> void:
 		file.store_32(image.get_width())
 		file.store_32(image.get_height())
 		file.store_buffer(image.get_data())
-		file.store_32(library.get_item_list().size())
+		var models: Array[Mesh] = []
 		for id in library.get_item_list():
-			var mesh := library.get_item_mesh(id)
+			models.append(library.get_item_mesh(id))
+		if courses.has(TrackCatalog.TWISK):
+			var woods := load("res://game/assets/models/trk17_woods.res") as TreeField
+			twisk_species = models.size()
+			models.append(woods.mesh)
+		file.store_32(models.size())
+		for mesh in models:
 			var arrays := mesh.surface_get_arrays(0)
 			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 			var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
@@ -123,7 +130,7 @@ func _survey(out: FileAccess, key: String) -> void:
 		error = true
 		return
 	out.store_32(grove.instance_count())
-	out.store_32(Grove.CROWN)
+	out.store_32(twisk_species if key == "trk17" else Grove.CROWN)
 	out.store_buffer(grove.transforms.to_byte_array())
 	out.store_32(0) # no second species
 	out.store_32(0) # surveyed roofs come from the triangle groups below

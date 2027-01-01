@@ -2,13 +2,17 @@
 import numpy as np
 import shapely as sh
 
+import cuttings
+
 from earthworks import key
 from geo import ground_heights, smooth, unit, xyz
 
 
-def plan_nodes(road, sites):
+def plan_nodes(road, sites, refine):
     rng = np.random.default_rng(18310)
     nodes = sites.works.nodes()
+    if refine:
+        nodes.append(cuttings.ledges(road))
     # Offset samples can cross one another at a bend. They are sites for one
     # XY triangulation, never independent strips.
     for width,step in ((0,3.),(1.12,2.6),(1.94,2.6),(3.75,2.85),(6.15,3.4),
@@ -97,12 +101,14 @@ class Ground:
         return (y,n) if normals else y
 
 
-def ground_mesh(road, sites, study, wide):
-    xz = plan_nodes(road, sites)
+def ground_mesh(road, sites, study, wide, refine=True):
+    xz = plan_nodes(road, sites, refine)
     s,off = road.closest(xz)
     raw,stats = ground_heights(study, wide, xz, abs(off))
     y = sites.flatten(raw,xz,s,off,road)
     y = sites.works.grade(road,raw,y,xz,s,off)
+    if refine:
+        y = cuttings.grade(road,y,s,off)
     ground = Ground(xyz(xz,y).astype(np.float32), triangulate(xz))
     stats.update(vertices=len(xz),triangles=len(ground.i),
                  range_mPD=[round(float(y.min()),2), round(float(y.max()),2)])
@@ -172,16 +178,15 @@ def terrain_arrays(ground, road, sites, s, off):
     wet = sh.contains_xy(sites.works.chutes,*ground.xz.T)
     terrain_rgb[wet] = stone[wet]*[.51,.60,.63]
     palette = {1:terrain_rgb,2:terrain_rgb,3:shoulder,4:[.20,.35,.37],5:asphalt,7:shoulder}
-    # Split at material seams and steep UV projection planes. Indexed normals
-    # within a continuous surface are shared to avoid a low-poly faceted skyline.
-    uv_axis = np.where((mat==2)&(n[:,1]<.62), np.where(abs(n[:,0])>abs(n[:,2]),1,2),0)
-    codes = mat*3+uv_axis
+    # Twisk uses world coordinates on grass and rock. Both sides of
+    # every material boundary carry the same continuous slope masks.
+    rock = cuttings.exposure(s,gap,off)
     for name,mask in (("terrain",d<=195),("hills",d>195)):
         count = len(p)
-        split, inverse = np.unique(i[mask].astype(np.int64) + codes[mask,None]*count, return_inverse=True)
+        split, inverse = np.unique(i[mask].astype(np.int64) + mat[mask,None]*count, return_inverse=True)
         vert = split % count
         tri = inverse.reshape(-1,3)
-        m,axis = (split//count)//3,(split//count)%3
+        m = split//count
         tint = np.empty((len(split),4))
         for k,colors in palette.items():
             use = m==k
@@ -189,8 +194,8 @@ def terrain_arrays(ground, road, sites, s, off):
         tint[:,3] = m
         coords = p[vert]
         uv = coords[:,[0,2]].copy()
-        for k,projection in ((1,[2,1]),(2,[0,1])):
-            uv[axis==k] = coords[axis==k][:,projection]
+        hill = (m==1)|(m==2)
+        uv[hill] = rock[vert[hill]]
         normal = vertex_normal[vert]
         # At a deep cut, replace only the offending corner with a hard normal.
         bad = np.einsum('ijk,ik->ij',normal[tri],n[mask]) < .14

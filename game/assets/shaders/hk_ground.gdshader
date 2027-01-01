@@ -3,6 +3,7 @@ render_mode cull_disabled;
 #include "guia_light.gdshaderinc"
 #include "horizon.gdshaderinc"
 #include "salisbury.gdshaderinc"
+#include "twisk.gdshaderinc"
 uniform sampler2D paving : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D grass : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D earth : source_color, filter_linear_mipmap, repeat_enable;
@@ -30,9 +31,10 @@ void fragment() {
 	vec3 ray = mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL);
 	int kind = int(round(COLOR.a*255.));
 	vec2 p = wp.xz;
-	// Weight the two cut faces separately. A projected planar texture
-	// stretches into vertical streaks on the steep granite cuttings.
-	vec2 oblique = urban ? p : UV;
+	// Grass and exposed rock share a world footprint on Twisk. The UVs
+	// on these two faces carry the exposure and mesh masks instead.
+	bool hillside = !urban && (kind == 1 || kind == 2);
+	vec2 oblique = hillside ? p + wp.y*vec2(.31,-.74) : p;
 	float shelter = texture(grain,p*.0084).r;
 	float micro = texture(grain,oblique*.099).r;
 	vec3 tint = COLOR.rgb;
@@ -44,7 +46,10 @@ void fragment() {
 	vec2 aggregate_x = dFdx(aggregate_uv);
 	vec2 aggregate_y = dFdy(aggregate_uv);
 	float asphalt_share = 1.;
-	if (kind == 1 || kind == 2) {
+	if (hillside) {
+		surface = twisk_slope(wp,tint,UV,-VERTEX.z,shelter,micro,grassland,dirt,n);
+		NORMAL = mat3(VIEW_MATRIX)*n;
+	} else if (kind == 1 || kind == 2) {
 		float slope = 1.-smoothstep(.2,.74,n.y);
 		float detail = dot(grassland,vec3(.24,.62,.14));
 		float canopy = texture(grain,p*.043+vec2(.52,.25)).r;

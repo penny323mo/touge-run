@@ -85,7 +85,8 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 	GameConfig.reverse = rev
 	GameConfig.car_id = id
 	var wet := OS.get_cmdline_user_args().has("rain")
-	GameConfig.time_of_day = "night" if wet else "day"
+	var dawn := OS.get_cmdline_user_args().has("dawn") and not wet
+	GameConfig.time_of_day = "night" if wet else "dawn" if dawn else "day"
 	GameConfig.weather = "rain" if wet else ""
 	GameConfig.set_mode_index(0)
 	var main: Node3D = load("res://game/scenes/boot/main.tscn").instantiate()
@@ -119,6 +120,21 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 			check(field != null and field==canopy.get_shader_parameter("street_halo"), "shared waterfront lighting")
 		for receiver: ShaderMaterial in [paving,canopy]:
 			check(receiver.get_shader_parameter("harbour_lamps")==wet, "night-only waterfront bounce")
+		check(not track.has_meta("twisk_beam_receiver") and not track.has_meta("crown_map"), "no mountain cover on harbour")
+	else:
+		var grove := track.get_node("TwiskTree").get_child(0) as MultiMeshInstance3D
+		var brush := track.get_node("Understory").get_child(0) as MultiMeshInstance3D
+		var leaves := grove.material_override as ShaderMaterial
+		var earth := (track.get_node("terrain0") as MeshInstance3D).material_override as ShaderMaterial
+		check(leaves.get_shader_parameter("twisk")==true and leaves==brush.material_override, "shared mountain leaf light")
+		check(grove.multimesh.mesh.resource_name=="TwiskBroadleaf" and brush.multimesh.mesh.resource_name=="TwiskBrush", "surveyed broadleaf and understory")
+		for map: String in ["bedrock","woodland"]:
+			check(earth.get_shader_parameter(map) is ImageTexture, "relief "+map)
+		var cover := track.get_meta("crown_map") as Texture2D
+		check(cover!=null and surface.get_shader_parameter("crown_map")==cover and cover.has_meta("leaves"), "crown cover on asphalt and clearcoat")
+		check(track.get_meta("crown_uv")==cover.get_meta("projection") and surface.get_shader_parameter("crown_uv")==track.get_meta("crown_uv"), "same sky projection")
+		check(track.has_meta("twisk_beam_receiver")== (wet or dawn), "player beam at dawn or night")
+		check((leaves.get_shader_parameter("street_halo") is ImageTexture)==wet,"rain-only street lighting")
 	check(track.has_meta("road_sun") != wet, "surveyed sun only in clear daylight")
 	check(track.has_meta("street_roofs")==harbour and track.has_meta("twisk")!=harbour, "one local environment")
 	var poles := track.get_node("LampPoles") as MultiMeshInstance3D
@@ -148,6 +164,23 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 					found = true
 					break
 			check(found and arm.distance_to(((foot+Vector3.UP*lift)+lens)*.5)<.005, "mounted light at mapped position")
+		if not harbour and wet:
+			var leaves: ShaderMaterial = track.get_meta("twisk_beam_receiver")
+			var halo := (leaves.get_shader_parameter("street_halo") as ImageTexture).get_image()
+			var grid: Vector4 = leaves.get_shader_parameter("halo_uv")
+			check((track.get_meta("wet_lighting") as WetLighting).lamps.size()==count, "same mounted lamps on wet road")
+			for i in count:
+				var p := heads.multimesh.get_instance_transform(i).origin
+				var uv := (Vector2(p.x,p.z)-Vector2(grid.x,grid.y))*Vector2(grid.z,grid.w)
+				var pixel := Vector2i((uv*Vector2(halo.get_size())).floor())
+				var spot := halo.get_pixelv(pixel)
+				check(spot.r>.98 and absf(spot.a*512.-p.y)<2.1, "mapped lens intensity and mPD")
+		if not harbour and (wet or dawn):
+			await RenderingServer.frame_post_draw
+			var canopy: ShaderMaterial = track.get_meta("twisk_beam_receiver")
+			var lens: Vector4 = canopy.get_shader_parameter("beam_lens")
+			var beam := main.get("_headlight") as SpotLight3D
+			check(Vector3(lens.x,lens.y,lens.z).distance_to(beam.global_position)<.002 and is_equal_approx(lens.w,beam.light_energy),"applied car headlight")
 		print("READBACK mounted lamps ",count)
 	var batches := {}
 	for child in track.get_children():

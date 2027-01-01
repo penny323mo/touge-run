@@ -357,6 +357,13 @@ void fragment() {
 	}
 	ALBEDO = col;
 	EMISSION = vec3(0.0);
+	if (hk_route==2 && !night_markings) {
+		// A hill can hide the sun for hundreds of metres. Diffuse skylight
+		// still returns from the aggregate and lane paint under the canopy.
+		float indirect = blocked*(1.-UV2.x)*(raining ? .74 : 1.);
+		vec3 sky_fill = mix(vec3(.305,.365,.415),vec3(.324,.253,.205),twilight);
+		EMISSION += sky_fill * mix(col,sqrt(max(col,vec3(0.))),.35) * indirect;
+	}
 	if (street_relief && blocked > .0) {
 		// Indirect skylight in the Guia street canyon. Keep the scanned
 		// surface and paint underneath, without restoring the sun glint.

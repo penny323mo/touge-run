@@ -17,7 +17,7 @@ from roadside import roadside
 from stops import bus_bays
 from verify import LAYERS, check, require
 from villages import villages
-from woodland import trees, understory, contact_shade, root_flares, save_trees, verge_plants
+from woodland import trees, understory, bench_scrub, contact_shade, root_flares, save_trees, verge_plants
 
 
 WIDE_SHA256 = "785718f462ae6de3c9e1fed2bf9fe5affe1c1d739c0a969fd62cf3680b4b33ab"
@@ -64,8 +64,15 @@ def compile_scene(study,wide,road_path,out):
             buildings["paired_heights"]==204,"Changed building selection or missing measured heights")
     require(len(details["pavilions"])==4 and details["stops"]==27 and details["shelters"]==11,
             "Incomplete pavilion or stop inventory")
-    groves,plants = trees(road,ground,sites,study)
-    shrubs,brush = understory(road,ground,sites,groves)
+    # Preserve the original candidate order outside the small rock cut.
+    # Even one rejected hillside seed shifts every subsequent RNG choice.
+    # Plant on the survey resolution, then seat roots on the final triangles.
+    planting,_,_,_ = ground_mesh(road,sites,study,wide,refine=False)
+    groves,plants = trees(road,planting,sites,study)
+    shrubs = understory(road,planting,sites,groves)
+    for field in (groves,shrubs):
+        field[:,1] = ground.sample(field[:,[0,2]])
+    shrubs,brush = bench_scrub(road,ground,sites,groves,shrubs)
     plants["understory"] = brush
     details["root_flares"] = root_flares(markers,road,ground,groves)
     details["triangles_by_type"] = dict(markers.counts)

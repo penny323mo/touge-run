@@ -66,7 +66,8 @@ static func trees_for(track: Node3D, theme: Dictionary, prefix: String, name: St
 	var grove := load(Grove.LIBRARY) as MeshLibrary
 	var canopy := Grove.canopy(grove, theme, TrackBuilder.tex("dapple"), TrackBuilder._cloud_shadow(theme))
 	var field := (load(prefix + "woods.res") as TreeField).duplicate() as TreeField
-	field.mesh = grove.get_item_mesh(Grove.CROWN) as ArrayMesh
+	if field.mesh == null:
+		field.mesh = grove.get_item_mesh(Grove.CROWN) as ArrayMesh
 	Grove.cells(track, field, name, canopy)
 	var trees := track.get_node(name)
 	warm.append(trees.get_child(0))

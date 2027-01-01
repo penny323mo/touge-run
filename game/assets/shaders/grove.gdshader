@@ -6,6 +6,11 @@ render_mode unshaded, cull_disabled, alpha_to_coverage;
 uniform sampler2D shop_spill : filter_linear, repeat_disable;
 uniform sampler2D land_height : filter_linear, repeat_disable;
 uniform bool hill_lamps = false;
+uniform bool twisk = false;
+uniform vec4 beam_lens = vec4(0.);
+uniform vec3 beam_up = vec3(0.,1.,0.);
+uniform vec4 beam_axis = vec4(0.);
+uniform float beam_reach = 0.;
 uniform bool harbour_lamps = false;
 uniform bool viaduct_lamps = false;
 uniform vec4 halo_uv = vec4(0.);
@@ -59,6 +64,48 @@ void vertex() {
 	light *= .66+.37*smoothstep(-.04,.66,VERTEX.y);
 	accent = (night || rain) ? vec3(0.) : beam*(.143+.164*twilight)*scatter*leaf*tip*crown;
 	if (night) light = vec3(.12,.17,.297)*(.81+.43*hemi);
+	if (twisk) {
+		// Broken sunlight reaches upper foliage. Sheltered leaves retain
+		// cool sky fill and reflected light from nearby soil.
+		if (!night) {
+			float sky = (.42+.58*hemi)*(.36+.64*crown);
+			light = mix(light,vec3(.72,.78,.83),.13) * (.76+.24*sky);
+			light += vec3(.146,.166,.173)*sky + vec3(.056,.061,.065)*(1.-leaf);
+			accent *= .67;
+		} else {
+			// Cool sky above the valley. Evaluate the closest lamp only on
+			// the side of the tree facing it and under the lens elevation.
+			light += vec3(.255,.305,.334)*(.46+.54*hemi);
+			accent += vec3(.105,.139,.187)*(.46+.54*hemi)*(.61+.39*tip);
+		}
+		float headroom = 1.;
+		if (beam_lens.w>0.) {
+			vec3 ray = place-beam_lens.xyz;
+			float span = length(ray);
+			if (span<beam_reach) {
+				vec3 dir = ray/max(span,.01);
+				float cone = smoothstep(beam_axis.w,.98,dot(dir,beam_axis.xyz));
+				float reach = 1.-smoothstep(7.,beam_reach,span);
+				// Soft upper cutoff rolls with the car, including steep descents.
+				float hood = 1.-smoothstep(.10,.39,dot(dir,beam_up));
+				float lobe = cone*hood*reach*reach*(beam_lens.w/24.);
+				headroom -= .52*smoothstep(.03,.38,lobe);
+				vec3 spill = vec3(1.,.94,.82)*lobe*(.36+.76*max(0.,-dot(dir,wn)));
+				light += 1.34*spill;
+				accent += spill*(.36+.23*tip);
+			}
+		}
+		if (night && halo_uv.z>0.) {
+			vec4 beam_data = textureLod(street_halo,(place.xz-halo_uv.xy)*halo_uv.zw,0.);
+			float dy = beam_data.a*512.-place.y;
+			float vertical = smoothstep(-3.,2.,dy)*(1.-smoothstep(6.,14.,dy));
+			float facing = clamp(dot(wn.xz,beam_data.gb*2.-1.),.0,1.);
+			float wash = beam_data.r*vertical*headroom;
+			vec3 pool = vec3(1.,.698,.384)*wash*(.42+.75*facing);
+			light += pool*1.42;
+			accent += pool*(.27+.23*tip);
+		}
+	}
 	if (viaduct_lamps && night) {
 		// Open sky on upper branches, bounce on the underside. Only the C1
 		// field carries the baked strength of a nearby carriageway lamp.
@@ -67,7 +114,7 @@ void vertex() {
 		light += pool + vec3(.145,.175,.222)*(.41+.67*hemi);
 		accent += vec3(.126,.195,.239)*edge + pool*(.153+.31*edge);
 	}
-	if (halo_uv.z > 0.0) {
+	if (halo_uv.z > 0.0 && !twisk) {
 		vec2 parcel = (place.xz - halo_uv.xy) * halo_uv.zw;
 		// On the hillside the lamps are measured above the local pavement.
 		float above = place.y;
@@ -131,6 +178,13 @@ void fragment() {
 	float flower = blossom * (1.-needle)*smoothstep(.128,.341,grey);
 	leaves = mix(leaves,vec3(1.0,.733,.801)*(.72+grey*.63),flower);
 	vec3 colour = mix(bark,leaves,leaf)*COLOR.rgb*tone;
+	if (twisk) {
+		float value = dot(colour,vec3(.24,.60,.16));
+		vec3 olive = vec3(1.04,1.,.83);
+		vec3 laurel = vec3(.848,1.03,.97);
+		colour = mix(colour,value*mix(laurel,olive,variety),.27+.06*leaf);
+		colour *= mix(vec3(.925,.945,.986),vec3(.954,.936,.926),leaf);
+	}
 	if (snow) {
 		// A ridge of snow rests on the upper side of each needle spray.
 		// Dark gaps between pads and the dry vertical trunk remain visible.
@@ -145,6 +199,12 @@ void fragment() {
 	// Backlit broad leaves still receive skylight through the canopy.
 	vec3 skylight = vec3(.034,.051,.041) * leaf * (1.0 - needle) * (night ? 0.0 : .83 - twilight*.38);
 	vec3 result = (colour + skylight) * light * mix(.97,tip,leaf) + accent * (.23+grey);
+	if (twisk && !night) {
+		// Transmitted sky light reaches the underside of each spray.
+		vec3 overcast = mix(vec3(.062,.086,.061),vec3(.068,.054,.049),twilight);
+		vec3 bounce = sqrt(max(colour,vec3(.0))) * vec3(.164,.186,.146);
+		result += (overcast+(.48+.31*variety)*bounce)*leaf*(1.-.68*clamp(light.g,0.,1.));
+	}
 	if(cloud_shadow>.0) {
 		float cloud = texture(dapple,place.xz*.0038+TIME*vec2(.002,-.001)).r;
 		result *= 1.-vec3(1.,.91,.74)*smoothstep(.34,.68,cloud)*cloud_shadow;

@@ -5,6 +5,8 @@
 | Godot Engine 4.7.2 + Web 匯出範本 | 官方編輯器。Web 正式版沿用 ed1daf0bf 源碼並套用 [場景材質修改](../tools/webgl/README.md) | MIT，見 [原文](godot/LICENSE.txt)及[第三方聲明](godot/COPYRIGHT.txt) | 係（Wasm 及 JS） | tools/build_web.sh 將聲明完整附在 CREDITS.txt，亦對照範本核對正式匯出 |
 | HUD 字型 | Godot 內置預設字型（Open Sans） | 隨引擎授權（發佈前核實 Godot COPYRIGHT.txt 入面嘅字型條目——**未逐條核實**） | 係 | M3 會換成自選 OFL CJK 字型 |
 | 車、賽道、地形網格、shader、HUD | 本 repo 程式生成 | 自製 | 係 | 原創設計，冇用任何車廠標誌或商業遊戲素材 |
+| 荃錦公路林緣 | © 香港特別行政區政府，路政署[樹木位置及尺寸](https://portal.csdi.gov.hk/csdi-webpage/dataset/hyd_rcd_1632210213867_60179)及土木工程拓展署[斜坡登記](https://portal.csdi.gov.hk/csdi-webpage/dataset/cedd_rcd_1636517655915_91216)，經空間數據共享平台提供 | [政府資料使用條款](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) | 經選址、校高、避讓及美術處理嘅場景 | [擷取說明](../tools/hk/data/README.md)同整理後嘅樹木登記只供離線建置，政府及相關機構保留原資料知識產權。本作無官方認可，唔供工程或導航。 |
+| 荃錦公路花崗岩 | [Poly Haven Rock Face 04](https://polyhaven.com/a/rock_face_04) 嘅 1k diffuse、OpenGL normal 同 ARM | [CC0 1.0](https://polyhaven.com/license) | 只使用重新組合嘅法線同反射率 trk17_granite.res | [原檔路徑及校驗](../tools/hk/twisk/README.md#r40)。灌叢枝葉同遠山林冠微地貌由本作程序生成，枝葉圖集見下文。 |
 | 貼圖 dapple / tuft | `tools/bake_textures.gd` 程序生成 | 自製 | 係 | — |
 | 路面貼圖 asphalt_02（diffuse / normal / roughness，1k） | polyhaven.com/a/asphalt_02 | **CC0 1.0** | 係 | 逐檔 URL + SHA256 見 `licenses/polyhaven_manifest.json` |
 | 地面貼圖 forrest_ground_01、leafy_grass（diffuse，1k） | polyhaven.com/a/forrest_ground_01、/a/leafy_grass | **CC0 1.0** | 係 | 同上 |
