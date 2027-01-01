@@ -52,7 +52,7 @@ func test_fleet_digits() -> void:
 
 
 func test_body_clearance_under_combined_braking_and_roll() -> void:
-	for id: String in ["sprint", "roadster", "apex", "vector", "kart", "formula", "grandprix"]:
+	for id: String in ["gt", "sprint", "roadster", "apex", "vector", "kart", "formula", "grandprix"]:
 		var car := _car(id)
 		var low := INF
 		car.state.v_fwd = 23.0
@@ -62,9 +62,13 @@ func test_body_clearance_under_combined_braking_and_roll() -> void:
 				car.input_frame.brake = brake
 				car.input_frame.throttle = 1.0 - brake
 				car._update_visuals(2.0)
-				for name: String in ["Shell", "RaceFilm"]:
+				var paths := ["Model/BodyMerged", "RearTrim"] if id == "gt" else ["Shell", "RaceFilm"]
+				for name: String in paths:
 					var part := car.visual_root.get_node("Body/" + name) as MeshInstance3D
-					low = minf(low, _lowest(car.visual_root, part))
+					var clearance := _lowest(car.visual_root, part)
+					if id == "gt":
+						check(clearance > 0.030, "GT %s under turning and braking has %.2f mm" % [name, 1000.0 * clearance])
+					low = minf(low, clearance)
 		check(low > 0.030, "%s has %.2f mm under the splitter and graphics" % [id, 1000.0 * low])
 		note("%s moving body minimum %.2f mm" % [id, 1000.0 * low])
 		car.free()

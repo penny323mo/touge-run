@@ -7,7 +7,13 @@ uniform mat3 world_to_room;
 uniform vec3 origin;
 uniform vec3 pigment : source_color = vec3(0.0);
 uniform bool glass_panel = false;
+uniform bool gt_glass = false;
 uniform bool cavity = false;
+varying vec3 panel;
+
+void vertex() {
+	panel = VERTEX;
+}
 
 float box_light(vec2 p,vec2 size,vec2 softness) {
 	vec2 a = 1.0 - smoothstep(size-softness, size+softness, abs(p));
@@ -17,12 +23,25 @@ void fragment() {
 	vec3 n = normalize(world_to_room*mat3(INV_VIEW_MATRIX)*NORMAL);
 	vec3 v = normalize(world_to_room*mat3(INV_VIEW_MATRIX)*VIEW);
 	vec3 p = world_to_room*((INV_VIEW_MATRIX*vec4(VERTEX,1.)).xyz-origin);
+	// Correct the flat GT centre sections in model space. The fore and
+	// aft panes roll away in opposite directions. The studio stays fixed.
+	if (gt_glass) {
+		float glass = smoothstep(.72, .94, n.y) * smoothstep(.18, .54, abs(panel.z));
+		float nose = smoothstep(0., .36, panel.z);
+		float wrap = panel.x * (.128 + .365*panel.x*panel.x);
+		float crown = (abs(panel.z) - mix(1.02, .92, nose)) * mix(.077, .104, nose);
+		vec3 sweep = vec3(wrap, 0., sign(panel.z) * crown);
+		n = normalize(n + world_to_room * mat3(MODEL_MATRIX) * sweep * glass);
+	}
 	vec3 r=reflect(-v,n);
 	float fres=pow(1.-clamp(dot(n,v),0.,1.),3.);
 	vec2 roof = p.xz + r.xz * ((5.9-p.y)/max(.065,r.y));
 	vec2 side = p.zy + r.zy * ((6.3-sign(r.x)*p.x)/max(.075,abs(r.x)));
 	vec2 end = p.xy + r.xy * ((7.5-sign(r.z)*p.z)/max(.081,abs(r.z)));
-	float feather = glass_panel ? .072:.148;
+	// The large, raked GT panes see a diffused source. Keep the narrow
+	// metal highlights defined on the neighbouring paint and side panels.
+	float pane = gt_glass ? smoothstep(.66, .90, n.y) : 0.;
+	float feather = glass_panel ? mix(.072, .41, pane) : .148;
 	vec2 roof_aa = clamp(.48*fwidth(roof),vec2(feather),vec2(1.21));
 	vec2 side_aa = clamp(.45*fwidth(side),vec2(feather),vec2(1.04));
 	vec2 end_aa = clamp(.52*fwidth(end),vec2(feather),vec2(1.19));
@@ -43,7 +62,7 @@ void fragment() {
 	lights+=(strip*key*1.28+highline*cool*.99+vec3(.36,.412,.472)*front)*smoothstep(.18,.5,abs(r.z));
 	lights+=mix(vec3(.055,.062,.085),vec3(.247,.307,.402),smoothstep(-.21,.44,r.y));
 	float visibility=cavity ? COLOR.r : 1.;
-	vec3 out_light=lights*((glass_panel?.29:.155)+.71*fres);
+	vec3 out_light=lights*((glass_panel?.29:.155)+.71*fres)*mix(1.,.58,pane);
 	if (glass_panel) {
 		// A wide, diffused wash in the upper half of the bay. Keep a dark
 		// band beside it so the raked windshield still shows its curvature.

@@ -39,13 +39,18 @@ FLEET = ROOT/"evidence/web/evolution-20261231/r33"
 IDS = ("gt", "sprint", "roadster", "apex", "vector", "kart", "formula", "grandprix", "moto")
 
 
-def publish_garage(stage):
+def publish_garage(stage, *, link_concept=False):
     """Keep the twelve original trials and append two measured runs per car."""
     folder = stage/"garage"
-    folder.mkdir()
+    if link_concept:
+        require(folder.is_dir() and not folder.is_symlink(), "Missing original garage shots")
+    else:
+        folder.mkdir()
     pictures = read(FLEET/"gallery/photos.json")
     groups = read(FLEET/"test/laps.json")
     report = garage()
+    if link_concept:
+        report["concept"] = "concept.html"
     current = report["current"] = {}
     added = set()
     for car in IDS:
@@ -64,7 +69,10 @@ def publish_garage(stage):
                     and data[:4] == b"RIFF" and data[8:12] == b"WEBP", "Bad garage image " + car)
             url = item[view] = f"garage/{digest[:20]}.webp"
             added.add(url)
-            (stage/url).write_bytes(data)
+            if link_concept:
+                require((stage/url).read_bytes() == data, "Changed historical garage shot")
+            else:
+                (stage/url).write_bytes(data)
         for mode, group, level in (("paced", "e7guia", 5), ("flat", "e7flat", 10)):
             lap, = (r for r in groups[group] if r["id"] == car and r["track"] == "TRK-15"
                     and r["steer"] == r["brake"] == level and not r["reverse"]

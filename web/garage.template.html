@@ -240,7 +240,7 @@ footer a{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
 <section class="paddock" id="drive" aria-label="東望洋車庫">
 <div class="pit-heading">
 <div class="tag">澳門東望洋　 /　 試車日</div>
-<a href="#study">紅色 GT 點解停喺 181？　↓</a>
+<a id="study-entry" href="#study">紅色 GT 點解停喺 181？　↓</a>
 </div>
 <div id="choices" role="group" aria-label="揀車"></div>
 <div class="pit-layout">
@@ -533,7 +533,10 @@ function initGarage(){
   const [number,name,category,note]=lineup[id]
   $('#car-title').textContent=name
   $('#category').textContent=number+'　/　'+category
-  $('#driving-tip').textContent=note
+  const showGT=id==='gt' && study.concept
+  $('#study-entry').href=showGT?study.concept:'#study'
+  $('#study-entry').textContent=showGT?'睇 GT 新舊車身對照　↗':'紅色 GT 點解停喺 181？　↓'
+  $('#driving-tip').textContent=showGT?'呢張相係舊版實測。按上面嘅車身對照睇新舊分別，或者直接試駕新版 GT。':note
   $('#test-drive').href='./?lang=zh&track=TRK-15&time=day&weather=clear&car='+id
   $('#test-drive span').textContent='試駕 '+name+'　·　東望洋'
   press('#choices','car',id)

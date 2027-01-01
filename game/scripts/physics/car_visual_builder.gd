@@ -682,6 +682,11 @@ static func _restyle_materials(car: Node3D, model: Node3D, paint_color: Color) -
 					car.set_meta("back_glass", m.next_pass)
 					car.set_meta("gt_glass_base", m)
 			elif nm == "Brakelight":
+				# The same lamp drives the full-size return lenses. Keep the
+				# white key light from masking their red emission at grazing angles.
+				m.metallic = 0.0
+				m.metallic_specular = 0.10
+				m.roughness = 0.58
 				m.albedo_color = Color(0.5, 0.02, 0.02)
 				m.emission_enabled = true
 				m.emission = Color(1.0, 0.025, 0.012)

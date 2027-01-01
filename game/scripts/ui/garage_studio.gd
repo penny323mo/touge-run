@@ -179,6 +179,7 @@ func fit(holder: Node3D) -> void:
 			var source := part.mesh.surface_get_material(i)
 			var window: bool = (source != null and source.resource_name == "Windows") or coat.get_shader_parameter("gt_glass") == true
 			light.set_shader_parameter("glass_panel", window)
+			light.set_shader_parameter("gt_glass", coat.get_shader_parameter("gt_glass") == true)
 			light.render_priority = coat.render_priority
 			light.set_shader_parameter("cavity", mat.vertex_color_use_as_albedo)
 			_passes[mat] = coat

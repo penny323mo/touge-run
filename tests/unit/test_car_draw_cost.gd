@@ -51,6 +51,20 @@ func test_concept_lamps_are_per_car() -> void:
 		cars.append(car)
 	var first := cars[0].get_meta("tail_material") as StandardMaterial3D
 	var second := cars[1].get_meta("tail_material") as StandardMaterial3D
+	var a := cars[0].get_node("Visual/Body/RearTrim") as MeshInstance3D
+	var b := cars[1].get_node("Visual/Body/RearTrim") as MeshInstance3D
+	check(a.mesh == b.mesh, "both GTs share the prebuilt mesh")
+	check(a.get_active_material(1) == first and b.get_active_material(1) == second, "the shared GT mesh uses each driver's lamp")
+	check(a.get_active_material(0) == b.get_active_material(0), "GT trim reuses a single neutral finish")
+	var shell := a.mesh.get_aabb()
+	check(shell.position.z < -2.09 and shell.end.z > 1.8 and shell.position.y >= 0.09, "the GT trim spans the lower intake, raised deck and diffuser within road clearance")
+	var lenses := a.mesh.surface_get_arrays(1)
+	var verts: PackedVector3Array = lenses[Mesh.ARRAY_VERTEX]
+	var downturns := Vector2i.ZERO
+	for v in verts:
+		if absf(v.x) >= 0.60 and v.y < 0.58 and v.z > 1.4:
+			downturns[0 if v.x < 0 else 1] += 1
+	check(downturns.x >= 2 and downturns.y >= 2, "both ends of the rear light turn down and illuminate on braking")
 	var rest := first.emission_energy_multiplier
 	cars[0].input_frame.brake = 1.0
 	cars[0]._update_visuals(1.0 / 60.0)

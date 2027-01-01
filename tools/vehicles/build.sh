@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Build the garage, or just the three background vehicles. Without --write compare
+# Build the garage, the three background vehicles, or the GT trim. Without --write compare
 # geometry and material assignments with the existing distributable scenes.
 set -euo pipefail
 program=build
+packer=pack.gd
 models=(coupe muscle sedan hyper pod liner tofu sprint roadster apex vector kart formula grandprix moto)
 export TOUGE_TRAFFIC_ONLY=0
 if [[ "${1:-}" == --traffic ]]; then
@@ -10,9 +11,13 @@ if [[ "${1:-}" == --traffic ]]; then
   program=commuters
   models=(traffic_a traffic_b liftback)
   export TOUGE_TRAFFIC_ONLY=1
+elif [[ "${1:-}" == --concept ]]; then
+  shift
+  program=concept
+  packer=pack_concept.gd
 fi
 if [[ $# -gt 1 || ( "$#" -eq 1 && "$1" != --write && "$1" != --check ) ]]; then
-  echo "usage: tools/vehicles/build.sh [--traffic] [--check | --write]" >&2
+  echo "usage: tools/vehicles/build.sh [--traffic | --concept] [--check | --write]" >&2
   exit 2
 fi
 /sbin/mount | /usr/bin/grep -Fq ' on /Volumes/Ext (' || { echo 'Ext 未掛載，停止工作。' >&2; exit 1; }
@@ -35,8 +40,17 @@ if [[ "${1:-}" != --write ]]; then
 else
   export TOUGE_CHECK_SCENES=0
 fi
-./tools/godot.sh --headless --path . --script tools/vehicles/pack.gd 2>&1 | tee "$batch/pack.log"
+./tools/godot.sh --headless --path . --script "tools/vehicles/$packer" 2>&1 | tee "$batch/pack.log"
 if grep -Eq '^(SCRIPT )?ERROR' "$batch/pack.log"; then exit 1; fi
+if [[ "$program" = concept ]]; then
+  if [[ "$TOUGE_CHECK_SCENES" == 1 ]]; then
+    echo "GT trim matches the C++ generator."
+  else
+    test -s "$TOUGE_SCENE_DIR/car_concept_trim.res"
+    cp "$TOUGE_SCENE_DIR/car_concept_trim.res" game/assets/models/
+  fi
+  exit 0
+fi
 if [[ "$TOUGE_CHECK_SCENES" == 1 ]]; then
   echo "${#models[@]} bodies and their shadow meshes match the C++ generator."
   exit 0

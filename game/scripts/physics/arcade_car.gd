@@ -104,7 +104,7 @@ func _ready() -> void:
 	_wheel_set = visual_root.get_node("Wheels")
 	# Keep the lowest splitter or tray above the road when braking mid-corner.
 	match look.get("body", ""):
-		"sprint", "roadster":
+		"concept", "sprint", "roadster":
 			_body_travel = 0.65
 		"apex", "vector":
 			_body_travel = 0.45
