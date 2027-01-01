@@ -343,3 +343,5 @@
 ## R39　特別賽道進場
 
 [試版取捨](../../../evidence/web/evolution-20270101/r39/README.md) · [交付版報告](../../../evidence/web/evolution-20270101/r39/second/README.md) · [28 秒實錄](../../../evidence/web/evolution-20270101/r39/second/film/C1.mp4) · [尖東新舊對照](../../../evidence/web/evolution-20270101/r39/second/lab/summary.json) · [共用限速下的所有請求](../../../evidence/web/evolution-20270101/r39/second/lab/shared/server.json) · [下載中改選](../../../evidence/web/evolution-20270101/r39/second/tests/late/swap.json) · [完整比賽](../../../evidence/web/evolution-20270101/r39/second/road/laps.json) · [重測方法](../../../evidence/web/evolution-20270101/r39/recipe/README.md)
+
+R39 [公開版紀錄](../../../evidence/web/evolution-20270101/r39/second/README.md#github-pages-公開版) · [初次失敗](../../../evidence/web/evolution-20270101/r39/second/pages/first-attempt/http.json) · [完整重驗](../../../evidence/web/evolution-20270101/r39/second/pages/http.json) · [開局對照](../../../evidence/web/evolution-20270101/r39/second/pages/launch.json) · [跨版舊分頁](../../../evidence/web/evolution-20270101/r39/second/pages/handoff/handoff.json) · [四線操作](../../../evidence/web/evolution-20270101/r39/second/pages/touch)

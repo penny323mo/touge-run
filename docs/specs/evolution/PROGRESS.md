@@ -863,3 +863,20 @@ R38 [同解像度全圈補測](../../../evidence/web/evolution-20261231/r38/comm
 |REMAINING ISSUES|實體 iPhone、長時間溫度、曾有的黑屏未能確證。慢線冷開局仍超過半分鐘|
 |NEXT PRIORITY|核對 GitHub Pages 舊頁籤和新局，另查荃錦草坡與林線|
 |VERDICT|PASS（只限已完成的本機交付門檻）|
+
+## R39 公開版覆核
+
+|項目|結果|
+|---|---|
+|ROUND / CURRENT PHASE|R39 · VERIFY / REVIEW|
+|CURRENT COMMIT / VERSION|交付 main 624bb7a8、Pages 3dcf5455、遊戲 f3e70d88|
+|OBJECTIVE|公開站實際開車、重開同跨版續用|
+|ACTUAL IMPROVEMENTS|東京及澳門雨夜可以直入加速再煞停。切換之前開啟嘅分頁亦成功用舊版進入澳門|
+|BEFORE / AFTER EVIDENCE|[舊版、公開版直入及實拍](../../../evidence/web/evolution-20270101/r39/second/README.md#github-pages-公開版)|
+|TEST RESULTS|四線主頁、輔助線開關與復原、倒數重開三次通過。第二輪 HTTP 全部 514 個檔案相符|
+|PERFORMANCE COMPARISON|尖東 GT 雨夜 Chromium 原一次 23.076 秒，本次 13.575、13.173 秒。WebKit 原一次 17.327 秒，本次 13.496、15.390 秒。非受控網絡，唔推算百分比|
+|QUALITY SCORE CHANGES|UNVERIFIED，無新玩家評分|
+|REGRESSIONS|一次舊版 TRK-07L 傳輸中斷，即時重取及全站重驗皆相符|
+|REMAINING ISSUES|iPhone 真機、發熱、未能重現嘅黑屏仍待核實|
+|NEXT PRIORITY|荃錦公路石坡、路樹及遠山層次|
+|VERDICT|PASS，限上述公開站自動化操作及檔案核對，SELF-REVIEW|

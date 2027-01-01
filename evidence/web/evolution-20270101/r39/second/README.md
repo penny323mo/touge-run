@@ -81,3 +81,20 @@ WebKit 晴天的兩局起步由 7.361、7.213 秒變成 7.902、6.728 秒。第�
 ## 覆核範圍
 
 Sol 獨立檢查載入時機、取消及超時保護，另一位獨立審核員核對本機開局報告、首都高重複傳送、錄影、澳門與東京的行車讀數，沒有發現上述範圍的阻擋項。按建議補測下載開始後改選，並保存交付版原片。傳輸次序由瀏覽器請求時間重新核對。整圈、故障注入、影片重組及網上版的實際執行屬 SELF-REVIEW。[重算步驟](../recipe/README.md)與[驗收門檻](../../../../../docs/specs/evolution/LAUNCH.md)已分開記錄。
+
+## GitHub Pages 公開版
+
+[建置與部署](https://github.com/penny323mo/touge-run/actions/runs/53139742774)成功。發布所用 [main 與 gh-pages](pages/remote-refs.txt) 分別為 `624bb7a8` 及 `3dcf5455`，對應遊戲 [f3e70d88](pages/manifest.json)。原有分頁在切換前已載入舊版，切換後用舊包開澳門，達 [44.05 km/h](pages/handoff/moving-phone.png)，[無載入錯誤](pages/handoff/handoff.json)。
+
+[原始首輪](pages/first-attempt/http.json)有一個舊版 TRK-07L 回應接收中斷，curl 回傳 56。[重取](pages/first-attempt/retry.txt)得 HTTP 200，內容一致。再由頭取得公開站所有檔案，[514 項全數符合 SHA-256](pages/http.json)。未觀察到持續缺檔，無法單憑一次成功重試確定中斷原因。
+
+[尖東 GT 雨夜直入](pages/launch.json)，從導覽到 GO，秒。每次使用獨立瀏覽器環境，沒有攔截檔案。
+
+|引擎及操作|上輪一次|今輪第一次|今輪第二次|
+|---|---:|---:|---:|
+|Chromium 觸控|23.076|13.575|13.173|
+|WebKit 鍵盤|17.327|13.496|15.390|
+
+網絡、邊緣節點同時間唔受控，以上只記個別觀察。四次均有加速到 47 km/h 以上及煞至 4 km/h 以下。另一次[由公開網址直接進入](pages/harbour/result.json)見相同版本。[澳門](pages/routes/l1-chromium-15-link/driving.png)同[東京](pages/routes/l1-chromium-18-link/driving.png)亦通過起步、行車及煞停。
+
+[主頁選賽道](pages/home)四條均達 40 km/h 以上。東京連續重開三次，由觸控至 RUNNING 為 [3.033、3.064、3.065 秒](pages/restart/results.json)，包括倒數。[觸控](pages/touch)四條均成功暫停、更改輔助線、繼續、重開、驗證新局及復原。全程只用測試儲存區。公開站檢查為 SELF-REVIEW，唔涵蓋實體 iPhone、長時間熱負荷或其他網絡。
