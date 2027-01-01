@@ -96,7 +96,7 @@ var rival_finish_s: float = -1.0              ## race time at which the rival to
 var _after_flag_s: float = 0.0                ## race time run on after the player's flag (the director's clock stops there)
 var stage: RallyStage                           ## endless rally: the road is laid as the player goes; null otherwise
 var rally: RallyRules
-var lap_length: float = 0.0                     ## circuits: metres per lap (0 on point-to-point courses)
+var lap_length: float = 0.0                     ## length of one survey before any timed run-out
 var _lap_shown: int = 1
 var drift_run: bool = false                     ## drift attack: points against a time limit
 var _drift_timed_out: bool = false
@@ -393,9 +393,11 @@ func _ready() -> void:
 	_add_car_lights()
 	if _headlight != null and scenery != null and scenery.has_meta("twisk_beam_receiver"):
 		# Sample after suspension and steering, including a paused view.
-		var foliage: ShaderMaterial = scenery.get_meta("twisk_beam_receiver")
-		foliage.set_shader_parameter("beam_reach", _headlight.spot_range)
-		RenderingServer.frame_pre_draw.connect(_light_verge.bind(foliage))
+		var receivers: Array[ShaderMaterial] = [scenery.get_meta("twisk_beam_receiver"),
+				scenery.get_meta("twisk_facade_receiver")]
+		for receiver in receivers:
+			receiver.set_shader_parameter("beam_reach", _headlight.spot_range)
+		RenderingServer.frame_pre_draw.connect(_light_verge.bind(receivers))
 	var orbit := web.query_param("orbit")
 	if orbit.is_valid_float():
 		camera.orbit_deg = orbit.to_float()
@@ -615,6 +617,8 @@ func _ready() -> void:
 		hud.next_button.text = Loc.t("NEXT SET" if series.index == MountainSeries.ROUNDS - 1 else "NEXT ROUND")
 	elif not track_def.is_empty():
 		best_ms = SaveService.best_ms(_key(), car_def["id"])
+		if net == null and stage == null and GameConfig.daily_date.is_empty():
+			_label_next_course()
 	hud.checkpoint_clock = series == null and net == null and (rival != null or traffic != null)
 	hud.set_track(track_path)
 	hud.touch_layout = touch_controls.visible
@@ -671,6 +675,7 @@ func _ready() -> void:
 		var s0 := track_path.distance_at(_progress_index)
 		_run_counts = not s_param.is_valid_float() and s0 < 60.0
 		director.start(track_path.length, s0, _run_counts)      # (3rd argument: countdown, skipped for dev starts)
+		_set_course_guide(s0)
 		GuiaScenery.set_grid_lights(get_node_or_null("Track"), director.countdown_number())
 		_run_counts = _run_counts and _auto == null      # the test autopilot (?auto=1) never sets records
 		director.valid = director.valid and _run_counts
@@ -1121,18 +1126,21 @@ func _car_contact(dt: float) -> void:
 	car.nudge(-dv)
 
 
-## Unshaded leaves cannot receive the spotlight directly. Share its actual
-## pose and energy with the survey canopy only while this scene is alive.
-func _light_verge(foliage: ShaderMaterial) -> void:
+## Twisk's leaves and raised buildings shade the player's low beam themselves.
+func _light_verge(receivers: Array[ShaderMaterial]) -> void:
 	if not is_inside_tree() or not is_instance_valid(_headlight):
 		return
 	var pose := _headlight.global_transform
 	var p := pose.origin
 	var aim := -pose.basis.z.normalized()
 	var power := _headlight.light_energy if _headlight.is_visible_in_tree() else 0.0
-	foliage.set_shader_parameter("beam_lens", Vector4(p.x,p.y,p.z,power))
-	foliage.set_shader_parameter("beam_up", pose.basis.y.normalized())
-	foliage.set_shader_parameter("beam_axis", Vector4(aim.x,aim.y,aim.z,cos(deg_to_rad(_headlight.spot_angle))))
+	var lens := Vector4(p.x,p.y,p.z,power)
+	var up := pose.basis.y.normalized()
+	var axis := Vector4(aim.x,aim.y,aim.z,cos(deg_to_rad(_headlight.spot_angle)))
+	for receiver in receivers:
+		receiver.set_shader_parameter("beam_lens", lens)
+		receiver.set_shader_parameter("beam_up", up)
+		receiver.set_shader_parameter("beam_axis", axis)
 
 
 ## One shared beam for the two headlamps. On unlit stages a soft cool bounce reveals the car.
@@ -1251,7 +1259,15 @@ func _auto_quality(stats: Dictionary, delta: float) -> void:
 		# Keep measuring saved low tiers. Stationary frames still count
 		# for overload protection, never as headroom for the next grid.
 		var moving := _phone_step > 0 and car.state.speed() >= 3.0
-		if _phone_pacing.sample_phone(delta, moving) and fx_on:
+		if _phone_pacing.sample_phone(delta, moving):
+			if not fx_on:
+				# No more steps. Confirm a temporary floor only if slow
+				# frames continue, including after a burst of interruptions.
+				if _phone_recover and _phone_dropped and not _phone_pacing.temporary_drop:
+					SaveService.set_number(QualityLadder.AUTO_KEY, _phone_step)
+					_phone_recover = false
+				return
+			_phone_recover = _phone_pacing.temporary_drop
 			_phone_dropped = true
 			# Even a small display benefits from resolving two samples
 			# instead of four before turning off coverage altogether.
@@ -1259,7 +1275,8 @@ func _auto_quality(stats: Dictionary, delta: float) -> void:
 			if step >= 3:
 				step = QualityLadder.STEPS.size()
 			_set_phone_tier(step)
-			SaveService.set_number(QualityLadder.AUTO_KEY, step)
+			if not _phone_recover:
+				SaveService.set_number(QualityLadder.AUTO_KEY, step)
 			print("[TougeRun] quality: phone step %d" % step)
 		return
 	if float(stats.get("window_s", 0.0)) < 6.0:
@@ -1648,6 +1665,7 @@ func restart_run() -> void:
 	_run_counts = _auto == null and not _practising
 	hud.friend_lap = null if _practising else _friend_lap
 	director.start(track_path.length, track_path.distance_at(_progress_index), true)
+	_set_course_guide(grid_s)
 	GuiaScenery.set_grid_lights(get_node_or_null("Track"), director.countdown_number())
 	if _practising:
 		director.checkpoints.clear()
@@ -1660,6 +1678,7 @@ func restart_run() -> void:
 		hud.timer_label = hud.title_text
 		best_ms = SaveService.best_ms(_practice.record_key(_key()), car_def["id"])
 		hud.next_button.text = Loc.t("FULL RACE")
+		hud.next_button.add_theme_font_size_override("font_size", 26)
 	director.valid = director.valid and _run_counts
 	_rally_open_road()
 
@@ -1748,8 +1767,9 @@ func _on_finished(final_ms: int) -> void:
 		# reset penalties included, has run out (review 2026-11-18, B139: 62.000 with penalties showed
 		# WIN, then LOSE to a 61.700 that crossed the line after this car)
 		_net_fin_ms = _net_go_ms + final_ms
-	if net == null and stage == null:
-		# the results card offers NEXT COURSE: fetch its scenery while the player reads the card
+	if net == null and stage == null and not TrackCatalog.measured_course(track_def):
+		# Only the standard courses prefetch. The city / mountain survey packs
+		# can be larger than the original game, so wait for an actual selection.
 		var nid := GameConfig.next_track_id(track_def.get("id", GameConfig.track_id))
 		var ahead := ContentPacks.for_race(nid, GameConfig.reverse, GameConfig.car_id)
 		if not ahead.is_empty():
@@ -2154,6 +2174,7 @@ func _process(delta: float) -> void:
 			"paused": get_tree().paused or _menu_open,
 			"track": track_def.get("id", ""), "reverse": reverse, "car": car_def.get("id", ""), "best_ms": best_ms,
 			"corner_exit": _flow.snapshot() if _flow != null else {},
+			"place": hud.guide.snapshot() if hud.guide != null and not finished and hud.results.is_empty() else {},
 			"nearby": hud.nearby.snapshot(),
 			"tyre_fx": car_fx.debug_state() if car_fx != null else {},
 			"weather": {"time": GameConfig.time_of_day, "rain": _rain != null and _rain.visible and _rain.emitting, "sheltered": _sheltered,
@@ -2199,6 +2220,15 @@ func _process(delta: float) -> void:
 		})
 
 
+func _set_course_guide(at: float) -> void:
+	hud.guide = null
+	if _practising or stage != null or series != null or net != null or not TrackCatalog.measured_course(track_def):
+		return
+	hud.guide = CourseGuide.for_course(track_def.id, lap_length, reverse)
+	if hud.guide != null:
+		hud.guide.seek(at, director.finish_s)
+
+
 func _update_run(delta: float) -> void:
 	if track_path == null or director == null or get_tree().paused:
 		return
@@ -2210,6 +2240,8 @@ func _update_run(delta: float) -> void:
 	var s := track_path.distance_at(_progress_index)
 	_progress = s / track_path.length
 	hud.map_progress = _progress
+	if hud.guide != null:
+		hud.guide.seek(s, director.finish_s)
 	if _practising:
 		_progress = clampf(inverse_lerp(_practice.start_s, _practice.finish_s, s), 0.0, 1.0)
 	var laps := int(track_def.get("laps", 1))
@@ -2457,9 +2489,19 @@ func _request_practice_switch() -> void:
 		_start_practice(_recent_bend)
 
 
+func _label_next_course() -> void:
+	hud.next_button.text = Loc.t("NEXT COURSE")
+	if TrackCatalog.measured_course(track_def):
+		var id := GameConfig.next_local_track_id(track_def.id)
+		hud.next_button.text += "\n" + Loc.t(TrackCatalog.get_def(id).name)
+		hud.next_button.add_theme_font_size_override("font_size", 22)
+
+
 func next_course() -> void:
+	if get_tree().root.has_node(LoadingOverlay.NODE_NAME):
+		return
 	if series != null:
-		if not hud.results.get("series", {}).get("passed", false) or hud.results.get("save_failed", false) or get_tree().root.has_node(LoadingOverlay.NODE_NAME):
+		if not hud.results.get("series", {}).get("passed", false) or hud.results.get("save_failed", false):
 			return
 		if series.index == MountainSeries.ROUNDS - 1:
 			go_to_menu()
@@ -2475,7 +2517,7 @@ func next_course() -> void:
 		hud.title_text = _race_title
 		hud.timer_label = ""
 		best_ms = SaveService.best_ms(_key(), car_def["id"])
-		hud.next_button.text = Loc.t("NEXT COURSE")
+		_label_next_course()
 		restart_run()
 		return
 	if net != null:
@@ -2483,7 +2525,7 @@ func next_course() -> void:
 		return
 	GameConfig.clear_daily()
 	GameConfig.rally_seed = 0             # rally: "next" = another random stage
-	GameConfig.track_id = GameConfig.next_track_id(track_def.get("id", GameConfig.track_id))
+	GameConfig.track_id = GameConfig.next_local_track_id(track_def.get("id", GameConfig.track_id))
 	get_tree().paused = false
 	ContentPacks.go_to_race(get_tree(), scene_file_path, Loc.t(String(TrackCatalog.get_def(GameConfig.track_id).get("name", ""))))
 

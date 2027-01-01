@@ -125,6 +125,7 @@ var _map_pts: PackedVector2Array = PackedVector2Array()  # normalised 0..1
 var _map_px: PackedVector2Array = PackedVector2Array()   # _map_pts placed in _map_rect
 var _map_rect: Rect2 = Rect2()
 var _driven := PackedVector2Array()
+var guide: CourseGuide
 var map_progress := 0.0
 var _map_aspect: float = 1.0
 var _car_map: Vector2 = Vector2.ZERO
@@ -447,13 +448,12 @@ func _draw() -> void:
 		return
 	if touch_layout:
 		_draw_timer(Vector2(safe_left + 22, 14), 0.8)
-		_draw_minimap(Rect2(safe_left + 22, 124, 140, 140))
-		_draw_map_stats(Vector2(safe_left + 170, 124))
+		_draw_navigation(Rect2(safe_left + 22, 124, 140, 140))
 		var k := 0.83 if vp.x - safe_left - safe_right < 1110.0 else 1.0
 		_draw_cluster(Vector2(vp.x - safe_right - 226 - 222 * k, 14), k)
 	else:
 		_draw_timer(Vector2(26, 18), 1.0)
-		_draw_minimap(Rect2(26, vp.y - 236, 200, 200))
+		_draw_navigation(Rect2(26, vp.y - 236, 200, 200))
 		_draw_cluster(Vector2(vp.x - 320, vp.y - 186), 1.30)
 	if results.is_empty():
 		if not pause_panel.visible and countdown == 0:
@@ -890,6 +890,12 @@ func prime_race_text(include_finish: bool, contest := false) -> void:
 func _prime_drive_glyphs() -> void:
 	var digits := "0123456789"
 	var at := Vector2(4, 90)
+	if guide != null:
+		var places := "".join(guide.labels) + Loc.t("Finish line")
+		for fs in [22, 26] if Loc.lang != "en" else [20, 22]:
+			draw_string(_font, at, places, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		draw_string(_font, at, digits + " m", HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
+		draw_string(_font, at, next_button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22)
 	# The glyph cache includes subpixel placement. Prime the very same centred
 	# digit as the dial, otherwise each first upshift uploads the entire atlas.
 	for gear: String in ["1", "2", "3", "4", "5", "6", "7", "8", "R"]:
@@ -1471,7 +1477,42 @@ func _draw_timer(pos: Vector2, k: float) -> void:
 		_text(Loc.t("DRIFT  %d") % drift.total, pos + Vector2(0, row * k), int(20 * k), UiStyle.AMBER)
 
 
-func _draw_minimap(r: Rect2) -> void:
+## On wide phones use the open side of the map. On a tablet the same space
+## is used by corner and battle cues. Borrow the split shelf between gates.
+static func guide_rect(vp: Vector2, touch: bool, left: float, right: float, english: bool) -> Rect2:
+	var w := 244.0 if english else 208.0
+	if not touch:
+		return Rect2(234, vp.y - 236, w, 98)
+	if vp.x - left - right < 1110.0:
+		return Rect2(left + 22, 274, w, 98)
+	return Rect2(left + 170, 124, w, 98)
+
+
+func _draw_navigation(map: Rect2) -> void:
+	var narrow := touch_layout and size.x - safe_left - safe_right < 1110.0
+	var show_guide := guide != null and not _finished and results.is_empty() and not pause_panel.visible \
+		and not rotate_panel.visible and lap_text.is_empty() and not (narrow and (live_sector > 0 or not split_text.is_empty()))
+	_draw_minimap(map, show_guide)
+	if touch_layout and (not show_guide or narrow):
+		_draw_map_stats(Vector2(safe_left + 170, 124))
+	if not show_guide:
+		return
+	var english := Loc.lang == "en"
+	var box := guide_rect(size, touch_layout, safe_left, safe_right, english)
+	var at := box.position
+	_instrument(at, box.size.x, box.size.y)
+	draw_string(_font, at + Vector2(12, 29), guide.current, HORIZONTAL_ALIGNMENT_LEFT, -1, 22 if english else 26)
+	# Same point and colour as the destination on the map. No overlay on the road.
+	draw_circle(at + Vector2(16, 53), 5, UiStyle.AMBER)
+	draw_string(_font, at + Vector2(30, 60), guide.upcoming, HORIZONTAL_ALIGNMENT_LEFT, -1, 20 if english else 22, Color("d6e6f5"))
+	draw_string(_font, at + Vector2(30, 88), guide.distance_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiStyle.AMBER)
+	if touch_layout and not narrow and drift != null and drift.total > 0:
+		var bank := at + Vector2(0, 104)
+		draw_rect(Rect2(bank, Vector2(box.size.x, 36)), Color("10151deb"))
+		_panel_line(Loc.t("DRIFT  %d") % drift.total, bank + Vector2(12, 26), box.size.x - 24, UiStyle.AMBER)
+
+
+func _draw_minimap(r: Rect2, show_guide := false) -> void:
 	_instrument(r.position, r.size.x, r.size.y)
 	if not is_nan(rally_left_s):
 		var box := r.grow(-8)
@@ -1504,6 +1545,10 @@ func _draw_minimap(r: Rect2) -> void:
 		draw_polyline(_driven, Color("43dbc4"), 5.0, true)
 	draw_circle(pts[0], 5.0, Color("50e6bd"))
 	draw_rect(Rect2(pts[-1] - Vector2(5, 5), Vector2(10, 10)), Color("ff6757"))
+	if show_guide and _track_len > 0.0:
+		var pin := pts[clampi(roundi(guide.target_m / _track_len * (pts.size() - 1)), 0, pts.size() - 1)]
+		draw_circle(pin, 7.5, UiStyle.INK)
+		draw_circle(pin, 5, UiStyle.AMBER)
 	if ghost_visible and has_meta("map_min"):
 		var g := (Vector2(ghost_world.x, ghost_world.z) - (get_meta("map_min") as Vector2)) / float(get_meta("map_span"))
 		draw_circle(inner.position + g * inner.size.x, 5.0 if versus else 4.5, Color(1.0, 0.35, 0.3) if versus else Color(0.75, 0.95, 1.0, 0.9))

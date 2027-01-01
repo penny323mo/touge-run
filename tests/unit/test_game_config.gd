@@ -64,6 +64,14 @@ func test_next_course_follows_the_catalog_and_wraps() -> void:
 	check(seen.size() == all.size() and id == all[0]["id"], "one full cycle visits every course once")
 
 
+func test_local_results_continue_around_the_four_measured_courses() -> void:
+	for pair in [["TRK-15", "TRK-16"], ["TRK-16", "TRK-17"], ["TRK-17", "TRK-18"], ["TRK-18", "TRK-15"]]:
+		check(GameConfig.next_local_track_id(pair[0]) == pair[1], pair[0] + " continues to " + pair[1])
+	for id in ["TRK-01", "TRK-14", TrackCatalog.variant("TRK-14", true), "NOT-A-COURSE"]:
+		check(GameConfig.next_local_track_id(id) == GameConfig.next_track_id(id), id + " keeps its existing rotation")
+	check(TrackCatalog.all().size() == 14, "the daily and multiplayer course roster stays fixed")
+
+
 func test_random_course_is_never_the_current_one() -> void:
 	var seen := {}
 	for roll in 50:

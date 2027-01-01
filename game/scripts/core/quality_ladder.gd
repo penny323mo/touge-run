@@ -42,17 +42,28 @@ static func phone_scale(pixels: Vector2i, low: bool, step: int = 0) -> float:
 var _seconds := 0.0
 var _frames := 0
 var _late := 0
+var _quick := 0
+var _interruptions := 0
+## Read only when sample_phone reports a drop, before applying the next tier.
+var temporary_drop := false
 var _under_load := false
 var _moving := true
 var _smooth_windows := 0
 
 
-func reset() -> void:
+func _clear_window() -> void:
 	_seconds = 0.0
 	_frames = 0
 	_late = 0
-	_under_load = false
+	_quick = 0
+	_interruptions = 0
 	_moving = true
+
+
+func reset() -> void:
+	_clear_window()
+	temporary_drop = false
+	_under_load = false
 	_smooth_windows = 0
 
 
@@ -72,8 +83,12 @@ func sample_phone(delta: float, moving := true) -> bool:
 	_moving = _moving and moving
 	_seconds += minf(delta, 0.15)
 	_frames += 1
-	if delta >= 0.040:
+	if delta <= 0.025:
+		_quick += 1
+	elif delta >= 0.040:
 		_late += 1
+		if delta >= 0.100:
+			_interruptions += 1
 	if _seconds < 1.5:
 		return false
 	var fps := _frames / _seconds
@@ -81,9 +96,9 @@ func sample_phone(delta: float, moving := true) -> bool:
 	# One severe window, or two consecutive uneven windows. Ignore one-off hitches.
 	var drop := fps < 27.0 or (slow and _under_load)
 	_smooth_windows = _smooth_windows + 1 if _moving and fps >= 57.0 and _late == 0 else 0
-	_seconds = 0.0
-	_frames = 0
-	_late = 0
-	_moving = true
+	# Long gaps in an otherwise responsive window still need protection
+	# now. They alone are poor evidence for lowering the next race's budget.
+	temporary_drop = drop and _interruptions >= 2 and _quick * 2 > _frames
+	_clear_window()
 	_under_load = slow
 	return drop

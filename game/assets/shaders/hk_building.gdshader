@@ -33,6 +33,8 @@ float joint(vec2 grid, vec2 footprint) {
 	return max(lines.x,lines.y);
 }
 
+#include "twisk_buildings.gdshaderinc"
+
 void fragment() {
 	vec3 view = mat3(INV_VIEW_MATRIX)*VIEW;
 	vec3 n = normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
@@ -65,7 +67,17 @@ void fragment() {
 	vec2 dx = dFdx(uv);
 	vec2 dy = dFdy(uv);
 	float distant = smoothstep(49.,225.,-VERTEX.z);
-	if (code>=6 && code<=8) {
+	bool district = !urban && code>=22 && code<=32;
+	if (district && code==29) {
+		village_glass(UV,area,view,n,powered,finish,window,glow);
+	} else if (district && code>=28) {
+		float streak = 0.;
+		if (code==28 || code==31)
+			streak = textureGrad(crags,fall_uv,fall_x,fall_y).g;
+		village_finish(code,UV,area,grain,streak,finish,metal);
+	} else if (district) {
+		tower_finish(code,UV,area,powered,finish,window,glow);
+	} else if (code>=6 && code<=8) {
 		if (urban) {
 			// Blend the tight mullions into the reflected sky in the distance.
 			dx *= 1.+1.25*distant;
@@ -101,16 +113,7 @@ void fragment() {
 			finish *= .102+.96*mix(facade,wash,distant*glass);
 			glow *= powered*.75;
 		} else {
-			// Distant village blocks share the mountain pack. Vary the
-			// aperture and shade of each bay without a city texture fetch.
-			vec2 bay = UV/vec2(2.45,3.);
-			vec2 d = abs(fract(bay)-.5);
-			vec2 aa = min(vec2(.26),area*.24);
-			vec2 frame = 1.-smoothstep(vec2(.32,.26)-aa,vec2(.34,.285)+aa,d);
-			window = frame.x*frame.y;
-			finish *= mix(vec3(1.),vec3(.28,.39,.46),window);
-			float bulb = fract(dot(floor(bay),vec2(.412,.631))+.041*floor(wp.x*.067));
-			glow = vec3(.72,.54,.36)*window*powered*smoothstep(.61,.72,bulb);
+			tower_finish(code,UV,area,powered,finish,window,glow);
 		}
 	} else if (code==1) {
 		metal = .58;
@@ -208,7 +211,7 @@ void fragment() {
 		finish *= .91+grain*.16;
 	}
 	float polish = max(window,max(metal,hard));
-	if (polish>.14 && code<13) {
+	if (polish>.14 && (code<13 || district)) {
 		// Reflect a sky opening only when the reflected ray clears the
 		// opposite block. Dark soffits do not reflect a bright blue sky.
 		float visible = smoothstep(-.16,.26,reflected.y);
@@ -219,6 +222,9 @@ void fragment() {
 			visible *= 1.-wall;
 			across += wall*roof.g*vec3(.13,.11,.088)*(night?.31:1.);
 		}
+		if (district && code==22) {
+			glass_horizon(reflected,wp,visible,across);
+		}
 		vec3 bank = textureLod(deck,sky_uv(reflected,to_sun),3.2).rgb;
 		vec3 sky = sky_radiance(bank,reflected,to_sun,twilight)*sky_energy;
 		vec3 outside = mix(across,sky,visible);
@@ -226,12 +232,20 @@ void fragment() {
 		if (urban && (code==6 || code==7) && !night) {
 			reflection = .41+.32*fresnel;
 		}
+		if (district && code==22) {
+			// Broad silver-blue sky reflection above the actual roof line.
+			// Keep the low edge of the glass dark over the wooded hill.
+			vec3 air = vec3(.764,.824,.878)*(night ? .06 : sky_energy);
+			outside = mix(across,mix(sky,air,.31*(1.-twilight)),visible);
+			reflection = 1.45+.14*fresnel;
+		}
+		if (district && code==29) reflection = .16+.39*fresnel;
 		glow += outside*reflection*polish*(1.-.25*distant);
 		finish *= 1.-.21*window;
 	}
 	// Diffuse light from the pavement and the sky on shaded faces.
 	// The underpass has its own ceiling lights and reflected light.
-	if (!night && (code<13 || code==17)) {
+	if (!night && (code<13 || code==17 || district)) {
 		float back = 1.-smoothstep(-.27,.42,dot(n,to_sun));
 		float openness = .54+.46*smoothstep(-.45,.7,n.y);
 		float bounce = (.065+.32*back+.09*cover)*openness*(1.-.42*twilight);
@@ -239,6 +253,18 @@ void fragment() {
 		vec3 paving_fill = urban ? vec3(1.,.83,.665) : vec3(.72,.82,.57);
 		vec3 spill = mix(paving_fill,sky_fill,clamp(.57+.36*n.y+.13*back,0.,1.));
 		glow += finish*spill*(bounce*sky_energy);
+		if (district && code>=23 && code<=27) {
+			// Pale residential fins pick up light from the other towers.
+			glow += finish*(1.-window)*vec3(.96,.939,.91)*back*sky_energy*.198;
+		}
+		if (district && code>=28) {
+			// The shaded end walls face open sky across the valley.
+			// Leave deep reveals and the underside of each slab darker.
+			float open_side = back*openness*(1.-.43*twilight);
+			vec3 diffuse = mix(finish,sqrt(max(finish,vec3(0.))),.35);
+			glow += diffuse*vec3(.389,.456,.503)*(open_side*sky_energy);
+			if (code==29) glow += vec3(.085,.129,.162)*window*open_side*sky_energy;
+		}
 		if (!urban && code==17) {
 			vec3 diffuse = mix(finish,sqrt(max(finish,vec3(0.))),.32);
 			glow += diffuse*vec3(.22,.24,.24)*(.71+.83*back)*sky_energy;
@@ -252,7 +278,15 @@ void fragment() {
 					*(1.-smoothstep(3.8,6.5,height))*(.56+.44*cover);
 		}
 	}
-	ALBEDO = finish*energy*(wet && code<13 ? .89 : 1.);
+	if (beam_lens.w>0.) {
+		glow += finish*facade_beam(wp-beam_lens.xyz,n)*(1.-.74*window);
+	}
+	if (night && district && code>=28) {
+		vec3 base = mix(finish,sqrt(max(finish,vec3(0.))),.19);
+		glow += base*vec3(.153,.207,.315)*(.96+.35*n.y);
+		if (verge_uv.z>0.) lamps += verge_spill(wp,n)*(1.-.77*window);
+	}
+	ALBEDO = finish*energy*(wet && (code<13 || district) ? .89 : 1.);
 	EMISSION = glow+finish*lamps*.71;
 	METALLIC = metal;
 	SPECULAR = (.23+.27*polish)*(1.-.76*cover)*(1.-.33*distant);

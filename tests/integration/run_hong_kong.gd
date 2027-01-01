@@ -120,6 +120,7 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 			check(field != null and field==canopy.get_shader_parameter("street_halo"), "shared waterfront lighting")
 		for receiver: ShaderMaterial in [paving,canopy]:
 			check(receiver.get_shader_parameter("harbour_lamps")==wet, "night-only waterfront bounce")
+		check(not track.has_meta("twisk_facade_receiver"), "harbour has no extra moving fill")
 		check(not track.has_meta("twisk_beam_receiver") and not track.has_meta("crown_map"), "no mountain cover on harbour")
 	else:
 		var grove := track.get_node("TwiskTree").get_child(0) as MultiMeshInstance3D
@@ -134,6 +135,7 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 		check(cover!=null and surface.get_shader_parameter("crown_map")==cover and cover.has_meta("leaves"), "crown cover on asphalt and clearcoat")
 		check(track.get_meta("crown_uv")==cover.get_meta("projection") and surface.get_shader_parameter("crown_uv")==track.get_meta("crown_uv"), "same sky projection")
 		check(track.has_meta("twisk_beam_receiver")== (wet or dawn), "player beam at dawn or night")
+		check(track.has_meta("twisk_facade_receiver")== (wet or dawn), "low beam on Twisk buildings only")
 		check((leaves.get_shader_parameter("street_halo") is ImageTexture)==wet,"rain-only street lighting")
 	check(track.has_meta("road_sun") != wet, "surveyed sun only in clear daylight")
 	check(track.has_meta("street_roofs")==harbour and track.has_meta("twisk")!=harbour, "one local environment")
@@ -168,6 +170,9 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 			var leaves: ShaderMaterial = track.get_meta("twisk_beam_receiver")
 			var halo := (leaves.get_shader_parameter("street_halo") as ImageTexture).get_image()
 			var grid: Vector4 = leaves.get_shader_parameter("halo_uv")
+			var walls := track.get_meta("twisk_facade_receiver") as ShaderMaterial
+			check(walls.get_shader_parameter("city_lamps")==leaves.get_shader_parameter("street_halo")
+					and walls.get_shader_parameter("verge_uv")==grid,"canopy and houses share built lamps")
 			check((track.get_meta("wet_lighting") as WetLighting).lamps.size()==count, "same mounted lamps on wet road")
 			for i in count:
 				var p := heads.multimesh.get_instance_transform(i).origin
@@ -180,12 +185,22 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 			var canopy: ShaderMaterial = track.get_meta("twisk_beam_receiver")
 			var lens: Vector4 = canopy.get_shader_parameter("beam_lens")
 			var beam := main.get("_headlight") as SpotLight3D
+			var houses := track.get_meta("twisk_facade_receiver") as ShaderMaterial
+			check(houses != canopy and (beam.light_cull_mask & GuiaScenery.SHELTERED_TIER)==0, "headlight skips unbounded facade lighting")
+			for field: String in ["beam_lens","beam_up","beam_axis","beam_reach"]:
+				check(houses.get_shader_parameter(field)==canopy.get_shader_parameter(field), "same car pose on the walls "+field)
 			check(Vector3(lens.x,lens.y,lens.z).distance_to(beam.global_position)<.002 and is_equal_approx(lens.w,beam.light_energy),"applied car headlight")
 		print("READBACK mounted lamps ",count)
 	var batches := {}
 	for child in track.get_children():
 		if child is MeshInstance3D and (child as MeshInstance3D).mesh!=null:
 			var key := String(child.name).rstrip("0123456789")
+			var cell := child as MeshInstance3D
+			var cut: bool = key=="district" and track.has_meta("twisk_facade_receiver")
+			if key in ["district","landmarks","street","terrain","hills"]:
+				check(cell.layers == (GuiaScenery.SHELTERED_TIER if cut else 1), "layer "+key)
+			if track.has_meta("twisk_facade_receiver"):
+				check((cell.material_override==track.get_meta("twisk_facade_receiver"))==cut,"one beam "+key)
 			batches[key]=batches.get(key,0)+1
 	for layer: String in ["terrain","hills","district","street","landmarks","skyline","viaduct","structures","tunnel"]:
 		check(batches.has(layer)==(harbour or layer in ["terrain","hills","district","street","landmarks"]), "baked geography "+layer)

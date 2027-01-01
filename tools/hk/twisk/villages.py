@@ -7,7 +7,9 @@ import numpy as np
 import shapely as sh
 
 from geo import local, rows, unit
-from model import Mesh, front, point, screen_right, vary
+from model import Mesh, front, point, screen_right, v3, vary
+import terraces
+import towers
 
 
 PLASTER = np.array([[.83,.79,.69],[.74,.78,.72],[.79,.73,.67],[.65,.72,.72],
@@ -68,7 +70,14 @@ def footprints(study, road):
         yield key,kind,base,roof,merged,key in near
 
 
-def street_face(mesh, a, b, normal, base, roof, wall, rng, shop, hero):
+def inset_frame(mesh, centre, axis, width, low, height, rgb, material):
+    """One unbroken pane. Its UV spans the frame as well as the glass or vent."""
+    p,q = centre-axis*(width*.5),centre+axis*(width*.5)
+    mesh.patch([point(p,low),point(q,low),point(q,low+height),point(p,low+height)],
+               v3(front(axis)),rgb,material,uv=[(0,0),(1,0),(1,1),(0,1)])
+
+
+def street_face(mesh, a, b, normal, base, roof, wall, rng, shutter, hero):
     """A shaded, recessed pair of casements, sill, pressed-metal doors and canopies."""
     span = np.linalg.norm(b-a)
     height = roof-base
@@ -79,35 +88,35 @@ def street_face(mesh, a, b, normal, base, roof, wall, rng, shop, hero):
     bays = min(5,max(1,int(span/2.75)))
     spacing = span/bays
     door = int(rng.integers(bays))
-    windows = ((.22,.315,.355),(.28,.39,.419),(.247,.32,.31),(.28,.36,.41))
+    windows = terraces.GLASS
     canopy = TIN[int(rng.integers(len(TIN)))]
     for storey in range(floors):
         floor = base + storey*level
         for j in range(bays):
             at = centre + axis*((j+.5-bays/2)*spacing)
             width = min(1.62,spacing*.68)
-            if storey==0 and (j==door or shop):
-                width = min(spacing*.84,2.75 if shop else 1.18)
+            if storey==0 and (j==door or shutter):
+                width = min(spacing*.84,2.75 if shutter else 1.18)
                 mesh.panel(at+normal*.018,axis,width+.15,floor+.05,min(2.34,level*.85),METAL,1)
                 mesh.panel(at+normal*.031,axis,width,floor+.08,min(2.2,level*.78),
-                           vary(canopy,.78) if shop else [.39,.345,.282],9 if shop else 0)
+                           vary(canopy,.78) if shutter else [.39,.345,.282],9 if shutter else 0)
                 if hero:
                     mesh.panel(at+normal*.045,axis,width*.78,floor+level*.59,.23,[.19,.26,.28],2)
                 continue
             pane = windows[int(rng.integers(len(windows)))]
             h = min(1.52,level*.45)
             low = floor + level*.32
-            mesh.panel(at+normal*.018,axis,width+.17,low-.085,h+.17,vary(wall,.53),0)
-            mesh.panel(at+normal*.035,axis,width,low,h,pane,int(rng.choice([2,2,2,3,4])))
-            if hero or span>6:
-                mesh.panel(at+normal*.048,axis,.058,low,h,SILL,1)
+            # Keep the original per-window draw for the tint. Preserve the
+            # location of adjacent AC boxes and awnings in the same building.
+            tint = rng.choice([.91,1.,1.02,.87,1.09])
+            inset_frame(mesh,at+normal*.035,axis,width+.17,low-.085,h+.17,vary(pane,tint),29)
             if hero:
                 mesh.box(at+normal*.115,axis,width+.32,.28,low-.12,.09,SILL,0)
                 if rng.random()<.34 and width>.8:
                     unit_at = at+axis*width*.24+normal*.24
                     mesh.box(unit_at,axis,.63,.48,low-.56,.43,[.72,.72,.672],1,bottom=True)
-                    mesh.panel(unit_at+normal*.248,axis,.5,low-.50,.31,[.38,.42,.4],9)
-    if shop or (hero and rng.random()<.7):
+                    inset_frame(mesh,unit_at+normal*.248,axis,.5,low-.50,.31,[.58,.61,.57],32)
+    if shutter or (hero and rng.random()<.7):
         y = base+min(2.46,level*.87)
         u = axis*(span*.48)
         inner,outer = centre+normal*.07,centre+normal*.84
@@ -130,7 +139,7 @@ def street_face(mesh, a, b, normal, base, roof, wall, rng, shop, hero):
             mesh.post(centre+normal*.36+axis*t*width,base+level,.93,.035,METAL,1,4)
 
 
-def add_house(mesh, poly, base, roof, kind, ground, road, close, rng):
+def add_house(mesh, poly, base, roof, kind, ground, road, close, rng, key):
     q = np.asarray(poly.exterior.coords)[:-1]
     grades = ground.sample(q)
     centre = np.array(poly.representative_point().coords[0])
@@ -145,6 +154,9 @@ def add_house(mesh, poly, base, roof, kind, ground, road, close, rng):
     if roof-base < .35:
         return False
     bottom = min(base-.15,float(np.min(grades))-.28)
+    if (towers.build(mesh,key,poly,base,roof,kind,bottom) or
+            terraces.build(mesh,key,poly,base,roof,kind,bottom,road)):
+        return True
     high = roof-base>12.5 or kind=="P"
     plaster = PLASTER[rng.integers(len(PLASTER))]
     metal = TIN[rng.integers(len(TIN))]
@@ -180,7 +192,7 @@ def add_house(mesh, poly, base, roof, kind, ground, road, close, rng):
                     mesh.post(a,bottom,top[0]-bottom,.09,METAL,1,4)
                 continue
             material = (8 if kind=="T" else 6) if high or not close else 9 if kind=="TS" else 0
-            mesh.wall(a,b,bottom,top,normal,wall,material,shade=(.62,.98),uv0=(v,base-bottom))
+            mesh.wall(a,b,bottom,top,normal,wall,material,shade=(.62,.98),uv0=(v,bottom-base))
             if close and width>1:
                 mesh.wall(a+normal*.021,b+normal*.021,top-.19,top,normal,
                           metal if pitch else vary(plaster,.83),1 if pitch else 0)
@@ -201,8 +213,8 @@ def add_house(mesh, poly, base, roof, kind, ground, road, close, rng):
     elif street and sides:
         for face in np.argsort(-np.array(directions))[:2 if hero else 1]:
             a,b,normal = sides[face]
-            street_face(mesh, a,b,normal,base,roof,wall,rng,
-                        kind=="TS" or (4340<station<4560 and kind=="T" and roof-base<6),hero)
+            # A low roof alone does not locate a shop.
+            street_face(mesh,a,b,normal,base,roof,wall,rng,kind=="TS",hero)
     return True
 
 
@@ -225,7 +237,7 @@ def villages(study, road, sites, ground):
             if poly.geom_type!="Polygon" or poly.area < (1. if close else 12.):
                 continue
             mesh.section = "near_"+kind if close else "district"
-            if add_house(mesh,poly,base,roof,kind,ground,road,close,rng):
+            if add_house(mesh,poly,base,roof,kind,ground,road,close,rng,key):
                 made = True
                 sites.clear.append(poly.buffer(.65))
         if made:

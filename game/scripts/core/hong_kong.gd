@@ -71,7 +71,20 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 		Scenery.layer(track, prefix, "viaduct", shell, 810.)
 		Scenery.layer(track, prefix, "tunnel", shell, 340.)
 		Scenery.layer(track, prefix, "skyline", shell, 6200.)
-	warm.append(Scenery.layer(track, prefix, "district", shell, 840. if city else 1150.))
+	else:
+		# The city and mountain routes never share a material instance.
+		# Reuse both linear data slots within the mobile sampler budget.
+		shell.set_shader_parameter("lights_a", _slope_texture(prefix+"frontage.res"))
+		shell.set_shader_parameter("lights_b", _slope_texture(prefix+"skyline.res"))
+	# Only the raised district needs the low-beam cut-off. Keep the street,
+	# road signs and backing structures on the regular spotlight.
+	var houses := shell
+	var layers := 1
+	if not city and theme.get("headlight", false):
+		houses = shell.duplicate() as ShaderMaterial
+		layers = GuiaScenery.SHELTERED_TIER
+		track.set_meta("twisk_facade_receiver", houses)
+	warm.append(Scenery.layer(track, prefix, "district", houses, 840. if city else 1150., layers))
 	Scenery.layer(track, prefix, "landmarks", shell, 1080. if city else 490.)
 	Scenery.layer(track, prefix, "street", shell, 315. if city else 232.)
 	var canopy := Scenery.trees_for(track, theme, prefix, "HarbourTree" if city else "TwiskTree", warm)
@@ -98,6 +111,9 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 			if theme.fill_light and theme.lamps_lit and track.has_meta("wet_lighting"):
 				var wet := track.get_meta("wet_lighting") as WetLighting
 				_twisk_lamps(wet.lamps, canopy)
+				# Reuse the same mounted lenses and the vacant city sampler.
+				houses.set_shader_parameter("city_lamps", canopy.get_shader_parameter("street_halo"))
+				houses.set_shader_parameter("verge_uv", canopy.get_shader_parameter("halo_uv"))
 		var brush := load(prefix+"understory.res") as TreeField
 		Grove.cells(track,brush,"Understory",canopy)
 		warm.append(track.get_node("Understory").get_child(0))

@@ -41,6 +41,23 @@
     };
   };
 
+  // For a second race there may be no early download. Godot frees its
+  // HTTPRequest but cannot abort a fetch still waiting for its headers.
+  // Loading cards and the course selection they can take over arm transfers.
+  // The garage and unrelated background work remain independent.
+  var downloads = new Map();
+  window.__tougePackDownload = function (name, state) {
+    if (!releaseRoot || typeof AbortController === 'undefined' || !/^[a-z0-9_]+$/.test(name)) return;
+    var url = releaseRoot + name + '.pck';
+    if (state === 'begin') {
+      if (!downloads.has(url)) downloads.set(url, {});
+      return;
+    }
+    var active = downloads.get(url);
+    downloads.delete(url);
+    active?.finish?.(state === 'cancel');
+  };
+
   function ordinaryGet(input, options) {
     if (input instanceof Request) {
       if ((options && Object.keys(options).length) || input.credentials !== 'same-origin' || input.cache !== 'default' ||
@@ -58,12 +75,26 @@
 
   window.fetch = function (input, options) {
     var url = new URL(input instanceof Request ? input.url : input, location.href);
-    var pending;
+    var pending, stopBody, active = downloads.get(url.href);
     if (reserved && reserved.pending && reserved.url === url.href && ordinaryGet(input, options)) {
       pending = reserved.pending;
       reserved.pending = null;
       reserved.consumer = input instanceof Request ? input.signal : options?.signal;
       reserved.consumer?.addEventListener('abort', releaseCourse, {once: true});
+      // The early loader already owns this exact download and its deadline.
+      if (active) downloads.delete(url.href);
+    } else if (active && !active.finish && ordinaryGet(input, options)) {
+      var controller = new AbortController();
+      var owner = input instanceof Request ? input.signal : options?.signal;
+      var cancel = () => controller.abort();
+      owner?.addEventListener('abort', cancel, {once: true});
+      active.finish = function (aborted) {
+        owner?.removeEventListener('abort', cancel);
+        // Once a decoded reader is locked, close that reader first. Aborting
+        // fetch concurrently can reject a second cancel() outside Godot.
+        if (aborted) (stopBody || cancel)();
+      };
+      pending = fetchOriginal.call(window, input, {...options, signal: controller.signal});
     } else {
       pending = fetchOriginal.call(window, input, options);
     }
@@ -80,7 +111,9 @@
       if (!measured || !body || typeof ReadableStream === 'undefined') {
         return new Response(body, {status: 200, headers: headers});
       }
-      return packStream(body.getReader(), headers);
+      var wrapped = packStream(body.getReader(), headers);
+      stopBody = wrapped.abort;
+      return wrapped;
     });
   };
 
@@ -132,7 +165,11 @@
     response.abort = function () {
       if (stopped) return;
       output.close();
-      return stop();
+      // Godot ignores the returned promise after freeing its HTTPRequest.
+      // A concurrent abort by the upstream owner may already have won.
+      return stop().catch(function (error) {
+        if (error.name !== 'AbortError') console.warn('Pack stream cleanup failed', error);
+      });
     };
     return response;
   }

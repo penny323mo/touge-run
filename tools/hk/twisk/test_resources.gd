@@ -14,14 +14,20 @@ func check(ok: bool, reason: String) -> void:
 
 func _initialize() -> void:
 	var cover := load(PREFIX+"cover.res") as Image
-	check(cover.get_format()==Image.FORMAT_R8 and cover.has_meta("projection"),"Missing sky coverage")
+	check(cover!=null and cover.get_format()==Image.FORMAT_R8 and cover.has_meta("projection"),"Missing sky coverage")
 	for table: String in ["granite","canopy"]:
 		var relief := load(PREFIX+table+".res") as Image
 		var side := 640 if table=="granite" else 512
-		check(relief.get_size()==Vector2i(side,side) and relief.get_format()==Image.FORMAT_RGB8,"Bad packed relief")
+		check(relief!=null and relief.get_size()==Vector2i(side,side) and relief.get_format()==Image.FORMAT_RGB8,"Bad packed relief")
+	var glass := load(PREFIX+"frontage.res") as Image
+	check(glass!=null and glass.get_size()==Vector2i(512,256) and glass.get_format()==Image.FORMAT_RGBA8 and glass.get_mipmap_count()>=7,"Bad facade coefficients")
+	var skyline := load(PREFIX+"skyline.res") as Image
+	check(skyline!=null and skyline.get_size()==Vector2i(768,288) and skyline.get_format()==Image.FORMAT_RGBA8,"Bad skyline layers")
 	for name: String in ["woods","understory"]:
 		var field := load(PREFIX+name+".res") as TreeField
-		inspect(field,name=="understory",cover)
+		check(field!=null and field.mesh!=null,"Missing "+name+" mesh")
+		if field!=null and field.mesh!=null and cover!=null and cover.has_meta("projection"):
+			inspect(field,name=="understory",cover)
 	print("TWISK RESOURCES errors ",errors)
 	quit(1 if errors else 0)
 

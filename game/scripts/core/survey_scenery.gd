@@ -5,7 +5,7 @@ extends RefCounted
 const SHADERS := "res://game/assets/shaders/"
 
 
-static func layer(track: Node3D, prefix: String, key: String, mat: ShaderMaterial, distance: float) -> GeometryInstance3D:
+static func layer(track: Node3D, prefix: String, key: String, mat: ShaderMaterial, distance: float, layers := 1) -> GeometryInstance3D:
 	var cells := load(prefix + key + ".res") as MeshLibrary
 	var first: MeshInstance3D
 	for id in cells.get_item_list():
@@ -13,6 +13,7 @@ static func layer(track: Node3D, prefix: String, key: String, mat: ShaderMateria
 		part.name = key + str(id)
 		part.mesh = cells.get_item_mesh(id)
 		part.material_override = mat
+		part.layers = layers
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		part.visibility_range_end = distance + .5 * part.mesh.get_aabb().size.length()
 		part.visibility_range_end_margin = 20.

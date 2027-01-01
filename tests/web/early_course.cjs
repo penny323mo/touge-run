@@ -33,7 +33,8 @@ function launch(search,saveData=false,answer=()=>new Response('GDPC'),ready=true
     assert.equal(active.length,1,'must have one 20s course deadline')
     active[0][0]()
   }
-  return {calls,expire,fetch:window.fetch,app:window.__tougeStartup,select:key=>buttons.find(b=>b.dataset.launch===key).click()}
+  return {calls,expire,fetch:window.fetch,app:window.__tougeStartup,select:key=>buttons.find(b=>b.dataset.launch===key).click(),
+    transfer:(name,state)=>window.__tougePackDownload(name,state)}
 }
 ;(async()=>{
   for (const search of ['','?car=gt','?garage=gt','?track=TRK-01','?daily=1&track=TRK-16',
@@ -126,6 +127,45 @@ function launch(search,saveData=false,answer=()=>new Response('GDPC'),ready=true
     await run.fetch(pathFor(18))
     assert.equal(run.calls.length,2)
   }
+  // A later course has no launcher reservation. Cancelling a results
+  // transition must also stop the transfer when there are no headers yet.
+  const later=launch('?lang=zh',true,blocked)
+  later.transfer('course_trk18','begin')
+  assert.equal(later.calls.length,0,'arming the overlay must not fetch or prefetch')
+  const pending=later.fetch(pathFor(18),{method:'GET',headers:[],body:null})
+  later.transfer('course_trk18','cancel')
+  assert(later.calls[0].signal.aborted)
+  await assert.rejects(pending,e=>e.name==='AbortError')
+
+  const loading=launch('?lang=zh')
+  const pack=pathFor(17)
+  loading.transfer('course_trk17','begin')
+  for(const [url,init] of [
+    [pathFor(18)], [pack.replace('example.test','other.test')], [pack.replace(tag,'g_1234_42')],
+    [pack,{headers:{Range:'bytes=0-500'}}], [pack,{method:'HEAD'}], [pack,{cache:'reload'}]
+  ])await loading.fetch(url,init)
+  await loading.fetch(new Request(pack))
+  await loading.fetch(pack)
+  loading.transfer('course_trk17','cancel')
+  assert.deepEqual(loading.calls.map(c=>!!c.signal?.aborted),[false,false,false,false,false,false,true,false])
+  loading.transfer('course_trk17','begin')
+  const retry=await loading.fetch(pack,{method:'GET'})
+  assert.equal(await retry.text(),'GDPC')
+  loading.transfer('course_trk17','done')
+  loading.transfer('course_trk17','cancel')
+  assert(!loading.calls.at(-1).signal.aborted,'later actions never abort a completed download')
+  const upstream=new AbortController()
+  loading.transfer('city','begin')
+  await loading.fetch(pack.replace('course_trk17','city'),{signal:upstream.signal})
+  upstream.abort()
+  assert(loading.calls.at(-1).signal.aborted,'keep the request owner signal')
+  loading.transfer('city','cancel')
+  const early=launch('?track=TRK-17')
+  early.transfer('course_trk17','begin')
+  await early.fetch(pack)
+  early.transfer('course_trk17','done')
+  early.app.mark('packs')
+  assert.equal(early.calls.length,1,'do not fetch again for the overlay')
   const scoped=launch('?track=TRK-15')
   await scoped.fetch(pathFor(15).replace(tag,'g_12345678_0000'))
   await scoped.fetch(pathFor(15).replace('example.test','other.test'))

@@ -144,6 +144,20 @@ class GeometryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"bad colour or material"):
                     inspect_layer(path,name=="terrain")
 
+    def test_only_district_can_carry_architecture_materials(self):
+        for code in (21,*range(22,33),33):
+            mesh = Mesh()
+            mesh.patch([[0,0,0],[1,0,0],[1,0,1],[0,0,1]],UP,[.3,.3,.3],code)
+            for name in ("landmarks","terrain","hills","district"):
+                path = self.path/(name+".npz")
+                save_arrays(path,mesh.arrays())
+                if name=="district" and 22<=code<=32:
+                    _,report = inspect_layer(path,False)
+                    self.assertEqual(report["materials"],{str(code):2})
+                else:
+                    with self.assertRaisesRegex(ValueError,"bad colour or material"):
+                        inspect_layer(path,name in ("terrain","hills"))
+
     def test_clockwise_faces_and_material_splits_survive_welding(self):
         output = self.path/"fixture.npz"
         mesh = Mesh()

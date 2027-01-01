@@ -98,6 +98,15 @@ static func next_track_id(current: String) -> String:
 	return all[0]["id"]
 
 
+## Only the local results card cycles through the measured roads. Daily
+## seeds and shared room choices still use the original catalogue.
+static func next_local_track_id(current: String) -> String:
+	for i in TrackCatalog.SPECIAL.size():
+		if TrackCatalog.SPECIAL[i].id == current:
+			return TrackCatalog.SPECIAL[(i + 1) % TrackCatalog.SPECIAL.size()].id
+	return next_track_id(current)
+
+
 ## Index of a random course other than `current` out of `count`; `roll` is any non-negative integer.
 static func random_other_index(count: int, current: int, roll: int) -> int:
 	if count <= 1:

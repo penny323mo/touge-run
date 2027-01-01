@@ -131,6 +131,13 @@ static func finish_launch() -> void:
 		JavaScriptBridge.eval("window.__tougeStartup && window.__tougeStartup.close()", true)
 
 
+## Keep the loading card's cancellation independent of whether the browser
+## has returned a response yet. Optional when running with an older shell.
+static func pack_download(pack: String, state: String) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.__tougePackDownload?.(%s,%s)" % [JSON.stringify(pack), JSON.stringify(state)], true)
+
+
 static func mark_startup(stage: String) -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.__tougeStartup && window.__tougeStartup.mark(%s)" % JSON.stringify(stage), true)

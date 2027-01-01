@@ -70,11 +70,22 @@ static func _add(out: Array[String], name: String, probe: String) -> void:
 		out.append(name)
 
 
+## The course selector may already own the active transfer when the user
+## presses START. Keep that one batch cancellable, independently of the garage.
+class CoursePrefetch:
+	var cancelled := false
+
+
+static func prefetch_course(tree: SceneTree, names: Array[String]) -> void:
+	ensure(tree, names, Callable(), null, CoursePrefetch.new())
+
+
 ## Fetch and mount `names`. `progress` gets 0..1 while downloading. Returns false if any failed (the
 ## showroom can fall back, but a race must wait for all required packs).
 ## Safe to call again for a pack that is still on its way (the showroom fetches the cars beside the
 ## selected one in the background): the second call waits for the first.
-static func ensure(tree: SceneTree, names: Array[String], progress: Callable = Callable(), overlay: LoadingOverlay = null) -> bool:
+static func ensure(tree: SceneTree, names: Array[String], progress: Callable = Callable(),
+		overlay: LoadingOverlay = null, selection: CoursePrefetch = null) -> bool:
 	if names.is_empty():
 		return true
 	DirAccess.make_dir_recursive_absolute(LOCAL)
@@ -85,15 +96,24 @@ static func ensure(tree: SceneTree, names: Array[String], progress: Callable = C
 		while _loading.has(name):
 			if overlay != null and overlay.cancelled:
 				return false
+			var existing: CoursePrefetch = _loading[name]
 			await tree.process_frame
-		if overlay != null and overlay.cancelled:
+			# Repeated menu selections must not restart a cancelled download.
+			if selection != null and existing != null and existing.cancelled:
+				return false
+		if (overlay != null and overlay.cancelled) or (selection != null and selection.cancelled):
 			return false
 		if _mounted.has(name):
 			continue
-		_loading[name] = true
+		_loading[name] = selection
+		var can_cancel := overlay != null or selection != null
+		if can_cancel:
+			WebBridge.pack_download(name, "begin")
 		var got: bool = await _fetch_one(tree, name, func(f: float) -> void:
 			if progress.is_valid():
-				progress.call((float(k) + f) / names.size()), overlay)
+				progress.call((float(k) + f) / names.size()), overlay, selection)
+		if can_cancel:
+			WebBridge.pack_download(name, "done" if got else "cancel")
 		_loading.erase(name)
 		if not got:
 			return false
@@ -132,7 +152,8 @@ static func _load_sizes(tree: SceneTree) -> void:
 			_sizes = d
 
 
-static func _fetch_one(tree: SceneTree, name: String, progress: Callable, overlay: LoadingOverlay) -> bool:
+static func _fetch_one(tree: SceneTree, name: String, progress: Callable, overlay: LoadingOverlay,
+		selection: CoursePrefetch) -> bool:
 	var http := HTTPRequest.new()
 	http.use_threads = false
 	http.timeout = 20.0
@@ -153,7 +174,7 @@ static func _fetch_one(tree: SceneTree, name: String, progress: Callable, overla
 		done[2] = code
 		done[3] = body)
 	while not done[0]:
-		if overlay != null and overlay.cancelled:
+		if (overlay != null and overlay.cancelled) or (selection != null and selection.cancelled):
 			http.cancel_request()
 			http.queue_free()
 			return false
@@ -164,6 +185,8 @@ static func _fetch_one(tree: SceneTree, name: String, progress: Callable, overla
 		progress.call(clampf(float(http.get_downloaded_bytes()) / total, 0.0, 0.99) if total > 0 else 0.0)
 		await tree.process_frame
 	http.queue_free()
+	if selection != null and selection.cancelled:
+		return false
 	if int(done[1]) != HTTPRequest.RESULT_SUCCESS or int(done[2]) != 200:
 		push_warning("content pack %s: download failed (%s / %s)" % [name, done[1], done[2]])
 		return false
@@ -224,6 +247,10 @@ static func go_to_race(tree: SceneTree, scene: String, subtitle: String) -> void
 			o.download_state(true)
 			await o.decided
 		if o.cancelled:
+			for name in need:
+				var selection: CoursePrefetch = _loading.get(name)
+				if selection != null:
+					selection.cancelled = true
 			# A deep link bypassed menu construction. Rebuild it without reapplying the URL.
 			MountainSeries.leave()
 			GameConfig.query_applied = true

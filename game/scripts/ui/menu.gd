@@ -1819,7 +1819,7 @@ func _prefetch_course() -> void:
 	# (and the computer car's body in a VS race: it depends on the course)
 	var need := ContentPacks.for_race(GameConfig.track_id, GameConfig.reverse, GameConfig.car_id, ContentPacks.other_car_id())
 	if not need.is_empty():
-		ContentPacks.ensure(get_tree(), need)
+		ContentPacks.prefetch_course(get_tree(), need)
 
 
 func _select_track(i: int) -> void:

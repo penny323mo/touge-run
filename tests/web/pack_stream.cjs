@@ -83,6 +83,19 @@ async function exercise(parts) {
   assert.equal(cancelled,2)
   const outcome=await Promise.race([waiting,new Promise(resolve=>setImmediate(()=>resolve('hung')))])
   assert.equal(outcome.done,true,'engine abort left a locked body stalled')
+  // Cancelling the loading card can arrive before the engine frees its
+  // response. Stop the actual stream and settle the read exactly once.
+  window.__tougePackDownload('course_trk16','begin')
+  let interrupted=0
+  reply=new Response(new ReadableStream({cancel(){interrupted++}}),{headers:header})
+  const download=await window.fetch(url)
+  const read=download.body.getReader().read()
+  await new Promise(resolve=>setImmediate(resolve))
+  window.__tougePackDownload('course_trk16','cancel')
+  const stopped=await Promise.race([read,new Promise(resolve=>setImmediate(()=>resolve('hung')))])
+  assert.equal(stopped.done,true,'overlay abort did not close a locked stream')
+  await download.abort()
+  assert.equal(interrupted,1)
   let issued=false
   reply = new Response(new ReadableStream({
     pull(c){

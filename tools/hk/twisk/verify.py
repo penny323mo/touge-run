@@ -32,6 +32,8 @@ def inspect_layer(path, terrain):
     allowed = set(range(8 if terrain else 13))
     if path.name=="landmarks.npz":
         allowed.add(17)
+    if path.name=="district.npz" and not terrain:
+        allowed.update(range(22,33))
     require(np.all((c[:,:3]>=0)&(c[:,:3]<=1)) and set(np.unique(c[:,3]))<=allowed,
             f"{path.name} bad colour or material")
     require(np.all(c[i,3]==c[i[:,0],3,None]),f"{path.name} triangles crossing material codes")
