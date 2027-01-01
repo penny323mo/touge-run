@@ -840,3 +840,7 @@ R37 [GitHub Pages 發佈](https://github.com/penny323mo/touge-run/actions/runs/5
 ## R38　尖東梳士巴利道、行車地道與海濱夜景
 
 R38 尖東梳士巴利道，R37 `b757e011` → `2eae8149`。地道對向路由單色改為同類瀝青，燈光在洞口過渡。海濱樹列保留出口和梯段，街舖及矮燈照到近處地面與枝幹。對照[24 秒同步錄影](../../../evidence/web/evolution-20261231/r38/Salisbury.mp4)和[原圖、全圈及測試](../../../evidence/web/evolution-20261231/r38/README.md)。原生和 8 圈網頁回歸達標，四圈新版平均 60 FPS，最慢 1% 為 43.11–47.91 FPS。首輪 Chromium 新版雨夜起步 26.47 秒，第二輪 10.05 秒，保留首次慢起步紀錄。沒有實體 iPhone 長時間或主觀評分資料。
+
+R38 [GitHub Pages 發佈](https://github.com/penny323mo/touge-run/actions/runs/53108831515)及[回讀](../../../evidence/web/evolution-20261231/r38/pages/) PASS。主分支的發佈點 ac97d350，遊戲 2eae8149，Pages 4cc65eb1。514 項公開檔案、原有分頁、四線起步、觸控及試駕入口已核對。
+
+R38 [直接開局及首都高重開](../../../evidence/web/evolution-20261231/r38/README.md#公開連結開局及重開) PARTIAL PASS。公開版尖東雨夜同時進行其他測試時需 47.810 秒起步，兩次獨立重測為 22.096 及 21.673 秒。保留一次瀏覽器啟動失敗及一次 WebKit 首都高倒數後黑屏。四線重測正常，另在同一分頁連續重開首都高三次，3.056–3.076 秒回到駕駛，均有畫面並能再加速至 43.88 km/h。首次異常原因未明。

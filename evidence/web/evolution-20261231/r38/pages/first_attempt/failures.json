@@ -1,0 +1,24 @@
+{
+  "webkit": {
+    "utc_start": "2027-01-01T07:50:45Z",
+    "program": "r32/recipe/touch.cjs",
+    "track": "TRK-18",
+    "last_seen": "COUNTDOWN",
+    "waiting_for": "RUNNING",
+    "wait_ms": 15000,
+    "exit": 1,
+    "at": 48,
+    "error": "page.waitForFunction: Timeout 15000ms exceeded.",
+    "screenshots": {
+      "tokyo-error.png": "438f87d9fe88c43a9dc19d52d1dd795a5978afa08db5bf97367e25860854794a",
+      "tokyo-options.png": "89c5bd6c7f3db70d1296b9fc62c715925e7441d127d9679728a99a2f30e2c877"
+    }
+  },
+  "chromium": {
+    "utc_start": "2027-01-01T07:55:13Z",
+    "program": "r38/recipe/open_night.cjs",
+    "error": "browserType.launch: Timeout 180000ms exceeded.",
+    "exit": 1,
+    "navigation_started": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "first_attempt": {
+    "sha256": "438f87d9fe88c43a9dc19d52d1dd795a5978afa08db5bf97367e25860854794a",
+    "max_channel_whole_frame": 0,
+    "centre_rgb_mean": 0.0
+  },
+  "ready-1.png": {
+    "sha256": "9d11fae242e8f7b749bfda242cd015f902a839bd9c8a9d6c0ead63d25e4de25d",
+    "max_channel_whole_frame": 255,
+    "centre_rgb_mean": 81.771
+  },
+  "moving-1.png": {
+    "sha256": "d72751d47297ed496c88c5c634559c0151d77dd39ae38d77c91d379985f3db38",
+    "max_channel_whole_frame": 255,
+    "centre_rgb_mean": 78.497
+  },
+  "ready-2.png": {
+    "sha256": "13cc7b585fbe8b5abffd394828376eec89c2c4c7f22ab4f014d795e5b18d20df",
+    "max_channel_whole_frame": 255,
+    "centre_rgb_mean": 81.744
+  },
+  "moving-2.png": {
+    "sha256": "c9e7d6b3ffb216557b5aa97d26a8209c5b5abe19d066f984af356ea23f405e7d",
+    "max_channel_whole_frame": 255,
+    "centre_rgb_mean": 78.495
+  },
+  "ready-3.png": {
+    "sha256": "1c42331772c59c7cee59031296c6f01b755a0f54ef211875360a590446ff08b8",
+    "max_channel_whole_frame": 255,
+    "centre_rgb_mean": 81.741
+  },
+  "moving-3.png": {
+    "sha256": "3da05b003cba85e35154f5993efb59f028abf52f007a996c7ef408d918a3f1c8",
+    "max_channel_whole_frame": 255,
+    "centre_rgb_mean": 78.492
+  }
+}

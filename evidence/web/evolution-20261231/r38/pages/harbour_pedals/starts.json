@@ -1,0 +1,20 @@
+[
+  {
+    "launch": "live",
+    "version": "2eae8149583193034a1cd1cf97b7b64a4cee406b",
+    "stages": {
+      "touge-engine": 5303,
+      "touge-packs": 17967,
+      "touge-scene": 18411,
+      "touge-built": 19000,
+      "touge-warmed": 44820,
+      "touge-driving": 47810
+    },
+    "warm_ms": 25820,
+    "go_ms": 47810,
+    "images": {
+      "driving.png": "55aec04874a701ef83e229115756368d93e1612073dcfaad867eb92eb7a7f4fd",
+      "braked.png": "51171a0ef85c5ec3824b406f77814b19e8217205d01c43ff8ebcc64710b6b6cb"
+    }
+  }
+]

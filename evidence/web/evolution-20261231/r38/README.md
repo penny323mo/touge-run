@@ -103,3 +103,37 @@ python3 -B evidence/web/evolution-20261231/r38/recipe/check_evidence.py
 |雨夜固定車位|`TRK-16 night rain fwd 481 729` 和 `TRK-16 night rain rev 685`|
 
 隔離環境的 HOME 及 CFFIXED_USER_HOME 指向同一個空白目錄。跟車程式要求 GARAGE_TEST_PROFILE=isolated 及已建立的 GT_FRAMES 輸出目錄。固定機位和識別程式要求 HK_TEST_PROFILE=isolated 及 HK_PHOTO 輸出目錄。移動畫面設 60 Hz 固定步長，匯出 1584 × 732。固定相機和[識別材質的場景程式](recipe/bark.gd)用相同的車位與視角。正式畫面的色值由[樹幹檢查](recipe/bark.py)讀取。[地面回讀](recipe/terrain.gd)及[面積計算](recipe/kerb_extent.py)用 NumPy、Shapely 2，影像分析另用 Pillow、SciPy。WebKit、Chromium 測試重用[全圈程式](../r35/recipe/web_lap.sh)，晴天採用 harbour，雨夜採用 harbourWet。[全圈核對](../r37/recipe/web_pairs.py)和[起步階段](recipe/startup.py)可從保留的 JSON 及 CSV 重算。
+
+## GitHub Pages 回讀
+
+[2027-01-01T07:48:05Z 發佈工作](https://github.com/penny323mo/touge-run/actions/runs/53108831515)通過。主分支發佈點 ac97d350，遊戲 2eae8149，靜態分支 4cc65eb1。[版本清單](pages/manifest.json)及[全部 514 項 HTTP 回讀](pages/http.json)逐一核對。SHA-256 清單雜湊 `5e58df3d7b4316e2dfc34da5a1be370e6d9f452c33bdfa5fd6567832e6bf105d`。[遊戲實錄對照影片下載](https://raw.githubusercontent.com/penny323mo/touge-run/ac97d350809b425e3b2e9b9c649b6d69566af3fd/evidence/web/evolution-20261231/r38/Salisbury.mp4)已由公開網址讀回核對檔案。
+
+- [原有分頁](pages/handoff/handoff.json)更新期間仍可在舊版 b757e011 載入澳門並行駛。另開[四款特別路線](pages/special_launch/)均讀到新版，澳門、尖東、荃錦及首都高的起步取樣速度依序為 49.21、43.98、42.15、44.4 km/h。四線都有[暫停、輔助線、再駕駛、重開和設定還原](pages/touch/)記錄。
+- [GT 展廳與三個試駕入口](pages/concept_drive/)、[澳門及東京單座車](pages/test_drives/)、[對照相簿](pages/concept/)和[車庫](pages/garage_day/)皆可用。
+- 網上起步及由舊版過渡的驗收為 PASS。首輪首都高重開逾時，重測結果見下方。全圈時間來自本地匯出包，手機尺寸模擬不能驗證實體 iPhone 的持續表現。
+
+### 公開連結開局及重開
+
+從[尖東雨夜連結](https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-16&car=gt&time=night&weather=rain)開新 Chromium 程序。每趟使用獨立設定檔、844 × 390 觸控視窗和 1688 × 780 畫布。[測試程式](recipe/open_night.cjs)按油門再剎車，沒有自動駕駛。三次起步均為有效場次，沒有撞牆。表內「預熱」為場景建立後的耗時，其餘時間從開頁起計。速度讀數來自遊戲遙測。連結內的按鍵測試畫面稍後才截取，車速錶讀數可有少量差異。
+
+|測試|內容包就緒 s|場景建好 s|預熱 s|起步 s|加速後 → 剎車後 km/h|
+|---|---:|---:|---:|---:|---:|
+|[同步核對公開檔案及其他瀏覽器](pages/harbour_pedals/live/result.json)|17.967|19.000|25.820|47.810|[46.30](pages/harbour_pedals/live/driving.png) → [3.30](pages/harbour_pedals/live/braked.png)|
+|[單獨重測 1](pages/harbour_solo1/live/result.json)|16.803|17.461|1.634|22.096|[47.25](pages/harbour_solo1/live/driving.png) → [3.01](pages/harbour_solo1/live/braked.png)|
+|[單獨重測 2](pages/harbour_solo2/live/result.json)|16.381|17.044|1.630|21.673|[47.25](pages/harbour_solo2/live/driving.png) → [3.01](pages/harbour_solo2/live/braked.png)|
+
+三次都是同一版本。首次預熱較兩次單獨重測多約 24 秒。兩次重測仍需約 16 秒才備妥內容包，這個時間包含引擎啟動。沒有對外網、作業系統或顯示驅動快取作控制，無法由這三次起步確定原因或推論手機實際速度。
+
+[保留的兩次失敗](pages/first_attempt/failures.json)包括首輪 WebKit 在首都高重新開始時已進入倒數，15 秒內未觀察到再次駕駛，[截圖全黑](pages/first_attempt/touch/tokyo-error.png)。其後首次獨立啟動 Chromium 在 180 秒後超時，未進入網址，沒有遊戲載入時間。系統當時負載很高，未能證明跟上述現象的因果關係。待主機恢復空閒後，以原來的逾時設定重新測試，[首都高](pages/touch/tokyo.json)連同另外三線均可切換輔助線、回到賽事、重新開始和還原設定。黑畫面未能重現，原因待查。
+
+### 首都高連續重開覆測
+
+在一個新 WebKit 分頁重做首都高的暫停、切換輔助線及回到駕駛流程。保持同一分頁，三次經觸控選單重開並等待倒數結束，再用鍵盤油門加速。下表時間從發出重開觸控到測試觀察到 RUNNING，包含倒數。[測試程式](recipe/restart.cjs) · [遊戲數據](pages/tokyo_restart/results.json) · [畫面檢查](pages/tokyo_restart/frames.json)
+
+|次序|重開至可駕駛 s|加速後 km/h|畫面|
+|---|---:|---:|---|
+|1|3.076|43.88|[倒數後](pages/tokyo_restart/ready-1.png) · [行車](pages/tokyo_restart/moving-1.png)|
+|2|3.056|43.88|[倒數後](pages/tokyo_restart/ready-2.png) · [行車](pages/tokyo_restart/moving-2.png)|
+|3|3.064|43.88|[倒數後](pages/tokyo_restart/ready-3.png) · [行車](pages/tokyo_restart/moving-3.png)|
+
+首輪失敗時的 844 × 390 截圖全圖 RGB 最大值為 0。這六張覆測原圖都能辨認路面、車輛和駕駛介面。對每張原圖額外記錄中央範圍（橫向第 200–643 像素，縱向第 60–329 像素，從 0 起計）的 RGB 平均值。三次均沒有碰撞。這項測試可以證實當時畫面已恢復，未釐清第一次失敗的原因。

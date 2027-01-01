@@ -1,0 +1,59 @@
+{
+  "browser": "159.0.8154.6",
+  "published": true,
+  "query": "?lang=zh&track=TRK-16&car=gt&time=night&weather=rain",
+  "screen": {
+    "width": 844,
+    "height": 390
+  },
+  "start": {
+    "sample_ms": 48032,
+    "build": "2eae8149583193034a1cd1cf97b7b64a4cee406b",
+    "track": "TRK-16",
+    "car": "gt",
+    "night": true,
+    "rain": true,
+    "reverse": false,
+    "canvas": [
+      1688,
+      780
+    ],
+    "marks": {
+      "touge-engine": 5303,
+      "touge-packs": 17967,
+      "touge-scene": 18411,
+      "touge-built": 19000,
+      "touge-warmed": 44820,
+      "touge-driving": 47810
+    }
+  },
+  "warm_ms": 25820,
+  "go_ms": 47810,
+  "driving": {
+    "speed": 46.3,
+    "hits": 0,
+    "valid": true,
+    "phase": "RUNNING"
+  },
+  "stopped": {
+    "speed": 3.3,
+    "hits": 0,
+    "valid": true,
+    "phase": "RUNNING"
+  },
+  "packs": [
+    [
+      "g_2eae8149_1798787659314966000.pck",
+      200
+    ],
+    [
+      "city.pck",
+      200
+    ],
+    [
+      "course_trk16.pck",
+      200
+    ]
+  ],
+  "errors": []
+}
