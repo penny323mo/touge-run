@@ -77,6 +77,11 @@ footer strong{font-weight:600;color:var(--ink)}
 }
 @media(max-width:400px){body{padding-inline:14px}.brand{font-size:14px;gap:7px}.drive{font-size:13px;padding:0 10px}.drive span:last-child{margin-left:1px}.switch button,#zoom{font-size:13px}}
 @media(max-width:350px){.back{font-size:0}.back span{font-size:17px}.switch button,#zoom{padding:0 7px}.n{font-size:11px}}
+@media(orientation:portrait) and (max-height:655px) and (max-width:480px){
+ header{height:50px}.head{padding:9px 0}.content{gap:12px}
+ .meta{padding-bottom:6px}h2{margin:7px 0 5px}
+ .scenes{margin-top:9px}.scenes button{min-height:44px}
+}
 @media(orientation:landscape) and (max-height:560px){
  body{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
  header{height:47px;gap:14px;border:none}.brand{font-size:14px}.back{font-size:13px}

@@ -1,0 +1,35 @@
+{
+  "id": "brake",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "version": "27.2",
+  "build": "3ae301ad6d49f05aa6c65728aaacfb3f0f65c864",
+  "packs": [
+    [
+      "g_3ae301ad_1798777240628210000.pck",
+      200
+    ],
+    [
+      "city.pck",
+      200
+    ],
+    [
+      "course_trk15.pck",
+      200
+    ]
+  ],
+  "errors": [],
+  "race": {
+    "game": "3ae301ad6d49f05aa6c65728aaacfb3f0f65c864",
+    "track": "TRK-15",
+    "car": "gt",
+    "time": "day",
+    "rain": false,
+    "reverse": false,
+    "speed": 52.26,
+    "hits": 0,
+    "valid": true
+  }
+}

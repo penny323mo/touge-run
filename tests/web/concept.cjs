@@ -63,6 +63,12 @@ async function review(name,width,height) {
     await p.goto(new URL('garage.html#gt',site).href,{waitUntil:'load'})
     await at('#pit-car').evaluate(img=>img.decode())
     assert.equal(log.seen.length,0)
+    const entry = await at('#study-entry').boundingBox()
+    assert(entry && entry.height>=44 && entry.x>=0 && entry.x+entry.width<=width && entry.y>=0 &&
+      entry.y+entry.height<=height,JSON.stringify(entry))
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    log.entry = entry
+    await snap('garage')
     await tap('#study-entry')
     await p.waitForURL(/\/concept\.html/)
     assert.deepEqual(await at('#scenes button').evaluateAll(bs=>bs.map(b=>b.dataset.id)),names)
@@ -125,5 +131,7 @@ async function review(name,width,height) {
 ;(async()=>{
   await review('landscape',844,390)
   await review('portrait',390,844)
+  await review('short',568,320)
+  await review('small',320,568)
   await review('desktop',1280,720)
 })().catch(e=>{console.error(e);process.exitCode=1})
