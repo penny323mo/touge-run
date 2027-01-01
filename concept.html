@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101318">
+<title>CONCEPT GT　｜　新舊車身比較　·　TOUGE RUN</title>
+<link rel="icon" href="gallery.icon.png">
+<link rel="apple-touch-icon" href="gallery.apple-touch-icon.png">
+<style>
+:root{color-scheme:dark;--ink:#f6f4ed;--muted:#b6bcc4;--line:#343a42;--red:#ff634c;--panel:#1c2129;--mono:ui-monospace,Menlo,Consolas,monospace;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:#101318;color:var(--ink);margin:0;padding:env(safe-area-inset-top) max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px,env(safe-area-inset-left))}
+main{max-width:1580px;margin:auto}
+a,button{color:inherit;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{padding:0;border:0;background:none;cursor:pointer}
+button:hover,a:hover{color:white}
+:focus-visible{outline:3px solid #ffaf67;outline-offset:3px}
+header,.head,.actions,.meta,.switch,.drive{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--line);height:74px;gap:16px}
+header a{font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:9px}
+.brand,.n,.label,.speed{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.brand{font:italic 950 18px/1 Arial,sans-serif;letter-spacing:-.05em}
+.brand:before{content:"";width:7px;height:16px;background:var(--red);transform:skewX(-20deg);box-shadow:10px 0 var(--red);margin-right:9px}
+.back{margin-right:auto;color:var(--muted)}
+.drive{padding:0 19px;height:44px;background:#f4f0e5;color:#15191f;border-radius:4px;font-weight:800}
+.drive span:last-child{font-size:18px;margin-left:12px}
+.drive:hover{color:#101318;background:white}
+.head{gap:16px;padding:27px 0 18px;align-items:end}
+h1,h2,p{margin:0}
+h1{font:italic 900 clamp(31px,4.2vw,72px)/.97 Arial,sans-serif;letter-spacing:-.062em}
+h1 em{color:var(--red)}
+.n,.label,.speed{font-size:13px;letter-spacing:.06em}
+.n{color:var(--muted)}.n b{color:var(--ink)}
+.content{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,24vw,398px);gap:clamp(20px,2.8vw,46px);align-items:start}
+.stage{position:relative;isolation:isolate;aspect-ratio:1558/720;overflow:hidden;background:#191e26;--split:50%;--scale:1;user-select:none;-webkit-user-select:none;border-radius:5px}
+.layer,.moving,.drag,.shade,.overlay{position:absolute;inset:0}
+.moving{clip-path:inset(0 0 0 var(--split))}
+.layer img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(var(--scale));transform-origin:var(--x,50%) var(--y,54%);pointer-events:none}
+.stage.zoom{--scale:var(--mag,1.5)}
+.shade{pointer-events:none;background:linear-gradient(#04060b66,transparent 19%)}
+.edge{position:absolute;top:12px;border-radius:3px;background:#101318d9;color:#fff;font-weight:650;letter-spacing:.02em;padding:3px 10px;font-size:13px;pointer-events:none}
+.old{left:12px}.new{right:12px}.new:before{display:inline-block;vertical-align:2px;content:"";background:var(--red);width:6px;height:6px;margin-right:6px;transform:rotate(45deg)}
+.divider{position:absolute;inset-block:0;left:var(--split);border-left:2px solid white;filter:drop-shadow(0 1px 3px #1117);transform:translateX(-1px);pointer-events:none}
+.divider:after{content:"";position:absolute;width:42px;height:42px;top:50%;left:-1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,#fff,#fff);clip-path:polygon(0 50%,14% 34%,14% 45%,86% 45%,86% 34%,100% 50%,86% 66%,86% 55%,14% 55%,14% 66%);opacity:.96}
+.drag{width:100%;height:100%;opacity:0;touch-action:pan-y;cursor:ew-resize;margin:0}
+.stage:focus-within{outline:3px solid var(--red);outline-offset:3px}
+.overlay{display:grid;align-content:center;justify-items:center;gap:12px;background:#1c222b;color:var(--muted)}
+.overlay button{min-height:42px;background:var(--ink);color:#101318;border-radius:4px;padding:0 18px;font-weight:bold}
+[hidden]{display:none!important}
+.actions{margin-top:14px;gap:6px}
+.switch{gap:3px;background:#080b0f;padding:3px;border-radius:6px}
+.switch button,#zoom{min-width:62px;min-height:40px;font-size:14px;font-weight:650;border-radius:4px;padding:0 12px;color:var(--muted)}
+.switch button[aria-pressed=true]{background:#363e49;color:white}
+#zoom{border:1px solid #484f5b;display:flex;align-items:center;gap:7px}
+#zoom[aria-pressed=true]{background:var(--ink);color:#15191f}
+#zoom svg{width:16px;height:16px}
+.meta{gap:6px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.label{color:var(--red);font-weight:bold}.speed{color:var(--muted);text-align:right}
+h2{font-size:clamp(22px,2vw,31px);letter-spacing:-.045em;line-height:1.28;margin:15px 0 8px}
+#caption{color:#c3c8ce;min-height:4.6em;font-size:15px}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:18px}
+.scenes button{background:var(--panel);color:#c5cbd4;text-align:center;line-height:1.2;min-height:51px;border-radius:4px;font-size:14px;font-weight:650}
+.scenes button:hover{background:#303743}
+.scenes button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -3px var(--red);background:#353c47}
+.link{display:inline-flex;gap:8px;color:var(--ink);margin-top:8px;align-items:center;min-height:44px;font-size:14px}
+.link span{color:var(--red)}
+footer{color:#a3abb6;font-size:13px;margin-top:24px;border-top:1px solid var(--line);padding:16px 0 28px;line-height:1.75}
+footer strong{font-weight:600;color:var(--ink)}
+@media(min-width:1100px){body{padding-inline:4vw}}
+@media(max-width:980px) and (orientation:portrait), (max-width:730px){
+ .content{grid-template-columns:1fr;gap:20px}header{height:60px}.head{padding:22px 0 14px}
+ .scenes{margin-top:12px}#caption{min-height:0}h2{margin-top:10px}
+ #zoom,.switch button{min-width:0;padding:0 10px}header{gap:12px}.drive{padding:0 12px}
+ .brand{font-size:15px}.back{font-size:13px}.stage{margin-inline:-8px}.actions{margin-top:10px}
+ .edge{top:7px;font-size:12px}.old{left:7px}.new{right:7px}.divider:after{width:32px;height:32px}
+}
+@media(max-width:400px){body{padding-inline:14px}.brand{font-size:14px;gap:7px}.drive{font-size:13px;padding:0 10px}.drive span:last-child{margin-left:1px}.switch button,#zoom{font-size:13px}}
+@media(max-width:350px){.back{font-size:0}.back span{font-size:17px}.switch button,#zoom{padding:0 7px}.n{font-size:11px}}
+@media(orientation:portrait) and (max-height:655px) and (max-width:480px){
+ header{height:50px}.head{padding:9px 0}.content{gap:12px}
+ .meta{padding-bottom:6px}h2{margin:7px 0 5px}
+ .scenes{margin-top:9px}.scenes button{min-height:44px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ body{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ header{height:47px;gap:14px;border:none}.brand{font-size:14px}.back{font-size:13px}
+ .head{position:absolute;top:calc(13px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:0;gap:12px}h1{font-size:21px}.n{display:none}
+ .drive{height:38px;min-height:38px;font-size:13px;padding-inline:13px}
+ .content{grid-template-columns:minmax(0,1fr) clamp(230px,32vw,325px);gap:14px}
+ .actions{margin-top:6px}#zoom,.switch button{font-size:13px;padding:0 9px;min-width:0;min-height:36px}
+ .label,.speed{font-size:11px}.meta{padding-bottom:5px}
+ h2{font-size:18px;margin:8px 0 4px}
+ #caption{font-size:13px;min-height:0;line-height:1.5}
+ .scenes{gap:4px;margin-top:10px}.scenes button{min-height:39px;font-size:12px}
+ .link{min-height:36px;font-size:12px;margin-top:2px}footer{margin-top:6px;padding:9px 0;font-size:12px}
+ .edge{top:6px;font-size:11px;padding:3px 6px}.old{left:6px}.new{right:6px}.stage{margin:0}
+}
+@media(orientation:landscape) and (max-width:685px){
+ .head{display:none}.content{grid-template-columns:minmax(0,1fr) 205px;gap:10px}
+ .scenes button{font-size:11px}#zoom,.switch button{padding-inline:7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="brand" href="./?lang=zh">TOUGE RUN</a>
+<a class="back" href="garage.html#gt"><span aria-hidden="true">←</span> 車庫</a>
+<a class="drive" id="play" href="./?lang=zh&amp;garage=gt"><span id="play-label">入展廳</span><span aria-hidden="true">↗</span></a>
+</header>
+<div class="head"><h1>CONCEPT <em>GT</em></h1><div class="n" aria-live="polite"><b id="count">01</b> / 08</div></div>
+<div class="content">
+<section aria-label="同一鏡位的新舊實拍">
+<div class="stage" id="stage" aria-busy="true">
+<div class="layer" id="photos"></div><div class="shade"></div>
+<span class="edge old" id="old">舊版</span><span class="edge new" id="new">新版</span>
+<div class="divider" id="bar"></div>
+<input class="drag" id="drag" type="range" min="0" max="100" value="50" aria-label="左右拖動比較舊版同新版">
+<div class="overlay" id="overlay" role="status"><span id="status">載入同一鏡位嘅兩張相…</span><button id="retry" type="button" hidden>重新載入</button></div>
+</div>
+<div class="actions">
+<div class="switch" role="group" aria-label="比較位置">
+<button data-cut="100">舊版</button><button data-cut="50">左右對照</button><button data-cut="0">新版</button>
+</div>
+<button id="zoom" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span id="zoom-label">放大車身</span></button>
+</div>
+</section>
+<section aria-labelledby="title">
+<div class="meta"><span class="label" id="station"></span><span class="speed" id="speed"></span></div>
+<h2 id="title"></h2>
+<p id="caption"></p>
+<div class="scenes" id="scenes" role="group" aria-label="選擇觀察位置"></div>
+<a class="link" id="full" hidden target="_blank" rel="noopener">開啟新版全圖 <span aria-hidden="true">↗</span></a>
+</section>
+</div>
+<footer><strong>拉動白線，對照同一個鏡位。</strong> 相片來自遊戲實際畫面。行車相採用相同駕駛輸入，車身側傾及俯仰會隨版本改變。開賽由起點出發，車色沿用你嘅設定。</footer>
+</main>
+<script>
+'use strict'
+const data = [{"id":"nose","images":["concept/a95981333202d78b7f58.webp","concept/9bf272b4b22944a1a100.webp"],"query":"garage=gt","kmh":null,"size":[1558,720]},{"id":"lip","images":["concept/085b11df5fb267b1d1a6.webp","concept/c457ebfc10a934b457e8.webp"],"query":"garage=gt","kmh":null,"size":[1558,720]},{"id":"tail","images":["concept/a3cf434c450b8c950b70.webp","concept/1104c1f3e6b72144ac56.webp"],"query":"garage=gt","kmh":null,"size":[1558,720]},{"id":"wing","images":["concept/c6f5aad25a7cd7184e76.webp","concept/f7670f42040145786fe8.webp"],"query":"garage=gt","kmh":null,"size":[1558,720]},{"id":"straight","images":["concept/be75862f0382791e0ee1.webp","concept/e4599032b5e5e51c9216.webp"],"query":"track=TRK-15&car=gt&time=day&weather=clear","kmh":167.6,"size":[1584,732]},{"id":"brake","images":["concept/1ad2b00cd9e20a34e64b.webp","concept/f243fef571596668175b.webp"],"query":"track=TRK-15&car=gt&time=day&weather=clear","kmh":149.9,"size":[1584,732]},{"id":"harbour","images":["concept/622164df19a8de5f0f09.webp","concept/4fe5025ee4a339709c6e.webp"],"query":"track=TRK-16&car=gt&time=dusk&weather=clear","kmh":102.1,"size":[1584,732]},{"id":"c1","images":["concept/2d9fb61595bd8eda86d8.webp","concept/d7c9c8542d4495349af8.webp"],"query":"track=TRK-18&car=gt&time=night&weather=rain","kmh":85.2,"size":[1584,732]}]
+const el = id => document.getElementById(id)
+const labels = [
+ ['車頭','展廳　/　正面','擋風玻璃上嘅光','留意光帶點樣沿住車窗彎落兩邊，再睇車鼻下方嘅進氣口。'],
+ ['前唇','展廳　/　左前方','沿住車鼻收窄','放大睇左邊嘅前唇。中央開口有內壁，外側風口沿保險桿轉向，前唇兩端收到車殼入面。'],
+ ['車尾','展廳　/　正後方','尾燈嘅輪廓','由車身中間望向兩邊。燈帶喺外側折返，兩組導風片嘅上緣各自接光。'],
+ ['尾翼','戶外　/　斜後方','尾翼同後窗之間','睇尾翼兩端點樣落到車肩，再比較車尾風口同排氣口嘅位置。'],
+ ['直路','澳門　/　晴天','長直路上嘅日行尾燈','以正常跟車距離睇尾燈外沿。揀下一格「煞車」，可以睇同一段直路落掣時嘅轉變。'],
+ ['煞車','澳門　/　晴天','收油落掣','燈帶同後窗下方嘅煞車燈一齊亮起。留意落掣嗰刻車尾抬高幾多。'],
+ ['尖東','香港　/　黃昏','暖光下嘅藍車','斜陽落喺藍色車身。比較兩個版本嘅後窗倒影、尾翼同尾燈。'],
+ ['首都高','東京　/　雨夜','白車同濕路','逆光少咗，尾燈係最易辨認嘅輪廓。放大可以睇埋燈框內沿同後下方嘅導風片。']
+]
+let generation=0, current=0
+const stage=el('stage'), drag=el('drag')
+function cut(n) {
+  drag.value=n
+  stage.style.setProperty('--split',n+'%')
+  el('bar').hidden=n===0 || n===100
+  el('old').hidden=n<23
+  el('new').hidden=n>77
+  drag.setAttribute('aria-valuetext','舊版 '+n+'%，新版 '+(100-n)+'%')
+  for (const b of document.querySelectorAll('[data-cut]')) b.setAttribute('aria-pressed',Number(b.dataset.cut)===n)
+}
+drag.oninput=()=>cut(Number(drag.value))
+for (const b of document.querySelectorAll('[data-cut]')) b.onclick=()=>cut(Number(b.dataset.cut))
+el('zoom').onclick=()=>{
+  const active=stage.classList.toggle('zoom')
+  el('zoom').setAttribute('aria-pressed',active)
+  el('zoom-label').textContent=active?'睇返全圖':'放大車身'
+}
+async function show(i) {
+  const token=++generation, shot=data[i]
+  current=i
+  const [name,where,title,caption]=labels[i]
+  el('title').textContent=title
+  el('caption').textContent=caption
+  el('station').textContent=where
+  el('speed').textContent=shot.kmh===null?'停車':Math.round(shot.kmh)+' km/h'
+  el('count').textContent=String(i+1).padStart(2,'0')
+  el('play').href='./?lang=zh&'+shot.query
+  el('play-label').textContent=shot.kmh===null?'入展廳':'試跑呢條路'
+  el('full').hidden=true
+  el('overlay').hidden=false
+  el('status').textContent='載入同一鏡位嘅兩張相…'
+  el('retry').hidden=true
+  stage.setAttribute('aria-busy','true')
+  drag.disabled=true
+  for(const b of el('scenes').children)b.setAttribute('aria-pressed',b.dataset.id===shot.id)
+  try {
+    const images=await Promise.all(shot.images.map(async (url,index)=>{
+      const img=new Image()
+      img.alt=(index?'新版':'舊版')+' CONCEPT GT · '+where+' · '+name
+      img.src=url
+      await img.decode()
+      if(img.naturalWidth!==shot.size[0]||img.naturalHeight!==shot.size[1])throw Error('size')
+      return img
+    }))
+    if(token!==generation)return
+    const after=document.createElement('div')
+    after.className='moving'
+    after.append(images[1])
+    el('photos').replaceChildren(images[0],after)
+    stage.style.aspectRatio=shot.size.join('/')
+    stage.style.setProperty('--x',shot.id==='lip'?'28%':'50%')
+    stage.style.setProperty('--y',shot.kmh===null?'61%':'70%')
+    stage.style.setProperty('--mag',shot.kmh===null?'1.58':'2.65')
+    el('full').href=shot.images[1]
+    el('full').hidden=false
+    el('overlay').hidden=true
+    drag.disabled=false
+  } catch(e) {
+    if(token!==generation)return
+    el('photos').replaceChildren()
+    el('status').textContent='未能載入完整對照，請重試。'
+    el('retry').hidden=false
+  } finally {
+    if(token===generation)stage.setAttribute('aria-busy','false')
+  }
+}
+for(const [i,s] of data.entries()) {
+  const b=document.createElement('button')
+  b.textContent=labels[i][0]
+  b.dataset.id=s.id
+  b.onclick=()=>{
+    history.replaceState(null,'','#'+s.id)
+    show(i)
+  }
+  el('scenes').append(b)
+}
+el('retry').onclick=()=>show(current)
+function route(){show(Math.max(0,data.findIndex(x=>x.id===location.hash.slice(1))))}
+window.addEventListener('hashchange',route)
+cut(50)
+route()
+</script>
+</body>
+</html>
