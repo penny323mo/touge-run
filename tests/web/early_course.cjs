@@ -104,6 +104,31 @@ function launch(search,saveData=false,answer=()=>new Response('GDPC'),ready=true
   await excluded.fetch(pathFor(16),{method:'GET',headers:[['Accept-Encoding','gzip, deflate']],body:null})
   assert.equal(excluded.calls.length,4,'only the complete game request may claim a response')
   const blocked=signal=>new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason)))
+  // The launcher has started a request. START takes ownership before
+  // headers arrive, then the player cancels on the loading card.
+  for(const direct of [false,true]){
+    let attempt=0
+    const acquired=launch(direct?'?track=TRK-17':'?lang=zh',false,
+      signal=>attempt++===0?blocked(signal):new Response('fresh'))
+    if(!direct)acquired.select('twisk')
+    assert.equal(acquired.app.take('zh'),direct?'':'twisk')
+    acquired.transfer('course_trk17','begin')
+    const waiting=acquired.fetch(pathFor(17),{method:'GET',headers:[],body:null})
+    assert.equal(acquired.calls.length,1,'START must claim the early fetch, not duplicate it')
+    const original=acquired.calls[0].signal
+    assert(!original.aborted)
+    acquired.transfer('course_trk17','cancel')
+    acquired.app.mark('pack_cancelled')
+    assert(original.aborted,'returning to the menu must cancel a claimed, headerless response')
+    await assert.rejects(waiting,{name:'AbortError'})
+    assert.equal(acquired.calls.length,1,'cancellation must not fetch again')
+    acquired.transfer('course_trk17','begin')
+    const again=await acquired.fetch(pathFor(17))
+    assert.equal(await again.text(),'fresh')
+    acquired.transfer('course_trk17','done')
+    assert.equal(acquired.calls.length,2)
+    assert(!acquired.calls[1].signal.aborted)
+  }
   const unclaimed=launch('?track=TRK-15',false,s=>s?blocked(s):new Response('new'))
   unclaimed.expire()
   assert(unclaimed.calls[0].signal.aborted)

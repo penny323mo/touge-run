@@ -86,7 +86,11 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 		track.set_meta("twisk_facade_receiver", houses)
 	warm.append(Scenery.layer(track, prefix, "district", houses, 840. if city else 1150., layers))
 	Scenery.layer(track, prefix, "landmarks", shell, 1080. if city else 490.)
-	Scenery.layer(track, prefix, "street", shell, 315. if city else 232.)
+	var street := Scenery.layer(track, prefix, "street", shell, 315. if city else 232.)
+	if houses != shell:
+		# The sheltered walls never see the engine spotlight. Warm its
+		# separate WebGL program on one real street cell before GO.
+		warm.append(street)
 	var canopy := Scenery.trees_for(track, theme, prefix, "HarbourTree" if city else "TwiskTree", warm)
 	if city:
 		GuiaScenery.light_canopy(track, canopy)

@@ -187,6 +187,18 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 			var beam := main.get("_headlight") as SpotLight3D
 			var houses := track.get_meta("twisk_facade_receiver") as ShaderMaterial
 			check(houses != canopy and (beam.light_cull_mask & GuiaScenery.SHELTERED_TIER)==0, "headlight skips unbounded facade lighting")
+			var warm_wall := false
+			var warm_street := false
+			for batch: GeometryInstance3D in track.get_meta("survey_warm"):
+				var mat := batch.material_override as ShaderMaterial
+				if not mat or mat.shader != houses.shader:
+					continue
+				check(batch.visibility_range_end > 0., "restore normal visibility after warm-up")
+				if mat == houses and not (batch.layers & beam.light_cull_mask):
+					warm_wall = true
+				elif mat != houses and (batch.layers & beam.light_cull_mask):
+					warm_street = true
+			check(warm_wall and warm_street, "warm both facade and street light variants before driving")
 			for field: String in ["beam_lens","beam_up","beam_axis","beam_reach"]:
 				check(houses.get_shader_parameter(field)==canopy.get_shader_parameter(field), "same car pose on the walls "+field)
 			check(Vector3(lens.x,lens.y,lens.z).distance_to(beam.global_position)<.002 and is_equal_approx(lens.w,beam.light_energy),"applied car headlight")
