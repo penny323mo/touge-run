@@ -213,15 +213,27 @@ def lighting(name, q, origin):
     xz = np.c_[lights['e']-origin[0],origin[1]-lights['n']]
     last = {-1: -100., 1: -100.}
     avoid = table('crossings') if city else []
+    roof = table('underpass')['s_m'] if city else None
+
+    def open_median(s):
+        return roof is not None and (123. < s < roof[0]-4. or roof[-1]+4. < s < 475.)
+
     result = []
     for p in xz:
         i = np.argmin(np.sum((q[:,[1,3]]-p)**2,axis=1))
         s,x,_,z,w,h,d = q[i,:7]
         if d < 4 or d > q[-1,6]-4:
             continue
-        if city and (105 < s < 482 or any(a['cross_start_m']-4<s<a['cross_end_m']+4 for a in avoid)):
+        if city and any(a['cross_start_m']-4<s<a['cross_end_m']+4 for a in avoid):
             continue
         lateral = (p[0]-x)*math.cos(h)-(p[1]-z)*math.sin(h)
+        if city and 105 < s < 482:
+            # LPO points on the median of the *open* ramps. Do not project
+            # surface lamps over the deck down into the tunnel. Sit these
+            # shafts on the 39 cm wide cap shared by both carriageways.
+            if open_median(s) and .30 < lateral-w < .85:
+                result.append((int(i),1,round(w+.225,3)))
+            continue
         side = 1 if lateral>0 else -1
         gap = abs(lateral)-w
         if gap < -1.7 or gap > (5 if city else 3.5):
@@ -233,7 +245,12 @@ def lighting(name, q, origin):
             continue
         lamps.append([i,side*x])
         last[side] = q[i,6]
-    assert lamps and all(abs(x)-q[i,4]>.84 for i,x in lamps)
+    assert lamps
+    for i,x in lamps:
+        if city and 105 < q[i,0] < 482:
+            assert open_median(q[i,0]) and .21 < x-q[i,4] < .24
+        else:
+            assert abs(x)-q[i,4] > .84
     return lamps
 
 

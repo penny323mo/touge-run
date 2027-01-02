@@ -1,9 +1,3 @@
-// Only the raised Twisk district receives this pose. Keep the light
-// parallel to the actual car on a climb and fade the lobe above the road.
-uniform vec4 beam_lens = vec4(0.);
-uniform vec3 beam_up = vec3(0.,1.,0.);
-uniform vec4 beam_axis = vec4(0.);
-uniform float beam_reach = 0.;
 uniform vec4 verge_uv = vec4(0.);
 
 vec3 verge_spill(vec3 p, vec3 n) {
@@ -12,18 +6,6 @@ vec3 verge_spill(vec3 p, vec3 n) {
 	float vertical = smoothstep(-2.,2.,dy)*(1.-smoothstep(6.,14.,dy));
 	float facing = clamp(dot(n.xz,field.gb*2.-1.),0.,1.);
 	return vec3(1.,.698,.384)*field.r*vertical*(.165+.71*facing);
-}
-
-vec3 facade_beam(vec3 ray, vec3 n) {
-	float span = length(ray);
-	if (span>=beam_reach) return vec3(0.);
-	vec3 dir = ray/max(span,.01);
-	float cone = smoothstep(beam_axis.w,.96,dot(dir,beam_axis.xyz));
-	float dipped = 1.-smoothstep(.043,.175,dot(dir,beam_up));
-	float reach = 1.-smoothstep(7.,beam_reach,span);
-	float incidence = max(0.,-dot(n,dir));
-	return vec3(1.,.95,.84)*(.16+.84*incidence)
-			*(cone*dipped*reach*reach*beam_lens.w*.096);
 }
 
 // Tsuen Wan. Keep the reference paint independent of the measured sky

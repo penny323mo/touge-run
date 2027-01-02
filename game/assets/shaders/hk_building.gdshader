@@ -33,6 +33,7 @@ float joint(vec2 grid, vec2 footprint) {
 	return max(lines.x,lines.y);
 }
 
+#include "survey_beam.gdshaderinc"
 #include "twisk_buildings.gdshaderinc"
 
 void fragment() {
@@ -155,14 +156,16 @@ void fragment() {
 			vec3 aggregate_rgb = textureGrad(carriageway,UV*.2,
 				vec2(dx.x*15.,dx.y*12.)*.2,vec2(dy.x*15.,dy.y*12.)*.2).rgb;
 			finish = salisbury_asphalt(asphalt_tint*aggregate_rgb*(.73+.2*grain),aggregate_rgb.g,grain);
-			indoor = salisbury_deck(UV.y,pool)*(.62+.39*aggregate_rgb.g+.124*grain);
+			indoor = salisbury_deck(UV.y,pool,salisbury_apron(UV.x,night,twilight))*(.62+.39*aggregate_rgb.g+.124*grain);
 		} else if (code==20) {
 			finish *= .67+.32*grain;
 			indoor = finish*vec3(.628,.56,.467);
 		} else {
 			finish *= .71+.19*grain;
-			indoor = finish*(vec3(.425,.379,.292)+vec3(.24,.14,.055)*pool);
+			indoor = finish*(vec3(.48,.431,.342)+vec3(.24,.14,.055)*pool
+						+salisbury_apron(UV.x,night,twilight)*.84);
 		}
+		indoor *= salisbury_adaptation(CAMERA_POSITION_WORLD.xz,night,twilight);
 		glow = mix(finish*vec3(.09,.102,.122)*sky_energy,indoor,chamber);
 		if (code==19 && !night && !wet) {
 			energy = mix(salisbury_daylight(energy,cover),energy,chamber);
@@ -191,20 +194,50 @@ void fragment() {
 			// The warm fittings are 0.8 m long and start at 1.6 m
 			// past the portal. Their pools follow the surveyed curve.
 			float lamp = salisbury_pool(UV.x,area.x);
-			float form = 1.-smoothstep(.006,.015+area.x,abs(mod(UV.x+2.,4.)-2.));
+			vec3 aperture = salisbury_apron(UV.x,night,twilight);
+			float seam = abs(mod(UV.x+2.,4.)-2.);
+			float form = (1.-smoothstep(.006,.015+.62*area.x,seam))
+					*(.027/(.027+area.x));
 			if (code==15) {
-				float base = smoothstep(.28,.95,UV.y);
-				float beam = 1.-smoothstep(.65,4.7,abs(UV.y-2.65));
-				float diffuse = (.87+.19*grain)*(.75+.25*base)*(1.-.16*form);
-				finish *= diffuse*.32;
-				glow = COLOR.rgb*diffuse*(vec3(.45,.356,.252)
-					+ vec3(.351,.2,.068)*lamp*beam);
+				// Dark granite kicker and rebound from the concrete parapet.
+				// Wash the upper wall from above with a softer penumbra below.
+				float base = smoothstep(.52,.99,UV.y);
+				float bend = max(0.,4.1-UV.y);
+				float beam = 1.-smoothstep(1.24,3.98,bend);
+				float track = textureGrad(crags,fall_uv,fall_x,fall_y).g;
+				float drip = (1.-smoothstep(.0,.34,seam))*track;
+				float diffuse = (.846+.119*grain+.125*track)*(.6+.4*base)
+						*(1.-.21*form-.15*drip)*(1.-.27*smoothstep(4.56,5.68,UV.y));
+				finish *= diffuse*.23;
+				// Vertical walls near an opening see more of the blue sky.
+				// Only the daytime return changes. Keep the lamp pools and
+				// warm sun at the horizon independent of that sky component.
+				vec3 bounce = aperture*mix(vec3(.61,1.,1.54),vec3(1.),twilight);
+				glow = COLOR.rgb*diffuse*(vec3(.463,.4,.32)
+						+ vec3(.324,.198,.073)*lamp*(.48+.67*beam)
+						+ bounce*(.302+.071*base));
 				hard = .32;
 			} else {
-				finish *= .33-.07*form;
-				glow = COLOR.rgb*(vec3(.224,.195,.176)+vec3(.11,.066,.04)*lamp)*(1.-.38*form);
+				// The axial lamp rail and amber service channels follow
+				// each deck UV across the turn and through both portals.
+				float lateral = abs(UV.y);
+				float edge = abs(lateral-2.87);
+				float trough = 1.-smoothstep(.107,.172+.58*area.y,edge);
+				float casing = 1.-smoothstep(.016,.052+.65*area.y,abs(edge-.195));
+				float return_light = 1./(1.+7.*lateral*lateral);
+				float rim = .32/(.32+area.y);
+				float tray = (.74+.413*grain)*(1.-.33*form)
+						*(1.+rim*(.45*casing-.45*trough));
+				finish *= .16*tray;
+				glow = tray*(vec3(.153,.126,.102)
+						+vec3(.293,.27,.205)*return_light
+						+vec3(.212,.107,.038)*lamp/(1.+2.8*edge*edge)
+						+aperture*.18);
 				hard = .076;
 			}
+			float response = salisbury_adaptation(CAMERA_POSITION_WORLD.xz,night,twilight);
+			finish *= response;
+			glow *= response;
 			lamps = vec3(0.);
 		}
 	} else {
@@ -278,8 +311,16 @@ void fragment() {
 					*(1.-smoothstep(3.8,6.5,height))*(.56+.44*cover);
 		}
 	}
-	if (beam_lens.w>0.) {
-		glow += finish*facade_beam(wp-beam_lens.xyz,n)*(1.-.74*window);
+	if (!urban && beam_lens.w>0.) {
+		glow += finish*survey_lamps(wp,n,vec2(.043,.175))*(1.-.74*window);
+	} else if (urban && (code==18 || code==15)) {
+		// Only the wall facing the race carriageway is reachable.
+		// The fixed portal axis keeps the opposite wall behind the
+		// concrete median dark even when a car turns across the road.
+		vec2 inward = vec2(-salisbury_portals.y,salisbury_portals.x);
+		if (dot(n.xz,inward)>.5) {
+			glow += finish*survey_lamps(wp,n,vec2(.016,.063));
+		}
 	}
 	if (night && district && code>=28) {
 		vec3 base = mix(finish,sqrt(max(finish,vec3(0.))),.19);

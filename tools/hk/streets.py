@@ -322,7 +322,16 @@ class Street:
         # No transverse wall at carriageway height. Upper deck reads as an
         # independent street crossing over the mouth, in either direction.
         a,c = walls
-        b.strip(a,c,'797673',16,-UP,(upper[under],np.c_[u[under],np.linalg.norm(c-a,axis=1)]))
+        # Signed lane-relative metres on both halves of the covered deck.
+        # The arrow of increasing u stays the same in a reversed event.
+        divider = centre[under].copy()
+        divider[:,1] = roof[under]
+        width = np.interp(s,self.tunnel[:,0],self.tunnel[:,6]-self.tunnel[:,5])
+        west = w + .535 + .5*width
+        def uv(cross):
+            return np.column_stack((u[under],cross[under]))
+        b.strip(a,divider,'797673',16,-UP,(uv(-w-.87),uv(w+.39)))
+        b.strip(divider,c,'797673',16,-UP,(uv(w+.39-west),uv(w+.68+width-west)))
         for j,k in [(0,1),(-1,-2)]:
             lip = np.array([a[j],c[j]])
             cap = lip.copy()
@@ -337,22 +346,23 @@ class Street:
             b.beam(cap[0]+UP*.55,cap[1]+UP*.55,.065,.07,'66716e',1)
             stanchions = np.linspace(cap[0],cap[1],14)
             b.beam(stanchions,stanchions+UP*.56,.056,.056,'505654',1)
-        # Surveyed roof heights, cool strips and warm 12 m downlights. The
-        # warm spacing matches the pool function used on the road surface.
-        def fitting(st,offset,drop):
-            return self.at(st,offset,
-                np.interp(st,self.tunnel[:,0],self.tunnel[:,2])-np.interp(st,self.td,self.rows[:,2])-drop)
-        for mid in (0.,7.74):
-            for offset in (-1.80,1.80):
-                at = self.tunnel[:,0]
-                run = fitting(at,mid+offset,.053)
-                b.beam(run[:-1],run[1:],.32,.11,'2e3132',1)
-                slots = np.arange(start+.15,end-1.5,2.)
-                b.beam(fitting(slots,mid+offset,.136),fitting(slots+1.84,mid+offset,.136),
-                       .155,.057,'fff5d6',13)
+        # One rail of neutral lights over each two-lane carriageway.
+        # Each offset is relative to the same centre as its deck and soffit.
+        def fitting(st, westbound, offset, drop):
+            height = np.interp(st,self.tunnel[:,0],self.tunnel[:,2])
+            mid = np.interp(st,s,west) if westbound else 0.
+            return self.at(st,mid+offset,height-np.interp(st,self.td,self.rows[:,2])-drop)
+
+        for opposite in (False, True):
+            run = fitting(self.tunnel[:,0],opposite,0.,.053)
+            b.beam(run[:-1],run[1:],.399,.11,'373333',1)
+            slots = np.arange(start+.15,end-1.70,2.)
+            b.beam(fitting(slots,opposite,0.,.136),fitting(slots+1.84,opposite,0.,.136),
+                   .235,.057,'fff5d6',13)
+            # Keep the amber fittings 2 m into the first bay on 12 m centres.
+            at = np.arange(start+1.6,end-2.,12.)
             for offset in (-2.87,2.87):
-                at = np.arange(start+1.6,end-2.,12.)
-                b.beam(fitting(at,mid+offset,.083),fitting(at+.8,mid+offset,.083),
+                b.beam(fitting(at,opposite,offset,.083),fitting(at+.8,opposite,offset,.083),
                        .24,.115,'ffbd63',14)
         b.save(out/'tunnel.npz')
 

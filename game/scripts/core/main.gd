@@ -36,6 +36,7 @@ var _snowfall: CPUParticles3D
 var _rain: CPUParticles3D
 var _sheltered := false
 var _headlight: SpotLight3D
+var _rival_headlight: SpotLight3D
 var _wet_lighting: WetLighting
 var _wake: TrafficWake
 var _shop_lights: Texture2D
@@ -394,13 +395,20 @@ func _ready() -> void:
 	add_child(perf)
 	web.interrupted.connect(_on_interrupted)
 	_add_car_lights()
-	if _headlight != null and scenery != null and scenery.has_meta("twisk_beam_receiver"):
+	if _headlight != null and scenery != null:
 		# Sample after suspension and steering, including a paused view.
-		var receivers: Array[ShaderMaterial] = [scenery.get_meta("twisk_beam_receiver"),
-				scenery.get_meta("twisk_facade_receiver")]
-		for receiver in receivers:
-			receiver.set_shader_parameter("beam_reach", _headlight.spot_range)
-		RenderingServer.frame_pre_draw.connect(_light_verge.bind(receivers))
+		var receivers: Array[ShaderMaterial] = []
+		var paired: Array[ShaderMaterial] = []
+		for key in ["twisk_beam_receiver", "twisk_facade_receiver", "harbour_tunnel_receiver"]:
+			if scenery.has_meta(key):
+				var receiver := scenery.get_meta(key) as ShaderMaterial
+				receiver.set_shader_parameter("beam_reach", _headlight.spot_range)
+				receivers.append(receiver)
+				if _rival_headlight != null and key == "harbour_tunnel_receiver":
+					receiver.set_shader_parameter("rival_beam_reach", _rival_headlight.spot_range)
+					paired.append(receiver)
+		if not receivers.is_empty():
+			RenderingServer.frame_pre_draw.connect(_light_verge.bind(receivers, paired))
 	var orbit := web.query_param("orbit")
 	if orbit.is_valid_float():
 		camera.orbit_deg = orbit.to_float()
@@ -1130,21 +1138,31 @@ func _car_contact(dt: float) -> void:
 	car.nudge(-dv)
 
 
-## Twisk's leaves and raised buildings shade the player's low beam themselves.
-func _light_verge(receivers: Array[ShaderMaterial]) -> void:
-	if not is_inside_tree() or not is_instance_valid(_headlight):
+## The forest, raised buildings and underpass use the dipped beam in their materials.
+func _light_verge(receivers: Array[ShaderMaterial], paired: Array[ShaderMaterial]) -> void:
+	if not is_inside_tree():
 		return
-	var pose := _headlight.global_transform
+	_write_lamp(_headlight, receivers, &"beam_lens", &"beam_axis", &"beam_up")
+	if not paired.is_empty():
+		_write_lamp(_rival_headlight, paired, &"rival_beam_lens", &"rival_beam_axis", &"rival_beam_up")
+
+
+func _write_lamp(lamp: SpotLight3D, receivers: Array[ShaderMaterial], lens_key: StringName, axis_key: StringName, up_key: StringName) -> void:
+	if not is_instance_valid(lamp) or not lamp.is_inside_tree():
+		for receiver in receivers:
+			receiver.set_shader_parameter(lens_key, Vector4.ZERO)
+		return
+	var pose := lamp.global_transform
 	var p := pose.origin
 	var aim := -pose.basis.z.normalized()
-	var power := _headlight.light_energy if _headlight.is_visible_in_tree() else 0.0
+	var power := lamp.light_energy if lamp.is_visible_in_tree() else 0.0
 	var lens := Vector4(p.x,p.y,p.z,power)
 	var up := pose.basis.y.normalized()
-	var axis := Vector4(aim.x,aim.y,aim.z,cos(deg_to_rad(_headlight.spot_angle)))
+	var axis := Vector4(aim.x,aim.y,aim.z,cos(deg_to_rad(lamp.spot_angle)))
 	for receiver in receivers:
-		receiver.set_shader_parameter("beam_lens", lens)
-		receiver.set_shader_parameter("beam_up", up)
-		receiver.set_shader_parameter("beam_axis", axis)
+		receiver.set_shader_parameter(lens_key, lens)
+		receiver.set_shader_parameter(up_key, up)
+		receiver.set_shader_parameter(axis_key, axis)
 
 
 ## One shared beam for the two headlamps. On unlit stages a soft cool bounce reveals the car.
@@ -1170,6 +1188,7 @@ func _add_car_lights() -> void:
 		if rival != null:
 			# The rival's own lamps: a shorter, dimmer beam (it only has to read as "a car with its lights on").
 			var rb := beam.duplicate() as SpotLight3D
+			_rival_headlight = rb
 			rb.name = "RivalHeadlight"
 			rb.spot_range = 30.0
 			rb.spot_attenuation = 0.7

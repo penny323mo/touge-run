@@ -45,6 +45,7 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 		var rail: ShaderMaterial = track.get_meta("rail_material")
 		var span := Vector2(TrackCatalog.HARBOUR.tunnels[0][0], TrackCatalog.HARBOUR.tunnels[0][1])
 		rail.set_shader_parameter("harbour_span", span)
+		rail.set_shader_parameter("harbour_twilight", theme.twilight)
 		road.set_shader_parameter("harbour_span", span)
 		if ResourceLoader.exists(prefix + "light.res"):
 			GuiaScenery._install_light(track, theme, prefix)
@@ -69,10 +70,27 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 	var shell := Scenery.facade_material(track, theme, city)
 	if city:
 		shell.set_shader_parameter("carriageway", road.get_shader_parameter("albedo_tex"))
+		# Two fixed planes across the surveyed openings. Camera movement
+		# drives the same gradual adjustment in chase, bonnet and replay.
+		var ends: Array = def.tunnels[0]
+		var backwards: bool = def.get("reverse_sun",false)
+		var a := path.transform_at(ends[1 if backwards else 0]).origin
+		var b := path.transform_at(ends[0 if backwards else 1]).origin
+		var axis := Vector2(b.x-a.x, b.z-a.z).normalized()
+		var openings := Vector4(axis.x,axis.y,-axis.dot(Vector2(a.x,a.z)),axis.dot(Vector2(b.x,b.z)))
+		for lining: ShaderMaterial in [road,track.get_meta("rail_material"),shell]:
+			lining.set_shader_parameter("salisbury_portals", openings)
 		shell.set_shader_parameter("asphalt_tint", road.get_shader_parameter("albedo_tint"))
 		Scenery.layer(track, prefix, "structures", shell, 500.)
 		Scenery.layer(track, prefix, "viaduct", shell, 810.)
-		Scenery.layer(track, prefix, "tunnel", shell, 340.)
+		# The ramp and opposite carriageway are one surveyed mesh. Keep the
+		# engine cone off the walls and apply a dipped beam to the lining.
+		if theme.get("headlight", false):
+			var lining := shell.duplicate() as ShaderMaterial
+			track.set_meta("harbour_tunnel_receiver", lining)
+			warm.append(Scenery.layer(track, prefix, "tunnel", lining, 340., GuiaScenery.SHELTERED_TIER))
+		else:
+			Scenery.layer(track, prefix, "tunnel", shell, 340.)
 		Scenery.layer(track, prefix, "skyline", shell, 6200.)
 	else:
 		# The city and mountain routes never share a material instance.

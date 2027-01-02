@@ -38,7 +38,7 @@ func run() -> void:
 		check((road.positions[0] == road.positions[-1]) == loop, "closed vs point to point")
 		check(road.widths.size() == n and n == opposite.count(), "full survey")
 		var posts := road.lamp_posts
-		check(posts.size()==(66 if loop else 413) and posts.size()==opposite.lamp_posts.size(), "lamp survey")
+		check(posts.size()==(73 if loop else 413) and posts.size()==opposite.lamp_posts.size(), "lamp survey")
 		for i in posts.size():
 			var here := posts[i]
 			var there := opposite.lamp_posts[-1-i]
@@ -107,6 +107,28 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 		check(ink.get_width()==1968 and (ink.get_height()-8)%88==0, "sparse junction atlas layout")
 		var paving := (track.get_node("terrain0") as MeshInstance3D).material_override as ShaderMaterial
 		var tunnel := (track.get_node("tunnel0") as MeshInstance3D).material_override as ShaderMaterial
+		var divider := track.get_meta("rail_material") as ShaderMaterial
+		check(track.has_meta("harbour_tunnel_receiver")== (wet or dawn), "cut off the beam on the Salisbury Road walls")
+		if track.has_meta("harbour_tunnel_receiver"):
+			check(track.get_meta("harbour_tunnel_receiver")==tunnel, "tunnel receives dipped lights")
+			check(track.get_meta("survey_warm").has(track.get_node("tunnel0")), "warm dipped ramp before GO")
+		check(divider.get_shader_parameter("harbour_twilight")==tunnel.get_shader_parameter("twilight")
+				and tunnel.get_shader_parameter("twilight")==surface.get_shader_parameter("twilight"),
+				"one horizon colour at the Salisbury Road openings")
+		var chamber = tunnel.get_shader_parameter("salisbury_portals")
+		check(chamber is Vector4, "shared exposure datum on the tunnel")
+		if chamber is Vector4:
+			check(chamber==surface.get_shader_parameter("salisbury_portals")
+					and chamber==divider.get_shader_parameter("salisbury_portals"), "shared exposure on the two lanes")
+			var axis := Vector2(chamber.x, chamber.y)
+			check(is_equal_approx(axis.length(), 1.)
+					and absf(chamber.w+chamber.z-128.42)<1., "bounded adaptation span")
+			for entry in [225.345,353.765]:
+				# The full race path includes a runoff beyond the timing line.
+				var at := path.transform_at(main.get("lap_length")-entry if rev else entry).origin
+				var d := Vector2(at.x,at.z).dot(axis)
+				check(absf(d+chamber.z if entry<300. else d-chamber.w)<.15,
+						"camera passes the physical portal in either direction")
 		for receiver: ShaderMaterial in [paving,tunnel]:
 			check(receiver.get_shader_parameter("carriageway")==surface.get_shader_parameter("albedo_tex"),
 					"same aggregate on both carriageways")
@@ -151,6 +173,7 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 		var physical := TrackCatalog.build_path(def,rev)
 		var cursor := 0
 		var lift := 8.6 if harbour else 6.7
+		var ramp_mounts := 0
 		for i in count:
 			var shaft := poles.multimesh.get_instance_transform(2*i).origin
 			var arm := poles.multimesh.get_instance_transform(2*i+1).origin
@@ -163,9 +186,21 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 				var ix := int(lamp.x)
 				var point := physical.positions[ix]+physical.right(ix)*lamp.y
 				if point.distance_to(foot)<.005:
+					if harbour:
+						var at := physical.distance_at(ix)
+						if rev:
+							at = physical.length - at
+						if at > 112. and at < 465.:
+							var median := lamp.y * (-1. if rev else 1.) - physical.rail(ix)
+							check(median > .14 and median < .25, "post stays on median cap")
+							check(at < 221. or at > 358., "open ramps, clear of roof")
+							ramp_mounts += 1
 					found = true
 					break
 			check(found and arm.distance_to(((foot+Vector3.UP*lift)+lens)*.5)<.005, "mounted light at mapped position")
+		if harbour:
+			print("LOWER ROAD mounted ramp lamps ", ramp_mounts)
+			check(ramp_mounts == 7, "surveyed open-ramp lamps actually drawn")
 		if not harbour and wet:
 			var leaves: ShaderMaterial = track.get_meta("twisk_beam_receiver")
 			var halo := (leaves.get_shader_parameter("street_halo") as ImageTexture).get_image()
@@ -180,6 +215,18 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 				var pixel := Vector2i((uv*Vector2(halo.get_size())).floor())
 				var spot := halo.get_pixelv(pixel)
 				check(spot.r>.98 and absf(spot.a*512.-p.y)<2.1, "mapped lens intensity and mPD")
+		if harbour and (wet or dawn) and track.has_meta("harbour_tunnel_receiver"):
+			await RenderingServer.frame_post_draw
+			var lining: ShaderMaterial = track.get_meta("harbour_tunnel_receiver")
+			var beam := main.get("_headlight") as SpotLight3D
+			var pose: Vector4 = lining.get_shader_parameter("beam_lens")
+			var axis: Vector4 = lining.get_shader_parameter("beam_axis")
+			check((beam.light_cull_mask & GuiaScenery.SHELTERED_TIER)==0, "no second cone on the tunnel")
+			check(Vector3(pose.x,pose.y,pose.z).distance_to(beam.global_position)<.002
+					and is_equal_approx(pose.w,beam.light_energy), "tunnel gets car light after suspension")
+			check(Vector3(axis.x,axis.y,axis.z).dot(-beam.global_basis.z.normalized())>.999
+					and is_equal_approx(lining.get_shader_parameter("beam_reach"),beam.spot_range),
+					"tunnel beam direction and range")
 		if not harbour and (wet or dawn):
 			await RenderingServer.frame_post_draw
 			var canopy: ShaderMaterial = track.get_meta("twisk_beam_receiver")
@@ -213,6 +260,11 @@ func drive(def: Dictionary, rev: bool, id: String) -> void:
 				check(cell.layers == (GuiaScenery.SHELTERED_TIER if cut else 1), "layer "+key)
 			if track.has_meta("twisk_facade_receiver"):
 				check((cell.material_override==track.get_meta("twisk_facade_receiver"))==cut,"one beam "+key)
+			if key=="tunnel":
+				check(cell.layers == (GuiaScenery.SHELTERED_TIER if wet or dawn else 1), "tunnel light layer")
+			if track.has_meta("harbour_tunnel_receiver"):
+				check((cell.material_override==track.get_meta("harbour_tunnel_receiver"))==(key=="tunnel"),
+						"localise the Salisbury beam "+key)
 			batches[key]=batches.get(key,0)+1
 	check(track.has_node("HarbourWalk") == harbour, "pedestrians only in Tsim Sha Tsui")
 	for layer: String in ["sightseeing", "standing_shadow"]:

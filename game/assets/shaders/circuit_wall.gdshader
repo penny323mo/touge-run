@@ -16,6 +16,7 @@ uniform bool wet = false;
 uniform bool guia = false;
 uniform bool twisk = false;
 uniform vec2 harbour_span = vec2(0.);
+uniform float harbour_twilight = 0.;
 uniform bool snow = false;
 
 float gap(float position, float period) {
@@ -97,7 +98,9 @@ void fragment() {
 		EMISSION = stone * (night ? vec3(.044,.052,.062) : vec3(.148,.162,.187));
 		if (chamber>0.) {
 			float pool = salisbury_pool(s-harbour_span.x,dx);
-			vec3 return_light = vec3(.425,.379,.292)+vec3(.24,.14,.055)*pool;
+			vec3 return_light = vec3(.48,.431,.342)+vec3(.24,.14,.055)*pool;
+			return_light += salisbury_apron(s-harbour_span.x,night,harbour_twilight)*.84;
+			return_light *= salisbury_adaptation(CAMERA_POSITION_WORLD.xz,night,harbour_twilight);
 			EMISSION = mix(EMISSION,base*return_light*(.68+.35*low),chamber);
 			stone = mix(stone,base*vec3(.41,.37,.33),chamber);
 		}

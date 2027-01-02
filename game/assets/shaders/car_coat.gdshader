@@ -15,6 +15,7 @@ uniform float sun_cover = 0.0;
 #include "street_profile.gdshaderinc"
 #include "guia_reflection.gdshaderinc"
 #include "tunnel_light.gdshaderinc"
+#include "salisbury.gdshaderinc"
 uniform vec4 road_anchor = vec4(0.0); // centreline XYZ and metres along the street or tunnel
 uniform vec2 road_right = vec2(1.0, 0.0);
 uniform bool harbour_tube = false;
@@ -43,6 +44,30 @@ uniform bool laminated = false;
 varying vec3 panel;
 uniform float blur = 1.0;
 uniform vec3 pigment : source_color = vec3(0.0);
+
+// Salisbury Road. Survey elevations in metres above Principal Datum.
+// Four knots keep the deck and its derivative continuous on both ramps.
+// Fit reproduced from the 130 sections by tools/hk/harbour/test_portal.py.
+const vec4 SOFFIT_KNOTS = vec4(-.6,-.2,.2,.6);
+const vec3 SOFFIT_BASE = vec3(-.647075,-.733851,1.735375);
+const vec4 SOFFIT_CURVE = vec4(.753277,.309979,-.353401,2.893675);
+
+vec2 soffit_plane(float station) {
+	float x = (clamp(station,0.,128.5)-64.)/64.;
+	vec4 d = max(vec4(x)-SOFFIT_KNOTS,vec4(0.));
+	float h = SOFFIT_BASE.x+x*(SOFFIT_BASE.y+x*SOFFIT_BASE.z)+dot(d*d,SOFFIT_CURVE);
+	float slope = (SOFFIT_BASE.y+2.*(SOFFIT_BASE.z*x+dot(d,SOFFIT_CURVE)))/64.;
+	return vec2(h,slope);
+}
+
+vec2 soffit_intersections(float s, float y, float ds, float rise) {
+	// Project to the local tangent first. At that hit, correct for
+	// curvature and the two different drops below the concrete deck.
+	vec2 start = soffit_plane(s);
+	float t = (start.x-y-.136)/max(.08,rise-ds*start.y);
+	vec2 hit = soffit_plane(s+t*ds);
+	return vec2(t)+(vec2(hit.x-y-t*rise)-vec2(.136,.083))/max(.08,rise-ds*hit.y);
+}
 
 void vertex() {
 	panel = VERTEX;
@@ -295,15 +320,22 @@ void fragment() {
 				indoor += vec3(.658,.773,.946)*scatter*(.14+.58*tube_spill(along));
 				indoor += vec3(.37,.42,.49)*under*(.41+.89*vault_lamp)*(.24+.76*conduit);
 			} else if (harbour_tube) {
-				// Fixed 1.84 m strips on 2 m centres. A second pair of
-				// compact amber fittings sits farther out every 12 m.
-				float u = s+t*ds;
+				// The main rail follows the centre of the carriageway.
+				// Limit all reflected fittings to the physical roof span.
+				vec2 hit = soffit_intersections(s,world.y,ds,r.y);
+				float u = s+hit.x*ds;
+				float warm_u = s+hit.y*ds;
+				float axial = 1.-smoothstep(.132,.47+.16*blur,abs(x+hit.x*dx));
+				float fixture = salisbury_cover(u)*vault;
 				float bay = abs(mod(u-.07,2.)-1.);
 				float bar = 1.-smoothstep(.79,1.,bay);
-				float warmth = 1.-smoothstep(.22,.91,abs(mod(u+4.,12.)-6.));
-				float flank = 1.-smoothstep(.09,.43+.16*blur,abs(abs(x+t*dx)-2.87));
-				indoor = TUBE_WARM*(.12*pool+.23*vault*tube_spill(u)+1.34*warmth*flank*vault);
-				indoor += vec3(.95,.91,.78)*(bar*footprint*1.56*vault+.29*side+.072);
+				float warmth = 1.-smoothstep(.22,.91,abs(mod(warm_u+4.,12.)-6.));
+				float flank = 1.-smoothstep(.09,.43+.16*blur,abs(abs(x+hit.y*dx)-2.87));
+				float amber = salisbury_cover(warm_u)*vault*warmth*flank;
+				indoor = TUBE_WARM*(.16*pool+.22*fixture*tube_spill(u)+1.34*amber);
+				indoor += vec3(.98,.94,.87)*(bar*axial*1.87*fixture+.36*side+.105);
+				// Same sky split as the running lights. Night is exactly .34.
+				indoor += salisbury_apron(s,energy<.5,twilight)*(.61+.47*side);
 			}
 			indoor *= (0.19 + 0.76 * fres + 0.32 * pane) * strength;
 			indoor += pigment * (0.12 + 0.11 * pool) * upright + flake * (0.32 + 0.32 * pool);

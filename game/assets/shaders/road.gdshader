@@ -567,7 +567,9 @@ void fragment() {
 			SPECULAR *= 1.-UV2.x;
 			ROUGHNESS = mix(ROUGHNESS,.89,UV2.x);
 			stone = .62+.39*tex.g+.124*grit;
-			wash = salisbury_deck(x,salisbury_pool(metres,end_aa*18.));
+			wash = salisbury_deck(x,salisbury_pool(metres,end_aa*18.),
+					salisbury_apron(metres,night_markings,twilight));
+			wash *= salisbury_adaptation(CAMERA_POSITION_WORLD.xz,night_markings,twilight);
 			EMISSION += vec3(.506,.453,.365)*max(edge,centre)*UV2.x;
 		}
 		EMISSION += wash * stone * UV2.x * (1.0 - 0.75 * max(edge, centre));
