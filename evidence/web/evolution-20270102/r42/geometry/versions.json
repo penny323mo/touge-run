@@ -1,0 +1,18 @@
+{
+  "before": {
+    "commit": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+    "built_utc": "2027-01-01T19:46:09Z",
+    "build_sha256": "a1b44a6eb1fcdcd9f07a91d2e253ab83385380f28ebd8d637de689fd0917cc11",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "export_mode": "release",
+    "manifest_sha256": "478b648ebcdca639148189f3fdef8d010fdf75ccbd837d312f675981e56a8a86"
+  },
+  "after": {
+    "commit": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+    "built_utc": "2027-01-02T06:47:44Z",
+    "build_sha256": "934eb320dee8775c75017c6cae4b3f2abb115415fb67198109c645512125beca",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "export_mode": "release",
+    "manifest_sha256": "24296d51b6efd0f2c6aa42c632246f0bc31d70238490025177b3419d2c0cdf66"
+  }
+}

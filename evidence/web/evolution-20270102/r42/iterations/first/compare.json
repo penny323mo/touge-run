@@ -1,0 +1,524 @@
+{
+  "before": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+  "after": "f60380888aa8636421f082a6b8d6a7da19ba7a20",
+  "stills": {
+    "TRK-16-day-clear-fwd-25": [
+      "1d9ee918ed741f8bfae04f4497243cc963233dadf90bbcfead82468563d1a4ba",
+      "69e06223a6b52b08a4b440c06c3cd1395b75cdc1fb4e091a300436db4fe2cb33"
+    ],
+    "TRK-16-day-clear-fwd-45": [
+      "dd69c17390727a937ea64536249cc184a4910f8e1b85a4d8a7c6caf805c88f6a",
+      "442a88576900db38f36657799afce41bba919c200effb69bb85bbcd0234cbdb7"
+    ],
+    "TRK-16-day-clear-fwd-462": [
+      "e6f35d5abfd5a9c96327bad2a5db880940a9985d9fe617b4f02a575a92ece401",
+      "66e2d8dd1734edd1cd75380916da4e5795762194304c74700549dd06236278a1"
+    ],
+    "TRK-16-day-clear-fwd-481": [
+      "780c0b41c3c90278bd88a0c5ca9561b48f24c50250358f93f2a05c70a0d41565",
+      "928fee12ef46cea1cdf836e9a51bf17969e6d3640009fa6705cb1f4bd4e6dd42"
+    ],
+    "TRK-16-day-clear-fwd-498": [
+      "f9bc45c86e1131d54f80a5f95ceefe5f580ad6e51f5d9e4f30e2b5aef64b979c",
+      "c36ebadb69cb5e203a91447e65d261965f74f85cd1acf02362a092d7d91027b6"
+    ],
+    "TRK-16-day-clear-fwd-512": [
+      "302cc7d666822661213d4b6126c8607194d7760821762a45bec7e9e7ca96c961",
+      "b21144c06a85290babbc05e83d6d6418a240f9c5eae20585e4c9b75b6226ec60"
+    ],
+    "TRK-16-day-clear-fwd-728": [
+      "8b33f300361e62a2e66f0a7fdcb4f817364d76be8ac88a4e5a6f32371e22334a",
+      "224b2b31ddca4103ddd620ea86673c2e59cc192820d2643bb9d7a0d5545f981f"
+    ],
+    "TRK-16-night-rain-fwd-25": [
+      "2a7ae09dd371bdb0d06f0b1151deb6743d35bd149fe8bfecf5f4663f895e65d7",
+      "493e1b7a77fb66542ef4b987cee3ce16b8191eb7a447f4ee0abd97ce90c570d3"
+    ],
+    "TRK-16-night-rain-fwd-45": [
+      "54164d13342c9301848f984692bb26004f11241a3c0140294509e20137f061c9",
+      "5dea4c5f12cba5aaab79e2629c13970574b98fcc7f00623193724653d8648505"
+    ],
+    "TRK-16-night-rain-fwd-462": [
+      "c532c1c9410945021058084869ae70383d7abf92c9ea270fd3f8bcc086e956d9",
+      "65904fe02699034731125d1635560328592a5329ac256e918fe49c3f7229ecd9"
+    ],
+    "TRK-16-night-rain-fwd-481": [
+      "4b3a9a82448dfa8fb323326c754ad48c78d77d4ff857c0c9edc8d6fb10c72366",
+      "b07010740cfba11b63f8cd6ccd7254e9dbee3a7159e252214fcb97805291c36a"
+    ],
+    "TRK-16-night-rain-fwd-498": [
+      "596f94ff27eafe64a14f324005e4683b73a377e155eaee52024cd475e1ce0bb6",
+      "e7047f2bd5de3eaf68004f9913d770b91219b2489312fc2de7cffa43cdcbb784"
+    ],
+    "TRK-16-night-rain-fwd-512": [
+      "1ff3733fcb0d8e474c878ae40e063255042a550e50c1104a8fb8f3f8e5897948",
+      "f070585251e36c74bca8c87c37fe08ea17d3629acb143a9f7cab30678a887a10"
+    ],
+    "TRK-16-night-rain-fwd-728": [
+      "67d15391012a807623a4109f648bb9386551fb2b55e7f013df8341f4d9d83c61",
+      "5fc8bdc783710345d045e7c98bc37a1a3840d08c69e4d36dfffdb7063add060c"
+    ],
+    "TRK-16-day-clear-rev-25": [
+      "6bb2e0612498e6a824c0b366211f62e5445f64dfdf888dbd9b538226c67da1b5",
+      "6bb2e0612498e6a824c0b366211f62e5445f64dfdf888dbd9b538226c67da1b5"
+    ],
+    "TRK-16-day-clear-rev-45": [
+      "26ea4a56f5e72cfc34c84aaacfb9383f0ff4238f849fa800790901948b77169e",
+      "26ea4a56f5e72cfc34c84aaacfb9383f0ff4238f849fa800790901948b77169e"
+    ],
+    "TRK-16-day-clear-rev-462": [
+      "1c2b647515952f5c64572dd5e378032c003d8ef02109638a45d3ded6ac410b53",
+      "1c2b647515952f5c64572dd5e378032c003d8ef02109638a45d3ded6ac410b53"
+    ],
+    "TRK-16-day-clear-rev-481": [
+      "faece129b4dde46fae6c97bcbe6489523641df7e26e5a171e76acb59db3f80d5",
+      "faece129b4dde46fae6c97bcbe6489523641df7e26e5a171e76acb59db3f80d5"
+    ],
+    "TRK-16-day-clear-rev-498": [
+      "b2fca84ccb1b17af499b94eca722df775ea52398dabe1ccbf16e2a14abeef89f",
+      "152c2d32906ec5db287bff3bcfc1a0850799d0986b8192e07a03ace3c0914555"
+    ],
+    "TRK-16-day-clear-rev-512": [
+      "3fb36d95e7a8f7c05743bfece714cced86bff7f2c1699446106f0c43027c2173",
+      "c883d88ee315435d637abec88059133df783d7069101f71e33da1aaf5ee504c3"
+    ],
+    "TRK-16-day-clear-rev-529": [
+      "a55adfc407e4bed6d9c7525143ca484b0540f6301425f8eb9736c273b56b8372",
+      "5cb4d76dd76299c51cbec82662073b01472e19d6575fa2bf88ff446cff001b08"
+    ],
+    "TRK-16-day-clear-rev-542": [
+      "94ca1d80020b19a2873c3c6fbb1da73984d30fa6eb473deb3b1416d553bbf25c",
+      "8843a92f96cdc36c835196c8b2774c424e2ab6ab1fcb47db1a8856879f208dcc"
+    ],
+    "TRK-16-day-clear-rev-728": [
+      "6c0314e7422a2fbc276dbe8725f973948bd679c3ab3a1e4cff388800cf5114bd",
+      "a715cbae672da8cb9ef8a178220ace0f484bb92a3294374ca05701bd8f9bed21"
+    ],
+    "TRK-16-night-rain-rev-25": [
+      "116da76b3fdf74163eb8d40d70131ac5edcf79dd479bdab18dfb5c8248d3fc34",
+      "116da76b3fdf74163eb8d40d70131ac5edcf79dd479bdab18dfb5c8248d3fc34"
+    ],
+    "TRK-16-night-rain-rev-481": [
+      "8f10beec6b00f6cf0d0851b96cbc0ad2717f4c69399ce485161a6ecbb29f787b",
+      "8f10beec6b00f6cf0d0851b96cbc0ad2717f4c69399ce485161a6ecbb29f787b"
+    ],
+    "TRK-16-night-rain-rev-498": [
+      "a9b018725fc5577257784dd0a9d72c0c91a850a6016a23d99f27d49df34d71bb",
+      "1700f7f6cba30abb52e2fe4bf3d1d64d4e49aba4fc9c6f42d7b9a5d9ba55cfbf"
+    ],
+    "TRK-16-night-rain-rev-529": [
+      "19614174a52642c892499c5ac58e9ec46343675303119d56d8d73c2bda0f511c",
+      "4950e00d3fe7e5410aaa7fb4235991532bbabc4916bf3195d4a66c3e3cf26342"
+    ],
+    "TRK-16-night-rain-rev-542": [
+      "0390d299c7c9e7b90c4b4192e578f7796a26606bb942775a3e0d554699eca18c",
+      "19112966558c8378e42f3ac607e74d4f03fc2ff391357e6e2578771367d43827"
+    ],
+    "TRK-16-night-rain-rev-728": [
+      "9370a3108f8928319fe60c49a8ad4e1d161a469d9e1514638501b0ce7031e09d",
+      "940b33865fb99db486bcd7195ccfa800e25f40850893b24a053978689c401a54"
+    ]
+  },
+  "motion": [
+    {
+      "folder": "sun",
+      "start": 0,
+      "matched": 150,
+      "differing_hashes": 91,
+      "progress_m": [
+        22.01,
+        100.04
+      ],
+      "kmh": [
+        0.0,
+        86.18
+      ],
+      "frames_with_projected_height_20px": 75,
+      "projected_max_px": 138.61,
+      "projected_peak_frame": 39,
+      "saved_projections": {
+        "20": [
+          [
+            "Pavement0",
+            0,
+            361,
+            418,
+            352,
+            335,
+            82.69
+          ],
+          [
+            "Pavement0",
+            1,
+            585,
+            345,
+            583,
+            301,
+            43.85
+          ],
+          [
+            "Pavement0",
+            2,
+            1485,
+            331,
+            1492,
+            291,
+            39.36
+          ],
+          [
+            "Pavement0",
+            3,
+            1237,
+            304,
+            1239,
+            280,
+            24.16
+          ]
+        ],
+        "75": [],
+        "125": []
+      }
+    },
+    {
+      "folder": "sun",
+      "start": 150,
+      "matched": 150,
+      "differing_hashes": 128,
+      "progress_m": [
+        404.14,
+        560.2
+      ],
+      "kmh": [
+        83.71,
+        150.66
+      ],
+      "frames_with_projected_height_20px": 64,
+      "projected_max_px": 73.97,
+      "projected_peak_frame": 219,
+      "saved_projections": {
+        "170": [
+          [
+            "Pavement1",
+            0,
+            620,
+            298,
+            619,
+            286,
+            12.62
+          ],
+          [
+            "Pavement1",
+            1,
+            632,
+            297,
+            632,
+            286,
+            11.29
+          ],
+          [
+            "Pavement1",
+            2,
+            851,
+            293,
+            851,
+            285,
+            7.86
+          ],
+          [
+            "Pavement1",
+            3,
+            847,
+            293,
+            847,
+            285,
+            7.68
+          ]
+        ],
+        "225": [
+          [
+            "Pavement1",
+            1,
+            256,
+            375,
+            248,
+            324,
+            51.04
+          ],
+          [
+            "Pavement1",
+            2,
+            1071,
+            315,
+            1073,
+            294,
+            21.0
+          ],
+          [
+            "Pavement1",
+            3,
+            1052,
+            313,
+            1054,
+            293,
+            19.85
+          ]
+        ],
+        "275": []
+      }
+    },
+    {
+      "folder": "kerb",
+      "start": 0,
+      "matched": 150,
+      "differing_hashes": 150,
+      "progress_m": [
+        458.16,
+        504.18
+      ],
+      "kmh": [
+        33.37,
+        33.77
+      ],
+      "frames_with_projected_height_20px": 150,
+      "projected_max_px": 75.24,
+      "projected_peak_frame": 121,
+      "saved_projections": {
+        "20": [
+          [
+            "Pavement1",
+            0,
+            416,
+            325,
+            413,
+            292,
+            32.96
+          ],
+          [
+            "Pavement1",
+            1,
+            505,
+            312,
+            503,
+            287,
+            24.63
+          ],
+          [
+            "Pavement1",
+            2,
+            974,
+            293,
+            975,
+            278,
+            15.32
+          ],
+          [
+            "Pavement1",
+            3,
+            965,
+            292,
+            965,
+            277,
+            14.79
+          ]
+        ],
+        "75": [
+          [
+            "Pavement1",
+            1,
+            394,
+            343,
+            390,
+            304,
+            38.78
+          ],
+          [
+            "Pavement1",
+            2,
+            1109,
+            305,
+            1111,
+            283,
+            21.92
+          ],
+          [
+            "Pavement1",
+            3,
+            1091,
+            304,
+            1092,
+            283,
+            20.84
+          ]
+        ],
+        "125": [
+          [
+            "Pavement1",
+            2,
+            1264,
+            321,
+            1268,
+            288,
+            33.45
+          ],
+          [
+            "Pavement1",
+            3,
+            1224,
+            317,
+            1227,
+            286,
+            31.01
+          ]
+        ]
+      }
+    },
+    {
+      "folder": "night",
+      "start": 0,
+      "matched": 150,
+      "differing_hashes": 150,
+      "progress_m": [
+        640.22,
+        760.27
+      ],
+      "kmh": [
+        49.68,
+        138.89
+      ],
+      "frames_with_projected_height_20px": 70,
+      "projected_max_px": 61.72,
+      "projected_peak_frame": 149,
+      "saved_projections": {
+        "20": [
+          [
+            "Pavement2",
+            0,
+            728,
+            295,
+            728,
+            286,
+            8.37
+          ],
+          [
+            "Pavement2",
+            1,
+            981,
+            295,
+            982,
+            287,
+            8.76
+          ]
+        ],
+        "75": [
+          [
+            "Pavement2",
+            0,
+            541,
+            306,
+            540,
+            287,
+            18.33
+          ],
+          [
+            "Pavement2",
+            1,
+            1071,
+            304,
+            1072,
+            286,
+            17.62
+          ]
+        ],
+        "125": [
+          [
+            "Pavement2",
+            0,
+            511,
+            337,
+            509,
+            304,
+            32.84
+          ]
+        ]
+      }
+    },
+    {
+      "folder": "return",
+      "start": 0,
+      "matched": 150,
+      "differing_hashes": 122,
+      "progress_m": [
+        2076.73,
+        2226.78
+      ],
+      "kmh": [
+        84.04,
+        139.26
+      ],
+      "frames_with_projected_height_20px": 81,
+      "projected_max_px": 75.61,
+      "projected_peak_frame": 90,
+      "saved_projections": {
+        "20": [
+          [
+            "Pavement1",
+            0,
+            861,
+            297,
+            861,
+            288,
+            8.85
+          ],
+          [
+            "Pavement1",
+            1,
+            883,
+            301,
+            884,
+            290,
+            10.93
+          ],
+          [
+            "Pavement1",
+            2,
+            560,
+            305,
+            559,
+            290,
+            15.31
+          ],
+          [
+            "Pavement1",
+            3,
+            548,
+            307,
+            547,
+            291,
+            16.5
+          ]
+        ],
+        "75": [
+          [
+            "Pavement1",
+            0,
+            1009,
+            317,
+            1011,
+            296,
+            21.58
+          ],
+          [
+            "Pavement1",
+            1,
+            1169,
+            346,
+            1173,
+            309,
+            37.46
+          ]
+        ],
+        "125": []
+      }
+    }
+  ]
+}

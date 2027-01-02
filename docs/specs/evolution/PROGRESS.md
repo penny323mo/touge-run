@@ -933,3 +933,21 @@ R38 [同解像度全圈補測](../../../evidence/web/evolution-20261231/r38/comm
 |REMAINING ISSUES|實體手機、發熱及玩家觀感未驗。|
 |NEXT PRIORITY|驗收海旁行人、巴士、梳士巴利道隧道嘅連續車尾畫面。|
 |VERDICT|PASS|
+
+## R42　尖東海旁嘅街道比例
+
+|欄目|結果|
+|---|---|
+|ROUND|R42|
+|CURRENT PHASE|本機 REVIEW，公開站另列|
+|CURRENT COMMIT / VERSION|f6b8f12a → 77cf8a2a|
+|OBJECTIVE|起步、永安廣場同帝國中心外，讓玩家一眼讀到車速、路旁行人同建築物嘅比例，留出乾淨嘅賽道視線。|
+|ACTUAL IMPROVEMENTS|起步、永安廣場同帝國中心有十個獨立步態嘅行人，巴士停喺對面站位。雨夜兩組行人交接，連續清楚可見時間由 517 增至 617 毫秒。|
+|BEFORE / AFTER EVIDENCE|[同機位影片](../../../evidence/web/evolution-20270102/r42/film/Harbour.mp4) · [網頁雨夜](../../../evidence/web/evolution-20270102/r42/film/HarbourNight.mp4) · [實跑報告](../../../evidence/web/evolution-20270102/r42/README.md)|
+|TEST RESULTS|引擎測試 465 項、打包測試 10 項、網頁檢查、正反向圖形場景、16 對手機尺寸畫面、四站選單及觸控、雙瀏覽器油門與煞車。|
+|PERFORMANCE COMPARISON|平均及最慢 1% FPS、P95 及 P99 ms 嘅中位數。晴天 WebKit 60.0 / 45.87 / 20.0 / 21.0 → 60.0 / 45.8 / 20.0 / 21.0。雨夜 Chromium 60.0 / 48.68 / 18.8 / 19.95 → 60.0 / 49.08 / 18.75 / 19.8。候選版 4/4 次達到畫質及幀距門檻，行駛中編譯或連結 0 次。|
+|QUALITY SCORE CHANGES|UNVERIFIED，無新玩家評分。|
+|REGRESSIONS|四對完整行車同雙瀏覽器觸控未見新增撞牆、行駛中編譯、降畫質或反覆卡頓。晴天最慢 1% FPS 中位數略跌約 0.07，唔宣稱效能提升。|
+|REMAINING ISSUES|原速經過海旁時兩組人交接嘅觀察餘量僅 16.642 毫秒。單一組唔夠 600 毫秒。實體 iPhone、發熱、玩家主觀感受同外置碟事件成因未驗證。|
+|NEXT PRIORITY|核對梳士巴利道地道進出時嘅天光、反射、路界同對手車燈。|
+|VERDICT|PASS|

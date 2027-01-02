@@ -1,0 +1,3733 @@
+{
+  "interruption": {
+    "reported_local_minute": "2027-01-02T06:59+08:00",
+    "excluded": {
+      "system": {
+        "samples": 61,
+        "first": "2027-01-01T22:58:26.075000Z",
+        "last": "2027-01-01T22:59:26.432000Z",
+        "sha256": "d482bdc90ec1e9244b4c040e745acfdabe87227cbfe8e01fc76f099055bae025"
+      },
+      "preflight": {
+        "samples": 179,
+        "first": "2027-01-01T22:55:23.767000Z",
+        "last": "2027-01-01T22:58:22.696000Z",
+        "sha256": "c223985436db09d20834cb1b4c34602ed2f2a130cf643a5c1e57abdf6e7cc983",
+        "idle_percent_zero": 175,
+        "nonzero_swapout": 67
+      },
+      "finished_lap_record": false,
+      "isolated_entries": 86,
+      "game": "47072cc493f2251233d5743b770aa3f313a377c5"
+    },
+    "review_window_local": [
+      "2027-01-02T06:45+08:00",
+      "2027-01-02T07:05+08:00"
+    ],
+    "limitation": "The time of the disk incident was reported by the owner. High host load is observable in discarded samples. No claim about the cause of the incident, disk health, or exact Git state at that minute."
+  },
+  "git": {
+    "check": "git fsck --full --no-progress",
+    "start": "Sat Jan  2 01:32:46 UTC 2027",
+    "end": "Sat Jan  2 01:33:50 UTC 2027",
+    "exit_code": 0,
+    "output_sha256": "f88c9354d2a1d07706482c0164bc6ab2ca9139e3e83b0bf7d5ab26d665bee1b3",
+    "only_dangling": {
+      "commit": 14,
+      "blob": 15,
+      "tree": 1
+    },
+    "pruned": false,
+    "scope": "Post-event object check. Unreachable objects were retained."
+  },
+  "source": {
+    "previous": "47072cc493f2251233d5743b770aa3f313a377c5",
+    "previous_files_verified": 38,
+    "third": "18da36cb2a12e69aadf558539764ee999f0de86f",
+    "third_files_verified": 39,
+    "fourth": "df027dab20593140d59874916518d9ace4c7384d",
+    "fourth_files_verified": 39,
+    "sixth": "2713af11297779523809c1f18c5e377cfdf6da19",
+    "sixth_files_verified": 40,
+    "eighth": "1fffe44c5bc6895d7039e2c95c28c13c298aabda",
+    "eighth_files_verified": 40,
+    "eighth_visibility": {
+      "verdict": "FAIL",
+      "review_type": "Independent, unmodified 844 x 390. Actual clean export.",
+      "observed": "Frame 0300 through 0331. The right figure is cropped from 0332. 0295 through 0299 are borderline.",
+      "visible_ms": 516.646
+    },
+    "candidate": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+    "candidate_files_verified": 40,
+    "candidate_visibility": {
+      "verdict": "PASS",
+      "criterion": "At least two separate people with bodies and umbrellas continuously legible for 600 ms. Groups must overlap to count as continuous.",
+      "review_type": "Independent visual review of all original Chromium frames 0287 through 0349, at 844 by 390. Actual clean release.",
+      "observed": "Cyan and pink at the right, followed by the red and pale umbrellas. Both pairs visible at the handover. No HUD obstruction or confusion with reflections within the counted interval.",
+      "first_pair": {
+        "first": "frame0307.png",
+        "last": "frame0329.png",
+        "duration_ms": 366.652
+      },
+      "second_pair": {
+        "first": "frame0327.png",
+        "last": "frame0344.png",
+        "duration_ms": 283.322
+      },
+      "overlap": {
+        "first": "frame0327.png",
+        "last": "frame0329.png",
+        "duration_ms": 33.332
+      },
+      "any_pair": {
+        "first": "frame0307.png",
+        "last": "frame0344.png",
+        "duration_ms": 616.642
+      },
+      "visible_ms": 616.642,
+      "measured": "Compositor epoch of last qualifying frame minus epoch of first. No extrapolation or assumed frame rate.",
+      "caveat": "Only 16.642 ms of margin. The people remain small on approach. Neither fixed pair was legible for 600 ms. Browser simulation, no device or frame-rate conclusion."
+    },
+    "candidate_interval_sha256": "bf83bd5331863cc320db4832ce836c58a4d16ded69f2ad600b0f94bb8898e352"
+  },
+  "scope": "Fixed-tick functional jobs may pause for a competing workload. Only complete uninterrupted recordings and timed drives are used. This is not a physical phone test.",
+  "recut_samples": {
+    "inputs": {
+      "harbour": {
+        "sha256": "b9d8e5df4a1ce679772de4ddf3fba82891e2245dfcb1735b5432b48a47b807a6",
+        "mtime": 1798843315
+      },
+      "harbour-night": {
+        "sha256": "cd9a89fd0b772e5c1e716d72efac8c9393a7b65fb2cf921f73e14d6da3935bc2",
+        "mtime": 1798843402
+      },
+      "promenade": {
+        "sha256": "1f8047b2df4a4534422004ac5c98ab2af138fd8fc7dff5ac74ba0790a4318f6d",
+        "mtime": 1798866636
+      }
+    },
+    "samples": [
+      {
+        "name": "harbour-12.png",
+        "seconds": 12.0,
+        "source": "harbour",
+        "canvas": [
+          1584,
+          1584
+        ],
+        "sha256": "7d27a3b29b2fac4144830f109fa63631999cad5c65c9f462c8a69b7a96761255",
+        "excluded_sha256": "0dfa97b007236555481000c0cd2bf83ffd121e51082b04d843f62f91f64275e8"
+      },
+      {
+        "name": "harbour-night-7.png",
+        "seconds": 7.0,
+        "source": "harbour-night",
+        "canvas": [
+          844,
+          880
+        ],
+        "sha256": "19ce132eb67f76ecd29d27c2d7d0f0e75d4f5525adce1d28e8c692dff5b28d45",
+        "excluded_sha256": "19ce132eb67f76ecd29d27c2d7d0f0e75d4f5525adce1d28e8c692dff5b28d45"
+      },
+      {
+        "name": "promenade-10.1.png",
+        "seconds": 10.1,
+        "source": "promenade",
+        "canvas": [
+          844,
+          390
+        ],
+        "sha256": "ee1607aec4461cf79b9f042a396282239ffdd0e6ba3ae8f86d0715858fece53e",
+        "excluded_sha256": "fd7a7678eb11fb8f5554e393211f7f210f6e5c887810a8fbd1869633bc08b253"
+      },
+      {
+        "name": "promenade-10.5.png",
+        "seconds": 10.5,
+        "source": "promenade",
+        "canvas": [
+          844,
+          390
+        ],
+        "sha256": "eaa75de42363b321de8c4c8c7285a17d5a9fbad9dd561948e09b431111142888",
+        "excluded_sha256": "e992d486fabefa9b2c5623e97d87bbbeb973dfa3e9fc9e6b671907b0ed619a12"
+      },
+      {
+        "name": "promenade-3.7.png",
+        "seconds": 3.7,
+        "source": "promenade",
+        "canvas": [
+          844,
+          390
+        ],
+        "sha256": "d0b61412b3b91512cba6ea5e9b147b02ccad046888dcf87185fbcf2cb94ed774",
+        "excluded_sha256": "9bfb258ced0e1fbbefe30f80fbe6218827fa1e2b8e689a2c0d1975611468a245"
+      },
+      {
+        "name": "promenade-9.3.png",
+        "seconds": 9.3,
+        "source": "promenade",
+        "canvas": [
+          844,
+          390
+        ],
+        "sha256": "19ad74c0ccfebd0ca7cb01b5b21a28feb820a6d7cd9369be21733ca7797b15f6",
+        "excluded_sha256": "d6dd67b66a35434103dbc1b0e5c1e936975c3784ce4c3583a2461a458266df30"
+      },
+      {
+        "name": "promenade-9.5.png",
+        "seconds": 9.5,
+        "source": "promenade",
+        "canvas": [
+          844,
+          390
+        ],
+        "sha256": "0cf8af163f81ca50395a983d9f70a14990ebcb213ac4b976ba89987f5f7a733a",
+        "excluded_sha256": "9cba7d4aeecfe95bf598c5ebe201ff35e26c73804d458cf0c1d0c26c2b0c95c9"
+      },
+      {
+        "name": "promenade-9.7.png",
+        "seconds": 9.7,
+        "source": "promenade",
+        "canvas": [
+          844,
+          390
+        ],
+        "sha256": "a238facc89a9fcfb5f1ec130efcbf5f2f04005dcf3f690d359a94d485c8fb01d",
+        "excluded_sha256": "c171c91ef4e69ec6936067852a6becdb72eae9992cc22feeab8935f342a0ca3e"
+      },
+      {
+        "name": "promenade-9.9.png",
+        "seconds": 9.9,
+        "source": "promenade",
+        "canvas": [
+          844,
+          390
+        ],
+        "sha256": "9c1e70f8ec17217a28f6e61d482196b6377114d830bdeee04f0f3314995de8e1",
+        "excluded_sha256": "b31eef57d74c42544338c5fa4e8bd3e2bf2478a8f29eea82257ed312c93b76d3"
+      }
+    ]
+  },
+  "recut_scope": "Nine stills were newly extracted. Harbour and HarbourNight were from earlier, pre-window comparison videos (06:41 and 06:43 local). Their V2 sources were not re-recorded. Promenade was newly captured and encoded, and all final candidate videos are new.",
+  "review_previews": {
+    "game": "47072cc493f2251233d5743b770aa3f313a377c5",
+    "build": "17483d31737e1590f032618742509f2b40d82d48b4369e47b9e565837ff1de08",
+    "query": "?track=TRK-16&car=gt&time=night&weather=rain&lang=zh&auto=1&ghost=0&s=400",
+    "capture_origin_utc": "2027-01-02T01:43:43.121425Z",
+    "scope": "The previews show the R42 promenade. Same release, start and view. Times are aligned to the visible clocks of the old previews. Both replacements use the post-event original 844 x 390 mobile capture without resizing. The older 683 x 316 crop is not used for acceptance.",
+    "samples": [
+      {
+        "name": "view40.png",
+        "discarded_sha256": "f1aede2806fbaa2011ea9973ce6107bfcef1ab7dd3f18950dd0f73d73cfccf8e",
+        "discarded_size": [
+          844,
+          390
+        ],
+        "discarded_utc": "2027-01-01T22:51:03.911107Z",
+        "dimensions": [
+          844,
+          390
+        ],
+        "requested_clock_ms": 5915,
+        "source": "frame0251.png",
+        "source_sha256": "8083144a2b3d923f5703227986ab63ce0a7a2321b336cd1abb15cee679ce81c6",
+        "compositor_ms": 5942.88,
+        "visible_hud_clock_ms": 5913,
+        "visible_hud_kmh": 100
+      },
+      {
+        "name": "view-film.png",
+        "discarded_sha256": "a6eed00848532f3fd529fb324882f42dd817883ace71de80c60c91849f0aeb35",
+        "discarded_size": [
+          683,
+          316
+        ],
+        "discarded_utc": "2027-01-01T22:54:39.074604Z",
+        "dimensions": [
+          844,
+          390
+        ],
+        "requested_clock_ms": 5815,
+        "source": "frame0245.png",
+        "source_sha256": "dd975a64edd146216e40348555c4050c44f795d951206bb3e50850f5aea13b3e",
+        "compositor_ms": 5842.88,
+        "visible_hud_clock_ms": 5813,
+        "visible_hud_kmh": 102
+      }
+    ]
+  },
+  "same_input_survey_rerun": {
+    "check-profile.log": {
+      "match": "3ce4559f4263d07209a4a32c003d1138c791d6a3eedf153bff01b18d5deddd08",
+      "old": "2027-01-01T22:58:48.391685Z",
+      "repeat": "2027-01-02T06:33:24.820019Z"
+    },
+    "osm.log": {
+      "match": "06a68de29f0e0b5e173c12597fd1ce0ad611c2c7f7145ba82d7099506ee6bf5e",
+      "old": "2027-01-01T22:52:36.752378Z",
+      "repeat": "2027-01-02T06:33:24.755778Z"
+    },
+    "sight.log": {
+      "match": "cb1369c372f7741ce8d75caff72b5574d20f1f5c6332e6dfcc02ce3676c6f8b9",
+      "old": "2027-01-01T22:52:18.356608Z",
+      "repeat": "2027-01-02T06:33:24.665313Z"
+    }
+  },
+  "menus_settings_drives_and_positions": {
+    "builds": {
+      "a": [
+        "a1b44a6eb1fcdcd9f07a91d2e253ab83385380f28ebd8d637de689fd0917cc11",
+        "f6b8f12aadb6181986643ed10bb770d45a043d56",
+        "2027-01-01T19:46:09Z"
+      ],
+      "b": [
+        "17483d31737e1590f032618742509f2b40d82d48b4369e47b9e565837ff1de08",
+        "47072cc493f2251233d5743b770aa3f313a377c5",
+        "2027-01-01T22:28:28Z"
+      ]
+    },
+    "jobs": [
+      "rerun11-launch1",
+      "rerun11-launch2",
+      "rerun11-layouts",
+      "rerun11-settings1",
+      "rerun11-settings2",
+      "rerun11-pedals-a-webkit",
+      "rerun11-pedals-a-chromium",
+      "rerun11-pedals-b-webkit",
+      "rerun11-pedals-b-chromium",
+      "rerun11-places-a-webkit1",
+      "rerun11-places-a-webkit2",
+      "rerun11-places-a-chromium1",
+      "rerun11-places-a-chromium2",
+      "rerun11-places-b-webkit1",
+      "rerun11-places-b-webkit2",
+      "rerun11c-places-b-chromium1",
+      "rerun11c-places-b-chromium2"
+    ],
+    "files": {
+      "tests/home/twisk-menu.png": {
+        "replaced": "f158ed1afd1263f1f1d2fb95f4b4bc3eb4021377eedd64202548a4b1a2c952e4",
+        "fresh": [
+          476816,
+          "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da"
+        ]
+      },
+      "tests/home/twisk-moving.png": {
+        "replaced": "76456d78a1684719d049319c5798d25e2257a69968531b5f9f5df1974da914d3",
+        "fresh": [
+          679544,
+          "8a2810e594a154c99bbbc786f252122c5ecfdae66b8aef7f1a9c6d16649ecadc"
+        ]
+      },
+      "tests/home/twisk.json": {
+        "replaced": "461902d8fe76434e3040becbf41e2b514b80f01702fa9957481f0d0fa733203b",
+        "fresh": [
+          796,
+          "90c2a17e8213bd231da46d3baf1dd953ac224fd8d555cd3d4f7d979395ccd533"
+        ]
+      },
+      "tests/home/harbour-menu.png": {
+        "replaced": "882073cc9b6bf397247ec31fdab3c8f154f7f2fa0b1abb84361fc347c4b33f29",
+        "fresh": [
+          476816,
+          "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da"
+        ]
+      },
+      "tests/home/harbour-moving.png": {
+        "replaced": "e5e8b9ce76ff86090f398b6889e56a2be75b4cb339cd202bb868fb9683ed7916",
+        "fresh": [
+          610629,
+          "4b0e2f88468364bc8a57431cb859ca9c977669897a17af1f95736da6f96d5929"
+        ]
+      },
+      "tests/home/harbour.json": {
+        "replaced": "3a8b4a2323ca15aa0b1640d1b26d271be7953cc53652065922afa9eaeb05dacd",
+        "fresh": [
+          836,
+          "d2dca729d93a55eccee62a458c7987a4ef71cd6aeafb1fe9d89f0f1056b501c6"
+        ]
+      },
+      "tests/home/tokyo-menu.png": {
+        "replaced": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+        "fresh": [
+          476816,
+          "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da"
+        ]
+      },
+      "tests/home/tokyo-moving.png": {
+        "replaced": "2bbbf6aba6fa4ce4858eeb59a3f1216b828b8ab3574a5889283a5c86c48b11bd",
+        "fresh": [
+          563439,
+          "ba3c646c86c9a431e339894699428ddf6fc1c7a94c5e0475864a623b1e44d337"
+        ]
+      },
+      "tests/home/tokyo.json": {
+        "replaced": "c6bb145fa24f7f3407b1e73245c645456cb5939244e583f9570f821e38ea1ec9",
+        "fresh": [
+          837,
+          "01e040ff9c091adcd3ea3e1eb6c2fd1d52312a3a9ad8d63d007d55f43f1750d7"
+        ]
+      },
+      "tests/home/macau-menu.png": {
+        "replaced": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+        "fresh": [
+          476816,
+          "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da"
+        ]
+      },
+      "tests/home/macau-moving.png": {
+        "replaced": "96ebf6c6a0be0abd5c048930d04170a5f1beb8936c82c5f3ae4bbd8be1270325",
+        "fresh": [
+          636190,
+          "2f34f71be7f189f41d9dc653ecc372248bef17adbe512ca86a1b714f50dfee90"
+        ]
+      },
+      "tests/home/macau.json": {
+        "replaced": "04d5128653f23616f2bb594972148d3180fb41619f824db33a7e3a81d838b4e5",
+        "fresh": [
+          837,
+          "47332f48f7961dfdc580445bb463992cd2e89c9c3c80c27b9942f5c14caefd81"
+        ]
+      },
+      "tests/home/menu-tall-menu.png": {
+        "replaced": "0230e6003f1ab6f4d3ccb2d2bbf5ff83c58e2fd866f8cbd4b75282c5221e24b1",
+        "fresh": [
+          278749,
+          "0230e6003f1ab6f4d3ccb2d2bbf5ff83c58e2fd866f8cbd4b75282c5221e24b1"
+        ]
+      },
+      "tests/home/menu-short-en-menu.png": {
+        "replaced": "6022acb6656f61bc935ec54c29ffe99b7aea658c687a1115c34c53cc5f22b1ab",
+        "fresh": [
+          279283,
+          "6022acb6656f61bc935ec54c29ffe99b7aea658c687a1115c34c53cc5f22b1ab"
+        ]
+      },
+      "tests/home/menu-compact-menu.png": {
+        "replaced": "a7e3a649b1209c6752beeadf7be1df894063ad20346ed3ac38750e6cdcac8eea",
+        "fresh": [
+          378207,
+          "a7e3a649b1209c6752beeadf7be1df894063ad20346ed3ac38750e6cdcac8eea"
+        ]
+      },
+      "tests/touch/twisk-menu.png": {
+        "replaced": "0bd06c4cfc3b9418ac1b41f4dee735541f4817b3b243fb924bf234596fb23a27",
+        "fresh": [
+          485516,
+          "c0656abef8d7e217119016278c5ce26db546907ab68b32ba9df71572732a6cc5"
+        ]
+      },
+      "tests/touch/twisk-options.png": {
+        "replaced": "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812",
+        "fresh": [
+          36845,
+          "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812"
+        ]
+      },
+      "tests/touch/twisk.json": {
+        "replaced": "043e52cd1488cfebbb67eb7d1e6b45fc1bf9333fd2f37727398fe1a30297e327",
+        "fresh": [
+          1074,
+          "043e52cd1488cfebbb67eb7d1e6b45fc1bf9333fd2f37727398fe1a30297e327"
+        ]
+      },
+      "tests/touch/harbour-menu.png": {
+        "replaced": "a3f3b6254a4d4d497c3f4c8e1cedf9482b23963ae20dc0d326fea1b4fd016565",
+        "fresh": [
+          485106,
+          "48f57428249e387b10217fd39bc51359b58d15fead568bc38cdbaafa5377d73e"
+        ]
+      },
+      "tests/touch/harbour-options.png": {
+        "replaced": "fca37a82db27a1bc8b8ea21fc1f6c721778ddf524bdc179df804c1dac4fe7c54",
+        "fresh": [
+          36841,
+          "fca37a82db27a1bc8b8ea21fc1f6c721778ddf524bdc179df804c1dac4fe7c54"
+        ]
+      },
+      "tests/touch/harbour.json": {
+        "replaced": "85435426c0a90f659afcfd6af0ee2cdc8f8008f234ab15faa8a3c5ba2062ea5b",
+        "fresh": [
+          1074,
+          "85435426c0a90f659afcfd6af0ee2cdc8f8008f234ab15faa8a3c5ba2062ea5b"
+        ]
+      },
+      "tests/touch/tokyo-menu.png": {
+        "replaced": "62d6966ac9b97b09782f173aba0f76fb62843b81a1a5fa71267e09150d53f7de",
+        "fresh": [
+          484362,
+          "23a605266d15c4a3cc3a32297d10a849cad4300e4d8ba119a36b8971f6c988b0"
+        ]
+      },
+      "tests/touch/tokyo-options.png": {
+        "replaced": "2a2094745e0b323d007b5804d23fde177832b8038e386a92d441972950fb9692",
+        "fresh": [
+          36843,
+          "2a2094745e0b323d007b5804d23fde177832b8038e386a92d441972950fb9692"
+        ]
+      },
+      "tests/touch/tokyo.json": {
+        "replaced": "948a2904b8981ec54e3e21f4209faf7d7f28d372af9609cb3086de8194f38633",
+        "fresh": [
+          1074,
+          "948a2904b8981ec54e3e21f4209faf7d7f28d372af9609cb3086de8194f38633"
+        ]
+      },
+      "tests/touch/macau-menu.png": {
+        "replaced": "63fe2879374a2b03ab2637922927cba32ff2939aac39ed4dfca8e361d8a47804",
+        "fresh": [
+          480286,
+          "7e9f99a81d2d68d74bc56761ae51dcc1ba96f0fe6042d844209652be403bf81c"
+        ]
+      },
+      "tests/touch/macau-options.png": {
+        "replaced": "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812",
+        "fresh": [
+          36845,
+          "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812"
+        ]
+      },
+      "tests/touch/macau.json": {
+        "replaced": "ba48f8d581bd365fc6b92e071dfce951484fe47823c3b656a3f0206f5c10a8e9",
+        "fresh": [
+          1074,
+          "ba48f8d581bd365fc6b92e071dfce951484fe47823c3b656a3f0206f5c10a8e9"
+        ]
+      },
+      "tests/drive/a/webkit-day/braked.png": {
+        "replaced": "495615ed855a2585891973664fd64d030361bbb2f6b121ba0efdb206b4d8ba4d",
+        "fresh": [
+          609797,
+          "da9735f532ec5f18bdab9e1e018ece00557dbadc6475f8883b0144d1c429189f"
+        ]
+      },
+      "tests/drive/a/webkit-day/driving.png": {
+        "replaced": "023a606dd4192f2e32332a4d53fd32c3d2f5bb4a8dc934fabb0713500a456aec",
+        "fresh": [
+          581425,
+          "183c2af50247ca3bcf6041b676392facffeb03996dc76c49865a9cc2b9d6d6f2"
+        ]
+      },
+      "tests/drive/a/webkit-day/result.json": {
+        "replaced": "4fe82011cf7f5061811c2bc090f0e66808298b28303faa10366717fe7ad81f5d",
+        "fresh": [
+          2647,
+          "8c840df9793d8450e92de67ffe3e612de81ecb28f4cfa49b8f7b59ff88ec25b4"
+        ]
+      },
+      "tests/drive/a/webkit-rain/braked.png": {
+        "replaced": "3c633f58137ef11e2788d5f6d4998159359d2954e6f5e84fbcdf194a312074bb",
+        "fresh": [
+          560187,
+          "526079f6c8477bf9959cc0d651268434fcca95821ef304544bbc3e6fa7f5ffac"
+        ]
+      },
+      "tests/drive/a/webkit-rain/driving.png": {
+        "replaced": "af52e95127fa217c424167a09031592df53a17a7d111ea53d5fea26feb9a304a",
+        "fresh": [
+          550993,
+          "092f43e6b8adbbb10f5462722750a3f68bbe8a843226b3cfd7aedd028252e688"
+        ]
+      },
+      "tests/drive/a/webkit-rain/result.json": {
+        "replaced": "5b77b592af6004f5fe2055209cd98ef6e0e1f42f86f4562477b1f447ce3c3290",
+        "fresh": [
+          2646,
+          "4bdd5c91499d0dbf4312c283ed0ededfe0a0bc262b1c41503df64087a09a326f"
+        ]
+      },
+      "tests/drive/a/chromium-day/braked.png": {
+        "replaced": "ea53bc908df808729110f561958d85bbf73eecdec3650132fb5454e80e533831",
+        "fresh": [
+          485635,
+          "0146c2a95889f2760ce70486d07c2acd8c57a475c1bf3c9e966c5acb138867cb"
+        ]
+      },
+      "tests/drive/a/chromium-day/driving.png": {
+        "replaced": "7e2696a7aaa9c4067762a67cdccb876aa1229cfdbe5e328f92425b7c5f350b96",
+        "fresh": [
+          469640,
+          "c2d4fc8d65995922d5288a95ca85af6417bd7961f26e53273ee873bad3c7d436"
+        ]
+      },
+      "tests/drive/a/chromium-day/result.json": {
+        "replaced": "65a67a1b7b13467a4ab11d7b6eec9b22c1f58183c7d0c5ad3d372f3708f8d380",
+        "fresh": [
+          2655,
+          "85f5faac24b56f089f299894053ca74bd8bc7d76844ed1c8abf57d179665e0d5"
+        ]
+      },
+      "tests/drive/a/chromium-rain/braked.png": {
+        "replaced": "968ce8dc224c467ae908b453e11d7574b35e875ce8f80d63207f4d58f67efaf1",
+        "fresh": [
+          434315,
+          "5ac2fdb02ca59fa6eaee0e2a837085e71389b0a9acce2d85f67d2dce12007654"
+        ]
+      },
+      "tests/drive/a/chromium-rain/driving.png": {
+        "replaced": "5b4123a121dc247e10e3c10d3a61e8b39de79d2021ab3ec4be57c111424e2de3",
+        "fresh": [
+          430614,
+          "d66fbc43bc631853dacdde09ac3d65a26b04579ba074bb454c73e3343735ec61"
+        ]
+      },
+      "tests/drive/a/chromium-rain/result.json": {
+        "replaced": "e4ea19b7ac1a9ec08fc7c15c7fe5a9f3b5e370a62d34632ffbe03b30a14e25a8",
+        "fresh": [
+          2659,
+          "1088cffa82a6958dd58758c20112b1e7994304f28c858f9484a789cc520a299a"
+        ]
+      },
+      "tests/drive/b/webkit-day/braked.png": {
+        "replaced": "028d2b83feb5585f9a904c8aa652cf47ab69c00413a2452bf01cb8293291e288",
+        "fresh": [
+          610687,
+          "e8806e2cf4beba04ccb4b83222f000f3571800d7d039ec3d5061d4052e208522"
+        ]
+      },
+      "tests/drive/b/webkit-day/driving.png": {
+        "replaced": "4df878d221559aa184a169d0fbc90815c230ba1a7de72635e40ecdda33fcb9dd",
+        "fresh": [
+          581644,
+          "016432630752e79b42e851f39f780cefb6cfe3b162bf271541853e799a7e2f4c"
+        ]
+      },
+      "tests/drive/b/webkit-day/result.json": {
+        "replaced": "e450c77d87e98cdf9bd6c5511fc785366c80d1320542e13bb55cf666ec75018f",
+        "fresh": [
+          2644,
+          "abc47b4180473f8b0c1e72416b5b072b90f261ea9a4367d6ad2fe6aea590e3cb"
+        ]
+      },
+      "tests/drive/b/webkit-rain/braked.png": {
+        "replaced": "88aef1c379a5b41ec7ed3c7375de8c77ba01666452f62bbdec927e5f4d21351d",
+        "fresh": [
+          561158,
+          "b0793cabc5f0d5c19715c733859033a5c95b9f893fd07d443a997cd485ccedcc"
+        ]
+      },
+      "tests/drive/b/webkit-rain/driving.png": {
+        "replaced": "4d4d6f75409e69f49341bc3f3882f9c08446b5c00eebec4e1cb632dd405f2b7f",
+        "fresh": [
+          550837,
+          "f341f90b14014e150fdf44e0dd660b51a24ce4932fdb9ab028ca75adc2d37105"
+        ]
+      },
+      "tests/drive/b/webkit-rain/result.json": {
+        "replaced": "efb3d41cc61e6f8c92aab581674df6b3abebe5389ae72ec28daecaf34018a08e",
+        "fresh": [
+          2648,
+          "a9906fd61738c27ba8c7dcdb1e1dca437c1ea12851a4aa2dcf9635bdfe01b213"
+        ]
+      },
+      "tests/drive/b/chromium-day/braked.png": {
+        "replaced": "d19788432e703d5dff9f94ccc395ee58ea135410ecc04d0c0a6eb97b57068686",
+        "fresh": [
+          488090,
+          "193b11987275b509f9ee1547eacaa0ae355fdd6f5b48173bd8dc13f673d5d4db"
+        ]
+      },
+      "tests/drive/b/chromium-day/driving.png": {
+        "replaced": "87d721ee9c2dedb6729f66f11c4f776e9fbcfd847b8989b2373396dd731a6b9c",
+        "fresh": [
+          470049,
+          "c785389501a8ba989c25a3f052fdc7291cadd04e2b9495120cce6a6f745ed174"
+        ]
+      },
+      "tests/drive/b/chromium-day/result.json": {
+        "replaced": "cd3ea997f9e6d890d9fad944bb7ae6694bae88e1b5d1eb734b3a96202c915ab1",
+        "fresh": [
+          2655,
+          "5f25c6298f851ae8a49236f80c967d95b6a33c9a6541d862b728d383eae5fe65"
+        ]
+      },
+      "tests/drive/b/chromium-rain/braked.png": {
+        "replaced": "507d7b4399f41b5f8937e495482047d8bdce504492a48957e2354399cb40a109",
+        "fresh": [
+          436204,
+          "a07b27c6a73cd8438b13ec3b14196d8534e441a2db02fd70fe024b1cb2cfc733"
+        ]
+      },
+      "tests/drive/b/chromium-rain/driving.png": {
+        "replaced": "81e19fc19e9d1fa682af5428b8e98b23b1bac4dbf6054cfbd1b37fbd03fe12a7",
+        "fresh": [
+          431544,
+          "cfc4931f3030f00e06be94e6355e971f5e0196bff4fe6ca86e268d717911bff3"
+        ]
+      },
+      "tests/drive/b/chromium-rain/result.json": {
+        "replaced": "14fd6c4aa622749cd3374c7bea6a23d36b352c091ced6ae7c239cfdf38aa34e0",
+        "fresh": [
+          2659,
+          "ba06020039910fc6032d0876b13cc0d52455d698f2db7a6b0f3edb4d6f4b8a33"
+        ]
+      },
+      "phone/webkit/before/approach.json": {
+        "replaced": "0fbd3d780b98963a953e5807d1b0256a80af36bfee2eefb4a99e08a7ba6c89e2",
+        "fresh": [
+          1512,
+          "f0757b0c86d4a3fa9e9d16e8f9c0ecc64b40e6fc483e3da714ad41169e7d728e"
+        ]
+      },
+      "phone/webkit/before/approach.png": {
+        "replaced": "6ee7f25ae3046404cfea82c4768c75a2c4eaa28dd88d241b44167d5a7c8d7106",
+        "fresh": [
+          645162,
+          "7db031d5d61e014496f92b98b8b17ae187de184c08abe7b4953e07d79ada7925"
+        ]
+      },
+      "phone/webkit/before/frontage.json": {
+        "replaced": "942f79fdc12aceabf677db658e95960dd86ab88daacff84f626852ff8a403495",
+        "fresh": [
+          1521,
+          "956a8e446802affc47515fa70973386b1b39ef1d6cfb415dc7030bd98c32023e"
+        ]
+      },
+      "phone/webkit/before/frontage.png": {
+        "replaced": "6a604440b34a3712ce463df6a7b6af23038ae6296cebee5e5062f2cfc080feb5",
+        "fresh": [
+          572273,
+          "15e515a8cc78ff1ab8a6d29be8cbee53aeef3a92d9459ca1e3d93e294645ba72"
+        ]
+      },
+      "phone/webkit/before/start.json": {
+        "replaced": "fd3662d2183a31dbddaf6b79613e30667edda217e9e592af14f05b44645cca89",
+        "fresh": [
+          1501,
+          "4fcee13afe1c212b9c54fc365ec25e0725a74be0ef6f168b4d774e05122d1f05"
+        ]
+      },
+      "phone/webkit/before/start.png": {
+        "replaced": "96f6ded4130f46c7a3cd2f539d2aed68477bd9203957c20ed4992531799eb375",
+        "fresh": [
+          617800,
+          "35991de4f3767523344de7313069c9ac0abffe3f5d92104e4240f7ffe93dfae8"
+        ]
+      },
+      "phone/webkit/before/stop.json": {
+        "replaced": "3eb0af454d6a321cb9ef1ffdaa9729b5870549ab7e069c1b143e2edadd26d987",
+        "fresh": [
+          1510,
+          "bf6686923a2499f9fabf4f7dde80f316e83b8c7cee54bce207ba26e555d21472"
+        ]
+      },
+      "phone/webkit/before/stop.png": {
+        "replaced": "fe560eaef00374beacc16c2188980568ff938e1e5333c28ebcf3ced51f7a81c0",
+        "fresh": [
+          554024,
+          "66ef70bf296a37b4c5350bd96a1ea9b2d8fa76b7f26dc3533eb916c64e36913d"
+        ]
+      },
+      "phone/webkit/before/cross.json": {
+        "replaced": "9d38a85ec56ca4579b5bc2c0051c3a5572d00a15a63210efeccc9f0aa30f70df",
+        "fresh": [
+          1508,
+          "9d38a85ec56ca4579b5bc2c0051c3a5572d00a15a63210efeccc9f0aa30f70df"
+        ]
+      },
+      "phone/webkit/before/cross.png": {
+        "replaced": "017c498925c4ee599c9d3628628906c8a48001de2058660db15d1f9d69a70786",
+        "fresh": [
+          373396,
+          "921235c5cf7d050a63585ee33c537bf440ff6bdae0ba931a1837b88cf809f9b4"
+        ]
+      },
+      "phone/webkit/before/night.json": {
+        "replaced": "7ad2e4f6ad90e01c9e307f7d7fea2b3cb2c64407cc662d78d44c06e0517013b1",
+        "fresh": [
+          1531,
+          "1c025769953880c813ee752b51521744e105215195a1685bd0c28cd3fd87ce7d"
+        ]
+      },
+      "phone/webkit/before/night.png": {
+        "replaced": "96e9178504b9c8bdc47c735c7b2330449b843dcc016a3897077e8e605d766ea1",
+        "fresh": [
+          571620,
+          "090c9c49a9b11ba6bdd87ad6413681f1217c19c871293c9331970efecee606a4"
+        ]
+      },
+      "phone/webkit/before/opposite.json": {
+        "replaced": "bd670b1a7b3edef169297c044bf5d677c0dad33ae0ca62a432f269771dda2878",
+        "fresh": [
+          1526,
+          "c837152b7de4e7a535403b21ce339d607756630a02ac61d43fcbef2a52888632"
+        ]
+      },
+      "phone/webkit/before/opposite.png": {
+        "replaced": "6a47a716601f1c24565be2864d6b06618ac4f103de8abd6c960ec4536f348468",
+        "fresh": [
+          637636,
+          "78ac5ec720513087fae0e085ef22a87537dbd307d0d4d16783f05f312ffc78b1"
+        ]
+      },
+      "phone/webkit/before/walk.json": {
+        "replaced": "f76e5f511ddb5873c2be26fbda199e3bb43f167e1e5a7241c59c29ae65903dc6",
+        "fresh": [
+          1508,
+          "363e739c66dc37cd1b559835898c3b0949a35825b1fe7c7682a62cce3fcdfa37"
+        ]
+      },
+      "phone/webkit/before/walk.png": {
+        "replaced": "4aee27567730dbfdff7c8bc8d0431492673a0b7ff6f5bc3ec66058b7bcbe89b6",
+        "fresh": [
+          658880,
+          "9d572ab3eef823a64f2c4ab68ee5d9f685b2f91eacc360510a5cf8a3f1e481d8"
+        ]
+      },
+      "phone/chromium/before/approach.json": {
+        "replaced": "2fca68b4d7eb71d97aebbe6a10e94db6d96c6db780c6377b4d7ed407dd322e78",
+        "fresh": [
+          1520,
+          "808df4a1a52a27c92565bbf51b98577d95376e97d6c8df90eefc5fdc3851a9a4"
+        ]
+      },
+      "phone/chromium/before/approach.png": {
+        "replaced": "9e8593fabd9335c0ab54154d0e4be1a2fc3c75ae9d6313fcdfa54445f0171278",
+        "fresh": [
+          1260555,
+          "5cb38a7edb31ec23aef2f049515a8f90b2eb09c82ee0ed36b642c68c519ea70b"
+        ]
+      },
+      "phone/chromium/before/frontage.json": {
+        "replaced": "ad1fbf63c139ff6553ae7560659ba0df7b7a22f7a86d1e33e1d2a5597ff8c804",
+        "fresh": [
+          1530,
+          "ec8544a3c8bc7db640940ae7abdeb261c981b42aad06f649d79b5d966fd2774b"
+        ]
+      },
+      "phone/chromium/before/frontage.png": {
+        "replaced": "aaa8c1941c793a76c5128b3937c8bc41a4942bc6fdb45431add8264ab33ac7ce",
+        "fresh": [
+          1030801,
+          "700d58ccf979d224a831ef89b38260352306517da46fe24a58a8082e12852d32"
+        ]
+      },
+      "phone/chromium/before/start.json": {
+        "replaced": "f79911fa98ea8a7b49edb1c51626f90a69dc0ae0454364a53d9d98746dea280b",
+        "fresh": [
+          1509,
+          "e8e31e7f3eab5f89105cae0a605936e22a0322cc6cb4bbc0fb389aaab50c5b43"
+        ]
+      },
+      "phone/chromium/before/start.png": {
+        "replaced": "128bdb1af0164c35d8335c3baf6ff84cc827b32ee3a95eac2dce7810f1eeab93",
+        "fresh": [
+          1151401,
+          "a63147e46f6758b9af42c60325479f410fa1405b140d52fc103220f400f0fc24"
+        ]
+      },
+      "phone/chromium/before/stop.json": {
+        "replaced": "a37e7151bde4bc8104d30be3d34a397b5cbbc9f481ca5785ec4287d8a2162824",
+        "fresh": [
+          1519,
+          "a37e7151bde4bc8104d30be3d34a397b5cbbc9f481ca5785ec4287d8a2162824"
+        ]
+      },
+      "phone/chromium/before/stop.png": {
+        "replaced": "b1fb96e1f130dad8b654b651daf885b32e3e68acdf32345c1846e8c6c30ae50b",
+        "fresh": [
+          1012795,
+          "f4a72afe5bbf4950d9fdca151a4fd96a6bd74161fa5c604934638946304c8cd4"
+        ]
+      },
+      "phone/chromium/before/cross.json": {
+        "replaced": "21be1855a263d1c9879634ffc8a404513a0bac905306a5d6d6e67fd55ea816c2",
+        "fresh": [
+          1517,
+          "352ef161ab89f9023f63aab38d4c7456a5d662a5c46afc103810c58e3f773955"
+        ]
+      },
+      "phone/chromium/before/cross.png": {
+        "replaced": "a67e08dca421ccf28151e6d72fceaa2c35e983eddec731a47343726d3d4bb4cb",
+        "fresh": [
+          1305889,
+          "80c2bb7b1eebc86188cca51794539c11b760b0596751b808fbdfea35dff853ec"
+        ]
+      },
+      "phone/chromium/before/night.json": {
+        "replaced": "39ca9ed7923bc0e20ffa5f795558180fc1f01efa3083379dc1d9ca27ea1203bf",
+        "fresh": [
+          1540,
+          "39ca9ed7923bc0e20ffa5f795558180fc1f01efa3083379dc1d9ca27ea1203bf"
+        ]
+      },
+      "phone/chromium/before/night.png": {
+        "replaced": "e3ca1c9a6f0518b04868671e22f4ef04520c18a886712dfe73160e9ba4e4ea92",
+        "fresh": [
+          1039179,
+          "80732c7550ed2ece85b52f841f134192b03fc9eb1dcc83692a6e9ae972d3ce6a"
+        ]
+      },
+      "phone/chromium/before/opposite.json": {
+        "replaced": "089976f3d0d88522f267d84d31e4899097192ecce25362129cd3c5b1b22b68be",
+        "fresh": [
+          1534,
+          "cbe059089dc7331d071542cd7a6cbdffd9a43b778f0bf271bf451dfd71dadc5e"
+        ]
+      },
+      "phone/chromium/before/opposite.png": {
+        "replaced": "9ce85df6218cd3daad6de8cf4c97764714ef7fb730ecb1aa06266c7d19979a24",
+        "fresh": [
+          1224492,
+          "8dd70bbf245ff57ba7893d4a28effec3321b453fd6b07cd3e6b7a4d93f1e62b0"
+        ]
+      },
+      "phone/chromium/before/walk.json": {
+        "replaced": "8ee63ba46f11c5896d21a9cc354c70f42cb5f317487dca86ce47346f88fd3ffd",
+        "fresh": [
+          1516,
+          "d869257eb2d6fd07337aca71732379092a3c3e95575e33355a6ecd9c24607ebd"
+        ]
+      },
+      "phone/chromium/before/walk.png": {
+        "replaced": "c2dacaac589782c96f8aee74034abb4bedd60577437ff66509f3dc8408ec6ce4",
+        "fresh": [
+          1285791,
+          "13ad3673b82724a37756c89b0284c5ebe5c9fb326b070610bcf50f3caa971437"
+        ]
+      },
+      "phone/webkit/after/approach.json": {
+        "replaced": "6daeafe1ddbf4fa9c4df4e3f7b1231c2815a736f8b3f77643406c7685c5bc426",
+        "fresh": [
+          1511,
+          "d3707079d49c341c840dfff43b2b4ea908303c06026534424570fb6b039d273f"
+        ]
+      },
+      "phone/webkit/after/approach.png": {
+        "replaced": "78397429b4facd130738248fdb0d9e2d3bda0738f4d72e6b68fb9b5a88592f66",
+        "fresh": [
+          645730,
+          "9486359168a16819aa93f678abb3c90c02e0d575fdea44193088eb91aede7037"
+        ]
+      },
+      "phone/webkit/after/frontage.json": {
+        "replaced": "ef2bce331bc9754831e4e589551ec1a8e6d477bd5f4a7f67869b6cf719588a7b",
+        "fresh": [
+          1520,
+          "bd85d0f459cef3817940b658424319ce1a7341c1cafd103917fddce9dfbe4f0b"
+        ]
+      },
+      "phone/webkit/after/frontage.png": {
+        "replaced": "08f9ee8eb8ea4bc05a4ee60507c11188395c30a4387bc526d3d2fbca45ed718a",
+        "fresh": [
+          573395,
+          "355d1ac0205570c46f73c34c5abdd9768c3f21cec8290597b7eb4e2c249ba1a3"
+        ]
+      },
+      "phone/webkit/after/start.json": {
+        "replaced": "ab59b3a32dbacaf23a46a872b46f66c78df40291544f66dbcf1c9a7f46c9518b",
+        "fresh": [
+          1500,
+          "828b37e885c1c67021d63477d3774038f3ef9d46c9617290b76cc2df0ba11478"
+        ]
+      },
+      "phone/webkit/after/start.png": {
+        "replaced": "9675e891cc3efc4d60729b09461f33b682360bb4a7c83cb612e400a47a5c579a",
+        "fresh": [
+          619021,
+          "578fe75602fa876e32d1268209de19c93f5b01a297d60baa48880f2ae29108f0"
+        ]
+      },
+      "phone/webkit/after/stop.json": {
+        "replaced": "58b3ee87b8d44ba0c70bec353183fe1f61b57ee98ddca6acc838446fbc3d2846",
+        "fresh": [
+          1509,
+          "10a6f09b0c6041e619f93a6d57b5205380c03484aa8989e8fae2d17b3617c1da"
+        ]
+      },
+      "phone/webkit/after/stop.png": {
+        "replaced": "7e2e08b0f535b78335d48de7774bda4364c240430b13e0f242d66d2094214eb3",
+        "fresh": [
+          553968,
+          "c9cad6399881175fb21a835c6f6f2590f5d75f41c1344839e6090a9636db2d3c"
+        ]
+      },
+      "phone/webkit/after/cross.json": {
+        "replaced": "a54d2095aad824606cf98de8cf3f16405f292ff3dadcf2afe3c468d9df9e6337",
+        "fresh": [
+          1507,
+          "d09b8e98c5d4850c694d1c7bdddcf4bca6d35805145b34d024ae77d4d91d68a1"
+        ]
+      },
+      "phone/webkit/after/cross.png": {
+        "replaced": "030a9774dcb5179063cb67aa70f0d0a69385a15b57646a3852a144938819bc4c",
+        "fresh": [
+          373628,
+          "8afd6dc2c3fe249c981ec3037f04ac7636155814ed91ea3959365bae7798f7e9"
+        ]
+      },
+      "phone/webkit/after/night.json": {
+        "replaced": "57ae8f97fe2ad14fde263574173ad843515dca445ce25878ea3a08f5e3d33d84",
+        "fresh": [
+          1530,
+          "f48b142536d6d52467e56d7ede63d179e21c7a2ce302320242904a02581b6bee"
+        ]
+      },
+      "phone/webkit/after/night.png": {
+        "replaced": "51c5f2078179a0c83a9cd815cadfa498b65039f5c4334b073f18c0b3caf7983b",
+        "fresh": [
+          572630,
+          "00f45210ac9e0f19b33c38ba8b6055fba65ae5ed7a62d5fc7df1d67673edb4af"
+        ]
+      },
+      "phone/webkit/after/opposite.json": {
+        "replaced": "803ddbd5240317ae4ef89f1066d99a4d0e91b1c1cb8616596b6b9332f09b943c",
+        "fresh": [
+          1525,
+          "803ddbd5240317ae4ef89f1066d99a4d0e91b1c1cb8616596b6b9332f09b943c"
+        ]
+      },
+      "phone/webkit/after/opposite.png": {
+        "replaced": "84812c8b9462f9e2585fc288c9088a004c61b23b7458ee879e7ca7b612f1385e",
+        "fresh": [
+          638762,
+          "efc2c88c0ce769b647637e4713bcde6543e29b11aa32a5dab01e786993f4e3d3"
+        ]
+      },
+      "phone/webkit/after/walk.json": {
+        "replaced": "afb4fa3692e21aab28c92f158f5b904492b8b18fb0e5f2af6d321cae2392e11f",
+        "fresh": [
+          1507,
+          "780160e768254fc7a4b66bb682f41dd7a38a9897d4182ed9237433b4b891b0f9"
+        ]
+      },
+      "phone/webkit/after/walk.png": {
+        "replaced": "afe2ceb71ceff4502723f4cdb5a16b489ed71b604a86277aeb26a11a931fffa7",
+        "fresh": [
+          659172,
+          "5c25b87d8224a39b53d029979b52d8eb3d03514da972ec1a61ea67d289206f2b"
+        ]
+      },
+      "phone/chromium/after/approach.json": {
+        "replaced": "f2cc5eefea946748906f2e93516942ae8c599c3d16681ebaf0d3facfc8b28e9f",
+        "fresh": [
+          1519,
+          "f2cc5eefea946748906f2e93516942ae8c599c3d16681ebaf0d3facfc8b28e9f"
+        ]
+      },
+      "phone/chromium/after/approach.png": {
+        "replaced": "64b5bb83cef2826e612dfefb451b8f3f30b37f20f02398cab145dd5d0227a5a3",
+        "fresh": [
+          1259354,
+          "b23a11ea63f9b40767eb5d791fd464971d136fc98a7bcdf9d141e3721dfc336d"
+        ]
+      },
+      "phone/chromium/after/frontage.json": {
+        "replaced": "e7a98581ffa46d6fee9e0b4273fab34cce09e3237e3a35014a72afda10c49b5e",
+        "fresh": [
+          1529,
+          "00bbb71e259fc27a840750b7ae2d505c60d4f757de0e333070157555d923e9c4"
+        ]
+      },
+      "phone/chromium/after/frontage.png": {
+        "replaced": "0413798c7f15847594e836db9115acfdbd5a5da5133b094d9571173c5165cc4d",
+        "fresh": [
+          1032155,
+          "3ad72a996d8d870e2150ef064b1a0c523b5b8f1b39e7f7f8b4a531408455ab15"
+        ]
+      },
+      "phone/chromium/after/start.json": {
+        "replaced": "f905d5f748f240cbb9be9cc47a595a5ac99fbdc91329552c4844c3cd7a6f39f4",
+        "fresh": [
+          1508,
+          "67de0e6b0b374e2f9312c66af87353b37d452329df5dcd4d854e552e2dd3d061"
+        ]
+      },
+      "phone/chromium/after/start.png": {
+        "replaced": "9b91ea36e87230cb9d2304e855312343ddfdbfccb984c5629f6456acf6d1b4e6",
+        "fresh": [
+          1154398,
+          "0cc6640585753cbee58f855f41413f6622c36f4a9b96a1be98883c6f817f5c68"
+        ]
+      },
+      "phone/chromium/after/stop.json": {
+        "replaced": "7f2a21037a6673674fea06127d5bae34c68807fe8290e0021c1ec54fabdb217d",
+        "fresh": [
+          1518,
+          "6fc0cd29beb9fc7221e229bc6fab2c3934467d32f37f3d6a5a178221461edc6a"
+        ]
+      },
+      "phone/chromium/after/stop.png": {
+        "replaced": "c8f5fcd8a9f9c613d0f6aae1f396a94c5de7f236378e986cb69ee8115cc4cf95",
+        "fresh": [
+          1013183,
+          "29bace2e222f23659896c4c558b067efce952b33b90faafcc479540b0d30fbd6"
+        ]
+      },
+      "phone/chromium/after/cross.json": {
+        "replaced": "8305552aaaf61c79fc0deaacefa38cb0b3a8966b7f1c885f0f4a0310a691473c",
+        "fresh": [
+          1516,
+          "8305552aaaf61c79fc0deaacefa38cb0b3a8966b7f1c885f0f4a0310a691473c"
+        ]
+      },
+      "phone/chromium/after/cross.png": {
+        "replaced": "04acc109c8931d67ad09bf0e8631043185ed8f3b3bab09435da3d185e701ae67",
+        "fresh": [
+          1306617,
+          "121d8433c248b2a44e308d4dda2a646a73f4fc3c72541a885c9a62c94286e665"
+        ]
+      },
+      "phone/chromium/after/night.json": {
+        "replaced": "4c70a49f8565822804aa66679847d0974197fa5143575d7c1b453a760ab0f20d",
+        "fresh": [
+          1539,
+          "c29e15bb11bf5c29b6135ea4929fe6907e20d30897f1ba3458f0635aa79acab3"
+        ]
+      },
+      "phone/chromium/after/night.png": {
+        "replaced": "dd3604bea9fd1979d885ab84dd3025c095bfdaab7789ed499c5fb584595883b2",
+        "fresh": [
+          1038663,
+          "a6d4da2d7e737bcfb8548eb83ed08aa069ec76c510db6cec1470fbdd17b8fad5"
+        ]
+      },
+      "phone/chromium/after/opposite.json": {
+        "replaced": "8759914eceddf70608eaaf0e77209c64c3b4489a474ed2ce14a2427824a965db",
+        "fresh": [
+          1533,
+          "ecdf998d4629a1837905d53e0de6dded766b55481520ecb5c6384298b7aaffa2"
+        ]
+      },
+      "phone/chromium/after/opposite.png": {
+        "replaced": "7005a822490d440caef6ffab90bf3cd557b03c0c50727a18215a3df1aa92a4de",
+        "fresh": [
+          1225601,
+          "7f61ff04b785e89c8c7864b1cba55079a88e50829e3bb9b13e56cacac3c1ea69"
+        ]
+      },
+      "phone/chromium/after/walk.json": {
+        "replaced": "b4b9ba84aaece6ee6364ed347100a6f5a11a3a23ae40d494158cc1a1143f1415",
+        "fresh": [
+          1515,
+          "a41e702714959b122eef692bdc977cf290f7422c2c58439bd096b64785db2d28"
+        ]
+      },
+      "phone/chromium/after/walk.png": {
+        "replaced": "aaee7d35ee0f77434df351d9b127797c653911d841ac81d93478a025ac7fa091",
+        "fresh": [
+          1286908,
+          "c9f8ebb4bca77b07ba329f6cf4ed8b774fce1012377c628d99eefaa5ec80c372"
+        ]
+      }
+    },
+    "menus": {
+      "twisk": {
+        "track": "TRK-17",
+        "car": "gt",
+        "game": "2027-01-01T22:28:28Z",
+        "valid": true,
+        "speed": 42.15,
+        "hits": 0,
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "marks": {
+          "menu": 61,
+          "engine": 904,
+          "showroom": 1760,
+          "selected": 1877,
+          "packs": 2571,
+          "scene": 2720,
+          "built": 3128,
+          "warmed": 4617,
+          "driving": 7620
+        }
+      },
+      "harbour": {
+        "track": "TRK-16",
+        "car": "gt",
+        "game": "2027-01-01T22:28:28Z",
+        "valid": true,
+        "speed": 43.98,
+        "hits": 0,
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "marks": {
+          "menu": 9,
+          "engine": 878,
+          "showroom": 1743,
+          "selected": 1838,
+          "packs": 2831,
+          "scene": 2977,
+          "built": 3334,
+          "warmed": 5313,
+          "driving": 8334
+        }
+      },
+      "tokyo": {
+        "track": "TRK-18",
+        "car": "gt",
+        "game": "2027-01-01T22:28:28Z",
+        "valid": true,
+        "speed": 44.4,
+        "hits": 0,
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "marks": {
+          "menu": 25,
+          "engine": 1012,
+          "showroom": 2278,
+          "selected": 2451,
+          "packs": 3909,
+          "scene": 4087,
+          "built": 4565,
+          "warmed": 6490,
+          "driving": 9515
+        }
+      },
+      "macau": {
+        "track": "TRK-15",
+        "car": "gt",
+        "game": "2027-01-01T22:28:28Z",
+        "valid": true,
+        "speed": 44.05,
+        "hits": 0,
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "marks": {
+          "menu": 29,
+          "engine": 971,
+          "showroom": 1996,
+          "selected": 2119,
+          "packs": 3529,
+          "scene": 3719,
+          "built": 4397,
+          "warmed": 6743,
+          "driving": 9761
+        }
+      }
+    },
+    "controls": {
+      "twisk": [
+        {
+          "label": "pause",
+          "paused": true,
+          "line": true,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "toggle",
+          "paused": true,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "drive",
+          "paused": false,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "restart",
+          "paused": false,
+          "line": false,
+          "phase": "COUNTDOWN"
+        },
+        {
+          "label": "new run",
+          "paused": false,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "restore",
+          "paused": true,
+          "line": true,
+          "phase": "RUNNING"
+        }
+      ],
+      "harbour": [
+        {
+          "label": "pause",
+          "paused": true,
+          "line": true,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "toggle",
+          "paused": true,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "drive",
+          "paused": false,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "restart",
+          "paused": false,
+          "line": false,
+          "phase": "COUNTDOWN"
+        },
+        {
+          "label": "new run",
+          "paused": false,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "restore",
+          "paused": true,
+          "line": true,
+          "phase": "RUNNING"
+        }
+      ],
+      "tokyo": [
+        {
+          "label": "pause",
+          "paused": true,
+          "line": true,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "toggle",
+          "paused": true,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "drive",
+          "paused": false,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "restart",
+          "paused": false,
+          "line": false,
+          "phase": "COUNTDOWN"
+        },
+        {
+          "label": "new run",
+          "paused": false,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "restore",
+          "paused": true,
+          "line": true,
+          "phase": "RUNNING"
+        }
+      ],
+      "macau": [
+        {
+          "label": "pause",
+          "paused": true,
+          "line": true,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "toggle",
+          "paused": true,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "drive",
+          "paused": false,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "restart",
+          "paused": false,
+          "line": false,
+          "phase": "COUNTDOWN"
+        },
+        {
+          "label": "new run",
+          "paused": false,
+          "line": false,
+          "phase": "RUNNING"
+        },
+        {
+          "label": "restore",
+          "paused": true,
+          "line": true,
+          "phase": "RUNNING"
+        }
+      ]
+    },
+    "drives": {
+      "a/webkit-day": {
+        "input": "keyboard",
+        "start": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+        "speed": 51.67,
+        "braked": 0,
+        "errors": []
+      },
+      "a/webkit-rain": {
+        "input": "keyboard",
+        "start": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+        "speed": 48.2,
+        "braked": 0,
+        "errors": []
+      },
+      "a/chromium-day": {
+        "input": "touch",
+        "start": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+        "speed": 50.66,
+        "braked": 0,
+        "errors": []
+      },
+      "a/chromium-rain": {
+        "input": "touch",
+        "start": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+        "speed": 47.25,
+        "braked": 3.62,
+        "errors": []
+      },
+      "b/webkit-day": {
+        "input": "keyboard",
+        "start": "47072cc493f2251233d5743b770aa3f313a377c5",
+        "speed": 51.67,
+        "braked": 0,
+        "errors": []
+      },
+      "b/webkit-rain": {
+        "input": "keyboard",
+        "start": "47072cc493f2251233d5743b770aa3f313a377c5",
+        "speed": 48.2,
+        "braked": 0,
+        "errors": []
+      },
+      "b/chromium-day": {
+        "input": "touch",
+        "start": "47072cc493f2251233d5743b770aa3f313a377c5",
+        "speed": 50.66,
+        "braked": 0,
+        "errors": []
+      },
+      "b/chromium-rain": {
+        "input": "touch",
+        "start": "47072cc493f2251233d5743b770aa3f313a377c5",
+        "speed": 47.25,
+        "braked": 3.62,
+        "errors": []
+      }
+    },
+    "matched_starts": {
+      "webkit/approach": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=462",
+        "version": "27.2",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "telemetry_position": [
+          431.02,
+          4.02,
+          -157.65
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 520,
+          "next": "\u79d1\u5b78\u9928\u9053",
+          "target_m": 974
+        },
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          2532,
+          1170
+        ]
+      },
+      "webkit/frontage": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=45",
+        "version": "27.2",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "telemetry_position": [
+          51.1,
+          3.63,
+          -9.82
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u68b3\u58eb\u5df4\u5229\u9053",
+          "metres": 190,
+          "next": "\u68b3\u58eb\u5df4\u5229\u4e0b\u901a\u9053",
+          "target_m": 225
+        },
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          2532,
+          1170
+        ]
+      },
+      "webkit/start": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=25",
+        "version": "27.2",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "telemetry_position": [
+          31.16,
+          3.56,
+          -8.3
+        ],
+        "reverse": false,
+        "place": {
+          "current": "Salisbury Rd",
+          "metres": 210,
+          "next": "Underpass",
+          "target_m": 225
+        },
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          2532,
+          1170
+        ]
+      },
+      "webkit/stop": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=481",
+        "version": "27.2",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "telemetry_position": [
+          443.84,
+          4.39,
+          -170.29
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 500,
+          "next": "\u79d1\u5b78\u9928\u9053",
+          "target_m": 974
+        },
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          2532,
+          1170
+        ]
+      },
+      "webkit/cross": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=498",
+        "version": "27.2",
+        "viewport": {
+          "width": 568,
+          "height": 320
+        },
+        "telemetry_position": [
+          456.53,
+          4.27,
+          -183.06
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 480,
+          "next": "\u79d1\u5b78\u9928\u9053",
+          "target_m": 974
+        },
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          1704,
+          960
+        ]
+      },
+      "webkit/night": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=2146&dir=rev",
+        "version": "27.2",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "telemetry_position": [
+          480.84,
+          4.18,
+          -206.8
+        ],
+        "reverse": true,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 180,
+          "next": "\u68b3\u58eb\u5df4\u5229\u4e0b\u901a\u9053",
+          "target_m": 2324.94
+        },
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          2532,
+          1170
+        ]
+      },
+      "webkit/opposite": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=2135&dir=rev",
+        "version": "27.2",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "telemetry_position": [
+          489.96,
+          4.17,
+          -214.61
+        ],
+        "reverse": true,
+        "place": {
+          "current": "TST East Seafront",
+          "metres": 200,
+          "next": "Underpass",
+          "target_m": 2324.94
+        },
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          2532,
+          1170
+        ]
+      },
+      "webkit/walk": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=728",
+        "version": "27.2",
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "telemetry_position": [
+          628.11,
+          4.13,
+          -335.58
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 250,
+          "next": "\u79d1\u5b78\u9928\u9053",
+          "target_m": 974
+        },
+        "quality": {
+          "fx": true,
+          "glow": false,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          2532,
+          1170
+        ]
+      },
+      "chromium/approach": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=462",
+        "version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "telemetry_position": [
+          431.02,
+          4.02,
+          -157.65
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 520,
+          "next": "\u79d1\u5b78\u9928\u9053",
+          "target_m": 974
+        },
+        "quality": {
+          "fx": true,
+          "glow": true,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": true
+        },
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "chromium/frontage": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=45",
+        "version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "telemetry_position": [
+          51.1,
+          3.63,
+          -9.82
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u68b3\u58eb\u5df4\u5229\u9053",
+          "metres": 190,
+          "next": "\u68b3\u58eb\u5df4\u5229\u4e0b\u901a\u9053",
+          "target_m": 225
+        },
+        "quality": {
+          "fx": true,
+          "glow": true,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "chromium/start": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=25",
+        "version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "telemetry_position": [
+          31.16,
+          3.56,
+          -8.3
+        ],
+        "reverse": false,
+        "place": {
+          "current": "Salisbury Rd",
+          "metres": 210,
+          "next": "Underpass",
+          "target_m": 225
+        },
+        "quality": {
+          "fx": true,
+          "glow": true,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": true
+        },
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "chromium/stop": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=481",
+        "version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "telemetry_position": [
+          443.84,
+          4.39,
+          -170.29
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 500,
+          "next": "\u79d1\u5b78\u9928\u9053",
+          "target_m": 974
+        },
+        "quality": {
+          "fx": true,
+          "glow": true,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "chromium/cross": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=498",
+        "version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "telemetry_position": [
+          456.53,
+          4.27,
+          -183.06
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 480,
+          "next": "\u79d1\u5b78\u9928\u9053",
+          "target_m": 974
+        },
+        "quality": {
+          "fx": true,
+          "glow": true,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": true
+        },
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "chromium/night": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=2146&dir=rev",
+        "version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "telemetry_position": [
+          480.84,
+          4.18,
+          -206.8
+        ],
+        "reverse": true,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 180,
+          "next": "\u68b3\u58eb\u5df4\u5229\u4e0b\u901a\u9053",
+          "target_m": 2324.94
+        },
+        "quality": {
+          "fx": true,
+          "glow": true,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": false
+        },
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "chromium/opposite": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=2135&dir=rev",
+        "version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "telemetry_position": [
+          489.96,
+          4.17,
+          -214.61
+        ],
+        "reverse": true,
+        "place": {
+          "current": "TST East Seafront",
+          "metres": 200,
+          "next": "Underpass",
+          "target_m": 2324.94
+        },
+        "quality": {
+          "fx": true,
+          "glow": true,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": true
+        },
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "chromium/walk": {
+        "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=728",
+        "version": "159.0.8154.6",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "telemetry_position": [
+          628.11,
+          4.13,
+          -335.58
+        ],
+        "reverse": false,
+        "place": {
+          "current": "\u5c16\u6771\u6d77\u65c1",
+          "metres": 250,
+          "next": "\u79d1\u5b78\u9928\u9053",
+          "target_m": 974
+        },
+        "quality": {
+          "fx": true,
+          "glow": true,
+          "msaa": 2,
+          "render_scale": 1,
+          "shadows": true
+        },
+        "size": [
+          1280,
+          720
+        ]
+      }
+    },
+    "method": "The 17 sequential jobs replay the original A/B exports separately from the current release; each menu, settings sequence, stationary view and input trace must complete. File digests identify the replaced samples. Motion, transient telemetry, and individual rendered pixels may vary."
+  },
+  "fresh_ui_directory": "tests/recovery/replayed/",
+  "excluded_restarts": [
+    {
+      "name": "restored-build",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T01:54:42Z"
+    },
+    {
+      "name": "restored2",
+      "external": [
+        "chromium"
+      ],
+      "noticed": "2027-01-02T01:58:44Z"
+    },
+    {
+      "name": "restored3",
+      "external": [
+        "media"
+      ],
+      "noticed": "2027-01-02T02:00:39Z"
+    },
+    {
+      "name": "renewed-native-a",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T02:23:17Z"
+    },
+    {
+      "name": "wet6-fit",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T03:45:05Z"
+    },
+    {
+      "name": "controls6-control-still1",
+      "external": [
+        "chromium"
+      ],
+      "noticed": "2027-01-02T03:52:50Z"
+    },
+    {
+      "name": "clean-six",
+      "external": [
+        "chromium"
+      ],
+      "noticed": "2027-01-02T04:39:01Z"
+    },
+    {
+      "name": "redo-old-day",
+      "external": [
+        "other-tool"
+      ],
+      "noticed": "2027-01-02T04:41:50Z"
+    },
+    {
+      "name": "controls6c-control-still2",
+      "external": [
+        "other-tool"
+      ],
+      "noticed": "2027-01-02T04:42:09Z"
+    },
+    {
+      "name": "seven-build",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T04:59:31Z"
+    },
+    {
+      "name": "recovered-a1",
+      "external": [
+        "media"
+      ],
+      "noticed": "2027-01-02T05:02:30Z"
+    },
+    {
+      "name": "controls6d-control-still3",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T05:14:09Z"
+    },
+    {
+      "name": "recovered-a1b",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T05:15:37Z"
+    },
+    {
+      "name": "recovered-a1c",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T05:20:34Z"
+    },
+    {
+      "name": "recovered-a1d",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T05:24:01Z"
+    },
+    {
+      "name": "review8-pass",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T06:03:42Z"
+    },
+    {
+      "name": "show8-film-sun",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T06:08:39Z"
+    },
+    {
+      "name": "show8b-film-night",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T06:13:31Z"
+    },
+    {
+      "name": "nine-night",
+      "external": [
+        "chromium"
+      ],
+      "noticed": "2027-01-02T06:31:10Z"
+    },
+    {
+      "name": "show9-pass-day",
+      "external": [
+        "media"
+      ],
+      "noticed": "2027-01-02T07:00:28Z"
+    },
+    {
+      "name": "whole-lap1",
+      "external": [
+        "other-tool",
+        "webkit"
+      ],
+      "noticed": "2027-01-02T07:32:17Z"
+    },
+    {
+      "name": "show9b-local-menu",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T07:38:55Z"
+    },
+    {
+      "name": "rerun11-places-b-chromium1",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T07:40:13Z"
+    },
+    {
+      "name": "whole2-lap1",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T07:54:43Z"
+    },
+    {
+      "name": "show9c-launch-north",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T08:06:10Z"
+    },
+    {
+      "name": "rerun11b-places-b-chromium1",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T08:10:27Z"
+    },
+    {
+      "name": "whole3-lap2",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T08:16:01Z"
+    },
+    {
+      "name": "whole4-lap2",
+      "external": [
+        "media"
+      ],
+      "noticed": "2027-01-02T08:21:51Z"
+    },
+    {
+      "name": "show9d-layouts",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T08:27:36Z"
+    },
+    {
+      "name": "whole5-lap2",
+      "external": [
+        "media"
+      ],
+      "noticed": "2027-01-02T09:09:12Z"
+    },
+    {
+      "name": "whole6-lap4",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T09:45:27Z"
+    },
+    {
+      "name": "whole7-lap6",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T10:00:05Z"
+    },
+    {
+      "name": "whole8-lap6",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T10:07:23Z"
+    },
+    {
+      "name": "whole9-lap8",
+      "external": [
+        "chromium"
+      ],
+      "noticed": "2027-01-02T10:18:09Z"
+    },
+    {
+      "name": "whole10-lap8",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T10:21:03Z"
+    },
+    {
+      "name": "whole11-lap8",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T10:23:22Z"
+    },
+    {
+      "name": "whole12-lap8",
+      "external": [
+        "godot"
+      ],
+      "noticed": "2027-01-02T10:24:03Z"
+    },
+    {
+      "name": "whole13-lap8",
+      "external": [
+        "webkit"
+      ],
+      "noticed": "2027-01-02T10:30:45Z"
+    }
+  ],
+  "restart_scope": "All preemptions logged by the shared Touge Run guard from its first entry through preparation of this record. Only the named, completed jobs below support the release.",
+  "jobs": [
+    {
+      "name": "recapture-current",
+      "start": "2027-01-02T01:43:29Z",
+      "end": "2027-01-02T01:43:52Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "renewed-pass",
+      "start": "2027-01-02T02:16:48Z",
+      "end": "2027-01-02T02:17:50Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "return-control",
+      "start": "2027-01-02T02:27:38Z",
+      "end": "2027-01-02T02:28:35Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "controls6-control-still0",
+      "start": "2027-01-02T03:51:07Z",
+      "end": "2027-01-02T03:51:15Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "controls6b-control-still1",
+      "start": "2027-01-02T04:23:09Z",
+      "end": "2027-01-02T04:23:18Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "redo-old-day2",
+      "start": "2027-01-02T04:59:46Z",
+      "end": "2027-01-02T05:00:06Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "controls6d-control-still2",
+      "start": "2027-01-02T05:00:13Z",
+      "end": "2027-01-02T05:00:22Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "recut-prior",
+      "start": "2027-01-02T05:10:27Z",
+      "end": "2027-01-02T05:10:37Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "controls6e-control-still3",
+      "start": "2027-01-02T05:17:03Z",
+      "end": "2027-01-02T05:17:11Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "controls6e-control-film-sun",
+      "start": "2027-01-02T05:17:22Z",
+      "end": "2027-01-02T05:19:22Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "controls6e-control-film-kerb",
+      "start": "2027-01-02T05:20:45Z",
+      "end": "2027-01-02T05:21:44Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "controls6e-control-film-night",
+      "start": "2027-01-02T05:24:31Z",
+      "end": "2027-01-02T05:25:25Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "recovered-a1e",
+      "start": "2027-01-02T05:33:05Z",
+      "end": "2027-01-02T05:35:38Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "functional-dsat-repeat",
+      "start": "2027-01-02T06:33:23Z",
+      "end": "2027-01-02T06:33:24Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "frames-restore",
+      "start": "2027-01-02T06:33:31Z",
+      "end": "2027-01-02T06:33:36Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "functional42h",
+      "start": "2027-01-02T06:36:58Z",
+      "end": "2027-01-02T06:52:14Z",
+      "fixed_step_release_pauses_s": [
+        8.4,
+        23.1,
+        183.7,
+        50.6,
+        259.1
+      ],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "functional-official9-installed",
+      "start": "2027-01-02T06:52:25Z",
+      "end": "2027-01-02T06:59:51Z",
+      "fixed_step_release_pauses_s": [
+        169.0,
+        10.5,
+        79.7,
+        61.5,
+        10.5,
+        21.0,
+        21.1
+      ],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9-pass-rain",
+      "start": "2027-01-02T07:00:00Z",
+      "end": "2027-01-02T07:00:15Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "functional-side11",
+      "start": "2027-01-02T07:09:08Z",
+      "end": "2027-01-02T07:09:08Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-pass-day",
+      "start": "2027-01-02T07:09:17Z",
+      "end": "2027-01-02T07:09:31Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-launch1",
+      "start": "2027-01-02T07:09:38Z",
+      "end": "2027-01-02T07:09:59Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-encode",
+      "start": "2027-01-02T07:10:07Z",
+      "end": "2027-01-02T07:10:16Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-launch2",
+      "start": "2027-01-02T07:10:23Z",
+      "end": "2027-01-02T07:10:47Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-coat",
+      "start": "2027-01-02T07:10:56Z",
+      "end": "2027-01-02T07:11:04Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-layouts",
+      "start": "2027-01-02T07:11:11Z",
+      "end": "2027-01-02T07:11:18Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-interval",
+      "start": "2027-01-02T07:11:24Z",
+      "end": "2027-01-02T07:11:25Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-settings1",
+      "start": "2027-01-02T07:11:31Z",
+      "end": "2027-01-02T07:12:08Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-still0",
+      "start": "2027-01-02T07:12:14Z",
+      "end": "2027-01-02T07:12:22Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "functional-range9",
+      "start": "2027-01-02T07:12:27Z",
+      "end": "2027-01-02T07:12:27Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-settings2",
+      "start": "2027-01-02T07:12:33Z",
+      "end": "2027-01-02T07:13:11Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-still1",
+      "start": "2027-01-02T07:13:17Z",
+      "end": "2027-01-02T07:13:27Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-pedals-a-webkit",
+      "start": "2027-01-02T07:13:34Z",
+      "end": "2027-01-02T07:13:56Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-still2",
+      "start": "2027-01-02T07:14:02Z",
+      "end": "2027-01-02T07:14:11Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-pedals-a-chromium",
+      "start": "2027-01-02T07:14:17Z",
+      "end": "2027-01-02T07:14:40Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-still3",
+      "start": "2027-01-02T07:14:51Z",
+      "end": "2027-01-02T07:15:00Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-pedals-b-webkit",
+      "start": "2027-01-02T07:15:07Z",
+      "end": "2027-01-02T07:15:30Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-film-sun",
+      "start": "2027-01-02T07:15:40Z",
+      "end": "2027-01-02T07:17:38Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-pedals-b-chromium",
+      "start": "2027-01-02T07:17:44Z",
+      "end": "2027-01-02T07:18:08Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-film-kerb",
+      "start": "2027-01-02T07:18:18Z",
+      "end": "2027-01-02T07:19:18Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-places-a-webkit1",
+      "start": "2027-01-02T07:19:25Z",
+      "end": "2027-01-02T07:19:49Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-film-night",
+      "start": "2027-01-02T07:20:04Z",
+      "end": "2027-01-02T07:20:55Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-places-a-webkit2",
+      "start": "2027-01-02T07:21:01Z",
+      "end": "2027-01-02T07:21:24Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-film-return",
+      "start": "2027-01-02T07:21:34Z",
+      "end": "2027-01-02T07:22:33Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-places-a-chromium1",
+      "start": "2027-01-02T07:22:39Z",
+      "end": "2027-01-02T07:23:02Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-native-film",
+      "start": "2027-01-02T07:23:12Z",
+      "end": "2027-01-02T07:23:47Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-places-a-chromium2",
+      "start": "2027-01-02T07:23:54Z",
+      "end": "2027-01-02T07:24:15Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-mobile-film",
+      "start": "2027-01-02T07:24:26Z",
+      "end": "2027-01-02T07:25:20Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-places-b-webkit1",
+      "start": "2027-01-02T07:25:26Z",
+      "end": "2027-01-02T07:25:49Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9b-phone",
+      "start": "2027-01-02T07:26:00Z",
+      "end": "2027-01-02T07:29:00Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11-places-b-webkit2",
+      "start": "2027-01-02T07:29:07Z",
+      "end": "2027-01-02T07:29:30Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "whole3-lap1",
+      "start": "2027-01-02T08:11:04Z",
+      "end": "2027-01-02T08:13:37Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9d-launch-north",
+      "start": "2027-01-02T08:14:07Z",
+      "end": "2027-01-02T08:14:25Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11c-places-b-chromium1",
+      "start": "2027-01-02T08:15:04Z",
+      "end": "2027-01-02T08:15:28Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9d-launch-south",
+      "start": "2027-01-02T08:16:10Z",
+      "end": "2027-01-02T08:16:30Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "rerun11c-places-b-chromium2",
+      "start": "2027-01-02T08:19:55Z",
+      "end": "2027-01-02T08:20:18Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9e-layouts",
+      "start": "2027-01-02T09:05:29Z",
+      "end": "2027-01-02T09:05:36Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9e-options-hk",
+      "start": "2027-01-02T09:23:32Z",
+      "end": "2027-01-02T09:24:08Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "whole6-lap2",
+      "start": "2027-01-02T09:24:25Z",
+      "end": "2027-01-02T09:26:57Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9e-options-more",
+      "start": "2027-01-02T09:27:11Z",
+      "end": "2027-01-02T09:27:48Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "whole6-lap3",
+      "start": "2027-01-02T09:30:54Z",
+      "end": "2027-01-02T09:33:28Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9e-control-a-webkit",
+      "start": "2027-01-02T09:33:36Z",
+      "end": "2027-01-02T09:33:58Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9e-control-a-chromium",
+      "start": "2027-01-02T09:45:48Z",
+      "end": "2027-01-02T09:46:12Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "whole7-lap4",
+      "start": "2027-01-02T09:46:55Z",
+      "end": "2027-01-02T09:49:27Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9e-control-b-webkit",
+      "start": "2027-01-02T09:49:36Z",
+      "end": "2027-01-02T09:49:58Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "whole7-lap5",
+      "start": "2027-01-02T09:56:15Z",
+      "end": "2027-01-02T09:58:49Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "show9e-control-b-chromium",
+      "start": "2027-01-02T09:58:57Z",
+      "end": "2027-01-02T09:59:20Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "whole9-lap6",
+      "start": "2027-01-02T10:11:02Z",
+      "end": "2027-01-02T10:13:36Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "whole9-lap7",
+      "start": "2027-01-02T10:13:53Z",
+      "end": "2027-01-02T10:16:27Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "whole14-lap8",
+      "start": "2027-01-02T10:31:30Z",
+      "end": "2027-01-02T10:34:04Z",
+      "fixed_step_release_pauses_s": [],
+      "remaining_observed_child_processes": 0,
+      "exit_code": 0
+    }
+  ],
+  "jobs_scope": "Selected completed operations supporting recovery and R42. Start and end are monitor observations, not proof of continuous system exclusivity. Interrupted attempts are excluded. Fixed-step offline jobs may have paused to yield to other software.",
+  "fresh_exports": {
+    "tests/native/summary.json": {
+      "sha256": "a8db3c2b908a60f025a16f07f638266676c3cdf744b00a21ea90e0dde91248f5",
+      "modified": "2027-01-02T07:25:19.911446Z"
+    },
+    "geometry/versions.json": {
+      "sha256": "e854051c85efda42c93cd018af949e78ddee2f7b726f0ecc730d6ef6301c59f9",
+      "modified": "2027-01-02T07:25:19.911577Z"
+    },
+    "motion/previous.json": {
+      "sha256": "51cb28485aa0e980e587cf9d5ea92015a6da90d9abfc6cec7e88911b5ad3554f",
+      "modified": "2027-01-02T07:10:57.273016Z"
+    },
+    "motion/Coats.mp4": {
+      "sha256": "157c825fd19393b6eea522f06d6f25a868c014292e90a4043a3a4aac1ab41eb6",
+      "modified": "2027-01-02T07:11:03.885177Z"
+    },
+    "motion/Promenade.mp4": {
+      "sha256": "622e567e84055a97bda4ea3890685c334bdeb99d12cc18073739fdf9a1d1c769",
+      "modified": "2027-01-02T07:10:15.563641Z"
+    },
+    "film/Harbour.mp4": {
+      "sha256": "77e76324c94d6b4de051183a1fa69ba4bd27d438e73041eb334e715aab586ac8",
+      "modified": "2027-01-02T07:23:45.466619Z"
+    },
+    "film/HarbourNight.mp4": {
+      "sha256": "ee636244f9c66c5189cb1a237279674e7c026d1725c67f9759074a512574a6e7",
+      "modified": "2027-01-02T07:25:19.350451Z"
+    },
+    "phone/pairs.json": {
+      "sha256": "a27cd8ffdba4be41f7934e89dc8e434bd75bb71714579ff0a90330bcc594b097",
+      "modified": "2027-01-02T07:29:00.828450Z"
+    },
+    "road/laps.json": {
+      "sha256": "018408696b2e5fe39fc5b2560cbfaaa9f4366568637e2425f11f613690b39bbb",
+      "modified": "2027-01-02T10:34:15.362884Z"
+    },
+    "road/preflight.json": {
+      "sha256": "a6ab4e07e2657cce7945721bb6ab856f9541b4d79217a3df0c6e0d11e7b457d5",
+      "modified": "2027-01-02T10:34:15.364082Z"
+    },
+    "webkit/a1": {
+      "samples": 120,
+      "first": "2027-01-02T08:11:37.470000Z",
+      "last": "2027-01-02T08:13:37.126000Z",
+      "sha256": "6499d04a383552986ef83302bacc1c2194095d3b883a8f414b00a28e4083bb50"
+    },
+    "webkit/b1": {
+      "samples": 119,
+      "first": "2027-01-02T09:24:58.084000Z",
+      "last": "2027-01-02T09:26:56.819000Z",
+      "sha256": "3ed635c5ddc3bf98ff0c2d0e1031855e676bea8eac29f364c5567b7b5d393308"
+    },
+    "webkit/a2": {
+      "samples": 119,
+      "first": "2027-01-02T09:47:28.020000Z",
+      "last": "2027-01-02T09:49:26.729000Z",
+      "sha256": "7cf2865bdd41fd070e7e1e70dc8f997ee68861d6ff5c5aae1fc937fb055897c3"
+    },
+    "webkit/b2": {
+      "samples": 120,
+      "first": "2027-01-02T09:31:28.221000Z",
+      "last": "2027-01-02T09:33:27.879000Z",
+      "sha256": "cb87bdd140e3a3021de7a76b0be2723f19781cc9bf429aa59eebe6847b0e93d0"
+    },
+    "chromium/a1": {
+      "samples": 121,
+      "first": "2027-01-02T10:11:35.222000Z",
+      "last": "2027-01-02T10:13:35.950000Z",
+      "sha256": "45320e5f7d463faab685aeb69c10fc2204e64eea33f453f75ed1a829230bc8e4"
+    },
+    "chromium/b1": {
+      "samples": 121,
+      "first": "2027-01-02T09:56:47.954000Z",
+      "last": "2027-01-02T09:58:48.684000Z",
+      "sha256": "98247c77cbd50c90acf7c33e0f583e23cd36823f705ada55a2258d565158177d"
+    },
+    "chromium/a2": {
+      "samples": 120,
+      "first": "2027-01-02T10:14:26.420000Z",
+      "last": "2027-01-02T10:16:26.075000Z",
+      "sha256": "bf0613569550ad7d7a0993db5415914f63a1c9f64c7cd96f221893b47e3a80e3"
+    },
+    "chromium/b2": {
+      "samples": 121,
+      "first": "2027-01-02T10:32:03.652000Z",
+      "last": "2027-01-02T10:34:04.440000Z",
+      "sha256": "37cbf84a46c4369e41a9db86a0bc06ee57836d20a5f809d284547f3712087188"
+    }
+  },
+  "repeated_after_reported_incident": {
+    "full_run": {
+      "samples": 119,
+      "first": "2027-01-02T05:33:38.617000Z",
+      "last": "2027-01-02T05:35:37.358000Z",
+      "sha256": "089b25c6de41125a6e0614f13d48de00c6725b6c66a212383b96336b0992d4d3"
+    },
+    "completed": "FINISHED",
+    "build": "2027-01-01T19:46:09Z",
+    "original_release": [
+      "a1b44a6eb1fcdcd9f07a91d2e253ab83385380f28ebd8d637de689fd0917cc11",
+      "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "2027-01-01T19:46:09Z"
+    ],
+    "timing_scope": "Separate recovery drive, excluded from the eight subsequent clean-release comparisons.",
+    "motion": {
+      "day-b": {
+        "game": "47072cc493f2251233d5743b770aa3f313a377c5",
+        "build": "17483d31737e1590f032618742509f2b40d82d48b4369e47b9e565837ff1de08",
+        "frames": 399,
+        "distinct": 360,
+        "origin": 1798865997123.85
+      },
+      "rain-b": {
+        "game": "47072cc493f2251233d5743b770aa3f313a377c5",
+        "build": "17483d31737e1590f032618742509f2b40d82d48b4369e47b9e565837ff1de08",
+        "frames": 415,
+        "distinct": 360,
+        "origin": 1798854223121.4253
+      },
+      "day-a": {
+        "game": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+        "build": "a1b44a6eb1fcdcd9f07a91d2e253ab83385380f28ebd8d637de689fd0917cc11",
+        "frames": 399,
+        "distinct": 360,
+        "origin": 1798856242844.25
+      },
+      "rain-a": {
+        "game": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+        "build": "a1b44a6eb1fcdcd9f07a91d2e253ab83385380f28ebd8d637de689fd0917cc11",
+        "frames": 399,
+        "distinct": 360,
+        "origin": 1798856214006.7
+      }
+    },
+    "proof": [
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/approach.json",
+        "bytes": 1519,
+        "sha256": "f2cc5eefea946748906f2e93516942ae8c599c3d16681ebaf0d3facfc8b28e9f",
+        "created": "2027-01-02T08:15:22.399233Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/approach.png",
+        "bytes": 1259354,
+        "sha256": "b23a11ea63f9b40767eb5d791fd464971d136fc98a7bcdf9d141e3721dfc336d",
+        "created": "2027-01-02T08:15:22.398574Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/cross.json",
+        "bytes": 1516,
+        "sha256": "8305552aaaf61c79fc0deaacefa38cb0b3a8966b7f1c885f0f4a0310a691473c",
+        "created": "2027-01-02T08:20:01.995747Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/cross.png",
+        "bytes": 1306617,
+        "sha256": "121d8433c248b2a44e308d4dda2a646a73f4fc3c72541a885c9a62c94286e665",
+        "created": "2027-01-02T08:20:01.994779Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/frontage.json",
+        "bytes": 1529,
+        "sha256": "00bbb71e259fc27a840750b7ae2d505c60d4f757de0e333070157555d923e9c4",
+        "created": "2027-01-02T08:15:17.155038Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/frontage.png",
+        "bytes": 1032155,
+        "sha256": "3ad72a996d8d870e2150ef064b1a0c523b5b8f1b39e7f7f8b4a531408455ab15",
+        "created": "2027-01-02T08:15:17.154529Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/night.json",
+        "bytes": 1539,
+        "sha256": "c29e15bb11bf5c29b6135ea4929fe6907e20d30897f1ba3458f0635aa79acab3",
+        "created": "2027-01-02T08:20:18.604103Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/night.png",
+        "bytes": 1038663,
+        "sha256": "a6d4da2d7e737bcfb8548eb83ed08aa069ec76c510db6cec1470fbdd17b8fad5",
+        "created": "2027-01-02T08:20:18.603596Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/opposite.json",
+        "bytes": 1533,
+        "sha256": "ecdf998d4629a1837905d53e0de6dded766b55481520ecb5c6384298b7aaffa2",
+        "created": "2027-01-02T08:20:12.350612Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/opposite.png",
+        "bytes": 1225601,
+        "sha256": "7f61ff04b785e89c8c7864b1cba55079a88e50829e3bb9b13e56cacac3c1ea69",
+        "created": "2027-01-02T08:20:12.350017Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/start.json",
+        "bytes": 1508,
+        "sha256": "67de0e6b0b374e2f9312c66af87353b37d452329df5dcd4d854e552e2dd3d061",
+        "created": "2027-01-02T08:15:10.862766Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/start.png",
+        "bytes": 1154398,
+        "sha256": "0cc6640585753cbee58f855f41413f6622c36f4a9b96a1be98883c6f817f5c68",
+        "created": "2027-01-02T08:15:10.856965Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/stop.json",
+        "bytes": 1518,
+        "sha256": "6fc0cd29beb9fc7221e229bc6fab2c3934467d32f37f3d6a5a178221461edc6a",
+        "created": "2027-01-02T08:15:28.395164Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/stop.png",
+        "bytes": 1013183,
+        "sha256": "29bace2e222f23659896c4c558b067efce952b33b90faafcc479540b0d30fbd6",
+        "created": "2027-01-02T08:15:28.387512Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/walk.json",
+        "bytes": 1515,
+        "sha256": "a41e702714959b122eef692bdc977cf290f7422c2c58439bd096b64785db2d28",
+        "created": "2027-01-02T08:20:07.135101Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/after/walk.png",
+        "bytes": 1286908,
+        "sha256": "c9f8ebb4bca77b07ba329f6cf4ed8b774fce1012377c628d99eefaa5ec80c372",
+        "created": "2027-01-02T08:20:07.134438Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/approach.json",
+        "bytes": 1520,
+        "sha256": "808df4a1a52a27c92565bbf51b98577d95376e97d6c8df90eefc5fdc3851a9a4",
+        "created": "2027-01-02T07:22:56.609224Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/approach.png",
+        "bytes": 1260555,
+        "sha256": "5cb38a7edb31ec23aef2f049515a8f90b2eb09c82ee0ed36b642c68c519ea70b",
+        "created": "2027-01-02T07:22:56.608786Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/cross.json",
+        "bytes": 1517,
+        "sha256": "352ef161ab89f9023f63aab38d4c7456a5d662a5c46afc103810c58e3f773955",
+        "created": "2027-01-02T07:23:59.964917Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/cross.png",
+        "bytes": 1305889,
+        "sha256": "80c2bb7b1eebc86188cca51794539c11b760b0596751b808fbdfea35dff853ec",
+        "created": "2027-01-02T07:23:59.963919Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/frontage.json",
+        "bytes": 1530,
+        "sha256": "ec8544a3c8bc7db640940ae7abdeb261c981b42aad06f649d79b5d966fd2774b",
+        "created": "2027-01-02T07:22:51.682164Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/frontage.png",
+        "bytes": 1030801,
+        "sha256": "700d58ccf979d224a831ef89b38260352306517da46fe24a58a8082e12852d32",
+        "created": "2027-01-02T07:22:51.681556Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/night.json",
+        "bytes": 1540,
+        "sha256": "39ca9ed7923bc0e20ffa5f795558180fc1f01efa3083379dc1d9ca27ea1203bf",
+        "created": "2027-01-02T07:24:15.627558Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/night.png",
+        "bytes": 1039179,
+        "sha256": "80732c7550ed2ece85b52f841f134192b03fc9eb1dcc83692a6e9ae972d3ce6a",
+        "created": "2027-01-02T07:24:15.627199Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/opposite.json",
+        "bytes": 1534,
+        "sha256": "cbe059089dc7331d071542cd7a6cbdffd9a43b778f0bf271bf451dfd71dadc5e",
+        "created": "2027-01-02T07:24:09.836577Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/opposite.png",
+        "bytes": 1224492,
+        "sha256": "8dd70bbf245ff57ba7893d4a28effec3321b453fd6b07cd3e6b7a4d93f1e62b0",
+        "created": "2027-01-02T07:24:09.836105Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/start.json",
+        "bytes": 1509,
+        "sha256": "e8e31e7f3eab5f89105cae0a605936e22a0322cc6cb4bbc0fb389aaab50c5b43",
+        "created": "2027-01-02T07:22:45.814797Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/start.png",
+        "bytes": 1151401,
+        "sha256": "a63147e46f6758b9af42c60325479f410fa1405b140d52fc103220f400f0fc24",
+        "created": "2027-01-02T07:22:45.814036Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/stop.json",
+        "bytes": 1519,
+        "sha256": "a37e7151bde4bc8104d30be3d34a397b5cbbc9f481ca5785ec4287d8a2162824",
+        "created": "2027-01-02T07:23:02.095192Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/stop.png",
+        "bytes": 1012795,
+        "sha256": "f4a72afe5bbf4950d9fdca151a4fd96a6bd74161fa5c604934638946304c8cd4",
+        "created": "2027-01-02T07:23:02.094840Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/walk.json",
+        "bytes": 1516,
+        "sha256": "d869257eb2d6fd07337aca71732379092a3c3e95575e33355a6ecd9c24607ebd",
+        "created": "2027-01-02T07:24:04.928159Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/chromium/before/walk.png",
+        "bytes": 1285791,
+        "sha256": "13ad3673b82724a37756c89b0284c5ebe5c9fb326b070610bcf50f3caa971437",
+        "created": "2027-01-02T07:24:04.927619Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/approach.json",
+        "bytes": 1511,
+        "sha256": "d3707079d49c341c840dfff43b2b4ea908303c06026534424570fb6b039d273f",
+        "created": "2027-01-02T07:25:43.681179Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/approach.png",
+        "bytes": 645730,
+        "sha256": "9486359168a16819aa93f678abb3c90c02e0d575fdea44193088eb91aede7037",
+        "created": "2027-01-02T07:25:43.680743Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/cross.json",
+        "bytes": 1507,
+        "sha256": "d09b8e98c5d4850c694d1c7bdddcf4bca6d35805145b34d024ae77d4d91d68a1",
+        "created": "2027-01-02T07:29:13.227799Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/cross.png",
+        "bytes": 373628,
+        "sha256": "8afd6dc2c3fe249c981ec3037f04ac7636155814ed91ea3959365bae7798f7e9",
+        "created": "2027-01-02T07:29:13.218313Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/frontage.json",
+        "bytes": 1520,
+        "sha256": "bd85d0f459cef3817940b658424319ce1a7341c1cafd103917fddce9dfbe4f0b",
+        "created": "2027-01-02T07:25:38.433254Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/frontage.png",
+        "bytes": 573395,
+        "sha256": "355d1ac0205570c46f73c34c5abdd9768c3f21cec8290597b7eb4e2c249ba1a3",
+        "created": "2027-01-02T07:25:38.432667Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/night.json",
+        "bytes": 1530,
+        "sha256": "f48b142536d6d52467e56d7ede63d179e21c7a2ce302320242904a02581b6bee",
+        "created": "2027-01-02T07:29:30.856755Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/night.png",
+        "bytes": 572630,
+        "sha256": "00f45210ac9e0f19b33c38ba8b6055fba65ae5ed7a62d5fc7df1d67673edb4af",
+        "created": "2027-01-02T07:29:30.856318Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/opposite.json",
+        "bytes": 1525,
+        "sha256": "803ddbd5240317ae4ef89f1066d99a4d0e91b1c1cb8616596b6b9332f09b943c",
+        "created": "2027-01-02T07:29:24.107552Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/opposite.png",
+        "bytes": 638762,
+        "sha256": "efc2c88c0ce769b647637e4713bcde6543e29b11aa32a5dab01e786993f4e3d3",
+        "created": "2027-01-02T07:29:24.107036Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/start.json",
+        "bytes": 1500,
+        "sha256": "828b37e885c1c67021d63477d3774038f3ef9d46c9617290b76cc2df0ba11478",
+        "created": "2027-01-02T07:25:32.546918Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/start.png",
+        "bytes": 619021,
+        "sha256": "578fe75602fa876e32d1268209de19c93f5b01a297d60baa48880f2ae29108f0",
+        "created": "2027-01-02T07:25:32.546126Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/stop.json",
+        "bytes": 1509,
+        "sha256": "10a6f09b0c6041e619f93a6d57b5205380c03484aa8989e8fae2d17b3617c1da",
+        "created": "2027-01-02T07:25:49.683366Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/stop.png",
+        "bytes": 553968,
+        "sha256": "c9cad6399881175fb21a835c6f6f2590f5d75f41c1344839e6090a9636db2d3c",
+        "created": "2027-01-02T07:25:49.682865Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/walk.json",
+        "bytes": 1507,
+        "sha256": "780160e768254fc7a4b66bb682f41dd7a38a9897d4182ed9237433b4b891b0f9",
+        "created": "2027-01-02T07:29:18.608161Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/after/walk.png",
+        "bytes": 659172,
+        "sha256": "5c25b87d8224a39b53d029979b52d8eb3d03514da972ec1a61ea67d289206f2b",
+        "created": "2027-01-02T07:29:18.607751Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/approach.json",
+        "bytes": 1512,
+        "sha256": "f0757b0c86d4a3fa9e9d16e8f9c0ecc64b40e6fc483e3da714ad41169e7d728e",
+        "created": "2027-01-02T07:19:43.054050Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/approach.png",
+        "bytes": 645162,
+        "sha256": "7db031d5d61e014496f92b98b8b17ae187de184c08abe7b4953e07d79ada7925",
+        "created": "2027-01-02T07:19:43.053683Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/cross.json",
+        "bytes": 1508,
+        "sha256": "9d38a85ec56ca4579b5bc2c0051c3a5572d00a15a63210efeccc9f0aa30f70df",
+        "created": "2027-01-02T07:21:07.440915Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/cross.png",
+        "bytes": 373396,
+        "sha256": "921235c5cf7d050a63585ee33c537bf440ff6bdae0ba931a1837b88cf809f9b4",
+        "created": "2027-01-02T07:21:07.432579Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/frontage.json",
+        "bytes": 1521,
+        "sha256": "956a8e446802affc47515fa70973386b1b39ef1d6cfb415dc7030bd98c32023e",
+        "created": "2027-01-02T07:19:37.800605Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/frontage.png",
+        "bytes": 572273,
+        "sha256": "15e515a8cc78ff1ab8a6d29be8cbee53aeef3a92d9459ca1e3d93e294645ba72",
+        "created": "2027-01-02T07:19:37.792892Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/night.json",
+        "bytes": 1531,
+        "sha256": "1c025769953880c813ee752b51521744e105215195a1685bd0c28cd3fd87ce7d",
+        "created": "2027-01-02T07:21:23.946982Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/night.png",
+        "bytes": 571620,
+        "sha256": "090c9c49a9b11ba6bdd87ad6413681f1217c19c871293c9331970efecee606a4",
+        "created": "2027-01-02T07:21:23.941592Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/opposite.json",
+        "bytes": 1526,
+        "sha256": "c837152b7de4e7a535403b21ce339d607756630a02ac61d43fcbef2a52888632",
+        "created": "2027-01-02T07:21:18.043034Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/opposite.png",
+        "bytes": 637636,
+        "sha256": "78ac5ec720513087fae0e085ef22a87537dbd307d0d4d16783f05f312ffc78b1",
+        "created": "2027-01-02T07:21:18.042629Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/start.json",
+        "bytes": 1501,
+        "sha256": "4fcee13afe1c212b9c54fc365ec25e0725a74be0ef6f168b4d774e05122d1f05",
+        "created": "2027-01-02T07:19:31.388759Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/start.png",
+        "bytes": 617800,
+        "sha256": "35991de4f3767523344de7313069c9ac0abffe3f5d92104e4240f7ffe93dfae8",
+        "created": "2027-01-02T07:19:31.388021Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/stop.json",
+        "bytes": 1510,
+        "sha256": "bf6686923a2499f9fabf4f7dde80f316e83b8c7cee54bce207ba26e555d21472",
+        "created": "2027-01-02T07:19:48.909631Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/stop.png",
+        "bytes": 554024,
+        "sha256": "66ef70bf296a37b4c5350bd96a1ea9b2d8fa76b7f26dc3533eb916c64e36913d",
+        "created": "2027-01-02T07:19:48.909260Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/walk.json",
+        "bytes": 1508,
+        "sha256": "363e739c66dc37cd1b559835898c3b0949a35825b1fe7c7682a62cce3fcdfa37",
+        "created": "2027-01-02T07:21:12.910455Z"
+      },
+      {
+        "file": "tests/recovery/replayed/phone/webkit/before/walk.png",
+        "bytes": 658880,
+        "sha256": "9d572ab3eef823a64f2c4ab68ee5d9f685b2f91eacc360510a5cf8a3f1e481d8",
+        "created": "2027-01-02T07:21:12.909993Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/chromium-day/braked.png",
+        "bytes": 485635,
+        "sha256": "0146c2a95889f2760ce70486d07c2acd8c57a475c1bf3c9e966c5acb138867cb",
+        "created": "2027-01-02T07:14:28.726556Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/chromium-day/driving.png",
+        "bytes": 469640,
+        "sha256": "c2d4fc8d65995922d5288a95ca85af6417bd7961f26e53273ee873bad3c7d436",
+        "created": "2027-01-02T07:14:27.400882Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/chromium-day/result.json",
+        "bytes": 2655,
+        "sha256": "85f5faac24b56f089f299894053ca74bd8bc7d76844ed1c8abf57d179665e0d5",
+        "created": "2027-01-02T07:14:28.729888Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/chromium-rain/braked.png",
+        "bytes": 434315,
+        "sha256": "5ac2fdb02ca59fa6eaee0e2a837085e71389b0a9acce2d85f67d2dce12007654",
+        "created": "2027-01-02T07:14:40.594254Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/chromium-rain/driving.png",
+        "bytes": 430614,
+        "sha256": "d66fbc43bc631853dacdde09ac3d65a26b04579ba074bb454c73e3343735ec61",
+        "created": "2027-01-02T07:14:39.266094Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/chromium-rain/result.json",
+        "bytes": 2659,
+        "sha256": "1088cffa82a6958dd58758c20112b1e7994304f28c858f9484a789cc520a299a",
+        "created": "2027-01-02T07:14:40.594590Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/webkit-day/braked.png",
+        "bytes": 609797,
+        "sha256": "da9735f532ec5f18bdab9e1e018ece00557dbadc6475f8883b0144d1c429189f",
+        "created": "2027-01-02T07:13:44.988094Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/webkit-day/driving.png",
+        "bytes": 581425,
+        "sha256": "183c2af50247ca3bcf6041b676392facffeb03996dc76c49865a9cc2b9d6d6f2",
+        "created": "2027-01-02T07:13:43.655637Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/webkit-day/result.json",
+        "bytes": 2647,
+        "sha256": "8c840df9793d8450e92de67ffe3e612de81ecb28f4cfa49b8f7b59ff88ec25b4",
+        "created": "2027-01-02T07:13:44.988550Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/webkit-rain/braked.png",
+        "bytes": 560187,
+        "sha256": "526079f6c8477bf9959cc0d651268434fcca95821ef304544bbc3e6fa7f5ffac",
+        "created": "2027-01-02T07:13:56.206110Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/webkit-rain/driving.png",
+        "bytes": 550993,
+        "sha256": "092f43e6b8adbbb10f5462722750a3f68bbe8a843226b3cfd7aedd028252e688",
+        "created": "2027-01-02T07:13:54.912107Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/a/webkit-rain/result.json",
+        "bytes": 2646,
+        "sha256": "4bdd5c91499d0dbf4312c283ed0ededfe0a0bc262b1c41503df64087a09a326f",
+        "created": "2027-01-02T07:13:56.211243Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/chromium-day/braked.png",
+        "bytes": 488090,
+        "sha256": "193b11987275b509f9ee1547eacaa0ae355fdd6f5b48173bd8dc13f673d5d4db",
+        "created": "2027-01-02T07:17:56.151389Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/chromium-day/driving.png",
+        "bytes": 470049,
+        "sha256": "c785389501a8ba989c25a3f052fdc7291cadd04e2b9495120cce6a6f745ed174",
+        "created": "2027-01-02T07:17:54.817409Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/chromium-day/result.json",
+        "bytes": 2655,
+        "sha256": "5f25c6298f851ae8a49236f80c967d95b6a33c9a6541d862b728d383eae5fe65",
+        "created": "2027-01-02T07:17:56.154771Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/chromium-rain/braked.png",
+        "bytes": 436204,
+        "sha256": "a07b27c6a73cd8438b13ec3b14196d8534e441a2db02fd70fe024b1cb2cfc733",
+        "created": "2027-01-02T07:18:08.142406Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/chromium-rain/driving.png",
+        "bytes": 431544,
+        "sha256": "cfc4931f3030f00e06be94e6355e971f5e0196bff4fe6ca86e268d717911bff3",
+        "created": "2027-01-02T07:18:06.808257Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/chromium-rain/result.json",
+        "bytes": 2659,
+        "sha256": "ba06020039910fc6032d0876b13cc0d52455d698f2db7a6b0f3edb4d6f4b8a33",
+        "created": "2027-01-02T07:18:08.148054Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/webkit-day/braked.png",
+        "bytes": 610687,
+        "sha256": "e8806e2cf4beba04ccb4b83222f000f3571800d7d039ec3d5061d4052e208522",
+        "created": "2027-01-02T07:15:18.387376Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/webkit-day/driving.png",
+        "bytes": 581644,
+        "sha256": "016432630752e79b42e851f39f780cefb6cfe3b162bf271541853e799a7e2f4c",
+        "created": "2027-01-02T07:15:17.065688Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/webkit-day/result.json",
+        "bytes": 2644,
+        "sha256": "abc47b4180473f8b0c1e72416b5b072b90f261ea9a4367d6ad2fe6aea590e3cb",
+        "created": "2027-01-02T07:15:18.387895Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/webkit-rain/braked.png",
+        "bytes": 561158,
+        "sha256": "b0793cabc5f0d5c19715c733859033a5c95b9f893fd07d443a997cd485ccedcc",
+        "created": "2027-01-02T07:15:30.174290Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/webkit-rain/driving.png",
+        "bytes": 550837,
+        "sha256": "f341f90b14014e150fdf44e0dd660b51a24ce4932fdb9ab028ca75adc2d37105",
+        "created": "2027-01-02T07:15:28.861005Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/drive/b/webkit-rain/result.json",
+        "bytes": 2648,
+        "sha256": "a9906fd61738c27ba8c7dcdb1e1dca437c1ea12851a4aa2dcf9635bdfe01b213",
+        "created": "2027-01-02T07:15:30.179376Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/harbour-menu.png",
+        "bytes": 476816,
+        "sha256": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+        "created": "2027-01-02T07:09:50.979521Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/harbour-moving.png",
+        "bytes": 610629,
+        "sha256": "4b0e2f88468364bc8a57431cb859ca9c977669897a17af1f95736da6f96d5929",
+        "created": "2027-01-02T07:09:58.952293Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/harbour.json",
+        "bytes": 836,
+        "sha256": "d2dca729d93a55eccee62a458c7987a4ef71cd6aeafb1fe9d89f0f1056b501c6",
+        "created": "2027-01-02T07:09:58.952654Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/macau-menu.png",
+        "bytes": 476816,
+        "sha256": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+        "created": "2027-01-02T07:10:38.233260Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/macau-moving.png",
+        "bytes": 636190,
+        "sha256": "2f34f71be7f189f41d9dc653ecc372248bef17adbe512ca86a1b714f50dfee90",
+        "created": "2027-01-02T07:10:47.450158Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/macau.json",
+        "bytes": 837,
+        "sha256": "47332f48f7961dfdc580445bb463992cd2e89c9c3c80c27b9942f5c14caefd81",
+        "created": "2027-01-02T07:10:47.450816Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/menu-compact-menu.png",
+        "bytes": 378207,
+        "sha256": "a7e3a649b1209c6752beeadf7be1df894063ad20346ed3ac38750e6cdcac8eea",
+        "created": "2027-01-02T07:11:17.869703Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/menu-short-en-menu.png",
+        "bytes": 279283,
+        "sha256": "6022acb6656f61bc935ec54c29ffe99b7aea658c687a1115c34c53cc5f22b1ab",
+        "created": "2027-01-02T07:11:16.174643Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/menu-tall-menu.png",
+        "bytes": 278749,
+        "sha256": "0230e6003f1ab6f4d3ccb2d2bbf5ff83c58e2fd866f8cbd4b75282c5221e24b1",
+        "created": "2027-01-02T07:11:14.383905Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/tokyo-menu.png",
+        "bytes": 476816,
+        "sha256": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+        "created": "2027-01-02T07:10:27.062963Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/tokyo-moving.png",
+        "bytes": 563439,
+        "sha256": "ba3c646c86c9a431e339894699428ddf6fc1c7a94c5e0475864a623b1e44d337",
+        "created": "2027-01-02T07:10:35.735143Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/tokyo.json",
+        "bytes": 837,
+        "sha256": "01e040ff9c091adcd3ea3e1eb6c2fd1d52312a3a9ad8d63d007d55f43f1750d7",
+        "created": "2027-01-02T07:10:35.735469Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/twisk-menu.png",
+        "bytes": 476816,
+        "sha256": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+        "created": "2027-01-02T07:09:41.733531Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/twisk-moving.png",
+        "bytes": 679544,
+        "sha256": "8a2810e594a154c99bbbc786f252122c5ecfdae66b8aef7f1a9c6d16649ecadc",
+        "created": "2027-01-02T07:09:49.016690Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/home/twisk.json",
+        "bytes": 796,
+        "sha256": "90c2a17e8213bd231da46d3baf1dd953ac224fd8d555cd3d4f7d979395ccd533",
+        "created": "2027-01-02T07:09:49.017091Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/harbour-menu.png",
+        "bytes": 485106,
+        "sha256": "48f57428249e387b10217fd39bc51359b58d15fead568bc38cdbaafa5377d73e",
+        "created": "2027-01-02T07:12:07.950325Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/harbour-options.png",
+        "bytes": 36841,
+        "sha256": "fca37a82db27a1bc8b8ea21fc1f6c721778ddf524bdc179df804c1dac4fe7c54",
+        "created": "2027-01-02T07:11:59.277267Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/harbour.json",
+        "bytes": 1074,
+        "sha256": "85435426c0a90f659afcfd6af0ee2cdc8f8008f234ab15faa8a3c5ba2062ea5b",
+        "created": "2027-01-02T07:12:07.950687Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/macau-menu.png",
+        "bytes": 480286,
+        "sha256": "7e9f99a81d2d68d74bc56761ae51dcc1ba96f0fe6042d844209652be403bf81c",
+        "created": "2027-01-02T07:13:11.382914Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/macau-options.png",
+        "bytes": 36845,
+        "sha256": "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812",
+        "created": "2027-01-02T07:13:02.712101Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/macau.json",
+        "bytes": 1074,
+        "sha256": "ba48f8d581bd365fc6b92e071dfce951484fe47823c3b656a3f0206f5c10a8e9",
+        "created": "2027-01-02T07:13:11.383296Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/tokyo-menu.png",
+        "bytes": 484362,
+        "sha256": "23a605266d15c4a3cc3a32297d10a849cad4300e4d8ba119a36b8971f6c988b0",
+        "created": "2027-01-02T07:12:52.857989Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/tokyo-options.png",
+        "bytes": 36843,
+        "sha256": "2a2094745e0b323d007b5804d23fde177832b8038e386a92d441972950fb9692",
+        "created": "2027-01-02T07:12:44.176597Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/tokyo.json",
+        "bytes": 1074,
+        "sha256": "948a2904b8981ec54e3e21f4209faf7d7f28d372af9609cb3086de8194f38633",
+        "created": "2027-01-02T07:12:52.858655Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/twisk-menu.png",
+        "bytes": 485516,
+        "sha256": "c0656abef8d7e217119016278c5ce26db546907ab68b32ba9df71572732a6cc5",
+        "created": "2027-01-02T07:11:50.177641Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/twisk-options.png",
+        "bytes": 36845,
+        "sha256": "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812",
+        "created": "2027-01-02T07:11:41.270372Z"
+      },
+      {
+        "file": "tests/recovery/replayed/tests/touch/twisk.json",
+        "bytes": 1074,
+        "sha256": "043e52cd1488cfebbb67eb7d1e6b45fc1bf9333fd2f37727398fe1a30297e327",
+        "created": "2027-01-02T07:11:50.178309Z"
+      },
+      {
+        "file": "tests/recovery/replay/preflight/webkit/a1.csv",
+        "bytes": 1220,
+        "sha256": "84bca2a1f5b0528a92a2f5bb4810a77aa378eae53c6736be288f42e9e885dc90",
+        "created": "2027-01-02T05:33:37.074711Z"
+      },
+      {
+        "file": "tests/recovery/replay/preflight/webkit/a1.json",
+        "bytes": 48,
+        "sha256": "bb7cffd7428044287b47d43abb77f281f08dc3d9285f122393464e475c8e40ce",
+        "created": "2027-01-02T05:33:37.074987Z"
+      },
+      {
+        "file": "tests/recovery/replay/webkit/a1/system.csv",
+        "bytes": 4519,
+        "sha256": "089b25c6de41125a6e0614f13d48de00c6725b6c66a212383b96336b0992d4d3",
+        "created": "2027-01-02T05:35:37.358503Z"
+      },
+      {
+        "file": "tests/recovery/replay/webkit/a1/harbour.json",
+        "bytes": 47897,
+        "sha256": "1910341cd35b2dfe460e0e6f1b040156d7766d739d82427dc7c3020e3978210d",
+        "created": "2027-01-02T05:35:37.281999Z"
+      },
+      {
+        "file": "tests/recovery/replay/webkit/a1/summary.json",
+        "bytes": 1116,
+        "sha256": "83f67ca6847f9acf9e958ae78fcaaf09470d6cec613c0b05975a73bbc089c621",
+        "created": "2027-01-02T05:35:38.208890Z"
+      },
+      {
+        "file": "tests/recovery/replay/webkit/a1/harbour-finish.jpg",
+        "bytes": 122785,
+        "sha256": "24303d078af2c1d1ccddf3e94a86c02c39054c86818dea2884bb131d48bfc064",
+        "created": "2027-01-02T05:35:38.112558Z"
+      },
+      {
+        "file": "tests/recovery/day-b.json",
+        "bytes": 134724,
+        "sha256": "932f989c71a6339877ae37a1cd5992caacb140a1da63031e8655ad3fc07cdd47",
+        "created": "2027-01-02T05:10:29.075139Z"
+      },
+      {
+        "file": "tests/recovery/rain-b.json",
+        "bytes": 141095,
+        "sha256": "4f68a1f6f7636c13f85bd168d358497a8a77966d1515fa802fb4d6b494888e31",
+        "created": "2027-01-02T05:10:29.059047Z"
+      },
+      {
+        "file": "tests/recovery/day-a.json",
+        "bytes": 138080,
+        "sha256": "5e740c16c4a03526547f3ebe23ba22fcc0f6ac9685c28ffee3324330636eb69b",
+        "created": "2027-01-02T05:10:29.066436Z"
+      },
+      {
+        "file": "tests/recovery/rain-a.json",
+        "bytes": 138123,
+        "sha256": "247bf61232aa9d764b6fae8497f75dfb59c7ebb8bc8a6d73ffc79566a5bab176",
+        "created": "2027-01-02T05:10:29.048760Z"
+      },
+      {
+        "file": "tests/recovery/Promenade.mp4",
+        "bytes": 15921255,
+        "sha256": "1f8047b2df4a4534422004ac5c98ab2af138fd8fc7dff5ac74ba0790a4318f6d",
+        "created": "2027-01-02T05:10:36.121836Z"
+      },
+      {
+        "file": "tests/recovery/previews/view40.png",
+        "bytes": 513504,
+        "sha256": "8083144a2b3d923f5703227986ab63ce0a7a2321b336cd1abb15cee679ce81c6",
+        "created": "2027-01-02T07:09:50.827618Z"
+      },
+      {
+        "file": "tests/recovery/previews/view-film.png",
+        "bytes": 507896,
+        "sha256": "dd975a64edd146216e40348555c4050c44f795d951206bb3e50850f5aea13b3e",
+        "created": "2027-01-02T07:09:50.843077Z"
+      },
+      {
+        "file": "tests/recovery/previews/harbour-12.png",
+        "bytes": 3063898,
+        "sha256": "7d27a3b29b2fac4144830f109fa63631999cad5c65c9f462c8a69b7a96761255",
+        "created": "2027-01-02T06:33:32.358939Z"
+      },
+      {
+        "file": "tests/recovery/previews/harbour-night-7.png",
+        "bytes": 865119,
+        "sha256": "19ce132eb67f76ecd29d27c2d7d0f0e75d4f5525adce1d28e8c692dff5b28d45",
+        "created": "2027-01-02T06:33:33.196835Z"
+      },
+      {
+        "file": "tests/recovery/previews/promenade-10.1.png",
+        "bytes": 444146,
+        "sha256": "ee1607aec4461cf79b9f042a396282239ffdd0e6ba3ae8f86d0715858fece53e",
+        "created": "2027-01-02T06:33:33.936104Z"
+      },
+      {
+        "file": "tests/recovery/previews/promenade-10.5.png",
+        "bytes": 420768,
+        "sha256": "eaa75de42363b321de8c4c8c7285a17d5a9fbad9dd561948e09b431111142888",
+        "created": "2027-01-02T06:33:34.116720Z"
+      },
+      {
+        "file": "tests/recovery/previews/promenade-3.7.png",
+        "bytes": 460269,
+        "sha256": "d0b61412b3b91512cba6ea5e9b147b02ccad046888dcf87185fbcf2cb94ed774",
+        "created": "2027-01-02T06:33:34.728561Z"
+      },
+      {
+        "file": "tests/recovery/previews/promenade-9.3.png",
+        "bytes": 417370,
+        "sha256": "19ad74c0ccfebd0ca7cb01b5b21a28feb820a6d7cd9369be21733ca7797b15f6",
+        "created": "2027-01-02T06:33:35.196028Z"
+      },
+      {
+        "file": "tests/recovery/previews/promenade-9.5.png",
+        "bytes": 422189,
+        "sha256": "0cf8af163f81ca50395a983d9f70a14990ebcb213ac4b976ba89987f5f7a733a",
+        "created": "2027-01-02T06:33:35.764800Z"
+      },
+      {
+        "file": "tests/recovery/previews/promenade-9.7.png",
+        "bytes": 435858,
+        "sha256": "a238facc89a9fcfb5f1ec130efcbf5f2f04005dcf3f690d359a94d485c8fb01d",
+        "created": "2027-01-02T06:33:36.277846Z"
+      },
+      {
+        "file": "tests/recovery/previews/promenade-9.9.png",
+        "bytes": 429157,
+        "sha256": "9c1e70f8ec17217a28f6e61d482196b6377114d830bdeee04f0f3314995de8e1",
+        "created": "2027-01-02T06:33:36.768216Z"
+      }
+    ]
+  }
+}

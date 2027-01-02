@@ -1,0 +1,12 @@
+{
+  "revision": "18da36cb2a12e69aadf558539764ee999f0de86f",
+  "assessment": "FAIL",
+  "screen": [
+    844,
+    390
+  ],
+  "required_s": 0.6,
+  "verdict": "Both bodies obscured in the earlier views at 3.0 and 3.2 s. Clear near 3.4 and 3.6, one out of shot by 3.8. Distinct canopies alone do not qualify.",
+  "review": "Independent visual inspection of original full frames",
+  "source": "coats.json"
+}

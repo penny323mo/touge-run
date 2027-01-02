@@ -1,0 +1,130 @@
+{
+  "TRK-16-day-clear-fwd-462": {
+    "projected_bounds": [
+      1019,
+      236,
+      1141,
+      305
+    ],
+    "canvas": [
+      1584,
+      732
+    ],
+    "projected_pixels": 6991,
+    "differing_over_12_rgb": 0.9873,
+    "width_at_844": 65.0,
+    "height_at_390": 36.8
+  },
+  "TRK-16-day-clear-fwd-481": {
+    "projected_bounds": [
+      1216,
+      220,
+      1527,
+      348
+    ],
+    "canvas": [
+      1584,
+      732
+    ],
+    "projected_pixels": 30937,
+    "differing_over_12_rgb": 0.95,
+    "width_at_844": 165.7,
+    "height_at_390": 68.2
+  },
+  "TRK-16-day-clear-rev-529": {
+    "projected_bounds": [
+      204,
+      231,
+      434,
+      331
+    ],
+    "canvas": [
+      1584,
+      732
+    ],
+    "projected_pixels": 18932,
+    "differing_over_12_rgb": 0.9384,
+    "width_at_844": 122.6,
+    "height_at_390": 53.3
+  },
+  "TRK-16-day-clear-rev-542": {
+    "projected_bounds": [
+      342,
+      239,
+      468,
+      311
+    ],
+    "canvas": [
+      1584,
+      732
+    ],
+    "projected_pixels": 7743,
+    "differing_over_12_rgb": 0.9819,
+    "width_at_844": 67.1,
+    "height_at_390": 38.4
+  },
+  "TRK-16-night-rain-fwd-462": {
+    "projected_bounds": [
+      1019,
+      236,
+      1141,
+      305
+    ],
+    "canvas": [
+      1584,
+      732
+    ],
+    "projected_pixels": 6991,
+    "differing_over_12_rgb": 0.9614,
+    "width_at_844": 65.0,
+    "height_at_390": 36.8
+  },
+  "TRK-16-night-rain-fwd-481": {
+    "projected_bounds": [
+      1216,
+      220,
+      1527,
+      348
+    ],
+    "canvas": [
+      1584,
+      732
+    ],
+    "projected_pixels": 30937,
+    "differing_over_12_rgb": 0.927,
+    "width_at_844": 165.7,
+    "height_at_390": 68.2
+  },
+  "TRK-16-night-rain-rev-529": {
+    "projected_bounds": [
+      204,
+      231,
+      434,
+      331
+    ],
+    "canvas": [
+      1584,
+      732
+    ],
+    "projected_pixels": 18932,
+    "differing_over_12_rgb": 0.8774,
+    "width_at_844": 122.6,
+    "height_at_390": 53.3
+  },
+  "TRK-16-night-rain-rev-542": {
+    "projected_bounds": [
+      342,
+      239,
+      468,
+      311
+    ],
+    "canvas": [
+      1584,
+      732
+    ],
+    "projected_pixels": 7743,
+    "differing_over_12_rgb": 0.9128,
+    "width_at_844": 67.1,
+    "height_at_390": 38.4
+  }
+}

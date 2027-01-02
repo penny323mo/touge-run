@@ -1,0 +1,202 @@
+{
+  "build": "isolated native development trials based on f9115af5, no timing or release claims",
+  "pairs": [
+    {
+      "prototype_from": "pilot4",
+      "prototype_to": "label",
+      "issue": "destination seen from front",
+      "view": "day-clear-fwd-481",
+      "matched": true
+    },
+    {
+      "prototype_from": "label",
+      "prototype_to": "pilot5",
+      "issue": "dipped beam beyond concrete divider",
+      "view": "night-rain-rev-529",
+      "matched": true
+    },
+    {
+      "prototype_from": "label",
+      "prototype_to": "pilot5",
+      "issue": "dipped beam beyond concrete divider",
+      "view": "night-rain-rev-542",
+      "matched": true
+    }
+  ],
+  "logs": {
+    "flag-red": {
+      "log_sha256": "0e7fc838a33eb5589b05fc3402c4fafd27e431f06ada557b431b3cda63eb3b35",
+      "events": [
+        "WALK FAIL flag stops street clock",
+        "HARBOUR WALK errors 1"
+      ]
+    },
+    "flag-green": {
+      "log_sha256": "c540059f3ef583449628168b3786b7ba91c8a532891f9ec9384f5f2ffb25fc8d",
+      "events": [
+        "HARBOUR WALK errors 0"
+      ]
+    },
+    "clearance": {
+      "log_sha256": "32a225eb4a1a234e68ede09b2567eaed724d7f1d45f9769ac86ef03aeff3f62d",
+      "events": [
+        "test_all_terrain_crossings (__main__.WalkTests) ... ok",
+        "test_all_time_separation (__main__.WalkTests) ... ok",
+        "test_contract (__main__.WalkTests) ... ok",
+        "test_decoder_bounds (__main__.WalkTests) ... ok",
+        "test_gradient (__main__.WalkTests) ... ok",
+        "test_ground_and_clearance (__main__.WalkTests) ... ok",
+        "test_holds_turns_replay (__main__.WalkTests) ... ok",
+        "test_motion (__main__.WalkTests) ... ok",
+        "test_planted_soles (__main__.WalkTests) ... ok",
+        "test_shadow_footprint (__main__.WalkTests) ... ok",
+        "test_sign_verge (__main__.WalkTests) ... ok",
+        "Ran 11 tests in 6.635s",
+        "OK",
+        "2032 floor points, max sole error 1.919 mm; sampled minimum material edge 1.405, road edge 2.159, object 1.095 m ('A', 'district')",
+        "21829 steps at 60 Hz, max movement 22.838 mm, turn 181.20 deg/s, acceleration 1.825 m/s\u00b2, phase error 5.8e-08 cycles",
+        "outward: 62502 planted vertices at 60 Hz, uncorrected max 15.829 mm, corrected max 3.336 mm, RMS 0.466 mm, max XZ drift/tick 0.060 mm",
+        "return: 62614 planted vertices at 60 Hz, uncorrected max 15.008 mm, corrected max 3.983 mm, RMS 0.417 mm, max XZ drift/tick 0.060 mm",
+        "649660 shadow probes (mm above mesh before bias): contact -9.95 to 8.27, corners -10.84 to 11.54, shadow -20.70 to 20.43",
+        "Closest sampled distance to 8 m sign approach, both directions: 1.668 m"
+      ]
+    },
+    "route-both": {
+      "log_sha256": "fd0fd3f0a6b11878ea6ec090c34ce9c9d2e319b093221450508d127efa5df06f",
+      "events": [
+        "test_axles (__main__.Quay.test_axles) ... ok",
+        "test_cost (__main__.Quay.test_cost) ... ok",
+        "test_destination_as_read_from_the_road (__main__.Quay.test_destination_as_read_from_the_road) ... ",
+        "test_footprint (__main__.Quay.test_footprint) ... ok",
+        "test_ground (__main__.Quay.test_ground) ... ok",
+        "test_room (__main__.Quay.test_room) ... ok",
+        "FAIL: test_destination_as_read_from_the_road (__main__.Quay.test_destination_as_read_from_the_road) (end=1)",
+        "AssertionError: False is not true : read HK1 in outward view on end 1",
+        "FAIL: test_destination_as_read_from_the_road (__main__.Quay.test_destination_as_read_from_the_road) (end=-1)",
+        "AssertionError: False is not true : read HK1 PIER in outward view on end -1",
+        "Ran 6 tests in 1.110s",
+        "FAILED (failures=2)",
+        "body to kerb 0.237 m, to paint with 90 mm allowance 0.259 m",
+        "805 projected samples 12.00 to 12.00 mm over surface",
+        "sample clearance 2.500 m (range), nearest tree centre 5.290 m",
+        "nearest pedestrian path sample 9.438 m"
+      ]
+    },
+    "route-text-only": {
+      "log_sha256": "4d1be100636cf822b0fb0b4f8abefd93738bfe29d4e7463fcf18d748881f0186",
+      "events": [
+        "test_axles (__main__.Quay.test_axles) ... ok",
+        "test_cost (__main__.Quay.test_cost) ... ok",
+        "test_destination_as_read_from_the_road (__main__.Quay.test_destination_as_read_from_the_road) ... ",
+        "test_footprint (__main__.Quay.test_footprint) ... ok",
+        "test_ground (__main__.Quay.test_ground) ... ok",
+        "test_room (__main__.Quay.test_room) ... ok",
+        "FAIL: test_destination_as_read_from_the_road (__main__.Quay.test_destination_as_read_from_the_road) (end=-1)",
+        "AssertionError: False is not true : read HK1 PIER in outward view on end -1",
+        "Ran 6 tests in 0.734s",
+        "FAILED (failures=1)",
+        "outward matrix 1 HK1 29",
+        "body to kerb 0.237 m, to paint with 90 mm allowance 0.259 m",
+        "805 projected samples 12.00 to 12.00 mm over surface",
+        "sample clearance 2.500 m (range), nearest tree centre 5.290 m",
+        "nearest pedestrian path sample 9.438 m"
+      ]
+    },
+    "route-corrected": {
+      "log_sha256": "d065561c64e002a2948a628ccbbe69a77e006dd0d1a243b3c6c9b7549d79d1f3",
+      "events": [
+        "test_axles (__main__.Quay.test_axles) ... ok",
+        "test_cost (__main__.Quay.test_cost) ... ok",
+        "test_destination_as_read_from_the_road (__main__.Quay.test_destination_as_read_from_the_road) ... ok",
+        "test_footprint (__main__.Quay.test_footprint) ... ok",
+        "test_ground (__main__.Quay.test_ground) ... ok",
+        "test_room (__main__.Quay.test_room) ... ok",
+        "Ran 6 tests in 1.515s",
+        "OK",
+        "outward matrix 1 HK1 29",
+        "outward matrix -1 HK1 PIER 67",
+        "body to kerb 0.237 m, to paint with 90 mm allowance 0.259 m",
+        "805 projected samples 12.00 to 12.00 mm over surface",
+        "sample clearance 2.500 m (range), nearest tree centre 5.290 m",
+        "nearest pedestrian path sample 9.438 m"
+      ]
+    },
+    "low-beam-red": {
+      "log_sha256": "fa5b311a2ed1850d5a7dee47427c887c48df181ea90e9cc56398f22e9ca027ea",
+      "events": [
+        "WALK FAIL median shields bus from low beams",
+        "QUAY CHECK triangles 5869",
+        "QUAY CROWNS count 7 lower bound m 1.50647557163239",
+        "WALK CHECK reverse true people 10 triangles 5560 jumps 0 signed true",
+        "HARBOUR WALK errors 1"
+      ]
+    },
+    "low-beam-green-fwd": {
+      "log_sha256": "a0c52e6e177b61d45cc8e51ecf0acc9cf4fc110206aff1cdb642d810e3b64268",
+      "events": [
+        "QUAY CHECK triangles 5869",
+        "QUAY CROWNS count 7 lower bound m 1.50647557163239",
+        "WALK CHECK reverse false people 10 triangles 5560 jumps 0 signed true",
+        "HARBOUR WALK errors 0"
+      ]
+    },
+    "legs-fwd": {
+      "log_sha256": "3ed5077d5ef24d76cbc33c9c4df3a25f8906e584498b399fd9a0be2910d83112",
+      "events": [
+        "QUAY CHECK triangles 5869",
+        "QUAY CROWNS count 7 lower bound m 1.50647557163239",
+        "WALK CHECK reverse false people 10 triangles 5560 jumps 0 braking true pivot frames 104/52 slips 0",
+        "HARBOUR WALK errors 0"
+      ]
+    },
+    "low-beam-green-rev": {
+      "log_sha256": "d2e52c5c36de62c0b7d0262d829342761ce99b2a2b3d08e74df443807898a955",
+      "events": [
+        "QUAY CHECK triangles 5869",
+        "QUAY CROWNS count 7 lower bound m 1.50647557163239",
+        "WALK CHECK reverse true people 10 triangles 5560 jumps 0 signed true",
+        "HARBOUR WALK errors 0"
+      ]
+    },
+    "legs-rev": {
+      "log_sha256": "f1d39e85e71f8acd0b3e824f556a42c80a11011038b13734f30d13753b102bfb",
+      "events": [
+        "QUAY CHECK triangles 5869",
+        "QUAY CROWNS count 7 lower bound m 1.50647557163239",
+        "WALK CHECK reverse true people 10 triangles 5560 jumps 0 braking true pivot frames 104/52 slips 0",
+        "HARBOUR WALK errors 0"
+      ]
+    },
+    "regenerated-bake": {
+      "log_sha256": "fcffd6eaa8521d0bf4c7c19739ade8b25d67af146bce5a9527f6a7cb04391d4b",
+      "events": [
+        "origin XZ [ 475.94248 -170.48619] slope Y,X,Z [ 4.264622e+00 -6.974000e-04  8.089800e-03] axle fit mm 0.371",
+        "sightseeing.npz cells 1 vertices 13032 triangles 5754",
+        "standing_shadow.npz cells 1 vertices 303 triangles 115"
+      ]
+    },
+    "regenerated-installed": {
+      "log_sha256": "46e6eca96af4c70864eae44fa1d5ed32f7a415be114512395a09d0596dcdc15f",
+      "events": [
+        "test_axles (__main__.Quay.test_axles) ... ok",
+        "test_cost (__main__.Quay.test_cost) ... ok",
+        "test_destination_as_read_from_the_road (__main__.Quay.test_destination_as_read_from_the_road) ... ok",
+        "test_footprint (__main__.Quay.test_footprint) ... ok",
+        "test_ground (__main__.Quay.test_ground) ... ok",
+        "test_room (__main__.Quay.test_room) ... ok",
+        "Ran 6 tests in 0.787s",
+        "OK",
+        "outward matrix 1 HK1 29",
+        "outward matrix -1 HK1 PIER 67",
+        "body to kerb 0.237 m, to paint with 90 mm allowance 0.259 m",
+        "805 projected samples 12.00 to 12.00 mm over surface",
+        "sample clearance 2.500 m (range), nearest tree centre 5.290 m",
+        "nearest pedestrian path sample 9.438 m"
+      ]
+    }
+  },
+  "repeated_mesh_sha256": {
+    "game/assets/models/trk16_sightseeing.res": "8a35001d3e174806acad0c6fb305635b502082985e9dc569e732f5ae80b1b5e6",
+    "game/assets/models/trk16_standing_shadow.res": "e0acc281515d3aeede84edcc815dd7ac9ad12c10be21e0ec3fe039c99060b5e1"
+  }
+}

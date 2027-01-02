@@ -1,0 +1,45 @@
+{
+  "engine": "27.2",
+  "screen": {
+    "width": 844,
+    "height": 390
+  },
+  "sha": "934eb320dee8775c75017c6cae4b3f2abb115415fb67198109c645512125beca",
+  "packs": [
+    [
+      "g_77cf8a2a_1798872464451468000.pck",
+      200
+    ],
+    [
+      "course_trk17.pck",
+      200
+    ]
+  ],
+  "sample": {
+    "track": "TRK-17",
+    "car": "gt",
+    "game": "2027-01-02T06:47:44Z",
+    "valid": true,
+    "speed": 42.15,
+    "hits": 0,
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "marks": {
+      "menu": 25,
+      "engine": 780,
+      "showroom": 1517,
+      "selected": 1631,
+      "packs": 2304,
+      "scene": 2448,
+      "built": 2838,
+      "warmed": 4163,
+      "driving": 7191
+    }
+  },
+  "errors": []
+}

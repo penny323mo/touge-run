@@ -1,0 +1,166 @@
+{
+  "commit": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+  "verification": {
+    "geometry": {
+      "raw_sha256": "48cf7bf6b640067ed01da9f4bde496dfe6a4c7e4aa4cb9452dda7ed54b860b41",
+      "records": [
+        "test_all_terrain_crossings (__main__.WalkTests.test_all_terrain_crossings) ... ok",
+        "test_all_time_separation (__main__.WalkTests.test_all_time_separation) ... ok",
+        "test_contract (__main__.WalkTests.test_contract) ... ok",
+        "test_decoder_bounds (__main__.WalkTests.test_decoder_bounds) ... ok",
+        "test_gradient (__main__.WalkTests.test_gradient) ... ok",
+        "test_ground_and_clearance (__main__.WalkTests.test_ground_and_clearance) ... ok",
+        "test_holds_turns_replay (__main__.WalkTests.test_holds_turns_replay) ... ok",
+        "test_inner_walkway_after_bus_stop (__main__.WalkTests.test_inner_walkway_after_bus_stop) ... ok",
+        "test_motion (__main__.WalkTests.test_motion) ... ok",
+        "test_planted_soles (__main__.WalkTests.test_planted_soles) ... ok",
+        "test_shadow_footprint (__main__.WalkTests.test_shadow_footprint) ... ok",
+        "test_sign_verge (__main__.WalkTests.test_sign_verge) ... ok",
+        "Ran 12 tests in 171.960s",
+        "OK",
+        "109 clipped floor intervals with continuous coverage, peak piecewise-linear height error 1.944 mm",
+        "Promenade parallel gap, metres: 2.2000",
+        "Promenade parallel gap, metres: 2.2000",
+        "Promenade parallel gap, metres: 2.2000",
+        "Promenade parallel gap, metres: 2.2000",
+        "Guaranteed same-line centre gaps (m), before 0.3 mm rounding allowance {'A': 8.1287, 'I': 6.9184, 'J': 6.8165}",
+        "414 distinct knots, max gradient change across 1 mm 0.0000260",
+        "2312 floor points, max sole error 1.919 mm; sampled minimum material edge 1.405, road edge 2.159, object 1.095 m ('A', 'district')",
+        "20491 steps at 60 Hz, max movement 22.013 mm, turn 181.20 deg/s, acceleration 1.825 m/s², phase error 5.8e-08 cycles",
+        "outward: 60318 planted vertices at 60 Hz, uncorrected max 11.951 mm, corrected max 1.854 mm, RMS 0.279 mm, max XZ drift/tick 0.060 mm",
+        "return: 59464 planted vertices at 60 Hz, uncorrected max 15.008 mm, corrected max 1.866 mm, RMS 0.298 mm, max XZ drift/tick 0.060 mm",
+        "593012 shadow probes (mm above mesh before bias): contact -2.40 to 5.04, corners -3.53 to 6.04, shadow -6.12 to 13.24",
+        "Closest sampled distance to 8 m sign approach, both directions: 1.668 m"
+      ]
+    },
+    "gl-walk-fwd": {
+      "raw_sha256": "781710e9881ee0a56b890cc69aba52609106ef42ffd69a62898360f5454cdc85",
+      "records": [
+        "OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M6",
+        "QUAY LIGHT centre, midpoint, edge 1.0 0.29803922772408 0.10980392247438",
+        "QUAY CHECK triangles 5869",
+        "QUAY CROWNS count 7 lower bound m 1.50647557163239",
+        "WEATHER GEAR clear shaft 0 canopy 0 radius 0.0 top 1.72300004959106",
+        "WALK CHECK reverse false people 10 triangles 5560 jumps 0 braking true pivot frames 104/52 slips 0",
+        "HARBOUR WALK errors 0"
+      ]
+    },
+    "gl-walk-rev": {
+      "raw_sha256": "90966c843926a8c48f4d82af416e2054282740d998dfadeab9e4ccbc5b51404e",
+      "records": [
+        "OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M6",
+        "QUAY LIGHT centre, midpoint, edge 1.0 0.29803922772408 0.10980392247438",
+        "QUAY CHECK triangles 5869",
+        "QUAY CROWNS count 7 lower bound m 1.50647557163239",
+        "WEATHER GEAR rain shaft 6 canopy 25 radius 0.63828480243683 top 2.04699993133545",
+        "WALK CHECK reverse true people 10 triangles 5600 jumps 0 braking true pivot frames 104/52 slips 0",
+        "HARBOUR WALK errors 0"
+      ]
+    },
+    "hk-day-16": {
+      "raw_sha256": "a43b739cc57fcb4a20618361e3780023d80331a7b497112760ecc2846ae4f8e6",
+      "records": [
+        "GEOMETRY TRK-16 reverse false road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "SCENE TRK-16 reverse false lamps 64 districts 61 landmarks 11",
+        "NARROWEST TRK-16 at 2358.82753648992",
+        "RUN TRK-16 gt time 110599 valid true splits [30283, 70166] hits 0 resets 0 max step 1 min lateral margin 1.1364110994339",
+        "GEOMETRY TRK-16 reverse true road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "SCENE TRK-16 reverse true lamps 64 districts 61 landmarks 11",
+        "NARROWEST TRK-16-REV at 318.111601613144",
+        "RUN TRK-16-REV gt time 110666 valid true splits [41766, 80116] hits 0 resets 0 max step 1 min lateral margin 1.23307779312134",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-gl-day": {
+      "raw_sha256": "8a507c126fac2655b2ac45c2a066bc026cab36b1a13c4e616956a86d11d87b03",
+      "records": [
+        "OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M6",
+        "GEOMETRY TRK-16 reverse false road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "READBACK mounted lamps 64",
+        "SCENE TRK-16 reverse false lamps 64 districts 61 landmarks 11",
+        "GEOMETRY TRK-16 reverse true road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "READBACK mounted lamps 64",
+        "SCENE TRK-16 reverse true lamps 64 districts 61 landmarks 11",
+        "GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 380",
+        "SCENE TRK-17 reverse false lamps 380 districts 122 landmarks 78",
+        "GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 386",
+        "SCENE TRK-17 reverse true lamps 386 districts 122 landmarks 78",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-gl-rain": {
+      "raw_sha256": "43f0c85f5463f1ae97c3512a657b87b4883f57b3cf593593996b69c57efd8634",
+      "records": [
+        "OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M6",
+        "GEOMETRY TRK-16 reverse false road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "READBACK mounted lamps 63",
+        "SCENE TRK-16 reverse false lamps 63 districts 61 landmarks 11",
+        "GEOMETRY TRK-16 reverse true road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "READBACK mounted lamps 65",
+        "SCENE TRK-16 reverse true lamps 65 districts 61 landmarks 11",
+        "GEOMETRY TRK-17 reverse false road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 378",
+        "SCENE TRK-17 reverse false lamps 378 districts 122 landmarks 78",
+        "GEOMETRY TRK-17 reverse true road 11384.38085 race 11384.38085 height 30.8689994812012 ... 478.584991455078",
+        "READBACK mounted lamps 385",
+        "SCENE TRK-17 reverse true lamps 385 districts 122 landmarks 78",
+        "HONG KONG errors 0"
+      ]
+    },
+    "hk-rain-16": {
+      "raw_sha256": "b7bdb652a06b2a6ff46b67b24b02955902dc3d2ac79763dd39a341da903a0290",
+      "records": [
+        "GEOMETRY TRK-16 reverse false road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "SCENE TRK-16 reverse false lamps 63 districts 61 landmarks 11",
+        "PORTAL reverse false outside rain 6635 inside 167 leaks 0 lamp delta m 0.0000003597163 axis 0.0",
+        "NARROWEST TRK-16 at 2358.82753648992",
+        "RUN TRK-16 gt time 110916 valid true splits [30483, 70399] hits 0 resets 0 max step 1 min lateral margin 1.28790846347809",
+        "GEOMETRY TRK-16 reverse true road 2678.93984 race 2740.96159880508 height -5.95860004425049 ... 5.84130001068115",
+        "SCENE TRK-16 reverse true lamps 65 districts 61 landmarks 11",
+        "PORTAL reverse true outside rain 6643 inside 167 leaks 0 lamp delta m 0.00000035971632 axis 0.0",
+        "NARROWEST TRK-16-REV at 318.111601613144",
+        "RUN TRK-16-REV gt time 111016 valid true splits [41966, 80433] hits 0 resets 0 max step 1 min lateral margin 1.4217750120163",
+        "HONG KONG errors 0"
+      ]
+    },
+    "transit": {
+      "raw_sha256": "1c055f47db169970b8e8d0c3be61d5daa7b678dfc72360768cc6bc9b65930cd8",
+      "records": [
+        "test_axles (__main__.Quay.test_axles) ... ok",
+        "test_cost (__main__.Quay.test_cost) ... ok",
+        "test_destination_as_read_from_the_road (__main__.Quay.test_destination_as_read_from_the_road) ... ok",
+        "test_footprint (__main__.Quay.test_footprint) ... ok",
+        "test_ground (__main__.Quay.test_ground) ... ok",
+        "test_room (__main__.Quay.test_room) ... ok",
+        "Ran 6 tests in 0.744s",
+        "OK",
+        "6 tyre patches, 72 contact vertices, max error 0.358 mm",
+        "triangles [5754, 115] resource bytes [131936, 4196]",
+        "outward matrix 1 HK1 29",
+        "outward matrix -1 HK1 PIER 67",
+        "body to kerb 0.237 m, to paint with 90 mm allowance 0.259 m",
+        "805 projected samples 12.00 to 12.00 mm over surface",
+        "sample clearance 2.500 m (range), nearest tree centre 5.290 m",
+        "nearest pedestrian path sample 38.125 m"
+      ]
+    },
+    "validate": {
+      "raw_sha256": "c69f35795317e578804f5d1421bbe5d951e58d0bc282c535c11ffb2978b7a35e",
+      "records": [
+        "3 groups, 10 people, 48 points"
+      ]
+    }
+  },
+  "resources": {
+    "sightseeing": {
+      "sha256": "8a35001d3e174806acad0c6fb305635b502082985e9dc569e732f5ae80b1b5e6",
+      "bytes": 131936
+    },
+    "standing_shadow": {
+      "sha256": "e0acc281515d3aeede84edcc815dd7ac9ad12c10be21e0ec3fe039c99060b5e1",
+      "bytes": 4196
+    }
+  }
+}

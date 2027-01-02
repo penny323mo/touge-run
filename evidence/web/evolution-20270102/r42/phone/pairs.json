@@ -1,0 +1,594 @@
+{
+  "webkit/start": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=25",
+    "version": "27.2",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "telemetry_position": [
+      31.16,
+      3.56,
+      -8.3
+    ],
+    "reverse": false,
+    "place": {
+      "current": "Salisbury Rd",
+      "metres": 210,
+      "next": "Underpass",
+      "target_m": 225
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      2532,
+      1170
+    ],
+    "before": "3c9eb483db0505e7aa86bf2b98076afb9ad92dc5d8bd94d5726aea48765b0f6e",
+    "after": "d628007dbf7a67c15fea00080840c63b92ed9d0e1a810eca106fbba5e8314138",
+    "sampled_at_ms": [
+      1281,
+      1283
+    ]
+  },
+  "webkit/frontage": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=45",
+    "version": "27.2",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "telemetry_position": [
+      51.1,
+      3.63,
+      -9.82
+    ],
+    "reverse": false,
+    "place": {
+      "current": "梳士巴利道",
+      "metres": 190,
+      "next": "梳士巴利下通道",
+      "target_m": 225
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      2532,
+      1170
+    ],
+    "before": "95e1f6bc0644ab8747e82d853d35c234c9b34ec21857f6cc8b03284150b386e9",
+    "after": "c13e777f2a1a0da2927f1e6653b296de59dc3878b368bbb02612a34e1ac46459",
+    "sampled_at_ms": [
+      1283,
+      1300
+    ]
+  },
+  "webkit/approach": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=462",
+    "version": "27.2",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "telemetry_position": [
+      431.02,
+      4.02,
+      -157.65
+    ],
+    "reverse": false,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 520,
+      "next": "科學館道",
+      "target_m": 974
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      2532,
+      1170
+    ],
+    "before": "31b4e40879b174b0e8802930e1b8165fb1857bf27078c4cd15cb117409b067ee",
+    "after": "e2f25f51727b21a6dfd8fd5327a4e25d91cac0c4b2e98ec5769d7fbeb25afae2",
+    "sampled_at_ms": [
+      1273,
+      1264
+    ]
+  },
+  "webkit/stop": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=481",
+    "version": "27.2",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "telemetry_position": [
+      443.84,
+      4.39,
+      -170.29
+    ],
+    "reverse": false,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 500,
+      "next": "科學館道",
+      "target_m": 974
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      2532,
+      1170
+    ],
+    "before": "09063415f10cbb5149e82b5f7654c1e0067f64a410478504c9f1256d97928a30",
+    "after": "4201cac886dfc2ff44cbd1aca7aad245ad7e0b5b06b79e079e718d8611e0b6e4",
+    "sampled_at_ms": [
+      1283,
+      1152
+    ]
+  },
+  "webkit/cross": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=498",
+    "version": "27.2",
+    "viewport": {
+      "width": 568,
+      "height": 320
+    },
+    "telemetry_position": [
+      456.53,
+      4.27,
+      -183.06
+    ],
+    "reverse": false,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 480,
+      "next": "科學館道",
+      "target_m": 974
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      1704,
+      960
+    ],
+    "before": "420d065403dd55978005394c0e2eb324cddd7e1eae2e7ec5f2e00eff7a8ebb21",
+    "after": "1bdbb3276ae03146d93ac53d3f06df76c2d315847f86982c1a55362949854feb",
+    "sampled_at_ms": [
+      1283,
+      1257
+    ]
+  },
+  "webkit/walk": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=728",
+    "version": "27.2",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "telemetry_position": [
+      628.11,
+      4.13,
+      -335.58
+    ],
+    "reverse": false,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 250,
+      "next": "科學館道",
+      "target_m": 974
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      2532,
+      1170
+    ],
+    "before": "d1546b07cd292b4a1c9389f78a8bf92cb81c3be13ec7c2cc528f72c0b7993386",
+    "after": "b0f53ff02cb2f2b911e6d0b7c0ed05d6c61e8329f60454015aafc5907fdd17e5",
+    "sampled_at_ms": [
+      1282,
+      1273
+    ]
+  },
+  "webkit/opposite": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=2135&dir=rev",
+    "version": "27.2",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "telemetry_position": [
+      489.96,
+      4.17,
+      -214.61
+    ],
+    "reverse": true,
+    "place": {
+      "current": "TST East Seafront",
+      "metres": 200,
+      "next": "Underpass",
+      "target_m": 2324.94
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      2532,
+      1170
+    ],
+    "before": "d8961a5756ca2aa7fe533ccdd15e9d234a08e85d51ebf2bbd95d8d6e2be880fc",
+    "after": "d8568479ea02a73373dc6f7a346c6a3edc3a78e63d000d2bc86e649a4d585863",
+    "sampled_at_ms": [
+      1269,
+      1268
+    ]
+  },
+  "webkit/night": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=2146&dir=rev",
+    "version": "27.2",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "telemetry_position": [
+      480.84,
+      4.18,
+      -206.8
+    ],
+    "reverse": true,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 180,
+      "next": "梳士巴利下通道",
+      "target_m": 2324.94
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      2532,
+      1170
+    ],
+    "before": "9d8185691034dad98c901c1c06c60b5f0be865a1efdc26e1a8c82a18616e094b",
+    "after": "72641d2b0332221847e98c44eb75204bda883f40f2c6b8bbc7705ef482b415b0",
+    "sampled_at_ms": [
+      1291,
+      1284
+    ]
+  },
+  "chromium/start": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=25",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "telemetry_position": [
+      31.16,
+      3.56,
+      -8.3
+    ],
+    "reverse": false,
+    "place": {
+      "current": "Salisbury Rd",
+      "metres": 210,
+      "next": "Underpass",
+      "target_m": 225
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "size": [
+      1280,
+      720
+    ],
+    "before": "544e68aea1409eee82612abc5c8226e05727486ec1bf954da9377465579516ac",
+    "after": "057144c2a5ca0b362584b2b0929d81105a6940b42b03bf22694de29f8502a7fa",
+    "sampled_at_ms": [
+      1267,
+      1267
+    ]
+  },
+  "chromium/frontage": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=45",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "telemetry_position": [
+      51.1,
+      3.63,
+      -9.82
+    ],
+    "reverse": false,
+    "place": {
+      "current": "梳士巴利道",
+      "metres": 190,
+      "next": "梳士巴利下通道",
+      "target_m": 225
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      1280,
+      720
+    ],
+    "before": "9c01099b170aed6d2db22fad5760173be73a735240d48bf559582678a64c7603",
+    "after": "49e8a640adcda5db172c49b7b6fbf4dbe0825e63a43bc61a134cf8d0ae257258",
+    "sampled_at_ms": [
+      1309,
+      1400
+    ]
+  },
+  "chromium/approach": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=462",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "telemetry_position": [
+      431.02,
+      4.02,
+      -157.65
+    ],
+    "reverse": false,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 520,
+      "next": "科學館道",
+      "target_m": 974
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "size": [
+      1280,
+      720
+    ],
+    "before": "b793923d155be141e56560a5e0bfabb8629678ef2fe7d4f2a5a2f4b458a5cf99",
+    "after": "07f425101cd33333d30f95a8e76910457af5a6d352818f5b761f8458edfe43d4",
+    "sampled_at_ms": [
+      1266,
+      1274
+    ]
+  },
+  "chromium/stop": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=481",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "telemetry_position": [
+      443.84,
+      4.39,
+      -170.29
+    ],
+    "reverse": false,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 500,
+      "next": "科學館道",
+      "target_m": 974
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      1280,
+      720
+    ],
+    "before": "4b9f8cdaf39936a1163c5787c359d7769e44caef324a60b50a6719ab07024b4e",
+    "after": "12fdb187046275bab29fdcb2cc24aaa40ad2e9bc210cf4802c233bf74e4c3634",
+    "sampled_at_ms": [
+      1299,
+      1300
+    ]
+  },
+  "chromium/cross": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=498",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "telemetry_position": [
+      456.53,
+      4.27,
+      -183.06
+    ],
+    "reverse": false,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 480,
+      "next": "科學館道",
+      "target_m": 974
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "size": [
+      1280,
+      720
+    ],
+    "before": "8e55ba4ffd21e17293651a01f36f8527ffa006d7197b37afdc63715e670c385f",
+    "after": "61649882c511d1fe3b38911d79b4fa8624cb1ef84fa8e1eff8a0f448934d5547",
+    "sampled_at_ms": [
+      1269,
+      1250
+    ]
+  },
+  "chromium/walk": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=728",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "telemetry_position": [
+      628.11,
+      4.13,
+      -335.58
+    ],
+    "reverse": false,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 250,
+      "next": "科學館道",
+      "target_m": 974
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "size": [
+      1280,
+      720
+    ],
+    "before": "467975779689363b9460098abfa5b12f2c6af6cba9f9d44030e0f257b75ffe87",
+    "after": "b108481fba1334fcfb06de82fb2595e6ca8ea40dbdc2c67d57a77b7aecf284cb",
+    "sampled_at_ms": [
+      1289,
+      1274
+    ]
+  },
+  "chromium/opposite": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=2135&dir=rev",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "telemetry_position": [
+      489.96,
+      4.17,
+      -214.61
+    ],
+    "reverse": true,
+    "place": {
+      "current": "TST East Seafront",
+      "metres": 200,
+      "next": "Underpass",
+      "target_m": 2324.94
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "size": [
+      1280,
+      720
+    ],
+    "before": "a64160692ae08477980ddbc24e3e31a539cae92308719c40a7f5347cf627dffa",
+    "after": "e1f1be9a36d6b780adf855c5b8d57214a17190d6e9821c73c64b490eed92b5f2",
+    "sampled_at_ms": [
+      1283,
+      1265
+    ]
+  },
+  "chromium/night": {
+    "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=night&weather=rain&s=2146&dir=rev",
+    "version": "159.0.8154.6",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "telemetry_position": [
+      480.84,
+      4.18,
+      -206.8
+    ],
+    "reverse": true,
+    "place": {
+      "current": "尖東海旁",
+      "metres": 180,
+      "next": "梳士巴利下通道",
+      "target_m": 2324.94
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "size": [
+      1280,
+      720
+    ],
+    "before": "36231ae640d79ddbcfab1c87f13ad833595782d0a9cbf91a6c55e38ad4945ade",
+    "after": "06b96be8ee2b6eb162938f48143aa45069d93c7e43ac2c88b5de4dddad186008",
+    "sampled_at_ms": [
+      1300,
+      1315
+    ]
+  }
+}

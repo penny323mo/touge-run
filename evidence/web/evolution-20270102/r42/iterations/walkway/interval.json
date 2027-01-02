@@ -1,0 +1,335 @@
+{
+  "game": "18da36cb2a12e69aadf558539764ee999f0de86f",
+  "build": "3e580881310f09e6336951ff1bf9457e812142ef7659c0df38350098de7efac9",
+  "browser": "159.0.8154.6",
+  "query": "?track=TRK-16&car=gt&time=night&weather=rain&lang=zh&auto=1&ghost=0&s=400",
+  "source_screen": {
+    "width": 844,
+    "height": 390
+  },
+  "canvas": [
+    1688,
+    780
+  ],
+  "scene": "TRK-16",
+  "first_index": 270,
+  "last_index": 312,
+  "epoch_span_ms": 699.972,
+  "largest_gap_ms": 16.667,
+  "speed_kmh": [
+    85.31,
+    102.73
+  ],
+  "recorded_samples": 18,
+  "distinct_frames": 43,
+  "frames": [
+    {
+      "name": "frame0293.png",
+      "epoch": 1798858263365.295,
+      "hash": "64aa34584900c6d13a808c14da9fcfa0bafacc71338317780933c1eab8fcc9cf",
+      "elapsed_ms": 0.0,
+      "estimated_race_ms": 6757.695
+    },
+    {
+      "name": "frame0294.png",
+      "epoch": 1798858263381.9612,
+      "hash": "db9bdf30eb937766d0c357c67421f0612cffb45c953d06983cb3b11b01d09075",
+      "elapsed_ms": 16.666,
+      "estimated_race_ms": 6774.361
+    },
+    {
+      "name": "frame0295.png",
+      "epoch": 1798858263398.626,
+      "hash": "289fff5d029eaceb059fbef84a62f41a9ab408d59cec253bab23860d344ea4bb",
+      "elapsed_ms": 33.331,
+      "estimated_race_ms": 6791.026
+    },
+    {
+      "name": "frame0296.png",
+      "epoch": 1798858263415.292,
+      "hash": "3c9c4209792c10c077a029fb9ab52217393ec6d7f2e9e2066d96be9de7268f80",
+      "elapsed_ms": 49.997,
+      "estimated_race_ms": 6807.692
+    },
+    {
+      "name": "frame0297.png",
+      "epoch": 1798858263431.959,
+      "hash": "c4c77a1cf1875dcb25c4e15f4caa761b72eaa4c101a6bde0381391327ba07382",
+      "elapsed_ms": 66.664,
+      "estimated_race_ms": 6824.359
+    },
+    {
+      "name": "frame0298.png",
+      "epoch": 1798858263448.625,
+      "hash": "b8b701d2ec4b9dedf702a875757ba433f1b82d3a5fed8d20ba86f2d059504227",
+      "elapsed_ms": 83.33,
+      "estimated_race_ms": 6841.025
+    },
+    {
+      "name": "frame0299.png",
+      "epoch": 1798858263465.291,
+      "hash": "060d935112553624a52be1a263bfdf16b90e68165029aacdea4243cc8781a9a7",
+      "elapsed_ms": 99.996,
+      "estimated_race_ms": 6857.691
+    },
+    {
+      "name": "frame0300.png",
+      "epoch": 1798858263481.957,
+      "hash": "5ca605dc3f9aa9697d80ad0d86f3ec3ec874bd201d39aa9d9d5983ac43fcd284",
+      "elapsed_ms": 116.662,
+      "estimated_race_ms": 6874.357
+    },
+    {
+      "name": "frame0301.png",
+      "epoch": 1798858263498.6228,
+      "hash": "2bb5f1f64e18b0c159501e6d1fe85d96a4a45405bff4e5bf79142b1ac4a8e71d",
+      "elapsed_ms": 133.328,
+      "estimated_race_ms": 6891.023
+    },
+    {
+      "name": "frame0302.png",
+      "epoch": 1798858263515.289,
+      "hash": "76c72e03a748434031b6111e6de5cf8faeadc8cf6ff4e8886c3950efe27b3671",
+      "elapsed_ms": 149.994,
+      "estimated_race_ms": 6907.689
+    },
+    {
+      "name": "frame0303.png",
+      "epoch": 1798858263531.955,
+      "hash": "f3cba39d069cd5687c00b84174303a2d0c622160b168fc4f0af79fa06010a4b4",
+      "elapsed_ms": 166.66,
+      "estimated_race_ms": 6924.355
+    },
+    {
+      "name": "frame0304.png",
+      "epoch": 1798858263548.6208,
+      "hash": "af262de6e4227e2c325e1ccd6af67af9b9ff27b35e9639a7246765690bd3ab45",
+      "elapsed_ms": 183.326,
+      "estimated_race_ms": 6941.021
+    },
+    {
+      "name": "frame0305.png",
+      "epoch": 1798858263565.287,
+      "hash": "28ad0e568f95f37015d9e6f3f3ce77d7f4df18edce8c1248899241e9ba3fab87",
+      "elapsed_ms": 199.992,
+      "estimated_race_ms": 6957.687
+    },
+    {
+      "name": "frame0306.png",
+      "epoch": 1798858263581.9531,
+      "hash": "e2e738f4038dc6f607b515c2b0b3ce9baa54c35df6bd63ea7fd896ccd654d636",
+      "elapsed_ms": 216.658,
+      "estimated_race_ms": 6974.353
+    },
+    {
+      "name": "frame0307.png",
+      "epoch": 1798858263598.619,
+      "hash": "1825c3ee5eb6b75f258c8329715d3e17d4dd768ce490c02396e0a606cf419555",
+      "elapsed_ms": 233.324,
+      "estimated_race_ms": 6991.019
+    },
+    {
+      "name": "frame0308.png",
+      "epoch": 1798858263615.285,
+      "hash": "b1da792742ea50b95cf5f778c45c5dbd1062af3679a8edd2cb94aaee0ea70f96",
+      "elapsed_ms": 249.99,
+      "estimated_race_ms": 7007.685
+    },
+    {
+      "name": "frame0309.png",
+      "epoch": 1798858263631.9512,
+      "hash": "78c804d46deb31005d966c8719e07b9eca222cc3696d8ac9e16fa78c2b602e7e",
+      "elapsed_ms": 266.656,
+      "estimated_race_ms": 7024.351
+    },
+    {
+      "name": "frame0310.png",
+      "epoch": 1798858263648.617,
+      "hash": "c0064fb7c5e76d217f0c68a6101fee157c9efca1b8f57617f43404ce718de338",
+      "elapsed_ms": 283.322,
+      "estimated_race_ms": 7041.017
+    },
+    {
+      "name": "frame0311.png",
+      "epoch": 1798858263665.283,
+      "hash": "71e4c7779082fb6bebc5ce08b91d8ecc073c636770fc98069ba748e7c9d214cf",
+      "elapsed_ms": 299.988,
+      "estimated_race_ms": 7057.683
+    },
+    {
+      "name": "frame0312.png",
+      "epoch": 1798858263681.948,
+      "hash": "dc8d6f50b151db61da13843c602d2c7117c21fdcd612f4faeccb8f4a72056ca3",
+      "elapsed_ms": 316.653,
+      "estimated_race_ms": 7074.348
+    },
+    {
+      "name": "frame0313.png",
+      "epoch": 1798858263698.615,
+      "hash": "fca29f2f3a6a59512f8fad67b3b809ef349b29cfd76c5ef03cf7e150b3d74a2e",
+      "elapsed_ms": 333.32,
+      "estimated_race_ms": 7091.015
+    },
+    {
+      "name": "frame0314.png",
+      "epoch": 1798858263715.281,
+      "hash": "2b1edecd12e7208f6ac17e546f0a0e6ac0b9994b300224eac4f195751717dd74",
+      "elapsed_ms": 349.986,
+      "estimated_race_ms": 7107.681
+    },
+    {
+      "name": "frame0315.png",
+      "epoch": 1798858263731.946,
+      "hash": "21f4e7e885cf8cf92cd809c96961d840133196c40676cb02ff312017cbc87456",
+      "elapsed_ms": 366.651,
+      "estimated_race_ms": 7124.346
+    },
+    {
+      "name": "frame0316.png",
+      "epoch": 1798858263748.613,
+      "hash": "2c8fb0ff819e43258ab0a0c2082f04b47de874daa1be7f7f7e84f009a1d7805a",
+      "elapsed_ms": 383.318,
+      "estimated_race_ms": 7141.013
+    },
+    {
+      "name": "frame0317.png",
+      "epoch": 1798858263765.279,
+      "hash": "f79bbe953106e22219def41aaeb0e7c700fa84d5074e829e6bb45f5001056156",
+      "elapsed_ms": 399.984,
+      "estimated_race_ms": 7157.679
+    },
+    {
+      "name": "frame0318.png",
+      "epoch": 1798858263781.945,
+      "hash": "2cbdb0b05cabcf5ce2a0415faee3ec0c1aeaa3a56081d8f10a2a6c96f7d2283f",
+      "elapsed_ms": 416.65,
+      "estimated_race_ms": 7174.345
+    },
+    {
+      "name": "frame0319.png",
+      "epoch": 1798858263798.6108,
+      "hash": "ad295a94d228b5112f6e338509bd066dfeb72908e2ebc655616d685c6bcf2d6c",
+      "elapsed_ms": 433.316,
+      "estimated_race_ms": 7191.011
+    },
+    {
+      "name": "frame0320.png",
+      "epoch": 1798858263815.277,
+      "hash": "d9a3645484e020a45509c67b1731a4a0d81889f133a9cce01d63645d2c0f7307",
+      "elapsed_ms": 449.982,
+      "estimated_race_ms": 7207.677
+    },
+    {
+      "name": "frame0321.png",
+      "epoch": 1798858263831.943,
+      "hash": "a6c6691f469da6c68fa303cb1441b9baa0cce37b5e731d42976af330940f8f43",
+      "elapsed_ms": 466.648,
+      "estimated_race_ms": 7224.343
+    },
+    {
+      "name": "frame0322.png",
+      "epoch": 1798858263848.609,
+      "hash": "ef31a5d98beed2434f1ceb0d9bfa876beb12f6b366d18fad81ce69b4034d5d9a",
+      "elapsed_ms": 483.314,
+      "estimated_race_ms": 7241.009
+    },
+    {
+      "name": "frame0323.png",
+      "epoch": 1798858263865.275,
+      "hash": "87b2125ff5efe2f88ff1fd2a0c35f075405ae3329d1b1c5c8a943201d0f8010e",
+      "elapsed_ms": 499.98,
+      "estimated_race_ms": 7257.675
+    },
+    {
+      "name": "frame0324.png",
+      "epoch": 1798858263881.9412,
+      "hash": "ccb4b3d248bd8357c8348af77ecc4081931506517b43cde0c4ac1b331cad05d7",
+      "elapsed_ms": 516.646,
+      "estimated_race_ms": 7274.341
+    },
+    {
+      "name": "frame0325.png",
+      "epoch": 1798858263898.607,
+      "hash": "e1be2d32e3d768728947df17aafb723dc3f10af0515e4131049ac4b71dcab207",
+      "elapsed_ms": 533.312,
+      "estimated_race_ms": 7291.007
+    },
+    {
+      "name": "frame0326.png",
+      "epoch": 1798858263915.273,
+      "hash": "eb1debb9e986cf769da90865c52b5eefcaf3e574409bb9871df293810765b7c6",
+      "elapsed_ms": 549.978,
+      "estimated_race_ms": 7307.673
+    },
+    {
+      "name": "frame0327.png",
+      "epoch": 1798858263931.938,
+      "hash": "054743d69af0b16568679fa1ff7907d63cb5c157eac0d548c5abb79c9c74813e",
+      "elapsed_ms": 566.643,
+      "estimated_race_ms": 7324.338
+    },
+    {
+      "name": "frame0328.png",
+      "epoch": 1798858263948.605,
+      "hash": "1f9b696b635d53417b22fac9b9a5bfbbb09630e5197aca006ffd1cb8d4373b06",
+      "elapsed_ms": 583.31,
+      "estimated_race_ms": 7341.005
+    },
+    {
+      "name": "frame0329.png",
+      "epoch": 1798858263965.271,
+      "hash": "eac8c335bbb650a529cbe0843686a273b7f1a78c6b44ced28eeca1ccd417e55c",
+      "elapsed_ms": 599.976,
+      "estimated_race_ms": 7357.671
+    },
+    {
+      "name": "frame0330.png",
+      "epoch": 1798858263981.937,
+      "hash": "ce6bc39d198cef5daf93955e36fd79043e69fa0f20c2b0956228ac7341aa69d6",
+      "elapsed_ms": 616.642,
+      "estimated_race_ms": 7374.337
+    },
+    {
+      "name": "frame0331.png",
+      "epoch": 1798858263998.603,
+      "hash": "968039c39f01ec40cc544a5edc776e76723bad5c860281914507d43697c7429c",
+      "elapsed_ms": 633.308,
+      "estimated_race_ms": 7391.003
+    },
+    {
+      "name": "frame0332.png",
+      "epoch": 1798858264015.269,
+      "hash": "91449d405d5b3e7c93f324622a3672e6412511122a0e2a8a1ea316e949ac4421",
+      "elapsed_ms": 649.974,
+      "estimated_race_ms": 7407.669
+    },
+    {
+      "name": "frame0333.png",
+      "epoch": 1798858264031.935,
+      "hash": "3cecb91a3f11b1ad9718f4e8287c70c38537f28f809ec280cf75a10c88a6100e",
+      "elapsed_ms": 666.64,
+      "estimated_race_ms": 7424.335
+    },
+    {
+      "name": "frame0334.png",
+      "epoch": 1798858264048.6008,
+      "hash": "9506c725ede9f46d99c56e4533987403258dbfb2b704d9932f3f484c1209eaa8",
+      "elapsed_ms": 683.306,
+      "estimated_race_ms": 7441.001
+    },
+    {
+      "name": "frame0335.png",
+      "epoch": 1798858264065.267,
+      "hash": "b18888498f6cf4f2b7f637db2d84303c54db3aad5cf6ad5decb13dbef0784557",
+      "elapsed_ms": 699.972,
+      "estimated_race_ms": 7457.667
+    }
+  ],
+  "tracked_revision": "df027dab20593140d59874916518d9ace4c7384d",
+  "isolated_preview": true,
+  "review": {
+    "verdict": "FAIL",
+    "review_type": "Independent, full-size, 43 consecutive compositor frames",
+    "observed": "Both canopies visible. Both bodies at best from frame0304 through frame0335; 0.517 s, under the 0.6 s minimum."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "webkit/a1": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.71,
+      "samples": 30
+    },
+    "host_pressure": false,
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "load_gap": false,
+    "host_busy_gap_points": 3.63,
+    "samples": 110
+  },
+  "webkit/b1": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.72,
+      "samples": 30
+    },
+    "host_pressure": false,
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "load_gap": false,
+    "host_busy_gap_points": 3.63,
+    "samples": 110
+  },
+  "webkit/b2": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 31.69,
+      "samples": 31
+    },
+    "host_pressure": false,
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "load_gap": false,
+    "host_busy_gap_points": 5.2,
+    "samples": 110
+  },
+  "webkit/a2": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.65,
+      "samples": 30
+    },
+    "host_pressure": false,
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "load_gap": false,
+    "host_busy_gap_points": 5.2,
+    "samples": 110
+  },
+  "chromium/b1": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.68,
+      "samples": 30
+    },
+    "host_pressure": false,
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "load_gap": false,
+    "host_busy_gap_points": 4.54,
+    "samples": 110
+  },
+  "chromium/a1": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.66,
+      "samples": 30
+    },
+    "host_pressure": false,
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "load_gap": false,
+    "host_busy_gap_points": 4.54,
+    "samples": 110
+  },
+  "chromium/a2": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.65,
+      "samples": 30
+    },
+    "host_pressure": false,
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "load_gap": false,
+    "host_busy_gap_points": 8.94,
+    "samples": 110
+  },
+  "chromium/b2": {
+    "preflight": {
+      "quiet": true,
+      "seconds": 30.64,
+      "samples": 30
+    },
+    "host_pressure": false,
+    "busy_over_90": 0,
+    "swapout_1024": 0,
+    "load_gap": false,
+    "host_busy_gap_points": 8.94,
+    "samples": 110
+  }
+}

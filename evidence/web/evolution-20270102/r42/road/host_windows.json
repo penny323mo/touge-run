@@ -1,0 +1,50 @@
+{
+  "webkit/a1": {
+    "raw_sha256": "cf0ffc1336d97f8fd3bfeba6b05f88499f9a0f3c3d894960504224cf81fce478",
+    "host_sha256": "6499d04a383552986ef83302bacc1c2194095d3b883a8f414b00a28e4083bb50",
+    "frames": 6638,
+    "over50": []
+  },
+  "webkit/a2": {
+    "raw_sha256": "59f4cd53abc92dff7eeafc00176bed164b57b3678bd522bdafb1fc242b25f54d",
+    "host_sha256": "7cf2865bdd41fd070e7e1e70dc8f997ee68861d6ff5c5aae1fc937fb055897c3",
+    "frames": 6638,
+    "over50": []
+  },
+  "webkit/b1": {
+    "raw_sha256": "f0703abc25f7832aba5cbfe7882f682931d3665e839702248fca5b648bac688f",
+    "host_sha256": "3ed635c5ddc3bf98ff0c2d0e1031855e676bea8eac29f364c5567b7b5d393308",
+    "frames": 6638,
+    "over50": []
+  },
+  "webkit/b2": {
+    "raw_sha256": "5fa9bef8a4868a10b65386133407b38952f26379946fe2a6db12106771d30ee0",
+    "host_sha256": "cb87bdd140e3a3021de7a76b0be2723f19781cc9bf429aa59eebe6847b0e93d0",
+    "frames": 6638,
+    "over50": []
+  },
+  "chromium/a1": {
+    "raw_sha256": "3d8bc2b487f49298d31ce27dad08efeed1a3a2286f428726811c57f0fb157a66",
+    "host_sha256": "45320e5f7d463faab685aeb69c10fc2204e64eea33f453f75ed1a829230bc8e4",
+    "frames": 6638,
+    "over50": []
+  },
+  "chromium/a2": {
+    "raw_sha256": "b88425718afff5166cd43e98c4486d75eed11fcc3d07aee259e41f889c94c49c",
+    "host_sha256": "bf0613569550ad7d7a0993db5415914f63a1c9f64c7cd96f221893b47e3a80e3",
+    "frames": 6638,
+    "over50": []
+  },
+  "chromium/b1": {
+    "raw_sha256": "afd862cad34add1aeb9e386fd1e2f2554fe1a7ce86d8c99794197363523358a6",
+    "host_sha256": "98247c77cbd50c90acf7c33e0f583e23cd36823f705ada55a2258d565158177d",
+    "frames": 6638,
+    "over50": []
+  },
+  "chromium/b2": {
+    "raw_sha256": "761e8a8973791b6005ad620de810774559e318cc7dec52aecddc02438f48bb18",
+    "host_sha256": "37cbf84a46c4369e41a9db86a0bc06ee57836d20a5f809d284547f3712087188",
+    "frames": 6654,
+    "over50": []
+  }
+}

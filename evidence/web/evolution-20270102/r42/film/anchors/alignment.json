@@ -1,0 +1,50 @@
+{
+  "before": {
+    "webm_frames": 602,
+    "offset_s": 6.28,
+    "anchors": [
+      {
+        "at_frame": 149,
+        "mean_absolute_luma_error": 1.43,
+        "race_time_interval_ms": [
+          1293,
+          1293
+        ],
+        "zero": 4.667
+      },
+      {
+        "at_frame": 556,
+        "mean_absolute_luma_error": 1.49,
+        "race_time_interval_ms": [
+          17543,
+          17543
+        ],
+        "zero": 4.697
+      }
+    ]
+  },
+  "after": {
+    "webm_frames": 600,
+    "offset_s": 6.44,
+    "anchors": [
+      {
+        "at_frame": 150,
+        "mean_absolute_luma_error": 2.12,
+        "race_time_interval_ms": [
+          1141,
+          1141
+        ],
+        "zero": 4.859
+      },
+      {
+        "at_frame": 555,
+        "mean_absolute_luma_error": 1.56,
+        "race_time_interval_ms": [
+          17408,
+          17408
+        ],
+        "zero": 4.792
+      }
+    ]
+  }
+}

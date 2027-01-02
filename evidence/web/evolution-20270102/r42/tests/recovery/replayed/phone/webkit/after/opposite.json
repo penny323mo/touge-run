@@ -1,0 +1,79 @@
+{
+  "key": "opposite",
+  "role": "after",
+  "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=2135&dir=rev",
+  "engine": "webkit",
+  "version": "27.2",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "errors": [],
+  "packs": [
+    [
+      "course_trk16.pck",
+      200
+    ]
+  ],
+  "frame": {
+    "track": "TRK-16",
+    "car": "gt",
+    "reverse": true,
+    "revision": "47072cc493f2251233d5743b770aa3f313a377c5",
+    "telemetry": {
+      "boost": false,
+      "drift_state": "GRIP",
+      "forward_speed_mps": 0,
+      "lateral_speed_mps": 0,
+      "on_ground": true,
+      "pos": [
+        489.96,
+        4.17,
+        -214.61
+      ],
+      "resets": 1,
+      "slip_angle_deg": 0,
+      "speed_kmh": 0,
+      "wall_hits": 0,
+      "yaw_rate": 0
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "race": {
+      "countdown": 0,
+      "final_ms": 1267,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 1267,
+      "valid": false
+    },
+    "place": {
+      "current": "TST East Seafront",
+      "metres": 200,
+      "next": "Underpass",
+      "target_m": 2324.94
+    },
+    "cue": {},
+    "line": true,
+    "weather": {
+      "lamp_sources": 0,
+      "rain": false,
+      "sheltered": false,
+      "street_mist": 0,
+      "street_tail": 0,
+      "time": "day"
+    },
+    "size": [
+      2532,
+      1170
+    ]
+  }
+}

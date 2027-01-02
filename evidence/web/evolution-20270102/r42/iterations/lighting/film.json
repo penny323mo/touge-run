@@ -1,0 +1,19 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 844,
+      "height": 390,
+      "r_frame_rate": "60/1",
+      "duration": "12.000000",
+      "nb_frames": "720"
+    }
+  ],
+  "sha256": "60a4302e99a6956107618624f6204eea9db7452d2d50c25d07e22da55ceade77",
+  "clips": [
+    "day-b",
+    "rain-b"
+  ]
+}

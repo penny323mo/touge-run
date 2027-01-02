@@ -1,0 +1,159 @@
+{
+  "editions": [
+    "R41",
+    "R42"
+  ],
+  "stills": {
+    "day-clear-fwd": [
+      25,
+      45,
+      462,
+      481,
+      498,
+      512,
+      728
+    ],
+    "night-rain-fwd": [
+      25,
+      45,
+      462,
+      481,
+      498,
+      512,
+      728
+    ],
+    "day-clear-rev": [
+      25,
+      45,
+      462,
+      481,
+      498,
+      512,
+      529,
+      542,
+      728
+    ],
+    "night-rain-rev": [
+      25,
+      481,
+      498,
+      529,
+      542,
+      728
+    ]
+  },
+  "motion": [
+    {
+      "title": "晴日　梳士巴利道起步",
+      "folder": "sun",
+      "start": 0,
+      "road": 0,
+      "reverse": false,
+      "rain": false,
+      "survey": false
+    },
+    {
+      "title": "晴日　穿出地道",
+      "folder": "sun",
+      "start": 1,
+      "road": 404,
+      "reverse": false,
+      "rain": false,
+      "survey": false
+    },
+    {
+      "title": "低速觀察　永安廣場外",
+      "folder": "kerb",
+      "start": 0,
+      "road": 458,
+      "reverse": false,
+      "rain": false,
+      "survey": true
+    },
+    {
+      "title": "雨夜　帝國中心與海旁",
+      "folder": "night",
+      "start": 0,
+      "road": 640,
+      "reverse": false,
+      "rain": true,
+      "survey": false
+    },
+    {
+      "title": "晴日逆向　返回地道",
+      "folder": "return",
+      "start": 0,
+      "road": 2076,
+      "reverse": true,
+      "rain": false,
+      "survey": false
+    }
+  ],
+  "framesPerCut": 150,
+  "district": "尖東海旁",
+  "mobile": {
+    "start": 400,
+    "places": [
+      "尖東海旁"
+    ]
+  },
+  "views": {
+    "start": [
+      16,
+      25,
+      "Salisbury Rd",
+      "Underpass"
+    ],
+    "frontage": [
+      16,
+      45,
+      "Salisbury Rd",
+      "Underpass",
+      "night"
+    ],
+    "approach": [
+      16,
+      462,
+      "TST East Seafront",
+      "Science Museum Rd"
+    ],
+    "stop": [
+      16,
+      481,
+      "TST East Seafront",
+      "Science Museum Rd",
+      "night"
+    ],
+    "cross": [
+      16,
+      498,
+      "TST East Seafront",
+      "Science Museum Rd",
+      "day",
+      "fwd",
+      "short"
+    ],
+    "walk": [
+      16,
+      728,
+      "TST East Seafront",
+      "Science Museum Rd"
+    ],
+    "opposite": [
+      16,
+      2135,
+      "TST East Seafront",
+      "Underpass",
+      "day",
+      "rev"
+    ],
+    "night": [
+      16,
+      2146,
+      "TST East Seafront",
+      "Underpass",
+      "night",
+      "rev"
+    ]
+  }
+}

@@ -357,3 +357,7 @@ R39 [公開版紀錄](../../../evidence/web/evolution-20270101/r39/second/README
 ## R41　GitHub Pages 公開驗收
 
 [公開站實測](../../../evidence/web/evolution-20270101/r41/README.md) · [部署](https://github.com/penny323mo/touge-run/actions/runs/53201134085) · [公開內容逐項驗證](../../../evidence/web/evolution-20270101/r41/pages/http.json) · [四站觸控](../../../evidence/web/evolution-20270101/r41/pages/touch/)。建置 a1b44a6eb1fcdcd9f07a91d2e253ab83385380f28ebd8d637de689fd0917cc11。
+
+## R42　尖東海旁嘅街道比例
+
+[實跑報告](../../../evidence/web/evolution-20270102/r42/README.md) · [同機位影片](../../../evidence/web/evolution-20270102/r42/film/Harbour.mp4) · [網頁雨夜](../../../evidence/web/evolution-20270102/r42/film/HarbourNight.mp4) · [原始對照](../../../evidence/web/evolution-20270102/r42/compare.json) · [手機畫面](../../../evidence/web/evolution-20270102/r42/phone/pairs.json) · [場景](../../../evidence/web/evolution-20270102/r42/geometry/verification.json) · [完整駕駛](../../../evidence/web/evolution-20270102/r42/road/paired.json)

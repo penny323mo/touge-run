@@ -1,0 +1,98 @@
+{
+  "webkit/a1": {
+    "go_ms": 7286,
+    "game_ms": 110595,
+    "render_ms": 110634,
+    "first_callback_ms": 15,
+    "approach_17500_19900_max_ms": 22,
+    "final_750_max_ms": 21,
+    "after_ms": 1601,
+    "after_max_ms": 22,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "webkit/b1": {
+    "go_ms": 7177,
+    "game_ms": 110597,
+    "render_ms": 110637,
+    "first_callback_ms": 17,
+    "approach_17500_19900_max_ms": 22,
+    "final_750_max_ms": 21,
+    "after_ms": 1601,
+    "after_max_ms": 22,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "webkit/b2": {
+    "go_ms": 7319,
+    "game_ms": 110600,
+    "render_ms": 110635,
+    "first_callback_ms": 16,
+    "approach_17500_19900_max_ms": 22,
+    "final_750_max_ms": 19,
+    "after_ms": 1601,
+    "after_max_ms": 21,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "webkit/a2": {
+    "go_ms": 7053,
+    "game_ms": 110599,
+    "render_ms": 110635,
+    "first_callback_ms": 15,
+    "approach_17500_19900_max_ms": 21,
+    "final_750_max_ms": 21,
+    "after_ms": 1602,
+    "after_max_ms": 21,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "chromium/b1": {
+    "go_ms": 8050.200000047684,
+    "game_ms": 110683,
+    "render_ms": 110632.2,
+    "first_callback_ms": 16.19999998807907,
+    "approach_17500_19900_max_ms": 20.8,
+    "final_750_max_ms": 20.2,
+    "after_ms": 1612.0,
+    "after_max_ms": 20.4,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "chromium/a1": {
+    "go_ms": 7956.300000011921,
+    "game_ms": 110699,
+    "render_ms": 110630.0,
+    "first_callback_ms": 15.699999988079071,
+    "approach_17500_19900_max_ms": 20.5,
+    "final_750_max_ms": 21.5,
+    "after_ms": 1600.8,
+    "after_max_ms": 20.6,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "chromium/a2": {
+    "go_ms": 7882.199999988079,
+    "game_ms": 110699,
+    "render_ms": 110630.9,
+    "first_callback_ms": 15.399999976158142,
+    "approach_17500_19900_max_ms": 21.8,
+    "final_750_max_ms": 20.7,
+    "after_ms": 1616.4,
+    "after_max_ms": 20.6,
+    "after_more_50ms": 0,
+    "over50": []
+  },
+  "chromium/b2": {
+    "go_ms": 7883.599999964237,
+    "game_ms": 110706,
+    "render_ms": 110894.3,
+    "first_callback_ms": 17.19999998807907,
+    "approach_17500_19900_max_ms": 20.6,
+    "final_750_max_ms": 20,
+    "after_ms": 1616.9,
+    "after_max_ms": 23.3,
+    "after_more_50ms": 0,
+    "over50": []
+  }
+}

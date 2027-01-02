@@ -1,0 +1,96 @@
+[
+  {
+    "reason": "The timer shadowed the station in rolling.cjs. Checked the wrong launch gate.",
+    "runs": {
+      "before": {
+        "scene": [
+          "f6b8f12aadb6181986643ed10bb770d45a043d56",
+          "TRK-16",
+          "gt",
+          false,
+          "night"
+        ],
+        "metres": [
+          580,
+          150
+        ],
+        "seconds": 17.58,
+        "anchors": [
+          {
+            "file": "before-0.png",
+            "min": 1314,
+            "max": 1314
+          },
+          {
+            "file": "before-1.png",
+            "min": 17580,
+            "max": 17580
+          }
+        ],
+        "query": "?track=TRK-16&car=gt&time=night&weather=rain&lang=zh&auto=1&ghost=0&s=400",
+        "hash": "947ef073e732718f2db9e5c9694f5c724a9783935359e6ca0ea7ea13a2bb5af0"
+      }
+    }
+  },
+  {
+    "reason": "534 ms uncertainty at the candidate first anchor exceeds 300 ms. Discard both recordings.",
+    "runs": {
+      "before": {
+        "scene": [
+          "f6b8f12aadb6181986643ed10bb770d45a043d56",
+          "TRK-16",
+          "gt",
+          false,
+          "night"
+        ],
+        "metres": [
+          580,
+          150
+        ],
+        "seconds": 17.565,
+        "anchors": [
+          {
+            "file": "before-0.png",
+            "min": 1299,
+            "max": 1299
+          },
+          {
+            "file": "before-1.png",
+            "min": 17565,
+            "max": 17565
+          }
+        ],
+        "query": "?track=TRK-16&car=gt&time=night&weather=rain&lang=zh&auto=1&ghost=0&s=400",
+        "hash": "846b519bbfb45a0845f0f50f18304503d8ffe92caaa609625de899c9b92c016f"
+      },
+      "after": {
+        "scene": [
+          "f60380888aa8636421f082a6b8d6a7da19ba7a20",
+          "TRK-16",
+          "gt",
+          false,
+          "night"
+        ],
+        "metres": [
+          580,
+          160
+        ],
+        "seconds": 17.415,
+        "anchors": [
+          {
+            "file": "after-0.png",
+            "min": 1149,
+            "max": 1683
+          },
+          {
+            "file": "after-1.png",
+            "min": 17415,
+            "max": 17415
+          }
+        ],
+        "query": "?track=TRK-16&car=gt&time=night&weather=rain&lang=zh&auto=1&ghost=0&s=400",
+        "hash": "3c06a62f14d82f3116ad1cbb78dcaf23f957fc2acfbcb2a02a988b8e3b542ce9"
+      }
+    }
+  }
+]

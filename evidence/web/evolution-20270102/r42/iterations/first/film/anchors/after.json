@@ -1,0 +1,3821 @@
+{
+  "browser": "159.0.8154.6",
+  "tag": "after",
+  "expected": "f60380888aa8636421f082a6b8d6a7da19ba7a20",
+  "query": "?track=TRK-16&car=gt&time=night&weather=rain&lang=zh&auto=1&ghost=0&s=400",
+  "screen": {
+    "width": 844,
+    "height": 390
+  },
+  "errors": [],
+  "packs": [
+    [
+      "course_trk16.pck",
+      200
+    ]
+  ],
+  "samples": [
+    {
+      "t": 0,
+      "ms": 5282,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 580,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "kmh": 0,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 0,
+      "ms": 5400,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 580,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "kmh": 0,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 102,
+      "ms": 5515,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 580,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        382.82,
+        0.52,
+        -118.68
+      ],
+      "kmh": 1.88,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 102,
+      "ms": 5632,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 580,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        382.82,
+        0.52,
+        -118.68
+      ],
+      "kmh": 1.88,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 369,
+      "ms": 5749,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 580,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        383.17,
+        0.56,
+        -118.94
+      ],
+      "kmh": 9.57,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 369,
+      "ms": 5866,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 580,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        383.17,
+        0.56,
+        -118.94
+      ],
+      "kmh": 9.57,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 635,
+      "ms": 5982,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 580,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        383.99,
+        0.63,
+        -119.54
+      ],
+      "kmh": 17.21,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 635,
+      "ms": 6103,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 580,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        383.99,
+        0.63,
+        -119.54
+      ],
+      "kmh": 17.21,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 902,
+      "ms": 6218,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 570,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        385.25,
+        0.75,
+        -120.47
+      ],
+      "kmh": 24.76,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 902,
+      "ms": 6333,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 570,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        385.25,
+        0.75,
+        -120.47
+      ],
+      "kmh": 24.76,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 902,
+      "ms": 6449,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 570,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        385.25,
+        0.75,
+        -120.47
+      ],
+      "kmh": 24.76,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1169,
+      "ms": 6569,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 570,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        386.95,
+        0.91,
+        -121.74
+      ],
+      "kmh": 32.18,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1435,
+      "ms": 6784,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 570,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        389.08,
+        1.11,
+        -123.34
+      ],
+      "kmh": 39.44,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1435,
+      "ms": 6900,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 570,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        389.08,
+        1.11,
+        -123.34
+      ],
+      "kmh": 39.44,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1702,
+      "ms": 7019,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 570,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        391.62,
+        1.34,
+        -125.27
+      ],
+      "kmh": 46.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1702,
+      "ms": 7134,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 570,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        391.62,
+        1.34,
+        -125.27
+      ],
+      "kmh": 46.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1702,
+      "ms": 7250,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 570,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        391.62,
+        1.34,
+        -125.27
+      ],
+      "kmh": 46.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1969,
+      "ms": 7367,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 560,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        394.56,
+        1.62,
+        -127.52
+      ],
+      "kmh": 53.37,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 1969,
+      "ms": 7481,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 560,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        394.56,
+        1.62,
+        -127.52
+      ],
+      "kmh": 53.37,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2235,
+      "ms": 7598,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 560,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        397.88,
+        1.93,
+        -130.11
+      ],
+      "kmh": 60.01,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2235,
+      "ms": 7710,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 560,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        397.88,
+        1.93,
+        -130.11
+      ],
+      "kmh": 60.01,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2502,
+      "ms": 7823,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 550,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        401.56,
+        2.28,
+        -133.01
+      ],
+      "kmh": 66.43,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2502,
+      "ms": 7935,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 550,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        401.56,
+        2.28,
+        -133.01
+      ],
+      "kmh": 66.43,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2502,
+      "ms": 8049,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 550,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        401.56,
+        2.28,
+        -133.01
+      ],
+      "kmh": 66.43,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2769,
+      "ms": 8168,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 550,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        405.59,
+        2.62,
+        -136.23
+      ],
+      "kmh": 72.69,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 2769,
+      "ms": 8285,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 550,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        405.59,
+        2.62,
+        -136.23
+      ],
+      "kmh": 72.69,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3035,
+      "ms": 8401,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 540,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        409.95,
+        2.92,
+        -139.77
+      ],
+      "kmh": 78.81,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3035,
+      "ms": 8517,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 540,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        409.95,
+        2.92,
+        -139.77
+      ],
+      "kmh": 78.81,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3302,
+      "ms": 8633,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 540,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        414.63,
+        3.19,
+        -143.63
+      ],
+      "kmh": 84.77,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3302,
+      "ms": 8750,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 540,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        414.63,
+        3.19,
+        -143.63
+      ],
+      "kmh": 84.77,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3302,
+      "ms": 8865,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 540,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        414.63,
+        3.19,
+        -143.63
+      ],
+      "kmh": 84.77,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3569,
+      "ms": 8984,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 530,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        419.61,
+        3.45,
+        -147.81
+      ],
+      "kmh": 90.54,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3569,
+      "ms": 9100,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 530,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        419.61,
+        3.45,
+        -147.81
+      ],
+      "kmh": 90.54,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3835,
+      "ms": 9216,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 520,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        424.86,
+        3.71,
+        -152.32
+      ],
+      "kmh": 96.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 3835,
+      "ms": 9334,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 520,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        424.86,
+        3.71,
+        -152.32
+      ],
+      "kmh": 96.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4102,
+      "ms": 9448,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 520,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        430.35,
+        3.99,
+        -157.17
+      ],
+      "kmh": 101.4,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4102,
+      "ms": 9569,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 520,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        430.35,
+        3.99,
+        -157.17
+      ],
+      "kmh": 101.4,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4369,
+      "ms": 9686,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 510,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        435.95,
+        4.24,
+        -162.45
+      ],
+      "kmh": 105.67,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4369,
+      "ms": 9802,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 510,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        435.95,
+        4.24,
+        -162.45
+      ],
+      "kmh": 105.67,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4369,
+      "ms": 9917,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 510,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        435.95,
+        4.24,
+        -162.45
+      ],
+      "kmh": 105.67,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4635,
+      "ms": 10033,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 500,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        441.6,
+        4.38,
+        -168.12
+      ],
+      "kmh": 110.49,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4635,
+      "ms": 10150,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 500,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        441.6,
+        4.38,
+        -168.12
+      ],
+      "kmh": 110.49,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4902,
+      "ms": 10267,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 490,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        447.47,
+        4.37,
+        -174.1
+      ],
+      "kmh": 114.6,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 4902,
+      "ms": 10386,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 490,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        447.47,
+        4.37,
+        -174.1
+      ],
+      "kmh": 114.6,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5169,
+      "ms": 10501,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 480,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        453.56,
+        4.29,
+        -180.07
+      ],
+      "kmh": 115.25,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5169,
+      "ms": 10617,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 480,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        453.56,
+        4.29,
+        -180.07
+      ],
+      "kmh": 115.25,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5169,
+      "ms": 10734,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 480,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        453.56,
+        4.29,
+        -180.07
+      ],
+      "kmh": 115.25,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5435,
+      "ms": 10850,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 480,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        459.65,
+        4.3,
+        -185.77
+      ],
+      "kmh": 110.26,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5435,
+      "ms": 10967,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 480,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        459.65,
+        4.3,
+        -185.77
+      ],
+      "kmh": 110.26,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5702,
+      "ms": 11083,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 470,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        465.46,
+        4.35,
+        -191.19
+      ],
+      "kmh": 104.44,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5702,
+      "ms": 11201,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 470,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        465.46,
+        4.35,
+        -191.19
+      ],
+      "kmh": 104.44,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5969,
+      "ms": 11319,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 460,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        470.8,
+        4.35,
+        -196.46
+      ],
+      "kmh": 98.3,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 5969,
+      "ms": 11435,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 460,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        470.8,
+        4.35,
+        -196.46
+      ],
+      "kmh": 98.3,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6235,
+      "ms": 11551,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 450,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        475.72,
+        4.27,
+        -201.49
+      ],
+      "kmh": 92.35,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6235,
+      "ms": 11667,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 450,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        475.72,
+        4.27,
+        -201.49
+      ],
+      "kmh": 92.35,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6235,
+      "ms": 11782,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 450,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        475.72,
+        4.27,
+        -201.49
+      ],
+      "kmh": 92.35,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6502,
+      "ms": 11901,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 450,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        480.46,
+        4.2,
+        -206.08
+      ],
+      "kmh": 86.05,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6502,
+      "ms": 12017,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 450,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        480.46,
+        4.2,
+        -206.08
+      ],
+      "kmh": 86.05,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6769,
+      "ms": 12133,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 440,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        485.19,
+        4.17,
+        -210.36
+      ],
+      "kmh": 88.5,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 6769,
+      "ms": 12249,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 440,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        485.19,
+        4.17,
+        -210.36
+      ],
+      "kmh": 88.5,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7035,
+      "ms": 12368,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 430,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        490.29,
+        4.17,
+        -214.86
+      ],
+      "kmh": 94.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7035,
+      "ms": 12484,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 430,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        490.29,
+        4.17,
+        -214.86
+      ],
+      "kmh": 94.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7035,
+      "ms": 12601,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 430,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        490.29,
+        4.17,
+        -214.86
+      ],
+      "kmh": 94.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7302,
+      "ms": 12715,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 430,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        495.69,
+        4.18,
+        -219.66
+      ],
+      "kmh": 100.28,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7302,
+      "ms": 12832,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 430,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        495.69,
+        4.18,
+        -219.66
+      ],
+      "kmh": 100.28,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7569,
+      "ms": 12947,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 420,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        501.39,
+        4.21,
+        -224.76
+      ],
+      "kmh": 105.8,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7569,
+      "ms": 13059,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 420,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        501.39,
+        4.21,
+        -224.76
+      ],
+      "kmh": 105.8,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7835,
+      "ms": 13171,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 410,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        507.4,
+        4.24,
+        -230.11
+      ],
+      "kmh": 111.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7835,
+      "ms": 13284,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 410,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        507.4,
+        4.24,
+        -230.11
+      ],
+      "kmh": 111.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 7835,
+      "ms": 13397,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 410,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        507.4,
+        4.24,
+        -230.11
+      ],
+      "kmh": 111.11,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8102,
+      "ms": 13515,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 400,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        513.69,
+        4.22,
+        -235.73
+      ],
+      "kmh": 116.26,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8102,
+      "ms": 13630,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 400,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        513.69,
+        4.22,
+        -235.73
+      ],
+      "kmh": 116.26,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8369,
+      "ms": 13748,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 390,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        520.25,
+        4.18,
+        -241.61
+      ],
+      "kmh": 121.22,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8369,
+      "ms": 13865,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 390,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        520.25,
+        4.18,
+        -241.61
+      ],
+      "kmh": 121.22,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8635,
+      "ms": 13983,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 380,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        527.07,
+        4.14,
+        -247.73
+      ],
+      "kmh": 125.97,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8635,
+      "ms": 14097,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 380,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        527.07,
+        4.14,
+        -247.73
+      ],
+      "kmh": 125.97,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8902,
+      "ms": 14213,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 370,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        534.16,
+        4.12,
+        -254.07
+      ],
+      "kmh": 130.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8902,
+      "ms": 14330,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 370,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        534.16,
+        4.12,
+        -254.07
+      ],
+      "kmh": 130.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 8902,
+      "ms": 14441,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 370,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        534.16,
+        4.12,
+        -254.07
+      ],
+      "kmh": 130.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9169,
+      "ms": 14553,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 360,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        541.49,
+        4.1,
+        -260.63
+      ],
+      "kmh": 134.78,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9169,
+      "ms": 14666,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 360,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        541.49,
+        4.1,
+        -260.63
+      ],
+      "kmh": 134.78,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9435,
+      "ms": 14781,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 350,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        549,
+        4.08,
+        -267.44
+      ],
+      "kmh": 138.79,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9435,
+      "ms": 14896,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 350,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        549,
+        4.08,
+        -267.44
+      ],
+      "kmh": 138.79,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9702,
+      "ms": 15013,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 340,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        556.48,
+        4.07,
+        -274.51
+      ],
+      "kmh": 139.04,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9702,
+      "ms": 15131,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 340,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        556.48,
+        4.07,
+        -274.51
+      ],
+      "kmh": 139.04,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9702,
+      "ms": 15248,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 340,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        556.48,
+        4.07,
+        -274.51
+      ],
+      "kmh": 139.04,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9969,
+      "ms": 15364,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 330,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        563.81,
+        4.03,
+        -281.7
+      ],
+      "kmh": 137.18,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 9969,
+      "ms": 15481,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 330,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        563.81,
+        4.03,
+        -281.7
+      ],
+      "kmh": 137.18,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10235,
+      "ms": 15598,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 320,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        570.89,
+        4,
+        -288.71
+      ],
+      "kmh": 131.96,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10235,
+      "ms": 15714,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 320,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        570.89,
+        4,
+        -288.71
+      ],
+      "kmh": 131.96,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10502,
+      "ms": 15831,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 310,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        577.75,
+        3.97,
+        -295.36
+      ],
+      "kmh": 126.17,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10502,
+      "ms": 15948,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 310,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        577.75,
+        3.97,
+        -295.36
+      ],
+      "kmh": 126.17,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10502,
+      "ms": 16068,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 310,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        577.75,
+        3.97,
+        -295.36
+      ],
+      "kmh": 126.17,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10769,
+      "ms": 16182,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 310,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        584.38,
+        3.95,
+        -301.59
+      ],
+      "kmh": 119.96,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 10769,
+      "ms": 16300,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 310,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        584.38,
+        3.95,
+        -301.59
+      ],
+      "kmh": 119.96,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11035,
+      "ms": 16415,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 300,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        590.76,
+        3.93,
+        -307.43
+      ],
+      "kmh": 113.74,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11035,
+      "ms": 16532,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 300,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        590.76,
+        3.93,
+        -307.43
+      ],
+      "kmh": 113.74,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11302,
+      "ms": 16650,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 290,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        596.83,
+        3.92,
+        -312.89
+      ],
+      "kmh": 107.3,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11302,
+      "ms": 16767,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 290,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        596.83,
+        3.92,
+        -312.89
+      ],
+      "kmh": 107.3,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11569,
+      "ms": 16884,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 280,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        602.61,
+        3.91,
+        -317.97
+      ],
+      "kmh": 100.8,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11569,
+      "ms": 16998,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 280,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        602.61,
+        3.91,
+        -317.97
+      ],
+      "kmh": 100.8,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11569,
+      "ms": 17117,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 280,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        602.61,
+        3.91,
+        -317.97
+      ],
+      "kmh": 100.8,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11835,
+      "ms": 17250,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 270,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        608.13,
+        3.9,
+        -322.6
+      ],
+      "kmh": 94.2,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 11835,
+      "ms": 17366,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 270,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        608.13,
+        3.9,
+        -322.6
+      ],
+      "kmh": 94.2,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12102,
+      "ms": 17484,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 270,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        613.48,
+        3.9,
+        -326.66
+      ],
+      "kmh": 87.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12102,
+      "ms": 17599,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 270,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        613.48,
+        3.9,
+        -326.66
+      ],
+      "kmh": 87.48,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12369,
+      "ms": 17716,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 260,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        618.65,
+        3.94,
+        -330.1
+      ],
+      "kmh": 80.68,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12369,
+      "ms": 17832,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 260,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        618.65,
+        3.94,
+        -330.1
+      ],
+      "kmh": 80.68,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12635,
+      "ms": 17949,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 260,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        623.58,
+        4.03,
+        -332.96
+      ],
+      "kmh": 73.77,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12635,
+      "ms": 18070,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 260,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        623.58,
+        4.03,
+        -332.96
+      ],
+      "kmh": 73.77,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12635,
+      "ms": 18184,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 260,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        623.58,
+        4.03,
+        -332.96
+      ],
+      "kmh": 73.77,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12902,
+      "ms": 18300,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 250,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        628.11,
+        4.13,
+        -335.49
+      ],
+      "kmh": 66.78,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 12902,
+      "ms": 18416,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 250,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        628.11,
+        4.13,
+        -335.49
+      ],
+      "kmh": 66.78,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13169,
+      "ms": 18532,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 250,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        632.02,
+        4.23,
+        -338.05
+      ],
+      "kmh": 59.76,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13169,
+      "ms": 18649,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 250,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        632.02,
+        4.23,
+        -338.05
+      ],
+      "kmh": 59.76,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13435,
+      "ms": 18765,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 240,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        635.21,
+        4.28,
+        -340.69
+      ],
+      "kmh": 52.63,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13435,
+      "ms": 18881,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 240,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        635.21,
+        4.28,
+        -340.69
+      ],
+      "kmh": 52.63,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13435,
+      "ms": 18999,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 240,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        635.21,
+        4.28,
+        -340.69
+      ],
+      "kmh": 52.63,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13702,
+      "ms": 19116,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 240,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        637.81,
+        4.29,
+        -343.38
+      ],
+      "kmh": 50.57,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13702,
+      "ms": 19231,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 240,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        637.81,
+        4.29,
+        -343.38
+      ],
+      "kmh": 50.57,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13969,
+      "ms": 19349,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 230,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        640.38,
+        4.25,
+        -346.47
+      ],
+      "kmh": 57.67,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 13969,
+      "ms": 19464,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 230,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        640.38,
+        4.25,
+        -346.47
+      ],
+      "kmh": 57.67,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14235,
+      "ms": 19580,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 230,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        643.23,
+        4.22,
+        -350.02
+      ],
+      "kmh": 64.93,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14235,
+      "ms": 19697,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 230,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        643.23,
+        4.22,
+        -350.02
+      ],
+      "kmh": 64.93,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14502,
+      "ms": 19815,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 220,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        646.46,
+        4.17,
+        -353.75
+      ],
+      "kmh": 67.6,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14502,
+      "ms": 19932,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 220,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        646.46,
+        4.17,
+        -353.75
+      ],
+      "kmh": 67.6,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14502,
+      "ms": 20049,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 220,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        646.46,
+        4.17,
+        -353.75
+      ],
+      "kmh": 67.6,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14769,
+      "ms": 20165,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 220,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        650.07,
+        4.18,
+        -357.5
+      ],
+      "kmh": 73.46,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 14769,
+      "ms": 20282,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 220,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        650.07,
+        4.18,
+        -357.5
+      ],
+      "kmh": 73.46,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15035,
+      "ms": 20398,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 210,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        654,
+        4.19,
+        -361.51
+      ],
+      "kmh": 76.81,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15035,
+      "ms": 20515,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 210,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        654,
+        4.19,
+        -361.51
+      ],
+      "kmh": 76.81,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15302,
+      "ms": 20632,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 210,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        657.74,
+        4.18,
+        -365.7
+      ],
+      "kmh": 73.83,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15302,
+      "ms": 20750,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 210,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        657.74,
+        4.18,
+        -365.7
+      ],
+      "kmh": 73.83,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15302,
+      "ms": 20865,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 210,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        657.74,
+        4.18,
+        -365.7
+      ],
+      "kmh": 73.83,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15569,
+      "ms": 20983,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 200,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        661.07,
+        4.16,
+        -369.91
+      ],
+      "kmh": 73.56,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15569,
+      "ms": 21099,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 200,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        661.07,
+        4.16,
+        -369.91
+      ],
+      "kmh": 73.56,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15835,
+      "ms": 21215,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 200,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        664.52,
+        4.15,
+        -374.31
+      ],
+      "kmh": 76.38,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 15835,
+      "ms": 21331,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 200,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        664.52,
+        4.15,
+        -374.31
+      ],
+      "kmh": 76.38,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16102,
+      "ms": 21447,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 190,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        668.17,
+        4.13,
+        -378.59
+      ],
+      "kmh": 76.26,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16102,
+      "ms": 21560,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 190,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        668.17,
+        4.13,
+        -378.59
+      ],
+      "kmh": 76.26,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16102,
+      "ms": 21671,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 190,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        668.17,
+        4.13,
+        -378.59
+      ],
+      "kmh": 76.26,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16369,
+      "ms": 21785,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 180,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        672.17,
+        4.14,
+        -382.93
+      ],
+      "kmh": 82.68,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16369,
+      "ms": 21899,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 180,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        672.17,
+        4.14,
+        -382.93
+      ],
+      "kmh": 82.68,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16635,
+      "ms": 22014,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 180,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        676.63,
+        4.19,
+        -387.47
+      ],
+      "kmh": 88.78,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16635,
+      "ms": 22125,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 180,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        676.63,
+        4.19,
+        -387.47
+      ],
+      "kmh": 88.78,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16902,
+      "ms": 22237,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 170,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        681.55,
+        4.33,
+        -392.17
+      ],
+      "kmh": 94.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16902,
+      "ms": 22350,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 170,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        681.55,
+        4.33,
+        -392.17
+      ],
+      "kmh": 94.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 16902,
+      "ms": 22465,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 170,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        681.55,
+        4.33,
+        -392.17
+      ],
+      "kmh": 94.51,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 17169,
+      "ms": 22581,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 160,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        686.86,
+        4.55,
+        -397.04
+      ],
+      "kmh": 99.96,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 17169,
+      "ms": 22696,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 160,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        686.86,
+        4.55,
+        -397.04
+      ],
+      "kmh": 99.96,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    },
+    {
+      "t": 17435,
+      "ms": 22814,
+      "place": {
+        "current": "尖東海旁",
+        "metres": 160,
+        "next": "科學館道",
+        "target_m": 974
+      },
+      "pos": [
+        692.52,
+        4.71,
+        -402.14
+      ],
+      "kmh": 105.3,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "valid": false
+    }
+  ],
+  "anchors": [
+    {
+      "file": "after-0.png",
+      "min": 1169,
+      "max": 1169
+    },
+    {
+      "file": "after-1.png",
+      "min": 17435,
+      "max": 17435
+    }
+  ],
+  "scene": [
+    "f60380888aa8636421f082a6b8d6a7da19ba7a20",
+    "TRK-16",
+    "gt",
+    false,
+    "night"
+  ],
+  "directions": [
+    {
+      "name": "尖東海旁",
+      "t": 0,
+      "kmh": 0,
+      "next": "科學館道"
+    }
+  ]
+}

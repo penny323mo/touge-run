@@ -1,0 +1,41 @@
+{
+  "commit": "f60380888aa8636421f082a6b8d6a7da19ba7a20",
+  "checks": {
+    "t1_unit": 315,
+    "t2_chase": 1,
+    "t2_corner_exits": 48,
+    "t2_drift": 1,
+    "t2_easy": 1,
+    "t2_lead": 1,
+    "t2_menu": 1,
+    "t2_online": 1,
+    "t2_race": 1,
+    "t2_rail": 24,
+    "t2_rally": 1,
+    "t2_scene": 17,
+    "t2_series": 1,
+    "t2_track": 50,
+    "t2_traffic": 1,
+    "t2_versus": 1
+  },
+  "total": 465,
+  "import_clean": true,
+  "engine_error_count_t2": 0,
+  "package_update": 10,
+  "checks_web": [
+    "PASS compressed pack, identity pack, 404, JSON and unrelated origin",
+    "PASS menu, deep links, changes, save data, cancellation, 443, version isolation, network failure and retry",
+    "PASS exact bytes, 40 reads, large blocks, partial tail, cancellation, bounded reads, source error and fresh retry",
+    "PASS exact match 41 optional packs, only course_trk16 and pack index changed"
+  ],
+  "gdpc_files_matched": 41,
+  "release_game": "a334af0c69867546df03349d62ac30f7763a873965af2561d7f817789b29be23",
+  "build_sha256": "fef7ec2a0ae557a636c0490c9186b5bbc0c682a1b769f4c01155241c47bf3e2c",
+  "previous_runtime": "g_f6b8f12a_1798832769603853000",
+  "listed_files": 513,
+  "total_bytes": 828100330,
+  "film_sha256": "43250d6f29ff14b38bf18690257a3a25328fe2fdd15111e29a429d92cec758c1",
+  "film_bytes": 33913032,
+  "web_film_sha256": "8149fb5aacb31e29a08f932466b0df34b338d7b77b726cb5ab4c133f8639ea3d",
+  "web_film_bytes": 20336687
+}

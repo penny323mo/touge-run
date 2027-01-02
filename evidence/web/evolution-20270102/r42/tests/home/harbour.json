@@ -1,0 +1,49 @@
+{
+  "engine": "27.2",
+  "screen": {
+    "width": 844,
+    "height": 390
+  },
+  "sha": "934eb320dee8775c75017c6cae4b3f2abb115415fb67198109c645512125beca",
+  "packs": [
+    [
+      "g_77cf8a2a_1798872464451468000.pck",
+      200
+    ],
+    [
+      "course_trk16.pck",
+      200
+    ],
+    [
+      "city.pck",
+      200
+    ]
+  ],
+  "sample": {
+    "track": "TRK-16",
+    "car": "gt",
+    "game": "2027-01-02T06:47:44Z",
+    "valid": true,
+    "speed": 43.98,
+    "hits": 0,
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "marks": {
+      "menu": 8,
+      "engine": 720,
+      "showroom": 1424,
+      "selected": 1524,
+      "packs": 2466,
+      "scene": 2602,
+      "built": 2933,
+      "warmed": 4631,
+      "driving": 7632
+    }
+  },
+  "errors": []
+}

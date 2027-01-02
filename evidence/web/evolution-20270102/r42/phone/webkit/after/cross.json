@@ -1,0 +1,79 @@
+{
+  "key": "cross",
+  "role": "after",
+  "query": "?track=TRK-16&car=gt&ghost=0&lang=zh&time=day&weather=clear&s=498",
+  "engine": "webkit",
+  "version": "27.2",
+  "viewport": {
+    "width": 568,
+    "height": 320
+  },
+  "errors": [],
+  "packs": [
+    [
+      "course_trk16.pck",
+      200
+    ]
+  ],
+  "frame": {
+    "track": "TRK-16",
+    "car": "gt",
+    "reverse": false,
+    "revision": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+    "telemetry": {
+      "boost": false,
+      "drift_state": "GRIP",
+      "forward_speed_mps": 0,
+      "lateral_speed_mps": 0,
+      "on_ground": true,
+      "pos": [
+        456.53,
+        4.27,
+        -183.06
+      ],
+      "resets": 1,
+      "slip_angle_deg": 0,
+      "speed_kmh": 0,
+      "wall_hits": 0,
+      "yaw_rate": 0
+    },
+    "quality": {
+      "fx": true,
+      "glow": false,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": false
+    },
+    "race": {
+      "countdown": 0,
+      "final_ms": 1257,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 1257,
+      "valid": false
+    },
+    "place": {
+      "current": "尖東海旁",
+      "metres": 480,
+      "next": "科學館道",
+      "target_m": 974
+    },
+    "cue": {},
+    "line": true,
+    "weather": {
+      "lamp_sources": 0,
+      "rain": false,
+      "sheltered": false,
+      "street_mist": 0,
+      "street_tail": 0,
+      "time": "day"
+    },
+    "size": [
+      1704,
+      960
+    ]
+  }
+}

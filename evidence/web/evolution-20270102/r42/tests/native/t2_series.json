@@ -1,0 +1,198 @@
+{
+  "failures": [],
+  "laps": [
+    {
+      "exits": 0,
+      "hits": 0,
+      "links": 0,
+      "peak": 151,
+      "result": {
+        "awarded": false,
+        "best_ms": 82749,
+        "final_ms": 82749,
+        "goal": "零撞欄、零重置",
+        "group": 0,
+        "passed": true,
+        "reason": "",
+        "round": 1
+      },
+      "reverse": false,
+      "track": "TRK-01"
+    },
+    {
+      "exits": 0,
+      "hits": 0,
+      "links": 0,
+      "peak": 126,
+      "result": {
+        "awarded": false,
+        "best_ms": 69516,
+        "final_ms": 69516,
+        "goal": "全程不超過 130 km/h",
+        "group": 0,
+        "passed": true,
+        "reason": "",
+        "round": 2
+      },
+      "reverse": true,
+      "track": "TRK-03"
+    },
+    {
+      "exits": 0,
+      "hits": 0,
+      "links": 0,
+      "peak": 152,
+      "result": {
+        "awarded": true,
+        "best_ms": 62866,
+        "final_ms": 62866,
+        "goal": "85 秒內完成",
+        "group": 0,
+        "passed": true,
+        "reason": "",
+        "roads": [
+          "TRK-01",
+          "TRK-03",
+          "TRK-06"
+        ],
+        "round": 3,
+        "stage_bests": [
+          82749,
+          69516,
+          62866
+        ]
+      },
+      "reverse": false,
+      "track": "TRK-06"
+    },
+    {
+      "exits": 0,
+      "hits": 0,
+      "links": 0,
+      "peak": 138,
+      "result": {
+        "awarded": false,
+        "best_ms": 79449,
+        "final_ms": 79449,
+        "goal": "95 秒內完成",
+        "group": 1,
+        "passed": true,
+        "reason": "",
+        "round": 1
+      },
+      "reverse": true,
+      "track": "TRK-05"
+    },
+    {
+      "exits": 0,
+      "hits": 0,
+      "links": 0,
+      "peak": 152,
+      "result": {
+        "awarded": false,
+        "best_ms": 65116,
+        "final_ms": 65116,
+        "goal": "零撞欄、零重置",
+        "group": 1,
+        "passed": true,
+        "reason": "",
+        "round": 2
+      },
+      "reverse": false,
+      "track": "TRK-07"
+    },
+    {
+      "exits": 0,
+      "hits": 0,
+      "links": 0,
+      "peak": 151,
+      "result": {
+        "awarded": true,
+        "best_ms": 66783,
+        "final_ms": 66783,
+        "goal": "全程保持領先",
+        "group": 1,
+        "passed": true,
+        "reason": "",
+        "roads": [
+          "TRK-05",
+          "TRK-07",
+          "TRK-02"
+        ],
+        "round": 3,
+        "stage_bests": [
+          79449,
+          65116,
+          66783
+        ]
+      },
+      "reverse": false,
+      "track": "TRK-02"
+    },
+    {
+      "exits": 8,
+      "hits": 0,
+      "links": 8,
+      "peak": 138,
+      "result": {
+        "awarded": false,
+        "best_ms": 79449,
+        "final_ms": 79449,
+        "goal": "連續過 2 組彎",
+        "group": 2,
+        "passed": true,
+        "reason": "",
+        "round": 1
+      },
+      "reverse": true,
+      "track": "TRK-05"
+    },
+    {
+      "exits": 7,
+      "hits": 0,
+      "links": 7,
+      "peak": 151,
+      "result": {
+        "awarded": false,
+        "best_ms": 65516,
+        "final_ms": 65516,
+        "goal": "雨戰  /  穩過 3 組彎",
+        "group": 2,
+        "passed": true,
+        "reason": "",
+        "round": 2
+      },
+      "reverse": false,
+      "track": "TRK-07"
+    },
+    {
+      "exits": 0,
+      "hits": 0,
+      "links": 0,
+      "peak": 150,
+      "result": {
+        "awarded": true,
+        "best_ms": 64666,
+        "final_ms": 64666,
+        "goal": "全程保持領先",
+        "group": 2,
+        "passed": true,
+        "reason": "",
+        "roads": [
+          "TRK-05",
+          "TRK-07",
+          "TRK-14"
+        ],
+        "round": 3,
+        "stage_bests": [
+          79449,
+          65516,
+          64666
+        ]
+      },
+      "reverse": false,
+      "track": "TRK-14"
+    }
+  ],
+  "pass": true
+}

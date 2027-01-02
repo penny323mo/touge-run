@@ -1,0 +1,98 @@
+{
+  "webkit": {
+    "order": [
+      "a1",
+      "b1",
+      "b2",
+      "a2"
+    ],
+    "medians": {
+      "a": {
+        "avg": 60.0,
+        "low1": 45.865,
+        "p95": 20.0,
+        "p99": 21.0,
+        "host_busy_mean_pct": 57.635,
+        "go": 7169.5
+      },
+      "b": {
+        "avg": 60.0,
+        "low1": 45.795,
+        "p95": 20.0,
+        "p99": 21.0,
+        "host_busy_mean_pct": 58.42,
+        "go": 7248.0
+      }
+    },
+    "matched_deltas": {
+      "1": {
+        "low1_percent": -1.638,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "navigation_ms": -109
+      },
+      "2": {
+        "low1_percent": 1.368,
+        "p95_ms": 0,
+        "p99_ms": 0,
+        "navigation_ms": 266
+      }
+    },
+    "stalls_over_50ms": {
+      "a1": [],
+      "b1": [],
+      "b2": [],
+      "a2": []
+    },
+    "nearby_in_separate_runs": [],
+    "investigate": []
+  },
+  "chromium": {
+    "order": [
+      "b1",
+      "a1",
+      "a2",
+      "b2"
+    ],
+    "medians": {
+      "a": {
+        "avg": 60.0,
+        "low1": 48.68,
+        "p95": 18.8,
+        "p99": 19.95,
+        "host_busy_mean_pct": 61.16,
+        "go": 7919.25
+      },
+      "b": {
+        "avg": 60.0,
+        "low1": 49.075,
+        "p95": 18.75,
+        "p99": 19.8,
+        "host_busy_mean_pct": 54.42,
+        "go": 7966.9
+      }
+    },
+    "matched_deltas": {
+      "1": {
+        "low1_percent": -0.448,
+        "p95_ms": 0.0,
+        "p99_ms": 0.1,
+        "navigation_ms": 93.9
+      },
+      "2": {
+        "low1_percent": 2.092,
+        "p95_ms": -0.1,
+        "p99_ms": -0.4,
+        "navigation_ms": 1.4
+      }
+    },
+    "stalls_over_50ms": {
+      "b1": [],
+      "a1": [],
+      "a2": [],
+      "b2": []
+    },
+    "nearby_in_separate_runs": [],
+    "investigate": []
+  }
+}

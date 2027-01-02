@@ -1,0 +1,1195 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 844,
+      "height": 780,
+      "r_frame_rate": "60/1",
+      "duration": "6.000000",
+      "nb_frames": "360"
+    }
+  ],
+  "sha256": "157c825fd19393b6eea522f06d6f25a868c014292e90a4043a3a4aac1ab41eb6",
+  "top": "18da36cb2a12e69aadf558539764ee999f0de86f",
+  "bottom": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+  "aligned": [
+    {
+      "index": 162,
+      "video_s": 2.7,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0192.png",
+          "sha256": "6033785afe773a6d1ff2ab3cf9a5c880f9e20e6ad8e36d1755cbf5c5b66aca22",
+          "race_ms": 4956.67,
+          "nearest_telemetry_ms": 4902,
+          "kmh": 114.6,
+          "telemetry_distance_ms": 8.0
+        },
+        {
+          "side": "candidate",
+          "source": "frame0184.png",
+          "sha256": "6215b9d8838b453225e148874f0fac53a0e3661dfa1e4f5bc0d94e5c846ee727",
+          "race_ms": 4956.6,
+          "nearest_telemetry_ms": 4781,
+          "kmh": 113.38,
+          "telemetry_distance_ms": 6.05
+        }
+      ]
+    },
+    {
+      "index": 168,
+      "video_s": 2.8,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0198.png",
+          "sha256": "225dd058b36c59cbc40536eabc43fc3804ba9a61902ca15c94e1d7d9e3745348",
+          "race_ms": 5056.67,
+          "nearest_telemetry_ms": 4902,
+          "kmh": 114.6,
+          "telemetry_distance_ms": 7.8
+        },
+        {
+          "side": "candidate",
+          "source": "frame0190.png",
+          "sha256": "ccf7abd986003d0f0b4296e40f6cdc3f282c5a3d85739654662b78fd0cbf4a82",
+          "race_ms": 5056.59,
+          "nearest_telemetry_ms": 4781,
+          "kmh": 113.38,
+          "telemetry_distance_ms": 16.84
+        }
+      ]
+    },
+    {
+      "index": 174,
+      "video_s": 2.9,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0204.png",
+          "sha256": "fa058221610fbe36e6fc940a71195db0cbb3d620e6228aabf3a7f4fea5805a55",
+          "race_ms": 5156.67,
+          "nearest_telemetry_ms": 4902,
+          "kmh": 114.6,
+          "telemetry_distance_ms": 16.79
+        },
+        {
+          "side": "candidate",
+          "source": "frame0196.png",
+          "sha256": "41984fae52a3ce7b163da1e9695ac1da2f2fcd9915e4db21f3ef93301674afa4",
+          "race_ms": 5156.59,
+          "nearest_telemetry_ms": 5047,
+          "kmh": 115.18,
+          "telemetry_distance_ms": 2.94
+        }
+      ]
+    },
+    {
+      "index": 180,
+      "video_s": 3.0,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0210.png",
+          "sha256": "f15edcd033212adefa8be385a9adb15257b3e989cfa8abe1533c8343baa27cda",
+          "race_ms": 5256.66,
+          "nearest_telemetry_ms": 5169,
+          "kmh": 115.25,
+          "telemetry_distance_ms": 1.29
+        },
+        {
+          "side": "candidate",
+          "source": "frame0202.png",
+          "sha256": "51aa444625b9adde9cf6604a07baf7ed99b770330a61f314bb93a3629636095d",
+          "race_ms": 5256.59,
+          "nearest_telemetry_ms": 5047,
+          "kmh": 115.18,
+          "telemetry_distance_ms": 10.66
+        }
+      ]
+    },
+    {
+      "index": 186,
+      "video_s": 3.1,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0216.png",
+          "sha256": "b1835caa9c789229f837e071749eedc386d6d9c9f831b62931f1c7c3f4225273",
+          "race_ms": 5356.66,
+          "nearest_telemetry_ms": 5169,
+          "kmh": 115.25,
+          "telemetry_distance_ms": 13.52
+        },
+        {
+          "side": "candidate",
+          "source": "frame0208.png",
+          "sha256": "1f28c9179f65ae335a7160bc868c64411c7db404afc05122d9deba6444649ded",
+          "race_ms": 5356.58,
+          "nearest_telemetry_ms": 5314,
+          "kmh": 112.61,
+          "telemetry_distance_ms": 9.43
+        }
+      ]
+    },
+    {
+      "index": 192,
+      "video_s": 3.2,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0222.png",
+          "sha256": "71ead8c7f3c3439c2614ceaba388dc57c54cbc97b90068d56af8d837bd2870f6",
+          "race_ms": 5456.66,
+          "nearest_telemetry_ms": 5436,
+          "kmh": 110.26,
+          "telemetry_distance_ms": 6.28
+        },
+        {
+          "side": "candidate",
+          "source": "frame0214.png",
+          "sha256": "302f454231b83c82001293ee89a8700c4beb4a1a0c375eac0bba3f3536c13e94",
+          "race_ms": 5456.58,
+          "nearest_telemetry_ms": 5314,
+          "kmh": 112.61,
+          "telemetry_distance_ms": 7.17
+        }
+      ]
+    },
+    {
+      "index": 198,
+      "video_s": 3.3,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0228.png",
+          "sha256": "a208369b12cb8eb331845c0f18bdd53f660d07febd32a9ead7165639c17e02bf",
+          "race_ms": 5556.65,
+          "nearest_telemetry_ms": 5436,
+          "kmh": 110.26,
+          "telemetry_distance_ms": 11.12
+        },
+        {
+          "side": "candidate",
+          "source": "frame0220.png",
+          "sha256": "1f429150d8567940763c85ae939d4861f4df4307723a466b0901b15570758793",
+          "race_ms": 5556.57,
+          "nearest_telemetry_ms": 5314,
+          "kmh": 112.61,
+          "telemetry_distance_ms": 18.32
+        }
+      ]
+    },
+    {
+      "index": 204,
+      "video_s": 3.4,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0234.png",
+          "sha256": "42b51f293c1b25e461e9bc4b49f7872b331a5d027cf267944767eb14f734a1be",
+          "race_ms": 5656.65,
+          "nearest_telemetry_ms": 5436,
+          "kmh": 110.26,
+          "telemetry_distance_ms": 15.17
+        },
+        {
+          "side": "candidate",
+          "source": "frame0226.png",
+          "sha256": "9f11e193cdf2dc5dd7635fc0107b31c53f9cda9a0302f7b6a21bef7fb9d5f252",
+          "race_ms": 5656.57,
+          "nearest_telemetry_ms": 5581,
+          "kmh": 107.07,
+          "telemetry_distance_ms": 1.08
+        }
+      ]
+    },
+    {
+      "index": 210,
+      "video_s": 3.5,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0240.png",
+          "sha256": "48e0bdd406a7f02268a75d800c414ae9566a582079f92ae063c9874d334b7baa",
+          "race_ms": 5756.64,
+          "nearest_telemetry_ms": 5702,
+          "kmh": 104.44,
+          "telemetry_distance_ms": 0.37
+        },
+        {
+          "side": "candidate",
+          "source": "frame0232.png",
+          "sha256": "e68b204a092ae8d590a8677a0b88a0c8817f2bb0a3008da31283cdf83f09d61c",
+          "race_ms": 5756.57,
+          "nearest_telemetry_ms": 5581,
+          "kmh": 107.07,
+          "telemetry_distance_ms": 16.68
+        }
+      ]
+    },
+    {
+      "index": 216,
+      "video_s": 3.6,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0246.png",
+          "sha256": "ae8e4b82966b6bf797ab6032c93785866808f1234486f3e60dda9bd25b44f201",
+          "race_ms": 5856.64,
+          "nearest_telemetry_ms": 5702,
+          "kmh": 104.44,
+          "telemetry_distance_ms": 14.14
+        },
+        {
+          "side": "candidate",
+          "source": "frame0238.png",
+          "sha256": "5e7c7581da945e3ff9c98c50bdc904b2c4645e9dea427b2fa2f4b22b16e7a59c",
+          "race_ms": 5856.56,
+          "nearest_telemetry_ms": 5847,
+          "kmh": 101,
+          "telemetry_distance_ms": 5.11
+        }
+      ]
+    },
+    {
+      "index": 222,
+      "video_s": 3.7,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0252.png",
+          "sha256": "a6e80883c80bd166cbdbcbf6113221b5f1ddf09d48d9014d7d657d767d0d63ad",
+          "race_ms": 5956.64,
+          "nearest_telemetry_ms": 5702,
+          "kmh": 104.44,
+          "telemetry_distance_ms": 11.46
+        },
+        {
+          "side": "candidate",
+          "source": "frame0244.png",
+          "sha256": "fac2f8d23209198c9500fc908614f675252972fbe01cbf86a8bb1d1b612b7320",
+          "race_ms": 5956.56,
+          "nearest_telemetry_ms": 5847,
+          "kmh": 101,
+          "telemetry_distance_ms": 9.09
+        }
+      ]
+    },
+    {
+      "index": 228,
+      "video_s": 3.8,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0258.png",
+          "sha256": "9b6ab7ecd324dc668a506166a19c8e3651c91ee16792a1daa506d146cee8b056",
+          "race_ms": 6056.63,
+          "nearest_telemetry_ms": 5969,
+          "kmh": 98.3,
+          "telemetry_distance_ms": 0.46
+        },
+        {
+          "side": "candidate",
+          "source": "frame0250.png",
+          "sha256": "3bd72b0ccc31c09485667c5590403c752354dce462847ebbce24532de47f9759",
+          "race_ms": 6056.55,
+          "nearest_telemetry_ms": 5847,
+          "kmh": 101,
+          "telemetry_distance_ms": 16.3
+        }
+      ]
+    },
+    {
+      "index": 234,
+      "video_s": 3.9,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0264.png",
+          "sha256": "a37127124dac7f93caa5e6baec4ab07a828982491629d35323708e1c9b51b6e7",
+          "race_ms": 6156.63,
+          "nearest_telemetry_ms": 5969,
+          "kmh": 98.3,
+          "telemetry_distance_ms": 16.55
+        },
+        {
+          "side": "candidate",
+          "source": "frame0256.png",
+          "sha256": "748afbf4c594ee95eb93829ec95e56f425b1f9e158b7ce82932ba7471fb09603",
+          "race_ms": 6156.55,
+          "nearest_telemetry_ms": 6114,
+          "kmh": 94.97,
+          "telemetry_distance_ms": 1.7
+        }
+      ]
+    },
+    {
+      "index": 237,
+      "video_s": 3.95,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0267.png",
+          "sha256": "0d04ec2e3c7b971b9ca524018caf886f63eb0b0c5f21b936ae20ba352f96cf72",
+          "race_ms": 6206.62,
+          "nearest_telemetry_ms": 5969,
+          "kmh": 98.3,
+          "telemetry_distance_ms": 5.85
+        },
+        {
+          "side": "candidate",
+          "source": "frame0259.png",
+          "sha256": "872844ec0dd68feca6cec371bfa088e3c7400319269325cf0c755ee41a6e2e87",
+          "race_ms": 6206.55,
+          "nearest_telemetry_ms": 6114,
+          "kmh": 94.97,
+          "telemetry_distance_ms": 8.4
+        }
+      ]
+    },
+    {
+      "index": 240,
+      "video_s": 4.0,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0270.png",
+          "sha256": "10bf494b95035e7000bbaa16814188995576ce7b8daf5f0a0a85c3699d924252",
+          "race_ms": 6256.62,
+          "nearest_telemetry_ms": 6236,
+          "kmh": 92.35,
+          "telemetry_distance_ms": 5.25
+        },
+        {
+          "side": "candidate",
+          "source": "frame0262.png",
+          "sha256": "7c70f77f154a53fe058a8c6c4d446942fb34e35c69e46a607310e4f7f054dc09",
+          "race_ms": 6256.55,
+          "nearest_telemetry_ms": 6114,
+          "kmh": 94.97,
+          "telemetry_distance_ms": 17.8
+        }
+      ]
+    },
+    {
+      "index": 243,
+      "video_s": 4.05,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0273.png",
+          "sha256": "a40983662aeed92ad1453e15f6c0cc6ac0ee1ccacac07bc0a5d1fc2d8462e4ce",
+          "race_ms": 6306.62,
+          "nearest_telemetry_ms": 6236,
+          "kmh": 92.35,
+          "telemetry_distance_ms": 15.95
+        },
+        {
+          "side": "candidate",
+          "source": "frame0265.png",
+          "sha256": "0f97a31de15683af079aac24e2ed5fb663bdcb618843a127dde288b9adec06ed",
+          "race_ms": 6306.54,
+          "nearest_telemetry_ms": 6114,
+          "kmh": 94.97,
+          "telemetry_distance_ms": 6.81
+        }
+      ]
+    },
+    {
+      "index": 246,
+      "video_s": 4.1,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0276.png",
+          "sha256": "884d2c9983386407fd8a3c5986ee06a13ba07861c8792561a09fb32fdf48d761",
+          "race_ms": 6356.62,
+          "nearest_telemetry_ms": 6236,
+          "kmh": 92.35,
+          "telemetry_distance_ms": 9.76
+        },
+        {
+          "side": "candidate",
+          "source": "frame0268.png",
+          "sha256": "3186ce4e14fa9b5193f05d9f4a6c51a4f11bbae1894983293fbf8ba6dc512ab1",
+          "race_ms": 6356.54,
+          "nearest_telemetry_ms": 6114,
+          "kmh": 94.97,
+          "telemetry_distance_ms": 5.29
+        }
+      ]
+    },
+    {
+      "index": 249,
+      "video_s": 4.15,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0279.png",
+          "sha256": "7494da104aa474c0c7f33a4abd9f42ca9fbb78c7c8dbe3a664f8118b14335e78",
+          "race_ms": 6406.62,
+          "nearest_telemetry_ms": 6236,
+          "kmh": 92.35,
+          "telemetry_distance_ms": 3.54
+        },
+        {
+          "side": "candidate",
+          "source": "frame0271.png",
+          "sha256": "c9daeee7d4d421490305216812886690b1981b49a88463fc3b25295871ca0c0d",
+          "race_ms": 6406.54,
+          "nearest_telemetry_ms": 6381,
+          "kmh": 88.79,
+          "telemetry_distance_ms": 17.39
+        }
+      ]
+    },
+    {
+      "index": 252,
+      "video_s": 4.2,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0282.png",
+          "sha256": "3633c0b19b5aa66f711fd065c8301481e088d0d00199cb7bdce9b75fe71862a5",
+          "race_ms": 6456.61,
+          "nearest_telemetry_ms": 6236,
+          "kmh": 92.35,
+          "telemetry_distance_ms": 10.34
+        },
+        {
+          "side": "candidate",
+          "source": "frame0274.png",
+          "sha256": "e957ecf089ed6fd84f9357490cf7c59f859e471b3797f5ef379f089017239609",
+          "race_ms": 6456.54,
+          "nearest_telemetry_ms": 6381,
+          "kmh": 88.79,
+          "telemetry_distance_ms": 11.31
+        }
+      ]
+    },
+    {
+      "index": 255,
+      "video_s": 4.25,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0285.png",
+          "sha256": "b1fc6cb9fd6c078708b5bf926e1e22fc222ac92fbab8882931503145eea99f84",
+          "race_ms": 6506.61,
+          "nearest_telemetry_ms": 6502,
+          "kmh": 86.05,
+          "telemetry_distance_ms": 17.06
+        },
+        {
+          "side": "candidate",
+          "source": "frame0277.png",
+          "sha256": "3acac8ff56257d54b64bcba840e8c3f5b7e36341c978e259841d75b98c5a7c04",
+          "race_ms": 6506.54,
+          "nearest_telemetry_ms": 6381,
+          "kmh": 88.79,
+          "telemetry_distance_ms": 6.31
+        }
+      ]
+    },
+    {
+      "index": 258,
+      "video_s": 4.3,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0288.png",
+          "sha256": "cade103551ce6b576e6387f63f49397993436356ac6009db293c2c82c4681e69",
+          "race_ms": 6556.61,
+          "nearest_telemetry_ms": 6502,
+          "kmh": 86.05,
+          "telemetry_distance_ms": 7.86
+        },
+        {
+          "side": "candidate",
+          "source": "frame0280.png",
+          "sha256": "f3ae6cd5a77daefefe922f9dfc8c97b22cfdf30f3f4acb7e38e91c117b7e7252",
+          "race_ms": 6556.53,
+          "nearest_telemetry_ms": 6381,
+          "kmh": 88.79,
+          "telemetry_distance_ms": 5.78
+        }
+      ]
+    },
+    {
+      "index": 261,
+      "video_s": 4.35,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0291.png",
+          "sha256": "de6043e401a73d7addf4fd04c07174e6eda8176693778219919285a8fb83a9ac",
+          "race_ms": 6606.61,
+          "nearest_telemetry_ms": 6502,
+          "kmh": 86.05,
+          "telemetry_distance_ms": 4.03
+        },
+        {
+          "side": "candidate",
+          "source": "frame0283.png",
+          "sha256": "ac5cce222a4e0f74312a783a876f3b73775b79bf3a6533649883459d51b4066a",
+          "race_ms": 6606.53,
+          "nearest_telemetry_ms": 6381,
+          "kmh": 88.79,
+          "telemetry_distance_ms": 16.58
+        }
+      ]
+    },
+    {
+      "index": 264,
+      "video_s": 4.4,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0294.png",
+          "sha256": "39346a3e51af753aeaeb865fd5025197f8dfe036e108caff3b9add4b56aeb4f7",
+          "race_ms": 6656.61,
+          "nearest_telemetry_ms": 6502,
+          "kmh": 86.05,
+          "telemetry_distance_ms": 10.33
+        },
+        {
+          "side": "candidate",
+          "source": "frame0286.png",
+          "sha256": "9299b0bf8d70c32db117f19aad5c50ab4692acec5f7be1b23ffd64b1a92def47",
+          "race_ms": 6656.53,
+          "nearest_telemetry_ms": 6647,
+          "kmh": 86.09,
+          "telemetry_distance_ms": 8.62
+        }
+      ]
+    },
+    {
+      "index": 267,
+      "video_s": 4.45,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0297.png",
+          "sha256": "9e9c20e9bdb6a68390a71b693a7205bcdbfa5f81d67ee681c00d28699b57c687",
+          "race_ms": 6706.61,
+          "nearest_telemetry_ms": 6502,
+          "kmh": 86.05,
+          "telemetry_distance_ms": 15.77
+        },
+        {
+          "side": "candidate",
+          "source": "frame0289.png",
+          "sha256": "fd3a33f3da172938e02283a0b4c39c8fe2856396a621139d308e01bc03c46c7d",
+          "race_ms": 6706.53,
+          "nearest_telemetry_ms": 6647,
+          "kmh": 86.09,
+          "telemetry_distance_ms": 0.98
+        }
+      ]
+    },
+    {
+      "index": 270,
+      "video_s": 4.5,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0300.png",
+          "sha256": "8b3ed25425502fe6db91db7571e20faf08a3c9f11bcc379ed03f0993607d4fa5",
+          "race_ms": 6756.6,
+          "nearest_telemetry_ms": 6502,
+          "kmh": 86.05,
+          "telemetry_distance_ms": 6.17
+        },
+        {
+          "side": "candidate",
+          "source": "frame0292.png",
+          "sha256": "c25c446187b3e870d2f9d85ea27494d289e38e73c3be087941b330b6bc0ba6eb",
+          "race_ms": 6756.52,
+          "nearest_telemetry_ms": 6647,
+          "kmh": 86.09,
+          "telemetry_distance_ms": 9.07
+        }
+      ]
+    },
+    {
+      "index": 273,
+      "video_s": 4.55,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0303.png",
+          "sha256": "ea551386b5d9a88dcf464ea1e6138ce846dc670e1c8f5be533b7eca6889a8488",
+          "race_ms": 6806.6,
+          "nearest_telemetry_ms": 6769,
+          "kmh": 88.5,
+          "telemetry_distance_ms": 7.93
+        },
+        {
+          "side": "candidate",
+          "source": "frame0295.png",
+          "sha256": "4f0f48f99c686f2b3869cb1065b74135ab66f5e447c41f32897cd9f951b78013",
+          "race_ms": 6806.52,
+          "nearest_telemetry_ms": 6647,
+          "kmh": 86.09,
+          "telemetry_distance_ms": 13.33
+        }
+      ]
+    },
+    {
+      "index": 276,
+      "video_s": 4.6,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0306.png",
+          "sha256": "e1cdf6ccacd211a19df697d1116b7306ed3db76e2230e79b03c0b4ceb234509c",
+          "race_ms": 6856.6,
+          "nearest_telemetry_ms": 6769,
+          "kmh": 88.5,
+          "telemetry_distance_ms": 19.72
+        },
+        {
+          "side": "candidate",
+          "source": "frame0298.png",
+          "sha256": "9e7c4029ac5118798296f15eaf2eaaf149ee560016d8297e4970667a99fc5496",
+          "race_ms": 6856.52,
+          "nearest_telemetry_ms": 6647,
+          "kmh": 86.09,
+          "telemetry_distance_ms": 0.23
+        }
+      ]
+    },
+    {
+      "index": 279,
+      "video_s": 4.65,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0309.png",
+          "sha256": "ceb90c86da9df0f405d9a39f8e928514c179df2edc10d69d0eeaf7f2f8d899b5",
+          "race_ms": 6906.6,
+          "nearest_telemetry_ms": 6769,
+          "kmh": 88.5,
+          "telemetry_distance_ms": 11.88
+        },
+        {
+          "side": "candidate",
+          "source": "frame0301.png",
+          "sha256": "05a108aa64e2622f00f56d4448fd9dbd2341a42fc87141edf33f8bddeb211d43",
+          "race_ms": 6906.52,
+          "nearest_telemetry_ms": 6647,
+          "kmh": 86.09,
+          "telemetry_distance_ms": 9.37
+        }
+      ]
+    },
+    {
+      "index": 282,
+      "video_s": 4.7,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0312.png",
+          "sha256": "4e7834de640263df64ac88a7c24751d6c01cd41c0240b612b7c84df7314c2dcf",
+          "race_ms": 6956.6,
+          "nearest_telemetry_ms": 6769,
+          "kmh": 88.5,
+          "telemetry_distance_ms": 6.68
+        },
+        {
+          "side": "candidate",
+          "source": "frame0304.png",
+          "sha256": "819b2838f3656a89e9eee4aaf55d172c453606dae261a89cdf8def22ad52133a",
+          "race_ms": 6956.52,
+          "nearest_telemetry_ms": 6914,
+          "kmh": 91.91,
+          "telemetry_distance_ms": 18.53
+        }
+      ]
+    },
+    {
+      "index": 285,
+      "video_s": 4.75,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0315.png",
+          "sha256": "470e5c0bb1bc9a153c3118cc1b7efee91c93af64a749abc61c7db590f4fef03b",
+          "race_ms": 7006.59,
+          "nearest_telemetry_ms": 6769,
+          "kmh": 88.5,
+          "telemetry_distance_ms": 4.32
+        },
+        {
+          "side": "candidate",
+          "source": "frame0307.png",
+          "sha256": "6784a0caf5b9d2dfa9f89ad0a5ed74579aec903a56994bf39a574ea2aed37265",
+          "race_ms": 7006.52,
+          "nearest_telemetry_ms": 6914,
+          "kmh": 91.91,
+          "telemetry_distance_ms": 7.13
+        }
+      ]
+    },
+    {
+      "index": 288,
+      "video_s": 4.8,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0318.png",
+          "sha256": "0f20e818f4a69837da52da9c2abb6b2fb4db9556880acc8afc555a9d62ce64bb",
+          "race_ms": 7056.59,
+          "nearest_telemetry_ms": 6769,
+          "kmh": 88.5,
+          "telemetry_distance_ms": 15.02
+        },
+        {
+          "side": "candidate",
+          "source": "frame0310.png",
+          "sha256": "9359176ee4501bce237901f86cffb1de43f33d0a589fde74792dc58137d3f62c",
+          "race_ms": 7056.51,
+          "nearest_telemetry_ms": 6914,
+          "kmh": 91.91,
+          "telemetry_distance_ms": 5.56
+        }
+      ]
+    },
+    {
+      "index": 291,
+      "video_s": 4.85,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0321.png",
+          "sha256": "adfe1bec04967b36e47b1f23858824a65c13ec2141dfd1ec7a9f3ba55af873bc",
+          "race_ms": 7106.59,
+          "nearest_telemetry_ms": 7036,
+          "kmh": 94.51,
+          "telemetry_distance_ms": 9.99
+        },
+        {
+          "side": "candidate",
+          "source": "frame0313.png",
+          "sha256": "8d6e80cc3b3c5dec565fde8381ba0eeae4274ce63c5df102f903ede85f0e7e9e",
+          "race_ms": 7106.51,
+          "nearest_telemetry_ms": 6914,
+          "kmh": 91.91,
+          "telemetry_distance_ms": 15.16
+        }
+      ]
+    },
+    {
+      "index": 294,
+      "video_s": 4.9,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0324.png",
+          "sha256": "08d7848a16044fae6c95279f55d2087752efa99ed82aca643d97143f7374b4f9",
+          "race_ms": 7156.59,
+          "nearest_telemetry_ms": 7036,
+          "kmh": 94.51,
+          "telemetry_distance_ms": 2.31
+        },
+        {
+          "side": "candidate",
+          "source": "frame0316.png",
+          "sha256": "a765e02922ef79a3944ccf470f61f3b7e649a045c335c2080fb222edf3732560",
+          "race_ms": 7156.51,
+          "nearest_telemetry_ms": 6914,
+          "kmh": 91.91,
+          "telemetry_distance_ms": 11.44
+        }
+      ]
+    },
+    {
+      "index": 297,
+      "video_s": 4.95,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0327.png",
+          "sha256": "ce4971dc6f071a650c10f40226f825d8e7a30ad9930f97a896b06068fc2bf566",
+          "race_ms": 7206.59,
+          "nearest_telemetry_ms": 7036,
+          "kmh": 94.51,
+          "telemetry_distance_ms": 16.21
+        },
+        {
+          "side": "candidate",
+          "source": "frame0319.png",
+          "sha256": "152e1bd111587b0c69eda16fc257c369970b7ee31a32be377d40dca641c40c7a",
+          "race_ms": 7206.51,
+          "nearest_telemetry_ms": 7181,
+          "kmh": 97.79,
+          "telemetry_distance_ms": 2.06
+        }
+      ]
+    },
+    {
+      "index": 300,
+      "video_s": 5.0,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0330.png",
+          "sha256": "701d7541ec2e70c59f03fb7ee7356f139546ade19a0a32167d1e1ae742c6b9c3",
+          "race_ms": 7256.58,
+          "nearest_telemetry_ms": 7036,
+          "kmh": 94.51,
+          "telemetry_distance_ms": 14.29
+        },
+        {
+          "side": "candidate",
+          "source": "frame0322.png",
+          "sha256": "c1320b6b119865d592126ba3dda40f706188df7f81639595c6f8d4a32b7aaaee",
+          "race_ms": 7256.51,
+          "nearest_telemetry_ms": 7181,
+          "kmh": 97.79,
+          "telemetry_distance_ms": 15.56
+        }
+      ]
+    },
+    {
+      "index": 303,
+      "video_s": 5.05,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0333.png",
+          "sha256": "24a1d60047c128298468b370962abbdf8cbb95673961c6dda44dfbf1c216140c",
+          "race_ms": 7306.58,
+          "nearest_telemetry_ms": 7036,
+          "kmh": 94.51,
+          "telemetry_distance_ms": 1.29
+        },
+        {
+          "side": "candidate",
+          "source": "frame0325.png",
+          "sha256": "e5435df5d01c86a05893129e2dffef32cf61d329186ecb4119ea5e04f0654410",
+          "race_ms": 7306.5,
+          "nearest_telemetry_ms": 7181,
+          "kmh": 97.79,
+          "telemetry_distance_ms": 10.85
+        }
+      ]
+    },
+    {
+      "index": 306,
+      "video_s": 5.1,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0336.png",
+          "sha256": "945e1a873975690c391e75c785613dc112acc830eb4475c163fc5174eee2b0a5",
+          "race_ms": 7356.58,
+          "nearest_telemetry_ms": 7302,
+          "kmh": 100.28,
+          "telemetry_distance_ms": 10.1
+        },
+        {
+          "side": "candidate",
+          "source": "frame0328.png",
+          "sha256": "0eeb29a3cef99563de4a87a846b74de7ccb45545b6bc0fed43c75075461f1b55",
+          "race_ms": 7356.5,
+          "nearest_telemetry_ms": 7181,
+          "kmh": 97.79,
+          "telemetry_distance_ms": 1.55
+        }
+      ]
+    },
+    {
+      "index": 309,
+      "video_s": 5.15,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0339.png",
+          "sha256": "4c2ecdaf826a9e6569186a7d8628e9ac46521aeeab0919625c502fd93b75a8fa",
+          "race_ms": 7406.58,
+          "nearest_telemetry_ms": 7302,
+          "kmh": 100.28,
+          "telemetry_distance_ms": 21.3
+        },
+        {
+          "side": "candidate",
+          "source": "frame0331.png",
+          "sha256": "b9f858e72f9684fe31005d00b5bf11acf2366dfb34e2859d49b6505be035791d",
+          "race_ms": 7406.5,
+          "nearest_telemetry_ms": 7181,
+          "kmh": 97.79,
+          "telemetry_distance_ms": 9.05
+        }
+      ]
+    },
+    {
+      "index": 312,
+      "video_s": 5.2,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0342.png",
+          "sha256": "aaf26b2328fc93e20fe54888c85870a42d95d7b5e771c23a97036fea895f6977",
+          "race_ms": 7456.58,
+          "nearest_telemetry_ms": 7302,
+          "kmh": 100.28,
+          "telemetry_distance_ms": 9.0
+        },
+        {
+          "side": "candidate",
+          "source": "frame0334.png",
+          "sha256": "512e585b172d3828fc01c4ee1d07650aaa79470ca172b9a0b311d5de5349b9e2",
+          "race_ms": 7456.5,
+          "nearest_telemetry_ms": 7181,
+          "kmh": 97.79,
+          "telemetry_distance_ms": 17.05
+        }
+      ]
+    },
+    {
+      "index": 315,
+      "video_s": 5.25,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0345.png",
+          "sha256": "5754c2f5025bc42e1fae3fe728d5187d2d53030b53cd86e1973528cff2d52c16",
+          "race_ms": 7506.57,
+          "nearest_telemetry_ms": 7302,
+          "kmh": 100.28,
+          "telemetry_distance_ms": 4.3
+        },
+        {
+          "side": "candidate",
+          "source": "frame0337.png",
+          "sha256": "a95b42da081253998084c1d15f95ab5f1c17f82bef3b936fa675317e4ee18037",
+          "race_ms": 7506.5,
+          "nearest_telemetry_ms": 7447,
+          "kmh": 103.42,
+          "telemetry_distance_ms": 12.35
+        }
+      ]
+    },
+    {
+      "index": 318,
+      "video_s": 5.3,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0348.png",
+          "sha256": "6161ea46843287550f2bbdb779f0866e680853f278bb2dd7145afee6648cee3f",
+          "race_ms": 7556.57,
+          "nearest_telemetry_ms": 7302,
+          "kmh": 100.28,
+          "telemetry_distance_ms": 16.29
+        },
+        {
+          "side": "candidate",
+          "source": "frame0340.png",
+          "sha256": "0e1e63895f4a1a23a9a8be2f57088ff9a9bc557731b3ff10fa2daf125d0e17f9",
+          "race_ms": 7556.49,
+          "nearest_telemetry_ms": 7447,
+          "kmh": 103.42,
+          "telemetry_distance_ms": 5.96
+        }
+      ]
+    },
+    {
+      "index": 321,
+      "video_s": 5.35,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0351.png",
+          "sha256": "6d9533213dae1d35d7856f08c1ad94f66d812ccfc994e90ab3bb291b58cfa468",
+          "race_ms": 7606.57,
+          "nearest_telemetry_ms": 7569,
+          "kmh": 105.8,
+          "telemetry_distance_ms": 11.01
+        },
+        {
+          "side": "candidate",
+          "source": "frame0343.png",
+          "sha256": "ae45106cbb30429e6a2981909b62e2e0274df4550b1aadd6160ddcec900a3227",
+          "race_ms": 7606.49,
+          "nearest_telemetry_ms": 7447,
+          "kmh": 103.42,
+          "telemetry_distance_ms": 7.04
+        }
+      ]
+    },
+    {
+      "index": 324,
+      "video_s": 5.4,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0354.png",
+          "sha256": "f11fc7d2964500d4d144be7fe64cd33b449f736e14fa89282d04220e4be6b6ac",
+          "race_ms": 7656.57,
+          "nearest_telemetry_ms": 7569,
+          "kmh": 105.8,
+          "telemetry_distance_ms": 0.21
+        },
+        {
+          "side": "candidate",
+          "source": "frame0346.png",
+          "sha256": "b88f70efa6b76d924d362f5ce7aca0110a5be57121fc9cb33d0ed48dbdafb51d",
+          "race_ms": 7656.49,
+          "nearest_telemetry_ms": 7447,
+          "kmh": 103.42,
+          "telemetry_distance_ms": 18.76
+        }
+      ]
+    },
+    {
+      "index": 327,
+      "video_s": 5.45,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0357.png",
+          "sha256": "5dd48e5c58bac2cd4b5e6b4fe6d01fbc4daca340108d5a44266b747177270dcc",
+          "race_ms": 7706.57,
+          "nearest_telemetry_ms": 7569,
+          "kmh": 105.8,
+          "telemetry_distance_ms": 9.89
+        },
+        {
+          "side": "candidate",
+          "source": "frame0349.png",
+          "sha256": "ae5e104f640a687b24662d0593c62ab08354bac43e9737b2d8b098957f1a021f",
+          "race_ms": 7706.49,
+          "nearest_telemetry_ms": 7714,
+          "kmh": 108.81,
+          "telemetry_distance_ms": 7.16
+        }
+      ]
+    },
+    {
+      "index": 330,
+      "video_s": 5.5,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0360.png",
+          "sha256": "8ba7078bce4d4861edba976f00e78f34a2fcb9e535d00b18054104cad88d1079",
+          "race_ms": 7756.56,
+          "nearest_telemetry_ms": 7569,
+          "kmh": 105.8,
+          "telemetry_distance_ms": 22.61
+        },
+        {
+          "side": "candidate",
+          "source": "frame0352.png",
+          "sha256": "aca86ef4c20ad957cbb87892c53b02b9f5731c6e6f144d75b4a2a6801ca0fc24",
+          "race_ms": 7756.49,
+          "nearest_telemetry_ms": 7714,
+          "kmh": 108.81,
+          "telemetry_distance_ms": 5.94
+        }
+      ]
+    },
+    {
+      "index": 333,
+      "video_s": 5.55,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0363.png",
+          "sha256": "eb6667fbc532a6d5d19dcf0fcad75ce0fd047c98aae8542182f29ca222d18654",
+          "race_ms": 7806.56,
+          "nearest_telemetry_ms": 7569,
+          "kmh": 105.8,
+          "telemetry_distance_ms": 9.11
+        },
+        {
+          "side": "candidate",
+          "source": "frame0355.png",
+          "sha256": "c6d25d7d1ec10bf19aed8335ca8ca05526bce52c8ba0ad3044b6d6d05cb74d63",
+          "race_ms": 7806.48,
+          "nearest_telemetry_ms": 7714,
+          "kmh": 108.81,
+          "telemetry_distance_ms": 17.43
+        }
+      ]
+    },
+    {
+      "index": 336,
+      "video_s": 5.6,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0366.png",
+          "sha256": "0023fee354e03d4f52f76ec06a3d3fbf7e06a53a4699b3f6dec4598d796fccab",
+          "race_ms": 7856.56,
+          "nearest_telemetry_ms": 7836,
+          "kmh": 111.11,
+          "telemetry_distance_ms": 2.48
+        },
+        {
+          "side": "candidate",
+          "source": "frame0358.png",
+          "sha256": "6fe620927a221645401a94cddceb45f5b88300a6385a4449196ed4633e59ac21",
+          "race_ms": 7856.48,
+          "nearest_telemetry_ms": 7714,
+          "kmh": 108.81,
+          "telemetry_distance_ms": 9.47
+        }
+      ]
+    },
+    {
+      "index": 339,
+      "video_s": 5.65,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0369.png",
+          "sha256": "966e1326660db3d38bc29499e028ce9d886fe7f0498820228e568ecfaed004a5",
+          "race_ms": 7906.56,
+          "nearest_telemetry_ms": 7836,
+          "kmh": 111.11,
+          "telemetry_distance_ms": 15.48
+        },
+        {
+          "side": "candidate",
+          "source": "frame0361.png",
+          "sha256": "c8e49f79633ba666fb029aaf2e24e72bb9dc980dcbeea23c0c5d05ef8cd0dec3",
+          "race_ms": 7906.48,
+          "nearest_telemetry_ms": 7714,
+          "kmh": 108.81,
+          "telemetry_distance_ms": 3.03
+        }
+      ]
+    },
+    {
+      "index": 342,
+      "video_s": 5.7,
+      "frames": [
+        {
+          "side": "previous",
+          "source": "frame0372.png",
+          "sha256": "f7ec10d88b52da41fa4d350d9718e99b9a120daeed3d590705fe10e29a530aef",
+          "race_ms": 7956.55,
+          "nearest_telemetry_ms": 7836,
+          "kmh": 111.11,
+          "telemetry_distance_ms": 10.22
+        },
+        {
+          "side": "candidate",
+          "source": "frame0364.png",
+          "sha256": "2320cbdd2ba1282c96382ea99de84e2a9d265d1455f34833ab51abc6c4bfdc15",
+          "race_ms": 7956.48,
+          "nearest_telemetry_ms": 7714,
+          "kmh": 108.81,
+          "telemetry_distance_ms": 17.03
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "key": "start",
+  "role": "after",
+  "query": "?track=TRK-16&car=gt&ghost=0&lang=en&time=day&weather=clear&s=25",
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "errors": [],
+  "packs": [
+    [
+      "course_trk16.pck",
+      200
+    ]
+  ],
+  "frame": {
+    "track": "TRK-16",
+    "car": "gt",
+    "reverse": false,
+    "revision": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+    "telemetry": {
+      "boost": false,
+      "drift_state": "GRIP",
+      "forward_speed_mps": 0,
+      "lateral_speed_mps": 0,
+      "on_ground": true,
+      "pos": [
+        31.16,
+        3.56,
+        -8.3
+      ],
+      "resets": 1,
+      "slip_angle_deg": 0,
+      "speed_kmh": 0,
+      "wall_hits": 0,
+      "yaw_rate": 0
+    },
+    "quality": {
+      "fx": true,
+      "glow": true,
+      "msaa": 2,
+      "render_scale": 1,
+      "shadows": true
+    },
+    "race": {
+      "countdown": 0,
+      "final_ms": 1267,
+      "new_record": false,
+      "penalty_ms": 0,
+      "phase": "RUNNING",
+      "progress": 0,
+      "splits": [],
+      "time_ms": 1267,
+      "valid": false
+    },
+    "place": {
+      "current": "Salisbury Rd",
+      "metres": 210,
+      "next": "Underpass",
+      "target_m": 225
+    },
+    "cue": {},
+    "line": true,
+    "weather": {
+      "lamp_sources": 0,
+      "rain": false,
+      "sheltered": false,
+      "street_mist": 0,
+      "street_tail": 0,
+      "time": "day"
+    },
+    "size": [
+      1280,
+      720
+    ]
+  }
+}

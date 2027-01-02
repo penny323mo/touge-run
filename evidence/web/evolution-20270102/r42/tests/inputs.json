@@ -1,0 +1,549 @@
+{
+  "builds": {
+    "a": [
+      "a1b44a6eb1fcdcd9f07a91d2e253ab83385380f28ebd8d637de689fd0917cc11",
+      "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "2027-01-01T19:46:09Z"
+    ],
+    "b": [
+      "934eb320dee8775c75017c6cae4b3f2abb115415fb67198109c645512125beca",
+      "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+      "2027-01-02T06:47:44Z"
+    ]
+  },
+  "jobs": [
+    "show9d-launch-north",
+    "show9d-launch-south",
+    "show9e-layouts",
+    "show9e-options-hk",
+    "show9e-options-more",
+    "show9e-control-a-webkit",
+    "show9e-control-a-chromium",
+    "show9e-control-b-webkit",
+    "show9e-control-b-chromium"
+  ],
+  "files": {
+    "tests/home/twisk-menu.png": [
+      476816,
+      "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da"
+    ],
+    "tests/home/twisk-moving.png": [
+      679817,
+      "b3ffd1dd22435872c642c47695f228df9f27665147df7204d4813fd8c90a7b5c"
+    ],
+    "tests/home/twisk.json": [
+      796,
+      "8859d391a13adc7dcaac8ae30f96524cc5b93fbded7a9cf745a16e00d4ab27ba"
+    ],
+    "tests/home/harbour-menu.png": [
+      476816,
+      "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da"
+    ],
+    "tests/home/harbour-moving.png": [
+      610346,
+      "d5fe1f1388a46377e74915ae9da29c4359f9f9b737927e36025d1929ba400d58"
+    ],
+    "tests/home/harbour.json": [
+      836,
+      "755d24af826cff8d9ebe9c776bd810126c32b46a85dfa684353af5828d2e699d"
+    ],
+    "tests/home/tokyo-menu.png": [
+      476816,
+      "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da"
+    ],
+    "tests/home/tokyo-moving.png": [
+      564534,
+      "038a70dd521f7b5a249862130bfce1abb1365dbff98f0ed397b1e865ab346c71"
+    ],
+    "tests/home/tokyo.json": [
+      836,
+      "3f7735fd349851e133d6cf83dfc6ce9766f1c96f76be72bedd1ba15f97ad4f69"
+    ],
+    "tests/home/macau-menu.png": [
+      476816,
+      "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da"
+    ],
+    "tests/home/macau-moving.png": [
+      634975,
+      "9a541a3391cdf6dd2713d845c7dd4b60b8e757d7e4695aa62b09a9bfc9cb082e"
+    ],
+    "tests/home/macau.json": [
+      836,
+      "a2c7e45e097bea8b6392a6d4ca03c2a2ba245a15c4bed7c16c6d71febca9cf69"
+    ],
+    "tests/home/menu-tall-menu.png": [
+      278749,
+      "0230e6003f1ab6f4d3ccb2d2bbf5ff83c58e2fd866f8cbd4b75282c5221e24b1"
+    ],
+    "tests/home/menu-short-en-menu.png": [
+      279283,
+      "6022acb6656f61bc935ec54c29ffe99b7aea658c687a1115c34c53cc5f22b1ab"
+    ],
+    "tests/home/menu-compact-menu.png": [
+      378207,
+      "a7e3a649b1209c6752beeadf7be1df894063ad20346ed3ac38750e6cdcac8eea"
+    ],
+    "tests/touch/twisk-menu.png": [
+      485688,
+      "e30b5cb44b74bf3675dda56c554c578b77cea37cd712566fb7a62708e931c120"
+    ],
+    "tests/touch/twisk-options.png": [
+      36845,
+      "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812"
+    ],
+    "tests/touch/twisk.json": [
+      1074,
+      "039ca08f3b2be61fe25313e6d664bcd32e34191c1a54f71ed1502ed702eecdc9"
+    ],
+    "tests/touch/harbour-menu.png": [
+      484766,
+      "4d2f14bac84c8ca0569d95149b4e0f8f38e073606479de77e719933c76ae8e7e"
+    ],
+    "tests/touch/harbour-options.png": [
+      36841,
+      "fca37a82db27a1bc8b8ea21fc1f6c721778ddf524bdc179df804c1dac4fe7c54"
+    ],
+    "tests/touch/harbour.json": [
+      1074,
+      "bd639c595c0c1e0c1a8b10acd4293c5ab67567f87b570b753827d91f6fa7969e"
+    ],
+    "tests/touch/tokyo-menu.png": [
+      484765,
+      "1df2c7a64c7175e1ee2d4cb3f6f4798c96ca36db03ea52988c7f178683920f60"
+    ],
+    "tests/touch/tokyo-options.png": [
+      36843,
+      "2a2094745e0b323d007b5804d23fde177832b8038e386a92d441972950fb9692"
+    ],
+    "tests/touch/tokyo.json": [
+      1074,
+      "0b747ab5bf6cca8975491272e9d62b714d93e2f790e57e888c7aef0b3ebc491d"
+    ],
+    "tests/touch/macau-menu.png": [
+      480598,
+      "1838794b10a045bc405c930666023c4bae8109cb055b461396d9d2eed048b6d1"
+    ],
+    "tests/touch/macau-options.png": [
+      36845,
+      "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812"
+    ],
+    "tests/touch/macau.json": [
+      1074,
+      "d902e6202c11b18dafcaa96963545ac995e9b15b6fc3e04074268e496b80cdae"
+    ],
+    "tests/drive/a/webkit-day/braked.png": [
+      607725,
+      "ae88c4c5688bce219fdad92121f87b8fb3a35df458745488031a1398b41a7bef"
+    ],
+    "tests/drive/a/webkit-day/driving.png": [
+      580926,
+      "5b4b4e3fd9c9c8645b346879d35613bc754dc47ad72dd4f8447e4796a57a9c39"
+    ],
+    "tests/drive/a/webkit-day/result.json": [
+      2644,
+      "cd1eb717e3271fb2682f6d5f2cb7805b1decdd414221d6e8867001da85f3483b"
+    ],
+    "tests/drive/a/webkit-rain/braked.png": [
+      559522,
+      "dba93a70746ebeac42358f2e4b5a5de02eefbd17574e85fc5674a8929b9779b1"
+    ],
+    "tests/drive/a/webkit-rain/driving.png": [
+      551541,
+      "b42101eeb3d037dc8323ff2434e2ac415435854d0229d650a4d7298ed273a820"
+    ],
+    "tests/drive/a/webkit-rain/result.json": [
+      2646,
+      "1e2b8f0ca2318872fd52b5600aa19f30dc18753787880f08fef0a74c7e13f359"
+    ],
+    "tests/drive/a/chromium-day/braked.png": [
+      485612,
+      "cc8244375f32f4ec2b65b43ee57e15bbcf209d4574d82c99a4edaec54c0a7af8"
+    ],
+    "tests/drive/a/chromium-day/driving.png": [
+      469657,
+      "3843c1708cf2a913c857f7159ca9348a644728c454ec27f3f3da969e566fc4dc"
+    ],
+    "tests/drive/a/chromium-day/result.json": [
+      2655,
+      "e4877f6bc589553debf363835fc87c75f74eafafb77504c722744bcbf335b2ec"
+    ],
+    "tests/drive/a/chromium-rain/braked.png": [
+      434472,
+      "80c67ebd1714b876a304490d21b336723a0e2971777ee4260d2a0fa1e84aeada"
+    ],
+    "tests/drive/a/chromium-rain/driving.png": [
+      430473,
+      "a1ba996b20ce9982e435c9805d9b441c29ad2b8d9d8236bd7f1f28af5b0aa458"
+    ],
+    "tests/drive/a/chromium-rain/result.json": [
+      2657,
+      "be54f909e13585d4870d300613887e3d2f5086f4277cc6973f78978364c90145"
+    ],
+    "tests/drive/b/webkit-day/braked.png": [
+      610869,
+      "871cc21cf3ee59ffad144d5bf353ef69765013500fe3fd33384577bdfd0b235a"
+    ],
+    "tests/drive/b/webkit-day/driving.png": [
+      581533,
+      "4dc91fa571921963f14489cd9f5b1b383d810e64766a0e62cf04a6dafa0600f9"
+    ],
+    "tests/drive/b/webkit-day/result.json": [
+      2647,
+      "433102458d623cf80fd64caf93835333b831191062b146cadae5ae5c401c6445"
+    ],
+    "tests/drive/b/webkit-rain/braked.png": [
+      567576,
+      "cf1a4f83d9cc048d4860ee75877d8a225315585cde61951ad7d7765ed3b2655c"
+    ],
+    "tests/drive/b/webkit-rain/driving.png": [
+      556154,
+      "5226d752b2b5886df79a44a9bf990a345bb58905f91c3263606c82255cc6daef"
+    ],
+    "tests/drive/b/webkit-rain/result.json": [
+      2648,
+      "2b5c59fba2c7f107be533128fa1635d098c4862ad90496181dffa560e0350d0f"
+    ],
+    "tests/drive/b/chromium-day/braked.png": [
+      487450,
+      "3752a063907d020f966d933a31edb74166b52cb808495fc62a393ee5955e8e36"
+    ],
+    "tests/drive/b/chromium-day/driving.png": [
+      469875,
+      "6d201a6b779e1b6c57b9bb2281148ccd26ee46f38b712d1c84a6b06947df1e66"
+    ],
+    "tests/drive/b/chromium-day/result.json": [
+      2652,
+      "e5bf806261f0ad05623a2e0832d40ff31bf6b5713a8c3f40ebd78e678f9a85b3"
+    ],
+    "tests/drive/b/chromium-rain/braked.png": [
+      443008,
+      "6624b4e5e25b78b8f33ddb6a55a07e8829506956bb7eaa6b970080d0911af32f"
+    ],
+    "tests/drive/b/chromium-rain/driving.png": [
+      438974,
+      "5e164cea3a0340bb368fd04ff12bee12c4bc822ab0b3aac62f642759012aea1e"
+    ],
+    "tests/drive/b/chromium-rain/result.json": [
+      2656,
+      "7c7f5300c6dfd57bf172f85cc6b4b1d10ba23161e4799e58106ebc25a6b11f98"
+    ]
+  },
+  "menus": {
+    "twisk": {
+      "track": "TRK-17",
+      "car": "gt",
+      "game": "2027-01-02T06:47:44Z",
+      "valid": true,
+      "speed": 42.15,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "marks": {
+        "menu": 25,
+        "engine": 780,
+        "showroom": 1517,
+        "selected": 1631,
+        "packs": 2304,
+        "scene": 2448,
+        "built": 2838,
+        "warmed": 4163,
+        "driving": 7191
+      }
+    },
+    "harbour": {
+      "track": "TRK-16",
+      "car": "gt",
+      "game": "2027-01-02T06:47:44Z",
+      "valid": true,
+      "speed": 43.98,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "marks": {
+        "menu": 8,
+        "engine": 720,
+        "showroom": 1424,
+        "selected": 1524,
+        "packs": 2466,
+        "scene": 2602,
+        "built": 2933,
+        "warmed": 4631,
+        "driving": 7632
+      }
+    },
+    "tokyo": {
+      "track": "TRK-18",
+      "car": "gt",
+      "game": "2027-01-02T06:47:44Z",
+      "valid": true,
+      "speed": 44.4,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "marks": {
+        "menu": 21,
+        "engine": 863,
+        "showroom": 1633,
+        "selected": 1739,
+        "packs": 3186,
+        "scene": 3332,
+        "built": 3739,
+        "warmed": 5431,
+        "driving": 8455
+      }
+    },
+    "macau": {
+      "track": "TRK-15",
+      "car": "gt",
+      "game": "2027-01-02T06:47:44Z",
+      "valid": true,
+      "speed": 44.05,
+      "hits": 0,
+      "quality": {
+        "fx": true,
+        "glow": false,
+        "msaa": 2,
+        "render_scale": 1,
+        "shadows": false
+      },
+      "marks": {
+        "menu": 8,
+        "engine": 750,
+        "showroom": 1466,
+        "selected": 1555,
+        "packs": 2963,
+        "scene": 3113,
+        "built": 3683,
+        "warmed": 5109,
+        "driving": 8138
+      }
+    }
+  },
+  "controls": {
+    "twisk": [
+      {
+        "label": "pause",
+        "paused": true,
+        "line": true,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "toggle",
+        "paused": true,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "drive",
+        "paused": false,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "restart",
+        "paused": false,
+        "line": false,
+        "phase": "COUNTDOWN"
+      },
+      {
+        "label": "new run",
+        "paused": false,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "restore",
+        "paused": true,
+        "line": true,
+        "phase": "RUNNING"
+      }
+    ],
+    "harbour": [
+      {
+        "label": "pause",
+        "paused": true,
+        "line": true,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "toggle",
+        "paused": true,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "drive",
+        "paused": false,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "restart",
+        "paused": false,
+        "line": false,
+        "phase": "COUNTDOWN"
+      },
+      {
+        "label": "new run",
+        "paused": false,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "restore",
+        "paused": true,
+        "line": true,
+        "phase": "RUNNING"
+      }
+    ],
+    "tokyo": [
+      {
+        "label": "pause",
+        "paused": true,
+        "line": true,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "toggle",
+        "paused": true,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "drive",
+        "paused": false,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "restart",
+        "paused": false,
+        "line": false,
+        "phase": "COUNTDOWN"
+      },
+      {
+        "label": "new run",
+        "paused": false,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "restore",
+        "paused": true,
+        "line": true,
+        "phase": "RUNNING"
+      }
+    ],
+    "macau": [
+      {
+        "label": "pause",
+        "paused": true,
+        "line": true,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "toggle",
+        "paused": true,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "drive",
+        "paused": false,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "restart",
+        "paused": false,
+        "line": false,
+        "phase": "COUNTDOWN"
+      },
+      {
+        "label": "new run",
+        "paused": false,
+        "line": false,
+        "phase": "RUNNING"
+      },
+      {
+        "label": "restore",
+        "paused": true,
+        "line": true,
+        "phase": "RUNNING"
+      }
+    ]
+  },
+  "drives": {
+    "a/webkit-day": {
+      "input": "keyboard",
+      "start": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "speed": 51.68,
+      "braked": 0,
+      "errors": []
+    },
+    "a/webkit-rain": {
+      "input": "keyboard",
+      "start": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "speed": 48.2,
+      "braked": 0,
+      "errors": []
+    },
+    "a/chromium-day": {
+      "input": "touch",
+      "start": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "speed": 50.66,
+      "braked": 0,
+      "errors": []
+    },
+    "a/chromium-rain": {
+      "input": "touch",
+      "start": "f6b8f12aadb6181986643ed10bb770d45a043d56",
+      "speed": 47.25,
+      "braked": 3.62,
+      "errors": []
+    },
+    "b/webkit-day": {
+      "input": "keyboard",
+      "start": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+      "speed": 51.68,
+      "braked": 0,
+      "errors": []
+    },
+    "b/webkit-rain": {
+      "input": "keyboard",
+      "start": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+      "speed": 48.2,
+      "braked": 0,
+      "errors": []
+    },
+    "b/chromium-day": {
+      "input": "touch",
+      "start": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+      "speed": 50.66,
+      "braked": 0,
+      "errors": []
+    },
+    "b/chromium-rain": {
+      "input": "touch",
+      "start": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+      "speed": 46.3,
+      "braked": 2.69,
+      "errors": []
+    }
+  }
+}
