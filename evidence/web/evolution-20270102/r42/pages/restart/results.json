@@ -1,0 +1,56 @@
+{
+  "engine": "27.2",
+  "screen": {
+    "width": 844,
+    "height": 390
+  },
+  "expected": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+  "attempts": [
+    {
+      "index": 1,
+      "countdown_ms": 376,
+      "running_ms": 3070,
+      "sample": {
+        "track": "TRK-16",
+        "car": "gt",
+        "build": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+        "phase": "RUNNING",
+        "speed": 43.46,
+        "hits": 0,
+        "valid": true,
+        "line": false
+      }
+    },
+    {
+      "index": 2,
+      "countdown_ms": 376,
+      "running_ms": 3053,
+      "sample": {
+        "track": "TRK-16",
+        "car": "gt",
+        "build": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+        "phase": "RUNNING",
+        "speed": 43.46,
+        "hits": 0,
+        "valid": true,
+        "line": false
+      }
+    },
+    {
+      "index": 3,
+      "countdown_ms": 375,
+      "running_ms": 3050,
+      "sample": {
+        "track": "TRK-16",
+        "car": "gt",
+        "build": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+        "phase": "RUNNING",
+        "speed": 42.94,
+        "hits": 0,
+        "valid": true,
+        "line": false
+      }
+    }
+  ],
+  "errors": []
+}

@@ -951,3 +951,21 @@ R38 [同解像度全圈補測](../../../evidence/web/evolution-20261231/r38/comm
 |REMAINING ISSUES|原速經過海旁時兩組人交接嘅觀察餘量僅 16.642 毫秒。單一組唔夠 600 毫秒。實體 iPhone、發熱、玩家主觀感受同外置碟事件成因未驗證。|
 |NEXT PRIORITY|核對梳士巴利道地道進出時嘅天光、反射、路界同對手車燈。|
 |VERDICT|PASS|
+
+## R42　GitHub Pages 公開驗收
+
+|欄目|結果|
+|---|---|
+|ROUND|R42|
+|CURRENT PHASE|公開版驗收，SELF-REVIEW|
+|CURRENT COMMIT / VERSION|遊戲 77cf8a2a，發布來源 c35723d0，Pages 5127b96d|
+|OBJECTIVE|新開分頁和換版前已開分頁均可進入實景賽。|
+|ACTUAL IMPROVEMENTS|改版前已經打開嘅分頁喺部署後揀 TRK-16，保留上版引擎及內容包，入賽後實際開到 43.98 km/h。|
+|BEFORE / AFTER EVIDENCE|[換版前](../../../evidence/web/evolution-20270102/r42/pages/handoff/before-phone.png) · [換版後](../../../evidence/web/evolution-20270102/r42/pages/handoff/moving-phone.png) · [公開站實測](../../../evidence/web/evolution-20270102/r42/README.md)|
+|TEST RESULTS|514 項公開檔案一致，兩瀏覽器各兩次油門及煞車，四站主頁起步、輔助線及三次 TRK-16 重開通過。|
+|PERFORMANCE COMPARISON|完整行車比較見上。公開站重開含倒數為 3.070、3.053、3.050 秒，各取樣一次，無同網路加速結論。|
+|QUALITY SCORE CHANGES|UNVERIFIED，無新玩家分數。|
+|REGRESSIONS|舊分頁、新分頁、四條特殊路線同重開操作未見新增故障。首次香港主頁組別嘅中斷唔計成通過。|
+|REMAINING ISSUES|實體手機、發熱及玩家觀感未驗。|
+|NEXT PRIORITY|對照梳士巴利道地道入口、燈槽、天花反射、對手車燈同出洞嘅明暗變化。|
+|VERDICT|PASS|

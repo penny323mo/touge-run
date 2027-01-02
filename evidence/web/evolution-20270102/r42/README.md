@@ -98,3 +98,20 @@ A 為 R41 網上版，B 為候選版。先後次序在兩組內對調。自動�
 原速經過海旁時兩組人交接嘅觀察餘量僅 16.642 毫秒。單一組唔夠 600 毫秒。實體 iPhone、發熱、玩家主觀感受同外置碟事件成因未驗證。
 
 下一步會核對梳士巴利道地道進出時嘅天光、反射、路界同對手車燈。
+
+## R42　GitHub Pages 公開驗收
+
+[GitHub Pages 部署](https://github.com/penny323mo/touge-run/actions/runs/53285722095)已完成。[提交記錄](pages/remote-refs.txt)顯示 main 為 c35723d0，gh-pages 為 5127b96d。[遊戲清單](pages/manifest.json)對應 77cf8a2a。重新下載 [全部 514 個公開檔案](pages/http.json)，每項 SHA-256 同已驗收匯出一致。
+
+[舊分頁換版實測](pages/handoff/handoff.json) · [換版後行車畫面](pages/handoff/moving-phone.png)　改版前已經打開嘅分頁喺部署後揀 TRK-16，保留上版引擎及內容包，入賽後實際開到 43.98 km/h。
+
+|[新版由連結入賽](https://penny323mo.github.io/touge-run/?lang=zh&track=TRK-16&car=gt&time=day&weather=clear)|控制|開局秒數|油門後 km/h|煞車後 km/h|
+|---|---|---:|---:|---:|
+|[WebKit 晴天](pages/drive/webkit-day/result.json)|keyboard|12.987|[51.67](pages/drive/webkit-day/driving.png)|[0](pages/drive/webkit-day/braked.png)|
+|[Chromium 晴天](pages/drive/chromium-day/result.json)|touch|11.751|[50.66](pages/drive/chromium-day/driving.png)|[0](pages/drive/chromium-day/braked.png)|
+|[Chromium 雨夜](pages/drive/chromium-rain/result.json)|touch|12.841|[47.25](pages/drive/chromium-rain/driving.png)|[3.62](pages/drive/chromium-rain/braked.png)|
+|[WebKit 雨夜](pages/drive/webkit-rain/result.json)|keyboard|14.059|[48.2](pages/drive/webkit-rain/driving.png)|[0](pages/drive/webkit-rain/braked.png)|
+
+每場用隔離瀏覽器設定檔。開局時間包括網絡、載入與倒數，只量該次。數字只描述抽樣時刻，唔係最高車速。[從主頁揀賽道](pages/home/)四站均超過 40 km/h。[TRK-16 三次重開](pages/restart/results.json)由按掣到正式起步分別係 3.070、3.053、3.050 秒，包含倒數。[四站設定回歸](pages/touch/)各自驗證暫停、更改輔助線、繼續、再開、入賽和恢復原設定。公開站驗收由作者執行，實體 iPhone、發熱及主觀評分未驗。
+
+[逐組執行紀錄](pages/runs.json)列出每次瀏覽器結束時間和輸出摘要。只收錄單獨完成、過程中無偵測到其他測試、建置或錄影、結束時無殘留測試瀏覽器嘅組別。首次香港兩站主頁測試遇到其他工作，中止後兩站重跑。晴天同雨夜開局樣本由 11.751 至 14.059 秒，主要係描述由開啟新連結到可以控制嘅等待時間。瀏覽器畫面係桌面機模擬手機尺寸。

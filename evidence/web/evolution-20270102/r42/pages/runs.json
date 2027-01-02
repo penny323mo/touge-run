@@ -1,0 +1,109 @@
+{
+  "game": "77cf8a2ac0b4da8e740a33558d888ded7eea26cd",
+  "groups": {
+    "published18a-go-wk": {
+      "completed": "2027-01-02T10:44:19Z",
+      "processes_after_exit": 0,
+      "browser": [
+        "webkit"
+      ]
+    },
+    "published18a-go-cr": {
+      "completed": "2027-01-02T10:44:59Z",
+      "processes_after_exit": 0,
+      "browser": [
+        "chromium"
+      ]
+    },
+    "published18a-restart": {
+      "completed": "2027-01-02T10:45:39Z",
+      "processes_after_exit": 0,
+      "browser": [
+        "webkit"
+      ]
+    },
+    "published18b-launch-north": {
+      "completed": "2027-01-02T10:52:46Z",
+      "processes_after_exit": 0,
+      "browser": [
+        "webkit"
+      ]
+    },
+    "published18b-launch-south": {
+      "completed": "2027-01-02T10:53:27Z",
+      "processes_after_exit": 0,
+      "browser": [
+        "webkit"
+      ]
+    },
+    "published18b-layouts": {
+      "completed": "2027-01-02T10:53:53Z",
+      "processes_after_exit": 0,
+      "browser": [
+        "webkit"
+      ]
+    },
+    "published18b-options-hk": {
+      "completed": "2027-01-02T10:54:47Z",
+      "processes_after_exit": 0,
+      "browser": [
+        "webkit"
+      ]
+    },
+    "published18b-options-more": {
+      "completed": "2027-01-02T10:55:46Z",
+      "processes_after_exit": 0,
+      "browser": [
+        "webkit"
+      ]
+    }
+  },
+  "files": {
+    "drive/chromium-day/braked.png": "e19a0824cf59598ab4d5d8448f5659e5d74674f1f31e202aa8cecd2363c2c8cd",
+    "drive/chromium-day/driving.png": "c0a6bd9895327cd1501ded9800e3561916bd360a9e4f500908c52eea13c75037",
+    "drive/chromium-day/result.json": "86ffd17cbe19e9ae1a8bfc59bde9a829b6bddee64de60b8aa238dac7d6408358",
+    "drive/chromium-rain/braked.png": "455e0069e08141b1378db52665d2a6d58a722c4600d8a40156a132596391e399",
+    "drive/chromium-rain/driving.png": "3c8dbc07f134efd5a70fabdc24064a3feb68b56c140f21789dcbcb9ec4f9622a",
+    "drive/chromium-rain/result.json": "4647f3f84bc8b393fd80604811466ae05522bc7abb70629e8b445924581285fb",
+    "drive/webkit-day/braked.png": "0fbda037d44b5fdc4187e8acb99600f497168e965a0a2d1fb1ff87fddcc145a9",
+    "drive/webkit-day/driving.png": "1cb3a5a030714c8f28346575f3a1f8bb2a0f3917edfaeddcbb6b010565555c49",
+    "drive/webkit-day/result.json": "8c69fc48b36bee60bdfac1c2fc556d9df4aec59beada8061c9d03aaf877608f6",
+    "drive/webkit-rain/braked.png": "9382b9c2b48b5d25dc0a64fe85b2e722665930cd567e3b97f101ae421acbfd15",
+    "drive/webkit-rain/driving.png": "c26db6422a6aa904eb6f785f179e268aed46056802419e94f75bc85440c98ea7",
+    "drive/webkit-rain/result.json": "e71f699a72f6b56aba59c14057a479c74f3ab4b326bc0d17b02fc144204e88bb",
+    "home/harbour-menu.png": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+    "home/harbour-moving.png": "05ce2abb1608331c56f6b7049b3bb0072f7c74e4ba3644f0ddbb87e6d60a381b",
+    "home/harbour.json": "8a51a33bf8ba4fa8ecba388753deff7711232dfefa2b825738823fa6d6926f64",
+    "home/macau-menu.png": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+    "home/macau-moving.png": "3cdaa78940410c4ac66031b00f03b66b72a016694bb8edade7d96c3836e30d69",
+    "home/macau.json": "52482fe76dee0c643d1c91c50fe0ff0d42c16ff2e05e1b7e8f0c748d8ac3ed68",
+    "home/menu-compact-menu.png": "a7e3a649b1209c6752beeadf7be1df894063ad20346ed3ac38750e6cdcac8eea",
+    "home/menu-short-en-menu.png": "6022acb6656f61bc935ec54c29ffe99b7aea658c687a1115c34c53cc5f22b1ab",
+    "home/menu-tall-menu.png": "0230e6003f1ab6f4d3ccb2d2bbf5ff83c58e2fd866f8cbd4b75282c5221e24b1",
+    "home/tokyo-menu.png": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+    "home/tokyo-moving.png": "54ec67c0f4f1fd2fa7b9087e3b4ff848f9e211dca745aa38ff01a98333bfe22f",
+    "home/tokyo.json": "945cb391ee9de8472daab58bedc71cbdb701079a2766b1705891ae3124e4df28",
+    "home/twisk-menu.png": "438e7418c47954440084ca6bffc8e71fe4aa8a4fbde345787b037bb3f1ab94da",
+    "home/twisk-moving.png": "960bca1f69f9e80db76d589d8a6466d3a6601c34326506f08a9db0779046facf",
+    "home/twisk.json": "f3202575c79e79d6170af735c22e0969a8116a848706fc307df1f39806157a86",
+    "restart/moving-1.png": "0500d5e826fea6e076bacfa82ffba06a8053c01482b7ef148aeacb1e61798ae5",
+    "restart/moving-2.png": "25f2f21f70977a6833f1ae2d51eef9c8a59128b10261a084ad64b9569feaea81",
+    "restart/moving-3.png": "472a3a97a9f7dfb82e3658e9c5fc5f4f52d51903d0682c0a2746b85911fdf5f9",
+    "restart/ready-1.png": "c0ed39a00634522074cc45ff9caa1b318773cbd212a9f5a864442b5f21af68fd",
+    "restart/ready-2.png": "8b0ad21ed0e2b2b140c161761e589263e3e3c9513ba21d4ac57bce4261c258a9",
+    "restart/ready-3.png": "68973e817e074b03ace1f5f32f61ed1a31ab8001a708b83ca8dfa734d104bce4",
+    "restart/results.json": "72f4f58cdab69bcf8119b2e06259910d5eeb48c2aafda0d549044b63a8a13ec3",
+    "touch/harbour-menu.png": "02860397233788ff0241021e0bb596db6f8f52379358f6463e0f161d976203b0",
+    "touch/harbour-options.png": "fca37a82db27a1bc8b8ea21fc1f6c721778ddf524bdc179df804c1dac4fe7c54",
+    "touch/harbour.json": "bd639c595c0c1e0c1a8b10acd4293c5ab67567f87b570b753827d91f6fa7969e",
+    "touch/macau-menu.png": "b584d0f304c736bd2a82ab1ff4dfdce3c68412a64523f7072ad6e7c60d248fa9",
+    "touch/macau-options.png": "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812",
+    "touch/macau.json": "d902e6202c11b18dafcaa96963545ac995e9b15b6fc3e04074268e496b80cdae",
+    "touch/tokyo-menu.png": "8e127215c36d2f4fe04e68284d8d8644d7a6b8aa8a504014b94877e817d47962",
+    "touch/tokyo-options.png": "2a2094745e0b323d007b5804d23fde177832b8038e386a92d441972950fb9692",
+    "touch/tokyo.json": "0b747ab5bf6cca8975491272e9d62b714d93e2f790e57e888c7aef0b3ebc491d",
+    "touch/twisk-menu.png": "00d916b9724bcee998a38b0c9746c24deaf3c776d8089a233ffe5a946fca67c2",
+    "touch/twisk-options.png": "59fb41c68475effd91fc9490a19b3a2f22e6d114cf4d5004b25ee45d908d1812",
+    "touch/twisk.json": "039ca08f3b2be61fe25313e6d664bcd32e34191c1a54f71ed1502ed702eecdc9"
+  }
+}
