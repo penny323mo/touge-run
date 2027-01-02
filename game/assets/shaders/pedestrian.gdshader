@@ -54,13 +54,14 @@ vec3 rain_fabric(float seed) {
 	if (seed < .64) return vec3(.316,.696,.585);
 	if (seed < .78) return vec3(.962,.706,.232);
 	if (seed < .90) return vec3(.92,.843,.663);
-	return vec3(.284,.624,.895);
+	return vec3(.285,.737,.968);
 }
 
 vec3 pigment(float material_slot, float seed, float person) {
 	if (rain_gear) {
 		if (material_slot > 9.5) return rain_fabric(seed);
 		if (material_slot > 8.5) return vec3(.16,.18,.20);
+		if (material_slot < .5) return mix(vec3(.20,.223,.254),vec3(.36,.404,.428),person);
 		if (material_slot > 6.5 || (material_slot>.5 && material_slot<1.5)) {
 			// Contrasting storm shells under ochre and blue umbrellas.
 			if (seed >= .64 && seed < .78) return vec3(.65,.88,.90);
@@ -170,6 +171,14 @@ void fragment() {
 	float webbing = (1.-smoothstep(.018-aa,.018+aa,strap))*ends*max(detail_uv.z,0.);
 	bool canopy = detail_uv.z>1.5;
 	vec3 base = canopy ? COLOR.rgb : mix(COLOR.rgb,vec3(.124,.133,.15),.88*webbing);
+	if (rain_gear) {
+		// Sewn shoulder panel. Integrate the horizontal trim at distance
+		// so the stripe fades into the coat instead of flickering.
+		float half_pixel = max(.002,.5*fwidth(detail_uv.y));
+		float seam = clamp((.059+half_pixel-abs(detail_uv.y-1.234))/(2.*half_pixel),0.,1.);
+		seam = min(seam,.059/half_pixel)*(1.-step(8.5,UV.x));
+		base = mix(base,vec3(.962,.963,.852),.72*seam);
+	}
 	// A subdued eye-socket shadow. Fade it before it can become a pair
 	// of single-pixel dots at the distant end of the pavement.
 	float face_pixel = fwidth(detail_uv.y);
@@ -191,8 +200,11 @@ void fragment() {
 		if (rain_gear) {
 			float up = max(0.,n.y);
 			float street = clamp(dot(lamps,vec3(.32,.57,.11)),0.,1.);
-			vec3 sidewalk = vec3(.288,.262,.224)*(.55+.45*up+.63*street);
-			fill += sidewalk*(canopy ? 1.74 : 1.42)*high;
+			// Light below the brim comes from the paved side of the
+			// promenade. Keep darker folds and a cool shoulder toward the sky.
+			vec3 bounce = mix(vec3(.344,.366,.413),vec3(.545,.435,.289),street);
+			vec3 sidewalk = bounce*(.69+.31*up+.87*street);
+			fill += sidewalk*(canopy ? 1.72 : 1.68)*smoothstep(.03,.92,detail_uv.y);
 		}
 		EMISSION += base*fill*(.54+.46*high)+fill*(.13*edge*edge*high);
 	} else {

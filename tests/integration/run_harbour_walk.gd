@@ -52,8 +52,36 @@ func run() -> void:
 	quit(1 if errors else 0)
 
 
+func check_quay_lamps() -> void:
+	# Two heads 24 m apart. Check the centre of the dark gap and a row
+	# 12 m landward, then use the same fixtures as vehicle road lights.
+	var survey := StreetSurvey.new()
+	survey.uv = Vector4(0., 0., 1. / 64., 1. / 64.)
+	var size := Vector2i(32, 32)
+	survey.frontage_rgba.resize(4 * size.x * size.y)
+	var spot := 4 * (15 * size.x + 14)
+	survey.frontage_rgba[spot + 1] = 71
+	var source := PackedVector3Array([Vector3(17., 4.8, 31.), Vector3(41., 4.8, 31.)])
+	survey.walkway_lamps = source
+	var lights := WetLighting.new(ShaderMaterial.new(), Vector3.ONE, 64.)
+	var quay := survey.lamp_chart(lights, size)
+	var mid := quay.get_pixel(14, 15)
+	var across := quay.get_pixel(14, 21)
+	print("QUAY LIGHT centre, midpoint, edge ", quay.get_pixel(8,15).r, " ", mid.r, " ", across.r)
+	check(quay.get_pixel(8,15).r > .99 and mid.r > .20 and mid.r < .45, "promenade has disconnected pools")
+	check(across.r > .08 and across.r < mid.r and quay.get_pixel(14, 26).r == 0., "quay wash must reach the path and stop")
+	check(mid.g8 == 71 and mid.b8 == 0 and mid.a8 == 0, "changed the shopfront channels")
+	check(survey.frontage_rgba[spot] == 0 and lights.lamps.is_empty(), "mutated the stored atlas or wet road list")
+	survey.walkway_lamps = PackedVector3Array()
+	lights.lamps = source
+	var road := survey.lamp_chart(lights, size)
+	check(road.get_pixel(14,15).r8 == 7 and road.get_pixel(14,21).r8 == 0 and road.get_pixel(8,15).r8 == 255, "road light profile changed")
+
+
 func inspect(game: Node, track: Node, walk: Node) -> void:
 	check(walk.get_child_count() == 3, "three visible areas")
+	check_quay_lamps()
+	var beam := game.get("_headlight") as SpotLight3D
 	inspect_bus(game, track)
 	var total := 0
 	var faces := 0
@@ -64,6 +92,8 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 			shared = mm.mesh
 			check(track.get_meta("survey_warm").has(item), "first area warms both materials")
 		check(mm.mesh == shared and mm.mesh.get_surface_count() == 2, "shared figure and contact patch")
+		if beam:
+			check((beam.light_cull_mask & item.layers) == 0, "road cone spills through the continuous race wall")
 		check(mm.use_custom_data, "instance gait")
 		check(mm.use_colors, "explicit clothing tint")
 		for i in mm.instance_count:

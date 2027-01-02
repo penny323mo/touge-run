@@ -45,14 +45,22 @@ func lamp_chart(lights: WetLighting, size: Vector2i) -> Image:
 	var density := Vector2(uv.z, uv.w) * Vector2(size)
 	# Each grid cell spans 2 m on the waterfront and 3 m on the hill.
 	# Account for a head falling between the centres of two cells.
-	var radius := Vector2i((density * 13.).ceil())
-	for head in lights.lamps + walkway_lamps:
+	var heads := lights.lamps + walkway_lamps
+	for i in heads.size():
+		# The broad diffusers above the seats are about 25 m apart. Let
+		# their penumbrae overlap on the inland side of the footpath.
+		# The race lamps retain their short falloff and reflection set.
+		var head := heads[i]
+		var quay := i >= lights.lamps.size()
+		var reach := 22. if quay else 13.
+		var shoulder := 105. if quay else 31.
+		var radius := Vector2i((density * reach).ceil())
 		var at := (Vector2(head.x,head.z) - inset) * density - Vector2(.5,.5)
 		var cell := Vector2i(at.round())
 		for y in range(maxi(0, cell.y-radius.y), mini(size.y, cell.y+radius.y+1)):
 			for x in range(maxi(0, cell.x-radius.x), mini(size.x, cell.x+radius.x+1)):
 				var r2 := ((Vector2(x,y) - at) / density).length_squared()
-				var light := maxf(.0, 1.0 - r2/169.0) / (1.0 + r2/31.0)
+				var light := maxf(.0, 1.0 - r2/(reach * reach)) / (1.0 + r2/shoulder)
 				var index := channels * (y * size.x + x)
 				grid[index] = maxi(grid[index], roundi(255.0*light))
 	var encoding := Image.FORMAT_RGBA8 if channels == 4 else Image.FORMAT_L8

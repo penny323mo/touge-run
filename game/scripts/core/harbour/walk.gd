@@ -45,6 +45,10 @@ func install(track: Node3D, theme: Dictionary, lamps: bool, warm: Array) -> void
 		var batch := MultiMeshInstance3D.new()
 		batch.name = "Pavement%d" % g
 		batch.multimesh = instances
+		# The parked coach and pedestrians are across the race wall.
+		# No unshadowed road cone through the barrier or parked coach.
+		if theme.get("headlight", false):
+			batch.layers = GuiaScenery.SHELTERED_TIER
 		batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(batch)
 		_groups.append(batch)
