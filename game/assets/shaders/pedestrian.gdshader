@@ -61,19 +61,17 @@ vec3 pigment(float material_slot, float seed, float person) {
 	if (rain_gear) {
 		if (material_slot > 9.5) return rain_fabric(seed);
 		if (material_slot > 8.5) return vec3(.16,.18,.20);
-		if (material_slot < .5) {
-			// Light stone and sand over-trousers keep the steps visible
-			// against the shaded part of the walk, without a light source.
-			if (seed >= .64 && seed < .78) return vec3(.634,.684,.707);
-			if (seed >= .90) return vec3(.735,.663,.538);
-			return mix(vec3(.20,.223,.254),vec3(.36,.404,.428),person);
-		}
-		if (material_slot > 6.5 || (material_slot>.5 && material_slot<1.5)) {
-			// Contrasting storm shells under ochre and blue umbrellas.
-			if (seed >= .64 && seed < .78) return vec3(.61,.954,.994);
-			if (seed >= .90) return vec3(.997,.892,.315);
+		// Two-piece rain suits. A continuous colour down to the cuffs
+		// separates the silhouette from the horizontal pool of sodium light.
+		bool blue = seed >= .64 && seed < .78;
+		bool red = seed >= .90;
+		if (material_slot > 6.5 || material_slot < 1.5) {
+			if (blue) return vec3(.46,.948,.999);
+			if (red) return vec3(.998,.362,.445);
+			if (material_slot < .5) return mix(vec3(.20,.223,.254),vec3(.36,.404,.428),person);
 			return mix(fabric(seed),vec3(.90,.84,.70),.32);
 		}
+		if ((blue || red) && abs(material_slot-4.) < .5) return vec3(.792,.824,.818);
 	}
 	float slot = material_slot;
 	float variety = fract(seed*5.73+person*.71);
@@ -187,7 +185,11 @@ void fragment() {
 		// The narrower belt breaks up the fabric as the driver draws level.
 		float belt = clamp((.042+half_pixel-abs(detail_uv.y-.85))/(2.*half_pixel),0.,1.);
 		belt = min(belt,.042/half_pixel)*(1.-step(.5,abs(UV.y)))*step(.5,UV.x);
-		base = mix(base,vec3(.962,.963,.852),.72*seam+.54*belt);
+		// Sewn strip on each lower leg. Preserve coverage as the
+		// stripe narrows below one pixel, including at oblique angles.
+		float cuff = clamp((.070+half_pixel-abs(detail_uv.y-.29))/(2.*half_pixel),0.,1.);
+		cuff = min(cuff,.070/half_pixel)*step(1.5,abs(UV.y))*(1.-step(.5,UV.x));
+		base = mix(base,vec3(.962,.963,.852),.72*seam+.54*belt+.84*cuff);
 	}
 	// A subdued eye-socket shadow. Fade it before it can become a pair
 	// of single-pixel dots at the distant end of the pavement.
@@ -214,9 +216,11 @@ void fragment() {
 			// promenade. Keep darker folds and a cool shoulder toward the sky.
 			vec3 bounce = mix(vec3(.344,.366,.413),vec3(.545,.435,.289),street);
 			vec3 sidewalk = bounce*(.69+.31*up+.87*street);
-			// Rain trousers pick up the light of the paving below them.
-			// Keep a contact band in shade at the ankle.
-			fill += sidewalk*(canopy ? 1.72 : 1.68)*smoothstep(.05,.45,detail_uv.y);
+			// Rain fabric also receives light bounced up from the wet
+			// stone. Keep occlusion at the grounded sole and under the hem.
+			float lower = (1.-smoothstep(.49,.74,detail_uv.y))*step(1.5,abs(UV.y));
+			high += lower*(.38+.20*street);
+			fill += sidewalk*(canopy ? 1.72 : 1.68)*smoothstep(.025,.164,detail_uv.y);
 		}
 		EMISSION += base*fill*(.54+.46*high)+fill*(.13*edge*edge*high);
 	} else {

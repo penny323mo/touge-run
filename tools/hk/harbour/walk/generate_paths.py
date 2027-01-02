@@ -13,8 +13,8 @@ from audit import Survey
 
 HERE = Path(__file__).resolve().parent
 MODULE = HERE.parents[3] / "game/scripts/core/harbour/walk_paths.gd"
-LANES = ("A", "C", "F", "I", "M", "N")
-GROUPS = (("A", "C"), ("F", "I"), ("M", "N"))
+LANES = ("A", "C", "F", "I", "J", "M", "N")
+GROUPS = (("A", "C"), ("F", "I", "J"), ("M", "N"))
 STEP = 0.68
 SLOPE_PITCH = 0.50
 
@@ -33,9 +33,11 @@ class Walker(NamedTuple):
     side: int        # Sign of the first turn about +Y
 
 
-# A and I share a trajectory with a timed lead. The different base distances
+# The pair on A shares a trajectory with a timed lead. The different base distances
 # keep them apart even when the leader is facing back the other way.
 # Independent walkers on C and F have disjoint intervals without lateral shifts.
+# Alongside the Promenade, I and J have separate, parallel lines on the same
+# measured footway. Their walking clocks are slightly out of step.
 WALKERS = (
     Walker("A", 0.95, 48, 1.21, 1.07, 0.56, 0.91, 1.53, 0.27, 8.30, -1),
     Walker("A", 10.93, 48, 1.21, 1.07, 0.56, 0.91, 1.53, 0.27, 9.83, -1),
@@ -43,8 +45,8 @@ WALKERS = (
     Walker("C", 18.67, 22, 1.37, 1.14, 0.32, 0.69, 1.51, 0.18, 17.64, 1),
     Walker("F", 0.93, 23, 1.32, 1.15, 0.58, 0.97, 1.49, 0.24, 5.11, -1),
     Walker("F", 19.20, 25, 1.13, 1.09, 0.92, 0.54, 1.72, 0.32, 26.48, -1),
-    Walker("I", 0.96, 18, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 24.5, 1),
-    Walker("I", 4.31, 18, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 23.76, 1),
+    Walker("I", 1.25, 18, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 1.02, 1),
+    Walker("J", 1.48, 18, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 1.47, -1),
     Walker("M", 0.94, 20, 1.29, 1.06, 0.36, 0.85, 1.55, 0.19, 11.92, -1),
     Walker("N", 3.25, 9, 0.94, 1.23, 2.14, 1.45, 1.89, 0.31, 1.27, 1),
 )
@@ -63,7 +65,7 @@ def read_points():
         x, _, z, _ = points[0]
         X, _, Z, length = points[-1]
         assert abs(math.hypot(X - x, Z - z) - length) < 0.00003
-        assert X - x > .6 * length  # X alone is well conditioned for all six lines.
+        assert X - x > .6 * length  # X alone is well conditioned for all walking lines.
         for px, _, pz, d in points:
             assert math.hypot(px - x - (X - x)*d/length, pz - z - (Z - z)*d/length) < 0.00003
         people = [w for w in WALKERS if w.line == line]

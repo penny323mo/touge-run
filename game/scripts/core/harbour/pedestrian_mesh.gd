@@ -55,6 +55,13 @@ const LEG := [
 	[.873, .084, .009, .081, .097, 0, .79],
 	[.937, .084, .009, 0., 0., 0, .70],
 ]
+# Over-trousers cover the top of the shoe. Use the existing rings and
+# knee pivot. The heel, sole and toe stay identical in both weathers.
+const GAITERS := [
+	[.125, .078, -.008, .065, .090, 0, .94],
+	[.309, .080, .010, .069, .094, 0, .97],
+	[.500, .081, -.006, .066, .084, 0, .85],
+]
 const PACK := [
 	[.990, 0., .094, 0., 0., 6, .65],
 	[1.035, 0., .137, .143, .090, 6, .81],
@@ -106,10 +113,11 @@ static func build(rain: bool = false) -> ArrayMesh:
 		_loft(st, DOME, TORSO_XZ, 4)
 	else:
 		_loft(st, PACK, LEG_XZ, 3)
+	var trousers := LEG.slice(0,4) + GAITERS + LEG.slice(7) if rain else LEG
 	for side: int in [-1, 1]:
 		if not rain or side < 0:
 			_loft(st, ARM, ARM_XZ, side)
-		_loft(st, LEG, LEG_XZ, side * 2)
+		_loft(st, trousers, LEG_XZ, side * 2)
 	st.generate_normals()
 	st.index()
 	return st.commit()

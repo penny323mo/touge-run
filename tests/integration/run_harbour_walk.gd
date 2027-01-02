@@ -120,6 +120,9 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 	var rod := 0
 	var rim := 0.
 	var hem := INF
+	var cuff_depth := 0.
+	var shin_depth := 0.
+	var shoe_span := 0.
 	var coat_depth := 0.
 	var peak := 0.
 	var grip := Vector3.ZERO
@@ -130,6 +133,13 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 		var p := positions[i]
 		var uv := uvs[i]
 		peak = maxf(peak,p.y)
+		if absf(absf(uv.y)-2.)<.01:
+			if absf(p.y-.125)<.001:
+				cuff_depth = maxf(cuff_depth, absf(p.z))
+			if absf(p.y-.309)<.001:
+				shin_depth = maxf(shin_depth, absf(p.z-.01))
+			if is_zero_approx(p.y):
+				shoe_span = maxf(shoe_span, absf(p.z+.053))
 		if is_zero_approx(uv.y) and absf(uv.x-1.)<.01:
 			hem = minf(hem, p.y)
 			if p.y<.78:
@@ -148,7 +158,9 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 				shaft_base += p / 3.
 			else:
 				shaft_tip += p / 3.
+	check(absf(shoe_span-.121)<.001, "same grounded soles in both outfits")
 	if GameConfig.weather=="rain":
+		check(cuff_depth>.075 and cuff_depth<.10 and shin_depth>.08 and shin_depth<.104, "storm over-trousers cover the ankle")
 		check(hem >= .66 and hem <= .76 and coat_depth > .18, "storm coat covers the hips")
 		check(lifted > 12 and dome >= 17 and rod == 6, "rain requires a separate wrist, shaft and canopy")
 		grip /= maxi(1, handles)
@@ -159,6 +171,7 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 		# clearances checked over the whole path, including turns and pauses.
 		check(rim > .52 and rim * 1.052 + .06 < .80 and peak > 1.95 and peak + .024 < 2.10, "adult umbrella dimensions")
 	else:
+		check(cuff_depth<.055 and shin_depth<.071, "dry tapered trousers")
 		check(hem > .92 and hem < .97 and coat_depth == 0., "dry shirt length")
 		check(lifted==0 and rod==0 and dome==0 and peak<1.80, "dry street keeps normal arms and daypack")
 	print("WEATHER GEAR ",GameConfig.weather," shaft ", rod, " canopy ",dome, " radius ",rim," top ",peak)
