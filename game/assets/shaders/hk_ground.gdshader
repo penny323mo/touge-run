@@ -17,6 +17,7 @@ uniform bool night;
 uniform bool lit;
 uniform bool urban;
 uniform bool harbour_lamps = false;
+uniform float rain_sheet = 0.;
 uniform vec3 to_sun;
 uniform float sky_energy;
 uniform float twilight;
@@ -24,6 +25,27 @@ varying vec3 wp;
 
 void vertex() {
 	wp = VERTEX;
+}
+
+// The tarmac outside the barriers and the adjacent paving see the same
+// wet sky. Use the roof and tree field to occlude it, and the lamp map
+// where the reflected ray approaches a doorway. No reflected viewport.
+vec3 street_sheen(vec3 ray, vec3 point, float grit, float polish, float graze) {
+	vec2 slip = vec2(-ray.z,ray.x)*(grit-.5);
+	vec3 reflected = normalize(ray+vec3(.12*slip.x,.075*(grit-.5),.12*slip.y));
+	vec2 reach = city_coord(point.xz + reflected.xz*18.);
+	vec4 horizon = textureLod(city_roofs,reach,0.);
+	float above = point.y + max(0.,reflected.y)*18.;
+	float wall = smoothstep(.0,1.8,200.*horizon.r-above);
+	float shade = horizon.a*(1.-smoothstep(2.,8.,above-horizon.b*127.5));
+	vec3 sky = textureLod(deck,sky_uv(reflected,to_sun),4.6-1.7*polish).rgb;
+	sky = sky_radiance(sky,reflected,to_sun,twilight) * sky_energy;
+	vec4 head = textureLod(city_lamps,reach,0.);
+	vec3 storefront = mix(vec3(.042,.064,.108),vec3(.116,.077,.048),horizon.g);
+	vec3 ceiling = mix(sky,storefront,wall)*(1.-.72*shade);
+	vec3 light = head.gba*.77 + head.r*lamp_tint*.58*(1.-wall);
+	float film = (.19+.48*polish)*(.37+.63*graze*graze);
+	return (ceiling+light)*film*(.58+.74*grit);
 }
 
 void fragment() {
@@ -121,6 +143,19 @@ void fragment() {
 	}
 	SPECULAR = (wet ? .39 : .21)*(1.-cover*.76);
 	ROUGHNESS = wet ? .51 : .85;
+	if (rain_sheet > .0 && (kind==0 || kind==3 || kind==5 || kind==8)) {
+		// The same low-frequency basin and water line as the race lane.
+		// Paint and paving hold less standing water than worn asphalt.
+		vec2 uv = p*.021+vec2(.13,.71);
+		float basin = .65*textureLod(grain,uv,0.).r+.35*shelter;
+		float water = smoothstep(1.-rain_sheet,1.13-rain_sheet,basin+.064*(micro-.5));
+		float graze = 1.-clamp(dot(NORMAL,VIEW),0.,1.);
+		float asphalt = kind==5 || kind==8 ? asphalt_share : .42;
+		float polish = water*asphalt;
+		ALBEDO *= 1.-.26*polish;
+		ROUGHNESS = mix(ROUGHNESS,.21,polish);
+		EMISSION += street_sheen(ray,wp,micro,polish,graze)*(.55+.45*asphalt);
+	}
 	if (kind==4) {
 		vec2 waves = textureLod(grain,p*vec2(.022,.103)+vec2(TIME*.015,0.),1.).rg;
 		ray.xz += (waves-.5)*.11;

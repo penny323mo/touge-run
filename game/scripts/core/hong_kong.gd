@@ -56,6 +56,8 @@ static func install(track: Node3D, path: TrackPath, theme: Dictionary, def: Dict
 		var field := lighting.get("city_lamps") as ImageTexture
 		lamps = theme.fill_light and field != null and field.get_format() == Image.FORMAT_RGBA8
 		ground.set_shader_parameter("harbour_lamps", lamps)
+		if lamps and theme.get("rain", false):
+			ground.set_shader_parameter("rain_sheet", road.get_shader_parameter("puddles"))
 		# Match the opposite carriageway to the active road material.
 		ground.set_shader_parameter("carriageway", road.get_shader_parameter("albedo_tex"))
 		ground.set_shader_parameter("asphalt_tint", road.get_shader_parameter("albedo_tint"))

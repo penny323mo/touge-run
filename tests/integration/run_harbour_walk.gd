@@ -82,6 +82,15 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 	check(walk.get_child_count() == 3, "three visible areas")
 	check_quay_lamps()
 	var beam := game.get("_headlight") as SpotLight3D
+	var paving := (track.get_node("terrain0") as MeshInstance3D).material_override as ShaderMaterial
+	var road := track.get_meta("road_material") as ShaderMaterial
+	var sheet = paving.get_shader_parameter("rain_sheet")
+	if GameConfig.weather == "rain":
+		check(sheet != null and sheet == road.get_shader_parameter("puddles") and sheet > .0, "water film missing beyond the race wall")
+		check(paving.get_shader_parameter("city_roofs") == road.get_shader_parameter("street_roofs"), "off-course roof chart")
+		check(paving.get_shader_parameter("deck") == road.get_shader_parameter("reflection_sky"), "off-course weather sky")
+	else:
+		check(sheet == null or sheet == 0., "dry paving must not reflect wet streets")
 	inspect_bus(game, track)
 	var total := 0
 	var faces := 0
@@ -110,6 +119,8 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 	var dome := 0
 	var rod := 0
 	var rim := 0.
+	var hem := INF
+	var coat_depth := 0.
 	var peak := 0.
 	var grip := Vector3.ZERO
 	var shaft_base := Vector3.ZERO
@@ -119,6 +130,10 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 		var p := positions[i]
 		var uv := uvs[i]
 		peak = maxf(peak,p.y)
+		if is_zero_approx(uv.y) and absf(uv.x-1.)<.01:
+			hem = minf(hem, p.y)
+			if p.y<.78:
+				coat_depth = maxf(coat_depth, absf(p.z))
 		if uv.y>3.5 and uv.x<8.5:
 			lifted += 1
 			if absf(p.y-1.24)<.04 and p.z<-.18:
@@ -134,6 +149,7 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 			else:
 				shaft_tip += p / 3.
 	if GameConfig.weather=="rain":
+		check(hem >= .66 and hem <= .76 and coat_depth > .18, "storm coat covers the hips")
 		check(lifted > 12 and dome >= 17 and rod == 6, "rain requires a separate wrist, shaft and canopy")
 		grip /= maxi(1, handles)
 		var nearest := Geometry3D.get_closest_point_to_segment(grip, shaft_base, shaft_tip)
@@ -143,6 +159,7 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 		# clearances checked over the whole path, including turns and pauses.
 		check(rim > .52 and rim * 1.052 + .06 < .80 and peak > 1.95 and peak + .024 < 2.10, "adult umbrella dimensions")
 	else:
+		check(hem > .92 and hem < .97 and coat_depth == 0., "dry shirt length")
 		check(lifted==0 and rod==0 and dome==0 and peak<1.80, "dry street keeps normal arms and daypack")
 	print("WEATHER GEAR ",GameConfig.weather," shaft ", rod, " canopy ",dome, " radius ",rim," top ",peak)
 	var first := walk.get_child(0) as MultiMeshInstance3D

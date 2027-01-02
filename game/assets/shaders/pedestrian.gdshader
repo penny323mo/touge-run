@@ -70,8 +70,8 @@ vec3 pigment(float material_slot, float seed, float person) {
 		}
 		if (material_slot > 6.5 || (material_slot>.5 && material_slot<1.5)) {
 			// Contrasting storm shells under ochre and blue umbrellas.
-			if (seed >= .64 && seed < .78) return vec3(.65,.88,.90);
-			if (seed >= .90) return vec3(.96,.76,.56);
+			if (seed >= .64 && seed < .78) return vec3(.61,.954,.994);
+			if (seed >= .90) return vec3(.997,.892,.315);
 			return mix(fabric(seed),vec3(.90,.84,.70),.32);
 		}
 	}
@@ -183,7 +183,11 @@ void fragment() {
 		float half_pixel = max(.002,.5*fwidth(detail_uv.y));
 		float seam = clamp((.059+half_pixel-abs(detail_uv.y-1.234))/(2.*half_pixel),0.,1.);
 		seam = min(seam,.059/half_pixel)*(1.-step(8.5,UV.x));
-		base = mix(base,vec3(.962,.963,.852),.72*seam);
+		// The back of the coat returns a broad stripe of pavement light.
+		// The narrower belt breaks up the fabric as the driver draws level.
+		float belt = clamp((.042+half_pixel-abs(detail_uv.y-.85))/(2.*half_pixel),0.,1.);
+		belt = min(belt,.042/half_pixel)*(1.-step(.5,abs(UV.y)))*step(.5,UV.x);
+		base = mix(base,vec3(.962,.963,.852),.72*seam+.54*belt);
 	}
 	// A subdued eye-socket shadow. Fade it before it can become a pair
 	// of single-pixel dots at the distant end of the pavement.
@@ -210,7 +214,9 @@ void fragment() {
 			// promenade. Keep darker folds and a cool shoulder toward the sky.
 			vec3 bounce = mix(vec3(.344,.366,.413),vec3(.545,.435,.289),street);
 			vec3 sidewalk = bounce*(.69+.31*up+.87*street);
-			fill += sidewalk*(canopy ? 1.72 : 1.68)*smoothstep(.03,.92,detail_uv.y);
+			// Rain trousers pick up the light of the paving below them.
+			// Keep a contact band in shade at the ankle.
+			fill += sidewalk*(canopy ? 1.72 : 1.68)*smoothstep(.05,.45,detail_uv.y);
 		}
 		EMISSION += base*fill*(.54+.46*high)+fill*(.13*edge*edge*high);
 	} else {

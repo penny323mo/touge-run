@@ -23,6 +23,15 @@ const TRUNK := [
 	[1.697, 0., -.024, .068, .086, 3, 1.],
 	[1.723, 0., -.017, 0., 0., 3, 1.],
 ]
+# A flared shell replaces the first five rings of the dry trunk. The
+# bell clears the two thighs on a stride and meets the original yoke.
+const SHELL := [
+	[.746, 0., .006, 0., 0., 1, .56],
+	[.694, 0., .005, .223, .226, 1, .84],
+	[.805, 0., .012, .215, .182, 1, .96],
+	[.947, 0., .006, .193, .151, 1, .90],
+	[1.103, 0., -.003, .176, .141, 1, .99],
+]
 const ARM := [
 	[.661, .225, -.075, 0., 0., 2, .83],
 	[.686, .228, -.073, .023, .034, 2, .91],
@@ -89,7 +98,8 @@ const POLE_XZ := [[0., -1.], [.87, .5], [-.87, .5]]
 static func build(rain: bool = false) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	_loft(st, TRUNK, TORSO_XZ, 0)
+	var body := SHELL + TRUNK.slice(SHELL.size()) if rain else TRUNK
+	_loft(st, body, TORSO_XZ, 0)
 	if rain:
 		_loft(st, CARRY, ARM_XZ, 4)
 		_loft(st, SHAFT, POLE_XZ, 4)
