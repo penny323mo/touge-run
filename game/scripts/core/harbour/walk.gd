@@ -3,7 +3,7 @@ extends Node3D
 ## so culling never rewinds individual walkers.
 const Paths := preload("res://game/scripts/core/harbour/walk_paths.gd")
 const Body := preload("res://game/scripts/core/harbour/pedestrian_mesh.gd")
-const SEEDS: Array[float] = [.337, .182, .537, .824, .086, .442, .697, .905, .267, .611]
+const SEEDS: Array[float] = [.337, .182, .537, .086, .697, .905, .442, .824, .267, .611]
 const RANGE_M := 190.0
 var _groups: Array[MultiMeshInstance3D] = []
 var _gait := PackedFloat32Array()

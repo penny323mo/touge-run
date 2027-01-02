@@ -35,18 +35,18 @@ class Walker(NamedTuple):
 
 # The pair on A shares a trajectory with a timed lead. The different base distances
 # keep them apart even when the leader is facing back the other way.
-# Independent walkers on C and F have disjoint intervals without lateral shifts.
-# Alongside the Promenade, I and J have separate, parallel lines on the same
-# measured footway. Their walking clocks are slightly out of step.
+# Two pairs on the Promenade. Each has a near and a sea-side walker,
+# with different phases of the stride. As on A, even during a pivot the
+# maximum change in the fore-aft gap is bounded by cruise * clock difference.
 WALKERS = (
     Walker("A", 0.95, 48, 1.21, 1.07, 0.56, 0.91, 1.53, 0.27, 8.30, -1),
     Walker("A", 10.93, 48, 1.21, 1.07, 0.56, 0.91, 1.53, 0.27, 9.83, -1),
     Walker("C", 1.45, 21, 1.06, 1.03, 0.78, 1.12, 1.68, 0.22, 8.72, 1),
-    Walker("C", 18.67, 22, 1.37, 1.14, 0.32, 0.69, 1.51, 0.18, 17.64, 1),
     Walker("F", 0.93, 23, 1.32, 1.15, 0.58, 0.97, 1.49, 0.24, 5.11, -1),
-    Walker("F", 19.20, 25, 1.13, 1.09, 0.92, 0.54, 1.72, 0.32, 26.48, -1),
-    Walker("I", 1.25, 18, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 1.02, 1),
-    Walker("J", 1.48, 18, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 1.47, -1),
+    Walker("I", 1.25, 15, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 0.98, 1),
+    Walker("J", 1.48, 15, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 1.43, -1),
+    Walker("I", 8.73, 15, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 1.46, -1),
+    Walker("J", 8.94, 15, 1.17, 1.12, 1.29, 0.73, 1.62, 0.29, 0.88, 1),
     Walker("M", 0.94, 20, 1.29, 1.06, 0.36, 0.85, 1.55, 0.19, 11.92, -1),
     Walker("N", 3.25, 9, 0.94, 1.23, 2.14, 1.45, 1.89, 0.31, 1.27, 1),
 )

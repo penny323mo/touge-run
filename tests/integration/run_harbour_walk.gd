@@ -103,6 +103,7 @@ func inspect(game: Node, track: Node, walk: Node) -> void:
 		check(mm.mesh == shared and mm.mesh.get_surface_count() == 2, "shared figure and contact patch")
 		if beam:
 			check((beam.light_cull_mask & item.layers) == 0, "road cone spills through the continuous race wall")
+		check(mm.instance_count == [3, 5, 2][item.get_index()], "shop, waterfront and east groups")
 		check(mm.use_custom_data, "instance gait")
 		check(mm.use_colors, "explicit clothing tint")
 		for i in mm.instance_count:

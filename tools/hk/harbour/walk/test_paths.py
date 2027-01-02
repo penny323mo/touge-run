@@ -222,7 +222,7 @@ class WalkTests(unittest.TestCase):
         self.assertNotRegex(SOURCE, r"\b(class_name|_process|randf|Time|Engine|Node3D|load|preload)\b")
         self.assertIn("return Transform3D(Basis(Vector3.UP, yaw), _point(line, metres))", SOURCE)
         self.assertEqual((constant("COUNT"), constant("GROUP_COUNT")), (10, 3))
-        self.assertEqual(constant("_FIRST"), [0, 4, 8, 10])
+        self.assertEqual(constant("_FIRST"), [0, 3, 8, 10])
         self.assertEqual(constant("STRIDE_M"), 1.36)
         self.assertEqual(constant("_PATHS"), [POINTS[key] for key in LANES])
         self.assertAlmostEqual(HEEL, .068)
@@ -252,23 +252,31 @@ class WalkTests(unittest.TestCase):
                 self.assertTrue(550 <= metres < 595, metres)
                 self.assertTrue(19 <= float(route[f"u{end}"]) <= 22, route)
             self.assertEqual(int(route["kind"]), 0)
-        near, far = (w for w in WALKERS if w.line in ("I", "J"))
-        self.assertEqual((near.line, far.line), ("I", "J"))
-        self.assertEqual(near[2:9], far[2:9])
-        self.assertEqual(near.cruise, 1.17)
-        self.assertLess(abs(near.low - far.low) + abs(near.offset - far.offset) * near.cruise, 1.)
-        phase = abs(near.offset - far.offset) * near.cruise / (2 * STEP)
-        self.assertTrue(.19 < phase < .81)
+        pairs = [w for w in WALKERS if w.line in ("I", "J")]
+        self.assertEqual([w.line for w in pairs], ["I", "J", "I", "J"])
+        self.assertEqual([w.line for w in WALKERS if w.line not in ("I", "J")],
+                         ["A", "A", "C", "F", "M", "N"])
+        for near, far in (pairs[:2], pairs[2:]):
+            self.assertEqual(near[2:9], far[2:9])
+            self.assertEqual(near.cruise, 1.17)
+            self.assertLess(abs(near.low - far.low) + abs(near.offset - far.offset) * near.cruise, 1.)
+            phase = abs(near.offset - far.offset) * near.cruise / (2 * STEP)
+            self.assertTrue(.19 < phase < .81)
+        for trailing, lead in zip(pairs[:2], pairs[2:]):
+            self.assertEqual(trailing[2:9], lead[2:9])
+            gap = lead.low - trailing.low
+            drift = abs(lead.offset - trailing.offset) * lead.cruise
+            self.assertTrue(6 < gap - drift and gap + drift < 9)
 
     def test_all_time_separation(self):
         # A temporal lead can reduce the gap by no more than speed * lead.
         # This covers turns / pauses and arbitrarily many loops, not one selected lap.
         gaps = {}
         for (i, w), (j, v) in itertools.combinations(enumerate(WALKERS), 2):
-            if (w.line, v.line) == ("I", "J"):
+            if {w.line, v.line} == {"I", "J"}:
                 # Both paths are straight and diagonal. Project all points onto
                 # I's normal to bound the clearance even while turning.
-                a, b = POINTS[w.line], POINTS[v.line]
+                a, b = POINTS["I"], POINTS["J"]
                 dx, dz = a[-1][0] - a[0][0], a[-1][2] - a[0][2]
 
                 def across(p):

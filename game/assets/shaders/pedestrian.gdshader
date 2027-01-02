@@ -68,6 +68,9 @@ vec3 pigment(float material_slot, float seed, float person) {
 		if (material_slot > 6.5 || material_slot < 1.5) {
 			if (blue) return vec3(.46,.948,.999);
 			if (red) return vec3(.998,.362,.445);
+			// The second group wears ochre and mint waterproofs.
+			if (seed >= .78) return vec3(.948,.712,.239);
+			if (seed >= .38 && seed < .50) return vec3(.456,.937,.702);
 			if (material_slot < .5) return mix(vec3(.20,.223,.254),vec3(.36,.404,.428),person);
 			return mix(fabric(seed),vec3(.90,.84,.70),.32);
 		}
