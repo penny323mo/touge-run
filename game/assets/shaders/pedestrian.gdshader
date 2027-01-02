@@ -61,7 +61,13 @@ vec3 pigment(float material_slot, float seed, float person) {
 	if (rain_gear) {
 		if (material_slot > 9.5) return rain_fabric(seed);
 		if (material_slot > 8.5) return vec3(.16,.18,.20);
-		if (material_slot < .5) return mix(vec3(.20,.223,.254),vec3(.36,.404,.428),person);
+		if (material_slot < .5) {
+			// Light stone and sand over-trousers keep the steps visible
+			// against the shaded part of the walk, without a light source.
+			if (seed >= .64 && seed < .78) return vec3(.634,.684,.707);
+			if (seed >= .90) return vec3(.735,.663,.538);
+			return mix(vec3(.20,.223,.254),vec3(.36,.404,.428),person);
+		}
 		if (material_slot > 6.5 || (material_slot>.5 && material_slot<1.5)) {
 			// Contrasting storm shells under ochre and blue umbrellas.
 			if (seed >= .64 && seed < .78) return vec3(.65,.88,.90);

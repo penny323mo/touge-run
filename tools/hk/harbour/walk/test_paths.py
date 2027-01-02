@@ -239,6 +239,19 @@ class WalkTests(unittest.TestCase):
                         self.assertLessEqual(low[j], p[j] - (1.1, .15, 1.1)[j] + 1e-9)
                         self.assertGreaterEqual(low[j] + size[j], p[j] + (1.1, 2.1, 1.1)[j] - 1e-9)
 
+    def test_inner_walkway_after_bus_stop(self):
+        # The gap between the traffic lanes and the water opens up after the bus.
+        # Verify the walk belongs to that footway, before the crossing.
+        audit = survey()
+        with (HERE / "routes.csv").open(newline="") as f:
+            route, = (r for r in csv.DictReader(f) if r["line"] == "I")
+        for end in (0, 1):
+            metres = int(route[f"index{end}"]) * audit.track["length"] / (len(audit.samples) - 1)
+            self.assertTrue(550 <= metres < 595, metres)
+            self.assertTrue(19 <= float(route[f"u{end}"]) <= 22, route)
+        self.assertEqual(int(route["kind"]), 0)
+        self.assertEqual(sum(w.line == "I" for w in WALKERS), 2)
+
     def test_all_time_separation(self):
         # A temporal lead can reduce the gap by no more than speed * lead.
         # This covers turns / pauses and arbitrarily many loops, not one selected lap.
@@ -387,7 +400,7 @@ class WalkTests(unittest.TestCase):
                     for corner, dx, dz in planted_vertices(gait, yaw):
                         x, z = origin.x + dx, origin.z + dz
                         material, ground = audit.foot(x, z)
-                        self.assertEqual(material, 0 if w.line == "N" else 3)
+                        self.assertEqual(material, 0 if w.line in ("I", "N") else 3)
                         error = origin.y + dx * gx + dz * gz - ground
                         flat = max(flat, abs(origin.y - ground))
                         worst = max(worst, abs(error))
@@ -436,7 +449,7 @@ class WalkTests(unittest.TestCase):
                         for u, v in offsets:
                             dx, dz = u * co + v * si, v * co - u * si
                             kind, y = audit.foot(origin.x + dx, origin.z + dz)
-                            self.assertEqual(kind, 0 if w.line == "N" else 3)
+                            self.assertEqual(kind, 0 if w.line in ("I", "N") else 3)
                             error = origin.y + dx * gx + dz * gz - y
                             low, high = min(low, error), max(high, error)
                             count += 1
@@ -481,7 +494,7 @@ class WalkTests(unittest.TestCase):
                     interval = clip_to_face(a, b, triangle)
                     if not interval:
                         continue
-                    self.assertEqual(kind, 0 if line == "N" else 3)
+                    self.assertEqual(kind, 0 if line in ("I", "N") else 3)
                     coverage.append(interval)
                     for t in interval:
                         x, y, z = (p+(q-p)*t for p, q in zip(a, b))
